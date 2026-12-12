@@ -1,0 +1,136 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 58160
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 236280
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 454552
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 681584
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 910288
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 1126056
+  },
+  {
+   "path": "ui\\00_common\\checkbox",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1156056
+  },
+  {
+   "path": "ui\\00_common\\checklist",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1157352
+  },
+  {
+   "path": "ui\\00_common\\clan_emblembase00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1160088
+  },
+  {
+   "path": "ui\\00_common\\clan_emblembase01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1165752
+  },
+  {
+   "path": "ui\\00_common\\clanemblem\\emblem00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1172880
+  },
+  {
+   "path": "ui\\00_common\\clanemblem",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1173896
+  },
+  {
+   "path": "ui\\00_common\\edit_btn",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1176072
+  },
+  {
+   "path": "ui\\02_clan\\clanedit",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1177664
+  },
+  {
+   "path": "ui\\00_message\\ui\\clan_edit",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 1187008,
+   "stream": {
+    "sha256": "b8b3fe172580190dd6e8122dc26dc10a0d31c0dadaa23a476ec86018b710a791",
+    "zlib": "eJzNlH1IE2Ecx5+mvanTWZZURDOhYFT0QhQZ2F4uvXI32Z2pEYy1rlrYjeoqS4LOa0WzWlpmIr1Sut40m6Gls4L6oyDoj/6JXunZrZmB/Rsh9dx6irWbOYhefvBlz+/z+z2/+z2/53YFZhNQJY0A0ZaNpVEBkIM0Gq0ZtpIvZddG4gFP/xbvsnua7/ny7qv1u0o35i+FWZihbcB16Up7a3P7Ex1mSUj15eG3pbnqi/mYJSN9+vAqlz/lecRgNhLpEtdUUD+d/+zEbBSSzuruUd1MPbgHM7mv9MLpzNIj2wfrMBuDNHXR85f+ijfvfJiNRcp1sDcDj5P9vZilIB1PK180zZ+x5SlmqUi7X5Oaygeajn7M0pC8+6oWPjI9W6PCY1LL82loOF+lc8+dhFk60jHHx/VNO7MPzccsQ9aFkszzZXkFJszkoWUFOd39vNsrV2OWieRZsD6p85QhZTdm45Cq+puv67Tz1I2YjUea2eZcpa4Mr+nGTJ53x92PScJkXe8LzCbI59M11pZsWhx8j9lEpCmrWrMHT3MPB3++7oRsXAI5X5CBP2xZUWv5fcqMiaf/Zv2RQ/DvIxsP/oxNAP+nyf8n1V96lhr/poF/b6N/EZO/RRPxOiWBWqkJ5CTH+BlD5I0dpo4GJG7GIj1lI0yFJGMz0wU2Sm8m4jEbHUvNFoaxxEI9Qyr300x5kQKS1HLFboNFbzUpShoLCeNKZU09U6LsiTAbCKuCkjRNWqhYbCVK0eMUNQpJmrFYy2OxpZig4jZtUfRm1FNGoijuFEmquISxMSRTRPwqTpQx8S9h2AJ0nBIobjDQUR5JmYgyG0Ep0IpiYKywc1rOvpn9tuLtG4DZxfMuwDg3s1q7g3fuYAHN76pgAcnxW13rtiPk4gAUz0HRD8WjUOyBQhcUWiNEhNXdMqnuAlBohMItKDRD4QoUBVjdEgm3AVh9C4r7I1l30PqnUsg5E0nrhCLK9yP/MhTb5GTxIAhd65C8N4Dkvtp3oiYkuqWz7UC+DzvnYCsAwfHsVq3jx4FCfl9onzd4u6bvrFudAsVu6bAn3FI30FMXOnFAutYwEDg90FP7w4VCLxRaJPdFydMkedvCYgC56BBRW8M17aH665FcX7Brb5/oQ+cO+05K3k7tzDmzluTl5M+YbdNC4VAwcOfdcV90mej25Ckn1N2xv9Oamd22zb4BvwLEOicftfoKUDk69AAAAAAAAAA="
+   }
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\wave\\id_clan_found",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1187968
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\wave\\id_clan_join",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1267696
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\wave\\id_clan_lv_up",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1321944
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\id_clan",
+   "type_id": 366445307,
+   "quality": 2,
+   "offset": 1369528
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\id_clan",
+   "type_id": 466372966,
+   "quality": 2,
+   "offset": 1369672
+  }
+ ]
+}

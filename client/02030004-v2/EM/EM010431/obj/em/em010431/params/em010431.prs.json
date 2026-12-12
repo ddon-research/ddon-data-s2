@@ -1,0 +1,76 @@
+{
+ "class": "rParentRegionStatusParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "parent_region_status_param": {
+    "V65": {
+     "records": [
+      {
+       "no": 0,
+       "region_category": 0,
+       "is_re_generate": false,
+       "regenerate_proprirty": 25,
+       "hp_for_edit": [1400, 0, 0, 0, 0],
+       "sh_p_max": 200.0,
+       "sh_p_speed": 0.01,
+       "sh_p_reset_timer_max": 30.0,
+       "bl_p_max": 200.0,
+       "bl_p_speed": 0.01,
+       "bl_reset_timer_max": 30.0,
+       "down_p_max": 100.0,
+       "down_p_speed": 1.0,
+       "down_p_reset_timer_max": 60.0,
+       "shake_p_max": 100.0,
+       "shake_p_speed": 1.0,
+       "shake_reset_timer_max": 60.0,
+       "rage_shrink_max": 150.0,
+       "is_damage_to_main": true,
+       "break_reaction_no": 4294967295,
+       "mp_break_info": {
+        "V2": {
+         "records": []
+        }
+       }
+      },
+      {
+       "no": 1,
+       "region_category": 0,
+       "is_re_generate": false,
+       "regenerate_proprirty": 25,
+       "hp_for_edit": [750, 0, 0, 0, 0],
+       "sh_p_max": 100.0,
+       "sh_p_speed": 0.05,
+       "sh_p_reset_timer_max": 30.0,
+       "bl_p_max": 300.0,
+       "bl_p_speed": 0.01,
+       "bl_reset_timer_max": 0.0,
+       "down_p_max": 0.0,
+       "down_p_speed": 0.0,
+       "down_p_reset_timer_max": 0.0,
+       "shake_p_max": 0.0,
+       "shake_p_speed": 0.0,
+       "shake_reset_timer_max": 0.0,
+       "rage_shrink_max": 100.0,
+       "is_damage_to_main": true,
+       "break_reaction_no": 2,
+       "mp_break_info": {
+        "V2": {
+         "records": [
+          {
+           "lock_off_joint_id": 2,
+           "lock_on_joint_id": 0,
+           "sound_joint_no": -1
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

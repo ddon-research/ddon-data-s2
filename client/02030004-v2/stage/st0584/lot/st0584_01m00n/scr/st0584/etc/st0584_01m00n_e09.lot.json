@@ -1,0 +1,77 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Enemy": {
+         "group": -1,
+         "preset_kind": 3,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [3203.0022, -500.00018, -4579.387],
+          "angle": [0.0, -2.007128, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Enemy": {
+         "group": -1,
+         "preset_kind": 3,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [5433.6846, -500.0016, -5558.0347],
+          "angle": [0.0, -1.204277, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Enemy": {
+         "group": -1,
+         "preset_kind": 3,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-1309.865, 0.000046, -4990.1553],
+          "angle": [0.0, 2.391101, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

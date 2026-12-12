@@ -1,0 +1,51 @@
+{
+ "class": "rJointInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "joint_info": {
+    "V259": {
+     "records": [
+      {
+       "jnt_no": 190,
+       "attr": 1,
+       "radius": 100.0,
+       "ofs_pos": [0.0, 15.0, 0.0],
+       "joint_info_id": 0
+      },
+      {
+       "jnt_no": 13,
+       "attr": 1,
+       "radius": 120.0,
+       "ofs_pos": [0.0, 25.0, 0.0],
+       "joint_info_id": 1
+      },
+      {
+       "jnt_no": 93,
+       "attr": 3,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 4
+      },
+      {
+       "jnt_no": 56,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 5
+      },
+      {
+       "jnt_no": 60,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 6
+      }
+     ]
+    }
+   }
+  }
+ }
+}

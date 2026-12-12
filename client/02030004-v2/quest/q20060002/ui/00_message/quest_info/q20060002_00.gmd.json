@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e0205c2183e21af668c6aca5f2200a1052fb726f194f191c3e4f849b7cfa3074"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2703017483,
+       "hash_b": 3698099391,
+       "name": "q20060002_00_49",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2703017483,
+       "hash_b": 3698099391,
+       "name": "q20060002_00_49",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2703017483,
+       "hash_b": 3698099391,
+       "name": "q20060002_00_49",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2703017483,
+       "hash_b": 3698099391,
+       "name": "q20060002_00_49",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3564064860,
+       "hash_b": 4144685413,
+       "name": "q20060002_00_1021",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2816531588,
+       "hash_b": 257315748,
+       "name": "q20060002_00_1022",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4022485856,
+       "hash_b": 2005068584,
+       "name": "q20060002_00_1109",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3500838411,
+       "hash_b": 270108186,
+       "name": "q20060002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Grieving Underling",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "From <NAME AREA>,\r\nThere are reports of someone who is begging for help",
+      "さっき森でよ\r\n見るからに頼りなさそうなあんちゃんが\r\n声を掛けてきたんだが――\r\nま、関わらないほうが良さそうだ\r\nどう見たって、そいつ\r\nツキのない面していたからな",
+      "Search for the items within the Greenleaf Terrace (3 left)",
+      "Search for the items within the Greenleaf Terrace (2 left)",
+      "Search for the items within the Greenleaf Terrace (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

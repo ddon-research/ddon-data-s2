@@ -1,0 +1,265 @@
+{
+ "class": "rSoundSequenceSe",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "sound_sequence_se": {
+    "V15": {
+     "minor_version": 1,
+     "objects": [
+      {
+       "dti": 656214270,
+       "init": false,
+       "properties": [
+        {
+         "attr": 128,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 128,
+         "name": "SE Resource",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mPauseStatus",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mSeqSe",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1589050958,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "RequestNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "Command",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 2056897599,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "mCommand",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mValue1",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mValue2",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rSoundSequenceSe",
+      "SE Resource": {
+       "$custom": [
+        [
+         "rSoundRequest",
+         "sound\\se\\st\\st0121\\bg_st0121"
+        ]
+       ]
+      },
+      "mPauseStatus": 0,
+      "mQuality": 2,
+      "mSeqSe": {
+       "$class": "MtArray",
+       "mAutoDelete": true,
+       "mpArray": [
+        {
+         "$class": "rSoundSequenceSe::SequenceSe",
+         "Command": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rSoundSequenceSe::SequenceSe::Command",
+            "mCommand": 6,
+            "mValue1": -1.0,
+            "mValue2": 0.0
+           },
+           {
+            "$class": "rSoundSequenceSe::SequenceSe::Command",
+            "mCommand": 1,
+            "mValue1": 3150.0,
+            "mValue2": 20000.0
+           },
+           {
+            "$class": "rSoundSequenceSe::SequenceSe::Command",
+            "mCommand": 7,
+            "mValue1": 0.0,
+            "mValue2": 0.0
+           }
+          ]
+         },
+         "RequestNo": 114
+        },
+        {
+         "$class": "rSoundSequenceSe::SequenceSe",
+         "Command": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rSoundSequenceSe::SequenceSe::Command",
+            "mCommand": 6,
+            "mValue1": -1.0,
+            "mValue2": 0.0
+           },
+           {
+            "$class": "rSoundSequenceSe::SequenceSe::Command",
+            "mCommand": 2,
+            "mValue1": 4000.0,
+            "mValue2": 9000.0
+           },
+           {
+            "$class": "rSoundSequenceSe::SequenceSe::Command",
+            "mCommand": 7,
+            "mValue1": 0.0,
+            "mValue2": 0.0
+           }
+          ]
+         },
+         "RequestNo": 30
+        },
+        {
+         "$class": "rSoundSequenceSe::SequenceSe",
+         "Command": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": []
+         },
+         "RequestNo": 207
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

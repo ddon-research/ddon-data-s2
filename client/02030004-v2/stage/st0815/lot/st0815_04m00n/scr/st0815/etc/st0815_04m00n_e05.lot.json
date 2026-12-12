@@ -1,0 +1,257 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 1,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-143.59583, 0.684052, -29348.137],
+          "angle": [-0.0, -1.157404, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 1,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [311.26794, 0.684052, -29197.348],
+          "angle": [-0.0, -1.157404, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 1,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-508.32166, 2.898956, -28514.166],
+          "angle": [-0.0, -1.542566, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 1,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-309.50183, 0.684021, -28987.367],
+          "angle": [-0.0, -1.112632, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 200,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-907.44946, 9.058899, -28220.748],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 200,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-1318.0049, -0.122955, -28238.504],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 6,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 201,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-343.1703, 30.518066, -28532.156],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 7,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 201,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-1143.7242, -0.047668, -28011.637],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 8,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 201,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-197.9718, 0.68399, -29079.732],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 9,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 200,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-713.3148, 6.772568, -28551.27],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 10,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 201,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-918.64996, 6.282425, -28578.24],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 11,
+       "info": {
+        "Enemy": {
+         "group": 5,
+         "preset_kind": 201,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [-517.7937, 0.899261, -29058.436],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

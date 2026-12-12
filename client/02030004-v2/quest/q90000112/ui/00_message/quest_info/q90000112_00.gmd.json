@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bb8e202b7f52dd3dfc50c03a583ef81d7856b672ad8d93046bc9ee19b26af21e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1542844116,
+       "hash_b": 3855915042,
+       "name": "q90000112_00_37",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1542844116,
+       "hash_b": 3855915042,
+       "name": "q90000112_00_37",
+       "link": 9
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 989404034,
+       "hash_b": 976806365,
+       "name": "q90000112_00_1301",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1232508762,
+       "hash_b": 3261354780,
+       "name": "q90000112_00_1302",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3508736301,
+       "hash_b": 2511323811,
+       "name": "q90000112_00_1303",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2926153450,
+       "hash_b": 3920376031,
+       "name": "q90000112_00_1304",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 909904029,
+       "hash_b": 3194462560,
+       "name": "q90000112_00_1305",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1169392709,
+       "hash_b": 1178276769,
+       "name": "q90000112_00_1306",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2179240553,
+       "hash_b": 1003729535,
+       "name": "q90000112_00_1464",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1542844116,
+       "hash_b": 3855915042,
+       "name": "q90000112_00_37",
+       "link": 10
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1542844116,
+       "hash_b": 3855915042,
+       "name": "q90000112_00_37",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Battle for Gritten Fort: Close Battle",
+      "多少難易度が上がり手ごたえの増した大規模戦闘だ\r\n敵兵にも強い個体が増えてきている\r\nだが日ごろの経験を生かして望めば怖くないはず\r\n基本を忘れず周囲に気を配れ\r\n仲間の動きを見極めてこその連係だ",
+      "Escort Lise and defeat the enemy at the target locations",
+      "Aim to aquire 2000pt or more",
+      "急襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "急襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "大隊長を撃破し、防衛を完遂せよ",
+      "Battle for Gritten Fort: Close Battle (Result Reward)",
+      "難易度が増した大規模戦闘に挑め\r\n日々の経験を生かせば、強敵も畏れることはない\r\n仲間との連携に注力せよ"
+     ]
+    }
+   }
+  }
+ }
+}

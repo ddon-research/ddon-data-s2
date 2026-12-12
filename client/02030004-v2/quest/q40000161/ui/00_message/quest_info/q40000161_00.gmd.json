@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0af9a94d3f66e6cddd0cd10bb5d20fc275be205f3f82786e0e8ed99244c05d22"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4118696109,
+       "hash_b": 3235064522,
+       "name": "q40000161_00_161",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4118696109,
+       "hash_b": 3235064522,
+       "name": "q40000161_00_161",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Threat Surrounding Drawan",
+      "オークの砦に近いこの地は危険が多くて――はぁあ\r\n最近気になっているのは<LQEM>なんだ\r\n貴重な家畜や民家への被害もあったし――\r\n逗留中の戦士さん、頼むよ。<LQVA>体退治して助けてくれないかな？"
+     ]
+    }
+   }
+  }
+ }
+}

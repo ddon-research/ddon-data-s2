@@ -1,0 +1,262 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 20016,
+       "npc_id": 4509,
+       "npc_id_name": "Musel",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 527219,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 540370,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 559843,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20017,
+       "npc_id": 4509,
+       "npc_id_name": "Musel",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 527220,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 559844,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20018,
+       "npc_id": 4509,
+       "npc_id_name": "Musel",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 527221,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 540371,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 540372,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 559845,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 559846,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20019,
+       "npc_id": 4509,
+       "npc_id_name": "Musel",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 527222,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 559847,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20020,
+       "npc_id": 4509,
+       "npc_id_name": "Musel",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 527223,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 559848,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20098,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 529074,
+         "gmd_index": 14,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 20099,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 529075,
+         "gmd_index": 15,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "class": "rSoundBank",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "sound_bank": {
+    "V4": {
+     "programs": [
+      {
+       "program_number": 0,
+       "monophonic": false,
+       "element_num": 0,
+       "historical_random": false,
+       "padding": 0,
+       "first_element": 0,
+       "random_amount": 0,
+       "output_bus": 0
+      }
+     ],
+     "elements": [],
+     "buses": [
+      {
+       "level": 1.0,
+       "bus_no": 0,
+       "padding": 205,
+       "pitch": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

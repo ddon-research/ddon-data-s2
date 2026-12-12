@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ザンドラは神殿により封じられた禁忌の地\r\nそれゆえ、一般に知られぬ魔物や事案は多い",
+      "錬金の術により生まれし魔物は\r\nこの辺りに多数残存するはず\r\n油断なきよう",
+      "３００年前、白竜により切り離されたはこの地の北端\r\n旧王都たる《亡都メルゴダ》\r\n今はその周辺、護政区のみが残っている",
+      "ザンドラ禁域に関する情報や旅の準備は、祠にて\r\n他に出会える滞在者は、おそらく僅か",
+      "岐路が多いうえ地形も複雑\r\n目的地へ向かう際は、今一度地図の確認を"
+     ]
+    }
+   }
+  }
+ }
+}

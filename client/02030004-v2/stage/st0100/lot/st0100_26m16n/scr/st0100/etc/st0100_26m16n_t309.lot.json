@@ -1,0 +1,143 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-132272.02, 12512.42, -239710.83],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 150.0,
+         "object_id": 0,
+         "group": 309
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-133661.14, 12385.566, -239162.25],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 150.0,
+         "object_id": 0,
+         "group": 309
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-130216.68, 12514.084, -237769.14],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 300.0,
+         "object_id": 0,
+         "group": 309
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-134478.44, 12509.367, -238422.53],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 150.0,
+         "object_id": 0,
+         "group": 309
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-132300.92, 12384.772, -239114.45],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 150.0,
+         "object_id": 0,
+         "group": 309
+        }
+       }
+      },
+      {
+       "id": 6,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-130599.36, 12372.985, -238774.61],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 309
+        }
+       }
+      },
+      {
+       "id": 7,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-131297.08, 12383.499, -238967.5],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 309
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "class": "rGUIMapSetting",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_map_setting": {
+    "V6": {
+     "center": [512.0, 512.0],
+     "floor_base_id": 0,
+     "floor_base_size_id": 0,
+     "texture_num_x": 2,
+     "texture_num_y": 2,
+     "rect": [0, 0, 0, 0],
+     "foundation_scale": 0.0,
+     "offset_pos_x": 0.0,
+     "offset_pos_y": 0.0,
+     "use_id_tex": false,
+     "data": [
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [0.946832, 0.0, -0.321728, 0.0, 0.0, 1.0, 0.0, 0.0, 0.321728, 0.0, 0.946832, 0.0, -999.0494, 991.74194, -378.93512, 1.0, 2630.189, 404.5948, 2816.9634, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 2",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [0.946832, 0.0, -0.321728, 0.0, 0.0, 1.0, 0.0, 0.0, 0.321728, 0.0, 0.946832, 0.0, -180.0276, 1930.261, 21.34745, 1.0, 1705.1704, 629.4768, 1182.5515, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 2
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [0.946832, 0.0, -0.321728, 0.0, 0.0, 1.0, 0.0, 0.0, 0.321728, 0.0, 0.946832, 0.0, -999.0494, -113.85498, -378.93512, 1.0, 2630.189, 712.14307, 2816.9634, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

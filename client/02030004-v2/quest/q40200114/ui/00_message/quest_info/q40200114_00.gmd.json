@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "48f115d9f69caf74211516473629ec4c3c187d2b1884a5bc35b7384d112641c2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1789327389,
+       "hash_b": 955513530,
+       "name": "q40200114_00_452",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1789327389,
+       "hash_b": 955513530,
+       "name": "q40200114_00_452",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "明日のミルクの素",
+      "<LQIM>を持っている人はいません？\r\nあれを牛たちの餌に混ぜると\r\nなぜだか乳の出がよくなるんですよ\r\n<LQVA>個もあれば十分なんだけど――"
+     ]
+    }
+   }
+  }
+ }
+}

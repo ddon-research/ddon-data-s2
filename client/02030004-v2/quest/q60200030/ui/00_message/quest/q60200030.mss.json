@@ -1,0 +1,251 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 23481,
+       "npc_id": 4951,
+       "npc_id_name": "Elliot",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 582079,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 582080,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 585417,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 23487,
+       "npc_id": 4951,
+       "npc_id_name": "Elliot",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 582085,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 23493,
+       "npc_id": 4950,
+       "npc_id_name": "Gurdolin",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 582096,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 23488,
+       "npc_id": 4950,
+       "npc_id_name": "Gurdolin",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 582086,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 582087,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 582088,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 582463,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 23489,
+       "npc_id": 4950,
+       "npc_id_name": "Gurdolin",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 582089,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 582090,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 23490,
+       "npc_id": 4951,
+       "npc_id_name": "Elliot",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 582091,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 582092,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 23491,
+       "npc_id": 4950,
+       "npc_id_name": "Gurdolin",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 582093,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 582094,
+         "gmd_index": 14,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

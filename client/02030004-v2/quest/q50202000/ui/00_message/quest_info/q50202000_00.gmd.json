@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f27ae029d192651383b52104738d04dfb4ee65826984b2c6c6f9400ba78331d3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4255380560,
+       "hash_b": 2374136802,
+       "name": "q50202000_00_49",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4255380560,
+       "hash_b": 2374136802,
+       "name": "q50202000_00_49",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1200865758,
+       "hash_b": 150700960,
+       "name": "q50202000_00_2071",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3832885029,
+       "hash_b": 1790434842,
+       "name": "q50202000_00_2115",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1172853478,
+       "hash_b": 4134368961,
+       "name": "q50202000_00_2133",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Phantasmic Great Dragon",
+      "竜の翼たる歴戦の覚者たちよ\r\n淀みの地に再び竜力が満ちた\r\n白き化身を打ち払い、己が力を示せ",
+      "制限時間内に竜力の化身を討伐する",
+      "現れた敵の妨害を排除する",
+      "強力な戦徒を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

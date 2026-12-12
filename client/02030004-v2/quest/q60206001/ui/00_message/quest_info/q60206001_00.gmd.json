@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fd476714225f02f0c872946a831de4470f3c7a949bb63443310c86d7ed3b95cb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4150303605,
+       "hash_b": 2253134223,
+       "name": "q60206001_00_123",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4150303605,
+       "hash_b": 2253134223,
+       "name": "q60206001_00_123",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2460897230,
+       "hash_b": 1798320563,
+       "name": "q60206001_00_1900",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 184273337,
+       "hash_b": 1023123468,
+       "name": "q60206001_00_1901",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2037663073,
+       "hash_b": 3299283661,
+       "name": "q60206001_00_1902",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mysree Grove Trial: The End of Oblivion",
+      "ミスリウ森林深部の問題解決のため\r\n霧幻のテラスを調査し\r\nミストドレイクを討伐する",
+      "霧幻のテラスのミストドレイクを発見する",
+      "ミストドレイクを討伐する",
+      "Report to Christine in the shrine"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さま、周りは足場が無くなってます\r\n落っこちちゃったら大変ですよ！\r\n気を付けてくださいね",
+      "あ、見てください\r\n葉っぱが天井の代わりになってます！",
+      "上にのぼっていく黒いもの、何なんでしょうね？\r\n煤でもないみたいです"
+     ]
+    }
+   }
+  }
+ }
+}

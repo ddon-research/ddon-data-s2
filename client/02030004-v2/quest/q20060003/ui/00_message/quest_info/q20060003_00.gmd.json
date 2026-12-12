@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8fbee4d0ec9d2b2107fec0386057a8b23e6bfe57b5a577e8906f9d4f91c60c66"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1310200153,
+       "hash_b": 1955149779,
+       "name": "q20060003_00_256",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1310200153,
+       "hash_b": 1955149779,
+       "name": "q20060003_00_256",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1310200153,
+       "hash_b": 1955149779,
+       "name": "q20060003_00_256",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1310200153,
+       "hash_b": 1955149779,
+       "name": "q20060003_00_256",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3486771239,
+       "hash_b": 4024993332,
+       "name": "q20060003_00_1023",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 912901833,
+       "hash_b": 2813672678,
+       "name": "q20060003_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2636508082,
+       "hash_b": 4073877988,
+       "name": "q20060003_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Thugs of the Forest",
+      "イヴァンの願いを聞き入れ\r\n対象の敵を討伐する",
+      "血痕や野生動物の死骸が急増しているという\r\n<NAME AREA>の調査が必要そうだ",
+      "もともと口数の少ない男なんだが\r\nイヴァンの奴、かなり怒ってたな\r\nあいつの愛する森や動物が\r\nよそから来た魔物に傷つけられちゃあ当然か\r\nなんとか追い払えるといいんだがな",
+      "Defeat the enemies near the hunting lodge",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

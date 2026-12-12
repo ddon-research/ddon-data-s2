@@ -1,0 +1,89 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-130905.51, 4616.3457, -110998.71],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 15
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-133465.98, 4857.4097, -113432.72],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 15
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-132140.81, 4838.1543, -112630.21],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 15
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-133833.45, 4845.253, -114503.53],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 150.0,
+         "object_id": 0,
+         "group": 15
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

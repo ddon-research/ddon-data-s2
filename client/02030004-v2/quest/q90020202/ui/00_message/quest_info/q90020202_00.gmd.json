@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8d679f13787edcee19e596f2e7bdcc17efcb9bcc7d7ff6ace1c0aac3b2e1abe0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2944929547,
+       "hash_b": 1611164637,
+       "name": "q90020202_00_86",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2944929547,
+       "hash_b": 1611164637,
+       "name": "q90020202_00_86",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2944929547,
+       "hash_b": 1611164637,
+       "name": "q90020202_00_86",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2944929547,
+       "hash_b": 1611164637,
+       "name": "q90020202_00_86",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Bloodbane Isle's Feast of Madness",
+      "",
+      "",
+      "今回もなんとかズールを退けることができた\r\n現在、覚者一人一人の戦果を確認している\r\nヤツがまた復活したときは協力を頼みたい"
+     ]
+    }
+   }
+  }
+ }
+}

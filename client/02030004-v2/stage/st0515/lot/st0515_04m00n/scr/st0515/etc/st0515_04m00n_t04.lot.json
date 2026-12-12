@@ -1,0 +1,107 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-404.10583, 15.428711, -32788.203],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 4
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [233.74243, 29.893555, -31902.84],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 4
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [752.316, 4.020508, -31087.156],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 4
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [-1131.2506, 69.52832, -32863.44],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 4
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "GeneralPoint": {
+         "coord": {
+          "name": "cGeneralPointLifeArea",
+          "unit_id": 2026240920,
+          "position": [280.00696, 62.831055, -31384.904],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         },
+         "radius": 200.0,
+         "object_id": 0,
+         "group": 4
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

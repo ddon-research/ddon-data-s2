@@ -1,0 +1,161 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\id\\id_gacya\\wave\\id_gacya_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_gacya\\wave\\id_gacya_a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_gacya\\wave\\id_gacya_b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_gacya\\wave\\id_gacya_c",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_gacya\\id_gacya",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_gacya\\id_gacya",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_rank01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_effect00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_rtt_effect",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_effect02_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_rank00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_rank02_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_effect01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_rank03_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_hud\\levelup00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_rank04_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_quest\\quest_paper_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_effect_bg_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_gacha\\gacha_announce",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm09_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm09_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\rtt\\ui\\e_ui003_00",
+   "type_id": 661514423,
+   "quality": 2
+  },
+  {
+   "path": "effect\\rtt\\ui\\e_ui003_01",
+   "type_id": 661514423,
+   "quality": 2
+  },
+  {
+   "path": "effect\\rtt\\ui\\e_ui003_02",
+   "type_id": 661514423,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm04_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm04_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\rtt\\ui\\e_ui003_03",
+   "type_id": 661514423,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\ui\\p_ui005",
+   "type_id": 303635361,
+   "quality": 2
+  }
+ ]
+}

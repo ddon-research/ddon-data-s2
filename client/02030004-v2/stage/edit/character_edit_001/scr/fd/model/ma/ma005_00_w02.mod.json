@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 194,
+     "polygon_num": 274,
+     "texture_num": 0,
+     "bounding_sphere": [-67337.11, 4657.5454, 53297.145, 5338.8237],
+     "bounding_box": [-70397.91, 337.02994, 50724.445, 0.0, -64276.312, 8978.061, 55869.844, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-67337.11, 4657.5454, 53297.145, 5886.7744]
+      }
+     ],
+     "materials": [
+      "SCR030_fall__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 194,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 28,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 1236594729,
+       "index_ofs": 0,
+       "index_num": 822,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 193,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-67337.11, 4657.5454, 53297.145, 5338.8237],
+         "aabb": [-70397.91, 337.02994, 50724.445, 0.0, -64276.312, 8978.061, 55869.844, 0.0],
+         "obb": [0.26897168, 0.9252182, 0.2676295, 0.0, -0.71782106, 0.00729852, 0.69618934, 0.0, 0.6421737, -0.37936532, 0.66610426, 0.0, -67831.89, 4761.894, 53091.29, 1.0, 5076.779, 2254.6562, 1283.4238, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:5432-bytes:sha256-of-text:9875aa747c61c9eb",
+     "indices": "omitted:base64:1644-bytes:sha256-of-text:7438a88b7d921ee8"
+    }
+   }
+  }
+ }
+}

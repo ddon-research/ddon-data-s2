@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "28771f8f4f8a2f7e8531d2de6202d0a0bb2eef331debc4004b937dcaa93dda82"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1821239685,
+       "hash_b": 3227190559,
+       "name": "q20055000_00_127",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1821239685,
+       "hash_b": 3227190559,
+       "name": "q20055000_00_127",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1821239685,
+       "hash_b": 3227190559,
+       "name": "q20055000_00_127",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1821239685,
+       "hash_b": 3227190559,
+       "name": "q20055000_00_127",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2052898051,
+       "hash_b": 2896680395,
+       "name": "q20055000_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Scaled Soldiers",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\n南方の親類を訪ねて旅をしているものだが、昨夜は\r\n金がなく道端の廃屋で素泊まりしていたんだ\r\nあれは夜明け前の一番暗い時刻だったと思うが\r\nねばりつくような何者かの気配に、背筋がぞっとして\r\n跳ね起きたんだ――何がいたんだろう",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

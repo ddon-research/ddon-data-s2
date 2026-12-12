@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "aade2ff8b0bd2bb96150a2bb01eb952347e8185b79c9e9f803873848f89dd3eb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4227789625,
+       "hash_b": 2899036846,
+       "name": "q21015016_00_631",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4227789625,
+       "hash_b": 2899036846,
+       "name": "q21015016_00_631",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4227789625,
+       "hash_b": 2899036846,
+       "name": "q21015016_00_631",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4227789625,
+       "hash_b": 2899036846,
+       "name": "q21015016_00_631",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1447456816,
+       "hash_b": 1221099853,
+       "name": "q21015016_00_1254",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3457414727,
+       "hash_b": 520294642,
+       "name": "q21015016_00_1255",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3181148831,
+       "hash_b": 3881804339,
+       "name": "q21015016_00_1256",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 633994472,
+       "hash_b": 2962502540,
+       "name": "q21015016_00_1257",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "水路を焦がす稲妻",
+      "【偶発討伐クエスト】\r\n出現した危険な魔物を追い詰め\r\n討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "最近この辺りで、姿を隠して人に忍び寄り\r\n襲いかかるっていう魔物が増えているの\r\nいつの間にそんな知恵をつけたのかしらね？\r\nしかも、遭遇する場所も魔物の種類も\r\nいつも違うっていうんだから恐ろしいわ",
+      "出現した魔物を討伐する",
+      "逃亡した魔物が残した痕跡を調べる",
+      "魔物の行方を追う",
+      "危険な魔物を追い詰め、止めを刺す"
+     ]
+    }
+   }
+  }
+ }
+}

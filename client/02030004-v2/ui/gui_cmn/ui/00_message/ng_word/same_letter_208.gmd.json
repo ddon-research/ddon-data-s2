@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6c24525b7991fcc32a1cd18d11e7ec9c188e4e8f4f977f008bbaea3e33ac6af2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 407938078,
+       "hash_b": 1596247071,
+       "name": "SAME_LETTER_208_353",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1735431982,
+       "hash_b": 315280177,
+       "name": "SAME_LETTER_208_354",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1964023038,
+       "hash_b": 1310968648,
+       "name": "SAME_LETTER_208_355",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1135640718,
+       "hash_b": 2870528963,
+       "name": "SAME_LETTER_208_356",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1372621662,
+       "hash_b": 4159818682,
+       "name": "SAME_LETTER_208_357",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3186681582,
+       "hash_b": 818202015,
+       "name": "SAME_LETTER_208_358",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2945510718,
+       "hash_b": 1814939110,
+       "name": "SAME_LETTER_208_359",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2126735694,
+       "hash_b": 3230707004,
+       "name": "SAME_LETTER_208_360",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1822646942,
+       "hash_b": 2625219909,
+       "name": "SAME_LETTER_208_361",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1510178542,
+       "hash_b": 2034413006,
+       "name": "SAME_LETTER_208_362",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1214477630,
+       "hash_b": 632008119,
+       "name": "SAME_LETTER_208_363",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "E",
+      "e",
+      "∈",
+      "Ｅ",
+      "ｅ",
+      "Ε",
+      "ε",
+      "Е",
+      "Ё",
+      "е",
+      "ё"
+     ]
+    }
+   }
+  }
+ }
+}

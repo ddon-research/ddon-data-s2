@@ -1,0 +1,1178 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 15657,
+       "npc_id": 4,
+       "npc_id_name": "Joseph",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377609,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 434741,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17204,
+       "npc_id": 3,
+       "npc_id_name": "Klaus",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434744,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 434745,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17205,
+       "npc_id": 13,
+       "npc_id_name": "Lise",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434746,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15658,
+       "npc_id": 20,
+       "npc_id_name": "Cecily",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377610,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377614,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377615,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377616,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15659,
+       "npc_id": 20,
+       "npc_id_name": "Cecily",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377611,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377617,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15660,
+       "npc_id": 13,
+       "npc_id_name": "Lise",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377612,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15661,
+       "npc_id": 21,
+       "npc_id_name": "Elliot",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377613,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377618,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17213,
+       "npc_id": 2500,
+       "npc_id_name": "Pisal",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434920,
+         "gmd_index": 14,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17214,
+       "npc_id": 501,
+       "npc_id_name": "Gurdolin",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434921,
+         "gmd_index": 15,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17215,
+       "npc_id": 4760,
+       "npc_id_name": "Blair",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434922,
+         "gmd_index": 16,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17216,
+       "npc_id": 4761,
+       "npc_id_name": "Gavan",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434923,
+         "gmd_index": 17,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17217,
+       "npc_id": 4762,
+       "npc_id_name": "Cana",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434924,
+         "gmd_index": 18,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15673,
+       "npc_id": 20,
+       "npc_id_name": "Cecily",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377630,
+         "gmd_index": 19,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377636,
+         "gmd_index": 20,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 434925,
+         "gmd_index": 21,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15674,
+       "npc_id": 501,
+       "npc_id_name": "Gurdolin",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377631,
+         "gmd_index": 22,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17218,
+       "npc_id": 2500,
+       "npc_id_name": "Pisal",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434926,
+         "gmd_index": 23,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17219,
+       "npc_id": 4760,
+       "npc_id_name": "Blair",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434927,
+         "gmd_index": 24,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17220,
+       "npc_id": 4761,
+       "npc_id_name": "Gavan",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434928,
+         "gmd_index": 25,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17221,
+       "npc_id": 4762,
+       "npc_id_name": "Cana",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434929,
+         "gmd_index": 26,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17222,
+       "npc_id": 13,
+       "npc_id_name": "Lise",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434930,
+         "gmd_index": 27,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17223,
+       "npc_id": 21,
+       "npc_id_name": "Elliot",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434931,
+         "gmd_index": 28,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 489778,
+         "gmd_index": 29,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 18523,
+       "npc_id": 2501,
+       "npc_id_name": "Razanail",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 489787,
+         "gmd_index": 30,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 489788,
+         "gmd_index": 31,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 489789,
+         "gmd_index": 32,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 539844,
+         "gmd_index": 33,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 539845,
+         "gmd_index": 34,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 539846,
+         "gmd_index": 35,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 539847,
+         "gmd_index": 36,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 544353,
+         "gmd_index": 37,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 18524,
+       "npc_id": 20,
+       "npc_id_name": "Cecily",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 489790,
+         "gmd_index": 38,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 16160,
+       "npc_id": 4510,
+       "npc_id_name": "Adelnodaha",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 387156,
+         "gmd_index": 39,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 524796,
+         "gmd_index": 40,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 524797,
+         "gmd_index": 41,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 524798,
+         "gmd_index": 42,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17224,
+       "npc_id": 4510,
+       "npc_id_name": "Adelnodaha",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434934,
+         "gmd_index": 43,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 434935,
+         "gmd_index": 44,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15675,
+       "npc_id": 2500,
+       "npc_id_name": "Pisal",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377632,
+         "gmd_index": 45,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377637,
+         "gmd_index": 46,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377638,
+         "gmd_index": 47,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377639,
+         "gmd_index": 48,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377640,
+         "gmd_index": 49,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377641,
+         "gmd_index": 50,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377642,
+         "gmd_index": 51,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17233,
+       "npc_id": 2500,
+       "npc_id_name": "Pisal",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435046,
+         "gmd_index": 52,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 18525,
+       "npc_id": 2501,
+       "npc_id_name": "Razanail",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 489791,
+         "gmd_index": 53,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 539848,
+         "gmd_index": 54,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 539849,
+         "gmd_index": 55,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17234,
+       "npc_id": 4760,
+       "npc_id_name": "Blair",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435047,
+         "gmd_index": 56,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17235,
+       "npc_id": 4761,
+       "npc_id_name": "Gavan",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435048,
+         "gmd_index": 57,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17236,
+       "npc_id": 4762,
+       "npc_id_name": "Cana",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435049,
+         "gmd_index": 58,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15676,
+       "npc_id": 501,
+       "npc_id_name": "Gurdolin",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377633,
+         "gmd_index": 59,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15677,
+       "npc_id": 20,
+       "npc_id_name": "Cecily",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377634,
+         "gmd_index": 60,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377643,
+         "gmd_index": 61,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17237,
+       "npc_id": 20,
+       "npc_id_name": "Cecily",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435050,
+         "gmd_index": 62,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 435051,
+         "gmd_index": 63,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17238,
+       "npc_id": 13,
+       "npc_id_name": "Lise",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435052,
+         "gmd_index": 64,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17239,
+       "npc_id": 21,
+       "npc_id_name": "Elliot",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435053,
+         "gmd_index": 65,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17240,
+       "npc_id": 3,
+       "npc_id_name": "Klaus",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435054,
+         "gmd_index": 66,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 435055,
+         "gmd_index": 67,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 15678,
+       "npc_id": 4,
+       "npc_id_name": "Joseph",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 377635,
+         "gmd_index": 68,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377644,
+         "gmd_index": 69,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 524801,
+         "gmd_index": 70,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 377645,
+         "gmd_index": 71,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

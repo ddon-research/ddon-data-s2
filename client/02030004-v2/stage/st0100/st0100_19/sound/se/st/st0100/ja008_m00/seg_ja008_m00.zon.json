@@ -1,0 +1,520 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 2,
+     "category_attribute": 88063,
+     "category_dti_id": 1535924017,
+     "category_name": "SoundGenerator",
+     "contents_list_num": 2,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1535924017,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "StopDist",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1088851038,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 128,
+          "name": "SequenceSe",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 7,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundGenerator::cBaseContents",
+            "Native": true,
+            "StopDist": 4999.0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundGenerator::cSeqSeContents",
+            "Native": true,
+            "SequenceSe": {
+             "$custom": [
+              [
+               "rSoundSequenceSe",
+               "sound\\se\\st\\st0100\\ja008_m00\\seq\\ja008_m00_heavywind"
+              ]
+             ]
+            },
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundGenerator::cBaseContents",
+            "Native": true,
+            "StopDist": 8999.0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundGenerator::cSeqSeContents",
+            "Native": true,
+            "SequenceSe": {
+             "$custom": [
+              [
+               "rSoundSequenceSe",
+               "sound\\se\\st\\st0100\\ja008_m00\\seq\\ja008_m00_hawk_owl"
+              ]
+             ]
+            },
+            "Use": true
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [],
+     "grid": {
+      "grid": {
+       "bounding_aabb": [-20586.6796875, 70.27734375, -148142.0625, 0.0, 22496.171875, 36290.37109375, -98396.2890625, 0.0],
+       "cell_mode": 0,
+       "cells": {
+        "static": {
+         "infos": [
+          {
+           "leaf_num": 1,
+           "leaf_start": 0,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 8,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 16,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 24,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 32,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 1,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 9,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 17,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 25,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 32,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 3,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 11,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 19,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 27,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 33,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 5,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 13,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 21,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 29,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 34,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 15,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 23,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 31,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 35,
+           "padding": 0
+          }
+         ],
+         "params": [1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0]
+        }
+       },
+       "grid_num_x": 5,
+       "grid_num_z": 5
+      },
+      "regist_infos": [
+       {
+        "max": [22496.171875, 34873.66796875, -98396.2890625],
+        "min": [-12307.2197265625, 70.27734375, -133199.6875],
+        "param": 0
+       },
+       {
+        "max": [9996.4853515625, 36290.37109375, -117558.90625],
+        "min": [-20586.6796875, 5707.20703125, -148142.0625],
+        "param": 1
+       }
+      ]
+     },
+     "groups": [
+      {
+       "global_layout_indices": [],
+       "group_id": -1,
+       "index": 0,
+       "layout_indices": [0, 1]
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 7,
+       "contents_pool_id": 0,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 2044094030,
+          "init": false,
+          "properties": [
+           {
+            "attr": 32,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundGeneratorLayoutInfo",
+         "mContentsIndex": [0, -1, -1, 1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "sphere": {
+          "sphere": [5094.4755859375, 17471.97265625, -115797.984375, 17400.6953125]
+         }
+        }
+       },
+       "unique_id": 97
+      },
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 1,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 2044094030,
+          "init": false,
+          "properties": [
+           {
+            "attr": 32,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundGeneratorLayoutInfo",
+         "mContentsIndex": [0, -1, -1, 1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 1,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "sphere": {
+          "sphere": [-5295.0966796875, 20998.7890625, -132850.484375, 15290.58203125]
+         }
+        }
+       },
+       "unique_id": 0
+      }
+     ],
+     "unique_ids": [1, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 4294967295, 0]
+    }
+   }
+  }
+ }
+}

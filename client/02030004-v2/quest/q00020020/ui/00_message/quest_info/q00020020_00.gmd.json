@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "424e38715dcdef9ebf25c6d2d01ccc39aa14a4077f972b0aa7b8e28651552b40"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2728749231,
+       "hash_b": 1848829912,
+       "name": "q00020020_00_37",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2728749231,
+       "hash_b": 1848829912,
+       "name": "q00020020_00_37",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2025756879,
+       "hash_b": 1864801069,
+       "name": "q00020020_00_1660",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1897590252,
+       "hash_b": 129573693,
+       "name": "q00020020_00_1659",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3914296219,
+       "hash_b": 1349694082,
+       "name": "q00020020_00_1658",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2408567394,
+       "hash_b": 4290693061,
+       "name": "q00020020_00_1657",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 400184341,
+       "hash_b": 2826262138,
+       "name": "q00020020_00_1656",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1683347661,
+       "hash_b": 1344922811,
+       "name": "q00020020_00_1655",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4227882682,
+       "hash_b": 132281604,
+       "name": "q00020020_00_1654",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2202714493,
+       "hash_b": 2078377848,
+       "name": "q00020020_00_1653",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Girl Who Lost Her Memories",
+      "Go and visit the girl you found washed up on the beach",
+      "Go to Mayleaf's home in the White Dragon Temple",
+      "Go to the village of Rotes, where Cecily was found",
+      "Search the coast for Zuhl",
+      "Defeat Zuhl",
+      "Return to Elliot in the village of Rotes",
+      "Return to the Audience Chamber",
+      "Speak to Joseph",
+      "Speak to Klaus"
+     ]
+    }
+   }
+  }
+ }
+}

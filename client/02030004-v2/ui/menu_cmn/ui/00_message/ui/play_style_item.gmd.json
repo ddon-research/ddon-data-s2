@@ -1,0 +1,532 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6603e114af5adbb95a6cdf90a0173fdc6edb8c45187dc1cd4814bec3cba056ac"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2367995759,
+       "hash_b": 424380490,
+       "name": "PLAY_PURPOSE_MAIN_001",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 760562581,
+       "hash_b": 1879994301,
+       "name": "PLAY_PURPOSE_MAIN_002",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1299847107,
+       "hash_b": 1462947088,
+       "name": "PLAY_PURPOSE_MAIN_003",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3066543136,
+       "hash_b": 2726666323,
+       "name": "PLAY_PURPOSE_MAIN_004",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3605588086,
+       "hash_b": 2243494654,
+       "name": "PLAY_PURPOSE_MAIN_005",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1989743756,
+       "hash_b": 3975996681,
+       "name": "PLAY_PURPOSE_MAIN_006",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 381042906,
+       "hash_b": 3418376100,
+       "name": "PLAY_PURPOSE_MAIN_007",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1519600907,
+       "hash_b": 3705878990,
+       "name": "PLAY_PURPOSE_MAIN_008",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 985403741,
+       "hash_b": 4225735523,
+       "name": "PLAY_PURPOSE_MAIN_009",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1868771500,
+       "hash_b": 2520238352,
+       "name": "PLAY_PURPOSE_MAIN_010",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 256664826,
+       "hash_b": 2970315709,
+       "name": "PLAY_PURPOSE_MAIN_011",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3073761544,
+       "hash_b": 2391308332,
+       "name": "PLAY_PURPOSE_AREA_001",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 390340082,
+       "hash_b": 3889012699,
+       "name": "PLAY_PURPOSE_AREA_002",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2003519908,
+       "hash_b": 3237035382,
+       "name": "PLAY_PURPOSE_AREA_003",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2362892871,
+       "hash_b": 893800501,
+       "name": "PLAY_PURPOSE_AREA_004",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3975788049,
+       "hash_b": 310047384,
+       "name": "PLAY_PURPOSE_AREA_005",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1284000491,
+       "hash_b": 2067731823,
+       "name": "PLAY_PURPOSE_AREA_006",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 749149885,
+       "hash_b": 1543747522,
+       "name": "PLAY_PURPOSE_AREA_007",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1619139436,
+       "hash_b": 1260439976,
+       "name": "PLAY_PURPOSE_AREA_008",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 11358010,
+       "hash_b": 1813801733,
+       "name": "PLAY_PURPOSE_AREA_009",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1433562827,
+       "hash_b": 32782710,
+       "name": "PLAY_PURPOSE_AREA_010",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 895302301,
+       "hash_b": 650681307,
+       "name": "PLAY_PURPOSE_AREA_011",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2502739559,
+       "hash_b": 1334672428,
+       "name": "PLAY_PURPOSE_AREA_012",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3828304585,
+       "hash_b": 201023276,
+       "name": "PLAY_STYLE_001",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1817932042,
+       "hash_b": 646385539,
+       "name": "PLAY_STYLE_002",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2728893044,
+       "hash_b": 2340175321,
+       "name": "PLAY_STYLE_003",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2814509261,
+       "hash_b": 2088742621,
+       "name": "PLAY_STYLE_004",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1765731251,
+       "hash_b": 3515128967,
+       "name": "PLAY_STYLE_005",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3779776624,
+       "hash_b": 4244163624,
+       "name": "PLAY_STYLE_006",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 800471822,
+       "hash_b": 1359216242,
+       "name": "PLAY_STYLE_007",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 3951158530,
+       "hash_b": 3381587041,
+       "name": "PLAY_STYLE_008",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 628952700,
+       "hash_b": 1685446203,
+       "name": "PLAY_STYLE_009",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2644509031,
+       "hash_b": 756231854,
+       "name": "PLAY_STYLE_010",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1398598169,
+       "hash_b": 2162695412,
+       "name": "PLAY_STYLE_011",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3676885466,
+       "hash_b": 2912177243,
+       "name": "PLAY_STYLE_012",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 366230180,
+       "hash_b": 7306753,
+       "name": "PLAY_STYLE_013",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 280076317,
+       "hash_b": 4151110917,
+       "name": "PLAY_STYLE_014",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3729607523,
+       "hash_b": 1519902559,
+       "name": "PLAY_STYLE_015",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1446604960,
+       "hash_b": 2011926512,
+       "name": "PLAY_STYLE_016",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2563087326,
+       "hash_b": 3658530218,
+       "name": "PLAY_STYLE_017",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 1559381458,
+       "hash_b": 1117630393,
+       "name": "PLAY_STYLE_018",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 2450435756,
+       "hash_b": 4016479715,
+       "name": "PLAY_STYLE_019",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2672158294,
+       "hash_b": 1800924295,
+       "name": "PLAY_STYLE_020",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1371082024,
+       "hash_b": 3333218013,
+       "name": "PLAY_STYLE_021",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3654104811,
+       "hash_b": 3956313714,
+       "name": "PLAY_STYLE_022",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 389143957,
+       "hash_b": 1177271336,
+       "name": "PLAY_STYLE_023",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 307513132,
+       "hash_b": 2972200748,
+       "name": "PLAY_STYLE_024",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3702041682,
+       "hash_b": 483597686,
+       "name": "PLAY_STYLE_025",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 1423742865,
+       "hash_b": 833572313,
+       "name": "PLAY_STYLE_026",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 2585820399,
+       "hash_b": 2622783363,
+       "name": "PLAY_STYLE_027",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1578607331,
+       "hash_b": 81358224,
+       "name": "PLAY_STYLE_028",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2431338909,
+       "hash_b": 2837602250,
+       "name": "PLAY_STYLE_029",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 674645638,
+       "hash_b": 3762597727,
+       "name": "PLAY_STYLE_030",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 3872042488,
+       "hash_b": 1304403205,
+       "name": "PLAY_STYLE_031",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1857984059,
+       "hash_b": 1623444906,
+       "name": "PLAY_STYLE_032",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 2688712005,
+       "hash_b": 3443064816,
+       "name": "PLAY_STYLE_033",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "None",
+      "Level up",
+      "Make money",
+      "Gather materials",
+      "Defeat Blood Orb enemies",
+      "Play events",
+      "大目的予備",
+      "大目的予備",
+      "大目的予備",
+      "大目的予備",
+      "大目的予備",
+      "Adventure in \"Hidell Plains\"",
+      "Adventure in \"Breya Coast\"",
+      "Adventure in \"Mysree Forest\"",
+      "Adventure in \"Mysree Grove\"",
+      "Adventure in \"Dowe Valley\"",
+      "Adventure in \"Volden Mines\"",
+      "Adventure in \"Betland Plains\"",
+      "Adventure in \"Northern Betland Plains\"",
+      "Adventure in \"Deenan Woods\"",
+      "Adventure in \"Eastern Zandora\"",
+      "Adventure in \"Zandora Wastelands\"",
+      "Adventure in \"Mergoda Ruins\"",
+      "Unspecified",
+      "Laid-back play",
+      "Love combat",
+      "Love money",
+      "Love completing quests",
+      "Love completing missions",
+      "Love limited events",
+      "Love scenarios",
+      "Love crafting",
+      "Love ranking",
+      "Have to play attacker!",
+      "Have to play tank!",
+      "Have to play healer!",
+      "Have to play multiple jobs!",
+      "ポーンを混ぜてパーティーを組もう",
+      "Play in the morning",
+      "Play in the noon",
+      "Play in the evening",
+      "Play at any time",
+      "Play on weekdays",
+      "Play on weekends",
+      "Play on holidays",
+      "Play every day",
+      "Play occasionally",
+      "Want friends",
+      "Want a clan",
+      "Want clan members",
+      "Want to join group chat",
+      "スタイル予備",
+      "スタイル予備",
+      "スタイル予備",
+      "スタイル予備",
+      "スタイル予備"
+     ]
+    }
+   }
+  }
+ }
+}

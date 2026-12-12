@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "422c9228dcb30aa3a339756e93458dcf515bd0a2171d798e3e42b4e32e75bf75"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2289345792,
+       "hash_b": 187486518,
+       "name": "AREA_RANK_REWARD_246",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1621693960,
+       "hash_b": 199684767,
+       "name": "AREA_RANK_REWARD_247",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3154347191,
+       "hash_b": 264308104,
+       "name": "AREA_RANK_REWARD_248",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1423849407,
+       "hash_b": 252388897,
+       "name": "AREA_RANK_REWARD_249",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2568573042,
+       "hash_b": 2795162031,
+       "name": "AREA_RANK_REWARD_250",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1908728698,
+       "hash_b": 2790320646,
+       "name": "AREA_RANK_REWARD_251",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2480091171,
+       "hash_b": 2802749181,
+       "name": "AREA_RANK_REWARD_252",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2064548651,
+       "hash_b": 2814684500,
+       "name": "AREA_RANK_REWARD_253",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2358087888,
+       "hash_b": 2779924235,
+       "name": "AREA_RANK_REWARD_254",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1682973656,
+       "hash_b": 2776130722,
+       "name": "AREA_RANK_REWARD_255",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2252861569,
+       "hash_b": 2753953881,
+       "name": "AREA_RANK_REWARD_256",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1855603593,
+       "hash_b": 2766939120,
+       "name": "AREA_RANK_REWARD_257",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2989543734,
+       "hash_b": 2697712871,
+       "name": "AREA_RANK_REWARD_258",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1525506622,
+       "hash_b": 2684483406,
+       "name": "AREA_RANK_REWARD_259",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 945655140,
+       "hash_b": 760782241,
+       "name": "AREA_RANK_REWARD_336",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "Unblock area \"Cesspool of Filth\"",
+      "New powerful enemy at \"Corrupted Ground Facing the Waterfall\"",
+      "Unblock area \"Crypt of Murmurs\"",
+      "Support goods rank up",
+      "Unblock area \"Dried Well by the Tower\"",
+      "New powerful enemy at \"Predators' Lowland\"",
+      "Unblock area \"Infected Den Depths\"",
+      "New powerful enemy at \"Wing Wind Plateau\"",
+      "Support goods rank up",
+      "Unblock area \"The Tunnel across the Bridge\"",
+      "Unblock area \"Waterfall Echo Cavern\"",
+      "Unblock area \"Fungal Colony Caves\"",
+      "New powerful enemy at \"Fungal Colony Caves\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

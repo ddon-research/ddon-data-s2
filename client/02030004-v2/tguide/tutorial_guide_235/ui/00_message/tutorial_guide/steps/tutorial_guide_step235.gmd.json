@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8fcd88d31ff9b9b443d00fbe1e2363e010e8006bd55933d9c7b0262431a61631"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3739176588,
+       "hash_b": 1230782742,
+       "name": "TUTORIAL_STEP_373",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 13481258,
+       "hash_b": 205944694,
+       "name": "TUTORIAL_STEP_94",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "２人以上で連係し行うアクション\r\n<COL ffdc78>《連係投げ》</COL>と<COL ffdc78>《押さえつけ》</COL>を覚えることで\r\nパーティープレイの幅が広がります\r\n\r\n＜連係投げ＞\r\n近接アタッカーが自らジャンプ台となり\r\n高所や敵の頭上に仲間を跳ね上げます\r\n\r\n　　連係投げ体勢：　【<KC CATAPULT>】\r\n　　高所ジャンプ：投げ体勢の味方に　【<KC TOUCH>】",
+      "＜押さえつけ＞\r\n小型の敵がのけぞったりダウンした時に\r\n行うことで、敵を長時間拘束できます\r\n拘束された敵へのダメージは大幅アップします\r\n\r\n　　のけぞり／ダウン中の小型敵に　【<KC TOUCH>】\r\n　　　（解除は【<KC JUMP>】）\r\n　　※拘束中はスタミナを消費"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "446d8f7bfeafea2ca554b82c8e2bd69c617ecaaa43cfc87d2d8bc885bb5579a4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2223702198,
+       "hash_b": 3940907294,
+       "name": "q40200069_00_406",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2223702198,
+       "hash_b": 3940907294,
+       "name": "q40200069_00_406",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "鹿が減った理由",
+      "最近鹿の数が減っているのは<LQEM>のせいらしい\r\nこのダナの付近で勝手な真似をしているのは\r\n<LQVA>匹規模の群れだ"
+     ]
+    }
+   }
+  }
+ }
+}

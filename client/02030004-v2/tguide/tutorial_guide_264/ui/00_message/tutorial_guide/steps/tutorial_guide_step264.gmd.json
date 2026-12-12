@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0015f88ff4320e1fa2041e5c3f6960c1c55710abf1b8ac67e58819902a538517"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3083875964,
+       "hash_b": 741410990,
+       "name": "TUTORIAL_STEP_433",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《戦技の継承》が解放されました！</COL>\r\n\r\n各ジョブレベルをLV40以上にすると\r\nジョブマスターから新たな試練を受けることが\r\n可能になります\r\n\r\n新たな試練をクリアすることで\r\n白竜が戦技の継承を解放し\r\n各ジョブごとの能力を上げられるようになります"
+     ]
+    }
+   }
+  }
+ }
+}

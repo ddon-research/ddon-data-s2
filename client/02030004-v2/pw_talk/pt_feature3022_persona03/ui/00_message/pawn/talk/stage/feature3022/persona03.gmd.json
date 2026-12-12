@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "白竜神殿と似ながら\r\nまた違った趣きがありますね\r\n少し崩れてはいますが――！",
+      "ご覧ください、あの柱の装飾！\r\nクラフトの際、ああいった意匠も\r\n取り入れてみたいものです",
+      "このような場所に魔族が湧くとは――\r\n許しがたいとは思われませんか、マスター！",
+      "周りを探せばアイテムや使えるものが\r\n落ちてるかもしれませんよ！",
+      "どこから何が来ようが\r\nねじ伏せるのみっ！"
+     ]
+    }
+   }
+  }
+ }
+}

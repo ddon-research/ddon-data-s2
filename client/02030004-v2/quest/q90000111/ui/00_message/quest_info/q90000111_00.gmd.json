@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4b4291964ebf6dad082ae3e1969b9f3901a942ec1c5f64cf6d42169e5aaaf908"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2315974670,
+       "hash_b": 1621973321,
+       "name": "q90000111_00_36",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2315974670,
+       "hash_b": 1621973321,
+       "name": "q90000111_00_36",
+       "link": 9
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4281642087,
+       "hash_b": 404454636,
+       "name": "q90000111_00_1128",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1734421008,
+       "hash_b": 1339092307,
+       "name": "q90000111_00_1129",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 675756864,
+       "hash_b": 2422054491,
+       "name": "q90000111_00_1130",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2954018103,
+       "hash_b": 3348500452,
+       "name": "q90000111_00_1131",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3281859055,
+       "hash_b": 1070251301,
+       "name": "q90000111_00_1132",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3017872883,
+       "hash_b": 1184049379,
+       "name": "q90000111_00_1287",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3575753738,
+       "hash_b": 3915341220,
+       "name": "q90000111_00_1288",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2315974670,
+       "hash_b": 1621973321,
+       "name": "q90000111_00_36",
+       "link": 10
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2315974670,
+       "hash_b": 1621973321,
+       "name": "q90000111_00_36",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Battle for Gritten Fort: Close Battle",
+      "オーク軍と刃を交える大規模戦闘が始まっている\r\n敵軍は数こそいるが斥候クラスがほとんどで\r\n深刻な脅威とはならないと目される\r\n新兵にも活躍の機会は充分にあるはずだ\r\nとはいえ連係戦闘を意識しなければ思わぬ怪我をする\r\n心して挑むがいい",
+      "Escort Vanessa and defeat the enemy at the target locations",
+      "Aim to aquire 1000pt or more",
+      "急襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "急襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "大隊長を撃破し、防衛を完遂せよ",
+      "Battle for Gritten Fort: Close Battle (Result Reward)",
+      "オーク軍との大規模戦闘が始まっている\r\nまだ脅威は少なく、新兵でも充分活躍できるが\r\n油断は禁物だ"
+     ]
+    }
+   }
+  }
+ }
+}

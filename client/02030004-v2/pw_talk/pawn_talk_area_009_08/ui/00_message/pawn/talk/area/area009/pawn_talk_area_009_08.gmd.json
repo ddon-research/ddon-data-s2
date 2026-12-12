@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "オークの懐、バートランド北地――\r\n結構な荒れようですね",
+      "マスター、ここは敵地ですし\r\n休息と補給はいつもより気を付けましょう\r\nドラワン村のためにも――",
+      "いやね、この臭い――\r\n本当に髪や肌に染み込みそう\r\nおまけに埃っぽいし",
+      "ベヘモットにコロッサスにグリムワーグ\r\nそれにしてもいろいろな魔物を\r\n扱っているものですね、オーク達は",
+      "白竜さまと都を守るはずの砦が\r\nまさか魔物の居城になるなんて――\r\nガルドノック砦を作った人達は考えも\r\nしなかったでしょうね"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 403,
+     "stage_no_name": "Dreed Castle",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [2943.9937, 1404.7737, 15609.929],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-2486.7856, -355.9662, 13332.549],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [421.3053, 1369.1791, 226.1883],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [4787.6245, -211.83391, 9000.994],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [336.78485, 1764.8804, 5914.059],
+       "group_no": 5,
+       "unique_id": 1
+      },
+      {
+       "pos": [706.41565, -1554.9658, 25391.436],
+       "group_no": 6,
+       "unique_id": 1
+      },
+      {
+       "pos": [448.68695, 1609.5457, 21956.223],
+       "group_no": 7,
+       "unique_id": 1
+      },
+      {
+       "pos": [-814.23175, -2059.3633, 6140.079],
+       "group_no": 8,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1815.5231, -1786.023, -710.11224],
+       "group_no": 9,
+       "unique_id": 1
+      },
+      {
+       "pos": [2080.1848, -6.737457, 16323.885],
+       "group_no": 10,
+       "unique_id": 1
+      },
+      {
+       "pos": [-3691.4543, -1699.466, 14475.664],
+       "group_no": 11,
+       "unique_id": 1
+      },
+      {
+       "pos": [589.2263, -3075.4136, 18131.912],
+       "group_no": 12,
+       "unique_id": 1
+      },
+      {
+       "pos": [-4190.2725, -1699.466, 12631.502],
+       "group_no": 13,
+       "unique_id": 1
+      },
+      {
+       "pos": [-526.79895, -3865.1987, 14034.726],
+       "group_no": 14,
+       "unique_id": 1
+      },
+      {
+       "pos": [1978.1915, -6.737396, 16240.021],
+       "group_no": 15,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

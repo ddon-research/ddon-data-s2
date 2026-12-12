@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "29fe29e77973b5b45cdfedb6359701c4065a147c8dd30191559ed6315df4472d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3220457491,
+       "hash_b": 1121037821,
+       "name": "HISTORY_STEP_20",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　グリッテン砦の修復は着々と進んでいるようだ。幸\r\nいヴァネッサたちハイデル平原守備隊の士気も高いま\r\nまだ\r\n\r\n　油断があったことを率直に認め、対策を講じること\r\nで、今回の敵の侵入も良い経験とすることができるだ\r\nろう\r\n\r\n　さて、久しぶりに白竜の前に《ブラッドオーブ》が\r\n運ばれてきた。手に入れたのはレオが気に入っている\r\n新人の覚者だ。なるほど、なかなか見込みがあるにち\r\nがいない\r\n\r\n　これで白竜の石化は回復し、進行も速度を下げるだ\r\nろう。効果は一時的で対症療法に過ぎないが、目下我\r\n々に許された方法は《ブラッドオーブ》以外にはない\r\nのだ\r\n\r\n　悲観的な見方をする者もいるようだが、有効な方法\r\nが判明しているだけマシだと考えた方が良いはずだ"
+     ]
+    }
+   }
+  }
+ }
+}

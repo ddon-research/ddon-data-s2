@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "17dff571bbbe568a1889c3e1d018c3d799fdb228b9e990bb33bb47767ef429d4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1392181289,
+       "hash_b": 566882082,
+       "name": "q20070005_00_257",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1392181289,
+       "hash_b": 566882082,
+       "name": "q20070005_00_257",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1392181289,
+       "hash_b": 566882082,
+       "name": "q20070005_00_257",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1392181289,
+       "hash_b": 566882082,
+       "name": "q20070005_00_257",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3751234384,
+       "hash_b": 3245339889,
+       "name": "q20070005_00_1030",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3660262508,
+       "hash_b": 883330865,
+       "name": "q20070005_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1902575895,
+       "hash_b": 1640088115,
+       "name": "q20070005_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Temptation of Thievery",
+      "依頼者の願いを聞き入れ\r\n資材庫の敵を一掃する",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "旧騎士団の資材庫って知ってるか？\r\nあそこには騎士団が昔に蓄えた\r\nお宝なんかもあるんだが、今では魔物の巣窟さ\r\n名のある盗賊ですら、手が出せないそうだ\r\n誰でもいい、これ以上危険な場所になる前に\r\n魔物を掃除してはくれないものか",
+      "Defeat the enemies in \"Knights' Old Storehouse\"",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

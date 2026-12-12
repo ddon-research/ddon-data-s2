@@ -1,0 +1,532 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "59e0501585c69b6a794f661691d184baacfa9d2d7a652a043fb36282031af84b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2589136399,
+       "hash_b": 803417492,
+       "name": "ARISENCARD_BACKGROUND_NAME_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2790403289,
+       "hash_b": 975004142,
+       "name": "ARISENCARD_BACKGROUND_NAME_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2991768939,
+       "hash_b": 917985848,
+       "name": "ARISENCARD_BACKGROUND_NAME_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3729807733,
+       "hash_b": 300022042,
+       "name": "ARISENCARD_BACKGROUND_NAME_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3394285767,
+       "hash_b": 491504332,
+       "name": "ARISENCARD_BACKGROUND_NAME_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4132538897,
+       "hash_b": 146116278,
+       "name": "ARISENCARD_BACKGROUND_NAME_6",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3796984739,
+       "hash_b": 69186912,
+       "name": "ARISENCARD_BACKGROUND_NAME_7",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 777302573,
+       "hash_b": 1176029426,
+       "name": "ARISENCARD_BACKGROUND_NAME_8",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 978607007,
+       "hash_b": 1253241636,
+       "name": "ARISENCARD_BACKGROUND_NAME_9",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3878380565,
+       "hash_b": 2268766278,
+       "name": "ARISENCARD_BACKGROUND_NAME_10",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2890708875,
+       "hash_b": 2769385001,
+       "name": "ARISENCARD_BACKGROUND_NAME_11",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1910817577,
+       "hash_b": 3278703768,
+       "name": "ARISENCARD_BACKGROUND_NAME_12",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 981668023,
+       "hash_b": 3779517175,
+       "name": "ARISENCARD_BACKGROUND_NAME_13",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 298134572,
+       "hash_b": 261487098,
+       "name": "ARISENCARD_BACKGROUND_NAME_14",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1520631730,
+       "hash_b": 767438741,
+       "name": "ARISENCARD_BACKGROUND_NAME_15",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2265615120,
+       "hash_b": 1271026980,
+       "name": "ARISENCARD_BACKGROUND_NAME_16",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3429718158,
+       "hash_b": 1776911179,
+       "name": "ARISENCARD_BACKGROUND_NAME_17",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3515281958,
+       "hash_b": 1293227391,
+       "name": "ARISENCARD_BACKGROUND_NAME_18",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2598445496,
+       "hash_b": 1866384144,
+       "name": "ARISENCARD_BACKGROUND_NAME_19",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3744337573,
+       "hash_b": 993681190,
+       "name": "ARISENCARD_BACKGROUND_NAME_20",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2487868731,
+       "hash_b": 420579657,
+       "name": "ARISENCARD_BACKGROUND_NAME_21",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1239525785,
+       "hash_b": 2137912312,
+       "name": "ARISENCARD_BACKGROUND_NAME_22",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 42367495,
+       "hash_b": 1564878231,
+       "name": "ARISENCARD_BACKGROUND_NAME_23",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 700466844,
+       "hash_b": 3012888218,
+       "name": "ARISENCARD_BACKGROUND_NAME_24",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1655149826,
+       "hash_b": 2445201653,
+       "name": "ARISENCARD_BACKGROUND_NAME_25",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3205489056,
+       "hash_b": 4156729924,
+       "name": "ARISENCARD_BACKGROUND_NAME_26",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 4100469310,
+       "hash_b": 3588848683,
+       "name": "ARISENCARD_BACKGROUND_NAME_27",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3917715606,
+       "hash_b": 4044745247,
+       "name": "ARISENCARD_BACKGROUND_NAME_28",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2732870408,
+       "hash_b": 3544071280,
+       "name": "ARISENCARD_BACKGROUND_NAME_29",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3369260853,
+       "hash_b": 3860138041,
+       "name": "ARISENCARD_BACKGROUND_NAME_30",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2209678507,
+       "hash_b": 3292454486,
+       "name": "ARISENCARD_BACKGROUND_NAME_31",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1578987529,
+       "hash_b": 2722276583,
+       "name": "ARISENCARD_BACKGROUND_NAME_32",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 360358807,
+       "hash_b": 2154394248,
+       "name": "ARISENCARD_BACKGROUND_NAME_33",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1044160268,
+       "hash_b": 1857704325,
+       "name": "ARISENCARD_BACKGROUND_NAME_34",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1968917650,
+       "hash_b": 1284605930,
+       "name": "ARISENCARD_BACKGROUND_NAME_35",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2834511920,
+       "hash_b": 720239963,
+       "name": "ARISENCARD_BACKGROUND_NAME_36",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3818187694,
+       "hash_b": 147204916,
+       "name": "ARISENCARD_BACKGROUND_NAME_37",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 4269752582,
+       "hash_b": 742046976,
+       "name": "ARISENCARD_BACKGROUND_NAME_38",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3038286488,
+       "hash_b": 236022639,
+       "name": "ARISENCARD_BACKGROUND_NAME_39",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2938428357,
+       "hash_b": 2555029415,
+       "name": "ARISENCARD_BACKGROUND_NAME_40",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3829598299,
+       "hash_b": 3126948296,
+       "name": "ARISENCARD_BACKGROUND_NAME_41",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 971734265,
+       "hash_b": 3692891001,
+       "name": "ARISENCARD_BACKGROUND_NAME_42",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1921822567,
+       "hash_b": 4265008406,
+       "name": "ARISENCARD_BACKGROUND_NAME_43",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1506448380,
+       "hash_b": 283508251,
+       "name": "ARISENCARD_BACKGROUND_NAME_44",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 313344098,
+       "hash_b": 852371572,
+       "name": "ARISENCARD_BACKGROUND_NAME_45",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3473224896,
+       "hash_b": 1420972741,
+       "name": "ARISENCARD_BACKGROUND_NAME_46",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2221074270,
+       "hash_b": 1989772458,
+       "name": "ARISENCARD_BACKGROUND_NAME_47",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 2575912438,
+       "hash_b": 1382355614,
+       "name": "ARISENCARD_BACKGROUND_NAME_48",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3538853480,
+       "hash_b": 1884210417,
+       "name": "ARISENCARD_BACKGROUND_NAME_49",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3101164117,
+       "hash_b": 1164308664,
+       "name": "ARISENCARD_BACKGROUND_NAME_50",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 4089434571,
+       "hash_b": 1733174999,
+       "name": "ARISENCARD_BACKGROUND_NAME_51",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 773301609,
+       "hash_b": 20077670,
+       "name": "ARISENCARD_BACKGROUND_NAME_52",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1701869303,
+       "hash_b": 588876297,
+       "name": "ARISENCARD_BACKGROUND_NAME_53",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1312180844,
+       "hash_b": 3452610820,
+       "name": "ARISENCARD_BACKGROUND_NAME_54",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 89233906,
+       "hash_b": 4024532843,
+       "name": "ARISENCARD_BACKGROUND_NAME_55",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 3640257872,
+       "hash_b": 2308769242,
+       "name": "ARISENCARD_BACKGROUND_NAME_56",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Normal White",
+      "Normal Red",
+      "Normal Green",
+      "Normal Blue",
+      "Normal Brown",
+      "Dark Marble",
+      "Old Scroll",
+      "Fire",
+      "Sefirotic Tree",
+      "Dragon",
+      "Arcana",
+      "Sealing Wax",
+      "Royalty",
+      "Chic",
+      "Coat of Arms",
+      "Regal Blue",
+      "Lestania All Over",
+      "Opera Curtain",
+      "Cobblestone",
+      "Chocolate",
+      "Book",
+      "The White Dragon Symbol",
+      "Argyle",
+      "Monsters",
+      "Marine Note",
+      "Elegant",
+      "Stigma",
+      "Spotlight",
+      "Wood Board",
+      "Obelisk",
+      "Temple",
+      "Gate",
+      "Glowworms",
+      "Summer",
+      "Trick or Treat",
+      "Colorful Eggs",
+      "Tree of Knowledge",
+      "Antique Pattern",
+      "Wood Texture",
+      "Stained Glass",
+      "Wave Stripes",
+      "Pink Flowers",
+      "Classic Flowers",
+      "Gold Damascus",
+      "Antique Wood Frame",
+      "Rift Monument",
+      "Relief",
+      "Plaid",
+      "Monogram",
+      "Old Stripes",
+      "Urban",
+      "Antique",
+      "Cubes",
+      "Royal",
+      "Epic",
+      "Legendary"
+     ]
+    }
+   }
+  }
+ }
+}

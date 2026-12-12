@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "389cfd82096001e9493bf25d4d1949d9dbe4c979b193b6d28127296c843f8786"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 886412464,
+       "hash_b": 1105209925,
+       "name": "q60040001_00_59",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 886412464,
+       "hash_b": 1105209925,
+       "name": "q60040001_00_59",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1949980255,
+       "hash_b": 635322475,
+       "name": "q60040001_00_1402",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 129358471,
+       "hash_b": 3716346538,
+       "name": "q60040001_00_1401",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2682281200,
+       "hash_b": 2320065301,
+       "name": "q60040001_00_1400",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Volden Mines Trial: The Large Tunnels Exploration",
+      "ボルド鉱山の問題解決のため\r\nボルド大坑道へ向かい脅威となる\r\n巨人の有無を確認する",
+      "ボルド大坑道へ向かい巨人の有無を確認する",
+      "Defeat the enemy threat",
+      "Report to Roy in Kinoza Mineral Springs"
+     ]
+    }
+   }
+  }
+ }
+}

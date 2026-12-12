@@ -1,0 +1,26 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\om\\om502980\\model\\om502980_00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502980\\model\\om502980_01_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502980\\model\\om502982",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502980\\model\\om502982",
+   "type_id": 1486968918,
+   "quality": 2
+  }
+ ]
+}

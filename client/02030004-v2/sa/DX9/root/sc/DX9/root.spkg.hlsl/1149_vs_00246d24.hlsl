@@ -1,0 +1,26 @@
+float4 CBFilter__packed0 : register(c3);
+float4 CBRadialBlurFilter__packed0 : register(c2);
+float2 fScreenHalfPixelOffset : register(c1);
+
+void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, out float4 o0 : POSITION0, out float4 o1 : TEXCOORD0, out float4 o2 : TEXCOORD1, out float4 o3 : TEXCOORD2, out float4 o4 : TEXCOORD3)
+{
+    float4 r0;
+    float4 r1;
+    r0.xy = lerp(CBRadialBlurFilter__packed0.xy, v0.zw, CBRadialBlurFilter__packed0.zz);
+    r0.xy = max(r0.xy, CBFilter__packed0.xy);
+    o1.xy = min(r0.xy, CBFilter__packed0.zw);
+    r0.zw = CBRadialBlurFilter__packed0.zw;
+    r0 = r0.wwww * float4(0.33333334, 0.33333334, 0.6666667, 0.6666667) + r0.zzzz;
+    r1 = lerp(CBRadialBlurFilter__packed0.xyxy, v0.zwzw, r0);
+    r0 = max(r1, CBFilter__packed0.xyxy);
+    o1.zw = min(r0.xy, CBFilter__packed0.zw);
+    r0.x = CBRadialBlurFilter__packed0.w + CBRadialBlurFilter__packed0.z;
+    r1.xy = lerp(CBRadialBlurFilter__packed0.xy, v0.zw, r0.xx);
+    r0.xy = max(r1.xy, CBFilter__packed0.xy);
+    o2 = min(r0.zwxy, CBFilter__packed0.zwzw);
+    o0.x = -fScreenHalfPixelOffset.x + v0.x;
+    o0.y = fScreenHalfPixelOffset.y + v0.y;
+    o0.zw = float2(0.0, 1.0);
+    o3 = float4(1.0, 1.0, 0.0, 0.0) * v1.xyxx;
+    o4 = float4(1.0, 0.0, 0.0, 0.0);
+}

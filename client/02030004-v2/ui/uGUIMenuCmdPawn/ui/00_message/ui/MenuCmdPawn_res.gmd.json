@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ad7c44e3ec373d1bbd265c7b0f06c247ca486ac6c4db2f8c0182dda1951a30ba"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3503284383,
+       "hash_b": 3294563806,
+       "name": "MenuCmdPawn_res_3854",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 940725143,
+       "hash_b": 3298111095,
+       "name": "MenuCmdPawn_res_3855",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3657793742,
+       "hash_b": 3318434444,
+       "name": "MenuCmdPawn_res_3856",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 853029830,
+       "hash_b": 3305204005,
+       "name": "MenuCmdPawn_res_3857",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4000489849,
+       "hash_b": 3240533554,
+       "name": "MenuCmdPawn_res_3858",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 112136817,
+       "hash_b": 3253517723,
+       "name": "MenuCmdPawn_res_3859",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3608075966,
+       "hash_b": 3977901706,
+       "name": "MenuCmdPawn_res_3860",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1070820790,
+       "hash_b": 3990082851,
+       "name": "MenuCmdPawn_res_3861",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3720658671,
+       "hash_b": 3968709080,
+       "name": "MenuCmdPawn_res_3862",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 890834407,
+       "hash_b": 3964113521,
+       "name": "MenuCmdPawn_res_3863",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3264880156,
+       "hash_b": 3996219438,
+       "name": "MenuCmdPawn_res_3864",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Pawn Order",
+      "Pawn Order",
+      "Category",
+      "Orders",
+      "Macro",
+      "Execute",
+      "Submenu",
+      "Register Shortcut",
+      "OK",
+      "Cancel",
+      "(None)"
+     ]
+    }
+   }
+  }
+ }
+}

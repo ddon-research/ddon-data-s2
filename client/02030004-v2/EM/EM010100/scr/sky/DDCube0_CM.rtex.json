@@ -1,0 +1,28 @@
+{
+ "class": "rRenderTargetTexture",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "render_target": {
+    "V9e": {
+     "attr": 0,
+     "prebias": 0,
+     "type": 6,
+     "type_name": "TT_CUBE",
+     "level_count": 1,
+     "width": 32,
+     "height": 32,
+     "array_count": 6,
+     "format": 39,
+     "format_name": "FORMAT_B8G8R8A8_UNORM",
+     "depth": 0,
+     "auto_resize": false,
+     "render_target": true,
+     "use_vtf": false
+    }
+   }
+  }
+ }
+}

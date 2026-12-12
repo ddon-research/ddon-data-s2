@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5971b39029355e5944add73e945f535a99d36b39f22e3c18911812e5a56a3125"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3913540294,
+       "hash_b": 3046360059,
+       "name": "AREA_RANK_REWARD_142",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 27152846,
+       "hash_b": 3042566226,
+       "name": "AREA_RANK_REWARD_143",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4129112629,
+       "hash_b": 3073313293,
+       "name": "AREA_RANK_REWARD_144",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 515961149,
+       "hash_b": 3085248932,
+       "name": "AREA_RANK_REWARD_145",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4241957476,
+       "hash_b": 3065728351,
+       "name": "AREA_RANK_REWARD_146",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 336236908,
+       "hash_b": 3060887286,
+       "name": "AREA_RANK_REWARD_147",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3365929939,
+       "hash_b": 2992019937,
+       "name": "AREA_RANK_REWARD_148",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 545108187,
+       "hash_b": 2996615752,
+       "name": "AREA_RANK_REWARD_149",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3988444950,
+       "hash_b": 453858758,
+       "name": "AREA_RANK_REWARD_150",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 90661918,
+       "hash_b": 466056815,
+       "name": "AREA_RANK_REWARD_151",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2900318214,
+       "hash_b": 1609579222,
+       "name": "AREA_RANK_REWARD_226",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1141041934,
+       "hash_b": 1597643135,
+       "name": "AREA_RANK_REWARD_227",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2561178033,
+       "hash_b": 1528688232,
+       "name": "AREA_RANK_REWARD_228",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1886767801,
+       "hash_b": 1540869569,
+       "name": "AREA_RANK_REWARD_229",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 848817461,
+       "hash_b": 751622899,
+       "name": "AREA_RANK_REWARD_334",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"Twin Wheel Valley\"",
+      "Support goods rank up",
+      "New powerful enemy at \"Banded Haunt\"",
+      "New powerful enemy at \"South Mergoda Ruins\"",
+      "Unblock area \"Mergoda Flood Channels\"",
+      "Support goods rank up",
+      "New powerful enemy at \"Orc Remnants Camp\"",
+      "New powerful enemy at \"Black Abyss Valley\"",
+      "Support goods rank up",
+      "Release \"Zandora Wastelands\" Portcrystals",
+      "New powerful enemy at \"Fanatic's Hiding Ground\"",
+      "Unblock area \"Pit of Screams\"",
+      "New powerful enemy at \"Pit of Screams\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

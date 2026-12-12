@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0d7e9131cd9a3de198e0babfd95c92e3d81a21657b2e80386addc75b303dd2ea"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3046727298,
+       "hash_b": 1188801364,
+       "name": "q40000101_00_101",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3046727298,
+       "hash_b": 1188801364,
+       "name": "q40000101_00_101",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Ravine",
+      "ダウ渓谷で危険な存在といえば、やはり<LQEM>だろう。少し前も、あの恐ろしい影が村からすぐの対岸で確認されたばかりだ\r\n放っておけばどういう結果を招くか解らない。もし腕に覚えがあるなら<LQVA>体倒し、事態の収束を図ってくれ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 17194,
+       "npc_id": 4507,
+       "npc_id_name": "Dian",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434686,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 471479,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17227,
+       "npc_id": 4507,
+       "npc_id_name": "Dian",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434938,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17228,
+       "npc_id": 1403,
+       "npc_id_name": "Alkane",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 434939,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 17232,
+       "npc_id": 1403,
+       "npc_id_name": "Alkane",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 435043,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 471480,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

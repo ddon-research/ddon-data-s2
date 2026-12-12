@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ec38a734ee632f063c1c7488614edb4a90f5b1fcff0153ecda0c434da73aebc9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1581435778,
+       "hash_b": 756983082,
+       "name": "q21000032_00_344",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1581435778,
+       "hash_b": 756983082,
+       "name": "q21000032_00_344",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1581435778,
+       "hash_b": 756983082,
+       "name": "q21000032_00_344",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1581435778,
+       "hash_b": 756983082,
+       "name": "q21000032_00_344",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2074184547,
+       "hash_b": 3194634947,
+       "name": "q21000032_00_1166",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3824422164,
+       "hash_b": 3919696764,
+       "name": "q21000032_00_1167",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2234823917,
+       "hash_b": 1181591099,
+       "name": "q21000032_00_1168",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 492909210,
+       "hash_b": 296105860,
+       "name": "q21000032_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "悠久にて佇む",
+      "【納品討伐クエスト】\r\n依頼者に高価なアイテムを渡し\r\n珍しい敵の居場所を聞き出す",
+      "<NAME AREA>にいる何者かが\r\nエリア内で取得できる珍しいアイテムを求めている",
+      "あの神聖なる遺跡から、あろうことか\r\n穢らわしい魔物のうめき声が聞こえてきたの\r\nここはあたしのお母さんも、おばあちゃんも\r\nひいおばあちゃんも大好きだった場所なの\r\nあたしだって小さき時から抱っこされて\r\nよく連れてきてもらったのよ",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)",
+      "指定された場所へ魔物を探しに行く",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d100069bd74ddacd1a73ea9670a5f71f9a6e37e465573a0ac2bf1ee4cbe8c217"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3880629541,
+       "hash_b": 1540841800,
+       "name": "q20010007_00_293",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3880629541,
+       "hash_b": 1540841800,
+       "name": "q20010007_00_293",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3880629541,
+       "hash_b": 1540841800,
+       "name": "q20010007_00_293",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3880629541,
+       "hash_b": 1540841800,
+       "name": "q20010007_00_293",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1123280522,
+       "hash_b": 3136730892,
+       "name": "q20010007_00_1132",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2880720048,
+       "hash_b": 1009867886,
+       "name": "q20010007_00_828",
+       "link": 7
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3668336893,
+       "hash_b": 3980207795,
+       "name": "q20010007_00_1133",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2880720048,
+       "hash_b": 1009867886,
+       "name": "q20010007_00_828",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 16277963,
+       "hash_b": 1767248236,
+       "name": "q20010007_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Shadow from the South Shore",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>で\r\n魔物のものと思われる徘徊痕跡が見つかった",
+      "南の浜辺ってさ、凶暴な魔物がわんさかいるんだろ？\r\n騎士の連中も手を出してくれないアイツらが――\r\nいや、なんでもない\r\n北の方にアイツらが来るわけがないよな\r\nきっと気のせいだよ、うん",
+      "Search for the group of enemies on the southern coast",
+      "Defeat the enemy encountered",
+      "Search for the main force of enemies",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

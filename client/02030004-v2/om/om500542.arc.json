@@ -1,0 +1,26 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\om\\om500540\\model\\om500540_01_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om500540\\model\\om500542",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om500540\\model\\om500542",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "system\\texture\\XfPCFNoise",
+   "type_id": 606035435,
+   "quality": 2
+  }
+ ]
+}

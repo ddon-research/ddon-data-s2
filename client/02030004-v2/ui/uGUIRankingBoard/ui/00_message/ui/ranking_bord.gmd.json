@@ -1,0 +1,289 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ee164d02207522423043ad36ac418657fd655a963cefaf8b4bf826e793a4127e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2200936050,
+       "hash_b": 164022770,
+       "name": "RANKING_MSG_TITLE_EN",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4070910983,
+       "hash_b": 3574635755,
+       "name": "RANKING_MSG_NAME",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 460917391,
+       "hash_b": 915773893,
+       "name": "RANKING_MSG_CLAN",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 355382377,
+       "hash_b": 2179067573,
+       "name": "RANKING_MSG_POINT",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3165456862,
+       "hash_b": 2246386302,
+       "name": "RANKING_MSG_RANK",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3925825238,
+       "hash_b": 2863442774,
+       "name": "RANKING_MSG_PERIOD",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1035920033,
+       "hash_b": 3849670637,
+       "name": "RANKING_MSG_UPDATE",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2694578404,
+       "hash_b": 1737524678,
+       "name": "RANKING_MSG_DIAROG_NONE",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2608400113,
+       "hash_b": 2841808773,
+       "name": "RANKING_MSG_ANNOUNCE_STARTED",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4131071472,
+       "hash_b": 2044376350,
+       "name": "RANKING_MSG_BUTTON_SHOW_MYSELF",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2055235388,
+       "hash_b": 443950356,
+       "name": "RANKING_MSG_BUTTON_BACK",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3824704658,
+       "hash_b": 660020608,
+       "name": "RANKING_MSG_NOENTRY",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4292039967,
+       "hash_b": 909594504,
+       "name": "RANKING_MSG_NOCONTENTS",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3263953397,
+       "hash_b": 2940880553,
+       "name": "RANKING_MSG_NORANKING",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2511508800,
+       "hash_b": 2717475664,
+       "name": "RANKING_MSG_JOINING",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3121199554,
+       "hash_b": 2187232748,
+       "name": "RANKING_MSG_TITLE_JP",
+       "link": 13
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1806699132,
+       "hash_b": 107491800,
+       "name": "RANKING_MSG_TITLE2_JP",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 40027801,
+       "hash_b": 2237556276,
+       "name": "RANKING_MSG_TITLE2_EN",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2432511946,
+       "hash_b": 2249983907,
+       "name": "RANKING_MSG_VAL",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3227150781,
+       "hash_b": 2882449009,
+       "name": "RANKING_MSG_DATE_PERIOD",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3040267173,
+       "hash_b": 227834640,
+       "name": "RANKING_MSG_HOLDING",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1986694142,
+       "hash_b": 3471405433,
+       "name": "RANKING_MSG_END",
+       "link": 15
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3775467804,
+       "hash_b": 3451577290,
+       "name": "RANKING_MSG_ALL",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3564334839,
+       "hash_b": 3805715835,
+       "name": "RANKING_MSG_CLAN_JP",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2853307172,
+       "hash_b": 354761876,
+       "name": "RANKING_MSG_RANKS",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1443813130,
+       "hash_b": 1245967701,
+       "name": "RANKING_MSG_STATE_PREPARATION",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 509989554,
+       "hash_b": 257439756,
+       "name": "RANKING_MSG_STATE_RANKING",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3446578339,
+       "hash_b": 2306001238,
+       "name": "RANKING_MSG_STATE_RECEIVING",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2064285614,
+       "hash_b": 2239299743,
+       "name": "RANKING_MSG_STATE_NOPARTIN",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ranking Board",
+      "名前",
+      "Clan",
+      "Score",
+      "Rank",
+      "Held: <DATE> ～ <DATE>",
+      "Scored: <DATE>",
+      "集計していません",
+      "ランキング集計を開始しました。\r\n※途中経過は新聞にて告知されます。",
+      "Your Ranking",
+      "Normal Rankings",
+      "このコンテンツには未参加です。",
+      "現在表示可能なコンテンツはありません。",
+      "現在表示可能なランキングはありません。",
+      "参加中",
+      "ランキングボード",
+      "Ranking",
+      "Ranking",
+      "<VAL>",
+      "<DATE> ～ <DATE>",
+      "開催中",
+      "Ended",
+      "全て",
+      "Clan",
+      "Rank <VAL>",
+      "開戦準備中",
+      "戦果分析中",
+      "報酬配分中",
+      "開催中"
+     ]
+    }
+   }
+  }
+ }
+}

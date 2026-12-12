@@ -1,0 +1,142 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 8539,
+       "npc_id": 7,
+       "npc_id_name": "Gerd",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 21225,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 8540,
+       "npc_id": 7,
+       "npc_id_name": "Gerd",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 21226,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 8541,
+       "npc_id": 7,
+       "npc_id_name": "Gerd",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 21227,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 8542,
+       "npc_id": 7,
+       "npc_id_name": "Gerd",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 21228,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 11793,
+       "npc_id": 4,
+       "npc_id_name": "Joseph",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 164805,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 11794,
+       "npc_id": 14,
+       "npc_id_name": "Mayleaf",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 164806,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

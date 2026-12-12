@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "69dff4174692108c30d446d4dccb013a011dbb9625443793b45ce41a65570bd8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1162471028,
+       "hash_b": 1029166092,
+       "name": "q40000047_00_47",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1162471028,
+       "hash_b": 1029166092,
+       "name": "q40000047_00_47",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Sight from the Tower",
+      "見張り塔から周囲を見渡して、恐ろしいことに気がついたんだ。大したことはないと思ってた<LQEM>が、あっちにもこっちにもいるじゃないか！\r\nさすがにヒヤっとしたね。なるべく多く――そうだな、<LQVA>体倒せば連中の勢力も抑えられると思うんだが"
+     ]
+    }
+   }
+  }
+ }
+}

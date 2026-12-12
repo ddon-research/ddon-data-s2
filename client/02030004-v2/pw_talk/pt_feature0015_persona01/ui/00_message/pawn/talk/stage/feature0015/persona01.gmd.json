@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "遠くに見える山といい、緑の草木といい\r\n雄大な景色ですね――",
+      "すり鉢状になった、高低差のある地形ですね\r\n足を滑らせないようにお気をつけください",
+      "風景は綺麗ですが\r\nいつ魔物が飛び出してくるかわかりません\r\n警戒を怠らないようにしなければ",
+      "白っぽい岩壁が目立ちますね\r\n石灰質の土壌なのでしょうか",
+      "この辺りには侵食魔は少ないようです\r\nそれよりも、ピクシーをよく見かけます\r\n――あの羽根もフィンダムの自然の中では\r\nあまり目立たないものですね"
+     ]
+    }
+   }
+  }
+ }
+}

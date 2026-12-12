@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f3f06c9b013d66cf2b48de79b933852d9ef95264b08afd6cedeca68e8f28721f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3138725219,
+       "hash_b": 2825799699,
+       "name": "TUTORIAL_STEP_437",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "スピリットランサーは、精霊槍により\r\n攻撃と味方支援の両方を行う\r\n森羅の加護を得た槍士です\r\n\r\n＜基本操作＞\r\n【<KC ATTACK1>】スラスト（槍による連続攻撃）\r\n【<KC ATTACK2>】エイド（回復エリアを展開）"
+     ]
+    }
+   }
+  }
+ }
+}

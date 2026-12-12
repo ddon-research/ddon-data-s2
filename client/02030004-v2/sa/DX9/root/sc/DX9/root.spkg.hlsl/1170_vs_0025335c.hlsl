@@ -1,0 +1,58 @@
+float4 CBPrimitiveEx__packed1 : register(c15);
+float4 CBViewProjection__packed4 : register(c13);
+float4 fPrimInvTextureSize : register(c14);
+row_major float4x4 fProj : register(c5);
+float2 fScreenHalfPixelOffset : register(c12);
+row_major float4x4 fViewI : register(c9);
+row_major float4x4 fViewProj : register(c1);
+
+void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGENT0, in float4 v3 : BINORMAL0, in float4 v4 : TEXCOORD0, in float4 v5 : TEXCOORD1, out float4 o0 : POSITION0, out float4 o1 : TEXCOORD0, out float4 o2 : TEXCOORD1, out float4 o3 : TEXCOORD2, out float4 o4 : TEXCOORD3)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    r0.xyz = float3(-128.0, -128.0, -128.0) + v5.zxy;
+    r0.xyz = r0.xyz * float3(0.0078125, 0.0078125, 0.0078125);
+    r1.xyz = -CBViewProjection__packed4.yzx + v0.yzx;
+    r2.xyz = r0.xyz * r1.xyz;
+    r0.xyz = r0.zxy * r1.yzx + -r2.xyz;
+    r1.xyz = normalize(r0.xyz).xyz;
+    r0.x = 0.03125 * v4.x;
+    r0.xyz = r1.xyz * r0.xxx + v0.xyz;
+    r1.xyz = fViewI[2].xyz * -v3.xxx + r0.xyz;
+    r2.x = fViewProj[0].w;
+    r2.y = fViewProj[1].w;
+    r2.z = fViewProj[2].w;
+    r2.w = fViewProj[3].w;
+    r1.w = 1.0;
+    r0.w = dot(r1, r2);
+    r0.w = 1.0 / r0.w;
+    r2.xyz = r0.yyy * fViewProj[1].xyw;
+    r2.xyz = r0.xxx * fViewProj[0].xyw + r2.xyz;
+    r0.xyz = r0.zzz * fViewProj[2].xyw + r2.xyz;
+    r0.xyz = r0.xyz + fViewProj[3].xyw;
+    r2.x = r0.z * fViewProj[0].z;
+    r2.y = r0.z * fViewProj[1].z;
+    r2.z = r0.z * fViewProj[2].z;
+    r2.w = r0.z * fViewProj[3].z;
+    r2 = r0.wwww * r2;
+    r0.w = dot(r1, r2);
+    r1.x = 1.0 / r0.z;
+    r1.x = r0.w * r1.x + fProj[2].z;
+    o0.zw = r0.wz;
+    r0.w = 1.0 / r1.x;
+    o3.z = r0.w * fProj[3].z;
+    r0.w = 32768.0 + v3.y;
+    r0.w = r0.w * 0.00390625;
+    o1.xyz = r0.www * v1.xyz;
+    o4.xy = fPrimInvTextureSize.xy * v2.xy;
+    r0.w = CBPrimitiveEx__packed1.x * v5.w;
+    r0.w = max(r0.w, 1e-6);
+    o2.w = 1.0 / r0.w;
+    o0.x = fScreenHalfPixelOffset.x * -r0.z + r0.x;
+    o0.y = fScreenHalfPixelOffset.y * r0.z + r0.y;
+    o3.xyw = r0.xyx * float3(1.0, 1.0, 0.0);
+    o1.w = v1.w;
+    o2.xyz = float3(0.0, 0.0, 1.0);
+    o4.zw = float2(0.0, 0.0);
+}

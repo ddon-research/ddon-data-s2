@@ -1,0 +1,74 @@
+{
+ "class": "rStageCustom",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_custom": {
+    "V9": {
+     "parts": {
+      "class": "rStageCustomPartsEx",
+      "path": "scr\\pd\\pd003\\etc\\pd003_ver2"
+     },
+     "areas": [
+      {
+       "area_no": 24,
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 12,
+       "area_no_name": "Mergoda Ruins",
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 32,
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 18,
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 10,
+       "area_no_name": "Zandora Wastelands",
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 3,
+       "area_no_name": "Mysree Forest",
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 30,
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 15,
+       "area_no_name": "Farana Plains",
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 32,
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 23,
+       "filter_no": 0,
+       "group_no": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

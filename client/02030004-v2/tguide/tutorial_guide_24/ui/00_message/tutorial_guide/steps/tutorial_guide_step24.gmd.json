@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0aceb8a67d3d58f3134580816bafad426fdf2b2123134d39ee1e0d56dc1aae53"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 61313582,
+       "hash_b": 3329944072,
+       "name": "TUTORIAL_STEP_71",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4186400258,
+       "hash_b": 1138029189,
+       "name": "TUTORIAL_STEP_223",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ゲームメニュー《ワールド》の<COL ffdc78>《マップ》</COL>では\r\nミニマップより広域のマップを見ることができます\r\n\r\n冒険に役立つさまざまな情報\r\n（パーティーメンバーの現在位置、敵や施設、\r\n　地名やクエスト目的地など）\r\nが確認できるため、ぜひ活用してください",
+      "ゲームメニュー《マップ》の操作\r\n\r\n＜地図切替　詳細／フィールド／広域＞\r\n　【<KC UI_LB>／<KC UI_RB>】で切替\r\n＜表示変更＞\r\n　【<KC UI_MAP_ZOOM_IN>／<KC UI_MAP_ZOOM_OUT>】ズームイン／アウト\r\n　【<KC UI_Y>】透明度の変更\r\n＜フリーマーカー＞　\r\n　【<KC UI_MAP_FREEMARKER>】設置／消去（長押し）"
+     ]
+    }
+   }
+  }
+ }
+}

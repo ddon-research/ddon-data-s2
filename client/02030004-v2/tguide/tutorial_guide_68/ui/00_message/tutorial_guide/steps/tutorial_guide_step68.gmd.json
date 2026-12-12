@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c7133868b20df3a5fd68762d3159af634c7738579a4e1bf405fc5a9ee2fc9a4a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2106473784,
+       "hash_b": 3290118201,
+       "name": "TUTORIAL_STEP_135",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3856382799,
+       "hash_b": 2479925638,
+       "name": "TUTORIAL_STEP_134",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ハンターの弓は、遠方から的確に敵の\r\n特定部位を狙えるのが特徴です\r\n\r\n弓の威力は敵との距離も影響するため、\r\nむやみな接近は避け、優位な距離\r\n射撃の《最適距離》を保ち続けるのが\r\n基本の立ち回りになります",
+      "スキルを習得すると、さまざまな効果を持った\r\n矢を放つことができます\r\n\r\nまた、ジョブ専用アイテム・特殊矢による\r\n状態異常追加など、広い戦略幅があります\r\n\r\n常に敵グループ全体を見渡し、\r\n優先的に狙うべき個体や部位を見極めましょう"
+     ]
+    }
+   }
+  }
+ }
+}

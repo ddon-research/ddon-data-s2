@@ -1,0 +1,203 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Npc": {
+         "npc_id": 23,
+         "npc_id_name": "Garada",
+         "file_path": "event\\st0881\\ev000\\fsm\\n0023",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [40.726357, 1520.0, -21496.658],
+          "angle": [0.0, -0.104719, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Npc": {
+         "npc_id": 2610,
+         "npc_id_name": "Mordred",
+         "file_path": "event\\st0881\\ev000\\fsm\\n2610",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-45.154602, 1520.0, -21492.76],
+          "angle": [0.0, 0.139626, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Npc": {
+         "npc_id": 6000,
+         "npc_id_name": "自分中心　デモ枠1〈501〉",
+         "file_path": "event\\st0881\\ev000\\fsm\\n6000",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [20.091675, 1520.875, -21300.465],
+          "angle": [0.0, 3.019419, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "Npc": {
+         "npc_id": 501,
+         "npc_id_name": "Gurdolin",
+         "file_path": "event\\st0881\\ev000\\fsm\\n6001",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-55.15537, 1521.4158, -21277.297],
+          "angle": [-0.0, 2.827433, -0.052683],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Npc": {
+         "npc_id": 21,
+         "npc_id_name": "Elliot",
+         "file_path": "event\\st0881\\ev000\\fsm\\n6002",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [113.091675, 1520.875, -21279.465],
+          "angle": [0.0, -2.984514, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "Npc": {
+         "npc_id": 13,
+         "npc_id_name": "Lise",
+         "file_path": "event\\st0881\\ev000\\fsm\\n6003",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [186.30864, 1521.5938, -21330.69],
+          "angle": [0.0, -2.478368, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

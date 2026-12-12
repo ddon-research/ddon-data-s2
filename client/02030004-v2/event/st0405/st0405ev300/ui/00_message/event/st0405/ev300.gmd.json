@@ -1,0 +1,31 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "諸君の",
+      "グリッテン砦防衛隊への参加",
+      "感謝する！",
+      "オーク相手に情けは無用！",
+      "斬り、刺し、打ち捨てにして進め！",
+      "覚者たちよ！",
+      "存分に名をあげよ！",
+      "いざ",
+      "戦野へ！"
+     ]
+    }
+   }
+  }
+ }
+}

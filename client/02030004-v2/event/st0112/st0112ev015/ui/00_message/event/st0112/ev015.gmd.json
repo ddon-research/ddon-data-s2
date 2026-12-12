@@ -1,0 +1,30 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "やはり、フィンダムに乗り込むしかありません",
+      "ゲートの向こう側へ渡り\r\n原因を取り除かなくては――",
+      "しばらくの間、時間をください",
+      "一方通行のこの、“ゲート”――\r\nわたしの力で、必ず開きます",
+      "再び一つとなった覚者たちは\r\n諸悪の根源と目された黒騎士を退けることに成功した",
+      "しかし、侵食魔が跋扈する状況は、まだ変わらない",
+      "フィンダム大陸へ渡る準備が粛々と進む中――",
+      "覚者たちはひとときの安息を夢見た――"
+     ]
+    }
+   }
+  }
+ }
+}

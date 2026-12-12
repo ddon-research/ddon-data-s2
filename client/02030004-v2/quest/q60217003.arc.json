@@ -1,0 +1,70 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60217003",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60217003_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32848,
+   "stream": {
+    "sha256": "d6fb5b1fd189b3858458aa279e0a44d732a58254bc7588b7d12ced022d2ecf88",
+    "zlib": "eJxz93VhYGJmZEAGbFCcBcTCQCl2IB2SWlESnpoElv8kcMj0T0PRdxCbEYphYoJQM5iA2K851vbAzaQUJagYMxAnZx1k3jHp6lwTqBgLEGvdvRwdfjnutRtUjBWID+w5cdjCNnVOBAPtwH8gYKAxYIbSrHjUMDGMglEwCnABUBlRaGZgZGhuYGAcb2AQb2hhRkDAyNjCHE3E1MAATcTE1BxDlyWDd2ZeemKOgnNiXmV+nkJIUWZijpXC873rHjf2Pu3b/bip63HjuhcrZjxr28bwuGnF4+ZVj5sWPW6e97hp5+Om/Y+b9zxu7H7c1PlkV/eT3dtASldufr5lw+OmSS8a5wGN4OV6OrX/5cKeF8sXP9u463Hj6mc9Ex83NTDY+AU4KxiZG1jYQfTDtT1ftOvFqt7HjTMfN3Uz2ASHuCtYmBkDFa1+OmEiSGljC1iribkpUGvTpGd9i4BqGZ7s3vRy2mQQv3vGs7nzHzdOf9w4/+XaKc87V4KcsqLvyZ4JUDODUgvyi0oUSvIVEG5QyMxTsAkO8A9RsDC3tGMAAF3O0cAAAAAAAA=="
+   }
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60217003",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33280
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60217003",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33544
+  },
+  {
+   "path": "quest\\60217003\\st0863_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 33728
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60217003",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33816
+  },
+  {
+   "path": "quest\\60217003\\q60217003_st0863",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 35168
+  },
+  {
+   "path": "quest\\60217003\\st0863_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 36480
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60217003_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 36520
+  },
+  {
+   "path": "quest\\60217003\\npc\\battle_npc",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 36552
+  }
+ ]
+}

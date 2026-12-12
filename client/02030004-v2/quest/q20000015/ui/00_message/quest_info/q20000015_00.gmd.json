@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bc0d2854a29582626eda469505b38f6fcceff131b379a2497ef1f309b77f3c23"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4100327461,
+       "hash_b": 486791222,
+       "name": "q20000015_00_224",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4100327461,
+       "hash_b": 486791222,
+       "name": "q20000015_00_224",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4100327461,
+       "hash_b": 486791222,
+       "name": "q20000015_00_224",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4100327461,
+       "hash_b": 486791222,
+       "name": "q20000015_00_224",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3566218783,
+       "hash_b": 2536990809,
+       "name": "q20000015_00_892",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 407548669,
+       "hash_b": 3355977775,
+       "name": "q20000015_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2426683364,
+       "hash_b": 1174771087,
+       "name": "q20000015_00_959",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Knight and Arisen",
+      "ハインツの依頼を聞き\r\n対象の敵を討伐する",
+      "<NAME AREA>の何処かに\r\n覚者の探索能力を見込み、相談したい者がいるという",
+      "ハインツ副団長、オレはすごく評価してる\r\n確かに、ゲルト団長に比べて威厳には欠けるけど\r\n組織のまとめ役としてはああいうタイプがいいんだよ\r\n今日は意気込んだ表情をしてたから、軍議か何か\r\nあったのかもね\r\nテキパキと指示を出す姿、カッコいいと思うなあ",
+      "Seek out the enemies at the marked location",
+      "Defeat the enemy encountered",
+      "Report to Heinz"
+     ]
+    }
+   }
+  }
+ }
+}

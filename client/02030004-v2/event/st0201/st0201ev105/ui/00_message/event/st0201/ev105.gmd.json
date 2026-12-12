@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者よ――\r\n厄災の兆しがある",
+      "忌まわしき力の証――\r\n《竜王の指輪》の波動を感じるのだ――",
+      "あの指輪を最後に持ちえたのは\r\n３００有余年前の、ひとりの覚者――",
+      "指輪はその者とともにレスタニアの大地から\r\n消えたはずだが――",
+      "混乱の時代に再び震えだしたようだ",
+      "覚者よ――《竜王の指輪》を探し出し\r\n破壊してしまうのだ",
+      "過ぎたる力は世を乱す\r\nこれ以上の混乱は手に余ろうからな"
+     ]
+    }
+   }
+  }
+ }
+}

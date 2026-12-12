@@ -1,0 +1,34 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 1,
+     "field_area_id_name": "Lestania",
+     "marker_info_list": [
+      {
+       "pos": [-44578.164, 21143.312, -291976.88],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-8373.73, 23894.422, -313296.3],
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

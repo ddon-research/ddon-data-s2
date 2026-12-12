@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3505cd3bf11e849f7331e01226e12780488d7eecb047618f6a7ad6e2bf346335"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2227023223,
+       "hash_b": 1904973602,
+       "name": "q40201023_00_363",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2227023223,
+       "hash_b": 1904973602,
+       "name": "q40201023_00_363",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】亡都メルゴダ：治安維持討伐",
+      "居住区管理者として、覚者様に依頼がございます\r\n近頃、活性化した<LQEM>の姿が頻繁に目撃されるようになりました\r\nまだ居住区へは接近しておりませんが、念のため<LQEM>体ほど退けていただけないでしょうか\r\n無理にとは申しません、こちらにいらっしゃる間にご対応くださればと――"
+     ]
+    }
+   }
+  }
+ }
+}

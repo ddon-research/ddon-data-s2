@@ -1,0 +1,334 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "478ad28016e3447e81290d4c6eb3de43a4dacbb869415e9f86be92a4f14eb78f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2414413261,
+       "hash_b": 1829281698,
+       "name": "area_list_title",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2952437538,
+       "hash_b": 2908876708,
+       "name": "area_list_title_sub",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3312336167,
+       "hash_b": 1109351274,
+       "name": "area_list_header0",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1564195664,
+       "hash_b": 366267093,
+       "name": "area_list_header1",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 783562632,
+       "hash_b": 3985143828,
+       "name": "area_list_header2",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1982370538,
+       "hash_b": 2818666822,
+       "name": "area_list_err_no_permission",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1320379904,
+       "hash_b": 2624686588,
+       "name": "result_hotspot_discovered",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2204592219,
+       "hash_b": 822281967,
+       "name": "sally_leave_party_confirm",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2025052882,
+       "hash_b": 702318771,
+       "name": "sally_not_enough_cost_select",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 390773608,
+       "hash_b": 846274618,
+       "name": "sally_use_gp",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1647668917,
+       "hash_b": 2422238737,
+       "name": "sally_open_onlineshop",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1289914225,
+       "hash_b": 3245616899,
+       "name": "sally_recover_cost_confirm",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1810179499,
+       "hash_b": 3888049658,
+       "name": "sally_recover_cost_notice",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2608319678,
+       "hash_b": 1961569559,
+       "name": "sally_condition",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1313319994,
+       "hash_b": 1773568198,
+       "name": "sally_hot_spot",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2653249376,
+       "hash_b": 573215117,
+       "name": "sally_nothing",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2341259972,
+       "hash_b": 1297790614,
+       "name": "sally_normal",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1332421099,
+       "hash_b": 912351387,
+       "name": "sally_with_support",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2060360389,
+       "hash_b": 3832534154,
+       "name": "sally_normal_confirm",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2491228,
+       "hash_b": 1792878441,
+       "name": "sally_with_support_confirm",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1964186870,
+       "hash_b": 263623907,
+       "name": "sally_with_support_not_enough_gp_select",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2233816973,
+       "hash_b": 1110906424,
+       "name": "sally_normal_notice",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3221985138,
+       "hash_b": 749196829,
+       "name": "sally_with_support_notice",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 476229388,
+       "hash_b": 2456103951,
+       "name": "sally_state_wait_notice",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1214169029,
+       "hash_b": 2427167621,
+       "name": "sally_state_not_enough_cost_notice",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1290817266,
+       "hash_b": 1951684590,
+       "name": "sally_state_check_reward_notice",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1654757917,
+       "hash_b": 1736809577,
+       "name": "sally_hot_spot_with_support",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 839100463,
+       "hash_b": 3272687249,
+       "name": "sally_stop",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2883178847,
+       "hash_b": 857378244,
+       "name": "sally_stop_confirm",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3946959888,
+       "hash_b": 2374136032,
+       "name": "sally_stop_notice",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2604013512,
+       "hash_b": 2969549135,
+       "name": "sally_need_partner_notice",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2396753295,
+       "hash_b": 987765076,
+       "name": "sally_error_already_supported",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3436020801,
+       "hash_b": 1251588392,
+       "name": "sally_error_cannot_support",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 818091369,
+       "hash_b": 2864019505,
+       "name": "sally_state_not_have_expedition",
+       "link": 2
+      }
+     ],
+     "messages": [
+      "Dispatch Area",
+      "Expedition Area",
+      "Area",
+      "Hotspot",
+      "Dispatch Num",
+      "そのエリアに遠征する権利を購入していません",
+      "Found a hotspot in <VAL>",
+      "ポーン遠征隊に派遣するため\r\nパーティーを離脱しますがよろしいですか？\r\n\r\n<COL aa1414>※パーティーからメインポーンがいなくなると\r\n　サポートポーンも自動的に離脱します</COL>",
+      "現在、ポーン遠征隊を派遣することができません\r\n\r\n再度、ポーン遠征隊を派遣するには\r\n次回のリセット時間までお待ちいただくか\r\n<COL ffdc78>黄金石<VAL>個</COL>を使用することで直ちに派遣できます\r\n\r\n(リセット時間はプレイマニュアルをご覧ください)",
+      "Use Golden Gemstone",
+      "Open Online Shop",
+      "<COL ffdc78>黄金石<VAL>個</COL>を消費して\r\n直ちに派遣できるようにしますか？\r\n（所持数：<VAL>）",
+      "直ちに派遣できるようになりました",
+      "Pawn: %s\r\nDestination: %s\r\nSituation: %s",
+      "<COL ffdc78>Hotspot</COL>",
+      "Nothing in particular",
+      "Normal dispatch",
+      "Enhanced dispatch using Golden Gemstone",
+      "Are you sure you want to dispatch\r\nthe Pawn Expedition Corps normally?",
+      "<COL ffdc78>強化派遣</COL>すると<COL ffdc78>希少なアイテム</COL>が確実に入手できます\r\n<COL ffdc78>黄金石<VAL>個</COL>を消費して強化派遣しますか？\r\n（所持数：<VAL>）",
+      "黄金石が不足しています\r\n強化派遣するには<COL ffdc78>黄金石<VAL>個</COL>が必要です\r\n（所持数：<VAL>）",
+      "Pawn Expedition Corps dispatched normally.",
+      "ポーン遠征隊を<COL ffdc78>強化派遣</COL>しました",
+      "ポーン遠征隊を派遣していません\r\nパートナーポーンから派遣がおこなえます",
+      "ポーン遠征隊を派遣していません\r\n\r\n再度、ポーン遠征隊を派遣するには\r\n次回のリセット時間までお待ちいただくか\r\n黄金石を使用することで直ちに派遣できます\r\nパートナーポーンを訪ねてみてください\r\n\r\n(リセット時間はプレイマニュアルをご覧ください)",
+      "ポーン遠征隊が帰還しています\r\n<COL ffdc78>パートナーポーンから報酬を確認してください</COL>",
+      "<COL ffdc78>Hotspot (Enhanced dispatch)</COL>",
+      "Stop dispatch",
+      "ポーン遠征隊の派遣を中止しますか？\r\n\r\n再度、ポーン遠征隊を派遣するには\r\n次回のリセット時間までお待ちいただくか\r\n黄金石を使用することで直ちに派遣できます\r\n\r\n(リセット時間はプレイマニュアルをご覧ください)",
+      "ポーン遠征隊の派遣を中止しました\r\n次回、クラン拠点へ訪れた時に帰還します",
+      "ポーン遠征隊を派遣するには\r\nパートナーポーンが必要です",
+      "すでに強化派遣しています",
+      "強化派遣はホットスポットでのみ使用可能です",
+      "ポーン遠征隊が解放されていません\r\nポーン遠征隊は拠点拡張から購入できます"
+     ]
+    }
+   }
+  }
+ }
+}

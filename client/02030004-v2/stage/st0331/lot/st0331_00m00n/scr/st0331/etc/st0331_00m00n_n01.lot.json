@@ -1,0 +1,79 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Npc": {
+         "npc_id": 8013,
+         "npc_id_name": "野良ポーン14〈550〉",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 5,
+         "def_npc_mot_no": 30,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": true,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-652.9574, -994.83673, -466.42822],
+          "angle": [0.015385, 1.51963, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Npc": {
+         "npc_id": 8014,
+         "npc_id_name": "野良ポーン15〈551〉",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 5,
+         "def_npc_mot_no": 11,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [637.1541, -996.9654, -621.73303],
+          "angle": [-0.0, 1.152074, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

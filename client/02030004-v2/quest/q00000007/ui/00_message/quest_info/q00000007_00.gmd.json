@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cec6b76878c5d410bcb570cf99d0a4ab86a7630ba054cb8966b163631aab8c74"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3868551578,
+       "hash_b": 1354278176,
+       "name": "q00000007_00_7",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3868551578,
+       "hash_b": 1354278176,
+       "name": "q00000007_00_7",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3910676398,
+       "hash_b": 3365937970,
+       "name": "q00000007_00_973",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1475266118,
+       "hash_b": 4136318979,
+       "name": "q00000007_00_974",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2806988179,
+       "hash_b": 819483429,
+       "name": "q00000007_00_975",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1843148717,
+       "hash_b": 2707220494,
+       "name": "q00000007_00_976",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2642267256,
+       "hash_b": 1729069864,
+       "name": "q00000007_00_977",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The House of Steam",
+      "イリスの所在を確かめ神殿に連れ戻す",
+      "Find Iris' whereabouts by talking to the people in the Audience Chamber",
+      "Go to the hot springs of Kinoza and find Iris' whereabouts",
+      "Speak with manager Roy in Kinoza Mineral Springs",
+      "Enter the springs",
+      "Report back to the Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

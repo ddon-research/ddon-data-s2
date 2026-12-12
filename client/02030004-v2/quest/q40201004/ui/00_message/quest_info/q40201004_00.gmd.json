@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2fbd386a74fc880411ec43615ad8369e7f511792b01bef151789002d9860e1d4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2296675627,
+       "hash_b": 1164493727,
+       "name": "q40201004_00_344",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2296675627,
+       "hash_b": 1164493727,
+       "name": "q40201004_00_344",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ブリア海岸：物資供給",
+      "ローテスでの長期採集を頼む！\r\n<LQIM>を<LQVA>個集めてほしいんだ\r\nたまにはさざ波の音を聞きながら、ゆったり採集ライフも良いもんだよ！"
+     ]
+    }
+   }
+  }
+ }
+}

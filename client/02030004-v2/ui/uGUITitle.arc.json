@@ -1,0 +1,182 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\title_menu_win",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "ac74489c925467128428f96d3e1ff4be128130dd82aac6e3f1876ac38fb06749",
+    "zlib": "eJxz93VhYGJmZEAGLFBsC8QOQMwOxCGpFSXhqUlgeXfe7xVKmxjfwtSDdDPuzk2tUDOxE4CKMQFx4625FT2V1XYyUDFmIO588eepS/XSc9oMgxMwMQw+wMhAOWBmGAVDDfwHAoZhDkoyS3JS45PzCyqLMtMzSqD8xJzUIjA7E8gpSy0qzszPQ5aKz8xLSa1gUHZ2DHD291Vw9tfTUfAJcdFTMDIwNFVw9PFRCPJ09wgJVghyDXYNCnN10WNgCIMY837PLIbwxKK8zLx0BgD4bkLqAAAAAAAA"
+   }
+  },
+  {
+   "path": "ui\\07_localize\\jpn\\word_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 32984
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 265816
+  },
+  {
+   "path": "ui\\05_title\\title0_HQ_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 291208
+  },
+  {
+   "path": "ui\\05_title\\title1_HQ_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 294248
+  },
+  {
+   "path": "ui\\05_title\\title2_HQ_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 508832
+  },
+  {
+   "path": "ui\\04_event\\titlebg_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 549344
+  },
+  {
+   "path": "ui\\04_event\\title04_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 858856
+  },
+  {
+   "path": "ui\\04_event\\effect_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 912576
+  },
+  {
+   "path": "ui\\04_event\\title01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 927832
+  },
+  {
+   "path": "ui\\04_event\\title02_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1120584
+  },
+  {
+   "path": "ui\\04_event\\title03_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1173016
+  },
+  {
+   "path": "ui\\05_title\\title_00",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1188432
+  },
+  {
+   "path": "sound\\stream\\sfx\\id_start\\id_start",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 1196560
+  },
+  {
+   "path": "movie\\fullscreen",
+   "type_id": 2013850128,
+   "quality": 2,
+   "offset": 1196744
+  },
+  {
+   "path": "sound\\stream\\ev\\se\\st0101\\ev070\\st0101ev070",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 1196768
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0101\\ev070\\st0101ev070_dia",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 1196944
+  },
+  {
+   "path": "sound\\stream\\ev\\bgm\\st0101\\st0101_ev070_bgm",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 1197128
+  },
+  {
+   "path": "event\\st0101\\ev070\\st0101ev070",
+   "type_id": 1275967545,
+   "quality": 2,
+   "offset": 1198360
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_cursor",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1199544
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_decide",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1206664
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_cansel",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1239856
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_new_create",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1245080
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_decide_server",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1282064
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_decide_lobby",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1300280
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\id_title",
+   "type_id": 366445307,
+   "quality": 2,
+   "offset": 1335240
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\id_title",
+   "type_id": 466372966,
+   "quality": 2,
+   "offset": 1335432
+  },
+  {
+   "path": "ui\\00_message\\event\\st0101\\ev070",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 1335576,
+   "stream": {
+    "sha256": "6df607122229404caab7e8b54e4d93cb2a538f6e803708afa3c5ec98cc7673f0",
+    "zlib": "eJxtVctuHEUUbUACaaT5h5I3SGg0ivAyq6BAiARiEynrmu4708X0VI2qqqeZrKY7wdjYJEAUA2EBiPAQiyCxQiEi/0LZGK/yCzm3um0HTyxL3V2+j3POPbd85f3LycuvvJSc/3mjex6/miSv4XmNPvLXaZSE1e3DB7+E+laofwvN7tHnW08fb4f6bqh/Dc2d0Hz69PFOqH//d/uLsPo41HsHT34I9deh/plTmt3QbCMmNE2/F+r7of4Ref/d2gr1bnz/jj9XN0O9fRp78Nc+6oW64bz671B/G5q7YXWHkcSENu2PCAARDw8ePTreB56Hx5/cPnxykzH8uX90bw8nXRXUrbdC82W/d/hgh3sxuq9i8bYYAkHxG0bV7HAvkVzLSUidKtJezKQuXWrV3DuRKZeaBVnKhNLibetJXCbSUvd73hSZMGPhkTqxJL2YKj3JzIwP3yPnpVZykFQ5ssWINCLyGFwhzJ1kXs8V17RyYnSi0HFOZl4gKGYZqwdJIfGkbJBInYlClpOcsmFEnKqFKtQN6ZXRjKESc2vcnKwp3QB90DAi6/csMQmdMssMh0jxZUbCmzUUF5+HEYuCeaUcMyNt0D5m2WW/x7Uc0VSwRKmZgZjIIk+UoGI8TN41FXceJJtvboolSesEeoCKuAL5SHc9Bc3ITiAyKqe5LArSE4LE56AxkpH0vqCWf/sOcX2FoUQmvjICsSg1NrbfY2A4t0Qik0sX2befWk1y73g+CiU4taMsK4mOHAYEpvTgRa2WaIfzESuaD5NLKGXapq7UVjk6menYlBbhaDhIjn6KG1HvHa/ux01p/fd9aD5jl9a7/6zu4TdZo+qtKmdzjJox93vO2zKdxvL/Vy4zFTwyKv3aIF93wMosefwO1HTG9m7tVxgXM5QVBce07uISWVt3TEXBKrcDP5OnpU8MCXnRx5YKRWOBDWDndMAH65RyCbuU4zGvE8wDcylawKqiMqWOC+ZPh9rq6/PSwY6nYM4VtBKqZ7FrTrJTCv07IxVqNooTd0Za1IV+SneOd1NF7mIiC4lNQYfUlFhnbXzbpiOLSCwW820h2wiU85X+sORboVUrije3csmb+RbBegSF9WSwNhThpMqw3XJawB0bV4Vju+POmZJYmlJcYiPpwUaywSW1qfDG520Y1ttTiiuKATgPzkP8/R1jxVWRSg34WDKQIemikZdcyJlYucoNJrBgYAv2qD27pBA0KhX4SwGfAXfOdxuUOuvHfT6wGbZpVsI5I8I3XOX5Zjq5RQpARhwPjsvzkcb/FcgPvJsXLrQXwAuMoXRqGXK3dLqcjdCo26ZOEewascWk8GrW2QPy8FWiqSqWXVxSKejEvE63cxKn5p6/lofJM3NKwikA"
+   }
+  }
+ ]
+}

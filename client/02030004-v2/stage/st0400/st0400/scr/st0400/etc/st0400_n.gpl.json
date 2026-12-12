@@ -1,0 +1,154 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "55e0f95e4638c2dc740c8e484f4d1d63954ddfc894c86b89bbd44ccfaf5d6f78"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 400,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 400,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 0,
+       "layout_flag_no": 1221,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 400,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 0,
+       "layout_flag_no": 1601,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 400,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": true,
+       "data_lot_flag": 3452764170,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 1221,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": true,
+       "set_max": 0,
+       "delete_lot_flag": true,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

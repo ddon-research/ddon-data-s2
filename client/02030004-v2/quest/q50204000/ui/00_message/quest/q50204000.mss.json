@@ -1,0 +1,469 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 22660,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564614,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22661,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564615,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22662,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564616,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22663,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564617,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22664,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564618,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22665,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564613,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22666,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564612,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22667,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564611,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22668,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 564610,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22678,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 565280,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 21288,
+       "npc_id": 2610,
+       "npc_id_name": "Mordred",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 553102,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 566215,
+         "gmd_index": 11,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 566216,
+         "gmd_index": 12,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 21289,
+       "npc_id": 23,
+       "npc_id_name": "Garada",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": false,
+       "messages": [
+        {
+         "msg_serial": 553103,
+         "gmd_index": 13,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        },
+        {
+         "msg_serial": 566217,
+         "gmd_index": 14,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22798,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 570834,
+         "gmd_index": 15,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22799,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 570835,
+         "gmd_index": 16,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22800,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 570836,
+         "gmd_index": 17,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22801,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 570837,
+         "gmd_index": 18,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22815,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 573345,
+         "gmd_index": 19,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22816,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 573346,
+         "gmd_index": 20,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22817,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 573347,
+         "gmd_index": 21,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 22818,
+       "npc_id": 1,
+       "npc_id_name": "The White Dragon",
+       "group_name_serial": 0,
+       "group_type": 1,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 573348,
+         "gmd_index": 22,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": -1,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rEffectProvider",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect_provider": {
+    "V20": {
+     "effect_indices": [
+      {
+       "elements": []
+      },
+      {
+       "elements": [
+        {
+         "effect_release_ver": 0,
+         "effect_lists": [
+          "effect\\efl\\em\\ecm\\ecm006\\l_ecm006_04_00",
+          "effect\\efl\\em\\ecm\\ecm006\\l_ecm006_04_03",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ],
+         "effect_2d": "",
+         "resource_type": 0,
+         "effect_type": 1,
+         "set_type": 1,
+         "end_type": 1,
+         "group_flag": 4294967295,
+         "material_flag": 1,
+         "position": [0.0, 0.0, 120.0],
+         "cam_ofs": [0.0, 0.0, 0.0],
+         "direction": [0.0, 0.0, 0.0],
+         "direction_amp": [0.0, 0.0, 0.0],
+         "axis_type": 6,
+         "order": 4,
+         "parent_no": 0,
+         "joint_no": 4294967295,
+         "pos_type": 0,
+         "rot_type": 0,
+         "default_color": 4294967295,
+         "default_color_rate": 0.0,
+         "default_color_mode": 0,
+         "alpha_scale": 1.0,
+         "light_priority": 160,
+         "scale": 1.0,
+         "scale_amp": 0.0,
+         "delta_time_coef": 1.0,
+         "incidence_angle_enable": false,
+         "land_set_enable": true,
+         "land_dir_enable": true,
+         "om_material_enable": false,
+         "zone_correct_type": 0,
+         "loop_frame": 1,
+         "e2d_type": 0,
+         "land_length": 100.0,
+         "custom_flag": 0,
+         "parent_relation_flag": 4294967295,
+         "adhesion_divide_max": 0,
+         "weather_on_bit": [4294967295],
+         "zone_on_bit": 4294967295,
+         "quake_type": 0,
+         "create_cost": 0,
+         "finish_fade_out_frame": 0.0
+        }
+       ]
+      }
+     ],
+     "mot_syncs": [
+      {
+       "motion_no": 398,
+       "blend_index": 255,
+       "start_frame": 20.0,
+       "end_frame": 0.0,
+       "interval": 0.0,
+       "leave_flag": false,
+       "set_once_flag": false,
+       "efc_index_no": 1,
+       "efc_element_no": 0
+      }
+     ],
+     "events": []
+    }
+   }
+  }
+ }
+}

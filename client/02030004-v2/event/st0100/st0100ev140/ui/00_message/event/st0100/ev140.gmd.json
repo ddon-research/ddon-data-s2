@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "はぁ――はぁ――\r\nオレが倒れたら――黒騎士様が動き出すぞ",
+      "魔物どもが主の意思により動くとなれば――",
+      "クックックッ――\r\nもはやレスタニアに安寧はない――",
+      "すっごい捨て台詞だったよね\r\nこれで腐れ縁に終止符！　やったね！",
+      "口惜しい――どうして記憶が戻らないの？\r\nどうして？"
+     ]
+    }
+   }
+  }
+ }
+}

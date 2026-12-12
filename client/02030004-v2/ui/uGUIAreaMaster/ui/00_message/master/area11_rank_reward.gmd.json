@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6a35703abba77e9b1aa2c16175ec8fc1b6be4c47241fc41ab951b00f4b0eae42"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4075059173,
+       "hash_b": 431070256,
+       "name": "AREA_RANK_REWARD_156",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 439993581,
+       "hash_b": 427540377,
+       "name": "AREA_RANK_REWARD_157",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3331544658,
+       "hash_b": 492587150,
+       "name": "AREA_RANK_REWARD_158",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 776922458,
+       "hash_b": 496397095,
+       "name": "AREA_RANK_REWARD_159",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4293863829,
+       "hash_b": 828579894,
+       "name": "AREA_RANK_REWARD_160",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 389192349,
+       "hash_b": 833160095,
+       "name": "AREA_RANK_REWARD_161",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4112861636,
+       "hash_b": 821520228,
+       "name": "AREA_RANK_REWARD_162",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 502856396,
+       "hash_b": 809321677,
+       "name": "AREA_RANK_REWARD_163",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3933989175,
+       "hash_b": 843820690,
+       "name": "AREA_RANK_REWARD_164",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 44456511,
+       "hash_b": 847351099,
+       "name": "AREA_RANK_REWARD_165",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1433345660,
+       "hash_b": 4069261798,
+       "name": "AREA_RANK_REWARD_231",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3078147365,
+       "hash_b": 4090651933,
+       "name": "AREA_RANK_REWARD_232",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1604681261,
+       "hash_b": 4078454452,
+       "name": "AREA_RANK_REWARD_233",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2821090774,
+       "hash_b": 4050562283,
+       "name": "AREA_RANK_REWARD_234",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3306487502,
+       "hash_b": 783954092,
+       "name": "AREA_RANK_REWARD_333",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"奇岩谷\" and area restored",
+      "Introduction to \"Warrior\" Job Master",
+      "New powerful enemy at \"East Zandora Ruins\"",
+      "Support goods rank up",
+      "Unblock area \"Lakebottom Connecting Passage\"",
+      "New powerful enemy at \"Zandora Lighthouse\"",
+      "New powerful enemy at \"Garden of Curses\"",
+      "Unblock area \"Dead Lord's Labyrinth\"",
+      "Support goods rank up",
+      "Release \"Eastern Zandora\" Portcrystals",
+      "New powerful enemy at \"Weeping Corpse Ground\"",
+      "Unblock area \"Mysterious Mausoleum\"",
+      "New powerful enemy at \"Mysterious Mausoleum\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

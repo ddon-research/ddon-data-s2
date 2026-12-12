@@ -1,0 +1,177 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "OmTreasureBox": {
+         "item_list_id": 1238,
+         "gathering_type": 12,
+         "is_gather_enemy": false,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om513052",
+           "unit_id": 513052,
+           "position": [7560.8374, 2339.9395, -45636.92],
+           "angle": [-0.0, -1.787545, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "OmTreasureBox": {
+         "item_list_id": 1238,
+         "gathering_type": 32,
+         "is_gather_enemy": false,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om513052",
+           "unit_id": 513052,
+           "position": [7225.326, 2338.7131, -45945.797],
+           "angle": [-0.0, -0.555441, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "OmTreasureBox": {
+         "item_list_id": 1239,
+         "gathering_type": 12,
+         "is_gather_enemy": false,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om513052",
+           "unit_id": 513052,
+           "position": [-2799.402, -17.497223, -45977.28],
+           "angle": [-0.0, 0.184702, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "OmTreasureBox": {
+         "item_list_id": 1239,
+         "gathering_type": 12,
+         "is_gather_enemy": true,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om513052",
+           "unit_id": 513052,
+           "position": [-4057.3862, 40.80493, -43087.324],
+           "angle": [-0.0, 0.187663, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

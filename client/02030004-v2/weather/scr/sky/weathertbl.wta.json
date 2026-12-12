@@ -1,0 +1,788 @@
+{
+ "class": "rWeatherInfoTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "weather_info_tbl": {
+    "V16": {
+     "records": [
+      {
+       "id": 0,
+       "to_frame": 200.0,
+       "water_l_rate": 1.0,
+       "weather_attr_flag": [0],
+       "scripts_efc_scripts_elems_1": [],
+       "scripts_efc_scripts_elems_2": [],
+       "scripts_efc_scripts_elems_3": [],
+       "scripts_sound_scripts_elems_1": [],
+       "scripts_sound_scripts_elems_2": [],
+       "scripts_sound_scripts_elems_3": []
+      },
+      {
+       "id": 1,
+       "to_frame": 200.0,
+       "water_l_rate": 1.0,
+       "weather_attr_flag": [0],
+       "scripts_efc_scripts_elems_1": [],
+       "scripts_efc_scripts_elems_2": [],
+       "scripts_efc_scripts_elems_3": [],
+       "scripts_sound_scripts_elems_1": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639030392849,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639028416764,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056637423870002,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056637423870002,
+          "req_no": 100,
+          "req_type": 0
+         }
+        }
+       ],
+       "scripts_sound_scripts_elems_2": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639030392849,
+          "req_no": 200,
+          "req_type": 1
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056639030392849,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639028416764,
+          "req_no": 200,
+          "req_type": 1
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056639028416764,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056637423870002,
+          "req_no": 200,
+          "req_type": 1
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056637423870002,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056637423870002,
+          "req_no": 200,
+          "req_type": 1
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056637423870002,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        }
+       ],
+       "scripts_sound_scripts_elems_3": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639030392849,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639028416764,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056637423870002,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056637423870002,
+          "req_no": 205,
+          "req_type": 0
+         }
+        }
+       ]
+      },
+      {
+       "id": 2,
+       "to_frame": 200.0,
+       "water_l_rate": 0.5,
+       "weather_attr_flag": [0],
+       "scripts_efc_scripts_elems_1": [],
+       "scripts_efc_scripts_elems_2": [],
+       "scripts_efc_scripts_elems_3": [],
+       "scripts_sound_scripts_elems_1": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 100,
+          "req_type": 0
+         }
+        }
+       ],
+       "scripts_sound_scripts_elems_2": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 200,
+          "req_type": 1
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056638143389732,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 200,
+          "req_type": 1
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056638143389732,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 200,
+          "req_type": 1
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056638143389732,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 200,
+          "req_type": 1
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056638143389732,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        }
+       ],
+       "scripts_sound_scripts_elems_3": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056638143389732,
+          "req_no": 205,
+          "req_type": 0
+         }
+        }
+       ]
+      },
+      {
+       "id": 3,
+       "to_frame": 200.0,
+       "water_l_rate": 0.25,
+       "weather_attr_flag": [2],
+       "scripts_efc_scripts_elems_1": [
+        {
+         "CWSCTimer": {
+          "begin_frame": 0.0,
+          "end_frame": 250.0,
+          "enable_stage_no": [100, 7, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 7, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 1
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 120, 121, 122, 123],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 1
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 1
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [130, 131, 132, 133, 134, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 1
+         }
+        }
+       ],
+       "scripts_efc_scripts_elems_2": [
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 7, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 0
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 120, 121, 122, 123],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 0
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 0
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [130, 131, 132, 133, 134, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 0
+         }
+        }
+       ],
+       "scripts_efc_scripts_elems_3": [
+        {
+         "CWSCTimer": {
+          "begin_frame": 0.0,
+          "end_frame": 250.0,
+          "enable_stage_no": [100, 7, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 7, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 2
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 120, 121, 122, 123],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 2
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 2
+         }
+        },
+        {
+         "CWSCEpv": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [130, 131, 132, 133, 134, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 1304103946890097051,
+          "index_no": 0,
+          "element_no": 2
+         }
+        }
+       ],
+       "scripts_sound_scripts_elems_1": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 100,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 100,
+          "req_type": 0
+         }
+        }
+       ],
+       "scripts_sound_scripts_elems_2": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 7, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 200,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056639935224543,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSoundVolume": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "sound_volume": 96.0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 200,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056639935224543,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSoundVolume": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "sound_volume": 96.0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 200,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056639935224543,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSoundVolume": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "sound_volume": 96.0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 200,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSoundRnd": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource_id": 2003056639935224543,
+          "req_frame": 300.0,
+          "req_nos": [1, 5, 10, 15]
+         }
+        },
+        {
+         "CWSCSoundVolume": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "sound_volume": 96.0
+         }
+        }
+       ],
+       "scripts_sound_scripts_elems_3": [
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [100, 0, 0, 0, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [110, 111, 112, 113, 114, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [120, 121, 122, 123, 124, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 205,
+          "req_type": 0
+         }
+        },
+        {
+         "CWSCSound": {
+          "begin_frame": 0.0,
+          "end_frame": 0.0,
+          "enable_stage_no": [950, 951, 952, 953, 0, 0, 0, 0],
+          "disable_stage_no": [0, 0, 0, 0, 0, 0, 0, 0],
+          "resource": 2003056639935224543,
+          "req_no": 205,
+          "req_type": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

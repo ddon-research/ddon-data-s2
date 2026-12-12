@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 514,
+     "stage_no_name": "Howling Wind Cave",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [145.6908, 27.020813, -992.1301],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-180.27238, 0.684036, -1148.0411],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1168.8372, -595.04297, -38176.164],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1469.0143, -597.1081, -38558.543],
+       "group_no": 3,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 304,
+     "title_gmd_idx_text": "エリアランクキャップ解放",
+     "category_gmd_idx": 332,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 120
+      }
+     ]
+    }
+   }
+  }
+ }
+}

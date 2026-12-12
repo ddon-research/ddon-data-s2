@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c4cecc47f5aba2821ef7826682585cb215ee48c1128ab2df626fe28c10394fce"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3207351487,
+       "hash_b": 844964101,
+       "name": "q20055002_00_130",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3207351487,
+       "hash_b": 844964101,
+       "name": "q20055002_00_130",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3207351487,
+       "hash_b": 844964101,
+       "name": "q20055002_00_130",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3207351487,
+       "hash_b": 844964101,
+       "name": "q20055002_00_130",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3779229297,
+       "hash_b": 2990619766,
+       "name": "q20055002_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Mystery of Mysree Limestone Cave",
+      "Defeat the enemy encountered",
+      "<NAME AREA>方面から\r\n原因不明の怪音や震動が続いているとの報せがあった",
+      "今日は戦闘を避けて、道具の手入れや\r\n書物での戦術研究をしようと思っていたのだが\r\n近隣に魔物の影を見かけてしまった\r\n緊急性は低いと思うが、放置してはおけまい\r\nやれやれだ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

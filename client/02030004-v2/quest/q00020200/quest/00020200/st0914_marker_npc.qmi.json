@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 914,
+     "stage_no_name": "Morfall Chieftan's Home",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [444.19138, 4.88501, -440.09607],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [238.49075, 2.011047, -233.10489],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [593.39453, 4.88501, -241.50227],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [684.16675, 2.011047, -99.23367],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [584.54803, 2.011047, 14.53894],
+       "group_no": 0,
+       "unique_id": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2de2f471b5a300e4e59bfe4f145aff23d77bec1df38b01dc266561edfe8fa3c2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2654379733,
+       "hash_b": 1550847713,
+       "name": "TUTORIAL_STEP_425",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3988328973,
+       "hash_b": 2754395168,
+       "name": "TUTORIAL_STEP_426",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　<COL 78f5ff>レスタニア第三節：「白竜よ永遠なれ」到達！</COL>\r\n\r\n　“３００年前より蘇りし災禍の主は\r\n　　一人の覚者により討たれ、大いなる白竜は\r\n　　石化の呪縛より放たれた――\r\n\r\n　　しかし、それはただひとときの平穏\r\n　　もう一つの災禍・黄金の竜は異空に舞い\r\n　　レスタニアは未だ《理》の外にあり――”",
+      "覚者であるあなたの活躍により\r\n古の錬金術師・ディアマンテスの野望は\r\n潰えました\r\n\r\nしかし、白竜と戦い力を奪った\r\n真の災厄・黄金竜は未だ力を蓄え\r\nレスタニアのどこかに存在しています\r\n\r\n来たるべき黄金竜との決戦に向け\r\n力を蓄え、装備を鍛えましょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6c5e210c57add103632615d963c496fe3d1787a15289932a2818ad28ee436ffa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3520063001,
+       "hash_b": 4051455826,
+       "name": "q60203000_00_108",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3520063001,
+       "hash_b": 4051455826,
+       "name": "q60203000_00_108",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3589144393,
+       "hash_b": 3007839989,
+       "name": "q60203000_00_1807",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3006088880,
+       "hash_b": 478907314,
+       "name": "q60203000_00_1808",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1303935294,
+       "hash_b": 3834408778,
+       "name": "q60203000_00_1806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mysree Forest Trial: A Nightmare's Great Shadow",
+      "ミスリウ森林の問題解決のため\r\n行商人の難所に棲みついた\r\nナイトメアを討伐する",
+      "行商人の難所へ向かい危険な魔物を捜索する",
+      "Defeat the demonic threat",
+      "Report to Patricia in Lynwood village"
+     ]
+    }
+   }
+  }
+ }
+}

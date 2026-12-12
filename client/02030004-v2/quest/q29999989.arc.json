@@ -1,0 +1,34 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest_info\\q29999989_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "2f36d041c350a73c12ed8f0dbe4bf3192b69462b0dbb787165168ec78a45c098",
+    "zlib": "eJztUUtLQkEUntQIBBeto7i0ql3mogwRhNtDyKD3MoiGCqKwLFo6U2Zm9vCR9i4osY0RRZAM9UNanq5eV9O+Rc2Na7TNWrTwg48553zf+WZguj0yMhir0HdU6xwRvDcgVCPOIbzsG8Xjn3pPg7crZqyr1+oqnaVZragNOkuzRlEbdZZmNv0uk6C69Sr1vj1PyqiCCir4rzCVsfMu8NMdb6tdQ7t9rKVlzGa1/npgtbbZEdBroBmgD7Cynr84UjOsEM+4Zc52Efh3CncRJUa+e8C/azG/PB4Xz5jqDwDJFs9TQFaBRlVyAiSiBC6BblrM+c2gkj0AkhAdkNNC6Eq9DQpX8XANKAGSBrINNIy+BOUpoKaFkAGS/JRFZvgllxMGICLQ0efydEqugU6XE0gYaEiJxJWNQ7GZv6GlSG0HibdzFuUsxlmcswRne5wlOUtxts/ZThmqxVyJ/KtIJOOZ6SU8LzkG+2W3pH2qU1rWm2GPU/LNSb4pLM1j7yJe8Alj0yzGEx26X9Y8zegDpMnyoQ=="
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q29999989_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 33176
+  },
+  {
+   "path": "ui\\00_message\\quest\\q29999989",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33208
+  },
+  {
+   "path": "ui\\00_message\\quest\\q29999989",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33288
+  }
+ ]
+}

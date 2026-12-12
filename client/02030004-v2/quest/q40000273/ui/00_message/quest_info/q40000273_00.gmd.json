@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2ab02e3e6846b7a0e96e815771be75f66f2dfa505a6eb3c2ecdc24c5c65a1c81"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2828732370,
+       "hash_b": 173410913,
+       "name": "q40000273_00_273",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2828732370,
+       "hash_b": 173410913,
+       "name": "q40000273_00_273",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Won't You Get This for Me?",
+      "そうそう<LQIM>を確保しなくちゃ\r\n数は<LQVA>つ。今はそれ以上あっても仕方ないし\r\nあなたがいかないなら私が行っておくわ\r\nどうせあなたも使うでしょ？　行ってくれたら助かるけど"
+     ]
+    }
+   }
+  }
+ }
+}

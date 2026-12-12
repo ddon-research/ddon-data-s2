@@ -1,0 +1,111 @@
+{
+ "class": "rQuestTextData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_text": {
+    "V2": {
+     "texts": [
+      {
+       "kind": 0,
+       "kind_name": "QUEST_TEXT_TYPE_NAME",
+       "msg_gmd_idx": 0
+      },
+      {
+       "kind": 1,
+       "kind_name": "QUEST_TEXT_TYPE_ORDER",
+       "msg_gmd_idx": 1
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 2
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 3
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 4
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 5
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 6
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 7
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 8
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 9
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 10
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 11
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 12
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 13
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 14
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 15
+      },
+      {
+       "kind": 2,
+       "kind_name": "QUEST_TEXT_TYPE_PURPOSE",
+       "msg_gmd_idx": 16
+      },
+      {
+       "kind": 6,
+       "kind_name": "QUEST_TEXT_TYPE_REWARD_NAME",
+       "msg_gmd_idx": 17
+      },
+      {
+       "kind": 7,
+       "kind_name": "QUEST_TEXT_TYPE_GM_INFO",
+       "msg_gmd_idx": 18
+      }
+     ]
+    }
+   }
+  }
+ }
+}

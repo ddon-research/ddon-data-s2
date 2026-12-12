@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6d3ccca99941227f6bd0c81ac0590ab9c967c917313ba0b6a91598727a35b1cc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3158770074,
+       "hash_b": 2405052800,
+       "name": "q90000205_00_48",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3158770074,
+       "hash_b": 2405052800,
+       "name": "q90000205_00_48",
+       "link": 4
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3792484717,
+       "hash_b": 4268088107,
+       "name": "q90000205_00_1542",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2052669210,
+       "hash_b": 2846771860,
+       "name": "q90000205_00_1543",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3158770074,
+       "hash_b": 2405052800,
+       "name": "q90000205_00_48",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3158770074,
+       "hash_b": 2405052800,
+       "name": "q90000205_00_48",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Crucible of Demons: Heat Wave",
+      "洋撃船の仕上がりは万端！\r\n《魔物のるつぼ》への侵攻作戦は意気揚々と展開中だ！\r\n爆炎の大竜、エルダードラゴンを仕留められるかは\r\nおまえたちの腕と運しだい！\r\n値千金、一攫千金の戦いに持てる戦技の全てをぶつけよ！",
+      "Defeat dragons and aim for more than 4000pt",
+      "Find and defeat \"Time Bonus\" enemies for a time bonus",
+      "The Crucible of Demons: Heat Wave (Result Reward)",
+      "命知らずども！白竜神殿港洞に集まれ！\r\n爆炎の大竜、エルダードラゴンを仕留めるため\r\n≪魔物のるつぼ≫へ飛び込め！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2437dff20f5fa9c3c7c98115f7ee8dd51aded3f2879fcd18bbb1a6408213a435"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 882827695,
+       "hash_b": 63647637,
+       "name": "q40200012_00_312",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 882827695,
+       "hash_b": 63647637,
+       "name": "q40200012_00_312",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "土産の材料",
+      "急ぎの用ではないのですが、\r\n<LQIM>を<LQVA>個ほどいただけないでしょうか\r\n小さなおもちゃでも作って、レスタニアの子供たちへの土産としたいのです"
+     ]
+    }
+   }
+  }
+ }
+}

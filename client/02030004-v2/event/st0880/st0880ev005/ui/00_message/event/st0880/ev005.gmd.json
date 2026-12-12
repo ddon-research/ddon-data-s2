@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "“芯脈”さえ治癒できれば\r\nフィンダムは回復すると父から聞いていましたが――",
+      "おそらく、樹内にはまだ多くの侵食魔が\r\n残っているのでしょう",
+      "“芯脈”の浄化中に襲われたら\r\n雫が――治癒が無駄になってしまう――",
+      "まず、樹内の侵食魔の掃討が必要です",
+      "わたしは父の到着を待ち\r\n浄化の準備を始めたいと思います"
+     ]
+    }
+   }
+  }
+ }
+}

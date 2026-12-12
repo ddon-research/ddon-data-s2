@@ -1,0 +1,235 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5b73d176b0636fec8f148f98fb1a387acf1ab56135603984af79ff69d029474f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3560078570,
+       "hash_b": 3537510294,
+       "name": "menu_cmn_skill_grand",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2805753125,
+       "hash_b": 492909358,
+       "name": "menu_cmn_skill_air",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1949560128,
+       "hash_b": 1477812828,
+       "name": "menu_cmn_skill_climb",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2417923854,
+       "hash_b": 3679133476,
+       "name": "menu_cmn_weight_verylight",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4260354849,
+       "hash_b": 3689453279,
+       "name": "menu_cmn_weight_light",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3497514720,
+       "hash_b": 476947201,
+       "name": "menu_cmn_weight_medium",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3205531291,
+       "hash_b": 2552032062,
+       "name": "menu_cmn_weight_heavy",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1915021136,
+       "hash_b": 4111675861,
+       "name": "menu_cmn_weight_beryheavy",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2221511805,
+       "hash_b": 877561233,
+       "name": "menu_cmn_weight_over",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1178281362,
+       "hash_b": 865636033,
+       "name": "menu_cmn_next",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1657478802,
+       "hash_b": 2237619405,
+       "name": "menu_cmn_cost",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 46811374,
+       "hash_b": 807059183,
+       "name": "menu_cmn_hp",
+       "link": 6
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4220180519,
+       "hash_b": 4125801237,
+       "name": "menu_cmn_stamina",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 4159073774,
+       "hash_b": 1166195644,
+       "name": "menu_cmn_max",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2699383723,
+       "hash_b": 3634169652,
+       "name": "menu_cmn_si_height",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1334457849,
+       "hash_b": 2713110436,
+       "name": "menu_cmn_job",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2126572229,
+       "hash_b": 805055152,
+       "name": "menu_cmn_category",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3802424359,
+       "hash_b": 3123923283,
+       "name": "menu_cmn_slash_val",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1730675634,
+       "hash_b": 412638390,
+       "name": "menu_cmn_val_slash_val",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 961833297,
+       "hash_b": 3094860183,
+       "name": "menu_cmn_slash",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2582534946,
+       "hash_b": 2978736033,
+       "name": "menu_cmn_filter",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 316343659,
+       "hash_b": 2949263164,
+       "name": "menu_cmn_filter_off",
+       "link": 1
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1623955595,
+       "hash_b": 2138517107,
+       "name": "menu_cmn_filter_select",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ground",
+      "Air",
+      "Climb",
+      "Very Light",
+      "Light",
+      "Medium",
+      "Heavy",
+      "Very Heavy",
+      "Over",
+      "Next",
+      "Cost",
+      "HP",
+      "ST",
+      "MAX",
+      "<VAL> cm",
+      "Job",
+      "Category",
+      "/<VAL>",
+      "<VAL>/<VAL>",
+      "/",
+      "Filter",
+      "Unfiltered",
+      "Please select the filter to apply"
+     ]
+    }
+   }
+  }
+ }
+}

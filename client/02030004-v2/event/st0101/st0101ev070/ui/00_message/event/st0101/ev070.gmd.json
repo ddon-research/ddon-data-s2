@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "『大いなる理（ことわり）は我々が信じているよりも\r\nずっと脆かったと考えるより他はありません』",
+      "『たったひとりの人間の野心が世界のありようを\r\n変えてしまったのですから』",
+      " ",
+      "The ancient manuscripts discovered in Erte Deenan\r\ntold of the great kingdom of Lestania,",
+      "where beneath the wings of the White Dragon",
+      "its people were born,",
+      "labored,",
+      "and laughed.",
+      "The civilization grew prosperous, with great\r\nreverence and gratitude to the White Dragon;",
+      "its people grew in wisdom enough to try\r\nand seek overcoming death itself.",
+      "However,",
+      "323 years ago,",
+      "a Golden Dragon emerged to challenge\r\nthe White Dragon in battle.",
+      "The battle between the two raged for\r\nover three days and three nights,",
+      "while the people awaited the\r\noutcome with bated breath.",
+      "And on the sunrise of the fourth day,",
+      "祈りが通じたのだろうか――",
+      "the White Dragon triumphed and\r\nstruck the Golden Dragon down,",
+      "but the White Dragon's bright\r\nresplendent wings lost their light,",
+      "and the dragon fell.",
+      "Though the people breathed\r\nsighs of relief at its triumph,",
+      "the White Dragon had suffered\r\na grievous wound in the battle.",
+      "And thus",
+      "it fell.",
+      "The White Dragon raised its head and\r\ntried to climb and soar back into the skies;",
+      "alas, it could not.",
+      "The people then gathered\r\naround the injured dragon",
+      "and prayed.",
+      "Before long, the White Dragon said weakly,",
+      "\"I shall make you Arisen,\"",
+      "\"and now\"",
+      "\"you shall protect me instead.\"",
+      "\"For I cannot yet cease away,\"",
+      "\"so you who have love for Lestania,\"",
+      "\"build a stronghold to protect me.\"",
+      "\"Order must be\"",
+      "\"restored to the land.\"",
+      "And for the next some 300 years,",
+      "the White Dragon increased the\r\nnumber of the Arisen, one at a time.",
+      "And now,",
+      "a newly Arisen",
+      "will stand on the grounds of Lestania."
+     ]
+    }
+   }
+  }
+ }
+}

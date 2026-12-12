@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ふふ、少しロマンチックですね\r\n古城を見ながらマスターと\r\n渓谷を散策するのって――",
+      "滝や川沿いを歩くほうが雰囲気いいけど\r\nリザードが多いわね――",
+      "ドリード城の調査、楽しみだわ\r\n遺物が眠る旧騎士団の居城――\r\n廃墟になっても壮観ね",
+      "ダウは木材の質がかなり良いみたい\r\n針葉樹だから、まっすぐ育つ木が\r\n多いんでしょうね",
+      "頑張って歩いて、足腰を引き締めなきゃ"
+     ]
+    }
+   }
+  }
+ }
+}

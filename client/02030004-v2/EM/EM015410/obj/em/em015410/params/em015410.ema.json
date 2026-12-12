@@ -1,0 +1,40 @@
+{
+ "class": "rEnemyMaterialTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_material_table": {
+    "V260": {
+     "records": [
+      {
+       "idx": 1,
+       "material_type": 1,
+       "material_no": 1,
+       "material_weak_point_no": 0,
+       "material_animation_type": 0,
+       "die_is_no_call": false
+      },
+      {
+       "idx": 1,
+       "material_type": 1,
+       "material_no": 2,
+       "material_weak_point_no": 0,
+       "material_animation_type": 0,
+       "die_is_no_call": false
+      },
+      {
+       "idx": 1,
+       "material_type": 1,
+       "material_no": 3,
+       "material_weak_point_no": 0,
+       "material_animation_type": 0,
+       "die_is_no_call": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

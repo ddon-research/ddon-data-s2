@@ -1,0 +1,24 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "侵食の進んだ魔物は\r\nまき散らす胞子の量が多くなるようです\r\nあまり近寄りたくはないものですね",
+      "侵食された覚者殿なんて、見たくありませんよ\r\nもちろん私がお助けしますが\r\n抗侵薬で備えておかれると安心です"
+     ]
+    }
+   }
+  }
+ }
+}

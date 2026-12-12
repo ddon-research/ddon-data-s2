@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "efc70a7cb71501aa8191ae08c8f6127d8306430bee84345c1a929feb7e167577"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2715253174,
+       "hash_b": 1060186179,
+       "name": "q30200010_00_508",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2715253174,
+       "hash_b": 1060186179,
+       "name": "q30200010_00_508",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "レスタニア平安のため",
+      "Hello Arisen, it is a request for subjugation\r\nCan you defeat <LQEM> x<LQVA>?\r\nPlease show us the power of the Arisen\r\n"
+     ]
+    }
+   }
+  }
+ }
+}

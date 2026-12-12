@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7a328f4c04c4cadb2f24354ac0976bbfa572e3c0e264bd64d97a7cfc3f618385"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2084415416,
+       "hash_b": 1486281548,
+       "name": "q20085005_00_195",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2084415416,
+       "hash_b": 1486281548,
+       "name": "q20085005_00_195",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2084415416,
+       "hash_b": 1486281548,
+       "name": "q20085005_00_195",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2084415416,
+       "hash_b": 1486281548,
+       "name": "q20085005_00_195",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1006834817,
+       "hash_b": 3296368828,
+       "name": "q20085005_00_1139",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1325246576,
+       "hash_b": 4017819035,
+       "name": "q20085005_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1959745947,
+       "hash_b": 3098336662,
+       "name": "q20085005_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Barren Black Wings",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>方面から\r\n原因不明の怪音や震動が続いているとの報せがあった",
+      "家で育てているピーちゃんをね、\r\nもっともっと大きくしたようなのを見たの\r\nおばあちゃんに言ったら、\r\nピーちゃんのお母さんを見たのかもねって\r\nでもね、ピーちゃんはあんなに真っ黒じゃないし\r\nあんなに怖い顔もしてないの――",
+      "Search for the enemy at the specified location",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

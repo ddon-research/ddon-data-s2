@@ -1,0 +1,172 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "77fdb052547e65385471dc53cf5486aa582c2929481ef2a4146a729ba58e6010"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 177677328,
+       "hash_b": 1431159482,
+       "name": "q50204000_00_64",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 177677328,
+       "hash_b": 1431159482,
+       "name": "q50204000_00_64",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 250172185,
+       "hash_b": 2302975186,
+       "name": "q50204000_00_2682",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2528957806,
+       "hash_b": 3733917037,
+       "name": "q50204000_00_2683",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3925232297,
+       "hash_b": 2727149329,
+       "name": "q50204000_00_2684",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1354812503,
+       "hash_b": 3356418122,
+       "name": "q50204000_00_2731",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 265745834,
+       "hash_b": 433875489,
+       "name": "q50204000_00_2754",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4061758495,
+       "hash_b": 987384579,
+       "name": "q50204000_00_2783",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2371034072,
+       "hash_b": 1188673919,
+       "name": "q50204000_00_2784",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 352755119,
+       "hash_b": 286402752,
+       "name": "q50204000_00_2785",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1720258935,
+       "hash_b": 3914242561,
+       "name": "q50204000_00_2786",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4275869440,
+       "hash_b": 3196390334,
+       "name": "q50204000_00_2787",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2551983865,
+       "hash_b": 290029305,
+       "name": "q50204000_00_2788",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 4827278,
+       "hash_b": 1182986054,
+       "name": "q50204000_00_2789",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1332722142,
+       "hash_b": 2567937102,
+       "name": "q50204000_00_2790",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3610918825,
+       "hash_b": 3468955121,
+       "name": "q50204000_00_2791",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "闇の再動",
+      "竜の翼たる歴戦の覚者たちよ\r\n再び現れし黒き闇を見つけ\r\nフィンダムに眠る竜の盾となれ",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り10本)",
+      "黒騎士・幻影を素早く討伐しクリア時に報酬を得る",
+      "遭遇した黒騎士を討伐する",
+      "一帯の《時番群》を全滅させタイムボーナスを得る",
+      "最奥に潜む黒騎士を追う",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り9本)",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り8本)",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り7本)",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り6本)",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り5本)",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り4本)",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り3本)",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り2本)",
+      "《芯なる樹》を蝕む黒剣を十刀探して破壊する(残り1本)"
+     ]
+    }
+   }
+  }
+ }
+}

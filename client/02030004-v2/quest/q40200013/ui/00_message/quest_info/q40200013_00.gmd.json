@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8577f1ceb0651fb35873b608b0f7dfee5e6a31d21e5fed720a7145c97a2f806c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2310045635,
+       "hash_b": 659796813,
+       "name": "q40200013_00_313",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2310045635,
+       "hash_b": 659796813,
+       "name": "q40200013_00_313",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "仕事終わりの一風呂",
+      "<LQIM>を持ってないか？　<LQVA>個ほどでいいんだが――\r\nあれを刻んで風呂の湯に入れると、不思議とコリがほぐれるんだ\r\nキノザの湯ほどじゃねぇが中々だぜ"
+     ]
+    }
+   }
+  }
+ }
+}

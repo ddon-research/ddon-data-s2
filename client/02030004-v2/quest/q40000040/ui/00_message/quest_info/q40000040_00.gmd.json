@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "aaff3d28c9ba092cd58d9f4adcd17c8184dd875a75983e7f41b03d6baebd120c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2259323756,
+       "hash_b": 3794881276,
+       "name": "q40000040_00_40",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2259323756,
+       "hash_b": 3794881276,
+       "name": "q40000040_00_40",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Gritten Fort Resupply",
+      "庶務のスケルツォから、覚者隊各員への連絡だ\r\nグリッテン砦の物資なんだが、<LQIM>がそろそろ無くなりそうでな\r\n次の戦いに備えて<LQVA>個確保し、納品してくれ。頼んだぞ！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "51e8bdac8b2cdd10e5242f27195fa5a3ad2c3a0a963581f979e88a6bba15c4b0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3332481451,
+       "hash_b": 3022453699,
+       "name": "q20075001_00_159",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3332481451,
+       "hash_b": 3022453699,
+       "name": "q20075001_00_159",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3332481451,
+       "hash_b": 3022453699,
+       "name": "q20075001_00_159",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3332481451,
+       "hash_b": 3022453699,
+       "name": "q20075001_00_159",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3632512031,
+       "hash_b": 4117509716,
+       "name": "q20075001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Occupied Channels",
+      "Defeat the enemy encountered",
+      "ここ数日、<NAME AREA>の\r\n治安が急激に悪化していると報告があった",
+      "やられたよ、近年で一番の出来だった\r\n村の自慢のエールの詰まった樽を、荷車ごとだよ\r\n魔物に持ち去られてしまってな\r\nほんとお目が高いよ\r\n奴らまで飲みたくなっちまう出来だったってわけさ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

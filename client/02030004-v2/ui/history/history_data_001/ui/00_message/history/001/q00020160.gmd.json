@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2ab02e3e6846b7a0e96e815771be75f66f2dfa505a6eb3c2ecdc24c5c65a1c81"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 939903974,
+       "hash_b": 4058646500,
+       "name": "HISTORY_STEP_103",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　フィンダムの竜が覚者たちを襲ったらしい。襲われ\r\nたのがこちらの覚者だけならわからないでもないが、\r\nセシリーも一緒に標的にされたそうだ\r\n\r\n　いったいどういうことだろうか。レスタニア帰りの\r\nセシリーが、まさにそのことが理由で後継者としての\r\n資格を失ってしまったとすれば、我々にとって愉快な\r\n話ではない\r\n\r\n　しかし、予断は禁物だ。覚者たちの続報を持つこと\r\nにして、竜の攻撃ではぐれてしまったというガルドリ\r\nンとロイグの無事を祈りたい"
+     ]
+    }
+   }
+  }
+ }
+}

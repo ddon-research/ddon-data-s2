@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "08274515d03dc9a6ed07c9fa3677ca537b6dd48d06804cbdac558f87d09c2b93"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3441416523,
+       "hash_b": 1969398673,
+       "name": "q60200109_00_94",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3441416523,
+       "hash_b": 1969398673,
+       "name": "q60200109_00_94",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 929838571,
+       "hash_b": 3455667214,
+       "name": "q60200109_00_1838",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2341338015,
+       "hash_b": 298221576,
+       "name": "q60200109_00_2018",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 332955112,
+       "hash_b": 1175261623,
+       "name": "q60200109_00_2019",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 444336331,
+       "hash_b": 781363623,
+       "name": "q60200109_00_2020",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2183761596,
+       "hash_b": 2035890200,
+       "name": "q60200109_00_2021",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2939794332,
+       "hash_b": 2587024817,
+       "name": "q60200109_00_1839",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 731450969,
+       "hash_b": 1207563728,
+       "name": "q60200109_00_1840",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3016525870,
+       "hash_b": 271737967,
+       "name": "q60200109_00_1841",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Hunter Trial 2",
+      "To learn new Hunter tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"Old Underground Laboratory\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

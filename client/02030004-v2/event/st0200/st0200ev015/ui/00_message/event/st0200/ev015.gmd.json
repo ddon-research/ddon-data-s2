@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "レスタニア暦３２２年――\r\nオーク戦争の続く混迷の最中",
+      "新たに一人の覚者が誕生した",
+      "多くの命を引き換えにして\r\n大いなる野望は打ち砕かれた",
+      "戦火が残るレスタニア大陸\r\n竜の理は巡り続ける"
+     ]
+    }
+   }
+  }
+ }
+}

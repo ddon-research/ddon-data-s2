@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "785376ad2a4466f6b42bf653661cb633014178f0d15d426f0fd1def2b79e1d09"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3060399961,
+       "hash_b": 3321378793,
+       "name": "TUTORIAL_STEP_45",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2096821607,
+       "hash_b": 1417448642,
+       "name": "TUTORIAL_STEP_46",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "まずは基本操作です\r\n\r\n\r\n<COL ffdc78>移動：</COL><PADM>【左スティック】<KEYM>【<KC MOVE_FORWARD><KC MOVE_LEFT><KC MOVE_BACKWARD><KC MOVE_RIGHT>】</KEYM>\r\n\r\n<COL ffdc78>ダッシュ：</COL><PADM>移動中【<KC DASH>】押し込み<KEYM>同じ移動キーを２回押す\r\n（初期設定の場合）</KEYM>\r\n\r\n<COL ffdc78>ジャンプ：</COL>【<KC JUMP>】",
+      "次にカメラ操作です\r\n\r\n\r\n<COL ffdc78>カメラ（視点）操作：</COL><PADM>【右スティック】<KEYM>【<ICON MOUSE>移動】</KEYM>\r\n\r\n<COL ffdc78>視点のリセット：</COL>【<KC CAMERA_RESET>】\r\n\r\n<COL ffdc78>視点距離の切替：</COL><PADM>【<KC CAMERA_RESET>】素早く２回押し<KEYM>【<ICON MOUSE_WHL_4>前後】</KEYM>"
+     ]
+    }
+   }
+  }
+ }
+}

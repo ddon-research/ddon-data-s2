@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "レスタニアの地図がある",
+      "白衛騎士団の歴史は古く、白翼覚者隊が組織\r\nされるはるか以前の時代より竜を守り、\r\n大陸全土の治安維持に貢献してきた",
+      "騎士団の旧本拠地であるドリード城をはじめ、\r\n地下道、監視塔など団がかつて整備した遺構は\r\n今も数多く各地に残っている",
+      "補給物資の目録、魔物の討伐録など\r\nがずらりと並んでいる",
+      "様々な髪型のモデルが描かれている",
+      "謎の礎は妖しい輝きを放っている",
+      "この部屋に入るには、ジュリアの紹介が必要なようだ"
+     ]
+    }
+   }
+  }
+ }
+}

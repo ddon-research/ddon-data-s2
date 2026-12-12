@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4972555bdf4623896a798f6f7c83987626a00ee48f365f9df2e58ad2fa8659ad"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1535215917,
+       "hash_b": 1162942399,
+       "name": "TUTORIAL_STEP_11",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2314945054,
+       "hash_b": 982345539,
+       "name": "TUTORIAL_STEP_196",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2433909523,
+       "hash_b": 3570773140,
+       "name": "TUTORIAL_STEP_12",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《パーソナルクエスト》が解放されました！</COL>\r\n\r\n緑のアイコンで表される<COL ffdc78>《パーソナルクエスト》</COL>は\r\nレスタニアの世界を知り、深めることができる\r\n優先度の高いクエストです",
+      "パーソナルクエストを受注したら<COL ffdc78>《優先クエスト》</COL>に\r\n設定してみましょう\r\n\r\n目的地が離れている場合でも\r\n画面右上のミニマップで行き先が分かりやすく\r\nアシスト表示されます",
+      "優先設定と解除は、【<KC UI_GAME_MENU>】ゲームメニュー\r\n《クエスト》の<COL ffdc78>《クエストログ》</COL>から行えます\r\n\r\n<COL ffdc78>優先クエストは最大３つまで設定できます</COL>\r\n\r\n複数のクエストを同時に進めている場合も\r\nうまく優先の切替えをおこない、\r\n必要な情報をすぐ見られるようにしましょう"
+     ]
+    }
+   }
+  }
+ }
+}

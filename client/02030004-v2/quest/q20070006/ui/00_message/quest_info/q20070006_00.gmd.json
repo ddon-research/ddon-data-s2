@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "33ebbb0d9fe1109244c71833ec2caa39566d2d4f28074b8491272b2ace6de216"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3528949926,
+       "hash_b": 1742842917,
+       "name": "q20070006_00_258",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3528949926,
+       "hash_b": 1742842917,
+       "name": "q20070006_00_258",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3528949926,
+       "hash_b": 1742842917,
+       "name": "q20070006_00_258",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3528949926,
+       "hash_b": 1742842917,
+       "name": "q20070006_00_258",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2350390298,
+       "hash_b": 2487922558,
+       "name": "q20070006_00_1031",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2817961948,
+       "hash_b": 2649545840,
+       "name": "q20070006_00_804",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3000264986,
+       "hash_b": 4160904606,
+       "name": "q20070006_00_1124",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "From One Thing to Another",
+      "依頼者の願いを聞き入れ\r\n力を貸す",
+      "おそらく<NAME AREA>のあたりから\r\n救難信号のような魂の叫び声が響いている",
+      "廃屋の近くを、通りかかった時のことなんだがね\r\nどこからか、助けを呼ぶ声が聞こえたんで\r\n辺りを捜して見たんだが、誰も見つけれなかったよ\r\nそういえば最近、ここら辺りで\r\nはぐれた仲間を捜しているってのは\r\nあいつの事だったのかも知れないな",
+      "Defeat the enemies in \"Decaying Well\"",
+      "Report to the requester",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "class": "rSoundParamOfs",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "sound_param_ofs": {
+    "V2": {
+     "records": [
+      {
+       "volume": 0.0,
+       "pitch_shift": 0,
+       "program_no": 0,
+       "priority": 0,
+       "global": 0,
+       "id1": 0,
+       "id2": 0,
+       "id3": 0,
+       "limit": 0,
+       "center_vol": 0,
+       "vol_curve_id": 5000,
+       "effect_curve_id": 5000,
+       "lfe_curve_id": 0,
+       "directional_curve_id": 0,
+       "submixer": 50
+      },
+      {
+       "volume": 0.0,
+       "pitch_shift": 0,
+       "program_no": 0,
+       "priority": -10,
+       "global": 0,
+       "id1": 10,
+       "id2": 0,
+       "id3": 0,
+       "limit": 0,
+       "center_vol": 0,
+       "vol_curve_id": 1000,
+       "effect_curve_id": 1000,
+       "lfe_curve_id": 0,
+       "directional_curve_id": 2,
+       "submixer": 10
+      },
+      {
+       "volume": 0.0,
+       "pitch_shift": 0,
+       "program_no": 0,
+       "priority": -11,
+       "global": 0,
+       "id1": 10,
+       "id2": 0,
+       "id3": 0,
+       "limit": 0,
+       "center_vol": 0,
+       "vol_curve_id": 1000,
+       "effect_curve_id": 1000,
+       "lfe_curve_id": 0,
+       "directional_curve_id": 2,
+       "submixer": 10
+      },
+      {
+       "volume": 0.0,
+       "pitch_shift": 0,
+       "program_no": 0,
+       "priority": -20,
+       "global": 0,
+       "id1": 10,
+       "id2": 0,
+       "id3": 0,
+       "limit": 0,
+       "center_vol": 0,
+       "vol_curve_id": 1000,
+       "effect_curve_id": 1000,
+       "lfe_curve_id": 0,
+       "directional_curve_id": 3,
+       "submixer": 10
+      },
+      {
+       "volume": 0.0,
+       "pitch_shift": 0,
+       "program_no": 0,
+       "priority": -20,
+       "global": 0,
+       "id1": 20,
+       "id2": 0,
+       "id3": 0,
+       "limit": 0,
+       "center_vol": 0,
+       "vol_curve_id": 2000,
+       "effect_curve_id": 2000,
+       "lfe_curve_id": 0,
+       "directional_curve_id": 4,
+       "submixer": 20
+      }
+     ]
+    }
+   }
+  }
+ }
+}

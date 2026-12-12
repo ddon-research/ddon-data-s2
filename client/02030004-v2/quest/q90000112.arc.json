@@ -1,0 +1,52 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "quest\\90000112\\n0013",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q90000112_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 36104
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000112",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 36152
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000112",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 36200
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000112",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 36384
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000112",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 36544
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q90000112_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 36984,
+   "stream": {
+    "sha256": "094607392fe0cc80af84977d71b0260e5dfb265084777eb9ab5033bea2bab750",
+    "zlib": "eJztUktPE1EUHt5Q00TjUhc3utGFSVsQFdyoPGKiGzSa6AIrHaBJaaUdfG2cOwMB22KlpbRSsNTS0gAppNigFSHhHxjZGmNuZ9px4c6FKz3TDrFSfC0gMfGkZ3rud+79zrnnfq0Xm6jSshKq0PYovgrOllFUFfxfpu8yV+mbufzGp8/XD/k3BDkuUXwT2wtxDXgpOHfgS8O7DycbkMILVNQ13+3zBy8Z1nUKVg5+bN/hN+H1BW+TglWAf3xkjL/XzEtXFKwSfLL6dP2NUNdqt4LJfTX3LzWH9je23FewanCjO40fJN42OhWspqC/pxCrFN/E4tTu2Vcw6h+16oK4YpdrV+0gdxn137az0l2oUfkXe8upnbXeUxowrVbXrtG015749Vpbq9EWIboipLYIqStCjhch9VuQuvq633Z3Vs8wJhp1Wqyo1WpkGNqMWixWpgGdM1lsNMqnKWF6XFgckQJh0e8RUlGCnekXdvgSzi4+dBA8SnCQ4CGC48IzH8HwCwrTM9moS4yFxKGo5PMTPKVWid6kMJAkeI5wnLCyTHC/wDrSrz3AlDsHBMA9nPv2E86hVsExSIq+iFyDg0w8k3RKMQ/h3JlRKOnIFYuKEwHCYYIXRXaMYBfBszIBXiB4XK0SgilxYh5OCGt+wjkBE0ZiQiABfYiLPsClgWHA1ar0q4Q05pEv4fDKbXDubNQhRpI5amgJUpOQldhweo2DzqhmWwfMCl0wwqT0ZgMy0J20nkFMN41oM91zDykLRm/tohlksnToGaPFbKPOGHsQY0H63j6jlUY6eJFbDIIn6LFYaUpkI9lIQuJj0rg8Y2EwlXGtEhbDIAV7kPAThF8hvJ1wL6EZwmPChwm/BEsq8yQFHefn/wML5xbdfGbqOcEzxSxbCsZhWPkz2Vm//ESDqTwjYbkdawHUApsk73LBPh/cWfInsqGA/HZxp4Rh6BAP/Zlo0ZE22tZnYlAbfUdvNRylCuX7c5nOic4ReHAQK4iOHdhOcQEQGvQGCgZBg5QzXpesK86Rk0gspztZgN8VFcvLRnyckgssxQR7QLnKN0HGhUcAAAAAAA=="
+   }
+  }
+ ]
+}

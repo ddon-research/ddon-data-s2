@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1fc1dd564ef6714433b5dc410028ab9520108a1f08a1f7a65da9b694b2375a6d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 408384093,
+       "hash_b": 495343304,
+       "name": "q40000193_00_193",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 408384093,
+       "hash_b": 495343304,
+       "name": "q40000193_00_193",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "掘り出し物ある？",
+      "ねぇ誰か、あたしと取引しない？\r\nちなみに今あたしは<LQIM>を探してる\r\nそれを<LQVA>個で、提示額払うよ。どうだい？"
+     ]
+    }
+   }
+  }
+ }
+}

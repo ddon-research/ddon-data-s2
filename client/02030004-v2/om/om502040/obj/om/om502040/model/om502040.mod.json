@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 2551,
+     "polygon_num": 1900,
+     "texture_num": 0,
+     "bounding_sphere": [-0.005584717, 78.67862, -109.43162, 257.26364],
+     "bounding_box": [-97.000656, -2.40753, -345.9732, 0.0, 96.98949, 159.76477, 127.10997, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.005584717, 78.67862, -109.43162, 268.20688]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_m00_"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 2551,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 5700,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 2550,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.005584717, 78.67862, -109.43162, 257.26364],
+         "aabb": [-97.000656, -2.40753, -345.9732, 0.0, 96.98949, 159.76477, 127.10997, 0.0],
+         "obb": [0.99875355, 0.0074234162, 0.04935827, 0.0, -0.04990352, 0.16817209, 0.9844937, 0.0, 0.0009923759, 0.9857297, -0.16833292, 0.0, 4.78975, 58.01538, -108.175674, 1.0, 97.08858, 246.10594, 75.56935, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:61224-bytes:sha256-of-text:ae03e1b519170279",
+     "indices": "omitted:base64:11400-bytes:sha256-of-text:5f6deb2141526e12"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4c1b3746ae9cedfaa1d56395a9015701e49a0a869fb0bf551cd411c7b86d4b41"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 861032416,
+       "hash_b": 4027055033,
+       "name": "HISTORY_STEP_48",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　白竜の前に集いし者たちの心がひとつになったのは\r\n久しくなかった\r\n\r\n　今回、我々はキースヒルトの仇を打ち、彼の命を奪\r\n還するという目的で一丸となることができたのだ。戦\r\n果は華々しいものだった\r\n\r\n　エルフの青年の命は我々の手にあり、オークの総大\r\n将モゴックには大きな痛手を与えることに成功した\r\n\r\n　同時に、仇討ちという熱狂の中で無視された幾つか\r\nの意見があったことを記しておかねばならない。ガル\r\nドノック砦、即ち敵の本拠に攻め込むのは時期尚早で\r\nあるとの意見だ\r\n\r\n　敵がエルフの命を使ってしまう前に奪還する必要が\r\nあったことはわたしも認めるし、賛同したが、だから\r\nこそ慎重になるべきではなかったか\r\n\r\n　敵の目的が命の収集であるならば、尚更だ。目的達\r\n成のために過程の不備には目をつぶる。これは大変に\r\n危険な兆候なのだ\r\n\r\n　勝利の直後だからこそ真摯な態度で省みなくてはな\r\nらない"
+     ]
+    }
+   }
+  }
+ }
+}

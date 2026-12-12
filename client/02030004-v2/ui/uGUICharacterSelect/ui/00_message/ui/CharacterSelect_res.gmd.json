@@ -1,0 +1,307 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fa56468a971d2eba497b571503cce4742ca37b22683db97c08859ca2ce4ce1b5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3457172709,
+       "hash_b": 2277377299,
+       "name": "char_sel_index_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3348544790,
+       "hash_b": 3946901914,
+       "name": "char_sel_index_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3273920202,
+       "hash_b": 4077982049,
+       "name": "char_sel_status",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3129846931,
+       "hash_b": 3685744239,
+       "name": "char_sel_profile",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3781096825,
+       "hash_b": 1943735142,
+       "name": "char_sel_delete",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2585260461,
+       "hash_b": 2890131241,
+       "name": "char_sel_del_chara_select",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2289906222,
+       "hash_b": 1369723177,
+       "name": "char_sel_del_info",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2545958359,
+       "hash_b": 2380512714,
+       "name": "char_sel_code_text",
+       "link": 15
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 289022872,
+       "hash_b": 410457076,
+       "name": "char_sel_code",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3000137891,
+       "hash_b": 2328695347,
+       "name": "char_sel_decide",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2635384601,
+       "hash_b": 2982890641,
+       "name": "char_sel_cancel",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1201081320,
+       "hash_b": 1960092532,
+       "name": "char_sel_del",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4003007719,
+       "hash_b": 4196005170,
+       "name": "char_sel_plz_wait",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 407831172,
+       "hash_b": 3604998106,
+       "name": "char_sel_del_alert",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3131751926,
+       "hash_b": 2923507038,
+       "name": "char_sel_del_finish",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3644742985,
+       "hash_b": 3148806554,
+       "name": "char_sel_del_error",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1695606944,
+       "hash_b": 3618479314,
+       "name": "char_sel_bonus",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1408194586,
+       "hash_b": 568664974,
+       "name": "char_sel_no_bonus",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3649150001,
+       "hash_b": 4229312746,
+       "name": "char_sel_fourwords",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1138602457,
+       "hash_b": 2149589033,
+       "name": "char_sel_announce_charover",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 4268297864,
+       "hash_b": 2592026361,
+       "name": "char_sel_add_newchar",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2183360834,
+       "hash_b": 2920303415,
+       "name": "char_sel_button_zoom",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 735915630,
+       "hash_b": 2492257770,
+       "name": "char_sel_button_rota",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1717307787,
+       "hash_b": 4169735561,
+       "name": "char_sel_button_clan_notice",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3395100481,
+       "hash_b": 3358948440,
+       "name": "char_sel_affiliation_clan",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1101820281,
+       "hash_b": 3122483302,
+       "name": "char_sel_clan_notice_info",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1568899653,
+       "hash_b": 771294646,
+       "name": "char_sel_on",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 418429911,
+       "hash_b": 346009616,
+       "name": "char_sel_off",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2265325264,
+       "hash_b": 3656388086,
+       "name": "char_sel_clan_notice_conf",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2109675889,
+       "hash_b": 645704537,
+       "name": "char_sel_clan_notice_conf_yes",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1622598944,
+       "hash_b": 3532500239,
+       "name": "char_sel_clan_notice_conf_no",
+       "link": 20
+      }
+     ],
+     "messages": [
+      "Character Select",
+      "Character Select",
+      "Status",
+      "Profile",
+      "Delete",
+      "Please select the character to be deleted.\r\nThe deleted character cannot be restored.",
+      "\r\n<COL ffdc78>All Golden Gemstones, <OPCS>, etc are also lost</COL>",
+      "Please enter the confirmation code <COL AA1414><VAL></COL>.",
+      "Confirmation Code:",
+      "OK",
+      "Cancel",
+      "Delete",
+      "Please wait.",
+      "Will Delete",
+      "Character deletion is complete.",
+      "The confirmation code is incorrect.",
+      "Course",
+      "There is no <OPCS> currently active.",
+      "(4 alphanumeric chars)",
+      "You have the maximum amount of characters.",
+      "Create",
+      "Rotate<PADM>  / Zoom</PADM>",
+      "Camera",
+      "Clan Notification Setting",
+      "Affiliated Clan",
+      "Provide Status to Your Clan",
+      "ON",
+      "OFF",
+      "Would you like to send your status to clan\r\nmembers?\r\n※This can be changed any time from the game settings.",
+      "Notify",
+      "Do not notify"
+     ]
+    }
+   }
+  }
+ }
+}

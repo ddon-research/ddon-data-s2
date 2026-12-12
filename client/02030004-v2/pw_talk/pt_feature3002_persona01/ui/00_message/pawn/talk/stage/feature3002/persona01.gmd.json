@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ここはじめっとしていて、空気が重いですね",
+      "何か使えるものがあるかもしれませんね",
+      "先が暗く見通しが悪いです\r\n十分にご注意を",
+      "ランタン火種の予備はあったでしょうか――"
+     ]
+    }
+   }
+  }
+ }
+}

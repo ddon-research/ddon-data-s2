@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "森の探索にはポーン郷とリンウッド、\r\n双方をうまく活用すべきと考える",
+      "木材に鉱石など、ミスリウ周辺の資源は豊富\r\n採取ツールは常に欠かさぬよう",
+      "森は群をなす小型の魔物が多く棲息する\r\n囲まれぬよう、警戒を",
+      "大きく育った樹木には、登攀可能\r\n樹の利用も計画的に",
+      "森には複数の廃屋が点在\r\nいずれも、凶暴な野猿がテリトリーとしている模様"
+     ]
+    }
+   }
+  }
+ }
+}

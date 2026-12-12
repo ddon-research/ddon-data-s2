@@ -1,0 +1,51 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\om\\om502970\\model\\om502790_00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502970\\model\\om502790_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502970\\model\\om502790_02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502970\\model\\om502790_01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502970\\model\\om502790_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502970\\model\\om502976",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502970\\model\\om502976",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502970\\collision\\om502976_h00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om502970\\collision\\om502976_e00",
+   "type_id": 1375500191,
+   "quality": 2
+  }
+ ]
+}

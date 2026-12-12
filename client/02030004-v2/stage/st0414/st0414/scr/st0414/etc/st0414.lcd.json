@@ -1,0 +1,46 @@
+{
+ "class": "rLocationData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "location_data": {
+    "V16": {
+     "data": [
+      {
+       "pos": [4200.852, 15.605469, -4652.619],
+       "radius": 3300.0,
+       "angle": -88.02125,
+       "range": 360.0,
+       "message_no": 660,
+       "kind": 1,
+       "warp_point_id": 0,
+       "safe_zone": false
+      },
+      {
+       "pos": [-5054.597, 0.10707, -4791.7944],
+       "radius": 4300.0,
+       "angle": -87.92918,
+       "range": 360.0,
+       "message_no": 661,
+       "kind": 1,
+       "warp_point_id": 0,
+       "safe_zone": false
+      },
+      {
+       "pos": [3.958069, 99.998695, -10982.367],
+       "radius": 4800.0,
+       "angle": -1.655259,
+       "range": 360.0,
+       "message_no": 662,
+       "kind": 1,
+       "warp_point_id": 0,
+       "safe_zone": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

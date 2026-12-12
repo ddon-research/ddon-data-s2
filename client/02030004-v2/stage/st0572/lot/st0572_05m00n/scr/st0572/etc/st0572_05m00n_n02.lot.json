@@ -1,0 +1,203 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Npc": {
+         "npc_id": 5,
+         "npc_id_name": "Leo",
+         "file_path": "event\\st0572\\ev015\\fsm\\n0005",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [54.031982, -4500.0, -76360.0],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Npc": {
+         "npc_id": 8,
+         "npc_id_name": "Heinz",
+         "file_path": "event\\st0572\\ev015\\fsm\\n0008",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [362.15442, -4500.0, -76334.0],
+          "angle": [0.0, -1.361358, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Npc": {
+         "npc_id": 6000,
+         "npc_id_name": "自分中心　デモ枠1〈501〉",
+         "file_path": "event\\st0572\\ev015\\fsm\\n6100",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [142.38916, -4499.8906, -76139.31],
+          "angle": [0.0, -2.879793, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "Npc": {
+         "npc_id": 6001,
+         "npc_id_name": "自分中心　デモ枠2〈502〉",
+         "file_path": "event\\st0572\\ev015\\fsm\\n6101",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-89.51629, -4500.0, -76055.0],
+          "angle": [0.0, 2.940103, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Npc": {
+         "npc_id": 6002,
+         "npc_id_name": "自分中心　デモ枠3〈503〉",
+         "file_path": "event\\st0572\\ev015\\fsm\\n6102",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-200.68059, -4500.0, -75913.0],
+          "angle": [0.0, 3.036873, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "Npc": {
+         "npc_id": 6003,
+         "npc_id_name": "自分中心　デモ枠4〈504〉",
+         "file_path": "event\\st0572\\ev015\\fsm\\n6103",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-131.26762, -4500.0, -75793.0],
+          "angle": [0.0, 2.949606, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

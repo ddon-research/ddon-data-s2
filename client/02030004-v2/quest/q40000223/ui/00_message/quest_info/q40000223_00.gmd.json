@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dc39e9168e36dc8be4c633adc6ecd52630ef713ca4021e25659fc0aaf46a6137"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 632753610,
+       "hash_b": 3478833968,
+       "name": "q40000223_00_223",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 632753610,
+       "hash_b": 3478833968,
+       "name": "q40000223_00_223",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "An Unfortunate Guide",
+      "ミスリウ森林の危険生物情報です\r\n<LQEM>が<LQVA>体確認され、リンウッドとポーン郷に影響を及ぼす可能性があります\r\n遭遇の場合、ただちに撃退願います\r\n受諾された方には謝礼を用意しております"
+     ]
+    }
+   }
+  }
+ }
+}

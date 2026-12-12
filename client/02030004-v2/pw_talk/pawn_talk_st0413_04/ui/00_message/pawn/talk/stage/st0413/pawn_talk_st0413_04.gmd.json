@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "古の祭祀場は、いつ何のために作られたか\r\n記録が存在しない",
+      "戦闘のための広さは十二分\r\n走り、避けつつ戦うことが可能",
+      "わずかな竜力と、その淀みを感じる\r\n魔物が引き寄せられる原因は、おそらくそのため"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e4b86b30485873b2d8b9b20fadc0115be2f07d0d18d244b49ebb0fc104b8bc44"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2245133576,
+       "hash_b": 1721871176,
+       "name": "pawnreview_msg_title_e",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1668137745,
+       "hash_b": 1090054544,
+       "name": "pawnreview_msg_title_j",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1675857078,
+       "hash_b": 3769338353,
+       "name": "pawnreview_msg_looks_review",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4208056196,
+       "hash_b": 717063711,
+       "name": "pawnreview_msg_battle_review",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3624250648,
+       "hash_b": 2906108816,
+       "name": "pawnreview_msg_craft_review",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3265413607,
+       "hash_b": 4229368220,
+       "name": "pawnreview_msg_num_battle",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2012819316,
+       "hash_b": 2694213662,
+       "name": "pawnreview_msg_num_craft",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 140691363,
+       "hash_b": 3018755569,
+       "name": "pawnreview_msg_choice_return",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 779336107,
+       "hash_b": 3885407574,
+       "name": "pawnreview_msg_choice_cancel",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Pawn Review",
+      "Pawn Review",
+      "Appearance Rating",
+      "Combat Rating",
+      "Craft Rating",
+      "Battle Count:",
+      "Craft Count:",
+      "Return as rated",
+      "Cancel"
+     ]
+    }
+   }
+  }
+ }
+}

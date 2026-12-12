@@ -1,0 +1,1456 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0401\\fsm\\exe_st0401ev000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\fsm\\exe_st0401ev010",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_rock00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_rock00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_warm01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground03_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground03_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground06_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground06_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground05_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground05_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_00_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_00_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_warm00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_01_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_01_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\water_water02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\water_water01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDCube4_CM",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\water\\rm101_01_w00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\water\\rm101_01_w00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\water\\rm101_02_w00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\water\\rm101_02_w00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\water\\rm101_03_w00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\water\\rm101_03_w00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_back00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_02_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_02_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_01_shadow",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_01_shadow",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass01_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass00_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass02_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass03_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass04_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_grass05_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ivy00_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_stone01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_stone01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_rock01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ivy01_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_rock01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ivy02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ivy02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_03_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_03_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ivy03_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_04_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_04_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_05_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_05_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_06_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_06_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ivy04_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_07_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_07_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_08_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_08_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_09_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_09_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_10_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_10_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground04_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground04_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_ground00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_11_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\model\\rm101_11_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\sdl\\rm101_m00",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\sdl\\rm101_f00",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\collision\\rm101_00_h00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\collision\\rm101_00_e00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\etc\\rm101_nav",
+   "type_id": 1324456003,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401",
+   "type_id": 1730093530,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401_evt",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\hoshi2_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\w_st_no_sky",
+   "type_id": 346535369,
+   "quality": 2
+  },
+  {
+   "path": "effect\\wep\\w_st0401_f",
+   "type_id": 1636196989,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\sdl\\rm101_l00",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_03",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_03_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_01",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm09_01",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm09_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_003",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_005",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_04",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_04_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_100",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_101",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_102",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_200",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_201",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_202",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_010",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_103",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\st\\st0401\\l_st0401_203",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\st\\st\\st0401\\p_st0401_00",
+   "type_id": 303635361,
+   "quality": 2
+  },
+  {
+   "path": "effect\\zon\\st\\c_st0401_00",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "effect\\zon\\st\\e_st0401_00",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\etc\\rm101_om00",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\etc\\rm101_light00",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "scr\\rm\\rm101\\etc\\rm101_scr00",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\occ_st0401",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_dropwater_1a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_dropwater_1b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_dropwater_2a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_dropwater_2b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_dropwater_3a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_dropwater_3b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_bird_2a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_bird_4b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_bird_1b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_bird_2b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_bird_3a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_bird_3b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_bird_4a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_forest",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_leaf_1a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_leaf_1b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_leaf_3a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_leaf_3b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_leaf_2a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_leaf_2b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_bug_far_from_field",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_night_bird_1a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_night_bird_1b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_night_bird_2a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_night_bird_2b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_night_bird_3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_nt_bug_far_from_field",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_base_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_base_r_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_base_deepmid_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_base_deepmid_r_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_base_deep_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\wave\\bg_st0401_base_deep_r_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\bg_st0401",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\bg_st0401",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\seq\\bg_st0401_bird1",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\seq\\bg_st0401_bird2",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\seq\\bg_st0401_leaf1",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\seq\\bg_st0401_leaf2",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\seq\\bg_st0401_forest",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\seq\\bg_st0401_dropwater1",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\seq\\bg_st0401_bug_from_field",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\seg_st0401",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\rv\\snd_reverb_list",
+   "type_id": 590226060,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\st0401\\tri_st0401",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_walk01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_walk02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_walk03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_walk04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_run01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_run02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_run03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_run04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_slide01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_slide02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_slide03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_slide04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_dashstop01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_fs_dashstop02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\wave\\mt_soil_hm_ride",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\mt_soil",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wep_share\\wave\\mt_wep_imp_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wep_share\\wave\\mt_wep_imp_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wep_share\\wave\\mt_wep_imp_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wep_share\\mt_wep_share",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_soil\\mt_soil",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_walk01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_walk02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_walk03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_run01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_run02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_run03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_run04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_slide01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_slide02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_slide03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_slide04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_dashstop01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_fs_dashstop02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\wave\\mt_wood_hm_ride",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\mt_wood",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_wood\\mt_wood",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_walk01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_walk02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_walk03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_run01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_run02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_run03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_slide01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_slide02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_slide03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_slide04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_dashstop01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_fs_dashstop02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\wave\\mt_iron_hm_ride",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\mt_iron",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_iron\\mt_iron",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_walk01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_walk02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_walk03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_run01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_run02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_run03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_run04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_slide01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_slide02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_slide03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_slide04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_fs_dashstop01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\wave\\mt_grass_hm_ride",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\mt_grass",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_grass\\mt_grass",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_walk01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_walk02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_walk03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_run01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_run02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_run03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_run04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_slide01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_slide02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_slide03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_fs_slide04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_ride",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\wave\\mt_rock_hm_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\mt_rock",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_rock\\mt_rock",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_walk01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_walk02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_walk03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_run01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_run02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_run03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_run04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_slide01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_slide02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_slide03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_slide04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_fs_dashstop01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\wave\\mt_water_hm_bubble",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\mt_water",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_fs_run01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_fs_run02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_fs_run03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_fs_run04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_fs_slide01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_fs_slide02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_fs_slide03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\wave\\mt_deepwater_hm_ride",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\mt_deepwater",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_water\\mt_water",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\mt\\mt_deepwater\\mt_deepwater",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_field01\\bgm_field01",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_battle\\bgm_battle",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\etc\\st0401\\st0401",
+   "type_id": 574865884,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\mod_tex\\mod_tex_00_CM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\sdl\\li\\s_li_cm",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "effect\\sdl\\la\\s_la_cm",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401",
+   "type_id": 772923662,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401_door",
+   "type_id": 1706194405,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401_fsm",
+   "type_id": 1706194405,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401_t",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\stage\\stage_examine_st0401",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\stage\\stage_examine_st0401",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401_p",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401_e",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0401\\etc\\st0401_n",
+   "type_id": 708256813,
+   "quality": 2
+  }
+ ]
+}

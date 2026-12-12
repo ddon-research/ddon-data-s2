@@ -1,0 +1,46 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20095007",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20095007_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 33320
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20095007",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33360
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20095007",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33616
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20095007",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33712
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20095007_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33744,
+   "stream": {
+    "sha256": "cac2095bc8e698cc7d83c85776068866272780d52c7a9605c5bee4755ef60b9b",
+    "zlib": "eJztUUFPE0EUHkrBpEkPXjxv9ODRBRQhGrVJiTFaTZDIkdTtVJrIbrttE4yXzmKjWFCp1mpMLQ20WAgWDh4oBeNf4Cf4utvuyYMnT/p2O2vQeMMLCV/2m337vTfvfbNzNeAnru4ush/HOKeRblcnHqPTiXF6187v3YhdvvLwzGcr7uJ0tOMYuzgd7STG3ZyONsBnuZF64Jpx/bT8w8+1HmR07/utwamy7w7XepHvTn1JXthRT9wjR/jf6CWHCz3kcOAn4l+6mxzhoIj1i+LwOVE8PyGKE/3i4IGFvr6B4T+Vob9LhsSzZGySCj5JSqpxGhLGg3KIqlQlzd2Cudhop9LAPpqlN8AegZZts/fA5vV0GbQ5r0ev7bY3S5g3cp+s5IdnzcYLYG9By5CLN32BEcE3OuK7BKzm9QB7iY+R2zDy5RauK9hx1djIm+l5YGtGPQUMO1XsMRnQZoHlMSZG6jW+2tXNzmRgRauCZXD91ih6Pa0K04uorQFbhxTTF1ZBe47msNBcf9WarQKbc3qigUVgSzjlayqHj2Uqb/XSNNza3H6KRvf1szexBWBVq7Bg/QbesWZ7WMatvFzL6o/r2Bd/yUzO9lhCzVzCYMs6XaH824AzWl9eadbrvBY9zmRB2+mseFrbWMXKak/IbRpUpUkhrKhCAq+KynTqgRBM2B/xKJUi4Qhe3H1FCiYiikz8NEx5tlNKZUlJygm81RAZpVFFxaRi51UaS9I4ZsgvGOVmHQAAAAAAAA=="
+   }
+  }
+ ]
+}

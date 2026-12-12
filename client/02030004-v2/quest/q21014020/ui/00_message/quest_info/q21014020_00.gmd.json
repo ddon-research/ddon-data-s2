@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a76614fe6cbe55f599d45e07ea36030dff57223ca7a591e4247ce37287dc2fba"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2704439909,
+       "hash_b": 3700290251,
+       "name": "q21014020_00_607",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2704439909,
+       "hash_b": 3700290251,
+       "name": "q21014020_00_607",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2704439909,
+       "hash_b": 3700290251,
+       "name": "q21014020_00_607",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2704439909,
+       "hash_b": 3700290251,
+       "name": "q21014020_00_607",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1411825827,
+       "hash_b": 452843528,
+       "name": "q21014020_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3430106836,
+       "hash_b": 1295403447,
+       "name": "q21014020_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2863922989,
+       "hash_b": 3808050416,
+       "name": "q21014020_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 302858799,
+       "hash_b": 4159435213,
+       "name": "q21014020_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "蔦覆い隠す呼び声",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "エランに集まってくれた戦士たち同士が\r\nお互いに信頼関係を結ぶことで\r\nいざというとき、助け合える関係になるの！\r\nそうすることで命を落とす事も\r\n少なくなるはず――でしょ？",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

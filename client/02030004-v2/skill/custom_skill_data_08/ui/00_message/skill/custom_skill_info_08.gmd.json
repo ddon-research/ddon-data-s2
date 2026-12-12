@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "33115ba85ca9185c6acf951e3905ef3e7f781529e93ebaaa3767731560fb0b73"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1077734047,
+       "hash_b": 1802762610,
+       "name": "CUSTOM_SKILL_INFO_08_95",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4013967435,
+       "hash_b": 17919452,
+       "name": "CUSTOM_SKILL_INFO_08_92",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 425860602,
+       "hash_b": 2655662856,
+       "name": "CUSTOM_SKILL_INFO_08_93",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3055468334,
+       "hash_b": 4096305062,
+       "name": "CUSTOM_SKILL_INFO_08_94",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1997096892,
+       "hash_b": 2394178203,
+       "name": "CUSTOM_SKILL_INFO_08_97",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 77812196,
+       "hash_b": 3307877651,
+       "name": "CUSTOM_SKILL_INFO_08_98",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4068541525,
+       "hash_b": 1517382599,
+       "name": "CUSTOM_SKILL_INFO_08_99",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2167083533,
+       "hash_b": 300883023,
+       "name": "CUSTOM_SKILL_INFO_08_96",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 593935203,
+       "hash_b": 3378037669,
+       "name": "CUSTOM_SKILL_INFO_08_100",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4058651643,
+       "hash_b": 2492222510,
+       "name": "CUSTOM_SKILL_INFO_08_101",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1561263122,
+       "hash_b": 1928453299,
+       "name": "CUSTOM_SKILL_INFO_08_102",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2407685258,
+       "hash_b": 790975288,
+       "name": "CUSTOM_SKILL_INFO_08_103",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3205646369,
+       "hash_b": 2804118259,
+       "name": "CUSTOM_SKILL_INFO_08_141",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 334933960,
+       "hash_b": 1096737390,
+       "name": "CUSTOM_SKILL_INFO_08_142",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fire multiple magickal arrows with\r\nthe Ice attribute at a single point.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases magickal arrows fired (4→6).</COL>",
+      "Fire magickal arrows that emit an area of health\r\nrestoration at the impact point. (Inflicts damage to undead)\r\nThe field will attach to an ally if the arrow makes contact.\r\n<COL ffdc78>LV UP: Increases healing power. Increases size of the effect.\r\nLV.6: Increases number of targets (2→4).</COL>",
+      "Fire magickal arrows that emit an area of debilitation\r\nrecovery at the impact point. (Inflicts damage to undead)\r\nThe field will attach to an ally if the arrow makes contact.\r\n<COL ffdc78>LV UP: Reduces Stamina cost.\r\nLV.6: Increases number of targets (1→2).</COL>",
+      "Loose a magickal arrow that attaches to enemies.\r\nUpon attacking the magickal arrow, it will trigger an explosion.\r\nEnemies in contact with the explosion will be knocked away.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases the range of the explosions.</COL>",
+      "Fire magickal arrows of the Holy attribute. The arrows \r\nwill emit a magickal sphere upon impact. Enemies in\r\ncontact with the sphere will continously take damage.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases duration of spheres. Increases number of hits.</COL>",
+      "Fire magickal arrows that decrease the\r\nPhysical and Magickal attack power of\r\nenemies for a period of time.\r\n<COL ffdc78>LV UP: Increases the rate of debilitation accumulation.\r\nLV.6: Increases number of targets (3→5).</COL>",
+      "Fire magickal arrows that decrease the\r\nPhysical and Magickal defense of\r\nenemies for a period of time.\r\n<COL ffdc78>LV UP: Increases the rate of debilitation accumulation.\r\nLV.6: Increases number of targets (3→5).</COL>",
+      "Loose a magickal arrow that increases in\r\npower as it ricochets towards its target.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases the number of ricochets.</COL>",
+      "Fire magickal arrows that emit an area of Stamina\r\nrestoration at the impact point. (Inflicts damage to undead)\r\nThe field will attach to an ally if the arrow makes contact.\r\n<COL ffdc78>LV UP: Increases duration. Increases size of the effect.\r\nLV.6: Increases casting speed.</COL>",
+      "Fire magickal arrows that decrease the\r\nEndurance of enemies for a period of time.\r\n<COL ffdc78>LV UP: Increases the rate of debilitation accumulation.\r\nLV.6: Increases casting speed.\r\nIncreases number of targets (5→7).</COL>",
+      "Loose a magickal arrow that attaches to revealed\r\nweakpoints of enemies and forms a sphere. Greatly\r\ndecreases the Stamina of enemies when attacked.\r\n<COL ffdc78>LV UP: Increases the stamina reduction.\r\nLV.6: Increases the duration of the sphere.</COL>",
+      "魔力を十分に溜めた後、特大威力の聖属性魔矢を放つ\r\n<PADM>左スティック<KEYM>移動キー</KEYM>で軌道操作可能。威力はスタミナ依存\r\nなお当たった部位は暫く自動的に魔矢の標的になる\r\n<COL ffdc78>LV UP毎に攻撃威力／詠唱速度の上昇\r\nLV.６で攻撃ヒット数増加</COL>",
+      "癒しの力を込めた魔矢を放ち、上空で起爆させる\r\n矢は起爆時に強い光を放ち、照らされた味方の\r\n体力を一定量回復する（対不死には攻撃）\r\n<COL ffdc78>LV UP毎に回復量上昇\r\nLV.６で起爆時の閃光効果強化</COL>",
+      "魔矢を放ち、接触した敵を内側から引き裂く触手を\r\n発生させる。触手は他の攻撃対象を感知し、\r\n自ら攻撃に向かう。侵食核の破壊に有効\r\n<COL ffdc78>LV UP毎に攻撃威力の上昇\r\nLV.６で連鎖回数増加</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

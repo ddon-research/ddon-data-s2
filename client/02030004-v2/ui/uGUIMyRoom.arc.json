@@ -1,0 +1,52 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\GUI_myroom",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "50ca63247c58e3820227a14baaf5c55a127d23c5e22c1b5d945d9462aec96a9a",
+    "zlib": "eJzlizFLw0AYhr8kreJiN3GQcuDooptTQSgWxIqUiuORXr4mJ8ldSC7QQJeCe10KFRz8D/4Dd/sHBMF/UJxcpJ5yljgIgkvVBx6O733vbTTrYDsWFFky9rXH2mVtG3vqFDvv/cNsur++Obz++P+2TmpXGzd3t5OKyWzt2Bs+P44rg6rJHO3l0yhIX7bud01W0h6E/ZXDyarVMllZW2ucXEzP1wYI38eGxacM/wcL/gYOLAYzDfxSSj/c+zTKE6q4CpGi+HSexeaMUp8yGUVSUBZIzpBuf9nsFBoPGU+5FIVISNrNEsFVliA0c9KSMpq/R1KRFBXUsetmoYK9OA5zaAeYIOEpEZLMt0QFriLMFaSDhAWu8NGDV3Dhbc4AAAAA"
+   }
+  },
+  {
+   "path": "ui\\02_character\\char02_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33088
+  },
+  {
+   "path": "ui\\00_common\\icon_craftlv_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 68296
+  },
+  {
+   "path": "ui\\00_common\\icon_craftlv",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 69024
+  },
+  {
+   "path": "ui\\00_common\\checkbox",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 70024
+  },
+  {
+   "path": "ui\\00_common\\pulldown",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 71320
+  },
+  {
+   "path": "ui\\03_myroom\\myroom",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 74272
+  }
+ ]
+}

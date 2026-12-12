@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "aa06b09d95885d0e09351b8aeaeee226b1ce8280bbf70dd60985f47bef0570d6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 968206655,
+       "hash_b": 2733862488,
+       "name": "q40000220_00_220",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 968206655,
+       "hash_b": 2733862488,
+       "name": "q40000220_00_220",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Mysree Grove Resupply",
+      "標の祠を預かる者として、覚者さまへのお願いです\r\nこの地域で入手できる<LQIM>を、<LQVA>個この祠へ納めてはいただけないでしょうか\r\n人の少なき地ゆえ、一人でままならぬこともあり――どうかよろしくお願いします"
+     ]
+    }
+   }
+  }
+ }
+}

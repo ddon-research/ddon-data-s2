@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2faa335ce1770bc46da8fd8f1a5c6b16d48cfcfc777fec5fd0d11e498d40c8af"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3122008484,
+       "hash_b": 3895612537,
+       "name": "q21017018_00_614",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3122008484,
+       "hash_b": 3895612537,
+       "name": "q21017018_00_614",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3122008484,
+       "hash_b": 3895612537,
+       "name": "q21017018_00_614",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3122008484,
+       "hash_b": 3895612537,
+       "name": "q21017018_00_614",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3729225592,
+       "hash_b": 592395363,
+       "name": "q21017018_00_1254",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1175646479,
+       "hash_b": 1954852316,
+       "name": "q21017018_00_1255",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 899513815,
+       "hash_b": 2362973981,
+       "name": "q21017018_00_1256",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2915629984,
+       "hash_b": 3675492002,
+       "name": "q21017018_00_1257",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "闇獣使いの魔女",
+      "【偶発討伐クエスト】\r\n出現した危険な魔物を追い詰め\r\n討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "女の恨みってのは怖いもんさ\r\n陥れられた恨み、蔑まれた恨み――\r\nそういうのがたっぷり詰まってるのが、遺跡なのさ\r\nその傍で、恨みに塗れた女の魂が現れるって話だが\r\nどこにもそんなのいやしねえ",
+      "出現した魔物を討伐する",
+      "逃亡した魔物が残した痕跡を調べる",
+      "魔物の行方を追う",
+      "危険な魔物を追い詰め、止めを刺す"
+     ]
+    }
+   }
+  }
+ }
+}

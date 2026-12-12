@@ -1,0 +1,203 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Npc": {
+         "npc_id": 1603,
+         "npc_id_name": "Livian",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 1,
+         "def_npc_mot_no": 82,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [168.46826, -4.443054, -1056.562],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Npc": {
+         "npc_id": 1606,
+         "npc_id_name": "Sisley",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 1,
+         "def_npc_mot_no": 60,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-269.482, 0.0, -819.21075],
+          "angle": [-0.0, -0.477566, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Npc": {
+         "npc_id": 1620,
+         "npc_id_name": "Neia",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 1,
+         "def_npc_mot_no": 84,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [1800.202, -490.14737, -181.76259],
+          "angle": [-0.001502, -1.156852, 0.003419],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "Npc": {
+         "npc_id": 1608,
+         "npc_id_name": "Nelson",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 5,
+         "def_npc_mot_no": 33,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": true,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": false,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [959.80927, -961.711, -678.32587],
+          "angle": [-0.0, -0.84042, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Npc": {
+         "npc_id": 1609,
+         "npc_id_name": "Nirvana",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 5,
+         "def_npc_mot_no": 8,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [348.26572, -962.8928, -741.2565],
+          "angle": [-0.0, 2.466348, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "Npc": {
+         "npc_id": 1622,
+         "npc_id_name": "Isap",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 5,
+         "def_npc_mot_no": 25,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [798.6124, -859.65247, -1579.464],
+          "angle": [-0.0, 0.052204, -0.006614],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

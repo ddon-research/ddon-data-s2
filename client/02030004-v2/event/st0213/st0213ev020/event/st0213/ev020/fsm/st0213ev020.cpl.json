@@ -1,0 +1,106 @@
+{
+ "class": "rCameraParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "camera_param_list": {
+    "V15": {
+     "minor_version": 6,
+     "objects": [
+      {
+       "dti": 314818471,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mParamList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mCameraListPath",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rCameraParamList",
+      "mCameraListPath": "",
+      "mParamList": {
+       "$class": "MtArray",
+       "mAutoDelete": true,
+       "mpArray": [
+        null,
+        null,
+        null,
+        null
+       ]
+      },
+      "mQuality": 2
+     }
+    }
+   }
+  }
+ }
+}

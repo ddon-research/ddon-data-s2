@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "おお――！\r\n元も美しい神殿だったのでしょうが\r\n少し朽ちることで切ないような風雅なたたずまいに！\r\n嫌いではありませんよ、こういった趣きも",
+      "足元をご覧ください、覚者殿\r\nタイルの形もレスタニアでは\r\nあまり見ないものですよ",
+      "朽ちた神殿――このような趣深い場に\r\n醜い魔族の姿など似合いませんね",
+      "まだ使えそうな遺物や宝箱も\r\n探せばそれなりにありそうですね",
+      "こういった探索は、冒険譚には必要な一幕\r\nさぁ行く手の魔物を倒し、進みましょう"
+     ]
+    }
+   }
+  }
+ }
+}

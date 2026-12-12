@@ -1,0 +1,20 @@
+{
+ "class": "rAcquirement-rAbilityAddData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "acquirement_ability_add_data": {
+    "V1": {
+     "records": {
+      "elided": "numeric array",
+      "count": 452,
+      "item_shape": "object id,sort_category,lv_array",
+      "sha256": "d0996eb5254a8773c4b34c426bae64b610a335564a76262ae66974ee1666078b"
+     }
+    }
+   }
+  }
+ }
+}

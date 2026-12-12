@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4397662e6b964978629df85210add89ea7313ab5cf5c8cd233a9322397a7df2a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 947746810,
+       "hash_b": 3583136217,
+       "name": "q60214002_00_132",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 947746810,
+       "hash_b": 3583136217,
+       "name": "q60214002_00_132",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2658000902,
+       "hash_b": 94787439,
+       "name": "q60214002_00_1949",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3511415126,
+       "hash_b": 3660260455,
+       "name": "q60214002_00_1950",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 104359537,
+       "hash_b": 1382926032,
+       "name": "q60214002_00_1948",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3293286419,
+       "hash_b": 406688596,
+       "name": "q60214002_00_2409",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Elan Water Grove Trial: 舞い降りし銀影",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm details from <NPC 559> in <SPOT 876>",
+      "問題となる場所を調査する",
+      "諸悪の根源となる魔物を討伐する",
+      "Report to <NPC 559> in <SPOT 876>"
+     ]
+    }
+   }
+  }
+ }
+}

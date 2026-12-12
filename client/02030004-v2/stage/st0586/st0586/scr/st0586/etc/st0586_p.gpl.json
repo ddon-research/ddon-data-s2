@@ -1,0 +1,294 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "4740323e6e15a20977c7196beec46d123c5ce4d1144c01ff16972d043a1345e1"
+     },
+     "groups": [
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 586,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 586,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 586,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 586,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 3
+        },
+        {
+         "area": 586,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Northern Betland Plains",
+        "Northern Betland Plains",
+        "Northern Betland Plains",
+        "Northern Betland Plains",
+        "Northern Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 21,
+       "ids": [
+        {
+         "area": 586,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 586,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Northern Betland Plains",
+        "Northern Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 201,
+       "ids": [
+        {
+         "area": 586,
+         "group": 201,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Northern Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3620.1948,
+            "bottom": -997.56354,
+            "vertex": [-2503.721, -997.56354, -299.1255, 0.0, 2386.6243, -997.56354, -299.1255, 0.0, 2293.6406, -997.56354, -10202.363, 0.0, -2437.5256, -997.56354, -10242.463, 0.0],
+            "concave_cross_pos": [-64.16117, -997.56354, -5878.237, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 202,
+       "ids": [
+        {
+         "area": 586,
+         "group": 202,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Northern Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3131.3738,
+            "bottom": -1374.3262,
+            "vertex": [-2881.1672, -1374.3262, -9776.6455, 0.0, 3609.6494, -1374.3262, -9776.6455, 0.0, 3556.0068, -1374.3262, -15925.207, 0.0, -2928.0852, -1374.3262, -15966.592, 0.0],
+            "concave_cross_pos": [-83.50052, -1374.3262, -10726.6455, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 203,
+       "ids": [
+        {
+         "area": 586,
+         "group": 203,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Northern Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3304.9216,
+            "bottom": -1286.1333,
+            "vertex": [-3093.7698, -1286.1333, -15448.063, 0.0, 2666.0112, -1286.1333, -15448.063, 0.0, 2621.4277, -1286.1333, -22624.574, 0.0, -3000.4841, -1286.1333, -22460.86, 0.0],
+            "concave_cross_pos": [-48.6784, -1286.1333, -16398.064, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

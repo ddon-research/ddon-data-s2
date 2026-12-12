@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "オークの砦――ガルドノック\r\nうぅ、少し緊張してしまいます――！",
+      "砦の奥、オークの隊長格や将軍格が\r\nまだまだ残っていそうです――",
+      "こ、こんなに臭いがきついと\r\nさすがに鼻が――",
+      "き、気を付けていきましょう\r\n敵の懐の中です――！",
+      "何か役に立ちそうなものがあれば――",
+      "大丈夫です\r\nこんなとこ、こ、怖いわけじゃ――"
+     ]
+    }
+   }
+  }
+ }
+}

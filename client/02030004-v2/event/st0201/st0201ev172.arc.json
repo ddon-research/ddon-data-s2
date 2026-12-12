@@ -1,0 +1,26 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "movie\\fullscreen",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\bgm\\st0201\\st0201_ev172_bgm",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_system\\bgm_system",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev172\\st0201ev172",
+   "type_id": 1275967545,
+   "quality": 2
+  }
+ ]
+}

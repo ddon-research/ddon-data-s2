@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5207802e3f44b81494c4ac1caff9fe950ec93f610297db95eaaa8fdeea01693f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1073573886,
+       "hash_b": 2634924878,
+       "name": "CUSTOM_SKILL_COMMAND_03_32",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1079700341,
+       "hash_b": 3160486081,
+       "name": "CUSTOM_SKILL_COMMAND_03_37",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 645284905,
+       "hash_b": 4200487128,
+       "name": "CUSTOM_SKILL_COMMAND_03_33",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1791465228,
+       "hash_b": 362126459,
+       "name": "CUSTOM_SKILL_COMMAND_03_34",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1506918562,
+       "hash_b": 3677530967,
+       "name": "CUSTOM_SKILL_COMMAND_03_36",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3232917224,
+       "hash_b": 3755222096,
+       "name": "CUSTOM_SKILL_COMMAND_03_38",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3644411199,
+       "hash_b": 3095904198,
+       "name": "CUSTOM_SKILL_COMMAND_03_39",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1934408923,
+       "hash_b": 1925580781,
+       "name": "CUSTOM_SKILL_COMMAND_03_35",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1958021738,
+       "hash_b": 3527277272,
+       "name": "CUSTOM_SKILL_COMMAND_03_42",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1201888708,
+       "hash_b": 479907316,
+       "name": "CUSTOM_SKILL_COMMAND_03_40",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1579709971,
+       "hash_b": 2076792418,
+       "name": "CUSTOM_SKILL_COMMAND_03_41",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1832788413,
+       "hash_b": 3043909966,
+       "name": "CUSTOM_SKILL_COMMAND_03_43",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3810956403,
+       "hash_b": 1708428494,
+       "name": "CUSTOM_SKILL_COMMAND_03_131",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2029109998,
+       "hash_b": 2550599523,
+       "name": "CUSTOM_SKILL_COMMAND_03_132",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "Press the assigned button.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "Press the assigned button.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "While holding the assigned button, press <KC SHOOT> to shoot.",
+      "セットボタンを押す\r\n",
+      "セットボタンで構え後、セットボタンを連続して押す"
+     ]
+    }
+   }
+  }
+ }
+}

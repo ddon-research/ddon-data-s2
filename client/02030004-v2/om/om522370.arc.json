@@ -1,0 +1,211 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\om\\om522370\\wave\\om522370_hit",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522370\\wave\\om522370_break",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522370\\om522370",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522370\\om522370",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_01\\m_cm01_01_00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_01\\m_cm01_01_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_01\\m_cm01_01_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_01\\m_cm01_01_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_00\\m_cm01_00_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_00\\m_cm01_00_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_00\\m_cm01_00_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_01",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_03",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_03_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm04_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm04_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\om\\om522370\\l_om522370_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm02_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm02_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_03",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_03",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm000_12",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\om\\p_om522370",
+   "type_id": 303635361,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\model\\om522370_00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\model\\om522370_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\model\\om522370",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\model\\om522370",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\collision\\om522370",
+   "type_id": 429676224,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\collision\\om522370_h00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\collision\\om522370_e00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\model\\om522370_br",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\model\\om522370_br",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522370\\etc\\om522370",
+   "type_id": 709858984,
+   "quality": 2
+  }
+ ]
+}

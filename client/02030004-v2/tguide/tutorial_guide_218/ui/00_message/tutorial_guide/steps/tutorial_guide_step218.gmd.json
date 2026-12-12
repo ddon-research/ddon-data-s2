@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dea6dd621e73395a9c456a531c6d24e54ca0a0889cfb9db88255eb84a1242768"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2981855830,
+       "hash_b": 2383383617,
+       "name": "TUTORIAL_STEP_345",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "蓄積した《錬成値》は、《エリクシル》により\r\n解放することで、敵に大ダメージを与えます\r\n装備するエリクシルによって解放時の性質は変化し\r\nさまざまな状態異常を敵に与えることができます\r\n\r\n　【<KC SKILL_NORMAL1>】エリクシル（状態異常値に変換）\r\n　【<KC ELIXIR_CHANGE>】エリクシル・チェンジ（装備異常切替）"
+     ]
+    }
+   }
+  }
+ }
+}

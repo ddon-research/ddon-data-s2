@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "13c9d2328482f6a887d34a922779beb0e20abcca927a970e2f67bbed0ecba6e6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3015709038,
+       "hash_b": 1889106208,
+       "name": "TUTORIAL_STEP_207",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3573590167,
+       "hash_b": 3746892903,
+       "name": "TUTORIAL_STEP_208",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《魔物のるつぼ》</COL>は最大８人のパーティーを\r\n結成して洋撃船で魔の孤島《竜の巣》に\r\n乗り込むグランドミッションです\r\n\r\n制限時間内に《竜の巣》を探索し、\r\n仲間と役割分担しつつ協力して\r\n多くの竜族を討伐しましょう",
+      "なお、本ミッションでは竜族討伐のみ、\r\n戦功を得ることができます\r\n特に、エルダードラゴンの戦功は多大です\r\n竜族を討伐して誘い出し、討伐を狙いましょう\r\n\r\nまた、《竜の巣》には時折\r\n《時番》と呼ばれる魔物が出現します\r\nこの魔物を倒すと制限時間が延長されるので\r\n見逃さないようにしましょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fa543a238275c18f9e421c505e2b0c2cbdb2b45091e3f5b859248554ce648b24"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 989360726,
+       "hash_b": 207649600,
+       "name": "q60200028_00_220",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 989360726,
+       "hash_b": 207649600,
+       "name": "q60200028_00_220",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2419146094,
+       "hash_b": 257477754,
+       "name": "q60200028_00_2925",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Heartfelt Gift Return",
+      "Listen about the new festival from Angelo",
+      "Talk to the person who got the most chocolates"
+     ]
+    }
+   }
+  }
+ }
+}

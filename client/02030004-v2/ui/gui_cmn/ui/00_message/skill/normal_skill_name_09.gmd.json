@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "25d3d50ca4a69f98519285e4ecbc20a0f76b1f880e9bd13954281ce243c073a9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3351150103,
+       "hash_b": 2386316420,
+       "name": "NORMAL_SKILL_NAME_09_136",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 355655311,
+       "hash_b": 3555246863,
+       "name": "NORMAL_SKILL_NAME_09_137",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2120269196,
+       "hash_b": 3258734550,
+       "name": "NORMAL_SKILL_NAME_09_143",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 777311367,
+       "hash_b": 2288189222,
+       "name": "NORMAL_SKILL_NAME_09_144",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1742121985,
+       "hash_b": 444669284,
+       "name": "NORMAL_SKILL_NAME_09_138",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3042577561,
+       "hash_b": 1196790511,
+       "name": "NORMAL_SKILL_NAME_09_139",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2901155092,
+       "hash_b": 2682837085,
+       "name": "NORMAL_SKILL_NAME_09_142",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 588541,
+       "hash_b": 2039826624,
+       "name": "NORMAL_SKILL_NAME_09_141",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3531889253,
+       "hash_b": 608290635,
+       "name": "NORMAL_SKILL_NAME_09_140",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4242043935,
+       "hash_b": 3585503405,
+       "name": "NORMAL_SKILL_NAME_09_145",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2192585582,
+       "hash_b": 1847553979,
+       "name": "NORMAL_SKILL_NAME_09_147",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4032053728,
+       "hash_b": 2809573840,
+       "name": "NORMAL_SKILL_NAME_09_148",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 153681258,
+       "hash_b": 2081284968,
+       "name": "NORMAL_SKILL_NAME_09_164",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Alchemy",
+      "Alchemical Radius",
+      "Alchemical Demitto",
+      "Alchemical Ante",
+      "Cluster",
+      "Cluster Magis",
+      "Elixir",
+      "Change Elixir",
+      "Alchemical Fuga",
+      "Rex Leap",
+      "Concluster",
+      "Concluster Magis",
+      "カウンテラ・アウルム"
+     ]
+    }
+   }
+  }
+ }
+}

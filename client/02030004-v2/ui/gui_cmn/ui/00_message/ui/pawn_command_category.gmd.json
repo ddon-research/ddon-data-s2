@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d54f070256945d6143e01c473f67c9503515d1325e91c832292be20a878ccb25"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2286121934,
+       "hash_b": 1772899383,
+       "name": "pawn_command_category_640",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 408544719,
+       "hash_b": 864561573,
+       "name": "pawn_command_category_641",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1929861517,
+       "hash_b": 3722741523,
+       "name": "pawn_command_category_642",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3810381708,
+       "hash_b": 2277565057,
+       "name": "pawn_command_category_643",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Basic Orders",
+      "Advanced Orders",
+      "Attribute Orders",
+      "Special Orders"
+     ]
+    }
+   }
+  }
+ }
+}

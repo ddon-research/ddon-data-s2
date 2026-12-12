@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4d1c3977663d83e8c7f6e5abd47857eb304eb34aec5dfab5e5f99cac361745dd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2076118749,
+       "hash_b": 2536028358,
+       "name": "CUSTOM_SKILL_NAME_08_95",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3569593353,
+       "hash_b": 4249496680,
+       "name": "CUSTOM_SKILL_NAME_08_92",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 585234872,
+       "hash_b": 1645310652,
+       "name": "CUSTOM_SKILL_NAME_08_93",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2375900012,
+       "hash_b": 141813266,
+       "name": "CUSTOM_SKILL_NAME_08_94",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1284154366,
+       "hash_b": 1928266543,
+       "name": "CUSTOM_SKILL_NAME_08_97",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1059108262,
+       "hash_b": 963736743,
+       "name": "CUSTOM_SKILL_NAME_08_98",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3372408855,
+       "hash_b": 2787781235,
+       "name": "CUSTOM_SKILL_NAME_08_99",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3131635279,
+       "hash_b": 3988020731,
+       "name": "CUSTOM_SKILL_NAME_08_96",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 121973565,
+       "hash_b": 122310164,
+       "name": "CUSTOM_SKILL_NAME_08_100",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3586755493,
+       "hash_b": 1520353695,
+       "name": "CUSTOM_SKILL_NAME_08_101",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2033019980,
+       "hash_b": 3169014018,
+       "name": "CUSTOM_SKILL_NAME_08_102",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2879507668,
+       "hash_b": 3778535049,
+       "name": "CUSTOM_SKILL_NAME_08_103",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2603735167,
+       "hash_b": 1764884290,
+       "name": "CUSTOM_SKILL_NAME_08_141",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 936722326,
+       "hash_b": 2404151263,
+       "name": "CUSTOM_SKILL_NAME_08_142",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fourfold Bolt",
+      "Healing Bolt",
+      "Curing Bolt",
+      "Flaming Bow",
+      "Magickal Flare",
+      "Enfeebling Bow",
+      "Dissolving Bow",
+      "Ricochet Seeker",
+      "Energizing Bolt",
+      "Debilitating Bow",
+      "Weakening Bow",
+      "Soul Bow",
+      "Healing Flash",
+      "触裂魔矢"
+     ]
+    }
+   }
+  }
+ }
+}

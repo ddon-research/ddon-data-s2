@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7dc87b4c44d8a4754dfec568e2ee016b10beb4f3daf37e6156926e48d812cf66"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 642161732,
+       "hash_b": 3192358344,
+       "name": "q20030003_00_53",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 642161732,
+       "hash_b": 3192358344,
+       "name": "q20030003_00_53",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 642161732,
+       "hash_b": 3192358344,
+       "name": "q20030003_00_53",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 642161732,
+       "hash_b": 3192358344,
+       "name": "q20030003_00_53",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2315917522,
+       "hash_b": 1637247959,
+       "name": "q20030003_00_975",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2846406832,
+       "hash_b": 3137117045,
+       "name": "q20030003_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 48534987,
+       "hash_b": 4019967607,
+       "name": "q20030003_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Timeless Castle",
+      "依頼者の願いを聞き入れ\r\n城内の対象の敵を討伐する",
+      "<NAME AREA>近くの民からの\r\n支援を求める声が確認された",
+      "大きな洞窟や廃墟など、奥に何かがありそうな場所は\r\n冒険者にとって魅力的ではあるが\r\n予備知識なしに入るのはとてもリスクが高い\r\nだから入り口手前で誰かが来るのを待って\r\n共闘しようとか、先行して調べてきてとか\r\n都合のいい尖兵を仕立て上げるやつも少なくない",
+      "＜ドリード城＞内に巣食う敵を討伐する",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

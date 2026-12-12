@@ -1,0 +1,823 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "d9368606a0ed7967f40c9195362d9ee775287d08e54389fb4266bf42879fd6ae"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 805,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 805,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 805,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 805,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 4
+        },
+        {
+         "area": 805,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 805,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 805,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 805,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 805,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 4
+        },
+        {
+         "area": 805,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 805,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 805,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 805,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 805,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 20,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 21,
+       "ids": [
+        {
+         "area": 805,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 805,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 805,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 4
+        },
+        {
+         "area": 805,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 805,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 6
+        },
+        {
+         "area": 805,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 22,
+       "ids": [
+        {
+         "area": 805,
+         "group": 22,
+         "split_x": 0,
+         "split_z": 4
+        },
+        {
+         "area": 805,
+         "group": 22,
+         "split_x": 0,
+         "split_z": 6
+        },
+        {
+         "area": 805,
+         "group": 22,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 23,
+       "ids": [
+        {
+         "area": 805,
+         "group": 23,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 805,
+         "group": 23,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 24,
+       "ids": [
+        {
+         "area": 805,
+         "group": 24,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 805,
+         "group": 24,
+         "split_x": 0,
+         "split_z": 4
+        },
+        {
+         "area": 805,
+         "group": 24,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 25,
+       "ids": [
+        {
+         "area": 805,
+         "group": 25,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 805,
+         "group": 25,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 26,
+       "ids": [
+        {
+         "area": 805,
+         "group": 26,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 30,
+       "ids": [
+        {
+         "area": 805,
+         "group": 30,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 202,
+       "ids": [
+        {
+         "area": 805,
+         "group": 202,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 15000.0,
+            "bottom": -7500.0,
+            "vertex": [-15000.0, -7500.0, -13800.0, 0.0, 15000.0, -7500.0, -13800.0, 0.0, 15000.0, -7500.0, -28800.0, 0.0, -15000.0, -7500.0, -28800.0, 0.0],
+            "concave_cross_pos": [0.0, -7500.0, -21300.0, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 204,
+       "ids": [
+        {
+         "area": 805,
+         "group": 204,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8500.0,
+            "bottom": -4250.0,
+            "vertex": [-8500.0, -4250.0, -30800.0, 0.0, 8500.0, -4250.0, -30800.0, 0.0, 8500.0, -4250.0, -39300.0, 0.0, -8500.0, -4250.0, -39300.0, 0.0],
+            "concave_cross_pos": [0.0, -4250.0, -35050.0, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 205,
+       "ids": [
+        {
+         "area": 805,
+         "group": 205,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8000.0,
+            "bottom": -4000.0,
+            "vertex": [-8000.0, -4000.0, -39300.0, 0.0, 8000.0, -4000.0, -39300.0, 0.0, 8000.0, -4000.0, -47300.0, 0.0, -8000.0, -4000.0, -47300.0, 0.0],
+            "concave_cross_pos": [0.0, -4000.0, -43300.0, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 206,
+       "ids": [
+        {
+         "area": 805,
+         "group": 206,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 14500.0,
+            "bottom": -7250.0,
+            "vertex": [-14500.0, -7250.0, -47300.0, 0.0, 14500.0, -7250.0, -47300.0, 0.0, 14500.0, -7250.0, -61800.0, 0.0, -14500.0, -7250.0, -61800.0, 0.0],
+            "concave_cross_pos": [0.0, -7250.0, -54550.0, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 207,
+       "ids": [
+        {
+         "area": 805,
+         "group": 207,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 208,
+       "ids": [
+        {
+         "area": 805,
+         "group": 208,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

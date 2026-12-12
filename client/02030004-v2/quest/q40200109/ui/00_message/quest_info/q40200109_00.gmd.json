@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dcbaeda99e3c161849858a53144deb34f4f7684794f98a860d8f5e520238936a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 200290788,
+       "hash_b": 2109632908,
+       "name": "q40200109_00_447",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 200290788,
+       "hash_b": 2109632908,
+       "name": "q40200109_00_447",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "門は村の顔",
+      "はぁ――全く、頭が痛いわね\r\n誰か<LQEM>の駆除を頼めない？\r\n村の門に傷を付けられてね――\r\n見せしめと思って<LQVA>匹ほど懲らしめてきて"
+     ]
+    }
+   }
+  }
+ }
+}

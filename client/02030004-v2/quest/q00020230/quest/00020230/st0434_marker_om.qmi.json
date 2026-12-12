@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 434,
+     "stage_no_name": "聖雫の間〈379〉",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [13.537994, -497.97803, -3685.7996],
+       "group_no": 0,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

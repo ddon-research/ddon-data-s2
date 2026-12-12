@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9277fc53efb5544eb0b49d189789727464c8aa33d9d3de19d674b84a62612f4e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3703363206,
+       "hash_b": 3998156863,
+       "name": "q40000010_00_10",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3703363206,
+       "hash_b": 3998156863,
+       "name": "q40000010_00_10",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Temple Outskirts Demon Extermination",
+      "神殿滞在中の覚者達へ緊急依頼だ\r\n神殿付近にて危険性の高い<LQEM>が多数確認されたとの報告があった\r\n重大な危機に繋がる可能性があるので、<LQVA>体の討伐にご協力頼む！"
+     ]
+    }
+   }
+  }
+ }
+}

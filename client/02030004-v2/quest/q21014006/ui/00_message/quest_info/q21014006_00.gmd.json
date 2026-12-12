@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cf2857a3f38cbd1b4dcaa4b3492d8d1d25788345b1a7abd1771cfb06d8f084dd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1468399182,
+       "hash_b": 1530256065,
+       "name": "q21014006_00_546",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1468399182,
+       "hash_b": 1530256065,
+       "name": "q21014006_00_546",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1468399182,
+       "hash_b": 1530256065,
+       "name": "q21014006_00_546",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1468399182,
+       "hash_b": 1530256065,
+       "name": "q21014006_00_546",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3907594894,
+       "hash_b": 3806125148,
+       "name": "q21014006_00_1230",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1891413241,
+       "hash_b": 3038203363,
+       "name": "q21014006_00_1231",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3828103569,
+       "hash_b": 1719901409,
+       "name": "q21014006_00_1234",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2607195734,
+       "hash_b": 444624541,
+       "name": "q21014006_00_1233",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Time Restriction: Rainy Collection",
+      "【時限採取クエスト：雨天】\r\nエリアマスターから話を聞き\r\n特定条件の間に採取を行い納品する",
+      "<NAME AREA>のエリアマスターは\r\n覚者へ相談したい事があるらしい",
+      "最近、植物学者の間で噂のアレ\r\nどうやら突然変異だって話だけど\r\n実際のところはどうなんだろうね？\r\n私は沢山とれるならなんだっていいんだけどね",
+      "Gather party members in the camp during \"Rainy\" weather",
+      "Listen to details from the requester during \"Rainy\" weather",
+      "Obtain <SQDI NAME> x<SQDI NUM> at <AREA 14> during \"Rainy\" weather",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the Area Master"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "豊富かつ澄んだ湧き水――\r\n木々もその恩恵を受けている",
+      "水辺には水棲の魔物も潜む\r\n近寄る際には警戒を怠らぬよう進言する",
+      "生物は棲息地の影響を受けると聞く\r\nフィンダムの魔物の体色は\r\nこの大陸の植物に影響されているのか――",
+      "人の気配は少ない\r\n周辺に村が存在しない様子",
+      "この恵まれた自然を守るべく\r\n侵食を食い止めることが急務――"
+     ]
+    }
+   }
+  }
+ }
+}

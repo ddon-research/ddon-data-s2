@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "41bddfac49c11f79559c896a8f66d20e2152e158f865ac847372ad1d3c820b79"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1317274565,
+       "hash_b": 262094008,
+       "name": "warehouse_title",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1189886412,
+       "hash_b": 4265184858,
+       "name": "warehouse_title_sub",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2674131376,
+       "hash_b": 2235726907,
+       "name": "warehouse_item",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 228909092,
+       "hash_b": 2552110218,
+       "name": "warehouse_reward",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1688432075,
+       "hash_b": 414970957,
+       "name": "warehouse_status",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3963882880,
+       "hash_b": 3951670832,
+       "name": "warehouse_chara_select_title",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1477986040,
+       "hash_b": 1332914457,
+       "name": "warehouse_gm_reward",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Menu",
+      "Menu",
+      "Withdraw / Deposit",
+      "Rewards",
+      "Change Equipment",
+      "Select Character",
+      "Grand Mission Rewards"
+     ]
+    }
+   }
+  }
+ }
+}

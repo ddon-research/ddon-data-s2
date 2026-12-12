@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1137,
+     "polygon_num": 878,
+     "texture_num": 0,
+     "bounding_sphere": [-168.29565, 8.85472, -18.880005, 483.8777],
+     "bounding_box": [-536.3743, -25.376627, -386.41104, 0.0, 199.78302, 43.086067, 348.65103, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-168.29565, 8.85472, -18.880005, 521.2799]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 1137,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 2634,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 1136,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-168.29565, 8.85472, -18.880005, 483.8777],
+         "aabb": [-536.3743, -25.376627, -386.41104, 0.0, 199.78302, 43.086067, 348.65103, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -168.29565, 8.85472, -18.880005, 1.0, 368.07867, 34.231346, 367.53104, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:27288-bytes:sha256-of-text:4ae99d7ca701b0f1",
+     "indices": "omitted:base64:5268-bytes:sha256-of-text:6f1af0a646ba2fea"
+    }
+   }
+  }
+ }
+}

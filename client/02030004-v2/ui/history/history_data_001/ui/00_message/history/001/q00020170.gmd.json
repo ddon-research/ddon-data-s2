@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "22b673322c44fab56dfe91a9e6f0bd9942005b13f4187fe5105a52b5a15f5eef"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2264080910,
+       "hash_b": 3485539541,
+       "name": "HISTORY_STEP_104",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　覚者たちはついに異郷フィンダムの住民たちとの交\r\n流を始めたようだ。ガルドリンは無事に合流し、ロイ\r\nグの捜索は現地の住民たちに引き継がれることとなっ\r\nた\r\n\r\n　案の定という言い方は不遜ではあるが、レスタニア\r\nが巻きこまれたこの変事の原因は、やはり“芯なる\r\n樹”が侵食されたことにあるようだ\r\n\r\n　せめてもの救いは、問題解決のためにセシリーの父\r\nガラダが動きだしていることだ。もちろん我々が協力\r\nを惜しむ道理はない"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f7e453f268070e7994c0981aecf28e6ffb9a242a0e06b0afc5b855826d29e254"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2911641368,
+       "hash_b": 2828395497,
+       "name": "q40200094_00_432",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2911641368,
+       "hash_b": 2828395497,
+       "name": "q40200094_00_432",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "虫寄らずの――？",
+      "<LQIM>を持っていると、虫に刺されないって本当かしら\r\n本当なら、ハーブを摘みに行く時に使ってみたいものです\r\n試しに<LQVA>個分けてくれる人はいません？"
+     ]
+    }
+   }
+  }
+ }
+}

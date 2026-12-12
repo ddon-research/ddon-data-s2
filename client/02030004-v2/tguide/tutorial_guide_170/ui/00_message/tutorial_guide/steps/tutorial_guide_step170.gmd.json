@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8e154463d71907034c878060a1f1e4332aa4eb53b016c7560024dbf6125cfe00"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1308411935,
+       "hash_b": 3533340421,
+       "name": "TUTORIAL_STEP_166",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3258191502,
+       "hash_b": 1985166976,
+       "name": "TUTORIAL_STEP_346",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "アルケミストは、錬成物質とエリクシルを\r\n駆使して状態異常を引き起こし、\r\n敵の注目を集めつつパーティーに有利な\r\n戦況を生む、優れたタンクです\r\n\r\nガードと魔法属性が主体となる\r\nシールドセージと対照的に、\r\n機動力と状態異常がアルケミスト最大の\r\n持ち味といえるでしょう",
+      "数々の状態異常を秘めた《エリクシル》の\r\nどの異常属性をいつ装備し、\r\nどの敵に使うか――\r\nその見極めが戦局を大きく動かします\r\n\r\nシールドセージのような頑健さが無い分は、\r\nアルケム・フーガやレクス・リープなどの\r\n特殊移動を用いてうまく立ち回りましょう"
+     ]
+    }
+   }
+  }
+ }
+}

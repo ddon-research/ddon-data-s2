@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1481096da169a5ef3d878094b991ff0c498dfe1484613f944b97505c47772e0f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1836139615,
+       "hash_b": 2222274645,
+       "name": "q40201016_00_356",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1836139615,
+       "hash_b": 2222274645,
+       "name": "q40201016_00_356",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ディナン深層林：物資供給",
+      "エルフ族が使っていた染料の再現を試みているが、\r\nどうやらまとまった数の<LQIM>が必要なんだ\r\n少しずつで構わないから<LQVA>個くらい集めてきてくれ\r\n彼らが身にまとっていた色彩を見てみたくないか？"
+     ]
+    }
+   }
+  }
+ }
+}

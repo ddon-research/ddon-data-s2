@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "14bade5a90fd092d8cd2857d38f911159fb74dadc381337615e145983902d693"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3721127722,
+       "hash_b": 2997746460,
+       "name": "TUTORIAL_STEP_475",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2923719666,
+       "hash_b": 1257327069,
+       "name": "TUTORIAL_STEP_476",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "アチーブメントの達成に応じて\r\n<COL ffdc78>≪家具レシピ≫</COL>を獲得できます\r\n\r\n宿場区のジュリアに話しかけ\r\n≪アチーブメント≫から\r\n家具レシピの獲得条件を確認したり\r\n家具レシピを受け取ることができます",
+      "家具レシピを手に入れることができたら\r\nクラフトルームで家具を作成してみましょう\r\n\r\n作成した家具は\r\n≪覚者の自室≫でパートナーポーンに\r\n話しかけることで設置、変更ができます\r\n\r\nお気に入りの家具を設置して自室を彩りましょう"
+     ]
+    }
+   }
+  }
+ }
+}

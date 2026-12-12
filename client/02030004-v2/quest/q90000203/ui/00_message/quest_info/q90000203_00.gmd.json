@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "27f3356424aa7f07eec44da526c6a70375a1d18765445a6e3313615fa285e0ce"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1784460684,
+       "hash_b": 3169636152,
+       "name": "q90000203_00_46",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1784460684,
+       "hash_b": 3169636152,
+       "name": "q90000203_00_46",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1784460684,
+       "hash_b": 3169636152,
+       "name": "q90000203_00_46",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1784460684,
+       "hash_b": 3169636152,
+       "name": "q90000203_00_46",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Crucible of Demons",
+      "",
+      "",
+      "覚者の活躍で戦果は上々、船長も大満足だったぜ\r\n壊れた船の修繕がてら報酬配分を計算中だ\r\nもうしばらく待ってくれ"
+     ]
+    }
+   }
+  }
+ }
+}

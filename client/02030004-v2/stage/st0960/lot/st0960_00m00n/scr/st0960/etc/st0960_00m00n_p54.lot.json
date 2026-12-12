@@ -1,0 +1,475 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 0, 0, 4, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Om": {
+         "disable_effect": false,
+         "disable_only_effect": false,
+         "open_flag": false,
+         "enable_sync_light": false,
+         "enable_zone": true,
+         "init_mtn_no": 0,
+         "area_master_no": 0,
+         "area_release_no": 0,
+         "area_release_on": false,
+         "area_release_off": false,
+         "warp_point_id": 0,
+         "key_no": 0,
+         "is_break_link": false,
+         "is_break_quest": false,
+         "break_kind": 3,
+         "break_group": 0,
+         "break_id": 0,
+         "quest_flag": 0,
+         "is_no_sbc": false,
+         "is_my_quest": false,
+         "coord": {
+          "name": "om522780",
+          "unit_id": 522780,
+          "position": [71.31289, 538.70703, -56843.727],
+          "angle": [0.889424, -3.087269, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "OmWarp": {
+         "stage_no": [0, 0, 0],
+         "start_pos_no": [0, 0, 0],
+         "quest_no": [0, 0, 0],
+         "flag_no": [0, 0, 0],
+         "spot_id": [0, 0, 0],
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": true,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om511072",
+           "unit_id": 511072,
+           "position": [8576.237, -819.1302, -60723.35],
+           "angle": [-0.072813, -2.395261, -0.020939],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 50205001,
+         "quest_id_name": "The Foreigner's Cave",
+         "quest_flag": 2626,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 2626,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om522781",
+           "unit_id": 522781,
+           "position": [1590.7578, 2.494888, -60634.06],
+           "angle": [-0.0, 0.276389, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 50205001,
+         "quest_id_name": "The Foreigner's Cave",
+         "quest_flag": 2624,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 2624,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om522781",
+           "unit_id": 522781,
+           "position": [-830.31366, 1.186127, -58322.98],
+           "angle": [-0.0, 1.579759, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 50205001,
+         "quest_id_name": "The Foreigner's Cave",
+         "quest_flag": 2625,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 2625,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om522781",
+           "unit_id": 522781,
+           "position": [38.777008, 12.240967, -57686.21],
+           "angle": [-0.0, -2.979256, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "OmWarp": {
+         "stage_no": [960, 0, 0],
+         "start_pos_no": [9, 0, 0],
+         "quest_no": [0, 0, 0],
+         "flag_no": [0, 0, 0],
+         "spot_id": [0, 0, 0],
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": true,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om511184",
+           "unit_id": 511184,
+           "position": [1211.7046, 0.640259, -61262.574],
+           "angle": [-0.0, 0.836399, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 6,
+       "info": {
+        "OmWarp": {
+         "stage_no": [960, 0, 0],
+         "start_pos_no": [7, 0, 0],
+         "quest_no": [0, 0, 0],
+         "flag_no": [0, 0, 0],
+         "spot_id": [0, 0, 0],
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": true,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om511072",
+           "unit_id": 511072,
+           "position": [10.438005, 11.487061, -57076.234],
+           "angle": [-0.0, 3.136768, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 7,
+       "info": {
+        "OmWarp": {
+         "stage_no": [960, 0, 0],
+         "start_pos_no": [8, 0, 0],
+         "quest_no": [0, 0, 0],
+         "flag_no": [0, 0, 0],
+         "spot_id": [0, 0, 0],
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": true,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om511184",
+           "unit_id": 511184,
+           "position": [-1329.1653, 1.475555, -58338.164],
+           "angle": [-0.0, 1.186767, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 8,
+       "info": {
+        "Om": {
+         "disable_effect": false,
+         "disable_only_effect": false,
+         "open_flag": false,
+         "enable_sync_light": false,
+         "enable_zone": true,
+         "init_mtn_no": 0,
+         "area_master_no": 0,
+         "area_release_no": 0,
+         "area_release_on": false,
+         "area_release_off": false,
+         "warp_point_id": 0,
+         "key_no": 0,
+         "is_break_link": false,
+         "is_break_quest": false,
+         "break_kind": 3,
+         "break_group": 0,
+         "break_id": 0,
+         "quest_flag": 0,
+         "is_no_sbc": false,
+         "is_my_quest": false,
+         "coord": {
+          "name": "om522780",
+          "unit_id": 522780,
+          "position": [8074.716, -793.07227, -60501.605],
+          "angle": [0.063832, 2.663444, 0.005156],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 9,
+       "info": {
+        "Om": {
+         "disable_effect": false,
+         "disable_only_effect": false,
+         "open_flag": false,
+         "enable_sync_light": false,
+         "enable_zone": true,
+         "init_mtn_no": 0,
+         "area_master_no": 0,
+         "area_release_no": 0,
+         "area_release_on": false,
+         "area_release_off": false,
+         "warp_point_id": 0,
+         "key_no": 0,
+         "is_break_link": false,
+         "is_break_quest": false,
+         "break_kind": 3,
+         "break_group": 0,
+         "break_id": 0,
+         "quest_flag": 0,
+         "is_no_sbc": false,
+         "is_my_quest": false,
+         "coord": {
+          "name": "om522780",
+          "unit_id": 522780,
+          "position": [8775.551, -743.9083, -61334.66],
+          "angle": [-0.0, -1.203572, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 10,
+       "info": {
+        "Om": {
+         "disable_effect": false,
+         "disable_only_effect": false,
+         "open_flag": false,
+         "enable_sync_light": false,
+         "enable_zone": true,
+         "init_mtn_no": 0,
+         "area_master_no": 0,
+         "area_release_no": 0,
+         "area_release_on": false,
+         "area_release_off": false,
+         "warp_point_id": 0,
+         "key_no": 0,
+         "is_break_link": false,
+         "is_break_quest": false,
+         "break_kind": 3,
+         "break_group": 0,
+         "break_id": 0,
+         "quest_flag": 0,
+         "is_no_sbc": false,
+         "is_my_quest": false,
+         "coord": {
+          "name": "om522780",
+          "unit_id": 522780,
+          "position": [8918.522, -18.532116, -60901.793],
+          "angle": [0.441997, -2.417248, -1.516447],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a73a95fb9940e2a44b04b228ae26376ca3f5e22097411e644d8a344e4154c672"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4086489499,
+       "hash_b": 4201706452,
+       "name": "q00020060_00_41",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4086489499,
+       "hash_b": 4201706452,
+       "name": "q00020060_00_41",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2193616543,
+       "hash_b": 1266245103,
+       "name": "q00020060_00_1681",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4046479943,
+       "hash_b": 3005607726,
+       "name": "q00020060_00_1682",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1768285232,
+       "hash_b": 3840835217,
+       "name": "q00020060_00_1683",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 372210679,
+       "hash_b": 2565704941,
+       "name": "q00020060_00_1684",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Man from Another Land",
+      "Follow Cecily who has gone from Mayleaf's\r\nhome and is headed for Flocwald Bridge",
+      "Speak to Joseph",
+      "Go after Cecily, who is headed for Flocwald Bridge",
+      "Defeat Zuhl",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

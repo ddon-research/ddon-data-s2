@@ -1,0 +1,530 @@
+{
+ "class": "rGUIMapSetting",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_map_setting": {
+    "V6": {
+     "center": [512.0, 512.0],
+     "floor_base_id": -1,
+     "floor_base_size_id": 1,
+     "texture_num_x": 2,
+     "texture_num_y": 2,
+     "rect": [0, 0, 0, 0],
+     "foundation_scale": 0.0,
+     "offset_pos_x": 0.0,
+     "offset_pos_y": 0.0,
+     "use_id_tex": false,
+     "data": [
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7009.1826, 568.90796, -13235.011, 1.0, 3048.4668, 1295.7078, 5116.1006, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -710.15283, 116.155304, -10251.709, 1.0, 1507.5461, 852.7784, 2331.851, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2503.8462, 277.0536, -9000.243, 1.0, 1441.9176, 578.5926, 894.30493, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -3869.5913, 323.31192, -10252.354, 1.0, 1447.8385, 1043.864, 1803.5747, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -2147.5388, 772.71326, -14649.336, 1.0, 3409.5164, 861.34827, 2414.5176, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, -0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -7677.945, 781.5896, -9569.359, 1.0, 2382.317, 1488.2872, 1555.1438, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -1092.1692, 245.00406, -6876.069, 1.0, 6549.9414, 851.52625, 1264.7312, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -685.54846, 975.1738, -2746.498, 1.0, 1972.8606, 1521.6953, 2949.9585, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [0.870687, 0.0, -0.491838, 0.0, 0.0, 1.0, 0.0, 0.0, 0.491838, 0.0, 0.870687, 0.0, 426.21994, 1107.0913, 991.0051, 1.0, 1481.8882, 1579.5107, 1895.7627, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 690.5163, -2098.8474, -1117.1611, 1.0, 3135.4485, 1557.0758, 5131.7056, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2800.9675, -2293.8738, -12050.109, 1.0, 929.8294, 1249.5844, 679.5596, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, -0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 4987.586, -2110.5054, -4551.722, 1.0, 2428.63, 1507.5837, 6152.2417, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -6162.756, -1990.2959, -1901.9407, 1.0, 3734.59, 1646.6929, 6163.088, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -1959.5234, -2101.5017, -11095.932, 1.0, 3877.9463, 1429.5791, 2908.6133, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -447.4862, -2138.4756, -7020.83, 1.0, 1191.3148, 1599.0103, 1226.9519, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2896.7651, -139.08273, -11925.029, 1.0, 983.49994, 1117.3981, 2056.8628, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1503.1136, 552.852, -9683.377, 1.0, 437.7328, 483.36713, 2196.0916, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -7568.2754, -2157.2166, -9567.025, 1.0, 2211.8613, 1495.8687, 1536.5254, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2833.6895, -2327.9834, -13616.863, 1.0, 905.01935, 1206.0121, 364.8418, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 0",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2661.4814, -2533.0498, -13034.695, 1.0, 744.8352, 1019.6954, 396.72314, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 0
+      },
+      {
+       "shape": {
+        "name": "floor 1",
+        "check_angle": 0.0,
+        "check_range": 0.0,
+        "check_toward": 0.0,
+        "angle_flag": false,
+        "toward_flag": false,
+        "shape_type": 9,
+        "zone": {
+         "decay": 1.0,
+         "is_native_data": 0,
+         "kind": {
+          "obb": {
+           "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3212.9204, -1168.5084, -12996.662, 1.0, 499.79614, 349.29086, 270.7173, 0.0],
+           "decay_y": 1.0,
+           "decay_z": 1.0,
+           "is_enable_extended_decay": 0
+          }
+         }
+        }
+       },
+       "floor_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

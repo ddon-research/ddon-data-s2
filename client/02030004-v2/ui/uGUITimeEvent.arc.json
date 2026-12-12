@@ -1,0 +1,50 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\02_quest\\quest_paper01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_quest\\quest_paper_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_masternpc\\masternpc01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\p_save0_001_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_load00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\load_icon",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_character\\time_event",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\time_event",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "84a91d211d25ed927987f17ede3263373216fa9211a724591cc97b0f288aa73f",
+    "zlib": "eJxz93VhYGJmZEAG7FA8AYi9oeyQ1IqS8NQksHzVrWMLlt/ZtQGmHqS79EDEF+fHuz9IQ8WYgLinkG3R0jgTVjOoGDPInL+dF1PeZPz1gIqxALFy9R3P27WLV0VBxViB+MmTaWbL+xdcy4GKsQHx5KTD6yTkshvrGIgHzAzDB7ASqY6RYRTQGrCQoJaNCDVMDMMX/AcCWphbkpmbGp9alppXEp+UmJxdWhBfklmSAxTKwymVVYAslVucHm9giCFihCFijCFigiFiyhACFFFwBYmgMDNSi1IVEoE4L18hsyQ1t5jh2dyFT3ZvYwgoyk8vSi0uZghKLU8sSilmeN6y8GnHtpczJzAAAMS1gEYAAAA="
+   }
+  }
+ ]
+}

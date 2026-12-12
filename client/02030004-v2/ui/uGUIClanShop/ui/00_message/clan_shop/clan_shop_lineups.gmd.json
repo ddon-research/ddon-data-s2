@@ -1,0 +1,253 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "da560ea2e84f7d5294bf6472a4ab439e7265e414dcb2133819d37a04a649dc7e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1476601980,
+       "hash_b": 3410148550,
+       "name": "CLAN_SHOP_LINEUP_ID_18",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3027759678,
+       "hash_b": 2225098440,
+       "name": "CLAN_SHOP_LINEUP_ID_19",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 626137475,
+       "hash_b": 716140587,
+       "name": "CLAN_SHOP_LINEUP_ID_20",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3374760897,
+       "hash_b": 1699578405,
+       "name": "CLAN_SHOP_LINEUP_ID_21",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 650816326,
+       "hash_b": 3043660855,
+       "name": "CLAN_SHOP_LINEUP_ID_22",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3401478404,
+       "hash_b": 4203243065,
+       "name": "CLAN_SHOP_LINEUP_ID_23",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 576945161,
+       "hash_b": 3461725778,
+       "name": "CLAN_SHOP_LINEUP_ID_24",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3457656395,
+       "hash_b": 2176273500,
+       "name": "CLAN_SHOP_LINEUP_ID_25",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 570150604,
+       "hash_b": 1368414798,
+       "name": "CLAN_SHOP_LINEUP_ID_26",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3448706190,
+       "hash_b": 510830656,
+       "name": "CLAN_SHOP_LINEUP_ID_27",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 724619927,
+       "hash_b": 942402200,
+       "name": "CLAN_SHOP_LINEUP_ID_28",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3343124693,
+       "hash_b": 2009667734,
+       "name": "CLAN_SHOP_LINEUP_ID_29",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3177991653,
+       "hash_b": 3445145566,
+       "name": "CLAN_SHOP_LINEUP_ID_30",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1360566183,
+       "hash_b": 2193247696,
+       "name": "CLAN_SHOP_LINEUP_ID_31",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3203727136,
+       "hash_b": 1386044354,
+       "name": "CLAN_SHOP_LINEUP_ID_32",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1384129890,
+       "hash_b": 494905804,
+       "name": "CLAN_SHOP_LINEUP_ID_33",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3126667375,
+       "hash_b": 698511783,
+       "name": "CLAN_SHOP_LINEUP_ID_34",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1445589549,
+       "hash_b": 1715504041,
+       "name": "CLAN_SHOP_LINEUP_ID_35",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3116735146,
+       "hash_b": 3060241851,
+       "name": "CLAN_SHOP_LINEUP_ID_36",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1437679848,
+       "hash_b": 4186269621,
+       "name": "CLAN_SHOP_LINEUP_ID_37",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3004073713,
+       "hash_b": 3755746669,
+       "name": "CLAN_SHOP_LINEUP_ID_38",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1601854643,
+       "hash_b": 2420037475,
+       "name": "CLAN_SHOP_LINEUP_ID_39",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3275091029,
+       "hash_b": 386718422,
+       "name": "CLAN_SHOP_LINEUP_ID_40",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 792802839,
+       "hash_b": 1492003032,
+       "name": "CLAN_SHOP_LINEUP_ID_41",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3232587408,
+       "hash_b": 2294890186,
+       "name": "CLAN_SHOP_LINEUP_ID_42",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クランエンブレムの入ったフラッグを\r\n掲げられるようになる",
+      "クラン拠点１階の大広間に入れるようになる\r\nクランクエストの高難易度ボードが設置される",
+      "クラン拠点２階に行くことができる",
+      "クラン拠点にある隠し部屋に入れるようになる\r\n",
+      "ポーン遠征隊が解放されます",
+      "ボルド鉱山に\r\nポーン遠征隊を派遣できるようになります",
+      "ダウ渓谷に\r\nポーン遠征隊を派遣できるようになります",
+      "ミスリウ森林深部に\r\nポーン遠征隊を派遣できるようになります",
+      "ディナン深層林に\r\nポーン遠征隊を派遣できるようになります",
+      "バートランド平原に\r\nポーン遠征隊を派遣できるようになります",
+      "バートランド平原北部に\r\nポーン遠征隊を派遣できるようになります",
+      "ザンドラ東部に\r\nポーン遠征隊を派遣できるようになります",
+      "ザンドラ禁域に\r\nポーン遠征隊を派遣できるようになります",
+      "亡都メルゴダに\r\nポーン遠征隊を派遣できるようになります",
+      "魔赤島に\r\nポーン遠征隊を派遣できるようになります",
+      "エラン水林に\r\nポーン遠征隊を派遣できるようになります",
+      "ファーラナ平原に\r\nポーン遠征隊を派遣できるようになります",
+      "モロー樹林に\r\nポーン遠征隊を派遣できるようになります",
+      "キンガル峡谷に\r\nポーン遠征隊を派遣できるようになります",
+      "各エリアのホットスポットの数が増えます",
+      "各エリアのホットスポットの数が増えます",
+      "探索したスポットの報酬を\r\nたくさん持ち帰りやすくなる",
+      "探索に向かったポーンが\r\nスポットの魔物を討伐しやすくなる",
+      "各エリアのホットスポットの数が増えます",
+      "各エリアのホットスポットの数が増えます"
+     ]
+    }
+   }
+  }
+ }
+}

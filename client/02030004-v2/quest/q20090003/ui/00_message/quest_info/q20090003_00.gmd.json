@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5c8d0a587d062d73b0e47ae001c4107bfe63d9701b327d6310cc413b662c016a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1956890964,
+       "hash_b": 170640468,
+       "name": "q20090003_00_188",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1956890964,
+       "hash_b": 170640468,
+       "name": "q20090003_00_188",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1956890964,
+       "hash_b": 170640468,
+       "name": "q20090003_00_188",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1956890964,
+       "hash_b": 170640468,
+       "name": "q20090003_00_188",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4175237584,
+       "hash_b": 1945905842,
+       "name": "q20090003_00_1052",
+       "link": 6
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3693452947,
+       "hash_b": 2195671388,
+       "name": "q20090003_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4175237584,
+       "hash_b": 1945905842,
+       "name": "q20090003_00_1052",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3860295544,
+       "hash_b": 3574110545,
+       "name": "q20090003_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "帰りを祈って――",
+      "依頼者の願いを聞き入れ\r\n恋人の消息を調査する",
+      "詳細ははっきりしないが、何らかの助けを欲する者が\r\n<NAME AREA>にいるらしい",
+      "いや、危ないから帰るように言ったんだけれど\r\nかたくなに帰ろうとしないんだ\r\nともすると、日も暮れかかったので\r\n一人で慌てて帰って来たんだが\r\n誰か彼女を連れて帰ってくれんかね",
+      "＜メルゴダ護政区＞で騎士の行方を捜す",
+      "Defeat the enemy encountered",
+      "＜メルゴダ護政区＞で騎士の行方を捜す",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

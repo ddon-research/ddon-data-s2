@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "“さる錬金術師の手記”",
+      "よし、実験の第一段階は成功だ\r\nこの媒体であれば、あの魔物の錬魔化に\r\n耐えることができるだろう――",
+      "あとはセルギウスが、エリクシルの\r\n精製に成功すれば――"
+     ]
+    }
+   }
+  }
+ }
+}

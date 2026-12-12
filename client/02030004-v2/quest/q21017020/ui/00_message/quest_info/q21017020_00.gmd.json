@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "91809e52445a3ad3a466185b20c7686d54779f1c7813be59a206d85e63e7f29c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2376879570,
+       "hash_b": 727130036,
+       "name": "q21017020_00_616",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2376879570,
+       "hash_b": 727130036,
+       "name": "q21017020_00_616",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2376879570,
+       "hash_b": 727130036,
+       "name": "q21017020_00_616",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2376879570,
+       "hash_b": 727130036,
+       "name": "q21017020_00_616",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2259712319,
+       "hash_b": 1211223329,
+       "name": "q21017020_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 518389576,
+       "hash_b": 536501406,
+       "name": "q21017020_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2015708849,
+       "hash_b": 2956339673,
+       "name": "q21017020_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3231447987,
+       "hash_b": 2770855140,
+       "name": "q21017020_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "旧知の宿敵",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "少し前、グリンデュアがもっと安全で\r\n村が鉱石の交易で潤ってた時に\r\nよくあちこちから客人を迎えてる怪しい男がいた\r\n災厄が起こってからは、しばらく見なかったけど\r\nさっき久しぶりに見たんだが、やつれていたよ",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

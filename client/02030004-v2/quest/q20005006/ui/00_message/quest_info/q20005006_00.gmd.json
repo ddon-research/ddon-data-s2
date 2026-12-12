@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2fff69d45ff70f8af73333c00895fae0b1f7ba33e2f31d05a8b938cbba333868"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2190614858,
+       "hash_b": 2829887680,
+       "name": "q20005006_00_229",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2190614858,
+       "hash_b": 2829887680,
+       "name": "q20005006_00_229",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2190614858,
+       "hash_b": 2829887680,
+       "name": "q20005006_00_229",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2190614858,
+       "hash_b": 2829887680,
+       "name": "q20005006_00_229",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2479855789,
+       "hash_b": 2462402719,
+       "name": "q20005006_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "忌むべき番人",
+      "Defeat the enemy encountered",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "古傷がうずくのは、やつらが近づいてきたしるしだ\r\n数十年騎士をやっていれば、目や耳よりも\r\nはっきりと解る\r\nだがその精度も、ここのところめっきり落ちた\r\nいまもやつらを近くに感じているが、これを信用して\r\nいいものか――引退を考える時期、なのかもな",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

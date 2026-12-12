@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2625e99dbc94cf835ee0f7d1f1ef3337309948e3c755d22ae55aa567bd89204f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2387104229,
+       "hash_b": 1927252050,
+       "name": "TUTORIAL_STEP_386",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 371054482,
+       "hash_b": 622074349,
+       "name": "TUTORIAL_STEP_387",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "メインクエストやワールドクエストで\r\nパーティーを組んでリーダーの\r\nクエストクリアを手伝った場合\r\n通常の報酬ではなくアシスト報酬\r\n<COL ffdc78>《パーティーリワード》</COL>が獲得できます\r\n\r\nメインクエストの場合は経験値とゴールドとリム、\r\nワールドクエストの場合はアイテムも\r\n受け取ることができます",
+      "なおメインクエスト、ワールドクエスト\r\nともに<COL ffdc78>進行度がリーダーと完全に同じで\r\nあれば、メンバーも正規報酬を受け取る\r\nことができます</COL>\r\n\r\n進行度が同じ場合も異なる場合も\r\n積極的にパーティーでクエストに挑んでください"
+     ]
+    }
+   }
+  }
+ }
+}

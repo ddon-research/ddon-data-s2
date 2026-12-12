@@ -1,0 +1,32 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "Hail! How's the fortress?",
+      "Well, Leo and the others returned,\r\nso things must've went well enough, aye?",
+      "Well then! The name's Fabio.",
+      "I stand here to greet the Arisen\r\nwhat managed to survive their first battle.",
+      "See those audience chambers there? \r\n'Tis where the White Dragon rests.",
+      "You'd do well to make an audience\r\nyourself, if given the chance.",
+      "行かなくてもいいが、行った方がいいぞ",
+      "The chambers have quite the... atmosphere, see?\r\nIt takes a while to get used to.",
+      "... Much like meself!",
+      "Well, off you go then!\r\nWe'll talk afterwards."
+     ]
+    }
+   }
+  }
+ }
+}

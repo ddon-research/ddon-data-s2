@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bac90c436ddd5632bd7dee123e01d95cfbca704dfa840b2068ddeb31884b9957"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2215226665,
+       "hash_b": 1706736714,
+       "name": "TUTORIAL_STEP_91",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 931059483,
+       "hash_b": 408786697,
+       "name": "TUTORIAL_STEP_233",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "アイテムには、<COL ffdc78>消費アイテム、素材アイテム、\r\n装備品、ジョブ専用アイテム</COL>という\r\n４つの分類があります\r\n\r\n＜消費アイテム＞\r\n　　使用することで消費し、効果を得られます\r\n\r\n＜素材アイテム＞\r\n　　クラフト素材として活用できます",
+      "＜装備品＞\r\n　　装備により攻撃力・防御力・体力等が上昇します\r\n\r\n＜ジョブ専用アイテム＞\r\n　　ハンターの特殊矢など、戦闘に使います\r\n\r\n\r\nそれぞれ携帯できる枠や個数は決まっている\r\nため、冒険前は所持品の確認をしましょう"
+     ]
+    }
+   }
+  }
+ }
+}

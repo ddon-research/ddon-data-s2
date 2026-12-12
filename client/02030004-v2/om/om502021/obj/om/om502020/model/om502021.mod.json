@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1209,
+     "polygon_num": 918,
+     "texture_num": 0,
+     "bounding_sphere": [2.1688766, 107.53862, -10.326393, 214.40535],
+     "bounding_box": [-160.85347, -7.150429, -97.08023, 0.0, 165.19122, 222.22768, 76.427444, 0.0],
+     "model_info": {
+      "middist": 10000,
+      "lowdist": 15000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [2.1688766, 107.53862, -10.326393, 217.38467]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_m00_5"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65533,
+       "vertex_num": 1209,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 5,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 2754,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 1208,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [2.1688766, 107.53862, -10.326393, 214.40535],
+         "aabb": [-160.85347, -7.150429, -97.08023, 0.0, 165.19122, 222.22768, 76.427444, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.1688766, 107.53862, -10.326393, 1.0, 163.02234, 114.68906, 86.75384, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:29016-bytes:sha256-of-text:1f7005bb6f13d2ff",
+     "indices": "omitted:base64:5508-bytes:sha256-of-text:997a60c8d5a26250"
+    }
+   }
+  }
+ }
+}

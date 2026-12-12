@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "93ac552ed5ab20c8f11330f11786c9ceaf9ad1c9a2b9c86cbdeadedaed0d4e50"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3547686669,
+       "hash_b": 3362016960,
+       "name": "TUTORIAL_STEP_533",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2889873610,
+       "hash_b": 3026697404,
+       "name": "TUTORIAL_STEP_534",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 879394493,
+       "hash_b": 3819711747,
+       "name": "TUTORIAL_STEP_535",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1206252133,
+       "hash_b": 468754370,
+       "name": "TUTORIAL_STEP_536",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《闇の再動》</COL>は最大４人のパーティーで\r\n《芯なる樹》に再び姿が確認された黒騎士の剣を\r\n１０本破壊するエクストリームミッションです",
+      "《始まりの洞》から繋がる４つのダンジョンは\r\n<COL ffdc78>その内部も位置関係を同じくして繋がっています</COL>\r\n一番左のダンジョンからは１つ右のダンジョンにしか\r\n移動できません\r\n\r\nダンジョンに入ったらミニマップのアイコンを確認し\r\n<COL ffdc78>他のダンジョンへ通じる扉がどこにあるか</COL>を\r\n把握しましょう",
+      "黒騎士の剣には敵対者を感知する力があり、\r\nしばらくすると魔物が呼び寄せられます\r\n\r\n少数での討伐が難しい場合、他のメンバーに\r\n助けを求めましょう",
+      "ステージ内に出現する魔物の中でも、《時番群》の\r\n名を持つ魔物は、その一帯を全て討伐すると\r\n<COL ffdc78>ミッションの制限時間が延長</COL>されます\r\n\r\n残りの制限時間を確認しながら\r\n臨機応変に対応しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

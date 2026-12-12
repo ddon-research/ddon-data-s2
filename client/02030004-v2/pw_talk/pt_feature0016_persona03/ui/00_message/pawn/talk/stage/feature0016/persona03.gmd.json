@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "いかに侵食の進んだ魔物が迫ろうと\r\n必ずやお守りいたしますとも！",
+      "マスター、抗侵薬の手持ちは十分でしょうか？\r\nもしも残り少なければ、一度拠点に戻って\r\n補充してきましょう！",
+      "近隣の村が侵食に呑まれていないといいのですが――\r\n侵食によって、生活の場を奪われた方も\r\nいらっしゃるようですから",
+      "ふーむ\r\nフィンダムに来て、様々な場所を見てきましたが\r\nこの辺りは特に侵食が進んでいるようです",
+      "森の奥から何やら不穏な気配が――\r\n木々も赤く変色しています\r\nご注意を、マスター！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ディナン深層林、\r\nさすが秘境というだけあります――",
+      "も、ものすごく樹が大きいですね\r\n神殿の柱みたい――",
+      "この辺りで採れるキノコやハーブ、\r\nなんだかとても効きそうですね",
+      "か、覚者さま\r\nこんな森の奥です\r\n強力な魔獣がいるかもしれません",
+      "この樹と花の香り、いいですね"
+     ]
+    }
+   }
+  }
+ }
+}

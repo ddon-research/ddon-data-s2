@@ -1,0 +1,8 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2131_vs.hlsl(2263,16-142): warning X3206: implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2131_vs.hlsl(2264,9-136): warning X3206: implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2131_vs.hlsl(2265,9-138): warning X3206: implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2131_vs.hlsl(2266,9-136): warning X3206: implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2131_vs.hlsl(2267,9-138): warning X3206: implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2131_vs.hlsl(1579,13-25): error X4502: invalid vs_3_0 input semantic 'SV_VertexID'
+
+compilation failed; no code produced

@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ffa12280a555a3d6cc630ba09b05b2804feb5dc2597e4cbb82b25586ba219f54"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3756639502,
+       "hash_b": 694655915,
+       "name": "q20060000_00_47",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3756639502,
+       "hash_b": 694655915,
+       "name": "q20060000_00_47",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3756639502,
+       "hash_b": 694655915,
+       "name": "q20060000_00_47",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3756639502,
+       "hash_b": 694655915,
+       "name": "q20060000_00_47",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 417495320,
+       "hash_b": 3523818386,
+       "name": "q20060000_00_1016",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2159542127,
+       "hash_b": 2244125229,
+       "name": "q20060000_00_1017",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2116206817,
+       "hash_b": 2110080725,
+       "name": "q20060000_00_1019",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1270105465,
+       "hash_b": 251621287,
+       "name": "q20060000_00_804",
+       "link": 9
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3866576534,
+       "hash_b": 705615722,
+       "name": "q20060000_00_1018",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1270105465,
+       "hash_b": 251621287,
+       "name": "q20060000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Remains of Green",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "この辺りの森には昔さ、妖精がいたって噂さ\r\n遺跡には様々な美しい品々が眠っている\r\nさっきも、それ狙いのハンターを見かけたけれど\r\n魔物がいるから簡単にはいかないだろうね",
+      "Search for the items within the Dark Green Terrace (3 left)",
+      "Search for the items within the Dark Green Terrace (2 left)",
+      "Search for the items within the Dark Green Terrace (1 left)",
+      "Report to the requester",
+      "Search for the item within the Bower Old Well",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

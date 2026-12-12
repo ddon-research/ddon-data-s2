@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 565,
+     "stage_no_name": "The Rift's Inner Depths",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [2031.8585, -3535.5115, -20761.418],
+       "group_no": 1,
+       "unique_id": 5
+      },
+      {
+       "pos": [-569.5999, 324.32117, -34841.004],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [12.816782, -1209.8232, -50001.156],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [-10082.987, -1514.1, -89811.055],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [5013.454, 0.003021, -92060.68],
+       "group_no": 5,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

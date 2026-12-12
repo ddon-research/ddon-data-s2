@@ -1,0 +1,111 @@
+{
+ "class": "rBitTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "bit_table": {
+    "V2": {
+     "records": [
+      {
+       "bit_data": 1,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 51,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 50,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 51,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 12,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 2305,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 4352,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 4609,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 128,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 163841,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 163840,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 8193,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 8192,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 264241153,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 532676608,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 168242,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 8065,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 268435456,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 127,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

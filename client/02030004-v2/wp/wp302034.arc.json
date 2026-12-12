@@ -1,0 +1,131 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\wp\\wp302\\wp302034\\model\\wp302034_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302034\\model\\wp302034_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\obj_b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302034\\model\\wp302034_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDCube0_CM",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302034\\model\\wp302034_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302034\\model\\wp302034_e_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302034\\model\\wp302034",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302034\\model\\wp302034",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_draw_swd",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_sheathe_swd",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_swing_a_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_swing_a_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_swing_b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_stab",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_re_swing",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_swing_c",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_ground_swd_hit",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_foley_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_foley_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_mvmt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wave\\wp302_018_mvmt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wp302_018",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp302\\018\\wp302_018",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302034\\model\\wp302034",
+   "type_id": 769761086,
+   "quality": 2
+  }
+ ]
+}

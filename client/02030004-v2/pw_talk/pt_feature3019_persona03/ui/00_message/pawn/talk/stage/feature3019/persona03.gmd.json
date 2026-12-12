@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "最近まで人がいたようですが、一体なぜ\r\nこの塔を放棄することになったのでしょうね？",
+      "ピクシーがこのように屋内に住まうとは\r\n興味深いものです！",
+      "ピクシーとゴブリンは似ていますが\r\nどうやらすこし生態が異なるようですね",
+      "こういう場所は魔物が巣くうと\r\n相場が決まっています！\r\nご注意を",
+      "周りを探せばアイテムや使えるものが\r\n落ちてるかもしれませんよ！"
+     ]
+    }
+   }
+  }
+ }
+}

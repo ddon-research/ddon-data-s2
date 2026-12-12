@@ -1,0 +1,66 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 4,
+     "field_area_id_name": "Bloodbane Isle",
+     "marker_info_list": [
+      {
+       "pos": [31129.195, 19551.215, -31111.07],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-27263.13, 4599.9297, -22012.22],
+       "stage_no": 111,
+       "stage_no_name": "Bloodbane Isle Precipice",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-27474.182, 4610.827, -21926.314],
+       "stage_no": 111,
+       "stage_no_name": "Bloodbane Isle Precipice",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [-27628.957, 4614.493, -22137.934],
+       "stage_no": 111,
+       "stage_no_name": "Bloodbane Isle Precipice",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [-27005.201, 4606.544, -22097.096],
+       "stage_no": 111,
+       "stage_no_name": "Bloodbane Isle Precipice",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 4
+      },
+      {
+       "pos": [-26788.518, 4616.174, -22094.928],
+       "stage_no": 111,
+       "stage_no_name": "Bloodbane Isle Precipice",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

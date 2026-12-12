@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8cdb267f4cdfc2814c4e3589cff44e07fbe1d9c08854bfea948b5585ebfed499"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1221635069,
+       "hash_b": 1609884208,
+       "name": "SAME_LETTER_121_41",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1922006254,
+       "hash_b": 1070205507,
+       "name": "SAME_LETTER_121_42",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3530214432,
+       "hash_b": 534752658,
+       "name": "SAME_LETTER_121_43",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 103862984,
+       "hash_b": 4290239141,
+       "name": "SAME_LETTER_121_44",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2799002118,
+       "hash_b": 3751968116,
+       "name": "SAME_LETTER_121_45",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2626336021,
+       "hash_b": 3214710023,
+       "name": "SAME_LETTER_121_46",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1013908955,
+       "hash_b": 2676568790,
+       "name": "SAME_LETTER_121_47",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4014968452,
+       "hash_b": 2755493160,
+       "name": "SAME_LETTER_121_48",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ｷﾞ",
+      "ｷ゛",
+      "きﾞ",
+      "き゛",
+      "ぎ",
+      "キﾞ",
+      "キ゛",
+      "ギ"
+     ]
+    }
+   }
+  }
+ }
+}

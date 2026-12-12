@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 402,
+     "polygon_num": 243,
+     "texture_num": 0,
+     "bounding_sphere": [5.0541058, 21.02751, 1.086729, 82.4826],
+     "bounding_box": [-54.929073, -6.009558, -56.390415, 0.0, 65.037285, 48.06458, 58.563873, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [5.0541058, 21.02751, 1.086729, 87.36479]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__7"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 402,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 729,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 401,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [5.0541058, 21.02751, 1.086729, 82.4826],
+         "aabb": [-54.929073, -6.009558, -56.390415, 0.0, 65.037285, 48.06458, 58.563873, 0.0],
+         "obb": [0.99973935, -0.0015424257, 0.022779802, 0.0, -0.022720724, 0.031157581, 0.9992562, 0.0, 0.002251042, 0.99951327, -0.031114412, 0.0, 5.6880302, 21.611584, 1.4014786, 1.0, 60.358944, 57.225662, 26.407612, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:9648-bytes:sha256-of-text:94bd8517d5ee540f",
+     "indices": "omitted:base64:1458-bytes:sha256-of-text:25be6fc8d9852f29"
+    }
+   }
+  }
+ }
+}

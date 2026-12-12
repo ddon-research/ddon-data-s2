@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0120\\etc\\st0120_23m26n_p213",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0120\\etc\\st0120_23m26n_t55",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0120\\etc\\st0120_23m26n_t31",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0120\\etc\\st0120_23m26n_s31",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0120\\etc\\st0120_23m26n_s04",
+   "type_id": 355479284,
+   "quality": 2
+  }
+ ]
+}

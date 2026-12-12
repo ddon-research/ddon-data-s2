@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あぁ、しかし随分な構造ですぜ\r\nこのアークってのは\r\nどんな技術で作ったのやら",
+      "ち、このアークってやつぁ\r\n降ってくる度厄介になりやがる",
+      "豪華なんだが、どうも無機質な場所ですねぇ\r\n人間みがねぇというか――\r\nポーンの俺が言うのもなんですが",
+      "――あ？\r\n誰かの声が聞こえた気がしましたが\r\n気のせいですかね",
+      "なにせここは得体が知れねぇ\r\n油断しねぇでくださいよ、覚者さま"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c504ba61dabd7f865cc34495ae66499e3a54a548cc1ac2465a0c4754c7bf7e25"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4270726748,
+       "hash_b": 1784924353,
+       "name": "CUSTOM_SKILL_NAME_05_56",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2064014773,
+       "hash_b": 3198607773,
+       "name": "CUSTOM_SKILL_NAME_05_58",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2367948804,
+       "hash_b": 570277705,
+       "name": "CUSTOM_SKILL_NAME_05_59",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3104836777,
+       "hash_b": 3343438415,
+       "name": "CUSTOM_SKILL_NAME_05_60",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2384830858,
+       "hash_b": 579824038,
+       "name": "CUSTOM_SKILL_NAME_05_62",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1328699672,
+       "hash_b": 1477676187,
+       "name": "CUSTOM_SKILL_NAME_05_61",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2013787195,
+       "hash_b": 3184801650,
+       "name": "CUSTOM_SKILL_NAME_05_63",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 145509357,
+       "hash_b": 4114126357,
+       "name": "CUSTOM_SKILL_NAME_05_57",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 559481694,
+       "hash_b": 1223556360,
+       "name": "CUSTOM_SKILL_NAME_05_65",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3763272652,
+       "hash_b": 846272565,
+       "name": "CUSTOM_SKILL_NAME_05_66",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3615184623,
+       "hash_b": 3619070940,
+       "name": "CUSTOM_SKILL_NAME_05_64",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 376221309,
+       "hash_b": 2905229025,
+       "name": "CUSTOM_SKILL_NAME_05_67",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1050863219,
+       "hash_b": 3797006446,
+       "name": "CUSTOM_SKILL_NAME_05_136",
+       "link": 9
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2454061466,
+       "hash_b": 70002931,
+       "name": "CUSTOM_SKILL_NAME_05_135",
+       "link": 8
+      }
+     ],
+     "messages": [
+      "Force Shield",
+      "Slow Light",
+      "Hypnos Light",
+      "Rampart Raid",
+      "Element Glow",
+      "Earth Shake",
+      "Binding Anchor",
+      "Holy Wall",
+      "Element Light",
+      "Stun Burst",
+      "Hands of God",
+      "Force Anchor",
+      "Stone Light",
+      "Protection Swing"
+     ]
+    }
+   }
+  }
+ }
+}

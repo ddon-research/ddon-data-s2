@@ -1,0 +1,15 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\cycle_quest\\cycle_quest_info3-3006",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "54fb0f943b952b783c2ce4a745c0ce41abfe85dfd0192cb97da6faf38b9e19a1",
+    "zlib": "eJztVs1rE0EUX1s/MJCTXoWcFBQERW+eqlYqfuC3nkK1EQS1SER6c2c2rfmq0TSxTRsbrW2aJiYBa2qSbVPQu3+ELzO78aJ4FvTN7EZXib0pgj4y2c2bN7/33m9+D3Lk+CGlq3ud4rSNuDbjCuCKr1eUTfg86xu6fcF3We5vGUsnvO+9O9vx4vTbid09F+/e6tlq+7pw9X18XTx67Xx8l+3rxvVm4vPI9vdLd3psH8IrBy7Ftt053e85b/s24NL3XPk0cKj34w3l77b19rP7D+Zcp/y3320blL/DvqAp/4h1rbF38NLBY4e9p84dPnPW23ei96R3375OPt/Qns7uvR3c+zv5OiPsFwg91wcHBy733/R5+vzXfTv8nl5fv/+2Z/Cq53j/wE2f368AnQGtAHQVtGXQQqDpQOvyvQAE/UGgkVYxYVZm2eKSOfeCxzUgUbfLyBOWpWw+AqQB5BmQLJDx9nvmnZrEj9v1HYvGWQmxQkDHgOSApCxcI7QApMSKEyydA0qNmbqZHwWSBBqVkAEMc7ua1VFe1M16wREb5/fjrdSshcRDEV6qACkDofgTw4A8AYpII0AiH5YzbherNVg9K3PngcRYY4G/1GXN6IzhIbb8iicrCAwqYaUoG8bIAteHgSxjEuyFPEZcnqKyy3kelOWRslHBlDHRmgAOiNO1RWMhhltmLi8bEX7FSK0YhbQxN81LSLbOq2X+clpUqgVBWwDtgWCK1iTlYbfrG+mYy6y8AoLNZFgy1noaFRdDZmX2bJuxKTyn8PTz5koaK2upL8yn0Wa1uPb95kRD3/pYmrQg26yz4Tm2iqTmef0RoykMZ+Ean04bkwHhDGaN5BzSZSRyPBCzmMRD5QYPj9v1rJm8ZOqjLDKDakLKLDk5eq5igNtlC47GW48iUmuInHHKipSMRIY9XBFXTwPyO+xQS/4nJfxKBpgAhUPiDlGKArAZdi/LF5M/KksoUg+zKby9MamKMnYA2ixoAalzWztNPWkkUZ1EnqthNmxIxfEJssa4EG1aNUNlcQVtfp2cWnfxA524jfSz4AiffiDu1i6CUtGLPVcR58i1VBXIQ5ne2kXpzFtKwgmONcQgqcTMTprqcLOqNut169uSBeYSpdgCG3cow+5VwDWEKr/PUkamwfAyG02w8JQo4gnOz6rcwr9nXwG9wknw"
+   }
+  }
+ ]
+}

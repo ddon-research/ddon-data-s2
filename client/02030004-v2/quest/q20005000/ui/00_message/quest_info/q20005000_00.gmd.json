@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3623eae0370f044b42b761ad069bc91e61061bfe2c52e8e3e462425ad3dcc545"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 889871582,
+       "hash_b": 2983275972,
+       "name": "q20005000_00_60",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 889871582,
+       "hash_b": 2983275972,
+       "name": "q20005000_00_60",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 889871582,
+       "hash_b": 2983275972,
+       "name": "q20005000_00_60",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 889871582,
+       "hash_b": 2983275972,
+       "name": "q20005000_00_60",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3852321658,
+       "hash_b": 2985194072,
+       "name": "q20005000_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Sky-Concealing Wings",
+      "Defeat the enemy encountered",
+      "先日から<NAME AREA>で\r\n怪しい影がうごめくのを見たと言う噂が広まっている",
+      "結婚を約束していた彼女が姿を消してからもう半年\r\n僕の心はまだ癒えず、思い出の場所であるあの草原に\r\n昨日も出向いてたんです\r\nそしたらふと、丘の向こうから何か声が聞こえて――\r\nあれは魔物の唸り声だったのか、それとも――\r\nいえ、僕の妄想だってことぐらいわかっているんです",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

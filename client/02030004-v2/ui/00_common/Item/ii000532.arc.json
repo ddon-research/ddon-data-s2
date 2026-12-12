@@ -1,0 +1,11 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\Item\\icon_item400001_ID",
+   "type_id": 606035435,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,501 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg999",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\sdl\\sfd001_l01",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2ground101_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2ground100_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\climb_rock00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\climb_rock00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2ground102_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2ground103_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2ground104_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2ground105_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2ground106_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock100_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2soil053_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2ground107_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2grass050_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock102_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock102_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\blendnormalmap_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood100_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood100_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood101_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood101_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood102_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood102_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2etc100_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2etc100_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md10",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md10",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md10_shadow00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md10_shadow00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md11",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md11",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md11_shadow00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md11_shadow00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md12",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md12",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md12_shadow00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md12_shadow00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md13",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md13",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md13_shadow00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md13_shadow00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md14",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md14",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2tree102_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md15",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md15",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md16",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md16",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md17",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md17",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md18",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md18",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2tree101_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md20",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_md20",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock010_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock010_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2mt000_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock011_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_99_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_99_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\waterfall01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\waterfall03_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\waterfall00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDCube4_CM",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\water_water02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\water_water01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\st100_sea00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\water_reflect02_CM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\st100_wave00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDBaseCube0_CM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_w00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_01_w00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_100_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_52_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_103_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_101_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_00",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_01",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_102_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_02",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_54_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_03",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_56_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_50_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_04",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_104_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_05",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_105_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_57_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_06",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_51_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_07",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_01_10",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\sdl\\sfd001_m01",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg999",
+   "type_id": 1375500191,
+   "quality": 2
+  }
+ ]
+}

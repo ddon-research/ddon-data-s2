@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2eeeb10f2cb253c975d96befc55e5abf3325cd0dd66b914f04e2222e428941d0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1655171683,
+       "hash_b": 3010130695,
+       "name": "q50204001_00_65",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1655171683,
+       "hash_b": 3010130695,
+       "name": "q50204001_00_65",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2365615381,
+       "hash_b": 3329059388,
+       "name": "q50204001_00_2681",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "降臨せし闇・限界域",
+      "竜の翼たる歴戦の覚者たちよ\r\n樹内の深部に潜む\r\n無双の黒騎士を討ち滅ぼせ",
+      "黒騎士を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

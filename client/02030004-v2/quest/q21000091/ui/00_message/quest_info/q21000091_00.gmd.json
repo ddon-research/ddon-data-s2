@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "01631950671a9ac4e2d21b057a0be51ddfdd5fe172348b053f93b9470f7b2c7f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 50966919,
+       "hash_b": 315092785,
+       "name": "q21000091_00_410",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 50966919,
+       "hash_b": 315092785,
+       "name": "q21000091_00_410",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 50966919,
+       "hash_b": 315092785,
+       "name": "q21000091_00_410",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 50966919,
+       "hash_b": 315092785,
+       "name": "q21000091_00_410",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2435154486,
+       "hash_b": 438127592,
+       "name": "q21000091_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Gemstones: Absolutely No Entry!",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "数日前に調査という名目であそこに行ったんだが――\r\n人を寄せ付けない邪悪な力に包み込まれいてた\r\nその時点で調査団は引き返してきたが――\r\n恐らく、とんでもない魔物が潜んでいることだろう\r\n住民は決して近づかないこと",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

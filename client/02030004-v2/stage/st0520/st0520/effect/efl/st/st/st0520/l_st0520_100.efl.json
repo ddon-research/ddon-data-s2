@@ -1,0 +1,2201 @@
+{
+ "class": "rEffectList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect_list": {
+    "V20120306": {
+     "base_fps": 30.0,
+     "unit_generator_type": 0,
+     "unit_move_type": 0,
+     "joint_share": 1,
+     "header_0415": 0,
+     "header_1616": 0,
+     "header_3218": 0,
+     "header_321c": 0,
+     "offsets": [0, 0, 0, 0],
+     "params": {
+      "index": [
+       {
+        "generator": {
+         "joint_index": 0,
+         "offset": 32
+        },
+        "particle": {
+         "particle_type": 7,
+         "offset": 224
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 2336
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 2352
+        }
+       }
+      ],
+      "joints": [2368],
+      "records": [
+       {
+        "offset": 32,
+        "record": {
+         "Generator": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 1,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [-1, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 0,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 224,
+        "record": {
+         "ParticleLensFlare": {
+          "base": {
+           "word_00": {
+            "draw_mode": 1,
+            "entry_type": 0,
+            "culling_flag": 1,
+            "blend_state": 0
+           },
+           "particle_option_flag": 8194,
+           "light_group_flag": 0,
+           "zofs": 0,
+           "ot_depth_bias": 0.0,
+           "word_14": {
+            "fix_ot_depth": 0,
+            "volume_blend_rate": 0,
+            "volume_blend_rate_range": 0
+           },
+           "word_18": {
+            "color_correct_type": 0,
+            "gpu_particle_type": 0,
+            "shade_light_type": 0,
+            "shader_type": 0,
+            "synchro_unit_flag": 0,
+            "ot_depth_bias_flag": 0,
+            "synchro_unit_limit_flag": 0,
+            "p_scale_adapted_flag": 0,
+            "p_common_041a": 0,
+            "rot_option_flag": 0
+           },
+           "scale_add_coef": 1.0,
+           "intensity": {
+            "s": 0.7,
+            "r": 0.0
+           },
+           "scale": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "scale_add": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "word_38": {
+            "keyframe_intensity_param_offset": 0,
+            "keyframe_scale_param_offset": 0
+           },
+           "word_3c": {
+            "level_correction_param_offset": 0,
+            "culling_param_offset": 0
+           }
+          },
+          "word_40": {
+           "lens_flare_num": 57,
+           "rot_axis_type": 4,
+           "rot_order": 4,
+           "screen_attenuate_dist": 300
+          },
+          "word_44": {
+           "keyframe_rot_param_offset": 0,
+           "p_lens_flare_0846": 0,
+           "p_lens_flare_0847": 0
+          },
+          "rot": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "occlusion_scale": 0.95,
+          "intensity_scale_dist": 0.0,
+          "intensity_scale_min": 1.0,
+          "intensity_scale_max": 1.0,
+          "culling_param": {
+           "word_00": {
+            "culling_flag": 3,
+            "culling_rot_axis_type": 4,
+            "culling_rot_order": 4,
+            "culling_option_flag": 0
+           },
+           "culling_rot": [0.0, 0.0, 0.0],
+           "culling_dist_near_start": 0.0,
+           "culling_dist_near_end": 0.0,
+           "culling_dist_far_start": 0.0,
+           "culling_dist_far_end": 0.0,
+           "culling_angle_start": 0.0,
+           "culling_angle_end": 0.0,
+           "culling_rate": 0.0,
+           "occlusion_radius": 30000.0
+          },
+          "anim_path": "effect\\tex\\cm\\t_cm00_00",
+          "base_map_path": "effect\\tex\\cm\\t_cm00_00_BM"
+         }
+        }
+       },
+       {
+        "offset": 512,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 11,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 250,
+           "g": 159,
+           "b": 6,
+           "a": 60
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 10.0,
+          "place_rate": 0.0,
+          "angle": 1.4137167,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 544,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 54,
+           "g": 86,
+           "b": 167,
+           "a": 255
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 4.0,
+          "place_rate": 0.0,
+          "angle": 0.0,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 576,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 177,
+           "g": 160,
+           "b": 255,
+           "a": 60
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 4.0,
+          "place_rate": 0.06,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 608,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 53,
+           "g": 10,
+           "b": 254,
+           "a": 35
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 15.0,
+          "place_rate": 0.03,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 640,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 119,
+           "g": 75,
+           "b": 72,
+           "a": 20
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.0,
+          "place_rate": 0.17,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 672,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 9,
+           "g": 140,
+           "b": 254,
+           "a": 26
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.5,
+          "place_rate": 0.19,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 704,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 124,
+           "g": 56,
+           "b": 56,
+           "a": 13
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.072,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 736,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 93,
+           "g": 150,
+           "b": 103,
+           "a": 18
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.078,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 768,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 99,
+           "g": 127,
+           "b": 102,
+           "a": 11
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.6,
+          "place_rate": 0.082,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 800,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 77,
+           "g": 190,
+           "b": 111,
+           "a": 17
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.2,
+          "place_rate": 0.095,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 832,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 121,
+           "g": 82,
+           "b": 52,
+           "a": 22
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.9,
+          "place_rate": 0.095,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 864,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 114,
+           "g": 88,
+           "b": 67,
+           "a": 13
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.5,
+          "place_rate": 0.105,
+          "angle": 2.1118484,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 896,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 67,
+           "g": 81,
+           "b": 106,
+           "a": 20
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.115,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 928,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 237,
+           "g": 241,
+           "b": 20,
+           "a": 61
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 1.035,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 960,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 187,
+           "g": 130,
+           "b": 75,
+           "a": 18
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.135,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 992,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 100,
+           "g": 133,
+           "b": 152,
+           "a": 17
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.5,
+          "place_rate": 0.205,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1024,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 39,
+           "g": 70,
+           "b": 89,
+           "a": 82
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.205,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1056,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 116,
+           "g": 114,
+           "b": 64,
+           "a": 11
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.6,
+          "place_rate": 0.265,
+          "angle": 5.2708945,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1088,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 118,
+           "g": 84,
+           "b": 84,
+           "a": 20
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.8,
+          "place_rate": 0.285,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1120,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 174,
+           "g": 170,
+           "b": 89,
+           "a": 17
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.8,
+          "place_rate": 0.285,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1152,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 179,
+           "g": 104,
+           "b": 92,
+           "a": 15
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.5,
+          "place_rate": 0.295,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1184,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 213,
+           "g": 124,
+           "b": 111,
+           "a": 15
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.305,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1216,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 177,
+           "g": 128,
+           "b": 121,
+           "a": 51
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.1,
+          "place_rate": 0.325,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1248,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 255,
+           "g": 161,
+           "b": 156,
+           "a": 32
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.07,
+          "angle": 1.2217305,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1280,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 32,
+           "g": 89,
+           "b": 255,
+           "a": 20
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.3,
+          "place_rate": 0.31,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1312,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 255,
+           "g": 216,
+           "b": 162,
+           "a": 47
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.5,
+          "place_rate": 0.335,
+          "angle": 2.0071287,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1344,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 144,
+           "g": 249,
+           "b": 166,
+           "a": 49
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.195,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1376,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 144,
+           "g": 249,
+           "b": 166,
+           "a": 39
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.12,
+          "place_rate": 0.33,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1408,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 249,
+           "g": 144,
+           "b": 144,
+           "a": 26
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.0,
+          "place_rate": 0.35,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1440,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 249,
+           "g": 248,
+           "b": 144,
+           "a": 22
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.4,
+          "place_rate": 0.37,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1472,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 144,
+           "g": 200,
+           "b": 249,
+           "a": 24
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.4,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1504,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 12,
+           "g": 132,
+           "b": 236,
+           "a": 32
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.405,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1536,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 255,
+           "g": 255,
+           "b": 255,
+           "a": 35
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.6,
+          "place_rate": 0.42,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1568,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 255,
+           "g": 168,
+           "b": 168,
+           "a": 20
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.4,
+          "place_rate": 0.43,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1600,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 96,
+           "g": 131,
+           "b": 255,
+           "a": 28
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.4,
+          "place_rate": 0.44,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1632,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 190,
+           "g": 204,
+           "b": 255,
+           "a": 26
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.45,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1664,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 94,
+           "g": 207,
+           "b": 109,
+           "a": 3
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.6,
+          "place_rate": 0.46,
+          "angle": 2.024582,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1696,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 207,
+           "g": 204,
+           "b": 94,
+           "a": 4
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.4,
+          "place_rate": 0.48,
+          "angle": 2.024582,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1728,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 190,
+           "g": 204,
+           "b": 255,
+           "a": 160
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.3,
+          "place_rate": 0.465,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1760,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 190,
+           "g": 204,
+           "b": 255,
+           "a": 35
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.0,
+          "place_rate": 0.475,
+          "angle": 2.1293018,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1792,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 191,
+           "g": 164,
+           "b": 109,
+           "a": 7
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.3,
+          "place_rate": 0.5,
+          "angle": 2.024582,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1824,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 169,
+           "g": 156,
+           "b": 130,
+           "a": 34
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.3,
+          "place_rate": 0.51,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1856,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 94,
+           "g": 103,
+           "b": 204,
+           "a": 66
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.52,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1888,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 43,
+           "g": 61,
+           "b": 254,
+           "a": 20
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.5,
+          "place_rate": 0.53,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1920,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 112,
+           "g": 184,
+           "b": 150,
+           "a": 20
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 1.5,
+          "place_rate": 0.54,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1952,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 139,
+           "g": 156,
+           "b": 148,
+           "a": 7
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 2.5,
+          "place_rate": 0.58,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 1984,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 254,
+           "g": 254,
+           "b": 255,
+           "a": 7
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 2.2,
+          "place_rate": 0.62,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2016,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 156,
+           "g": 156,
+           "b": 255,
+           "a": 34
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 2.7,
+          "place_rate": 0.67,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2048,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 156,
+           "g": 156,
+           "b": 255,
+           "a": 64
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.1,
+          "place_rate": 0.64,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2080,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 255,
+           "g": 191,
+           "b": 155,
+           "a": 18
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.35,
+          "place_rate": 0.65,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2112,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 155,
+           "g": 255,
+           "b": 203,
+           "a": 67
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.7,
+          "place_rate": 0.66,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2144,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 236,
+           "g": 255,
+           "b": 92,
+           "a": 71
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.668,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2176,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 255,
+           "g": 148,
+           "b": 47,
+           "a": 132
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 0.5,
+          "place_rate": 0.797,
+          "angle": 2.0769417,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2208,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 47,
+           "g": 56,
+           "b": 255,
+           "a": 88
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 3.0,
+          "place_rate": 0.777,
+          "angle": 1.9722221,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2240,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 255,
+           "g": 149,
+           "b": 111,
+           "a": 22
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 10.0,
+          "place_rate": 1.167,
+          "angle": 1.9722221,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2272,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 0,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 255,
+           "g": 149,
+           "b": 111,
+           "a": 75
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 7.0,
+          "place_rate": 1.167,
+          "angle": 4.939282,
+          "angle_coef": 0.0
+         }
+        }
+       },
+       {
+        "offset": 2304,
+        "record": {
+         "LensFlareParam": {
+          "word_00": {
+           "seq_no": 4,
+           "pat_no": 0,
+           "anim_flag": 0
+          },
+          "color": {
+           "r": 245,
+           "g": 135,
+           "b": 4,
+           "a": 33
+          },
+          "word_08": {
+           "pat_center_x": 64,
+           "pat_center_y": 64
+          },
+          "word_0c": {
+           "occlusion_factor": 1,
+           "param_lens_flare_080d": 0,
+           "param_lens_flare_080e": 0,
+           "param_lens_flare_080f": 0
+          },
+          "scale": 15.0,
+          "place_rate": 1.25,
+          "angle": 0.0,
+          "angle_coef": -0.018
+         }
+        }
+       },
+       {
+        "offset": 2336,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 10,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 10,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 1,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 2352,
+        "record": {
+         "MoveCommon": {
+          "move_option_flag": 4,
+          "word_04": {
+           "force_type": 0,
+           "rot_axis_type": 4,
+           "rot_order": 4,
+           "coll_param_offset": 0
+          },
+          "force_rate": {
+           "s": 0.0,
+           "r": 0.0
+          }
+         }
+        }
+       },
+       {
+        "offset": 2368,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 0,
+           "order": 4,
+           "relation_type": 0,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [1000.0, 2000.0, -13000.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": -1,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

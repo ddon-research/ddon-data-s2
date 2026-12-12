@@ -1,0 +1,265 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Npc": {
+         "npc_id": 6000,
+         "npc_id_name": "自分中心　デモ枠1〈501〉",
+         "file_path": "event\\st0409\\ev005\\fsm\\n6000",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-9012.037, 1250.0, -114.80849],
+          "angle": [0.0, -1.570796, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Npc": {
+         "npc_id": 6001,
+         "npc_id_name": "自分中心　デモ枠2〈502〉",
+         "file_path": "event\\st0409\\ev005\\fsm\\n6001",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-8775.187, 1225.0, -368.3819],
+          "angle": [0.0, -1.605703, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Npc": {
+         "npc_id": 6002,
+         "npc_id_name": "自分中心　デモ枠3〈503〉",
+         "file_path": "event\\st0409\\ev005\\fsm\\n6002",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-8552.325, 1225.0, -50.74192],
+          "angle": [0.0, -1.37881, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "Npc": {
+         "npc_id": 6003,
+         "npc_id_name": "自分中心　デモ枠4〈504〉",
+         "file_path": "event\\st0409\\ev005\\fsm\\n6003",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-9260.725, 1233.7582, -650.30695],
+          "angle": [0.0, -0.436332, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Npc": {
+         "npc_id": 6004,
+         "npc_id_name": "自分中心　デモ枠5〈505〉",
+         "file_path": "event\\st0409\\ev005\\fsm\\n6004",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-9247.745, 1225.0001, 1216.6628],
+          "angle": [0.0, -2.426007, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "Npc": {
+         "npc_id": 6005,
+         "npc_id_name": "自分中心　デモ枠6〈506〉",
+         "file_path": "event\\st0409\\ev005\\fsm\\n6005",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-9906.254, 1225.0001, -450.50946],
+          "angle": [0.0, -0.087266, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 6,
+       "info": {
+        "Npc": {
+         "npc_id": 6006,
+         "npc_id_name": "自分中心　デモ枠7〈507〉",
+         "file_path": "event\\st0409\\ev005\\fsm\\n6006",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-9021.362, 1225.0, 453.35693],
+          "angle": [0.0, -1.902409, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 7,
+       "info": {
+        "Npc": {
+         "npc_id": 6007,
+         "npc_id_name": "自分中心　デモ枠8〈508〉",
+         "file_path": "event\\st0409\\ev005\\fsm\\n6007",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-8436.978, 1225.0001, 245.69473],
+          "angle": [0.0, -1.850049, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

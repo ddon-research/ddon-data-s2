@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c0557b00efd08e64f1da1f6df55cbabc36deb5b223db7fa01c694b5f0f441a4d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2850171325,
+       "hash_b": 106846185,
+       "name": "q00020140_00_46",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2850171325,
+       "hash_b": 106846185,
+       "name": "q00020140_00_46",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 33753657,
+       "hash_b": 1648010825,
+       "name": "q00020140_00_1756",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 775875297,
+       "hash_b": 177928753,
+       "name": "q00020140_00_2070",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1905034977,
+       "hash_b": 2590381192,
+       "name": "q00020140_00_1755",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3923312790,
+       "hash_b": 3450701111,
+       "name": "q00020140_00_1754",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2526256977,
+       "hash_b": 2981001035,
+       "name": "q00020140_00_1753",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Entrusted One",
+      "両大陸への侵略者たる黒騎士との決戦のため\r\n魔赤島へ向かう",
+      "Speak to Cecily",
+      "Speak to Joseph",
+      "Go to the glowing distortion on Bloodbane Isle",
+      "Destroy the Altered Zuhl",
+      "Return to the Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

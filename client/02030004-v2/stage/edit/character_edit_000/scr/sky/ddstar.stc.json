@@ -1,0 +1,20 @@
+{
+ "class": "rStarCatalog",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "star_catalog": {
+    "V0": {
+     "stars": {
+      "elided": "numeric array",
+      "count": 9110,
+      "item_shape": "object right_ascension,declination,temperature,intensity",
+      "sha256": "e339d1f3a236575d67d6e8bed228a825ecbc352146f9793972d6f4a0910a0b72"
+     }
+    }
+   }
+  }
+ }
+}

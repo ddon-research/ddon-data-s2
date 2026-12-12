@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d2dfdf041e2bface6c0808f30bbdd9b724e607554e512776f564c4003a3ca9d6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 876066628,
+       "hash_b": 456537974,
+       "name": "q20020008_00_237",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 876066628,
+       "hash_b": 456537974,
+       "name": "q20020008_00_237",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 876066628,
+       "hash_b": 456537974,
+       "name": "q20020008_00_237",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 876066628,
+       "hash_b": 456537974,
+       "name": "q20020008_00_237",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3944798389,
+       "hash_b": 2057045981,
+       "name": "q20020008_00_911",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3837886466,
+       "hash_b": 2373102290,
+       "name": "q20020008_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1334685049,
+       "hash_b": 3625314256,
+       "name": "q20020008_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Gathering Menace",
+      "依頼者の願いを聞き入れ\r\n該当場所を調査し敵を討伐する",
+      "<NAME AREA>からの報告では\r\n問題を抱えた者の救護を求む声が集まっている",
+      "覚者のみなさま、毎日のご活躍ごくろうさまです\r\nさきほどバートランドで、調査隊の報告を\r\n受けたばかりの覚者隊のかたと話しました\r\n少し人手に不安があるらしいですね\r\n手すきの覚者さまがいらっしゃるなら\r\n応援に行ってさしあげてはいかがですか",
+      "Search for the enemy within the Knights' Old Route",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

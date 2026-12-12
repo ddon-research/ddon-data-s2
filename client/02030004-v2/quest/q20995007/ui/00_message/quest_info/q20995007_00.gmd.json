@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5bf81007dfe74ad64419eb826d45013957ccd38b7c54c1187f17f65c327b66e0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2110526350,
+       "hash_b": 1739000198,
+       "name": "q20995007_00_278",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2110526350,
+       "hash_b": 1739000198,
+       "name": "q20995007_00_278",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2110526350,
+       "hash_b": 1739000198,
+       "name": "q20995007_00_278",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2110526350,
+       "hash_b": 1739000198,
+       "name": "q20995007_00_278",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1914969779,
+       "hash_b": 2122172826,
+       "name": "q20995007_00_1124",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mergoda's Resource Issue",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "<NAME AREA>に\r\n覚者に会って相談に乗ってほしい人物がいるという",
+      "ここメルゴダは凶悪な魔物が\r\n数多く闊歩しているため、\r\n各地がそれぞれ分断された状態だ\r\nもちろん物流も途絶えて久しく、\r\n我々も資源の確保に躍起になっている\r\nどうか力を貸してもらえないだろうか",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

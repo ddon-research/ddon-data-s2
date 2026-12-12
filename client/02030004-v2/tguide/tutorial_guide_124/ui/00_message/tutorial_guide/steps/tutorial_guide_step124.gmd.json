@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8d679f13787edcee19e596f2e7bdcc17efcb9bcc7d7ff6ace1c0aac3b2e1abe0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1065164720,
+       "hash_b": 2234877877,
+       "name": "TUTORIAL_STEP_62",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《メインポーン》は覚者であるあなた同様、\r\nともに冒険し経験を積むことで成長します</COL>\r\n\r\n<COL ffdc78>《クラフト》</COL>を行うことで\r\nアイテム作成能力も成長していきます\r\n\r\n戦技の習得や転職も可能ですので、\r\nあなたの目的に合った役割を与えましょう"
+     ]
+    }
+   }
+  }
+ }
+}

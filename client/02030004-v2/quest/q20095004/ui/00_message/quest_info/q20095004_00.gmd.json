@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0e52f83f490447948def42342775689d425d0bc303e4de6bc19ce163a264665d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1831139866,
+       "hash_b": 721333823,
+       "name": "q20095004_00_203",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1831139866,
+       "hash_b": 721333823,
+       "name": "q20095004_00_203",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1831139866,
+       "hash_b": 721333823,
+       "name": "q20095004_00_203",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1831139866,
+       "hash_b": 721333823,
+       "name": "q20095004_00_203",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 828811114,
+       "hash_b": 1904235685,
+       "name": "q20095004_00_1141",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2573368507,
+       "hash_b": 3179836277,
+       "name": "q20095004_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2739965264,
+       "hash_b": 3932136312,
+       "name": "q20095004_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Forgotten Guardian",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "いま<NAME AREA>に近づくなら\r\n魔物の襲撃に備え万全を期した方がよさそうだ",
+      "地下に昔の実験室があるって聞いてよ、\r\n何か値打ちのありそうなものを盗ってきて\r\n学者センセイに売りつけてやろうと思ったわけよ\r\nなのにとんでもねえ！\r\n気味の悪い魔物がわんさかいやがった！\r\nゾッとしてすぐに引き返したぜ",
+      "Search for the enemy near the Old Underground Laboratory",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

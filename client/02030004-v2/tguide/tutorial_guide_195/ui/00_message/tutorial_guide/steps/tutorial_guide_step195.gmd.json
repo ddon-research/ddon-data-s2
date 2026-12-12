@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7aae16586bf82bccc5bd9c2423d188ce4269380f079862b48b16dccc11158cbe"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1869749218,
+       "hash_b": 3688435886,
+       "name": "TUTORIAL_STEP_329",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 542378674,
+       "hash_b": 72639398,
+       "name": "TUTORIAL_STEP_330",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "フィールドや洞窟など、旅先から白竜神殿に\r\n帰還する時は、《リム転移》が便利です\r\n\r\n【<KC UI_GAME_MENU>】ゲームメニュー内\r\n《ワールド》の《リム転移》を選びましょう\r\n\r\n白竜神殿レーゼまで、リムを支払うことなく\r\n瞬時に帰還できます",
+      "また、各地の拠点を《マイ拠点》として\r\n登録している場合、リムを支払えば\r\nどこからでもマイ拠点へ瞬時に移動できます"
+     ]
+    }
+   }
+  }
+ }
+}

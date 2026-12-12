@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "aadf4bdf0cba7050ab06746dda71e74fea1d32157addd116ad448c58a1e8c4eb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3663236497,
+       "hash_b": 3700553380,
+       "name": "q20105001_00_153",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3663236497,
+       "hash_b": 3700553380,
+       "name": "q20105001_00_153",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3663236497,
+       "hash_b": 3700553380,
+       "name": "q20105001_00_153",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3663236497,
+       "hash_b": 3700553380,
+       "name": "q20105001_00_153",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 377726562,
+       "hash_b": 1310895435,
+       "name": "q20105001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Foolish Occupiers",
+      "Defeat the enemy encountered",
+      "血痕や野生動物の死骸が急増しているという\r\n<NAME AREA>の調査が必要そうだ",
+      "おらの可愛がっていたブタのメアリーが\r\n小屋から、さらわれちまったんだ\r\nズタズタに壊された小屋から想像するに\r\n犯人はゾッとするような大きな獣かも知れない\r\n誰かメアリーを救い出してきて欲しい",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

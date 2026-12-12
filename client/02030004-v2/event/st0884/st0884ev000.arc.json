@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0884\\ev000\\sdl\\st0884ev000_night",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0884\\ev000\\sdl\\st0884ev000_day",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0884\\ev000\\fsm\\st0884ev000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0884\\ev000\\fsm\\em015017",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0884\\ev000\\fsm\\st0884ev000",
+   "type_id": 314818471,
+   "quality": 2
+  }
+ ]
+}

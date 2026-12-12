@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "80670dbbc85db0bb721babcf53825de03d57434fa5d5c48f81405659f1743a92"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 65816588,
+       "hash_b": 3991695300,
+       "name": "q21000052_00_371",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 65816588,
+       "hash_b": 3991695300,
+       "name": "q21000052_00_371",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 65816588,
+       "hash_b": 3991695300,
+       "name": "q21000052_00_371",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 65816588,
+       "hash_b": 3991695300,
+       "name": "q21000052_00_371",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4022672725,
+       "hash_b": 130267389,
+       "name": "q21000052_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2005965602,
+       "hash_b": 1342712130,
+       "name": "q21000052_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 69146618,
+       "hash_b": 2824117123,
+       "name": "q21000052_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "分不相応の相手",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "最近酒場に酒癖の悪いやつがいるんですよ\r\nなんでも格上の相手に負けたとかなんとか――\r\nそんなの、自分の鍛錬不足のせいじゃないですか\r\n陽気な酒の席で、あんまりうじうじしないで\r\n欲しいもんだがねぇ――",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

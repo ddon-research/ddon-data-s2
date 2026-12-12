@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "86d755cf3cf8c50a0cf0c1ef9872bdb682873b3bcff17bf55b9ba7474b77675a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 25584037,
+       "hash_b": 3964950703,
+       "name": "q00020200_00_52",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 25584037,
+       "hash_b": 3964950703,
+       "name": "q00020200_00_52",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1034792012,
+       "hash_b": 1475977530,
+       "name": "q00020200_00_2109",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1921760540,
+       "hash_b": 2289357362,
+       "name": "q00020200_00_2110",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3940432747,
+       "hash_b": 3753853837,
+       "name": "q00020200_00_2111",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2572269491,
+       "hash_b": 669249868,
+       "name": "q00020200_00_2112",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 17052100,
+       "hash_b": 1881694451,
+       "name": "q00020200_00_2113",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2119085571,
+       "hash_b": 204182159,
+       "name": "q00020200_00_2114",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1851850014,
+       "hash_b": 3078335908,
+       "name": "q00020200_00_2125",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Darkness of the Heart",
+      "目覚めたガラダと会い\r\n事のあらましを伺う",
+      "モルフォールへ行きガラダと会う",
+      "ファーラナ平原にある精霊の地への入り口へ向かう",
+      "ロイグの放った魔物を倒す",
+      "Speak with Cecily",
+      "Return to Morfall and report to Garada",
+      "ファーラナ平原で開かれる会談の場へ向かう",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

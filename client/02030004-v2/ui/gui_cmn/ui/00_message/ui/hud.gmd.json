@@ -1,0 +1,694 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "47dacff19b4be5b95f0d5fb8a70c59c8d5d6885d66e95bb4cfc747693163064d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4250173771,
+       "hash_b": 2184560205,
+       "name": "hud_job_hunter_normal_arrow",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3895710641,
+       "hash_b": 3236423170,
+       "name": "hud_disp_level",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4123597895,
+       "hash_b": 1013278059,
+       "name": "hud_quest_qo",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4185066029,
+       "hash_b": 892720021,
+       "name": "hud_quest_gm",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 133687840,
+       "hash_b": 3647489647,
+       "name": "hud_job_hunter_change_arrow",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1446094447,
+       "hash_b": 2145518490,
+       "name": "hud_job_sealedsage_change_attribution",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3281595158,
+       "hash_b": 2993865565,
+       "name": "hud_job_unequipped",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 758386220,
+       "hash_b": 1103886215,
+       "name": "hud_status_standby",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3621124780,
+       "hash_b": 846660539,
+       "name": "hud_status_away",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2956328653,
+       "hash_b": 623149173,
+       "name": "hud_status_event",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3981132225,
+       "hash_b": 2826189274,
+       "name": "hud_quest_qg_time",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1172338867,
+       "hash_b": 2314870234,
+       "name": "hud_quest_qg_point",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4093689746,
+       "hash_b": 2079017377,
+       "name": "hud_quest_qg_pt",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3712516492,
+       "hash_b": 2247363799,
+       "name": "hud_quest_qg_sec",
+       "link": 3
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1559706828,
+       "hash_b": 4182712365,
+       "name": "hud_status_ailment_sec",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3082454032,
+       "hash_b": 1755547281,
+       "name": "hud_status_ailment_stamina",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3611668268,
+       "hash_b": 2673086237,
+       "name": "hud_get_announce_bo",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3300238741,
+       "hash_b": 1520706144,
+       "name": "hud_get_announce_g",
+       "link": 42
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2225141710,
+       "hash_b": 2519624998,
+       "name": "hud_get_announce_r",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 4243298785,
+       "hash_b": 2805290397,
+       "name": "hud_get_announce_xp",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1549877713,
+       "hash_b": 4053036789,
+       "name": "hud_quest_ann_caution_deco",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1483117875,
+       "hash_b": 3317811293,
+       "name": "hud_pawn_ann_lost",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1178761044,
+       "hash_b": 1965932404,
+       "name": "hud_pawn_ann_rescue_start",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 331846961,
+       "hash_b": 3972582589,
+       "name": "hud_pawn_ann_rescue_failed",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2962950187,
+       "hash_b": 3087143542,
+       "name": "hud_pawn_ann_rescue_clear",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2765685522,
+       "hash_b": 2316352975,
+       "name": "hud_pawn_ann_resurrection",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2187021458,
+       "hash_b": 2900233901,
+       "name": "hud_disp_infinity",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 392685768,
+       "hash_b": 3539805938,
+       "name": "hud_get_announce_pawnlvup",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 583999279,
+       "hash_b": 2581154805,
+       "name": "hud_enemy_nodamage",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1043541997,
+       "hash_b": 2518255259,
+       "name": "hud_enemy_engage",
+       "link": 4
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 4128338410,
+       "hash_b": 254184635,
+       "name": "hud_gauge_sorcery_bonus",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1231522650,
+       "hash_b": 323538559,
+       "name": "hud_gauge_sorcery_button",
+       "link": 10
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 707505154,
+       "hash_b": 4079435477,
+       "name": "hud_quest_em",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2933613868,
+       "hash_b": 2856418157,
+       "name": "hud_status_disconnect",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 4238219075,
+       "hash_b": 707239449,
+       "name": "hud_job_alchemist_normal_medal",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2475494640,
+       "hash_b": 1170658573,
+       "name": "hud_job_alchemist_change_medal",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 510342707,
+       "hash_b": 1188272119,
+       "name": "hud_skill_move",
+       "link": 6
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3300283531,
+       "hash_b": 1060465149,
+       "name": "hud_charges_others",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1853176272,
+       "hash_b": 855311162,
+       "name": "hud_recommend_level",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 886823567,
+       "hash_b": 1161056760,
+       "name": "hud_get_announce_bo_ex",
+       "link": 25
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3390233738,
+       "hash_b": 2812567279,
+       "name": "hud_get_announce_r_ex",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1890014426,
+       "hash_b": 382079326,
+       "name": "hud_get_announce_xp_ex",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 4119889289,
+       "hash_b": 2893536788,
+       "name": "hud_generalpurpose_clear_deco",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 684297937,
+       "hash_b": 3833152792,
+       "name": "hud_change_tx_tank",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 4250725200,
+       "hash_b": 1152107510,
+       "name": "hud_gauge_xp_next",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2884929212,
+       "hash_b": 209803123,
+       "name": "hud_get_announce_g_ex",
+       "link": -1
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 891761410,
+       "hash_b": 2998712395,
+       "name": "hud_get_announce_goldstone",
+       "link": 17
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 4204217713,
+       "hash_b": 1034084033,
+       "name": "hud_get_announce_silvertickets",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2273452919,
+       "hash_b": 1458110147,
+       "name": "hud_map_guide_lock",
+       "link": 35
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1348281900,
+       "hash_b": 1327945336,
+       "name": "hud_map_guide_scaling",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3504749721,
+       "hash_b": 3155248725,
+       "name": "hud_map_guide_freemarker",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 4080431779,
+       "hash_b": 2134531821,
+       "name": "hud_map_guide_cursor",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2694577661,
+       "hash_b": 474794794,
+       "name": "hud_map_guide_operation",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 583722804,
+       "hash_b": 170729843,
+       "name": "hud_map_guide_zoom",
+       "link": 7
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3341973856,
+       "hash_b": 1667700268,
+       "name": "hud_get_announce_rp",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 630041715,
+       "hash_b": 667606158,
+       "name": "hud_get_announce_rp_ex",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1686781218,
+       "hash_b": 2632859118,
+       "name": "hud_commongauge_button_barrage_square",
+       "link": 1
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 4001239784,
+       "hash_b": 4221638605,
+       "name": "hud_commontext_sorcery_cs13",
+       "link": 44
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1947431960,
+       "hash_b": 2412144717,
+       "name": "hud_commontext_sorcery_cs14",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 1112581291,
+       "hash_b": 1237482959,
+       "name": "hud_commongauge_button_barrage_triangle",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 1984513561,
+       "hash_b": 535158470,
+       "name": "hud_commontext_all_reliefcancel",
+       "link": 46
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1834698965,
+       "hash_b": 16755134,
+       "name": "hud_commontext_cs_button_square",
+       "link": 51
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2881558241,
+       "hash_b": 3851503868,
+       "name": "hud_commontext_cs_button_triangle",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3845425434,
+       "hash_b": 917802149,
+       "name": "hud_job_spiritlancer_change_item",
+       "link": 27
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 1118093685,
+       "hash_b": 2753249611,
+       "name": "hud_job_spiritlancer_normal_item",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 297802399,
+       "hash_b": 812472092,
+       "name": "hud_get_announce_pp",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 2186660241,
+       "hash_b": 1171513611,
+       "name": "hud_get_announce_pp_ex",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3938782439,
+       "hash_b": 884262823,
+       "name": "hud_caution_announce_warning_deco",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 1211063204,
+       "hash_b": 4129918504,
+       "name": "hud_caution_announce_clear_warning_deco",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 2705252863,
+       "hash_b": 1320118070,
+       "name": "hud_commontext_spiritlancer_nospirit",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 744165702,
+       "hash_b": 2464676710,
+       "name": "hud_commontext_spiritlancer_cs08",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 406833596,
+       "hash_b": 3713843217,
+       "name": "hud_map_guide_auto_scaling_lock",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 482971167,
+       "hash_b": 3006939908,
+       "name": "hud_map_guide_auto_scaling_unlock",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 2920159662,
+       "hash_b": 424590510,
+       "name": "hud_announce_clan_dungeon_unlock",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Normal Arrow",
+      "LV.",
+      "Quest Owner",
+      "Grand Mission",
+      "Change Arrow",
+      "Change Attribute",
+      "None",
+      "Standby OK",
+      "Away",
+      "Event",
+      "Time",
+      "Score",
+      "pt",
+      "sec",
+      "sec",
+      "Stamina Recovery",
+      "<VAL> <UNIT BO>",
+      "<VAL> <UNIT G>",
+      "<VAL> <UNIT R>",
+      "<VAL> <UNIT XP>",
+      "Defeat the enemy!",
+      "<VAL> was sent to the Rift within Pawn Cathedral",
+      "<VAL> を襲いかかる敵から救出せよ",
+      "<VAL> の呪縛を解くことができなかった",
+      "<VAL> の呪縛が解け、リムの淵辺で目を覚ました",
+      "<VAL> rescued and returned to standby",
+      "∞",
+      "<NAME PAWN>が<LEVEL>にUPしました",
+      "Invulnerable",
+      "In Combat!",
+      "× <VAL>",
+      "<KC CHANGE_MODE>",
+      "Extreme Mission",
+      "Disconnected",
+      "Torpor Elixir",
+      "Change Elixir",
+      "Activate",
+      "Other×<VAL>",
+      "LV.%d",
+      "<VAL> <VAL> <UNIT BO>",
+      "<VAL> <VAL> <UNIT R>",
+      "<VAL> <VAL> <UNIT XP>",
+      "Defeated the enemy!",
+      "<PADM><ICON PAD_L></PADM><KEYM><ICON MOUSE></KEYM>",
+      "Next ",
+      "<VAL> <VAL> <UNIT G>",
+      "<VAL> @",
+      "<VAL> _|",
+      "Lock",
+      "Scale",
+      "Waypoint",
+      "Move Cursor",
+      "Expand",
+      "Zoom In/Out",
+      "<VAL> <UNIT RP>",
+      "<VAL> <VAL> <UNIT RP>",
+      "<KC ATTACK1>",
+      "氷柱を放つ：",
+      "アンカーを消滅させる：<KC TOUCH>",
+      "<KC ATTACK2>",
+      "Interrupt Help: <KC JUMP>",
+      "<KC ATTACK1>",
+      "<KC ATTACK2>",
+      "アイテム切替(仮)",
+      "【仮0】 HP回復",
+      "<VAL> <UNIT PP>",
+      "<VAL> <VAL> <UNIT PP>",
+      "Defeat the dungeon enemy!",
+      "Defeated the dungeon enemy!",
+      "No Spirits!",
+      "支援を解除する：<KC JUMP>",
+      "拡大固定",
+      "拡大固定解除",
+      "A new Clan Dungeon has been unlocked"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "13ac202d3b43edf378df8831b3606128de1932ac119dabab419d231d6fc331b3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1373849869,
+       "hash_b": 3964182564,
+       "name": "q60214003_00_180",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1373849869,
+       "hash_b": 3964182564,
+       "name": "q60214003_00_180",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3579416413,
+       "hash_b": 649998423,
+       "name": "q60214003_00_2379",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2751037988,
+       "hash_b": 315753963,
+       "name": "q60214003_00_2498",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1292634410,
+       "hash_b": 1903534568,
+       "name": "q60214003_00_2378",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2424415509,
+       "hash_b": 1252867733,
+       "name": "q60214003_00_2380",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3142320809,
+       "hash_b": 1367700515,
+       "name": "q60214003_00_2546",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 148120418,
+       "hash_b": 493268778,
+       "name": "q60214003_00_2381",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3368259185,
+       "hash_b": 2849621730,
+       "name": "q60214003_00_2545",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Elan Water Grove Trial: 緑の妄執",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "<NPC 559>から詳細を確認する",
+      "調査に向かった付近で<NPC 562>を探す",
+      "仲間を拘束した魔物を討伐する",
+      "<NPC 562>に拘束した魔物の居場所を聞く",
+      "罠にはめた魔物の居場所へ向かう",
+      "魔物を全滅させる",
+      "Report to <NPC 559> in <SPOT 876>"
+     ]
+    }
+   }
+  }
+ }
+}

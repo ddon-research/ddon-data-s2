@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "50d49ba1ee7e35a7570ac5084b62560f2c874a996eb6e7c3319763a07696175e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3191116273,
+       "hash_b": 3528469193,
+       "name": "q40200033_00_334",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3191116273,
+       "hash_b": 3528469193,
+       "name": "q40200033_00_334",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "今回は仕方ねぇな",
+      "俺が確保しておいた<LQIM>を勝手に持っていったヤツは誰だ？\r\nアレは売り物じゃねぇんだぞ\r\n今回はまぁ許すが、次は一声かけろ\r\nてことで、<LQIM>があったら<LQVA>個買い取るからよ"
+     ]
+    }
+   }
+  }
+ }
+}

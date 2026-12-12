@@ -1,0 +1,60 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 7,
+       "mess_id": 508,
+       "id": 0,
+       "stage_no": -1,
+       "point": [15.1367, 19.879534],
+       "world_pos": [-148633.0, 13242.0, -301204.66],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 7,
+       "mess_id": 529,
+       "id": 0,
+       "stage_no": -1,
+       "point": [15.960742, 21.413666],
+       "world_pos": [-140392.58, 2198.8594, -285863.34],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 12,
+       "mess_id": 567,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [14.336491, 20.708937],
+       "world_pos": [-156635.1, 11093.074, -292910.62],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 18,
+       "mess_id": -1,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [14.440061, 20.663841],
+       "world_pos": [-155599.39, 11090.743, -293361.6],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

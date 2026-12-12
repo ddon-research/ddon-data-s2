@@ -1,0 +1,68 @@
+{
+ "class": "rAISensor",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "a_i_sensor": {
+    "V1": {
+     "nodes": [
+      {
+       "sphere_pos_x": 0.0,
+       "sphere_pos_y": 40.0,
+       "sphere_pos_z": 0.0,
+       "sphere_r": 2400.0,
+       "dir": [0.0, 0.0, 1.0],
+       "effective_angle": 1.8151407,
+       "category_flag": [2],
+       "group_flag": 5,
+       "user_flag": 0,
+       "status_flag": 1,
+       "jnt_no": -1
+      },
+      {
+       "sphere_pos_x": 0.0,
+       "sphere_pos_y": 40.0,
+       "sphere_pos_z": 0.0,
+       "sphere_r": 1800.0,
+       "dir": [0.0, 0.0, 1.0],
+       "effective_angle": 4.118976,
+       "category_flag": [2],
+       "group_flag": 1,
+       "user_flag": 0,
+       "status_flag": 1,
+       "jnt_no": -1
+      },
+      {
+       "sphere_pos_x": 0.0,
+       "sphere_pos_y": 40.0,
+       "sphere_pos_z": 0.0,
+       "sphere_r": 500.0,
+       "dir": [0.0, 0.0, -1.0],
+       "effective_angle": 2.1642065,
+       "category_flag": [2],
+       "group_flag": 5,
+       "user_flag": 0,
+       "status_flag": 1,
+       "jnt_no": -1
+      },
+      {
+       "sphere_pos_x": 0.0,
+       "sphere_pos_y": 0.0,
+       "sphere_pos_z": 0.0,
+       "sphere_r": 5000.0,
+       "dir": [0.0, 0.0, 1.0],
+       "effective_angle": 6.2831855,
+       "category_flag": [2],
+       "group_flag": 2,
+       "user_flag": 0,
+       "status_flag": 0,
+       "jnt_no": -1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

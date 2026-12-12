@@ -1,0 +1,128 @@
+{
+ "class": "rStageInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_info": {
+    "V81": {
+     "stage_no": 120,
+     "stage_no_name": "Farana Plains",
+     "stage_no_area_name": "Farana Plains",
+     "sbc": [
+      {},
+      {},
+      {}
+     ],
+     "navi_mesh": {
+      "class": "rNavigationMesh",
+      "path": "scr\\sfd\\sfd001\\etc\\sfd001_00_nav"
+     },
+     "start_pos": {
+      "class": "rStartPos",
+      "path": "scr\\st0120\\etc\\st0120"
+     },
+     "cmr_prm_lst_evt": {
+      "class": "rCameraParamList",
+      "path": "scr\\st0120\\etc\\st0120_evt"
+     },
+     "pos": [0.0, 0.0, 0.0],
+     "ang": 0.0,
+     "sce_load_flag": 7,
+     "sce_load_flag_names": [
+      "LOAD_FLAG_SCE_DOOR",
+      "LOAD_FLAG_SCE_FSM",
+      "LOAD_FLAG_TREE"
+     ],
+     "flag": 34,
+     "weather_stage_info": {
+      "class": "rWeatherStageInfo",
+      "path": "scr\\sky\\w_st_def"
+     },
+     "weather_param_info_tbl": {
+      "class": "rWeatherParamInfoTbl",
+      "path": "scr\\sky\\w_param_def_fin"
+     },
+     "weather_param_efc_info": {
+      "class": "rWeatherParamEfcInfo",
+      "path": "effect\\wep\\w_sky_def"
+     },
+     "epv": {
+      "class": "rEffectProvider",
+      "path": "effect\\epv\\st\\st\\st0120\\p_st0120_00"
+     },
+     "epv_index_always": 0,
+     "epv_index_day": 1,
+     "epv_index_night": 2,
+     "zone_list": [
+      {
+       "class": "rZone",
+       "path": "effect\\zon\\st\\c_st0120_00"
+      },
+      null,
+      {
+       "class": "rZone",
+       "path": "effect\\zon\\st\\e_st0120_00"
+      },
+      null
+     ],
+     "zone_indoor_scr": {
+      "class": "rZone",
+      "path": "scr\\sfd\\sfd001\\etc\\sfd001_sky00"
+     },
+     "zone_indoor_efc": {
+      "class": "rZone",
+      "path": "effect\\zon\\st\\s_st0120_00"
+     },
+     "day_night_light_chg_frame": 20.0,
+     "day_night_fog_chg_frame": 20.0,
+     "sky_infinite_light_group_type": 2,
+     "zone_unit_ctrl": [
+      {
+       "class": "rZone",
+       "path": "scr\\sfd\\sfd001\\etc\\sfd001_om00"
+      },
+      null,
+      {
+       "class": "rZone",
+       "path": "scr\\sfd\\sfd001\\etc\\sfd001_scr00"
+      }
+     ],
+     "zone_status": {
+      "class": "rZone",
+      "path": "scr\\sfd\\sfd001\\etc\\sfd001_wet00"
+     },
+     "sound_zone": [
+      null,
+      null,
+      null
+     ],
+     "eq_length": [1200.0, 2000.0, 2800.0, 4000.0],
+     "sound_info": {
+      "class": "rSoundAreaInfo",
+      "path": "sound\\etc\\st0120\\st0120"
+     },
+     "effect_schdl": {
+      "class": "rScheduler",
+      "path": "effect\\sdl\\li\\s_li_cm"
+     },
+     "lantern_schdl": {
+      "class": "rScheduler",
+      "path": "effect\\sdl\\la\\s_la_cm"
+     },
+     "is_craft_stage": false,
+     "location": {
+      "class": "rLocationData",
+      "path": "scr\\st0120\\etc\\st0120"
+     },
+     "grass_visible_percent_mul_value": 0.2,
+     "grass_fade_begin_distance": 2000.0,
+     "grass_fade_end_distance": 3000.0,
+     "performance_flag": 65391,
+     "another_map_name": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\07_localize\\jpn\\word_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_hud\\levelup00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_hud\\levelup01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_number02_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_number02",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_hud\\rankup",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_master\\wave\\id_master_reward",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_master\\wave\\id_master_rank_up",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_master\\id_master",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_master\\id_master",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

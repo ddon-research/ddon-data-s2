@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dfe1e9841f0c019c92d27ab3642f7e93152597d8a55678fbdbb8d3bc9508e249"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3900443133,
+       "hash_b": 2355006463,
+       "name": "q40000213_00_213",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3900443133,
+       "hash_b": 2355006463,
+       "name": "q40000213_00_213",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Note on Necessities",
+      "<LQIM>、<LQVA>こは必要\r\nなるべく早く手に入れる"
+     ]
+    }
+   }
+  }
+ }
+}

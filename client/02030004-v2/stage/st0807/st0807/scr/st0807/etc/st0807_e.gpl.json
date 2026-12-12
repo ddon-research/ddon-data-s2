@@ -1,0 +1,1663 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "ca9fd02e694508b178b2d1e16ef49b9988053015bd9d724e93bd92515ad37ff9"
+     },
+     "groups": [
+      {
+       "data_common": 536870913,
+       "ids": [
+        {
+         "area": 807,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -330.89456,
+              "vertex": [-4134.6553, -330.89456, -3743.6655, 0.0, -1968.2932, -330.89456, -1788.1711, 0.0, -523.33765, -330.89456, -7562.2354, 0.0, -4137.5576, -330.89456, -6713.41, 0.0],
+              "concave_cross_pos": [-3185.8345, -330.89456, -4695.0806, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2227.6968,
+              "bottom": -1109.8047,
+              "vertex": [-2760.2441, -1109.8047, 306.6515, 0.0, 3347.4443, -1109.8047, 673.25073, 0.0, 3395.669, -1109.8047, -4257.156, 0.0, -1256.9606, -1109.8047, -4876.7964, 0.0],
+              "concave_cross_pos": [1.353455, -1109.8047, -2826.7012, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3217.9854,
+            "bottom": -1109.8047,
+            "vertex": [-2760.2441, -1109.8047, 306.6515, 0.0, 3347.4443, -1109.8047, 673.25073, 0.0, 3395.669, -1109.8047, -4257.156, 0.0, -1256.9606, -1109.8047, -4876.7964, 0.0],
+            "concave_cross_pos": [-2087.2046, -1170.1747, -2245.7358, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2559.3516,
+            "bottom": -330.89456,
+            "vertex": [-4134.6553, -330.89456, -3743.6655, 0.0, -1968.2932, -330.89456, -1788.1711, 0.0, -523.33765, -330.89456, -7562.2354, 0.0, -4137.5576, -330.89456, -6713.41, 0.0],
+            "concave_cross_pos": [-2740.961, -330.89453, -4901.8706, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2448.819,
+            "bottom": -170.23584,
+            "vertex": [-5226.7793, -170.23584, -4516.1597, 0.0, 901.87085, -170.23584, -4516.1597, 0.0, 901.87085, -170.23584, -9166.879, 0.0, -5226.7793, -170.23584, -9166.879, 0.0],
+            "concave_cross_pos": [-148.12924, -170.23584, -8116.879, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 807,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3714.2078,
+              "bottom": -813.9883,
+              "vertex": [-8603.915, -813.9883, -42916.39, 0.0, -358.24393, -813.9883, -34558.7, 0.0, 2548.0144, -813.9883, -44141.242, 0.0, 668.0022, -813.9883, -45370.832, 0.0],
+              "concave_cross_pos": [-1012.856, -813.9883, -41713.836, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3900.8206,
+            "bottom": -813.9883,
+            "vertex": [-8940.49, -813.9883, -42975.28, 0.0, -280.5338, -813.9883, -34197.68, 0.0, 3567.1328, -813.9883, -46988.855, 0.0, -1965.767, -813.9883, -42815.055, 0.0],
+            "concave_cross_pos": [-1012.856, -813.9883, -41713.836, 0.0],
+            "flg_convex": 0,
+            "concave_status": 1
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -546.02734,
+            "vertex": [599.264, -546.02734, -44709.676, 0.0, 3417.7876, -546.02734, -45803.15, 0.0, 2024.6233, -546.02734, -47668.188, 0.0, 278.24878, -546.02734, -46803.688, 0.0],
+            "concave_cross_pos": [1522.0674, -546.02734, -46263.414, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 807,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1451.5342,
+              "bottom": -247.41785,
+              "vertex": [-596.9332, -247.41785, -50730.08, 0.0, 3034.5093, -247.41785, -51056.766, 0.0, 3034.5093, -247.41785, -53565.27, 0.0, -332.15283, -247.41785, -53565.27, 0.0],
+              "concave_cross_pos": [1523.0657, -247.41785, -52515.27, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1486.4655,
+            "bottom": -247.41785,
+            "vertex": [348.9364, -247.41785, -50405.785, 0.0, 3070.7551, -247.41785, -51547.914, 0.0, 3070.7551, -247.41785, -53596.035, 0.0, -376.92676, -247.41785, -53596.035, 0.0],
+            "concave_cross_pos": [1585.3065, -307.59674, -52236.45, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -525.9121,
+            "vertex": [-1032.3119, -525.9121, -46741.402, 0.0, 1902.908, -525.9121, -47788.598, 0.0, 1468.3293, -525.9121, -52042.426, 0.0, -1470.9172, -525.9121, -52789.496, 0.0],
+            "concave_cross_pos": [418.32935, -525.9121, -50992.426, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -317.63672,
+            "vertex": [-3075.6875, -317.63672, -50963.06, 0.0, -1075.6875, -317.63672, -50963.06, 0.0, -1075.6875, -317.63672, -52963.06, 0.0, -3075.6875, -317.63672, -52963.06, 0.0],
+            "concave_cross_pos": [-2125.6875, -317.63672, -51913.06, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 807,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 807,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2589.8923,
+              "bottom": -1136.9089,
+              "vertex": [575.22675, -1136.9089, -56718.637, 0.0, 3545.1855, -1136.9089, -57328.586, 0.0, 4474.122, -1136.9089, -60030.31, 0.0, 261.80145, -1136.9089, -58898.46, 0.0],
+              "concave_cross_pos": [2164.084, -841.96277, -59911.934, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -286.28564,
+              "vertex": [-1008.98535, -286.28564, -54542.547, 0.0, 991.01465, -286.28564, -54542.547, 0.0, 999.61194, -286.28564, -58792.27, 0.0, -1604.0822, -286.28564, -58792.27, 0.0],
+              "concave_cross_pos": [181.97443, -286.28564, -55492.547, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1996.8016,
+              "bottom": -81.53943,
+              "vertex": [-2478.754, -81.53943, -53156.945, 0.0, -934.03516, -81.53943, -53286.15, 0.0, -1264.7339, -81.53943, -55286.15, 0.0, -2934.0352, -81.53943, -55286.15, 0.0],
+              "concave_cross_pos": [-1984.0352, -81.53943, -54236.15, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2292.3752,
+            "bottom": -520.4512,
+            "vertex": [-5225.801, -520.4512, -53036.387, 0.0, -628.3495, -520.4512, -52933.363, 0.0, 1083.782, -520.4512, -56137.918, 0.0, -5225.801, -520.4512, -55689.035, 0.0],
+            "concave_cross_pos": [-2667.462, -520.4512, -54142.656, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -286.28564,
+            "vertex": [-1008.98535, -286.28564, -54542.547, 0.0, 991.01465, -286.28564, -54542.547, 0.0, 999.61194, -286.28564, -58792.27, 0.0, -1604.0822, -286.28564, -58792.27, 0.0],
+            "concave_cross_pos": [-339.77475, -286.28564, -56662.867, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -286.28564,
+            "vertex": [-1008.98535, -286.28564, -54542.547, 0.0, 991.01465, -286.28564, -54542.547, 0.0, 991.01465, -286.28564, -56542.547, 0.0, -1008.98535, -286.28564, -56542.547, 0.0],
+            "concave_cross_pos": [-58.985443, -286.28564, -55492.547, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2589.8923,
+            "bottom": -1136.9089,
+            "vertex": [-1677.2787, -1136.9089, -55822.49, 0.0, 3545.1855, -1136.9089, -56768.5, 0.0, 5164.2607, -1136.9089, -61960.35, 0.0, -2936.9956, -1136.9089, -58640.742, 0.0],
+            "concave_cross_pos": [801.25824, -841.96277, -59991.76, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 807,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 7
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2853.708,
+              "bottom": -335.79468,
+              "vertex": [-2721.4739, -335.79468, -63918.223, 0.0, 4943.7046, -335.79468, -62458.28, 0.0, 5093.221, -335.79468, -71838.68, 0.0, -2208.3257, -335.79468, -68345.336, 0.0],
+              "concave_cross_pos": [-225.1924, -335.79468, -66262.21, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2853.708,
+            "bottom": -335.79468,
+            "vertex": [-4481.119, -335.79468, -63979.777, 0.0, 4943.7046, -335.79468, -63146.504, 0.0, 5093.221, -335.79468, -71838.68, 0.0, -3967.9702, -335.79468, -68345.336, 0.0],
+            "concave_cross_pos": [-225.1924, -335.79468, -66262.21, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -396.3772,
+            "vertex": [-1311.1947, -396.3772, -60829.062, 0.0, 999.5447, -396.3772, -60916.77, 0.0, 999.5447, -396.3772, -64894.273, 0.0, -1000.4553, -396.3772, -64894.273, 0.0],
+            "concave_cross_pos": [-50.455383, -396.3772, -63844.273, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 807,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 9
+        },
+        {
+         "area": 807,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 10
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle",
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1313.635,
+              "bottom": -373.12427,
+              "vertex": [-909.6823, -373.12427, -73871.1, 0.0, 1090.3176, -373.12427, -73871.1, 0.0, 2206.7498, -373.12427, -77755.64, 0.0, -1627.3748, -373.12427, -79681.0, 0.0],
+              "concave_cross_pos": [40.317627, -373.12427, -76542.66, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1418.4369,
+            "bottom": -373.12427,
+            "vertex": [-997.4154, -373.12427, -70514.17, 0.0, 1162.1453, -373.12427, -70514.17, 0.0, 4420.5703, -373.12427, -80352.1, 0.0, -4614.2847, -373.12427, -81423.11, 0.0],
+            "concave_cross_pos": [40.317627, -373.12427, -76542.66, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 9,
+       "ids": [
+        {
+         "area": 807,
+         "group": 9,
+         "split_x": 0,
+         "split_z": 10
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1569.2991,
+              "bottom": -546.31934,
+              "vertex": [-4499.2197, -546.31934, -76938.305, 0.0, 2826.9749, -546.31934, -76543.016, 0.0, 5169.5, -546.31934, -82787.61, 0.0, -3728.7249, -546.31934, -81345.58, 0.0],
+              "concave_cross_pos": [3089.2856, -546.31934, -79735.36, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2085.2993,
+            "bottom": -546.31934,
+            "vertex": [-4777.8105, -546.31934, -75836.95, 0.0, 2956.7173, -546.31934, -75431.164, 0.0, 6069.4854, -546.31934, -83729.02, 0.0, -4598.343, -546.31934, -82977.305, 0.0],
+            "concave_cross_pos": [3089.2856, -546.31934, -79735.36, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 807,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1376.4625,
+              "bottom": -274.83435,
+              "vertex": [-5940.384, -274.83435, -85137.7, 0.0, -1969.9501, -274.83435, -85846.05, 0.0, -2686.9097, -274.83435, -88745.63, 0.0, -6864.866, -274.83435, -88633.56, 0.0],
+              "concave_cross_pos": [-3736.9097, -274.83435, -87376.32, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1498.8156,
+            "bottom": -274.83435,
+            "vertex": [-6069.001, -274.83435, -84964.07, 0.0, -2302.9626, -274.83435, -85735.4, 0.0, -2526.3242, -274.83435, -88892.74, 0.0, -7075.6587, -274.83435, -88770.69, 0.0],
+            "concave_cross_pos": [-3736.9097, -274.83435, -87376.32, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -220.23853,
+            "vertex": [-2757.9307, -220.23853, -83388.04, 0.0, 820.3124, -220.23853, -83388.04, 0.0, 1114.8333, -220.23853, -85862.76, 0.0, -3352.6748, -220.23853, -87741.86, 0.0],
+            "concave_cross_pos": [-1807.9309, -220.23853, -86198.18, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 807,
+         "group": 11,
+         "split_x": 0,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1550.7412,
+              "bottom": 1555.6498,
+              "vertex": [2842.2903, 1555.6498, -89235.47, 0.0, 5801.068, 1555.6498, -86867.87, 0.0, 9489.961, 1555.6498, -90927.125, 0.0, 5648.143, 1555.6498, -92668.734, 0.0],
+              "concave_cross_pos": [4896.795, 1555.6498, -89076.32, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4143.564,
+            "bottom": -619.5758,
+            "vertex": [2409.4023, -619.5758, -89139.305, 0.0, 5338.6377, -619.5758, -85611.0, 0.0, 9984.441, -619.5758, -91066.88, 0.0, 5606.68, -619.5758, -93051.586, 0.0],
+            "concave_cross_pos": [4896.795, -619.5758, -89076.32, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 12,
+       "ids": [
+        {
+         "area": 807,
+         "group": 12,
+         "split_x": 0,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1734.7233,
+              "bottom": -300.57812,
+              "vertex": [-2435.6216, -300.57812, -89091.414, 0.0, 2267.547, -300.57812, -88918.88, 0.0, 1740.01, -300.57812, -92864.164, 0.0, -3988.422, -300.57812, -92640.555, 0.0],
+              "concave_cross_pos": [353.7619, -300.57812, -90513.45, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1903.7522,
+            "bottom": -300.57812,
+            "vertex": [-2614.0796, -300.57812, -88917.24, 0.0, 2547.358, -300.57812, -88727.94, 0.0, 1968.4187, -300.57812, -93057.625, 0.0, -4318.1846, -300.57812, -92812.23, 0.0],
+            "concave_cross_pos": [353.7619, -300.57812, -90513.45, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1999.6503,
+            "bottom": -196.7893,
+            "vertex": [248.3302, -196.7893, -86456.766, 0.0, 2308.7678, -196.7893, -85383.375, 0.0, 2503.8105, -196.7893, -89335.88, 0.0, 504.16046, -196.7893, -89335.88, 0.0],
+            "concave_cross_pos": [1453.9856, -196.7893, -88286.16, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -125.4021,
+            "vertex": [1921.3943, -125.4021, -85806.25, 0.0, 4534.654, -125.4021, -86175.09, 0.0, 3057.736, -125.4021, -87847.516, 0.0, 1921.3943, -125.4021, -87806.25, 0.0],
+            "concave_cross_pos": [2871.3943, -125.4021, -86756.25, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -602.30225,
+            "vertex": [-1141.9634, -602.30225, -92531.7, 0.0, 858.0366, -602.30225, -92531.7, 0.0, 858.0366, -602.30225, -95186.4, 0.0, -1738.0024, -602.30225, -95008.984, 0.0],
+            "concave_cross_pos": [-191.96344, -602.30225, -93481.7, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 13,
+       "ids": [
+        {
+         "area": 807,
+         "group": 13,
+         "split_x": 0,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1871.6682,
+              "bottom": -2153.9353,
+              "vertex": [1893.8269, -2153.9353, -96436.95, 0.0, 8504.756, -2153.9353, -96436.95, 0.0, 6977.9297, -2153.9353, -102255.64, 0.0, 1893.8269, -2153.9353, -102830.6, 0.0],
+              "concave_cross_pos": [3984.3945, -2153.9353, -100065.055, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2260.1199,
+            "bottom": -2153.9353,
+            "vertex": [1287.0212, -2153.9353, -95803.336, 0.0, 9270.004, -2153.9353, -95803.336, 0.0, 7426.295, -2153.9353, -104148.67, 0.0, 1287.0212, -2153.9353, -104842.945, 0.0],
+            "concave_cross_pos": [3984.3945, -2153.9353, -100065.055, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -1930.706,
+            "vertex": [-1978.6234, -1930.706, -97506.375, 0.0, 1778.1837, -1930.706, -96875.33, 0.0, 1713.1373, -1930.706, -100515.234, 0.0, -286.86267, -1930.706, -100515.234, 0.0],
+            "concave_cross_pos": [663.13727, -1930.706, -99465.234, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870926,
+       "ids": [
+        {
+         "area": 807,
+         "group": 14,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 8238.935,
+              "bottom": -922.98987,
+              "vertex": [-4878.2, -922.98987, -20792.816, 0.0, 6597.2656, -922.98987, -19307.713, 0.0, 10703.797, -922.98987, -36293.883, 0.0, -6293.8037, -922.98987, -37049.547, 0.0],
+              "concave_cross_pos": [138.04486, -922.98987, -22892.834, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2635.7053,
+            "bottom": -829.9365,
+            "vertex": [-1257.8835, -829.9365, -17377.37, 0.0, 3002.9692, -829.9365, -17848.012, 0.0, 3751.753, -829.9365, -20921.963, 0.0, 858.7058, -829.9365, -20922.389, 0.0],
+            "concave_cross_pos": [1952.9692, -829.9365, -18798.012, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8238.935,
+            "bottom": -922.98987,
+            "vertex": [-4878.2, -922.98987, -20792.816, 0.0, 6597.2656, -922.98987, -20045.094, 0.0, 10703.797, -922.98987, -36293.883, 0.0, -6293.8037, -922.98987, -37049.547, 0.0],
+            "concave_cross_pos": [2376.7454, 1706.2302, -28613.162, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870927,
+       "ids": [
+        {
+         "area": 807,
+         "group": 15,
+         "split_x": 0,
+         "split_z": 14
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -159.76894,
+              "vertex": [-3610.027, -159.76894, -109529.91, 0.0, 3533.051, -159.76894, -109529.91, 0.0, 3533.051, -159.76894, -117732.086, 0.0, -3610.027, -159.76894, -117732.086, 0.0],
+              "concave_cross_pos": [2483.052, -159.76894, -110479.91, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3875.9292,
+            "bottom": -159.76894,
+            "vertex": [-3610.027, -159.76894, -109529.91, 0.0, 3533.051, -159.76894, -109529.91, 0.0, 3533.051, -159.76894, -117732.086, 0.0, -3610.027, -159.76894, -117732.086, 0.0],
+            "concave_cross_pos": [-88.4881, -159.76892, -113581.0, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870928,
+       "ids": [
+        {
+         "area": 807,
+         "group": 16,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Bloodbane Isle"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -330.89456,
+              "vertex": [-4135.8345, -330.89456, -3745.0806, 0.0, 1466.6349, -330.89456, -1420.3999, 0.0, -1129.0973, -330.89456, -7560.1064, 0.0, -4135.8345, -330.89456, -5745.0806, 0.0],
+              "concave_cross_pos": [-2033.5331, -330.89453, -4567.67, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2227.6968,
+              "bottom": -1109.8047,
+              "vertex": [-4734.999, -1109.8047, 253.31409, 0.0, 4395.1074, -1109.8047, 415.03583, 0.0, 4784.288, -1109.8047, -5277.2393, 0.0, -5349.68, -1109.8047, -4876.7964, 0.0],
+              "concave_cross_pos": [615.3194, -995.9563, -2584.999, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2348.4368,
+            "bottom": -330.89456,
+            "vertex": [-4390.1484, -330.89456, -3517.5146, 0.0, 2571.6604, -330.89456, 2097.6875, 0.0, 3787.4766, -330.89456, -7997.188, 0.0, -4390.1484, -330.89456, -8792.63, 0.0],
+            "concave_cross_pos": [-655.2901, -156.67615, -4502.415, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

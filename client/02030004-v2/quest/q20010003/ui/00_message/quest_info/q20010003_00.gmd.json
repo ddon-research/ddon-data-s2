@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f95d49793bb77d3836e0314be15e81c30525aa127e6a9a2b2b4ba9708e5e13b1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 687342267,
+       "hash_b": 2844985729,
+       "name": "q20010003_00_230",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 687342267,
+       "hash_b": 2844985729,
+       "name": "q20010003_00_230",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 687342267,
+       "hash_b": 2844985729,
+       "name": "q20010003_00_230",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 687342267,
+       "hash_b": 2844985729,
+       "name": "q20010003_00_230",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 249977076,
+       "hash_b": 926876766,
+       "name": "q20010003_00_897",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3988058478,
+       "hash_b": 1419493910,
+       "name": "q20010003_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Sea-Watcher's Hand",
+      "依頼者の願いを聞き入れ\r\n物品を指定の場所に届ける",
+      "From <NAME AREA>,\r\nThere are reports of someone who is begging for help",
+      "波の音を聞くと心が休まります\r\nこういう場所はひとりで独占したいものです\r\n頼みごとを抱えた人？\r\nいやいや、そんな人と関わるのはごめんですよ\r\nだ私は昨日、あのあたりに近づかなかったんです",
+      "Visit the lighthouse keeper",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

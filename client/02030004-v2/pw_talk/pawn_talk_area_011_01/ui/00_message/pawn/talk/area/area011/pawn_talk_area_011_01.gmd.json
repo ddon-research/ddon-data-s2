@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "旧時代の遺跡が多く残る場所ですね\r\n変わったアイテムが手に入りそうです",
+      "なんでしょう――\r\nこの地には、禁域とは異なる鈍い瘴気の\r\nような気配を感じます",
+      "旧時代の魔物がここにも\r\n残っていそうですね\r\n気をつけなければ",
+      "ザンドラ東部には各地から宝目当ての\r\n冒険者が集まっているそうです",
+      "遺跡の町ゾマを拠点に探索しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

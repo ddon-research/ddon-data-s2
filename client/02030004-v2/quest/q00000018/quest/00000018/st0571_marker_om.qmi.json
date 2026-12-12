@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 571,
+     "stage_no_name": "The Second Ark",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [-2305.9355, -2701.3733, -42166.938],
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [0.895102, -2690.0, -40843.03],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-8952.393, -3939.9998, -56770.945],
+       "group_no": 2,
+       "unique_id": 2
+      },
+      {
+       "pos": [0.895102, -2690.0, -40843.03],
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

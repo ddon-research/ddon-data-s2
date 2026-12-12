@@ -1,0 +1,487 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "21284c350eba007815d468da29ed51fb9939ddd9443fb57bec852945ab239784"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 543047434,
+       "hash_b": 889178188,
+       "name": "CONDITION_NAME_10",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3087776125,
+       "hash_b": 1664375283,
+       "name": "CONDITION_NAME_11",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3414439333,
+       "hash_b": 2607344434,
+       "name": "CONDITION_NAME_12",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1406251986,
+       "hash_b": 3433265805,
+       "name": "CONDITION_NAME_13",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 748366869,
+       "hash_b": 2963310833,
+       "name": "CONDITION_NAME_14",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3033442914,
+       "hash_b": 3882555726,
+       "name": "CONDITION_NAME_15",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3342935738,
+       "hash_b": 523742095,
+       "name": "CONDITION_NAME_16",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1595187405,
+       "hash_b": 1224489520,
+       "name": "CONDITION_NAME_17",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 970201396,
+       "hash_b": 3878702967,
+       "name": "CONDITION_NAME_18",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2709626691,
+       "hash_b": 2969296584,
+       "name": "CONDITION_NAME_19",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2821057120,
+       "hash_b": 3630458584,
+       "name": "CONDITION_NAME_20",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 812674071,
+       "hash_b": 2410674023,
+       "name": "CONDITION_NAME_21",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1140842703,
+       "hash_b": 2012431782,
+       "name": "CONDITION_NAME_22",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3685377720,
+       "hash_b": 540595225,
+       "name": "CONDITION_NAME_23",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2766207359,
+       "hash_b": 1547380325,
+       "name": "CONDITION_NAME_24",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1018527496,
+       "hash_b": 200325082,
+       "name": "CONDITION_NAME_25",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1329263568,
+       "hash_b": 4088136987,
+       "name": "CONDITION_NAME_26",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3614406055,
+       "hash_b": 2758251684,
+       "name": "CONDITION_NAME_27",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2981088350,
+       "hash_b": 195813859,
+       "name": "CONDITION_NAME_28",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 704268841,
+       "hash_b": 1549824092,
+       "name": "CONDITION_NAME_29",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1725717369,
+       "hash_b": 2213348180,
+       "name": "CONDITION_NAME_30",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 4270447886,
+       "hash_b": 3559297771,
+       "name": "CONDITION_NAME_31",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2366001622,
+       "hash_b": 746201130,
+       "name": "CONDITION_NAME_32",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 357816225,
+       "hash_b": 2075242901,
+       "name": "CONDITION_NAME_33",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1780041830,
+       "hash_b": 129123305,
+       "name": "CONDITION_NAME_34",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 4065119761,
+       "hash_b": 1350160982,
+       "name": "CONDITION_NAME_35",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2177057481,
+       "hash_b": 2821021847,
+       "name": "CONDITION_NAME_36",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 429311166,
+       "hash_b": 4293849384,
+       "name": "CONDITION_NAME_37",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2136374599,
+       "hash_b": 1344439407,
+       "name": "CONDITION_NAME_38",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3875797808,
+       "hash_b": 132715984,
+       "name": "CONDITION_NAME_39",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1671644917,
+       "hash_b": 3659677105,
+       "name": "CONDITION_NAME_40",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 4227252354,
+       "hash_b": 2380901390,
+       "name": "CONDITION_NAME_41",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2289650778,
+       "hash_b": 1974804175,
+       "name": "CONDITION_NAME_42",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 271370797,
+       "hash_b": 578719600,
+       "name": "CONDITION_NAME_43",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1868977642,
+       "hash_b": 1585282316,
+       "name": "CONDITION_NAME_44",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 4147368861,
+       "hash_b": 162983091,
+       "name": "CONDITION_NAME_45",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2226937669,
+       "hash_b": 4058668658,
+       "name": "CONDITION_NAME_46",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 485087538,
+       "hash_b": 2787233741,
+       "name": "CONDITION_NAME_47",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2049532107,
+       "hash_b": 166574730,
+       "name": "CONDITION_NAME_48",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3799836348,
+       "hash_b": 1579559733,
+       "name": "CONDITION_NAME_49",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2908420076,
+       "hash_b": 2175490109,
+       "name": "CONDITION_NAME_50",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 890204571,
+       "hash_b": 3596667266,
+       "name": "CONDITION_NAME_51",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1182858563,
+       "hash_b": 775715651,
+       "name": "CONDITION_NAME_52",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 3738532660,
+       "hash_b": 2046290684,
+       "name": "CONDITION_NAME_53",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2711610611,
+       "hash_b": 99883136,
+       "name": "CONDITION_NAME_54",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3524290603,
+       "hash_b": 4255689281,
+       "name": "CONDITION_NAME_57",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 3033584082,
+       "hash_b": 1382342406,
+       "name": "CONDITION_NAME_58",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 746936229,
+       "hash_b": 95375033,
+       "name": "CONDITION_NAME_59",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 622928518,
+       "hash_b": 1831925417,
+       "name": "CONDITION_NAME_60",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3178538225,
+       "hash_b": 989554454,
+       "name": "CONDITION_NAME_61",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3472566313,
+       "hash_b": 3265779159,
+       "name": "CONDITION_NAME_62",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Poison",
+      "Slow",
+      "Sleep",
+      "Stun",
+      "Drenched",
+      "Tarred",
+      "Skills Stifled",
+      "Cursed",
+      "Softened",
+      "Petrification",
+      "Golden",
+      "Caught Fire",
+      "Frozen Solid",
+      "Shocked",
+      "Holy Drain",
+      "Blinded",
+      "Fire Resist Down",
+      "Ice Resist Down",
+      "Thunder Resist Down",
+      "Holy Resist Down",
+      "Dark Resist Down",
+      "Physical Attack Down",
+      "Physical Defense Down",
+      "Magick Attack Down",
+      "Magick Defense Down",
+      "Weakened",
+      "Physical Attack Up",
+      "Physical Defense Up",
+      "Magick Attack Up",
+      "Magick Defense Up",
+      "Blow Power Up",
+      "Endurance Up",
+      "Healing Power Up",
+      "Fire Resist Up",
+      "Ice Resist Up",
+      "Thunder Resist Up",
+      "Holy Resist Up",
+      "Dark Resist Up",
+      "Add Fire Attack",
+      "Add Ice Attack",
+      "Add Thunder Attack",
+      "Add Holy Attack",
+      "Add Dark Attack",
+      "Max Health Up",
+      "Max Stamina Up",
+      "Strengthed",
+      "Slight Corruption",
+      "Severe Corruption",
+      "Critical Corruption",
+      "Corruption Resist",
+      "Items Sealed"
+     ]
+    }
+   }
+  }
+ }
+}

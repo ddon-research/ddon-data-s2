@@ -1,0 +1,2656 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "15bca64eb282adf2d550e998b593ea1d54cdbdcd1499cdc9dc024cbaaf6d407e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1559717307,
+       "hash_b": 2237586835,
+       "name": "ENEMY_NAME_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2016696527,
+       "hash_b": 2490390196,
+       "name": "ENEMY_NAME_2",
+       "link": 83
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3534074332,
+       "hash_b": 2607427497,
+       "name": "ENEMY_NAME_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 833757735,
+       "hash_b": 3056419066,
+       "name": "ENEMY_NAME_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2602814260,
+       "hash_b": 3107404263,
+       "name": "ENEMY_NAME_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3219191360,
+       "hash_b": 2820256448,
+       "name": "ENEMY_NAME_6",
+       "link": 87
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 359735123,
+       "hash_b": 2802043869,
+       "name": "ENEMY_NAME_7",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2730416119,
+       "hash_b": 4070009958,
+       "name": "ENEMY_NAME_8",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 137314020,
+       "hash_b": 4253881723,
+       "name": "ENEMY_NAME_9",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3110104482,
+       "hash_b": 1529042081,
+       "name": "ENEMY_NAME_10",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1399372866,
+       "hash_b": 3752304128,
+       "name": "ENEMY_NAME_11",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3053504547,
+       "hash_b": 2304493474,
+       "name": "ENEMY_NAME_12",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1544034755,
+       "hash_b": 232721667,
+       "name": "ENEMY_NAME_13",
+       "link": 119
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2812356256,
+       "hash_b": 614692070,
+       "name": "ENEMY_NAME_14",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1302984512,
+       "hash_b": 2686959175,
+       "name": "ENEMY_NAME_15",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2831254305,
+       "hash_b": 4141606885,
+       "name": "ENEMY_NAME_16",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1120490177,
+       "hash_b": 1918840132,
+       "name": "ENEMY_NAME_17",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2229468070,
+       "hash_b": 2753762351,
+       "name": "ENEMY_NAME_18",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1860840006,
+       "hash_b": 547872398,
+       "name": "ENEMY_NAME_19",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2200982552,
+       "hash_b": 1672309308,
+       "name": "ENEMY_NAME_20",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1765311992,
+       "hash_b": 3878264989,
+       "name": "ENEMY_NAME_21",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2354114969,
+       "hash_b": 2983590207,
+       "name": "ENEMY_NAME_22",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1717051513,
+       "hash_b": 894514078,
+       "name": "ENEMY_NAME_23",
+       "link": 129
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2649825050,
+       "hash_b": 472730235,
+       "name": "ENEMY_NAME_24",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2012860154,
+       "hash_b": 2561245402,
+       "name": "ENEMY_NAME_25",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2459024027,
+       "hash_b": 3461732728,
+       "name": "ENEMY_NAME_26",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2023320443,
+       "hash_b": 1255216089,
+       "name": "ENEMY_NAME_27",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3698586060,
+       "hash_b": 3693014887,
+       "name": "ENEMY_NAME_180",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3199386140,
+       "hash_b": 2628594354,
+       "name": "ENEMY_NAME_28",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1421480956,
+       "hash_b": 405397523,
+       "name": "ENEMY_NAME_29",
+       "link": 123
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 600882865,
+       "hash_b": 3271064968,
+       "name": "ENEMY_NAME_30",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3386404689,
+       "hash_b": 1182578473,
+       "name": "ENEMY_NAME_31",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 749738800,
+       "hash_b": 276885131,
+       "name": "ENEMY_NAME_32",
+       "link": 138
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3333999312,
+       "hash_b": 2483299370,
+       "name": "ENEMY_NAME_33",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1024587187,
+       "hash_b": 3178782159,
+       "name": "ENEMY_NAME_34",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3608749139,
+       "hash_b": 972855150,
+       "name": "ENEMY_NAME_35",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 846286898,
+       "hash_b": 1862323916,
+       "name": "ENEMY_NAME_36",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3631841746,
+       "hash_b": 3951297645,
+       "name": "ENEMY_NAME_37",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 508700853,
+       "hash_b": 1039678726,
+       "name": "ENEMY_NAME_38",
+       "link": 132
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 4099602773,
+       "hash_b": 3111974823,
+       "name": "ENEMY_NAME_39",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 4153419628,
+       "hash_b": 313595654,
+       "name": "ENEMY_NAME_40",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 496563852,
+       "hash_b": 2520112551,
+       "name": "ENEMY_NAME_41",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 4176511725,
+       "hash_b": 3234432005,
+       "name": "ENEMY_NAME_42",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 318264077,
+       "hash_b": 1145917092,
+       "name": "ENEMY_NAME_43",
+       "link": 149
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3914427502,
+       "hash_b": 1831941953,
+       "name": "ENEMY_NAME_44",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 56212878,
+       "hash_b": 3921018336,
+       "name": "ENEMY_NAME_45",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 3862022639,
+       "hash_b": 3209274434,
+       "name": "ENEMY_NAME_46",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 205068303,
+       "hash_b": 1003319011,
+       "name": "ENEMY_NAME_47",
+       "link": 289
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3390222696,
+       "hash_b": 3987822472,
+       "name": "ENEMY_NAME_48",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 538599560,
+       "hash_b": 1765121321,
+       "name": "ENEMY_NAME_49",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1467010501,
+       "hash_b": 3018064050,
+       "name": "ENEMY_NAME_50",
+       "link": 284
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3178765349,
+       "hash_b": 929090067,
+       "name": "ENEMY_NAME_51",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1477470276,
+       "hash_b": 1637651377,
+       "name": "ENEMY_NAME_52",
+       "link": 158
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2987964836,
+       "hash_b": 3843578128,
+       "name": "ENEMY_NAME_53",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1236371143,
+       "hash_b": 3429114101,
+       "name": "ENEMY_NAME_54",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 2746832679,
+       "hash_b": 1222699604,
+       "name": "ENEMY_NAME_55",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1188111174,
+       "hash_b": 505197558,
+       "name": "ENEMY_NAME_56",
+       "link": 278
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 2899964582,
+       "hash_b": 2593683799,
+       "name": "ENEMY_NAME_57",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1794268097,
+       "hash_b": 1290027068,
+       "name": "ENEMY_NAME_58",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 2163903009,
+       "hash_b": 3361770141,
+       "name": "ENEMY_NAME_59",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 1830876287,
+       "hash_b": 2338995759,
+       "name": "ENEMY_NAME_60",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 2267555231,
+       "hash_b": 267318414,
+       "name": "ENEMY_NAME_61",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 1648382462,
+       "hash_b": 1494396204,
+       "name": "ENEMY_NAME_62",
+       "link": 168
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 2286452766,
+       "hash_b": 3717621645,
+       "name": "ENEMY_NAME_63",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 1944174461,
+       "hash_b": 4108983912,
+       "name": "ENEMY_NAME_64",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 2582212253,
+       "hash_b": 1886311625,
+       "name": "ENEMY_NAME_65",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 2088835836,
+       "hash_b": 647138667,
+       "name": "ENEMY_NAME_66",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 2525612828,
+       "hash_b": 2719369162,
+       "name": "ENEMY_NAME_67",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 1352819323,
+       "hash_b": 1953136289,
+       "name": "ENEMY_NAME_68",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 3131749275,
+       "hash_b": 4042175488,
+       "name": "ENEMY_NAME_69",
+       "link": 163
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 3451920086,
+       "hash_b": 708782491,
+       "name": "ENEMY_NAME_70",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 667471670,
+       "hash_b": 2931548986,
+       "name": "ENEMY_NAME_71",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 3265313623,
+       "hash_b": 4165450392,
+       "name": "ENEMY_NAME_72",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 682126007,
+       "hash_b": 2093183033,
+       "name": "ENEMY_NAME_73",
+       "link": 268
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 3540080084,
+       "hash_b": 1438583260,
+       "name": "ENEMY_NAME_74",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 956924980,
+       "hash_b": 3510354813,
+       "name": "ENEMY_NAME_75",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 3697406037,
+       "hash_b": 2278005471,
+       "name": "ENEMY_NAME_76",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 912859573,
+       "hash_b": 54743166,
+       "name": "ENEMY_NAME_77",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 4030892242,
+       "hash_b": 3577702677,
+       "name": "ENEMY_NAME_78",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 441080114,
+       "hash_b": 1371251636,
+       "name": "ENEMY_NAME_79",
+       "link": 173
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 516997508,
+       "hash_b": 4035571058,
+       "name": "ENEMY_NAME_80",
+       "link": -1
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 4107800676,
+       "hash_b": 1947019219,
+       "name": "ENEMY_NAME_81",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 296772613,
+       "hash_b": 586251889,
+       "name": "ENEMY_NAME_82",
+       "link": 184
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 4223186405,
+       "hash_b": 2792731856,
+       "name": "ENEMY_NAME_83",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 1149574,
+       "hash_b": 2399784245,
+       "name": "ENEMY_NAME_84",
+       "link": 4
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 3927530342,
+       "hash_b": 193791892,
+       "name": "ENEMY_NAME_85",
+       "link": 3
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 259075847,
+       "hash_b": 1567710774,
+       "name": "ENEMY_NAME_86",
+       "link": 6
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 3849977575,
+       "hash_b": 3656750231,
+       "name": "ENEMY_NAME_87",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 592598912,
+       "hash_b": 260681212,
+       "name": "ENEMY_NAME_88",
+       "link": 179
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 3378153056,
+       "hash_b": 2332911453,
+       "name": "ENEMY_NAME_89",
+       "link": 7
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 3190827821,
+       "hash_b": 1373436614,
+       "name": "ENEMY_NAME_90",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 1413020365,
+       "hash_b": 3579326567,
+       "name": "ENEMY_NAME_91",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 2974846636,
+       "hash_b": 2208590277,
+       "name": "ENEMY_NAME_92",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 1532518220,
+       "hash_b": 119579492,
+       "name": "ENEMY_NAME_93",
+       "link": 195
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 2700173359,
+       "hash_b": 777837185,
+       "name": "ENEMY_NAME_94",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 1257877967,
+       "hash_b": 2866286624,
+       "name": "ENEMY_NAME_95",
+       "link": 0
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 2945566126,
+       "hash_b": 4230236546,
+       "name": "ENEMY_NAME_96",
+       "link": 0
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 1167660110,
+       "hash_b": 2023785251,
+       "name": "ENEMY_NAME_97",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 2209529129,
+       "hash_b": 2933701192,
+       "name": "ENEMY_NAME_98",
+       "link": 0
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 1773825225,
+       "hash_b": 710439145,
+       "name": "ENEMY_NAME_99",
+       "link": 189
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 1740235915,
+       "hash_b": 1604510753,
+       "name": "ENEMY_NAME_100",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 2839875573,
+       "hash_b": 4065973883,
+       "name": "ENEMY_NAME_101",
+       "link": 0
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 556872758,
+       "hash_b": 3743778516,
+       "name": "ENEMY_NAME_102",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 4023246664,
+       "hash_b": 1927197838,
+       "name": "ENEMY_NAME_103",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 3936896497,
+       "hash_b": 2245863306,
+       "name": "ENEMY_NAME_104",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 609529487,
+       "hash_b": 673584592,
+       "name": "ENEMY_NAME_105",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 2887816524,
+       "hash_b": 89802111,
+       "name": "ENEMY_NAME_106",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 1658617394,
+       "hash_b": 2829154085,
+       "name": "ENEMY_NAME_107",
+       "link": 0
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 2800459838,
+       "hash_b": 808215862,
+       "name": "ENEMY_NAME_108",
+       "link": 0
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 1746357056,
+       "hash_b": 2648135532,
+       "name": "ENEMY_NAME_109",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 3502916699,
+       "hash_b": 3568412665,
+       "name": "ENEMY_NAME_110",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 506900261,
+       "hash_b": 2034931107,
+       "name": "ENEMY_NAME_111",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 2520945894,
+       "hash_b": 1412875532,
+       "name": "ENEMY_NAME_112",
+       "link": 17
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 1488879512,
+       "hash_b": 4191024982,
+       "name": "ENEMY_NAME_113",
+       "link": 18
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 1574692129,
+       "hash_b": 248407122,
+       "name": "ENEMY_NAME_114",
+       "link": 0
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 2468810335,
+       "hash_b": 2738181640,
+       "name": "ENEMY_NAME_115",
+       "link": 0
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 458438044,
+       "hash_b": 2387150503,
+       "name": "ENEMY_NAME_116",
+       "link": 0
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 3585072866,
+       "hash_b": 598881533,
+       "name": "ENEMY_NAME_117",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 295174382,
+       "hash_b": 3141478126,
+       "name": "ENEMY_NAME_118",
+       "link": 11
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 3747933072,
+       "hash_b": 381949108,
+       "name": "ENEMY_NAME_119",
+       "link": 0
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 3526337386,
+       "hash_b": 2465555920,
+       "name": "ENEMY_NAME_120",
+       "link": 0
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 483608596,
+       "hash_b": 1057904522,
+       "name": "ENEMY_NAME_121",
+       "link": 0
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 2494002135,
+       "hash_b": 309462821,
+       "name": "ENEMY_NAME_122",
+       "link": 28
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 1515952297,
+       "hash_b": 3213440383,
+       "name": "ENEMY_NAME_123",
+       "link": 0
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 1597899280,
+       "hash_b": 1217046139,
+       "name": "ENEMY_NAME_124",
+       "link": 0
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 2445470062,
+       "hash_b": 3849425953,
+       "name": "ENEMY_NAME_125",
+       "link": 0
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 431411885,
+       "hash_b": 3356345486,
+       "name": "ENEMY_NAME_126",
+       "link": 0
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 3611965907,
+       "hash_b": 1710683860,
+       "name": "ENEMY_NAME_127",
+       "link": 0
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 327018463,
+       "hash_b": 4252755143,
+       "name": "ENEMY_NAME_128",
+       "link": 21
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 3716222113,
+       "hash_b": 1350620829,
+       "name": "ENEMY_NAME_129",
+       "link": 0
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 1700529082,
+       "hash_b": 434513416,
+       "name": "ENEMY_NAME_130",
+       "link": 0
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 2879449284,
+       "hash_b": 3021804626,
+       "name": "ENEMY_NAME_131",
+       "link": 0
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 601150215,
+       "hash_b": 2573288701,
+       "name": "ENEMY_NAME_132",
+       "link": 0
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 3978836089,
+       "hash_b": 882538151,
+       "name": "ENEMY_NAME_133",
+       "link": 39
+      },
+      {
+       "index": 134,
+       "same_hash_different_name": false,
+       "hash_a": 3897402048,
+       "hash_b": 3281642915,
+       "name": "ENEMY_NAME_134",
+       "link": 0
+      },
+      {
+       "index": 135,
+       "same_hash_different_name": false,
+       "hash_a": 649152958,
+       "hash_b": 1851971577,
+       "name": "ENEMY_NAME_135",
+       "link": 0
+      },
+      {
+       "index": 136,
+       "same_hash_different_name": false,
+       "hash_a": 2932175485,
+       "hash_b": 1126074198,
+       "name": "ENEMY_NAME_136",
+       "link": 0
+      },
+      {
+       "index": 137,
+       "same_hash_different_name": false,
+       "hash_a": 1614387459,
+       "hash_b": 4008031500,
+       "name": "ENEMY_NAME_137",
+       "link": 0
+      },
+      {
+       "index": 138,
+       "same_hash_different_name": false,
+       "hash_a": 2752399119,
+       "hash_b": 1986570015,
+       "name": "ENEMY_NAME_138",
+       "link": 0
+      },
+      {
+       "index": 139,
+       "same_hash_different_name": false,
+       "hash_a": 1794288753,
+       "hash_b": 3683882309,
+       "name": "ENEMY_NAME_139",
+       "link": 33
+      },
+      {
+       "index": 140,
+       "same_hash_different_name": false,
+       "hash_a": 3622071560,
+       "hash_b": 511500674,
+       "name": "ENEMY_NAME_140",
+       "link": 0
+      },
+      {
+       "index": 141,
+       "same_hash_different_name": false,
+       "hash_a": 421037686,
+       "hash_b": 3012023256,
+       "name": "ENEMY_NAME_141",
+       "link": 0
+      },
+      {
+       "index": 142,
+       "same_hash_different_name": false,
+       "hash_a": 2439822773,
+       "hash_b": 2667283319,
+       "name": "ENEMY_NAME_142",
+       "link": 48
+      },
+      {
+       "index": 143,
+       "same_hash_different_name": false,
+       "hash_a": 1603294923,
+       "hash_b": 855683373,
+       "name": "ENEMY_NAME_143",
+       "link": 49
+      },
+      {
+       "index": 144,
+       "same_hash_different_name": false,
+       "hash_a": 1526058098,
+       "hash_b": 3288539689,
+       "name": "ENEMY_NAME_144",
+       "link": 0
+      },
+      {
+       "index": 145,
+       "same_hash_different_name": false,
+       "hash_a": 2483627788,
+       "hash_b": 1777864819,
+       "name": "ENEMY_NAME_145",
+       "link": 0
+      },
+      {
+       "index": 146,
+       "same_hash_different_name": false,
+       "hash_a": 477961423,
+       "hash_b": 1149518044,
+       "name": "ENEMY_NAME_146",
+       "link": 0
+      },
+      {
+       "index": 147,
+       "same_hash_different_name": false,
+       "hash_a": 3531732913,
+       "hash_b": 3917443718,
+       "name": "ENEMY_NAME_147",
+       "link": 0
+      },
+      {
+       "index": 148,
+       "same_hash_different_name": false,
+       "hash_a": 381036989,
+       "hash_b": 1911709845,
+       "name": "ENEMY_NAME_148",
+       "link": 42
+      },
+      {
+       "index": 149,
+       "same_hash_different_name": false,
+       "hash_a": 3628778179,
+       "hash_b": 3691598543,
+       "name": "ENEMY_NAME_149",
+       "link": 0
+      },
+      {
+       "index": 150,
+       "same_hash_different_name": false,
+       "hash_a": 1620561368,
+       "hash_b": 2507121242,
+       "name": "ENEMY_NAME_150",
+       "link": 0
+      },
+      {
+       "index": 151,
+       "same_hash_different_name": false,
+       "hash_a": 2926257830,
+       "hash_b": 949260288,
+       "name": "ENEMY_NAME_151",
+       "link": 0
+      },
+      {
+       "index": 152,
+       "same_hash_different_name": false,
+       "hash_a": 639573349,
+       "hash_b": 367575215,
+       "name": "ENEMY_NAME_152",
+       "link": 58
+      },
+      {
+       "index": 153,
+       "same_hash_different_name": false,
+       "hash_a": 3907253787,
+       "hash_b": 3088315125,
+       "name": "ENEMY_NAME_153",
+       "link": 59
+      },
+      {
+       "index": 154,
+       "same_hash_different_name": false,
+       "hash_a": 3985009826,
+       "hash_b": 1326473713,
+       "name": "ENEMY_NAME_154",
+       "link": 0
+      },
+      {
+       "index": 155,
+       "same_hash_different_name": false,
+       "hash_a": 595232732,
+       "hash_b": 3807073195,
+       "name": "ENEMY_NAME_155",
+       "link": 0
+      },
+      {
+       "index": 156,
+       "same_hash_different_name": false,
+       "hash_a": 2869869599,
+       "hash_b": 3482780420,
+       "name": "ENEMY_NAME_156",
+       "link": 0
+      },
+      {
+       "index": 157,
+       "same_hash_different_name": false,
+       "hash_a": 1710380897,
+       "hash_b": 1651257694,
+       "name": "ENEMY_NAME_157",
+       "link": 0
+      },
+      {
+       "index": 158,
+       "same_hash_different_name": false,
+       "hash_a": 2714077549,
+       "hash_b": 4209058637,
+       "name": "ENEMY_NAME_158",
+       "link": 0
+      },
+      {
+       "index": 159,
+       "same_hash_different_name": false,
+       "hash_a": 1866031635,
+       "hash_b": 1461326103,
+       "name": "ENEMY_NAME_159",
+       "link": 283
+      },
+      {
+       "index": 160,
+       "same_hash_different_name": false,
+       "hash_a": 1651649257,
+       "hash_b": 3542835315,
+       "name": "ENEMY_NAME_160",
+       "link": 0
+      },
+      {
+       "index": 161,
+       "same_hash_different_name": false,
+       "hash_a": 2895036823,
+       "hash_b": 2127581737,
+       "name": "ENEMY_NAME_161",
+       "link": 0
+      },
+      {
+       "index": 162,
+       "same_hash_different_name": false,
+       "hash_a": 620427860,
+       "hash_b": 1403781766,
+       "name": "ENEMY_NAME_162",
+       "link": 68
+      },
+      {
+       "index": 163,
+       "same_hash_different_name": false,
+       "hash_a": 3926266154,
+       "hash_b": 4267127004,
+       "name": "ENEMY_NAME_163",
+       "link": 0
+      },
+      {
+       "index": 164,
+       "same_hash_different_name": false,
+       "hash_a": 4016278419,
+       "hash_b": 156541912,
+       "name": "ENEMY_NAME_164",
+       "link": 0
+      },
+      {
+       "index": 165,
+       "same_hash_different_name": false,
+       "hash_a": 564093165,
+       "hash_b": 2762969474,
+       "name": "ENEMY_NAME_165",
+       "link": 272
+      },
+      {
+       "index": 166,
+       "same_hash_different_name": false,
+       "hash_a": 2850773806,
+       "hash_b": 2312356141,
+       "name": "ENEMY_NAME_166",
+       "link": 0
+      },
+      {
+       "index": 167,
+       "same_hash_different_name": false,
+       "hash_a": 1729605712,
+       "hash_b": 606663543,
+       "name": "ENEMY_NAME_167",
+       "link": 274
+      },
+      {
+       "index": 168,
+       "same_hash_different_name": false,
+       "hash_a": 2736811612,
+       "hash_b": 3164987748,
+       "name": "ENEMY_NAME_168",
+       "link": 0
+      },
+      {
+       "index": 169,
+       "same_hash_different_name": false,
+       "hash_a": 1843168546,
+       "hash_b": 291427134,
+       "name": "ENEMY_NAME_169",
+       "link": 276
+      },
+      {
+       "index": 170,
+       "same_hash_different_name": false,
+       "hash_a": 3573647929,
+       "hash_b": 1480074155,
+       "name": "ENEMY_NAME_170",
+       "link": 0
+      },
+      {
+       "index": 171,
+       "same_hash_different_name": false,
+       "hash_a": 469590343,
+       "hash_b": 4123202033,
+       "name": "ENEMY_NAME_171",
+       "link": 0
+      },
+      {
+       "index": 172,
+       "same_hash_different_name": false,
+       "hash_a": 2475252356,
+       "hash_b": 3636412766,
+       "name": "ENEMY_NAME_172",
+       "link": 78
+      },
+      {
+       "index": 173,
+       "same_hash_different_name": false,
+       "hash_a": 1567994362,
+       "hash_b": 1967420164,
+       "name": "ENEMY_NAME_173",
+       "link": 0
+      },
+      {
+       "index": 174,
+       "same_hash_different_name": false,
+       "hash_a": 1477454659,
+       "hash_b": 2185748480,
+       "name": "ENEMY_NAME_174",
+       "link": 265
+      },
+      {
+       "index": 175,
+       "same_hash_different_name": false,
+       "hash_a": 2532098109,
+       "hash_b": 800903770,
+       "name": "ENEMY_NAME_175",
+       "link": 0
+      },
+      {
+       "index": 176,
+       "same_hash_different_name": false,
+       "hash_a": 3668911602,
+       "hash_b": 2588774630,
+       "name": "ENEMY_NAME_179",
+       "link": 0
+      },
+      {
+       "index": 177,
+       "same_hash_different_name": false,
+       "hash_a": 2085905532,
+       "hash_b": 2508067556,
+       "name": "ENEMY_NAME_292",
+       "link": 69
+      },
+      {
+       "index": 178,
+       "same_hash_different_name": false,
+       "hash_a": 311368370,
+       "hash_b": 1910889789,
+       "name": "ENEMY_NAME_181",
+       "link": 0
+      },
+      {
+       "index": 179,
+       "same_hash_different_name": false,
+       "hash_a": 2600149361,
+       "hash_b": 1553567122,
+       "name": "ENEMY_NAME_182",
+       "link": 8
+      },
+      {
+       "index": 180,
+       "same_hash_different_name": false,
+       "hash_a": 1365397686,
+       "hash_b": 107031756,
+       "name": "ENEMY_NAME_184",
+       "link": 256
+      },
+      {
+       "index": 181,
+       "same_hash_different_name": false,
+       "hash_a": 2677980104,
+       "hash_b": 2879004310,
+       "name": "ENEMY_NAME_185",
+       "link": 0
+      },
+      {
+       "index": 182,
+       "same_hash_different_name": false,
+       "hash_a": 401244171,
+       "hash_b": 2263240249,
+       "name": "ENEMY_NAME_186",
+       "link": 258
+      },
+      {
+       "index": 183,
+       "same_hash_different_name": false,
+       "hash_a": 3642125173,
+       "hash_b": 723352675,
+       "name": "ENEMY_NAME_187",
+       "link": 0
+      },
+      {
+       "index": 184,
+       "same_hash_different_name": false,
+       "hash_a": 488748409,
+       "hash_b": 3012587120,
+       "name": "ENEMY_NAME_188",
+       "link": 260
+      },
+      {
+       "index": 185,
+       "same_hash_different_name": false,
+       "hash_a": 3554500103,
+       "hash_b": 510352426,
+       "name": "ENEMY_NAME_189",
+       "link": 1
+      },
+      {
+       "index": 186,
+       "same_hash_different_name": false,
+       "hash_a": 1795182876,
+       "hash_b": 1460513983,
+       "name": "ENEMY_NAME_190",
+       "link": 0
+      },
+      {
+       "index": 187,
+       "same_hash_different_name": false,
+       "hash_a": 2784803426,
+       "hash_b": 4210466533,
+       "name": "ENEMY_NAME_191",
+       "link": 0
+      },
+      {
+       "index": 188,
+       "same_hash_different_name": false,
+       "hash_a": 763920801,
+       "hash_b": 3616198218,
+       "name": "ENEMY_NAME_192",
+       "link": 98
+      },
+      {
+       "index": 189,
+       "same_hash_different_name": false,
+       "hash_a": 3816057567,
+       "hash_b": 2054290448,
+       "name": "ENEMY_NAME_193",
+       "link": 0
+      },
+      {
+       "index": 190,
+       "same_hash_different_name": false,
+       "hash_a": 3859935334,
+       "hash_b": 2373086996,
+       "name": "ENEMY_NAME_194",
+       "link": 0
+      },
+      {
+       "index": 191,
+       "same_hash_different_name": false,
+       "hash_a": 686627608,
+       "hash_b": 545873230,
+       "name": "ENEMY_NAME_195",
+       "link": 249
+      },
+      {
+       "index": 192,
+       "same_hash_different_name": false,
+       "hash_a": 2694389979,
+       "hash_b": 234163681,
+       "name": "ENEMY_NAME_196",
+       "link": 0
+      },
+      {
+       "index": 193,
+       "same_hash_different_name": false,
+       "hash_a": 1852165029,
+       "hash_b": 2685288379,
+       "name": "ENEMY_NAME_197",
+       "link": 250
+      },
+      {
+       "index": 194,
+       "same_hash_different_name": false,
+       "hash_a": 2857506217,
+       "hash_b": 948121000,
+       "name": "ENEMY_NAME_198",
+       "link": 92
+      },
+      {
+       "index": 195,
+       "same_hash_different_name": false,
+       "hash_a": 1689190103,
+       "hash_b": 2507677682,
+       "name": "ENEMY_NAME_199",
+       "link": 0
+      },
+      {
+       "index": 196,
+       "same_hash_different_name": false,
+       "hash_a": 912589142,
+       "hash_b": 492189839,
+       "name": "ENEMY_NAME_200",
+       "link": 0
+      },
+      {
+       "index": 197,
+       "same_hash_different_name": false,
+       "hash_a": 4170836520,
+       "hash_b": 2964130517,
+       "name": "ENEMY_NAME_201",
+       "link": 0
+      },
+      {
+       "index": 198,
+       "same_hash_different_name": false,
+       "hash_a": 1894633963,
+       "hash_b": 2647743098,
+       "name": "ENEMY_NAME_202",
+       "link": 0
+      },
+      {
+       "index": 199,
+       "same_hash_different_name": false,
+       "hash_a": 3188800149,
+       "hash_b": 808085536,
+       "name": "ENEMY_NAME_203",
+       "link": 0
+      },
+      {
+       "index": 200,
+       "same_hash_different_name": false,
+       "hash_a": 3144982572,
+       "hash_b": 3341417252,
+       "name": "ENEMY_NAME_204",
+       "link": 0
+      },
+      {
+       "index": 201,
+       "same_hash_different_name": false,
+       "hash_a": 1971866450,
+       "hash_b": 1792199038,
+       "name": "ENEMY_NAME_205",
+       "link": 0
+      },
+      {
+       "index": 202,
+       "same_hash_different_name": false,
+       "hash_a": 4261179537,
+       "hash_b": 1202624977,
+       "name": "ENEMY_NAME_206",
+       "link": 0
+      },
+      {
+       "index": 203,
+       "same_hash_different_name": false,
+       "hash_a": 855677935,
+       "hash_b": 3931483019,
+       "name": "ENEMY_NAME_207",
+       "link": 0
+      },
+      {
+       "index": 204,
+       "same_hash_different_name": false,
+       "hash_a": 4147594723,
+       "hash_b": 1926805912,
+       "name": "ENEMY_NAME_208",
+       "link": 0
+      },
+      {
+       "index": 205,
+       "same_hash_different_name": false,
+       "hash_a": 969649821,
+       "hash_b": 3743648706,
+       "name": "ENEMY_NAME_209",
+       "link": 0
+      },
+      {
+       "index": 206,
+       "same_hash_different_name": false,
+       "hash_a": 2165744006,
+       "hash_b": 2521135959,
+       "name": "ENEMY_NAME_210",
+       "link": 0
+      },
+      {
+       "index": 207,
+       "same_hash_different_name": false,
+       "hash_a": 1340754680,
+       "hash_b": 1002326285,
+       "name": "ENEMY_NAME_211",
+       "link": 0
+      },
+      {
+       "index": 208,
+       "same_hash_different_name": false,
+       "hash_a": 3349049659,
+       "hash_b": 381819298,
+       "name": "ENEMY_NAME_212",
+       "link": 0
+      },
+      {
+       "index": 209,
+       "same_hash_different_name": false,
+       "hash_a": 157456965,
+       "hash_b": 3141086200,
+       "name": "ENEMY_NAME_213",
+       "link": 0
+      },
+      {
+       "index": 210,
+       "same_hash_different_name": false,
+       "hash_a": 201785596,
+       "hash_b": 1278916860,
+       "name": "ENEMY_NAME_214",
+       "link": 0
+      },
+      {
+       "index": 211,
+       "same_hash_different_name": false,
+       "hash_a": 3271289730,
+       "hash_b": 3787557542,
+       "name": "ENEMY_NAME_215",
+       "link": 0
+      },
+      {
+       "index": 212,
+       "same_hash_different_name": false,
+       "hash_a": 1250938945,
+       "hash_b": 3434994185,
+       "name": "ENEMY_NAME_216",
+       "link": 0
+      },
+      {
+       "index": 213,
+       "same_hash_different_name": false,
+       "hash_a": 2222144319,
+       "hash_b": 1632036947,
+       "name": "ENEMY_NAME_217",
+       "link": 0
+      },
+      {
+       "index": 214,
+       "same_hash_different_name": false,
+       "hash_a": 2394426957,
+       "hash_b": 1412483098,
+       "name": "ENEMY_NAME_219",
+       "link": 0
+      },
+      {
+       "index": 215,
+       "same_hash_different_name": false,
+       "hash_a": 2213758647,
+       "hash_b": 3489773950,
+       "name": "ENEMY_NAME_220",
+       "link": 0
+      },
+      {
+       "index": 216,
+       "same_hash_different_name": false,
+       "hash_a": 1292873161,
+       "hash_b": 2113571620,
+       "name": "ENEMY_NAME_221",
+       "link": 0
+      },
+      {
+       "index": 217,
+       "same_hash_different_name": false,
+       "hash_a": 3313210890,
+       "hash_b": 1351015307,
+       "name": "ENEMY_NAME_222",
+       "link": 0
+      },
+      {
+       "index": 218,
+       "same_hash_different_name": false,
+       "hash_a": 193428852,
+       "hash_b": 4252887505,
+       "name": "ENEMY_NAME_223",
+       "link": 0
+      },
+      {
+       "index": 219,
+       "same_hash_different_name": false,
+       "hash_a": 249751501,
+       "hash_b": 176061141,
+       "name": "ENEMY_NAME_224",
+       "link": 0
+      },
+      {
+       "index": 220,
+       "same_hash_different_name": false,
+       "hash_a": 3223194803,
+       "hash_b": 2810529935,
+       "name": "ENEMY_NAME_225",
+       "link": 0
+      },
+      {
+       "index": 221,
+       "same_hash_different_name": false,
+       "hash_a": 1214920560,
+       "hash_b": 2331580448,
+       "name": "ENEMY_NAME_226",
+       "link": 0
+      },
+      {
+       "index": 222,
+       "same_hash_different_name": false,
+       "hash_a": 2258033678,
+       "hash_b": 654453370,
+       "name": "ENEMY_NAME_227",
+       "link": 0
+      },
+      {
+       "index": 223,
+       "same_hash_different_name": false,
+       "hash_a": 1117848066,
+       "hash_b": 3213834345,
+       "name": "ENEMY_NAME_228",
+       "link": 0
+      },
+      {
+       "index": 224,
+       "same_hash_different_name": false,
+       "hash_a": 2354964860,
+       "hash_b": 309594675,
+       "name": "ENEMY_NAME_229",
+       "link": 0
+      },
+      {
+       "index": 225,
+       "same_hash_different_name": false,
+       "hash_a": 880862823,
+       "hash_b": 1527970470,
+       "name": "ENEMY_NAME_230",
+       "link": 0
+      },
+      {
+       "index": 226,
+       "same_hash_different_name": false,
+       "hash_a": 4202433817,
+       "hash_b": 4142516476,
+       "name": "ENEMY_NAME_231",
+       "link": 0
+      },
+      {
+       "index": 227,
+       "same_hash_different_name": false,
+       "hash_a": 1913140954,
+       "hash_b": 3684014163,
+       "name": "ENEMY_NAME_232",
+       "link": 0
+      },
+      {
+       "index": 228,
+       "same_hash_different_name": false,
+       "hash_a": 2003676259,
+       "hash_b": 748030807,
+       "name": "ENEMY_NAME_235",
+       "link": 0
+      },
+      {
+       "index": 229,
+       "same_hash_different_name": false,
+       "hash_a": 837123294,
+       "hash_b": 2886822306,
+       "name": "ENEMY_NAME_237",
+       "link": 0
+      },
+      {
+       "index": 230,
+       "same_hash_different_name": false,
+       "hash_a": 992889260,
+       "hash_b": 2573683179,
+       "name": "ENEMY_NAME_239",
+       "link": 0
+      },
+      {
+       "index": 231,
+       "same_hash_different_name": false,
+       "hash_a": 2251851989,
+       "hash_b": 1552432428,
+       "name": "ENEMY_NAME_240",
+       "link": 0
+      },
+      {
+       "index": 232,
+       "same_hash_different_name": false,
+       "hash_a": 1220830123,
+       "hash_b": 4050849654,
+       "name": "ENEMY_NAME_241",
+       "link": 0
+      },
+      {
+       "index": 233,
+       "same_hash_different_name": false,
+       "hash_a": 3232782440,
+       "hash_b": 3691995097,
+       "name": "ENEMY_NAME_242",
+       "link": 0
+      },
+      {
+       "index": 234,
+       "same_hash_different_name": false,
+       "hash_a": 187247023,
+       "hash_b": 2264399495,
+       "name": "ENEMY_NAME_244",
+       "link": 0
+      },
+      {
+       "index": 235,
+       "same_hash_different_name": false,
+       "hash_a": 3319120593,
+       "hash_b": 722259165,
+       "name": "ENEMY_NAME_245",
+       "link": 0
+      },
+      {
+       "index": 236,
+       "same_hash_different_name": false,
+       "hash_a": 1302460690,
+       "hash_b": 108043378,
+       "name": "ENEMY_NAME_246",
+       "link": 0
+      },
+      {
+       "index": 237,
+       "same_hash_different_name": false,
+       "hash_a": 2308319006,
+       "hash_b": 2667417185,
+       "name": "ENEMY_NAME_249",
+       "link": 0
+      },
+      {
+       "index": 238,
+       "same_hash_different_name": false,
+       "hash_a": 827009029,
+       "hash_b": 3617292020,
+       "name": "ENEMY_NAME_250",
+       "link": 0
+      },
+      {
+       "index": 239,
+       "same_hash_different_name": false,
+       "hash_a": 4290233211,
+       "hash_b": 2053131438,
+       "name": "ENEMY_NAME_251",
+       "link": 0
+      },
+      {
+       "index": 240,
+       "same_hash_different_name": false,
+       "hash_a": 2009331896,
+       "hash_b": 1461459969,
+       "name": "ENEMY_NAME_252",
+       "link": 0
+      },
+      {
+       "index": 241,
+       "same_hash_different_name": false,
+       "hash_a": 3107918790,
+       "hash_b": 4209454683,
+       "name": "ENEMY_NAME_253",
+       "link": 0
+      },
+      {
+       "index": 242,
+       "same_hash_different_name": false,
+       "hash_a": 3160050047,
+       "hash_b": 233094495,
+       "name": "ENEMY_NAME_254",
+       "link": 0
+      },
+      {
+       "index": 243,
+       "same_hash_different_name": false,
+       "hash_a": 1923506689,
+       "hash_b": 2686422789,
+       "name": "ENEMY_NAME_255",
+       "link": 0
+      },
+      {
+       "index": 244,
+       "same_hash_different_name": false,
+       "hash_a": 875475644,
+       "hash_b": 546893296,
+       "name": "ENEMY_NAME_257",
+       "link": 0
+      },
+      {
+       "index": 245,
+       "same_hash_different_name": false,
+       "hash_a": 4028198064,
+       "hash_b": 3088449507,
+       "name": "ENEMY_NAME_258",
+       "link": 0
+      },
+      {
+       "index": 246,
+       "same_hash_different_name": false,
+       "hash_a": 1055229902,
+       "hash_b": 367971769,
+       "name": "ENEMY_NAME_259",
+       "link": 0
+      },
+      {
+       "index": 247,
+       "same_hash_different_name": false,
+       "hash_a": 867094324,
+       "hash_b": 2447359197,
+       "name": "ENEMY_NAME_260",
+       "link": 187
+      },
+      {
+       "index": 248,
+       "same_hash_different_name": false,
+       "hash_a": 4250018890,
+       "hash_b": 1009028743,
+       "name": "ENEMY_NAME_261",
+       "link": 186
+      },
+      {
+       "index": 249,
+       "same_hash_different_name": false,
+       "hash_a": 3200216654,
+       "hash_b": 1268809590,
+       "name": "ENEMY_NAME_264",
+       "link": 0
+      },
+      {
+       "index": 250,
+       "same_hash_different_name": false,
+       "hash_a": 4164402931,
+       "hash_b": 3408338307,
+       "name": "ENEMY_NAME_266",
+       "link": 0
+      },
+      {
+       "index": 251,
+       "same_hash_different_name": false,
+       "hash_a": 919295373,
+       "hash_b": 1725706201,
+       "name": "ENEMY_NAME_267",
+       "link": 192
+      },
+      {
+       "index": 252,
+       "same_hash_different_name": false,
+       "hash_a": 1006657791,
+       "hash_b": 1403654032,
+       "name": "ENEMY_NAME_269",
+       "link": 194
+      },
+      {
+       "index": 253,
+       "same_hash_different_name": false,
+       "hash_a": 1243710618,
+       "hash_b": 3073887583,
+       "name": "ENEMY_NAME_271",
+       "link": 27
+      },
+      {
+       "index": 254,
+       "same_hash_different_name": false,
+       "hash_a": 3260399449,
+       "hash_b": 2588646896,
+       "name": "ENEMY_NAME_272",
+       "link": 89
+      },
+      {
+       "index": 255,
+       "same_hash_different_name": false,
+       "hash_a": 164417182,
+       "hash_b": 3232971950,
+       "name": "ENEMY_NAME_274",
+       "link": 181
+      },
+      {
+       "index": 256,
+       "same_hash_different_name": false,
+       "hash_a": 3341821408,
+       "hash_b": 1833438964,
+       "name": "ENEMY_NAME_275",
+       "link": 0
+      },
+      {
+       "index": 257,
+       "same_hash_different_name": false,
+       "hash_a": 1329864227,
+       "hash_b": 1077173851,
+       "name": "ENEMY_NAME_276",
+       "link": 183
+      },
+      {
+       "index": 258,
+       "same_hash_different_name": false,
+       "hash_a": 2176382301,
+       "hash_b": 3989793793,
+       "name": "ENEMY_NAME_277",
+       "link": 0
+      },
+      {
+       "index": 259,
+       "same_hash_different_name": false,
+       "hash_a": 1167010641,
+       "hash_b": 1967291922,
+       "name": "ENEMY_NAME_278",
+       "link": 185
+      },
+      {
+       "index": 260,
+       "same_hash_different_name": false,
+       "hash_a": 2339618863,
+       "hash_b": 3636022344,
+       "name": "ENEMY_NAME_279",
+       "link": 2
+      },
+      {
+       "index": 261,
+       "same_hash_different_name": false,
+       "hash_a": 2377061393,
+       "hash_b": 2666148809,
+       "name": "ENEMY_NAME_280",
+       "link": 171
+      },
+      {
+       "index": 262,
+       "same_hash_different_name": false,
+       "hash_a": 1129578351,
+       "hash_b": 856752531,
+       "name": "ENEMY_NAME_281",
+       "link": 170
+      },
+      {
+       "index": 263,
+       "same_hash_different_name": false,
+       "hash_a": 3408381100,
+       "hash_b": 510480700,
+       "name": "ENEMY_NAME_282",
+       "link": 79
+      },
+      {
+       "index": 264,
+       "same_hash_different_name": false,
+       "hash_a": 12498283,
+       "hash_b": 1150677090,
+       "name": "ENEMY_NAME_284",
+       "link": 175
+      },
+      {
+       "index": 265,
+       "same_hash_different_name": false,
+       "hash_a": 3460455957,
+       "hash_b": 3916350008,
+       "name": "ENEMY_NAME_285",
+       "link": 0
+      },
+      {
+       "index": 266,
+       "same_hash_different_name": false,
+       "hash_a": 1177970134,
+       "hash_b": 3289551511,
+       "name": "ENEMY_NAME_286",
+       "link": 0
+      },
+      {
+       "index": 267,
+       "same_hash_different_name": false,
+       "hash_a": 2294976168,
+       "hash_b": 1776918733,
+       "name": "ENEMY_NAME_287",
+       "link": 0
+      },
+      {
+       "index": 268,
+       "same_hash_different_name": false,
+       "hash_a": 1291669668,
+       "hash_b": 4049908446,
+       "name": "ENEMY_NAME_288",
+       "link": 176
+      },
+      {
+       "index": 269,
+       "same_hash_different_name": false,
+       "hash_a": 2181151706,
+       "hash_b": 1553956996,
+       "name": "ENEMY_NAME_289",
+       "link": 72
+      },
+      {
+       "index": 270,
+       "same_hash_different_name": false,
+       "hash_a": 987542721,
+       "hash_b": 368668689,
+       "name": "ENEMY_NAME_290",
+       "link": 161
+      },
+      {
+       "index": 271,
+       "same_hash_different_name": false,
+       "hash_a": 4095762367,
+       "hash_b": 3087155787,
+       "name": "ENEMY_NAME_291",
+       "link": 160
+      },
+      {
+       "index": 272,
+       "same_hash_different_name": false,
+       "hash_a": 3083670971,
+       "hash_b": 3481711546,
+       "name": "ENEMY_NAME_294",
+       "link": 0
+      },
+      {
+       "index": 273,
+       "same_hash_different_name": false,
+       "hash_a": 2033319621,
+       "hash_b": 1652392416,
+       "name": "ENEMY_NAME_295",
+       "link": 164
+      },
+      {
+       "index": 274,
+       "same_hash_different_name": false,
+       "hash_a": 4047881478,
+       "hash_b": 1325519183,
+       "name": "ENEMY_NAME_296",
+       "link": 0
+      },
+      {
+       "index": 275,
+       "same_hash_different_name": false,
+       "hash_a": 1069100664,
+       "hash_b": 3808092949,
+       "name": "ENEMY_NAME_297",
+       "link": 166
+      },
+      {
+       "index": 276,
+       "same_hash_different_name": false,
+       "hash_a": 4220448884,
+       "hash_b": 2054680838,
+       "name": "ENEMY_NAME_298",
+       "link": 63
+      },
+      {
+       "index": 277,
+       "same_hash_different_name": false,
+       "hash_a": 896670474,
+       "hash_b": 3616326492,
+       "name": "ENEMY_NAME_299",
+       "link": 62
+      },
+      {
+       "index": 278,
+       "same_hash_different_name": false,
+       "hash_a": 2952896546,
+       "hash_b": 2513793322,
+       "name": "ENEMY_NAME_300",
+       "link": 0
+      },
+      {
+       "index": 279,
+       "same_hash_different_name": false,
+       "hash_a": 2130529116,
+       "hash_b": 942556016,
+       "name": "ENEMY_NAME_301",
+       "link": 57
+      },
+      {
+       "index": 280,
+       "same_hash_different_name": false,
+       "hash_a": 4136202399,
+       "hash_b": 357700575,
+       "name": "ENEMY_NAME_302",
+       "link": 54
+      },
+      {
+       "index": 281,
+       "same_hash_different_name": false,
+       "hash_a": 947231713,
+       "hash_b": 3098091909,
+       "name": "ENEMY_NAME_303",
+       "link": 55
+      },
+      {
+       "index": 282,
+       "same_hash_different_name": false,
+       "hash_a": 1024459096,
+       "hash_b": 1336586881,
+       "name": "ENEMY_NAME_304",
+       "link": 52
+      },
+      {
+       "index": 283,
+       "same_hash_different_name": false,
+       "hash_a": 4092389926,
+       "hash_b": 3796992219,
+       "name": "ENEMY_NAME_305",
+       "link": 53
+      },
+      {
+       "index": 284,
+       "same_hash_different_name": false,
+       "hash_a": 2073612773,
+       "hash_b": 3475886196,
+       "name": "ENEMY_NAME_306",
+       "link": 0
+      },
+      {
+       "index": 285,
+       "same_hash_different_name": false,
+       "hash_a": 3043244699,
+       "hash_b": 1658249774,
+       "name": "ENEMY_NAME_307",
+       "link": 51
+      },
+      {
+       "index": 286,
+       "same_hash_different_name": false,
+       "hash_a": 1901323415,
+       "hash_b": 4200329277,
+       "name": "ENEMY_NAME_308",
+       "link": 154
+      },
+      {
+       "index": 287,
+       "same_hash_different_name": false,
+       "hash_a": 3215921129,
+       "hash_b": 1470153319,
+       "name": "ENEMY_NAME_309",
+       "link": 155
+      },
+      {
+       "index": 288,
+       "same_hash_different_name": false,
+       "hash_a": 124911858,
+       "hash_b": 516305650,
+       "name": "ENEMY_NAME_310",
+       "link": 46
+      },
+      {
+       "index": 289,
+       "same_hash_different_name": false,
+       "hash_a": 3381586828,
+       "hash_b": 3007119528,
+       "name": "ENEMY_NAME_311",
+       "link": 0
+      },
+      {
+       "index": 290,
+       "same_hash_different_name": false,
+       "hash_a": 1106956367,
+       "hash_b": 2655080455,
+       "name": "ENEMY_NAME_312",
+       "link": 44
+      },
+      {
+       "index": 291,
+       "same_hash_different_name": false,
+       "hash_a": 2399550257,
+       "hash_b": 867852893,
+       "name": "ENEMY_NAME_313",
+       "link": 45
+      }
+     ],
+     "messages": [
+      "Goblin",
+      "Goblin Fighter",
+      "Shield Goblin",
+      "Sling Goblin",
+      "Goblin Leader",
+      "Hobgoblin",
+      "Hobgoblin Fighter",
+      "Sling Hobgoblin",
+      "Hobgoblin Leader",
+      "Gigant Machina",
+      "Mogok",
+      "General Orc",
+      "Captain Orc",
+      "Orc Battler",
+      "Orc Soldier",
+      "Slime",
+      "Deep Slime",
+      "Blob",
+      "Glutton Ooze",
+      "Ooze",
+      "Mist Wyrm",
+      "Mist Drake",
+      "Behemoth",
+      "Angules",
+      "Lindwurm",
+      "Wyrm",
+      "Drake",
+      "Damned Wolf",
+      "Alchemized Wolf",
+      "Shadow Wolf",
+      "Grimwarg",
+      "Direwolf",
+      "Wolf",
+      "Alchemized Skeleton",
+      "Ghost Mail",
+      "Death Knight",
+      "Skeleton Sorcerer",
+      "Skeleton Mage",
+      "Skeleton Warrior",
+      "Skeleton Knight",
+      "Skeleton",
+      "Blue Newt",
+      "Rock Saurian",
+      "Giant Sulfur Saurian",
+      "Sulfur Saurian",
+      "Giant Saurian",
+      "Saurian",
+      "Frost Corpse Torturer",
+      "Frost Corpse Punisher",
+      "Sludgeman",
+      "Mudman",
+      "Warrior Undead",
+      "Sword Undead",
+      "Stout Undead",
+      "Undead",
+      "Shadow Harpy",
+      "Alchemized Harpy",
+      "Snow Harpy",
+      "Harpy",
+      "Mist Alchemist",
+      "Mist Warrior",
+      "Mist Sorcerer",
+      "Mist Priest",
+      "Mist Hunter",
+      "Mist Fighter",
+      "Mergan Seeker",
+      "Banded Fighter",
+      "Rogue Fighter",
+      "Leech",
+      "Worm",
+      "Cyclops",
+      "Mole Troll",
+      "Troll",
+      "Ent",
+      "Grand Ent",
+      "Colossus",
+      "Armored Cyclops",
+      "Shadow Chimera",
+      "White Chimera",
+      "Chimera",
+      "Geo Golem",
+      "Damned Golem",
+      "Goliath",
+      "Golem",
+      "Griffin",
+      "Cockatrice",
+      "Nightmare",
+      "Alchemized Griffin",
+      "Black Griffin",
+      "Sphinx",
+      "Alchemy Eye",
+      "Emerald Eye",
+      "Lapis Eye",
+      "Ruby Eye",
+      "Crystal Eye",
+      "Brute Ape",
+      "Ghoul",
+      "Dread Ape",
+      "Ogre",
+      "Empress Ghost",
+      "Witch",
+      "Wight",
+      "Golgorran",
+      "Elder Dragon",
+      "The White Dragon",
+      "Diamantes",
+      "Zuhl",
+      "Spider",
+      "Pig",
+      "Boar",
+      "Giant Rat",
+      "Ox",
+      "Doe",
+      "Buck",
+      "Rabbit",
+      "Skull Lord",
+      "Alchemized Goblin Fighter",
+      "Iris",
+      "Leo",
+      "Pawn Fighter",
+      "Pawn Seeker",
+      "Pawn Hunter",
+      "Pawn Healer",
+      "Pawn Defender",
+      "Pawn Mage",
+      "Pawn Warrior",
+      "Pawn Element Archer",
+      "Pawn Alchemist",
+      "Forest Goblin",
+      "Forest Goblin Fighter",
+      "Sling Forest Goblin",
+      "Redcap",
+      "Redcap Fighter",
+      "Sling Redcap",
+      "Alchemized Goblin",
+      "Mergan Alchemist",
+      "Rogue Seeker",
+      "Rogue Hunter",
+      "Rogue Healer",
+      "Rogue Defender",
+      "Rogue Mage",
+      "Rogue Warrior",
+      "Banded Seeker",
+      "Banded Hunter",
+      "Banded Healer",
+      "Banded Defender",
+      "Banded Mage",
+      "Banded Warrior",
+      "Mergan Hunter",
+      "Mergan Healer",
+      "Mergan Defender",
+      "Mergan Mage",
+      "Mergan Warrior",
+      "Mergan Element Archer",
+      "Living Armor",
+      "Orc Aimer",
+      "Orc Banger",
+      "Orc Bringer",
+      "Orc Trooper",
+      "Killer Bee",
+      "Shadow Goblin Leader",
+      "Goblin Bomber",
+      "Goblin King",
+      "Shadow Sling Goblin",
+      "Shadow Goblin Fighter",
+      "Shadow Goblin",
+      "Damned Goblin Fighter",
+      "Damned Sling Goblin",
+      "Damned Goblin",
+      "Alchemized Sling Goblin",
+      "Silver Roar",
+      "Rock Saurian Spinel",
+      "Piglet",
+      "Giant Unspeakable Meat",
+      "Unspeakable Meat",
+      "Mergan Fighter",
+      "???",
+      "Pixie",
+      "Pixie Jabber",
+      "Infected Hobgoblin",
+      "Warg",
+      "Infected Direwolf",
+      "Green Guardian",
+      "Bolt Grimwarg",
+      "Severely Infected Warg",
+      "Skeleton Brute",
+      "Flame Skeleton",
+      "Frost Skeleton",
+      "Bolt Skeleton",
+      "Lux Skeleton",
+      "Dark Skeleton",
+      "Flame Skeleton Brute",
+      "Frost Skeleton Brute",
+      "Bolt Skeleton Brute",
+      "Lux Skeleton Brute",
+      "Dark Skeleton Brute",
+      "Large Newt",
+      "Foot-Biter",
+      "Eliminator",
+      "Flame Corpse Punisher",
+      "Bolt Corpse Punisher",
+      "Lux Corpse Punisher",
+      "Dark Corpse Punisher",
+      "Flame Corpse Torturer",
+      "Bolt Corpse Torturer",
+      "Lux Corpse Torturer",
+      "Dark Corpse Torturer",
+      "Gargoyle",
+      "Siren",
+      "Stymphalídes",
+      "Strix",
+      "Infected Snow Harpy",
+      "Severely Infected Stymphalídes",
+      "ヨロイムシ",
+      "Aqua Jelly",
+      "Pyro Slime",
+      "Freezing Slime",
+      "Electric Slime",
+      "Photon Slime",
+      "Dim Slime",
+      "Finde Fighter",
+      "Finde Seeker",
+      "Finde Hunter",
+      "Finde Priest",
+      "Finde Defender",
+      "Finde Warrior",
+      "Finde Sorcerer",
+      "Finde Element Archer",
+      "Moth",
+      "Mandragora",
+      "Gorecyclops",
+      "Infected Gorecyclops",
+      "Severely Infected Gorecyclops",
+      "Manticore",
+      "Gorechimera",
+      "Severely Infected Griffin",
+      "Infected Griffin",
+      "Maneater",
+      "Spineback",
+      "Medusa",
+      "Ghost",
+      "Cursed Dragon",
+      "Infected Behemoth",
+      "Severely Infected Behemoth",
+      "Infected Orc Soldier",
+      "Tarasque",
+      "Frost Machina",
+      "Grigori",
+      "Severely Infected Demon",
+      "Chicken",
+      "Goat",
+      "Frog",
+      "Wild Boar",
+      "Altered Zuhl",
+      "Scourge",
+      "Black Knight",
+      "Phantasmic Great Dragon",
+      "Spirit Dragon Willmia",
+      "Saurian Sage",
+      "Infected Hobgoblin Fighter",
+      "Infected Sling Hobgoblin",
+      "Phindymian Ent",
+      "White Griffin",
+      "Bifrest",
+      "Infected Orc Aimer",
+      "Infected Orc Banger",
+      "Wisened Tarasque",
+      "Bearded Grigori",
+      "Pixie Biff",
+      "Pixie Din",
+      "Pixie Pow",
+      "Severely Infected Pixie",
+      "High Pixie Biff",
+      "High Pixie Zolda",
+      "High Pixie Pow",
+      "Pixie King",
+      "Goblin Orc",
+      "Acid Blob",
+      "Oil Jelly",
+      "Scarlet Fighter",
+      "Scarlet Seeker",
+      "Scarlet Hunter",
+      "Scarlet Healer",
+      "Scarlet Defender",
+      "Scarlet Mage",
+      "Scarlet Warrior",
+      "Giant Saurian Sage",
+      "Little Spine",
+      "祈りの竜晶",
+      "うめきの竜晶",
+      "Eliminator Slay",
+      "Black Knight Phantom"
+     ]
+    }
+   }
+  }
+ }
+}

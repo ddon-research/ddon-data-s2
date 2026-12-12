@@ -1,0 +1,640 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e2d4b1c420721f04aecf8e75ec8cca209efdc23240380dca7506d7816ef2a540"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 159754902,
+       "hash_b": 3835898321,
+       "name": "START",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3488184782,
+       "hash_b": 868921073,
+       "name": "BACK",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1128617857,
+       "hash_b": 247730676,
+       "name": "R1",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 667044082,
+       "hash_b": 1402957164,
+       "name": "L1",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3624581218,
+       "hash_b": 3526067399,
+       "name": "R2",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3163399953,
+       "hash_b": 2406545503,
+       "name": "L2",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3393781168,
+       "hash_b": 3302329166,
+       "name": "L3",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2932859587,
+       "hash_b": 2576283606,
+       "name": "R3",
+       "link": -1
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1178898748,
+       "hash_b": 1735853764,
+       "name": "RU",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 823163017,
+       "hash_b": 1302548803,
+       "name": "RD",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 836280579,
+       "hash_b": 2098971400,
+       "name": "RL",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3715043866,
+       "hash_b": 1316772338,
+       "name": "RR",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4005692371,
+       "hash_b": 855526377,
+       "name": "KEY",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 882317140,
+       "hash_b": 2276666179,
+       "name": "K_ARROW",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3800779576,
+       "hash_b": 4166232598,
+       "name": "K_UPDOWN",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1592235770,
+       "hash_b": 742988124,
+       "name": "K_SIDE",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3635773352,
+       "hash_b": 1100632264,
+       "name": "K_UP",
+       "link": 43
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 667065437,
+       "hash_b": 2438113270,
+       "name": "K_DOWN",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3021787985,
+       "hash_b": 1668618053,
+       "name": "K_LEFT",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2236797051,
+       "hash_b": 1517132100,
+       "name": "K_RIGHT",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 428430265,
+       "hash_b": 2930638988,
+       "name": "L_STICK",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2202131910,
+       "hash_b": 2890764463,
+       "name": "R_STICK",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3934273520,
+       "hash_b": 2248629426,
+       "name": "keyname_key_jpn",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3739164477,
+       "hash_b": 4014251930,
+       "name": "keyname_Blank",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 4264532771,
+       "hash_b": 2972262765,
+       "name": "keyname_Esc",
+       "link": 23
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3948804848,
+       "hash_b": 3046817294,
+       "name": "keyname_F1",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3954625867,
+       "hash_b": 3463383894,
+       "name": "keyname_F2",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1564418589,
+       "hash_b": 3879495582,
+       "name": "keyname_F3",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3932201533,
+       "hash_b": 964977126,
+       "name": "keyname_F4",
+       "link": 14
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1558793579,
+       "hash_b": 282529070,
+       "name": "keyname_F5",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1543666384,
+       "hash_b": 1797437558,
+       "name": "keyname_F6",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3935016326,
+       "hash_b": 1114756286,
+       "name": "keyname_F7",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3922492625,
+       "hash_b": 220443335,
+       "name": "keyname_F8",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1598395271,
+       "hash_b": 611376655,
+       "name": "keyname_F9",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 638681460,
+       "hash_b": 3510640018,
+       "name": "keyname_F10",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3400793485,
+       "hash_b": 2794556351,
+       "name": "keyname_F11",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 606371527,
+       "hash_b": 1055076808,
+       "name": "keyname_F12",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1484492997,
+       "hash_b": 3619865613,
+       "name": "keyname_Tab",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2042295929,
+       "hash_b": 3026946348,
+       "name": "keyname_Shift",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2608997887,
+       "hash_b": 441588636,
+       "name": "keyname_Ctrl",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 1173635105,
+       "hash_b": 452647554,
+       "name": "keyname_Alt",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3215664699,
+       "hash_b": 2745567154,
+       "name": "keyname_Space",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1672310662,
+       "hash_b": 98572681,
+       "name": "keyname_Backspace",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 3841460175,
+       "hash_b": 3401540846,
+       "name": "keyname_Enter",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2658012282,
+       "hash_b": 782592751,
+       "name": "keyname_Insert",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 197306042,
+       "hash_b": 4014357701,
+       "name": "keyname_Delete",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2676541483,
+       "hash_b": 2423474112,
+       "name": "keyname_Home",
+       "link": 5
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 412372407,
+       "hash_b": 1684985772,
+       "name": "keyname_End",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 610321190,
+       "hash_b": 3917731577,
+       "name": "keyname_PageUp",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1457853201,
+       "hash_b": 2397196816,
+       "name": "keyname_PageDown",
+       "link": 46
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 2391750109,
+       "hash_b": 753602891,
+       "name": "keyname_arrowUP",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3698646419,
+       "hash_b": 3103459555,
+       "name": "keyname_arrowDOWN",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 814555469,
+       "hash_b": 1352135164,
+       "name": "keyname_arrowLEFT",
+       "link": 16
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 723970620,
+       "hash_b": 1427833136,
+       "name": "keyname_arrowRIGHT",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3557432309,
+       "hash_b": 581941103,
+       "name": "keyname_Num0",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 2124149478,
+       "hash_b": 766889586,
+       "name": "keyname_Num1",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1515769746,
+       "hash_b": 1016808789,
+       "name": "keyname_Num2",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 4039714433,
+       "hash_b": 864107592,
+       "name": "keyname_Num3",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 333362554,
+       "hash_b": 516313883,
+       "name": "keyname_Num4",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3108985961,
+       "hash_b": 299641350,
+       "name": "keyname_Num5",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 2643222813,
+       "hash_b": 15900961,
+       "name": "keyname_Num6",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 924682254,
+       "hash_b": 266917948,
+       "name": "keyname_Num7",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2161262762,
+       "hash_b": 1518108551,
+       "name": "keyname_Num8",
+       "link": 35
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 709077433,
+       "hash_b": 1432749722,
+       "name": "keyname_Num9",
+       "link": 34
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 2341589182,
+       "hash_b": 2767085543,
+       "name": "keyname_mouse_left",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 4219459718,
+       "hash_b": 1728881774,
+       "name": "keyname_mouse_right",
+       "link": 37
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 1743196952,
+       "hash_b": 1653373745,
+       "name": "keyname_mouse_center",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 2796103950,
+       "hash_b": 1061909927,
+       "name": "keyname_mouse_wheel",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Button 10",
+      "Button 9",
+      "Button 7",
+      "Button 5",
+      "Button 8",
+      "Button 6",
+      "Left Stick Click",
+      "Right Stick Click",
+      "Button 1",
+      "Button 3",
+      "Button 4",
+      "Button 2",
+      "DPad",
+      "DPad Up/Down/Left/Right",
+      "DPad Up/Down",
+      "DPad Left/Right",
+      "DPad Up",
+      "DPad Down",
+      "DPad Left",
+      "DPad Right",
+      "Left Stick",
+      "Right Stick",
+      " Key",
+      "Blank",
+      "Esc",
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9",
+      "F10",
+      "F11",
+      "F12",
+      "Tab",
+      "Shift",
+      "Ctrl",
+      "Alt",
+      "Space",
+      "Backspace",
+      "Enter",
+      "Insert",
+      "Delete",
+      "Home",
+      "End",
+      "PageUp",
+      "PageDown",
+      "↑",
+      "↓",
+      "←",
+      "→",
+      "Num0",
+      "Num1",
+      "Num2",
+      "Num3",
+      "Num4",
+      "Num5",
+      "Num6",
+      "Num7",
+      "Num8",
+      "Num9",
+      "Left Mouse Button",
+      "Right Mouse Button",
+      "Middle Mouse Button",
+      "Mouse Wheel"
+     ]
+    }
+   }
+  }
+ }
+}

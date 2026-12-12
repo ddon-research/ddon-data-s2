@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "里長アルヴァーさまは、永く覚者さまと\r\n我々の間を取り持ってこられた方\r\nポーンの中においても、特別な方なのです",
+      "もし、ブラッドオーブをお持ちでしたら\r\n《クレスト》との交換に使ってみるのも\r\nよいかもしれません",
+      "覚者さまの中にも、戦徒の契りを\r\nされた方とできない方がいるとか――\r\nリムストーンの原石は、全ての覚者さまに\r\n渡るわけではないようです"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "70523c45224b3227e5b4c32ced0dfc807423f0961f4aaa7835ad5337d1f6ce08"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3076059454,
+       "hash_b": 462358893,
+       "name": "q20995008_00_279",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3076059454,
+       "hash_b": 462358893,
+       "name": "q20995008_00_279",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3076059454,
+       "hash_b": 462358893,
+       "name": "q20995008_00_279",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3076059454,
+       "hash_b": 462358893,
+       "name": "q20995008_00_279",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1065934203,
+       "hash_b": 249588094,
+       "name": "q20995008_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "狂える竜脈",
+      "Defeat the enemy encountered",
+      "<NAME AREA>あたりで\r\n正体不明の襲撃者を警戒する民が増えている",
+      "魔物なんていない、魔物なんていないんだよ\r\nいつもならね、あの場所には\r\nだから連れだって出かけたのに\r\n背後に恐ろしい唸り声が聞こえた瞬間\r\nあの人の姿は見えやしない――\r\n後は何も思い出せやしないよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

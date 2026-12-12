@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c5f8ff245d48afb10d1bb93ed1462f84f1183e0a7f08907457eedfca949f7904"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1400029864,
+       "hash_b": 1927343652,
+       "name": "q40200057_00_395",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1400029864,
+       "hash_b": 1927343652,
+       "name": "q40200057_00_395",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "磨いてビーズに",
+      "<LQIM>を磨き上げると、キレイなビーズができるんだ\r\n少しずつ集めて、いつかおばあちゃんにネックレスをあげたいな\r\n今は<LQVA>個くらい欲しいんだ"
+     ]
+    }
+   }
+  }
+ }
+}

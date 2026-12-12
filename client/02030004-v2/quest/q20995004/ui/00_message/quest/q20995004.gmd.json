@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ぐっ――、巨人兵め！\r\n被造物のくせに\r\n制御を離れこの私に攻撃するとは――",
+      "ああ、お前は地上から来たという者だな\r\n丁度いい",
+      "《宮殿前広場》付近で暴走している\r\n出来そこないを排除してくれ\r\n互いにとって、利害は一致しているはずだ",
+      "どうした、早く《宮殿前広場》付近で\r\n暴走している巨人兵を排除するのだ\r\n互いにとって、利害は一致しているはずだ",
+      "ふ――、ようやく片付いたか\r\nせっかくの技術も、維持できなければ\r\n己が身を滅ぼす――ということだな"
+     ]
+    }
+   }
+  }
+ }
+}

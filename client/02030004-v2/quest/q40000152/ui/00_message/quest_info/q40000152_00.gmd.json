@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2321da10aa81e78413d725b7fe115d5ee83130e85a9c27fc9d2c140bd4d3c627"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 616034415,
+       "hash_b": 4001288045,
+       "name": "q40000152_00_152",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 616034415,
+       "hash_b": 4001288045,
+       "name": "q40000152_00_152",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Nowhere to Be Found!!",
+      "ドドドドウシヨウ！！！\r\n王の大事なアレ、アレ、<LQIM>がどっかイッタ！　誰カ、何とかシロ！！\r\n無くナッタのハ<LQVA>コダ！"
+     ]
+    }
+   }
+  }
+ }
+}

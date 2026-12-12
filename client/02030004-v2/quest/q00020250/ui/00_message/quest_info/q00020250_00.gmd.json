@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "704f787ccca737822d09556230c0eb9984997ec0eefbb09135dc8c7871bac25d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3631877407,
+       "hash_b": 3605561129,
+       "name": "q00020250_00_57",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3631877407,
+       "hash_b": 3605561129,
+       "name": "q00020250_00_57",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The New Generation",
+      "フィンダムへ渡り、新たな精霊竜に会いに行く"
+     ]
+    }
+   }
+  }
+ }
+}

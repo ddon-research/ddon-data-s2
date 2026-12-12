@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "474d4f53e2070b0b8b35136ef72a618f9b5b15c8122d9a4a8bf991e084bd1ef8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 671164860,
+       "hash_b": 3503739942,
+       "name": "q40000148_00_148",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 671164860,
+       "hash_b": 3503739942,
+       "name": "q40000148_00_148",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Royal Orders: Resolution",
+      "王ガ立腹されテいル\r\n城ノ近く、<LQEM>がウロツき、王ノ食べ物をトり、宝を壊スのダ\r\n<LQVA>匹コロシ、報告セヨ"
+     ]
+    }
+   }
+  }
+ }
+}

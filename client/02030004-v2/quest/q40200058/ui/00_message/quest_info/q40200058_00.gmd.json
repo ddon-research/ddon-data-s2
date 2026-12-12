@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "379d7158d84b6fe74abaf71aedd3fffc4b09b9fab655a35c91c6a74c96dc766a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2748633587,
+       "hash_b": 1495219906,
+       "name": "q40200058_00_396",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2748633587,
+       "hash_b": 1495219906,
+       "name": "q40200058_00_396",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "新たな試作物",
+      "ううん、アレを試すためには\r\n<LQIM>が<LQVA>つほど必要みたいですね\r\n新たな発見のために、早めに試したいものです"
+     ]
+    }
+   }
+  }
+ }
+}

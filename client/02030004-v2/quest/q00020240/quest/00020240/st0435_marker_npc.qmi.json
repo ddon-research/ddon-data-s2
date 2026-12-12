@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 435,
+     "stage_no_name": "精霊竜のねぐら〈380〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [19.489391, 0.999878, -645.1854],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-474.5797, 0.999878, -370.48755],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [867.5246, 1.0, -353.10828],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-684.11145, 1.0, -826.9852],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [130.00452, 1.0, 2265.9648],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-523.7632, 1.0, 2683.3567],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [160.79471, 1.0, 2893.44],
+       "group_no": 1,
+       "unique_id": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

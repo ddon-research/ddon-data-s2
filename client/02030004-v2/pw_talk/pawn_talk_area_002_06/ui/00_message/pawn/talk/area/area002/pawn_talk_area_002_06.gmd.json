@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さま、海は広いですね！！\r\n思いっきり泳いだら気持ちいいだろうなぁ\r\n――ヒュージブルさえいなければ",
+      "浜辺をぐるっと歩いてみませんか？\r\n裏の浜とか、面白そうな場所も\r\nあるんじゃないでしょうか",
+      "船が漂流してたら見に行ってみましょうよ！\r\nお宝を積んでるかもしれませんよ",
+      "貝殻や砂山を漁るの、楽しいですね！\r\nすごく海にきたーっていう感じがします",
+      "ブリア海岸はいいところですね！\r\nこののんびりした感じ、好きだなぁ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,400 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 2,
+     "category_attribute": 88063,
+     "category_dti_id": 1535924017,
+     "category_name": "SoundGenerator",
+     "contents_list_num": 2,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1535924017,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "StopDist",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1088851038,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 128,
+          "name": "SequenceSe",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundGenerator::cBaseContents",
+            "Native": true,
+            "StopDist": 0.0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundGenerator::cSeqSeContents",
+            "Native": true,
+            "SequenceSe": {
+             "$custom": [
+              [
+               "rSoundSequenceSe",
+               "sound\\se\\st\\st0625\\seq\\bg_st0625_heavywind"
+              ]
+             ]
+            },
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 1,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundGenerator::cBaseContents",
+            "Native": true,
+            "StopDist": 0.0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundGenerator::cSeqSeContents",
+            "Native": true,
+            "SequenceSe": {
+             "$custom": [
+              [
+               "rSoundSequenceSe",
+               "sound\\se\\st\\st0625\\seq\\bg_st0625_heavywind"
+              ]
+             ]
+            },
+            "Use": true
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [],
+     "grid": {
+      "grid": {
+       "bounding_aabb": [-841.4852294921875, 245.16259765625, -3063.849365234375, 0.0, 1509.58740234375, 538.218994140625, 456.1684875488281, 0.0],
+       "cell_mode": 0,
+       "cells": {
+        "static": {
+         "infos": [
+          {
+           "leaf_num": 2,
+           "leaf_start": 0,
+           "padding": 0
+          }
+         ],
+         "params": [1, 0]
+        }
+       },
+       "grid_num_x": 1,
+       "grid_num_z": 1
+      },
+      "regist_infos": [
+       {
+        "max": [-805.1551513671875, 538.218994140625, 456.1684875488281],
+        "min": [-841.4852294921875, 245.16259765625, -3063.849365234375],
+        "param": 0
+       },
+       {
+        "max": [1509.58740234375, 247.16259765625, 335.955078125],
+        "min": [1473.25732421875, 245.16259765625, -2575.999267578125],
+        "param": 1
+       }
+      ]
+     },
+     "groups": [
+      {
+       "global_layout_indices": [],
+       "group_id": -1,
+       "index": 0,
+       "layout_indices": [0, 1]
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 0,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 2044094030,
+          "init": false,
+          "properties": [
+           {
+            "attr": 32,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundGeneratorLayoutInfo",
+         "mContentsIndex": [0, -1, -1, 1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 260,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "line": {
+          "line_segment": [-840.4852294921875, 246.16259765625, 455.1684875488281, 0.0, -806.1551513671875, 537.218994140625, -3062.849365234375, 0.0]
+         }
+        }
+       },
+       "unique_id": 0
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 2044094030,
+          "init": false,
+          "properties": [
+           {
+            "attr": 32,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundGeneratorLayoutInfo",
+         "mContentsIndex": [0, -1, -1, 1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 1,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 260,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "line": {
+          "line_segment": [1474.25732421875, 246.16259765625, 334.955078125, 0.0, 1508.58740234375, 246.16259765625, -2574.999267578125, 0.0]
+         }
+        }
+       },
+       "unique_id": 1
+      }
+     ],
+     "unique_ids": [0, 1]
+    }
+   }
+  }
+ }
+}

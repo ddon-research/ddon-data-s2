@@ -1,0 +1,39 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 100,
+     "title_gmd_idx_text": "Important Points of Party Play",
+     "category_gmd_idx": 17,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 17
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 78
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 79
+      },
+      {
+       "text_gmd_idx": 3,
+       "image_id": 62
+      },
+      {
+       "text_gmd_idx": 4,
+       "image_id": 41
+      }
+     ]
+    }
+   }
+  }
+ }
+}

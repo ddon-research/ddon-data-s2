@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6f580f790699bb9231fdad9c0430142e4fff8b617f05b8d11583225f2309e685"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 660665401,
+       "hash_b": 1929368144,
+       "name": "q60200000_00_85",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 660665401,
+       "hash_b": 1929368144,
+       "name": "q60200000_00_85",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4024793585,
+       "hash_b": 538102576,
+       "name": "q60200000_00_1891",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2624255273,
+       "hash_b": 3629021681,
+       "name": "q60200000_00_1892",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 71267166,
+       "hash_b": 2407917646,
+       "name": "q60200000_00_1893",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2008088454,
+       "hash_b": 2010733199,
+       "name": "q60200000_00_1890",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3295033808,
+       "hash_b": 466288214,
+       "name": "q60200000_00_1988",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1546895271,
+       "hash_b": 1275162601,
+       "name": "q60200000_00_1989",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 320188151,
+       "hash_b": 2475433185,
+       "name": "q60200000_00_1990",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Living with the Partner Pawn",
+      "しもべの契りで手に入れたメインポーンと共に\r\n新たな休息場所を宿場区のバートンの娘ジュリア\r\nより紹介してもらう",
+      "ジュリアに自室へ案内してもらう",
+      "自室内に入る",
+      "自室内にいるジュリアに話しかける",
+      "自室のリムストーンからパートナーポーンを設定する",
+      "バートンの娘ジュリアに再度話す",
+      "設定したパートナーポーンにプレゼントを渡す",
+      "Report to Barton's daughter Julia"
+     ]
+    }
+   }
+  }
+ }
+}

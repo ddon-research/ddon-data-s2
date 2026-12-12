@@ -1,0 +1,24 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "魔物の侵食度合と\r\nその個体が放出する胞子の量には\r\n関係性が認められる",
+      "主、侵食魔と対峙する際は\r\n抗侵薬の使用を"
+     ]
+    }
+   }
+  }
+ }
+}

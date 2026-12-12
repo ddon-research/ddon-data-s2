@@ -1,0 +1,24 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "侵食の度合によって、侵食魔がまき散らす\r\n胞子の量も変わるようですね",
+      "覚者さま、抗侵薬はお持ちでしょうか？\r\n手持ちが無ければ、一度取りに\r\n戻ってもよいかもしれません"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,523 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d04a570c942a6d90476b5fb56a351bd19e840f061b6f6d6f721fb28b2f8073df"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3433427602,
+       "hash_b": 466197111,
+       "name": "menu_item",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1524033007,
+       "hash_b": 2855966526,
+       "name": "menu_key_item",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3914012898,
+       "hash_b": 744229622,
+       "name": "menu_equip_status",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2617301982,
+       "hash_b": 4242425820,
+       "name": "menu_newspaper",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4204766830,
+       "hash_b": 1594867561,
+       "name": "menu_quest",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1205503604,
+       "hash_b": 2455245446,
+       "name": "menu_master",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4238201748,
+       "hash_b": 38478590,
+       "name": "menu_tutorial",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3345783835,
+       "hash_b": 1133801791,
+       "name": "menu_map",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1491069686,
+       "hash_b": 3280939565,
+       "name": "menu_lobby",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1234221158,
+       "hash_b": 2022216745,
+       "name": "menu_rim_transport",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2155904012,
+       "hash_b": 741718678,
+       "name": "menu_party",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 669860133,
+       "hash_b": 3829379114,
+       "name": "menu_clan",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 373448108,
+       "hash_b": 1673799743,
+       "name": "menu_community",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 110920088,
+       "hash_b": 3728508828,
+       "name": "menu_photo",
+       "link": 6
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2765707332,
+       "hash_b": 12169512,
+       "name": "menu_gp_charge",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 920615675,
+       "hash_b": 99892176,
+       "name": "menu_option_sys",
+       "link": 29
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2063319847,
+       "hash_b": 3171395609,
+       "name": "menu_manual",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 4263418853,
+       "hash_b": 1046059983,
+       "name": "menu_support",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3726993471,
+       "hash_b": 1568515071,
+       "name": "menu_license",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2187080782,
+       "hash_b": 383211326,
+       "name": "menu_shut_down",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 970260076,
+       "hash_b": 4013038188,
+       "name": "menu_gp_status",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3303133273,
+       "hash_b": 2411334796,
+       "name": "menu_gp_shop",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2297179020,
+       "hash_b": 4248441951,
+       "name": "menu_matching_profile",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 924921672,
+       "hash_b": 3210481087,
+       "name": "menu_ls",
+       "link": 8
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 88592056,
+       "hash_b": 3069706576,
+       "name": "menu_arisen_card",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2003614936,
+       "hash_b": 840657323,
+       "name": "menu_my_fixed_pattern",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 942721157,
+       "hash_b": 2890575778,
+       "name": "menu_fixed_pattern",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1753126763,
+       "hash_b": 2682953607,
+       "name": "menu_emote",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 859992647,
+       "hash_b": 2057085400,
+       "name": "menu_mail",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2686474914,
+       "hash_b": 1061811215,
+       "name": "menu_pawn",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 3618613172,
+       "hash_b": 1921954871,
+       "name": "menu_pawn_command",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1803936816,
+       "hash_b": 2332252994,
+       "name": "menu_achievement",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2556192960,
+       "hash_b": 3556207507,
+       "name": "menu_server_change",
+       "link": 4
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 170507850,
+       "hash_b": 2418518619,
+       "name": "menu_exit_contents",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 505107898,
+       "hash_b": 379557041,
+       "name": "menu_option_chr",
+       "link": 1
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2487168229,
+       "hash_b": 2230145716,
+       "name": "menu_area_infomation",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 377444418,
+       "hash_b": 3832945207,
+       "name": "menu_deli_box",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 826540186,
+       "hash_b": 3407682027,
+       "name": "menu_photo_album",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 824662004,
+       "hash_b": 144076587,
+       "name": "menu_code",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2653405953,
+       "hash_b": 1625604284,
+       "name": "menu_login_bonus",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2299837853,
+       "hash_b": 166361089,
+       "name": "menu_confirm_go_title",
+       "link": 31
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3569892811,
+       "hash_b": 1921291667,
+       "name": "menu_confirm_go_launcher",
+       "link": 11
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3355730455,
+       "hash_b": 960399949,
+       "name": "menu_confirm_shutdown",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 2595188419,
+       "hash_b": 2506245506,
+       "name": "menu_quit_select_shutdown",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 207406626,
+       "hash_b": 1610182226,
+       "name": "menu_quit_select_go_title",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3695069078,
+       "hash_b": 2835483373,
+       "name": "menu_quit_select_go_launcher",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 292180267,
+       "hash_b": 2476393524,
+       "name": "menu_gacha",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 4017058105,
+       "hash_b": 2981355978,
+       "name": "menu_serch_player",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3909583708,
+       "hash_b": 3407752372,
+       "name": "menu_entryboard",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3759205439,
+       "hash_b": 2883801405,
+       "name": "menu_quick_party",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 4265399429,
+       "hash_b": 2461520253,
+       "name": "menu_caplink",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2515566893,
+       "hash_b": 1279397868,
+       "name": "menu_ps_items",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 4081920878,
+       "hash_b": 2130204688,
+       "name": "menu_clan_management",
+       "link": 43
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2927600874,
+       "hash_b": 246660199,
+       "name": "menu_boxgacha",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 2398005390,
+       "hash_b": 2341564971,
+       "name": "menu_time_event",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Item Bag",
+      "Key Items",
+      "Status / Equipment",
+      "Lestania News",
+      "Quest Log",
+      "Job Training Log",
+      "Tutorial",
+      "Map",
+      "Lobby Information",
+      "Rift Teleport",
+      "Party",
+      "Clan",
+      "Community List",
+      "Photo Mode",
+      "GP Charge",
+      "System Config",
+      "Manual",
+      "Support / Report",
+      "License",
+      "Exit",
+      "GP Status",
+      "Online Shop",
+      "Edit Profile",
+      "Group Chat",
+      "Arisen Profile",
+      "My Phrases",
+      "Phrases",
+      "Emotes",
+      "Mail",
+      "Pawn",
+      "Pawn Order",
+      "Achievements",
+      "World Select",
+      "Exit Content",
+      "Game Config",
+      "Area List",
+      "Item Post",
+      "Photo Albums",
+      "Enter Event Code",
+      "Check Stamp Bonus",
+      "Are you sure you want to exit to the title?",
+      "Are you sure you want to exit to the launcher?",
+      "Are you sure you want to exit the game?",
+      "Exit Game",
+      "Exit to Title",
+      "Exit to Launcher",
+      "Treasure Lot",
+      "Player Search",
+      "Entryboard",
+      "Quick Party",
+      "Caplink",
+      "",
+      "Clan Management",
+      "Box Treasure Lot",
+      "Time Event"
+     ]
+    }
+   }
+  }
+ }
+}

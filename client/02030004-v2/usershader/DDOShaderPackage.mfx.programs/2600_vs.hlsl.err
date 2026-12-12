@@ -1,0 +1,5 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2600_vs.hlsl(2057,18-30): error X4502: invalid vs_3_0 output semantic 'VertexColor'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2600_vs.hlsl(2058,21-32): error X4502: invalid vs_3_0 output semantic 'UV_BASEMAP'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2600_vs.hlsl(2050,18-30): error X4502: invalid vs_3_0 input semantic 'VertexColor'
+
+compilation failed; no code produced

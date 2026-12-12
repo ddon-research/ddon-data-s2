@@ -1,0 +1,86 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\om\\om513060\\om513060",
+   "type_id": 1285711912,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om513060\\wave\\om513060_open",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om513060\\wave\\om513060_close",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om513060\\om513060",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om513060\\om513060",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\collision\\om513060_e00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\model\\om513060_00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\model\\om513060_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDBaseCube4_CM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\model\\om513060_00_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\model\\om513060_01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\model\\om513060_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\model\\om513060",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\model\\om513060",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\collision\\om513060",
+   "type_id": 429676224,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om513060\\motion\\om513060",
+   "type_id": 1988234625,
+   "quality": 2
+  }
+ ]
+}

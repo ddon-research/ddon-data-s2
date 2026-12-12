@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f9d4ed6587cd2e93897a420f2435fcefef152334a97a8fcaf52fba476e0b1f12"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2192961507,
+       "hash_b": 1263276060,
+       "name": "q60204001_00_122",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2192961507,
+       "hash_b": 1263276060,
+       "name": "q60204001_00_122",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1632178089,
+       "hash_b": 4179082081,
+       "name": "q60204001_00_1813",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 503550062,
+       "hash_b": 2232699165,
+       "name": "q60204001_00_1814",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4179397086,
+       "hash_b": 2933664478,
+       "name": "q60204001_00_1812",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Volden Mines Trial: Spirits Aflame",
+      "ボルド鉱山の問題解決のため\r\n灼熱の封鎖道に棲みついた\r\n危険な魔物を討伐する",
+      "灼熱の封鎖道に棲みついた魔物を発見する",
+      "Defeat the demonic threat",
+      "Report to Roy in Kinoza Mineral Springs"
+     ]
+    }
+   }
+  }
+ }
+}

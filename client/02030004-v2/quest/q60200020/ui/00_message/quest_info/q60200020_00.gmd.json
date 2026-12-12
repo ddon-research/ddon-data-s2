@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6119b3e3a022721462139602fd3a3235a6253d8d39e522f7be884e593f9c60ab"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2986653108,
+       "hash_b": 926313960,
+       "name": "q60200020_00_207",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2986653108,
+       "hash_b": 926313960,
+       "name": "q60200020_00_207",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2787145778,
+       "hash_b": 3454079103,
+       "name": "q60200020_00_2745",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3585078506,
+       "hash_b": 901620414,
+       "name": "q60200020_00_2746",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1308258973,
+       "hash_b": 1651913473,
+       "name": "q60200020_00_2747",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 725273444,
+       "hash_b": 3451536966,
+       "name": "q60200020_00_2748",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1759103275,
+       "hash_b": 2523428339,
+       "name": "q60200020_00_2755",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3010415891,
+       "hash_b": 2591152121,
+       "name": "q60200020_00_2749",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4232666179,
+       "hash_b": 1174185201,
+       "name": "q60200020_00_2750",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2682815366,
+       "hash_b": 116402459,
+       "name": "q60200020_00_2762",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "With Great Desire to Gift (Upper)",
+      "Grant Marco's request",
+      "Find out what drink Nancy at the Tavern recommends",
+      "Tell \"レスタニアワイン\" (\"Lestania Wine\") to Marco in chat",
+      "Listen to Marco",
+      "Obtain \"Lestania Wine\"",
+      "Show the Lestania Wine to Marco",
+      "Take a commemorative photo with three people",
+      "Speak to Nicholas",
+      "(ﾚ|レ|れ)(ｽ|ス|す)(ﾀ|タ|た)(ﾆ|ニ|に)(ｱ|ア|あ)(ﾜ|ワ|わ)(ｲ|イ|い)(ﾝ|ン|ん)"
+     ]
+    }
+   }
+  }
+ }
+}

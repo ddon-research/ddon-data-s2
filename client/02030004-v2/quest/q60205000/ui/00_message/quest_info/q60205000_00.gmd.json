@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b9e78fd54e6322eb3cb387706414834e085e43c0f4eff38398f67b5ec7e3c2c8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2710814842,
+       "hash_b": 3988498531,
+       "name": "q60205000_00_112",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2710814842,
+       "hash_b": 3988498531,
+       "name": "q60205000_00_112",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4246584670,
+       "hash_b": 446505108,
+       "name": "q60205000_00_1816",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1699232553,
+       "hash_b": 1297527083,
+       "name": "q60205000_00_1817",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2391945606,
+       "hash_b": 3804336725,
+       "name": "q60205000_00_1815",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dowe Valley Trial: The Cursed Grove",
+      "ダウ渓谷の問題解決のため\r\nカタコンベ周辺を調査し\r\n危険な魔物を討伐する",
+      "カタコンベの周りを調査し危険な魔物を捜索する",
+      "危険な魔物を討伐する",
+      "Report to Hayden in Jingen village"
+     ]
+    }
+   }
+  }
+ }
+}

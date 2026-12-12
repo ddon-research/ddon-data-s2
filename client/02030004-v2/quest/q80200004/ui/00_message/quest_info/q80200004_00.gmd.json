@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "57620f71914f01883b5120f29c00bba9defa412c24e376f6b73c91e454feb39a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2669923461,
+       "hash_b": 4108482619,
+       "name": "q80200004_00_7",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2669923461,
+       "hash_b": 4108482619,
+       "name": "q80200004_00_7",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 307316300,
+       "hash_b": 1025673051,
+       "name": "q80200004_00_2553",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Intermediate Mushroom Dish",
+      "",
+      "Deliver a \"<ITEM 9411>\" to the Partner Pawn"
+     ]
+    }
+   }
+  }
+ }
+}

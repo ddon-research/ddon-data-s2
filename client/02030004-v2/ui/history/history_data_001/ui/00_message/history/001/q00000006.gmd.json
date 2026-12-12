@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "34f29c122a773c67d53d47c596eeeaf8693ab3d64e04b99c84f6d14d3118e630"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 458489449,
+       "hash_b": 2679027166,
+       "name": "HISTORY_STEP_29",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　メイリーフの姿が見えないとパメラが騒ぎ、わたし\r\nはすぐに騎士団に捜索を依頼した\r\n\r\n　加えて、レオが目をかけている覚者にも声をかけ\r\nた。以前にメイリーフがクラフトをもらったと喜んで\r\nいたことを思い出したからだ\r\n\r\n　メイリーフのことになると冷静ではいられず、騎士\r\n団と覚者の確執を知りながらも助けを求めずにはいら\r\nれなかった\r\n\r\n　あの子はエルフの末裔であり、わたしの知る限り、\r\nこのレスタニアに残ったエルフはふたりだけなのだ。\r\nメイリーフ自身と、時折密かに彼女を訊ねてくる青年\r\nが、おそらくエルフだ\r\n\r\n　希少であることは人の欲を掻き立てる。エルフたち\r\nが悪意に触れないようにその正体は隠しておかねばな\r\nらない。関係者には口止めしておくことにしよう"
+     ]
+    }
+   }
+  }
+ }
+}

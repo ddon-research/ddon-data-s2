@@ -1,0 +1,40 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000204",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q90000204_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "7d6a529bc1ff5fbb1c193e659258a710623ed2f726afb767818d50049a3c0e99",
+    "zlib": "eJxz93VhYGJmZEAGLFDsAMTvgJgdiENSK0rCU5PA8q4ivsL/32v8B7EZoRgmJgBkM0ExTEwByGaGYpiYAcMoGAUjG/wHAoYRDgotDYDAyMAk3sAg3sScZH5IRqqCc1FpcmZSTqpCfpqCS2pufl4xAw5xBQ23zLzEHIWg1PLEohRNhqf7Wh83zn/cOBtMrnreM/tFA1Bk5eOmpscNjU8XbHzZuuZla+/TjrbHjT3PNu563LjvceNisOI5vFzPtux+sav3cePqp/vnPG6cARR+unPz87WdQJNgmhYAjXnZuOBZ6zqg4OPGfl6up/3THzdOfNo/DWzQMqDY46YeoKpnaxY+nT3vceO6p+27nu1YD3JBU8fjJqDx00FqGle939PIAADWYrAjAAA="
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q90000204_00",
+   "type_id": 323398500,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000204",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000204",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000204",
+   "type_id": 606843546,
+   "quality": 2
+  }
+ ]
+}

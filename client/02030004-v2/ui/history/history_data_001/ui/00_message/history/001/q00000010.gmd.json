@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c802829872edaefff8cea1f18cc92204d05259cef11c55a7bc2ef5dc0aecd624"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1121247175,
+       "hash_b": 1721542068,
+       "name": "HISTORY_STEP_37",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　ゴブリンから手に入れた古文書は智の宝庫、ドリー\r\nド城から盗み出されたもので、記されていたのは「命\r\nの器」に関することだった\r\n\r\n　器に収められた命は様々な用途に供することが可能\r\nとなる\r\n\r\n　当然、わたしはその器の存在を知っていた。しか\r\nし、白竜のためとは言え、器を使うことは許されない\r\nと考えていた。器は禁じられた知識と技の結晶なの\r\nだ。選択の余地はない\r\n\r\n　３２４年前、当時の神殿に集う知者たちはその一連\r\nの知識を封じることにした。以来、レスタニアはその\r\n忌まわしい知識に頼ることなく年月を重ねてきたの\r\nだ。その決断と３００年以上従ってきた意志は尊重さ\r\nれなくてはならない\r\n\r\n　一方、クラウスたちは器を持ち帰るために多大なる\r\n犠牲を払った。多くの騎士たちの命が失われてしまっ\r\nたのだ\r\n\r\n　弟子かわいさに騎士団の派遣を依頼したのはわたし\r\n自身だ。責任を感じずにはいられない\r\n\r\n　器には騎士の身体から流れ出た命が納められてい\r\nた。命を白竜に捧げるというレオに強く反対する資格\r\nは、わたしにはない\r\n\r\n　黙認することで道を踏み外したとのそしりがあれば\r\n甘んじて受ける覚悟だ"
+     ]
+    }
+   }
+  }
+ }
+}

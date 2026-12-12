@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "仄暗き地下墓地、冒険の舞台としては\r\n悪くはありませんが――\r\nいかんせん、この空気は――！",
+      "しかし、哀れですね\r\n亡者たちも、好き好んで地上を\r\nさまよっているわけではないでしょうに",
+      "そういえば、こういう墓地では\r\n死肉を貪る鬼族や巨人も出没するとか――\r\nぞっとしますね",
+      "おや、あちこちに骨が\r\n人のものかは解りかねますが\r\nできるだけ踏まないように歩きましょう",
+      "不吉なる気配を感じます\r\n亡者の発する瘴気なのか\r\nもっと異なる存在のものか――"
+     ]
+    }
+   }
+  }
+ }
+}

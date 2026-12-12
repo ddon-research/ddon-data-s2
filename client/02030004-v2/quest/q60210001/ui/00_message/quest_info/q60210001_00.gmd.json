@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b5fb88d3b67c785f2d89deb1ab8e02659618f381131006bcde65558b34d99e9a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3176703360,
+       "hash_b": 1115552892,
+       "name": "q60210001_00_126",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3176703360,
+       "hash_b": 1115552892,
+       "name": "q60210001_00_126",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2690412262,
+       "hash_b": 1587724911,
+       "name": "q60210001_00_1922",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 940173457,
+       "hash_b": 157897680,
+       "name": "q60210001_00_1923",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3553878590,
+       "hash_b": 2801692846,
+       "name": "q60210001_00_1921",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Zandora Wastelands Trial: 赤き十字架の礎",
+      "ザンドラ禁域の問題解決のため\r\n叫びの竪穴を調査し\r\n遭遇した魔物を討伐する",
+      "叫びの竪穴へ向かい魔物を討伐する",
+      "Defeat the monster encountered",
+      "Report to Dian in the shrine"
+     ]
+    }
+   }
+  }
+ }
+}

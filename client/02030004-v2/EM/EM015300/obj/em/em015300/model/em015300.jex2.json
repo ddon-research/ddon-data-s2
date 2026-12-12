@@ -1,0 +1,192 @@
+{
+ "class": "rJointEx2",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "joint_ex2": {
+    "V3": {
+     "records": [
+      {
+       "jnt_no": 54,
+       "ref_jnt_no": 6,
+       "axis": 5,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 56,
+       "ref_jnt_no": 7,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 57,
+       "ref_jnt_no": 8,
+       "axis": 5,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 58,
+       "ref_jnt_no": 10,
+       "axis": 5,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 60,
+       "ref_jnt_no": 11,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 61,
+       "ref_jnt_no": 12,
+       "axis": 5,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 62,
+       "ref_jnt_no": 15,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 63,
+       "ref_jnt_no": 16,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 64,
+       "ref_jnt_no": 19,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 65,
+       "ref_jnt_no": 20,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 72,
+       "ref_jnt_no": 14,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 73,
+       "ref_jnt_no": 18,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 78,
+       "ref_jnt_no": 80,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 79,
+       "ref_jnt_no": 4,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 202,
+       "ref_jnt_no": 100,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 203,
+       "ref_jnt_no": 105,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

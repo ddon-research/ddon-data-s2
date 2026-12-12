@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "石材に彫刻された文字は、レスタニアで\r\n広く使われているものとは異なる様子",
+      "廃都、エルテ・ディナン\r\nエルフ文化の痕跡を知るには\r\nもっとも適した地",
+      "都の中にも、いくつか入れる建物が\r\nある様子\r\nいずれそちらの探索も",
+      "例の扉を、エルテ・ディナン内に複数確認\r\n多人数での移動を勧める",
+      "見通しは良好\r\nただし、細い通路の通行時は注意を",
+      "森の獣が多数、遺跡に侵入した痕跡あり\r\n警戒は怠りなく"
+     ]
+    }
+   }
+  }
+ }
+}

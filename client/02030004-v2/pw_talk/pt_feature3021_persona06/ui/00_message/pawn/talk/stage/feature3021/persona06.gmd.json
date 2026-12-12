@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "聖域って呼ぶほどの場所なのに\r\n魔物がうろうろしてるなんて、ダメですよね？\r\nぼくらでやっつけてやりましょうよ！",
+      "“芯なる樹”も、ずーっと昔は\r\n小さな苗木だったんでしょうか？\r\nなんだか気になってきちゃいました",
+      "ねぇ、覚者さま――\r\nさっき、不思議な力を感じたんです\r\n荒れたような、乱れたような、そんな力でした"
+     ]
+    }
+   }
+  }
+ }
+}

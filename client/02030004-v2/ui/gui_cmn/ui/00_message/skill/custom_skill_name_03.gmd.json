@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1a41c1f7eeb19612b0b6f8677448db7bae3e4984b2693200f61e8925636766b4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 878087457,
+       "hash_b": 4258152965,
+       "name": "CUSTOM_SKILL_NAME_03_32",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2887746262,
+       "hash_b": 1919642946,
+       "name": "CUSTOM_SKILL_NAME_03_37",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3262437520,
+       "hash_b": 1653939409,
+       "name": "CUSTOM_SKILL_NAME_03_33",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1829272132,
+       "hash_b": 150440063,
+       "name": "CUSTOM_SKILL_NAME_03_34",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1514002279,
+       "hash_b": 3979359126,
+       "name": "CUSTOM_SKILL_NAME_03_36",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3753219214,
+       "hash_b": 972364490,
+       "name": "CUSTOM_SKILL_NAME_03_38",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 697811263,
+       "hash_b": 2796438558,
+       "name": "CUSTOM_SKILL_NAME_03_39",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2603233269,
+       "hash_b": 2544686763,
+       "name": "CUSTOM_SKILL_NAME_03_35",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3041388366,
+       "hash_b": 3435835006,
+       "name": "CUSTOM_SKILL_NAME_03_42",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2188528237,
+       "hash_b": 688723351,
+       "name": "CUSTOM_SKILL_NAME_03_40",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1951408092,
+       "hash_b": 3059108675,
+       "name": "CUSTOM_SKILL_NAME_03_41",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1130738431,
+       "hash_b": 1402073258,
+       "name": "CUSTOM_SKILL_NAME_03_43",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1891084865,
+       "hash_b": 1804374624,
+       "name": "CUSTOM_SKILL_NAME_03_131",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3696446888,
+       "hash_b": 2381382397,
+       "name": "CUSTOM_SKILL_NAME_03_132",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Threefold Arrow",
+      "Puncture Dart",
+      "Triad Shot",
+      "Flying Din",
+      "Cloudburst Volley",
+      "Whirling Arrow",
+      "Crimson Arrow",
+      "Full Bend",
+      "Backward Retreat",
+      "Explosive Arrow Volley",
+      "Storm Arrow",
+      "Demon Arrow",
+      "Sky Burst Shot",
+      "穿ち接射"
+     ]
+    }
+   }
+  }
+ }
+}

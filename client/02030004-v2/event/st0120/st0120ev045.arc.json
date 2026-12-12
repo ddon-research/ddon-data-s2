@@ -1,0 +1,406 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\face\\mouth2",
+   "type_id": 112619802,
+   "quality": 2
+  },
+  {
+   "path": "rom\\edit\\mouth2_fedt_jntpreset",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\face\\eye6",
+   "type_id": 112619802,
+   "quality": 2
+  },
+  {
+   "path": "rom\\edit\\eye6_fedt_jntpreset",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\dummy_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\bd\\bd110000\\model\\bd110000_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\dummy_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\bd\\bd110000\\model\\bd110000",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\bd\\bd110000\\model\\bd110000",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "rom\\edit\\bd110000_mod",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\hr\\hr101000\\model\\hr101000",
+   "type_id": 1772471608,
+   "quality": 2
+  },
+  {
+   "path": "obj\\hr\\hr101000\\model\\hr101000_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\hr\\hr101000\\model\\hr101000",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\hr\\hr101000\\model\\hr101000",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "rom\\edit\\hr101000_mod",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np410000\\model\\np410000_NM_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np410000\\model\\np410000_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\obj_b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np410000\\model\\np410000_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np410000\\model\\np410000_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDCube0_CM",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np410000\\model\\np410000",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np410000\\model\\np410000",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np410000\\model\\np410000",
+   "type_id": 1772471608,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np410000\\model\\np410000",
+   "type_id": 769761086,
+   "quality": 2
+  },
+  {
+   "path": "rom\\armor\\np410000",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\model\\pl000000_eyebrow_03_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "rom\\edit\\pl000000_eyebrow_03_BM_dds",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\pl\\pl000000\\edit\\preset\\face\\nose1",
+   "type_id": 112619802,
+   "quality": 2
+  },
+  {
+   "path": "rom\\edit\\nose1_fedt_jntpreset",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\mk\\mk120000\\model\\mk120000_001_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "rom\\edit\\mk120000_001_BM_dds",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "obj\\mk\\mk120000\\model\\mk120000_000_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "rom\\edit\\mk120000_000_BM_dds",
+   "type_id": 1938099461,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\bgm\\st0120\\st0120_ev045_bgm",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0120\\ev045\\st0120ev045_dia",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0120\\ev045",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0120\\ev045",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0120\\ev045\\st0120ev045_light4",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0120\\ev045\\list\\camera\\camera",
+   "type_id": 969220160,
+   "quality": 2
+  },
+  {
+   "path": "event\\texture\\NullWhite",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0120\\ev045\\list\\motion\\pl_000",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\edit\\n0002_00",
+   "type_id": 1049186279,
+   "quality": 2
+  },
+  {
+   "path": "obj\\np\\np400000\\edit\\n0002_00",
+   "type_id": 1248465736,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0120\\ev045\\list\\motion\\npc0002_000",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\se\\st0120\\ev045\\st0120ev045",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\se\\st0435\\ev005\\st0435ev005",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0435\\ev005\\st0435ev005_dia",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\bgm\\st0435\\st0435_ev005_bgm",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_04",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_04_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\grw\\g_cm00_01",
+   "type_id": 70761714,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_02",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_05",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_04",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_03",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_01",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_07",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm07_02\\m_cm07_02_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm07_02\\m_cm07_02_AM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm07_02\\m_cm07_02_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm07_02\\m_cm07_02_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_10",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_12",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm06_06\\m_cm06_06_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm06_06\\m_cm06_06_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm06_06\\m_cm06_06_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_11",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_06",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_09",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0120\\ev045\\st0120_045_08",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0120\\ev045\\st0120ev045",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0120\\ev045\\st0120ev045_light2",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0120\\ev045\\st0120ev045_light3",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0120\\ev045\\st0120ev045_light1",
+   "type_id": 1275967545,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Npc": {
+         "npc_id": 6000,
+         "npc_id_name": "自分中心　デモ枠1〈501〉",
+         "file_path": "event\\st0201\\ev145\\fsm\\n6000",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-629.39496, 9165.0, -25.439209],
+          "angle": [0.0, 1.762782, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Npc": {
+         "npc_id": 3,
+         "npc_id_name": "Klaus",
+         "file_path": "event\\st0201\\ev145\\fsm\\n0003",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-789.2468, 9176.754, 73.27734],
+          "angle": [0.0, 2.426008, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Npc": {
+         "npc_id": 4,
+         "npc_id_name": "Joseph",
+         "file_path": "event\\st0201\\ev145\\fsm\\n0004",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-635.62335, 9211.084, -125.89781],
+          "angle": [-0.0, 0.936644, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "Npc": {
+         "npc_id": 13,
+         "npc_id_name": "Lise",
+         "file_path": "event\\st0201\\ev145\\fsm\\n0013",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-525.9384, 9169.4795, 121.82776],
+          "angle": [-0.0, -2.222871, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Npc": {
+         "npc_id": 20,
+         "npc_id_name": "Cecily",
+         "file_path": "event\\st0201\\ev145\\fsm\\n0020",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-545.1986, 9166.5, -43.474915],
+          "angle": [-0.0, -1.413716, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "Npc": {
+         "npc_id": 21,
+         "npc_id_name": "Elliot",
+         "file_path": "event\\st0201\\ev145\\fsm\\n0021",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-511.02838, 9168.898, -119.088234],
+          "angle": [0.004354, -0.86611, -0.012381],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 6,
+       "info": {
+        "Npc": {
+         "npc_id": 501,
+         "npc_id_name": "Gurdolin",
+         "file_path": "event\\st0201\\ev145\\fsm\\n0501",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 0,
+         "def_npc_mot_no": -1,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-617.2822, 9166.5, 138.63223],
+          "angle": [-0.0, -2.897698, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

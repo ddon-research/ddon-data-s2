@@ -1,0 +1,334 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9e35d55b15b360c2b36748562192d89467535b93845462ac6bb787a42b680b58"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1196571731,
+       "hash_b": 879642589,
+       "name": "CLAN_STATUS_MSG_MASTER",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2291658245,
+       "hash_b": 4038884389,
+       "name": "CLAN_STATUS_MSG_MEMBER",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2209886368,
+       "hash_b": 159950008,
+       "name": "CLAN_STATUS_MSG_ATIME",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3349537677,
+       "hash_b": 2913358694,
+       "name": "CLAN_STATUS_MSG_STYLE",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 145658688,
+       "hash_b": 1645481306,
+       "name": "CLAN_STATUS_MSG_STATUS",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3896765139,
+       "hash_b": 2471489525,
+       "name": "CLAN_STATUS_MSG_NAME",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2541184194,
+       "hash_b": 666232634,
+       "name": "CLAN_STATUS_MSG_JOB",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 178988494,
+       "hash_b": 1947878298,
+       "name": "CLAN_STATUS_MSG_LOBBY",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 273963935,
+       "hash_b": 246166043,
+       "name": "CLAN_STATUS_MSG_DATE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 668220814,
+       "hash_b": 3612894933,
+       "name": "CLAN_STATUS_DATE",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1450033393,
+       "hash_b": 749718896,
+       "name": "CLAN_STATUS_PR",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3825285553,
+       "hash_b": 4127639476,
+       "name": "CLAN_STATUS_BBS",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3497130515,
+       "hash_b": 1729527899,
+       "name": "CLAN_STATUS_MOTTO",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3545764415,
+       "hash_b": 1294575635,
+       "name": "CLAN_STATUS_SHORT_NAME",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1312205529,
+       "hash_b": 190523447,
+       "name": "CLAN_STATUS_MSG_PARTY",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2412226517,
+       "hash_b": 4206631971,
+       "name": "CLAN_STATUS_MSG_GUIDE_SWITCH",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3006596183,
+       "hash_b": 2461295208,
+       "name": "CLAN_STATUS_MSG_COMMENT",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1772749119,
+       "hash_b": 3033230683,
+       "name": "CLAN_STATUS_MSG_DATE_FOUND",
+       "link": 5
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 660714457,
+       "hash_b": 1085671193,
+       "name": "CLAN_STATUS_MSG_TOP_JP",
+       "link": 7
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1440886444,
+       "hash_b": 2217378061,
+       "name": "CLAN_STATUS_MSG_TOP_EN",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3213540927,
+       "hash_b": 2465011185,
+       "name": "CLAN_STATUS_MEMBER_NUM",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2322407950,
+       "hash_b": 1735459433,
+       "name": "CLAN_STATUS_MSG_GUIDE_EDIT",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1121272376,
+       "hash_b": 2225612847,
+       "name": "CLAN_STATUS_MSG_DATE_LAST_LOGIN",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3120229472,
+       "hash_b": 3573768457,
+       "name": "CLAN_STATUS_MSG_GUIDE_CHECK_CLANAP",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 669966116,
+       "hash_b": 14608740,
+       "name": "CLAN_STATUS_MSG_NOT_AFFILIATION_CLAN",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2561757283,
+       "hash_b": 3210862370,
+       "name": "CLAN_STATUS_MSG_MONEY_CP",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 180835973,
+       "hash_b": 2523945573,
+       "name": "CLAN_STATUS_MSG_HISTORY_TAB",
+       "link": 18
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 878476401,
+       "hash_b": 434079040,
+       "name": "CLAN_STATUS_MSG_HISTORY_CAPTION",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2910497329,
+       "hash_b": 3654197203,
+       "name": "CLAN_STATUS_MSG_HISTORY_ITEM_0",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3566891638,
+       "hash_b": 3722644139,
+       "name": "CLAN_STATUS_MSG_HISTORY_ITEM_1",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1589320383,
+       "hash_b": 3516249379,
+       "name": "CLAN_STATUS_MSG_HISTORY_ITEM_2",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 660325112,
+       "hash_b": 3585613915,
+       "name": "CLAN_STATUS_MSG_HISTORY_ITEM_3",
+       "link": 1
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2441661804,
+       "hash_b": 3380136499,
+       "name": "CLAN_STATUS_MSG_HISTORY_ITEM_4",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3899135275,
+       "hash_b": 3444924235,
+       "name": "CLAN_STATUS_MSG_HISTORY_ITEM_5",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Master",
+      "Members",
+      "Time active",
+      "Style",
+      "Status",
+      "Name",
+      "Job Level",
+      "World",
+      "Join Date",
+      "<DATE>",
+      "Introduction",
+      "Message",
+      "Motto",
+      "<NAME CLAN_S>",
+      "Party",
+      "Switch Display",
+      "Comment",
+      "Founded",
+      "Clan Status",
+      "Clan Status",
+      "<VAL>",
+      "Edit Status",
+      "Last Login Date",
+      "Check Total Points",
+      "クランに加入していません",
+      "CP",
+      "History",
+      "History",
+      "There is no history",
+      "%s purchased %s (-%d%s)",
+      "Clan level is now %d",
+      "%s has joined",
+      "%s has left",
+      "%s has become clan master"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "62eca63f52a6e034def23b6f9da4abc5a023d6829f5b1094fd82f7c6495a6eb6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1949578155,
+       "hash_b": 428557921,
+       "name": "TUTORIAL_STEP_141",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3965826524,
+       "hash_b": 1312872414,
+       "name": "TUTORIAL_STEP_140",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "エレメントアーチャー最大の特徴は\r\n魔道弓の構え方により、放たれる矢が\r\n魔法の刃にも癒しの光にも変化する点です\r\n\r\nまた、魔道弓を構え、標的を捉えることで\r\n集中力を高めることができるのもポイントです\r\n\r\n集中時間が長い程魔矢の威力は上昇し、\r\nさらに集中時間が満了した瞬間に魔矢を放つことで\r\nその威力はさらに上昇します",
+      "魔矢の種類によっては、複数の敵や味方を\r\n同時に標的にする、または\r\n標的と《最適距離》を保つことで\r\n集中する時間を短縮することができます\r\n\r\n戦況や敵味方の状況に合わせた魔矢を選び、\r\n的確に射ることが重要となります"
+     ]
+    }
+   }
+  }
+ }
+}

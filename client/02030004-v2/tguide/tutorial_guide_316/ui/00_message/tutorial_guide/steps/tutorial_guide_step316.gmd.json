@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b514aa648ec93d82bfc23676eba1930619804103a73713420cfc9306cc5670d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3866660774,
+       "hash_b": 2267690777,
+       "name": "TUTORIAL_STEP_510",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1927813838,
+       "hash_b": 1421796891,
+       "name": "TUTORIAL_STEP_515",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 23565846,
+       "hash_b": 2900514010,
+       "name": "TUTORIAL_STEP_516",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《プレイポイント》が入手可能になりました！</COL>\r\n\r\n<COL ffdc78>《プレイポイント（PP）》</COL>は\r\n各ジョブがレベル70に到達した後に\r\n経験値（XP）の代わりに獲得することができます\r\n\r\n集めたプレイポイントを使い、\r\n《プレイポイントショップ》にて様々な要素を\r\n購入しましょう",
+      "また、《プレイポイント》を入手するためには\r\n白竜神殿にいるアーチボルトに話しかけ、\r\nプレイポイントを取得するモードに切り替えてから\r\n敵を倒す必要があります\r\n\r\n<COL ffdc78>※敵討伐時のプレイポイント入手に関しては\r\n自分と同レベル相当の一部の中～大型敵が\r\n対象となります</COL>\r\n\r\n<COL ffdc78>※取得モードが通常/PPモードどちらの状態でも、\r\nメインクエストクリア報酬では経験値を取得します</COL>",
+      "＜プレイポイント獲得モードへの切替方法＞\r\n\r\n《戦技補佐》画面の《ジョブ》からジョブ別に\r\nプレイポイント獲得モードに切替可能です\r\n\r\n※モード切替が可能になったジョブに関しては\r\nいつでも元に戻すことが可能です"
+     ]
+    }
+   }
+  }
+ }
+}

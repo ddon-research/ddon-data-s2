@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "94000698040a94a2a8898db4d0ae92756e2e4552985b1964363000791a7e71ba"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3510657229,
+       "hash_b": 3546391756,
+       "name": "q00000027_00_27",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3510657229,
+       "hash_b": 3546391756,
+       "name": "q00000027_00_27",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3140486572,
+       "hash_b": 138793623,
+       "name": "q00000027_00_1066",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 593855451,
+       "hash_b": 1603158824,
+       "name": "q00000027_00_1067",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1168456226,
+       "hash_b": 4030871151,
+       "name": "q00000027_00_1068",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3723541589,
+       "hash_b": 2810816464,
+       "name": "q00000027_00_1069",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Goblin King",
+      "白竜の石化を解く手がかりを求め\r\nホボリック洞穴に住むゴブリンの王を訪ねる",
+      "Head to Hobolic Cave and speak with Gilstan the Goblin King",
+      "Defeat the monsters near the Hobolic Cave",
+      "Report back to Gilstan in Hobolic Cave",
+      "Deliver the ancient texts to Leo in the Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

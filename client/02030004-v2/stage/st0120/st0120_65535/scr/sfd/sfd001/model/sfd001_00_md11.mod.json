@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 3565,
+     "polygon_num": 5017,
+     "texture_num": 0,
+     "bounding_sphere": [-641.13043, -170.64124, -565.538, 3291.3613],
+     "bounding_box": [-3329.7378, -523.2561, -2549.347, 0.0, 2047.4769, 181.97365, 1418.2709, 0.0],
+     "model_info": {
+      "middist": 15000,
+      "lowdist": 15000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-641.13043, -170.64124, -565.538, 3359.828]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__floor00"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 3565,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 15051,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 3564,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-641.13043, -170.64124, -565.538, 3291.3613],
+         "aabb": [-3329.7378, -523.2561, -2549.347, 0.0, 2047.4769, 181.97365, 1418.2709, 0.0],
+         "obb": [0.8369395, -0.059837203, -0.5440145, 0.0, 0.54345924, 0.20834915, 0.81316835, 0.0, -0.06468726, 0.97622246, -0.20689471, 0.0, -226.99475, 3.4086766, 48.743114, 1.0, 3278.276, 1226.4185, 129.24109, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:85560-bytes:sha256-of-text:b24bbe9f1453528e",
+     "indices": "omitted:base64:30102-bytes:sha256-of-text:ca5bd6575fa564ee"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "class": "rHeadCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "head_ctrl": {
+    "V1": {
+     "head": {
+      "base_jnt_no": 80,
+      "base_angle_speed": 5.0,
+      "base_angle_limit_x": 130.0,
+      "base_angle_limit_y": 130.0,
+      "pitch_speed": 5.0,
+      "base_pitch_limit_x": 10.0,
+      "base_pitch_limit_y": 5.0,
+      "safe_range_x": 50.0,
+      "safe_range_y": 0.0,
+      "motion_sync": 0,
+      "seq_page": 2,
+      "seq_no": 18
+     },
+     "records": [
+      {
+       "jnt_no": 4,
+       "angle_blend": 0.25,
+       "angle_limit_x": 180.0,
+       "angle_limit_y": 180.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 0.25,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 60.0
+      },
+      {
+       "jnt_no": 84,
+       "angle_blend": 0.15,
+       "angle_limit_x": 180.0,
+       "angle_limit_y": 180.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 0.15,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 60.0
+      },
+      {
+       "jnt_no": 83,
+       "angle_blend": 0.15,
+       "angle_limit_x": 180.0,
+       "angle_limit_y": 180.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 0.15,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 60.0
+      },
+      {
+       "jnt_no": 82,
+       "angle_blend": 0.1,
+       "angle_limit_x": 180.0,
+       "angle_limit_y": 180.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 0.15,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 60.0
+      },
+      {
+       "jnt_no": 81,
+       "angle_blend": 0.0,
+       "angle_limit_x": 180.0,
+       "angle_limit_y": 180.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 0.15,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 60.0
+      },
+      {
+       "jnt_no": 80,
+       "angle_blend": 0.0,
+       "angle_limit_x": 180.0,
+       "angle_limit_y": 180.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 0.15,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 60.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

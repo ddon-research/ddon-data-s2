@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e05741a76cf9fc12f54738cb57687f555e2120beb7398e5fc8db118bd5495190"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 766562388,
+       "hash_b": 4120763497,
+       "name": "q40000274_00_274",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 766562388,
+       "hash_b": 4120763497,
+       "name": "q40000274_00_274",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "You Have It, I'll Take It",
+      "<LQIM>なんだけど、見つけたら絶対手に入れておいてほしいの\r\nあなたは森に詳しいからある場所知ってるでしょ\r\n数は<LQVA>つね。忘れないで"
+     ]
+    }
+   }
+  }
+ }
+}

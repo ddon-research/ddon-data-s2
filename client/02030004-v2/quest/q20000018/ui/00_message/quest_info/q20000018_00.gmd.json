@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "732194b643e005f0167849734303452ee98b1a57d3931350bb8570861c66e49a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2682179596,
+       "hash_b": 672850285,
+       "name": "q20000018_00_227",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2682179596,
+       "hash_b": 672850285,
+       "name": "q20000018_00_227",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2682179596,
+       "hash_b": 672850285,
+       "name": "q20000018_00_227",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2682179596,
+       "hash_b": 672850285,
+       "name": "q20000018_00_227",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1328080714,
+       "hash_b": 3193863369,
+       "name": "q20000018_00_838",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3110166762,
+       "hash_b": 1821747807,
+       "name": "q20000018_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2786675990,
+       "hash_b": 4105189184,
+       "name": "q20000018_00_966",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fabio and Monster-Slaying",
+      "ファビオの依頼を聞き\r\n対象の敵を討伐する",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "ああファビオ様――！\r\nあんな素敵な覚者がいらっしゃるなんて！\r\nあのイタズラ好きな少年のような瞳は、何をお企みに\r\nなっているのかしら！\r\nあのお方の願いなら、なんでも叶えたいわ！",
+      "Search for the specified enemy",
+      "Defeat the enemy encountered",
+      "Report to Fabio"
+     ]
+    }
+   }
+  }
+ }
+}

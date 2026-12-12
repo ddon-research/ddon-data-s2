@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0e0326db56f62073bfd3aac05e5e08fe5209bf07b4cf503294add708a2b14bb5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1520137230,
+       "hash_b": 1775341966,
+       "name": "q40000094_00_94",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1520137230,
+       "hash_b": 1775341966,
+       "name": "q40000094_00_94",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Famous Cuisine",
+      "はーい！　今日も鉱山で汗水流すみんなの為に、美味しい料理を用意するわ\r\nでも<LQIM>が足りなくなりそうなの\r\nあと<LQVA>つあると助かるのよね。もし鉱山に行ったついでに採って来てくれたら、お礼をするわよ！"
+     ]
+    }
+   }
+  }
+ }
+}

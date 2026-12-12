@@ -1,0 +1,36 @@
+{
+ "class": "rErosionInfoRes",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "erosion_info_res": {
+    "V2": {
+     "records": [
+      {
+       "regenerate_timer": [3000.0, 1800.0, 4500.0, 9000.0],
+       "cancel_timer_1_5": [600.0, 700.0, 800.0, 900.0]
+      },
+      {
+       "regenerate_timer": [3000.0, 1800.0, 4500.0, 9000.0],
+       "cancel_timer_1_5": [600.0, 700.0, 800.0, 900.0]
+      },
+      {
+       "regenerate_timer": [2800.0, 1500.0, 3600.0, 7200.0],
+       "cancel_timer_1_5": [600.0, 700.0, 800.0, 900.0]
+      },
+      {
+       "regenerate_timer": [2600.0, 750.0, 750.0, 3900.0],
+       "cancel_timer_1_5": [600.0, 700.0, 800.0, 900.0]
+      },
+      {
+       "regenerate_timer": [2400.0, 600.0, 750.0, 900.0],
+       "cancel_timer_1_5": [600.0, 700.0, 800.0, 900.0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

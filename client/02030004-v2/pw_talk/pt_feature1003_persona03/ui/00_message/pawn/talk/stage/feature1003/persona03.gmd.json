@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "マスター、冒険準備は万全ですか！？\r\nアイテムの補充やクエストボードの確認は\r\n今のうちに、ぜひ！",
+      "装備の見直しはいかがですか？\r\n強力な魔物がでる地へ向かうなら\r\nしっかり備えなければ！",
+      "マスター、戦力として私は問題ありませんか？\r\nもし――厳しいようなら、ご遠慮なくッ――！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "マスター、辺りを見渡してみてください！\r\nなんとも雄大な景色が広がっています！",
+      "中心地に向かって低くなる地形のようですね\r\nなぜこのような地形となったのでしょう",
+      "自然の美しい国なのですね、フィンダムは！\r\n――風の匂いも、レスタニアとは\r\nどこか異なるように感じます",
+      "マスター、崖はかなりの高低差です\r\n落下すれば怪我はまぬがれません\r\n足元には十分ご注意を！",
+      "大量の侵食魔に襲撃されるかと\r\n身構えていたのですが――\r\nこの辺りには少ないようですね"
+     ]
+    }
+   }
+  }
+ }
+}

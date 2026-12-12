@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 12,
+     "polygon_num": 6,
+     "texture_num": 0,
+     "bounding_sphere": [547.6072, 203.30254, -758.923, 1167.268],
+     "bounding_box": [-387.77972, 117.07861, -1454.9535, 0.0, 1482.994, 289.52646, -62.89248, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [547.6072, 203.30254, -758.923, 1169.12]
+      }
+     ],
+     "materials": [
+      "SCR008_constant__6"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 12,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2815938614,
+       "index_ofs": 0,
+       "index_num": 18,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 11,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [547.6072, 203.30254, -758.923, 1167.268],
+         "aabb": [-387.77972, 117.07861, -1454.9535, 0.0, 1482.994, 289.52646, -62.89248, 0.0],
+         "obb": [0.84030485, -0.0077433903, 0.5420588, 0.0, -0.5401047, -0.09797059, 0.835876, 0.0, -0.04663331, 0.99515915, 0.08650742, 0.0, 507.19385, 214.53366, -984.7721, 1.0, 1007.26135, 561.98376, 45.358772, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "K3E5w4y5gEOD3rXEf3/+/9UzyzvO48HD9IWBQ4PetcR/f/7/1TOiOzj/wMPaoS9Dg961xH9//v9jM6I7q4g4wykHMkOD3rXEf3/+/2MzyzsaxWNEFPhEQ+aRe8J+fwD/DS3IO0TTikRPMEVDCpJ7wn5/AP8NLZ47ocmKREAo6kICknvCfn8A/08snjt6xGNEu0XqQuaRe8J+fwD/TyzIO89fuUSGqJBD7r5SxAB/f/+4MqA7z1+5RGPDkEPVcn7EAH9//1oyrjvPX7lEE1FeQ/thfsQAf3//wjLYO89fuUTJYF5D9L5SxAB/f/8fM8k7",
+     "indices": "AQACAAAAAAACAAMABQAGAAQABAAGAAcACQAKAAgACAAKAAsA"
+    }
+   }
+  }
+ }
+}

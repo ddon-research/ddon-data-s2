@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "46e6c2c5d4ae11117ed75357b8aabd53e637ec2cb9113bc9ffd44a1d9f740840"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2623770960,
+       "hash_b": 667390233,
+       "name": "TUTORIAL_STEP_98",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "アイテム所持数には制限があります\r\n\r\n制限数を超えて持ったり、新たに入手できない\r\nため、不要なものやしまっておきたいものは\r\n《保管ボックス》に移動させておきましょう"
+     ]
+    }
+   }
+  }
+ }
+}

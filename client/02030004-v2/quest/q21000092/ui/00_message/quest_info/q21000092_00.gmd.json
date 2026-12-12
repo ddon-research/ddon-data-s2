@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b03124afae5d8a5a7d7b7913020ac100f5729e825ea4d0d587689201f39149f4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2957116962,
+       "hash_b": 2597249306,
+       "name": "q21000092_00_365",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2957116962,
+       "hash_b": 2597249306,
+       "name": "q21000092_00_365",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2957116962,
+       "hash_b": 2597249306,
+       "name": "q21000092_00_365",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2957116962,
+       "hash_b": 2597249306,
+       "name": "q21000092_00_365",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3265975676,
+       "hash_b": 1329074279,
+       "name": "q21000092_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2972015012,
+       "hash_b": 3076825766,
+       "name": "q21000092_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 695263187,
+       "hash_b": 3769578265,
+       "name": "q21000092_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3786557133,
+       "hash_b": 2363976674,
+       "name": "q21000092_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "強欲の結末",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "ああ、この前一人くたばってるのを見たよ\r\nまあ、どうせ金目当ての小物だろうさ――\r\n浅はかな気持ちであそこに行った奴がどうなるか\r\n好例だったと思うね――かわいそうに",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

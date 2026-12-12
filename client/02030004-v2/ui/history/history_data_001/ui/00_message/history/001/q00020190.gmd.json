@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3505cd3bf11e849f7331e01226e12780488d7eecb047618f6a7ad6e2bf346335"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3166819301,
+       "hash_b": 2551631064,
+       "name": "HISTORY_STEP_106",
+       "link": 0
+      }
+     ],
+     "messages": [
+      " フィンダムの芯なる樹の回復には、原始の雫と呼ば\r\nれる大変に貴重な物質が必要であることが判明し、勇\r\n敢なるガラダと有志たちが入手したのだが、何者かに\r\n襲われて奪取されるという事件が発生した\r\n\r\n　襲撃でガラダは重傷を負い、同行の三名は命を落と\r\nしたと聞く。傷から見て、彼らを襲ったのは魔物らし\r\nいが、はて、原始の雫を持ち去ったのもその魔物だろ\r\nうか\r\n\r\n　ガラダの回復が待たれる"
+     ]
+    }
+   }
+  }
+ }
+}

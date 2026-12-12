@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f493f3a903a517c890a5ade779e49021449e95b275e442e84fe6d9114397f8c0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3259918319,
+       "hash_b": 2055020646,
+       "name": "q90000406_00_73",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3259918319,
+       "hash_b": 2055020646,
+       "name": "q90000406_00_73",
+       "link": 4
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 504916299,
+       "hash_b": 3529835285,
+       "name": "q90000406_00_1357",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2027475122,
+       "hash_b": 2108257874,
+       "name": "q90000406_00_1358",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3259918319,
+       "hash_b": 2055020646,
+       "name": "q90000406_00_73",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3259918319,
+       "hash_b": 2055020646,
+       "name": "q90000406_00_73",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ancient Warrior",
+      "古の祭祀場にて魔物出現への対処を開始している\r\n騎士団討伐隊も死力を尽くしてこれに当たっているが\r\n強力な魔物らを制するには覚者の協力が不可欠だ\r\nまた深部からは強力な個体のものと思われる波動が\r\n検知されている\r\n今は少しでも多くの応援が欲しい",
+      "弱点部位を攻撃し、グランエントを討伐せよ",
+      "迅速に討伐し、40000pt以上獲得を目指せ",
+      "Ancient Warrior (Result Reward)",
+      "古の祭祀場で魔物出現に対処中である\r\n強力な敵個体も検知した、騎士団員は\r\n総力を尽くしているが覚者の協力が必須だ"
+     ]
+    }
+   }
+  }
+ }
+}

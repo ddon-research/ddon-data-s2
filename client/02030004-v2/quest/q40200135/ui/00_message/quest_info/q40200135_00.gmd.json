@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8f92907d93961dafc21dbb4cb3056bac4d9feb7b652221fa5a545bca31cf8aa0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1593467307,
+       "hash_b": 3611550935,
+       "name": "q40200135_00_473",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1593467307,
+       "hash_b": 3611550935,
+       "name": "q40200135_00_473",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "集落を守る罠作り",
+      "魔物来ないように、罠作りたい\r\n<LQIM>が<LQVA>個いるから今集めてる\r\nゴールドと交換してやる"
+     ]
+    }
+   }
+  }
+ }
+}

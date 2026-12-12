@@ -1,0 +1,27 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 71,
+     "title_gmd_idx_text": "Tactical Role of the Warrior",
+     "category_gmd_idx": 137,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 180
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 57
+      }
+     ]
+    }
+   }
+  }
+ }
+}

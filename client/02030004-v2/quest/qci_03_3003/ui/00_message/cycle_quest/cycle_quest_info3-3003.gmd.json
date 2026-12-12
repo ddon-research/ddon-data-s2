@@ -1,0 +1,166 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "614f9577bf2082d83a5776ffaa10ffde98622f03413e7ddc9a166bc01e99b7fb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 272312051,
+       "hash_b": 1720920573,
+       "name": "CYCLE_QUEST_INFO_26",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3463754573,
+       "hash_b": 544891787,
+       "name": "CYCLE_QUEST_INFO_26ex1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 563665866,
+       "hash_b": 4032656793,
+       "name": "CYCLE_QUEST_INFO_26ex2",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 39529763,
+       "hash_b": 981084548,
+       "name": "CYCLE_QUEST_INFO_27",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2446684863,
+       "hash_b": 1114263205,
+       "name": "CYCLE_QUEST_INFO_27ex1",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2117671480,
+       "hash_b": 2454542519,
+       "name": "CYCLE_QUEST_INFO_27ex2",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4001054867,
+       "hash_b": 4249823137,
+       "name": "CYCLE_QUEST_INFO_28",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1146893427,
+       "hash_b": 285798108,
+       "name": "CYCLE_QUEST_INFO_28ex1",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2880462068,
+       "hash_b": 3241146574,
+       "name": "CYCLE_QUEST_INFO_28ex2",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4229647171,
+       "hash_b": 2712020952,
+       "name": "CYCLE_QUEST_INFO_29",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 469628289,
+       "hash_b": 1931002866,
+       "name": "CYCLE_QUEST_INFO_29ex1",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4094795014,
+       "hash_b": 2738869728,
+       "name": "CYCLE_QUEST_INFO_29ex2",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4223315148,
+       "hash_b": 1578176050,
+       "name": "CYCLE_QUEST_INFO_30",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2267874257,
+       "hash_b": 1809815244,
+       "name": "CYCLE_QUEST_INFO_30ex1",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1757506390,
+       "hash_b": 3153625310,
+       "name": "CYCLE_QUEST_INFO_30ex2",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Dazzling Gold",
+      "黄金竜の脅威が目前に迫っている\r\nその真意はいまだ不明だが、奴の接近を放置すれば\r\nレスタニアの地は災いに沈むだろう\r\nいまこそ神殿に集いし覚者たちの総力を束ねるときだ\r\nその一撃が、その執念が、黄金竜を確実に追い詰める\r\n白竜の座すこの世界をともに護るのだ",
+      "白竜神殿・謎の礎近くにいるハンコックより\r\n決戦への参加について情報を集めろ",
+      "開戦準備中",
+      "黄金竜はこれまでの敵とは比べ物にならない\r\n強さだ、勇気ある覚者も充分な準備を整えて\r\n決戦に臨んでくれ",
+      "",
+      "本作戦進行中",
+      "黄金竜との決戦が展開中だ、こちらは数で\r\n優位にあるが、奴の勢いは衰えを知らない\r\nさらなる覚者の応援を請う",
+      "決戦の地では激しい戦いが展開されている\r\n黄金竜の勢いは衰えを知らず、数で有利な我々も\r\n一瞬たりとも気を抜けない状況だ\r\n白竜との因縁深きやつの接近をこれ以上許せば\r\nレスタニアの地が危ない\r\n勇士よ集え、さらなる覚者の応援を請う",
+      "本作戦進行中　特報：敵勢力減退中！",
+      "黄金竜との決戦が展開中だ\r\n激戦だが奴の動きにスキが認められるようだ\r\nこの好機に一気に攻め込みたい、支援を請う",
+      "決戦の地では激しい戦いが展開されている\r\n変わらず黄金竜の勢いはすさまじいが、奴の動きに\r\n不自然なものを感じるとの報告もある\r\nこれは、奴が力尽きる寸前だという兆候かも知れない\r\n過信は禁物だが、この機を逃さず注意深く攻めたい\r\n覚者たちの支援を改めて強く求める",
+      "戦果分析中",
+      "黄金竜の撃退に成功した\r\n覚者の連携力と勇気がこの成果に繋がったのだ\r\n戦果は追って報告する、白竜に感謝し待つがいい",
+      "",
+      "戦果報酬配分中",
+      "健闘を讃え報酬を配分する\r\nこの経験を活かしさらなる精進に励んでくれ\r\n黄金竜は必ずまた来る、次回も協力よろしく頼む",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

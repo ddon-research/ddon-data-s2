@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "266689cec0c20878196cb64ddd6ea9cd8da04b3f420db7ad0d43a09da3f10bf9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2596877693,
+       "hash_b": 2412759217,
+       "name": "q21015024_00_621",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2596877693,
+       "hash_b": 2412759217,
+       "name": "q21015024_00_621",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2596877693,
+       "hash_b": 2412759217,
+       "name": "q21015024_00_621",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2596877693,
+       "hash_b": 2412759217,
+       "name": "q21015024_00_621",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3539010022,
+       "hash_b": 525047394,
+       "name": "q21015024_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Treasures: 氷河裂く爪",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "洞窟や水路の奥地によく、\r\n不釣り合いなほど強い魔物がいるだろう？\r\nそいつらは、訪れる戦士や旅人と幾度となく戦い\r\n生き残ってきた歴戦の猛者なのさ\r\n――きっと、貯めこんでるものも相当なはずだぜ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

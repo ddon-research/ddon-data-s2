@@ -1,0 +1,50 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [-77505.16, 4308.6553, 28012.385],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-76874.92, 4241.2974, 29977.607],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-78428.24, 4136.4062, 29756.611],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-77627.17, 4084.2073, 29192.584],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 3,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

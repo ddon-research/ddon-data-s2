@@ -1,0 +1,177 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Enemy": {
+         "group": 8,
+         "preset_kind": 201,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [7888.9253, -1995.3524, 23773.518],
+          "angle": [0.0, -2.949606, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": 0
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Enemy": {
+         "group": 8,
+         "preset_kind": 203,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [8139.0894, -1995.3524, 24281.785],
+          "angle": [0.0, 3.001966, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": 0
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Enemy": {
+         "group": 8,
+         "preset_kind": 203,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [7196.0464, -1995.3524, 24046.514],
+          "angle": [0.0, 2.775074, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": 0
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "Enemy": {
+         "group": 8,
+         "preset_kind": 203,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [7868.913, -1995.3524, 22782.602],
+          "angle": [0.0, -2.617994, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": 0
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Enemy": {
+         "group": 8,
+         "preset_kind": 203,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [7269.2217, -1995.3524, 24229.018],
+          "angle": [0.0, 3.001966, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": 0
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "Enemy": {
+         "group": 8,
+         "preset_kind": 11,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [7672.553, -1995.3524, 24957.465],
+          "angle": [-0.0, 3.124601, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": 0
+         }
+        }
+       }
+      },
+      {
+       "id": 6,
+       "info": {
+        "Enemy": {
+         "group": 8,
+         "preset_kind": 11,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [8671.533, -1979.0869, 24313.986],
+          "angle": [1.404253, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": 0
+         }
+        }
+       }
+      },
+      {
+       "id": 7,
+       "info": {
+        "Enemy": {
+         "group": 8,
+         "preset_kind": 11,
+         "em_react_no": 2,
+         "sub_group_no": -1,
+         "return_point_2nd": false,
+         "coord": {
+          "name": "em010100",
+          "unit_id": 65792,
+          "position": [6544.059, -1993.0889, 23548.227],
+          "angle": [-0.0, 1.148436, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": 0
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

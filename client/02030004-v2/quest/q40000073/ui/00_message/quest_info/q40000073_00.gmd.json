@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5ae6c42149652a725fab303bae2f5133cdebf96b54ed4019237f3380b45f443f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3190222688,
+       "hash_b": 386080827,
+       "name": "q40000073_00_73",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3190222688,
+       "hash_b": 386080827,
+       "name": "q40000073_00_73",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Treasure from the Sea",
+      "浜辺には、時としてとんでもないモノが漂着するんだ\r\n<LQIM>が流れついた時は驚いたもんだよ\r\nもしあれを持ってる人がいるなら、<LQVA>つほど譲ってもらえないかな"
+     ]
+    }
+   }
+  }
+ }
+}

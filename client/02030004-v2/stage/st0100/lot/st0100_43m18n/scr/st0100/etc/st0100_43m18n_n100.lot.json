@@ -1,0 +1,141 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "Npc": {
+         "npc_id": 8000,
+         "npc_id_name": "野良ポーン1〈537〉",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 5,
+         "def_npc_mot_no": 11,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-111606.32, 4069.5974, -60704.516],
+          "angle": [-0.0, 0.415524, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "Npc": {
+         "npc_id": 8001,
+         "npc_id_name": "野良ポーン2〈538〉",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 1,
+         "def_npc_mot_no": 120,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-112534.77, 4078.8865, -60830.586],
+          "angle": [-0.0, 2.350561, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "Npc": {
+         "npc_id": 8002,
+         "npc_id_name": "野良ポーン3〈539〉",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 1,
+         "def_npc_mot_no": 121,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-112235.305, 4059.8242, -62529.055],
+          "angle": [-0.0, 2.065032, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Npc": {
+         "npc_id": 8004,
+         "npc_id_name": "野良ポーン5〈541〉",
+         "file_path": "",
+         "is_communicate": false,
+         "cloth_type": 0,
+         "def_npc_mot_category": 5,
+         "def_npc_mot_no": 4,
+         "think_index": 0,
+         "job_lv": 0,
+         "lantern": 0,
+         "disable_scr_adj": false,
+         "disable_ledger_finger": false,
+         "is_force_list_talk": false,
+         "is_attand": false,
+         "disable_touch_action": false,
+         "disp_else_quest_talk": true,
+         "coord": {
+          "name": "Npc",
+          "unit_id": 0,
+          "position": [-114532.69, 4296.0234, -63988.914],
+          "angle": [-0.0, 2.586496, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

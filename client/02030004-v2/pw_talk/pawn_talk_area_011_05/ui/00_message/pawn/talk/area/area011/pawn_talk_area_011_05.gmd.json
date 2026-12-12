@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ザンドラ東部の拠点といえば\r\n冒険者の町ゾマです\r\n墓荒らし達や大剣の達人が逗留している\r\nようで、得られるものも多いかと",
+      "不死者彷徨う《死者の丘》\r\nそして古き民の遺跡群――\r\n荒廃していますがなかなかどうして\r\n見どころは多い地域です",
+      "しかし、少々埃っぽいですね\r\n空気が乾燥しているからでしょうか",
+      "ザンドラ東部には\r\n死神騎士や亡霊伝説など\r\n暗い逸話が多いようです\r\n――あぁ、興味深い！",
+      "話の通じる墓荒らしはともかく\r\n話の通じぬバンデッドは困ったものですね\r\n遺跡探索時は注意するとしましょう"
+     ]
+    }
+   }
+  }
+ }
+}

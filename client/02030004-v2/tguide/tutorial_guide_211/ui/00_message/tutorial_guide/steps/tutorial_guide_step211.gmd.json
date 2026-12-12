@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "786faee93ccc1b35f4ebd9b6c65546de9e300162f4e3031eab8e47cf1732f0bd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 623580990,
+       "hash_b": 1570463043,
+       "name": "TUTORIAL_STEP_340",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "狙った敵にロープを投げて捉えることで\r\n対象に急接近することができます\r\n\r\n　【<KC WEAPON_SUB>】ロープ構え\r\n　【<KC WEAPON_SUB>】＋【<KC THROW_ROPE>】ロープ投げ\r\n\r\nまた、味方を空中高く打ち上げることもできます\r\n\r\n　【<KC CATAPULT>】連係投げ"
+     ]
+    }
+   }
+  }
+ }
+}

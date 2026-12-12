@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "洞窟探検、張り切っていきましょう！！",
+      "燐光虫の洞窟かぁ！\r\nキラキラを寝っ転がって眺めていたいなぁ",
+      "覚者さま！\r\nほら、穴ぼこがいくつも空いてますよ\r\nそれぞれ落ちる場所が違うみたいです",
+      "ツタや葉っぱが結構茂ってますね\r\n通路が隠れて見えないや",
+      "気を付けてくださいね！\r\n物陰から魔物が飛び掛かって\r\nくるかもしれません",
+      "この洞窟には、何がいるんでしょうね！\r\nまだ見てない魔物はいないかなぁ"
+     ]
+    }
+   }
+  }
+ }
+}

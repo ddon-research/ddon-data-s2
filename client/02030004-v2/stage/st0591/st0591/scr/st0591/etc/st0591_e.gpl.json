@@ -1,0 +1,215 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "459b099c046801816a1a0cc9a84c31d16eee6a488ca134da0b9af6ebba5d8b42"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 591,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 8648.91,
+              "bottom": -4740.092,
+              "vertex": [6708.61, -4740.092, -11805.018, 0.0, 6643.8, -4740.092, -19236.844, 0.0, -2896.6572, -4740.092, -19232.957, 0.0, -1136.8655, -4740.092, -11822.355, 0.0],
+              "concave_cross_pos": [289.072, -4740.092, -13878.053, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 9977.056,
+            "bottom": -5449.862,
+            "vertex": [7740.407, -5449.862, -11476.55, 0.0, 7681.2485, -5449.862, -19278.965, 0.0, -6840.7026, -5449.862, -19150.242, 0.0, -6714.8677, -5449.862, -11470.672, 0.0],
+            "concave_cross_pos": [226.68503, -5449.862, -13156.895, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3022.2744,
+            "bottom": -156.92773,
+            "vertex": [4062.0942, -156.92773, -7442.51, 0.0, 4077.0825, -156.92773, -11927.194, 0.0, -1439.5281, -156.92773, -11977.305, 0.0, -1346.8999, -156.92773, -7544.6064, 0.0],
+            "concave_cross_pos": [2051.8623, -156.92773, -9663.818, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 591,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3778.3862,
+              "bottom": -2000.0,
+              "vertex": [4169.0103, -2000.0, 362.28125, 0.0, 4101.7197, -2000.0, -8400.764, 0.0, -2122.3325, -2000.0, -6402.5107, 0.0, -2429.045, -2000.0, 395.93262, 0.0],
+              "concave_cross_pos": [2647.3699, -2000.0, -7604.6963, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5217.6963,
+            "bottom": -2517.4316,
+            "vertex": [5108.752, -2517.4316, 441.14014, 0.0, 5266.3447, -2517.4316, -9113.129, 0.0, -2846.393, -2517.4316, -7218.8086, 0.0, -3095.9702, -2517.4316, 616.5386, 0.0],
+            "concave_cross_pos": [1332.5508, -2517.4316, -7823.4185, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

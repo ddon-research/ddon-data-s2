@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "広い空間――\r\n何かの儀式に使われていたんでしょうか",
+      "開けてて、敵の攻撃を遮るものがありませんよ",
+      "――何でしょう\r\n白竜さまの気配のような――？"
+     ]
+    }
+   }
+  }
+ }
+}

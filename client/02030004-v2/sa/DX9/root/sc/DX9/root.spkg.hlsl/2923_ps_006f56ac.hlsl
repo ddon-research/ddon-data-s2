@@ -1,0 +1,56 @@
+float4 CBHDRFactor__packed0 : register(c1);
+float4 CBROPTest__packed0 : register(c2);
+float4 CBViewProjection__packed4 : register(c3);
+samplerCUBE SSEnvMap__tGlobalEnvMap : register(s3);
+sampler2D SSNormalMap__tPrimNormalMap : register(s2);
+sampler2D SSSpecularMap__tPrimMaskMap : register(s1);
+sampler2D SSWrapLinear__tBaseMap : register(s0);
+
+void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEXCOORD2, in float3 v3 : TEXCOORD3, in float4 v4 : TEXCOORD4, in float3 v5 : TEXCOORD5, in float3 v6 : TEXCOORD6, in float2 v7 : TEXCOORD7, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    float4 r3;
+    r0 = tex2D(SSWrapLinear__tBaseMap, v7);
+    r0.x = r0.w * v0.w;
+    r0.y = v0.w * -r0.w + CBROPTest__packed0.x;
+    r1 = (r0.yyyy >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
+    clip(r1.xyzw);
+    r0.yzw = -CBViewProjection__packed4.xyz + v6;
+    r1.xyz = normalize(r0.yzw).xyz;
+    r2 = tex2D(SSSpecularMap__tPrimMaskMap, v7);
+    r3 = tex2D(SSNormalMap__tPrimNormalMap, v7);
+    r0.yz = r3.wy + float2(-0.49803922, -0.49803922);
+    r0.yz = r0.yz + r0.yz;
+    r0.w = r0.y * -r0.y + 1.0;
+    r0.w = r0.z * -r0.z + r0.w;
+    r1.w = -r0.w + 0.0001;
+    r0.w = rsqrt(r0.w);
+    r0.w = 1.0 / r0.w;
+    r0.w = (r1.w >= 0 ? 0.01 : r0.w);
+    r2.xzw = r0.zzz * v4.xyz;
+    r2.xzw = r0.yyy * v3 + r2.xzw;
+    r0.yzw = r0.www * v5 + r2.xzw;
+    r3.xyz = normalize(r0.yzw).xyz;
+    r0.y = dot(r1.xyz, r3.xyz);
+    r0.y = r0.y + r0.y;
+    r1.xyz = r3.xyz * -r0.yyy + r1.xyz;
+    r1.w = 0.0;
+    r1 = texCUBElod(SSEnvMap__tGlobalEnvMap, r1);
+    r0.yzw = r1.xyz * r1.xyz;
+    r1.x = 1.0 / r1.w;
+    r0.yzw = r0.yzw * r1.xxx;
+    r1.x = r2.y * v4.w;
+    r0.yzw = r0.yzw * r1.xxx;
+    r1.xyz = min(v2, float3(1.0, 1.0, 1.0));
+    r0.yzw = r0.yzw * r1.xyz + v1;
+    r0.yzw = r0.yzw * CBHDRFactor__packed0.xxx;
+    r0.y = rsqrt(r0.y);
+    r0.z = rsqrt(r0.z);
+    r0.w = rsqrt(r0.w);
+    oC0.x = 1.0 / r0.y;
+    oC0.y = 1.0 / r0.z;
+    oC0.z = 1.0 / r0.w;
+    oC0.w = r0.x;
+}

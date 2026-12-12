@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dcbaeda99e3c161849858a53144deb34f4f7684794f98a860d8f5e520238936a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 502078485,
+       "hash_b": 276158802,
+       "name": "q40200149_00_487",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 502078485,
+       "hash_b": 276158802,
+       "name": "q40200149_00_487",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "塔攻略の打ち合わせ？",
+      "この前、バルコニーから外を眺めてたら\r\nなんと<LQVA>匹もの<LQEM>が塔の周りをウロウロしてたの！\r\nきっと中に入り込もうとしてるのよ\r\nこの塔、一体どうなっちゃうのかしら～"
+     ]
+    }
+   }
+  }
+ }
+}

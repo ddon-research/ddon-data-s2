@@ -1,0 +1,181 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a481186659245af88c6c2da69ecc43fcf4ea26a494dfe884ccb324ae45dce5ed"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3570280554,
+       "hash_b": 825766932,
+       "name": "AREA_NAME_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 978955040,
+       "hash_b": 2840235619,
+       "name": "AREA_NAME_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3606829017,
+       "hash_b": 3734706254,
+       "name": "AREA_NAME_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1007135733,
+       "hash_b": 1121909964,
+       "name": "AREA_NAME_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3500529420,
+       "hash_b": 890202849,
+       "name": "AREA_NAME_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1043485766,
+       "hash_b": 2910703766,
+       "name": "AREA_NAME_6",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3532662975,
+       "hash_b": 3668723387,
+       "name": "AREA_NAME_7",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 817605215,
+       "hash_b": 1317478355,
+       "name": "AREA_NAME_8",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3692680870,
+       "hash_b": 961972734,
+       "name": "AREA_NAME_9",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1786038527,
+       "hash_b": 2165226023,
+       "name": "AREA_NAME_11",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3236241900,
+       "hash_b": 2383725370,
+       "name": "AREA_NAME_10",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1320678795,
+       "hash_b": 2418028800,
+       "name": "AREA_NAME_12",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3827702936,
+       "hash_b": 2671396893,
+       "name": "AREA_NAME_13",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 120688483,
+       "hash_b": 2994546510,
+       "name": "AREA_NAME_14",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2912970352,
+       "hash_b": 3177668179,
+       "name": "AREA_NAME_15",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2304989956,
+       "hash_b": 2890519924,
+       "name": "AREA_NAME_16",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 603107863,
+       "hash_b": 2740169833,
+       "name": "AREA_NAME_17",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hidell Plains",
+      "Breya Coast",
+      "Mysree Forest",
+      "Volden Mines",
+      "Dowe Valley",
+      "Mysree Grove",
+      "Deenan Woods",
+      "Betland Plains",
+      "Northern Betland Plains",
+      "Eastern Zandora",
+      "Zandora Wastelands",
+      "Mergoda Ruins",
+      "Bloodbane Isle",
+      "Elan Water Grove",
+      "Farana Plains",
+      "Morrow Forest",
+      "Kingal Canyon"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c647567b57fd407796f704e41d55f3eec75b0378c798f2dacc1fc0fdb6a4ee64"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4176408319,
+       "hash_b": 683626622,
+       "name": "q40201008_00_348",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4176408319,
+       "hash_b": 683626622,
+       "name": "q40201008_00_348",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ボルド鉱山：物資供給",
+      "ここキノザに長期ご滞在の覚者様がた！\r\n温泉をお楽しみになる合間で結構です、<LQIM>を<LQVA>つほど集めていただけませんかね\r\n特産品を使った趣向を考えておりまして――"
+     ]
+    }
+   }
+  }
+ }
+}

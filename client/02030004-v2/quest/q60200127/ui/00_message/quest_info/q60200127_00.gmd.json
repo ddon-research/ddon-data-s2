@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7bf1540ec217f577b0042ca2357acdfc14bbc1d6c9b49297a433d850da8527c0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3735859217,
+       "hash_b": 2324571306,
+       "name": "q60200127_00_169",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3735859217,
+       "hash_b": 2324571306,
+       "name": "q60200127_00_169",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3500177018,
+       "hash_b": 3582863974,
+       "name": "q60200127_00_2315",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2737830562,
+       "hash_b": 768776359,
+       "name": "q60200127_00_2316",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 997883093,
+       "hash_b": 2048461080,
+       "name": "q60200127_00_2317",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1572521260,
+       "hash_b": 3587538015,
+       "name": "q60200127_00_2318",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3320791899,
+       "hash_b": 2183065056,
+       "name": "q60200127_00_2319",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3427481208,
+       "hash_b": 3934344688,
+       "name": "q60200127_00_2320",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1411297295,
+       "hash_b": 3175793743,
+       "name": "q60200127_00_2321",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1224077325,
+       "hash_b": 2185608153,
+       "name": "q60200127_00_2314",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "戦技の継承　エレメントアーチャ―求道試練４",
+      "To learn new Element Archer tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"<STG 803>\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

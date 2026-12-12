@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あちこち崩れちゃいますが\r\n頑丈そうな水路です",
+      "そうだ覚者さま、変色した水には注意です\r\n毒化してることが多いようなんで\r\n入るなら備えが必要ですよ",
+      "水っけが多いとこにゃ\r\nそういう魔物が湧きますね",
+      "水路の中にゃ、ずるずる滑り落ちそうな\r\n場所もあるんで注意してくださいよ"
+     ]
+    }
+   }
+  }
+ }
+}

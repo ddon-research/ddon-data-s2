@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "quest\\70021001\\q70021001_st0201",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70021001\\st0201_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  }
+ ]
+}

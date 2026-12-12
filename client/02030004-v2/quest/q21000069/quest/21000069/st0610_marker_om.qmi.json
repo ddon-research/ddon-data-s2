@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 610,
+     "stage_no_name": "Oswald's Armor Shop",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [934.7711, -852.20056, 448.53302],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [934.7711, -852.20056, 448.53302],
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

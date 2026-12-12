@@ -1,0 +1,26 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_onlinest_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_onlinest",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_entryboard\\entryboard_info",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a5e78fd01df355d99816f430eeeb9334844ff055ad4794e1e381f509bb6ef443"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 123370262,
+       "hash_b": 1528635497,
+       "name": "q20075009_00_426",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 123370262,
+       "hash_b": 1528635497,
+       "name": "q20075009_00_426",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 123370262,
+       "hash_b": 1528635497,
+       "name": "q20075009_00_426",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 123370262,
+       "hash_b": 1528635497,
+       "name": "q20075009_00_426",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3346193493,
+       "hash_b": 2224434451,
+       "name": "q20075009_00_1180",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1596414498,
+       "hash_b": 3546135724,
+       "name": "q20075009_00_1181",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 749262586,
+       "hash_b": 721489517,
+       "name": "q20075009_00_1182",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Urgent Inspection: Northern Betland Plains Treasure Expedition",
+      "探索者から話を聞き\r\n探索の障害排除に協力する",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "貴重な財宝を探し求める者が\r\n様々な場所をうろついているようだ\r\n各地にて覚者の協力を求めているとの事",
+      "Investigate the specified location",
+      "Defeat the encountered dangerous enemy",
+      "Report back to the Seeker"
+     ]
+    }
+   }
+  }
+ }
+}

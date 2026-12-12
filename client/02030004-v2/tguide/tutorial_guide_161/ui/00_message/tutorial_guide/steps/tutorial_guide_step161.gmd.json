@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "be1c9a73b0135a3daee2dae9693f052c636ea2a314302cc29d5f368cd0050715"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1574083330,
+       "hash_b": 1774862382,
+       "name": "TUTORIAL_STEP_157",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1924695779,
+       "hash_b": 3242286979,
+       "name": "TUTORIAL_STEP_287",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 445143200,
+       "hash_b": 884269256,
+       "name": "TUTORIAL_STEP_411",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《ジョブ修練ログ》</COL>では、あなたがこれまでに\r\nジョブマスターから受けた修練の状況が\r\n記録されています\r\n\r\n現在進めている課題や、\r\nジョブごとの達成度をここで確認しましょう",
+      "《ジョブ修練》に取り組む上で、いくつか\r\n覚えておくべきことがあります\r\n\r\n＜注意点＞\r\n　①修練課題は、対応するジョブで行う\r\n　②討伐方法は不問\r\n　　課題スキルを使わなくてもＯＫ\r\n　③同じ戦闘エリアなら\r\n　　他のパーティーメンバーが討伐してもＯＫ",
+      "<COL ffdc78>また、実際にレベルアップするには\r\n戦技補佐に話しかけ、それまでの\r\nレベルアップ同様にジョブポイントを\r\n支払う必要があります</COL>\r\n\r\nパーティーの仲間と協力し、\r\n多くの課題をこなして技のレベルアップを\r\n目指しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "22daf324803b6bb9b01cb4da6904a3d84cb36d475968088376f24293da80edc9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1416140177,
+       "hash_b": 3025813110,
+       "name": "TUTORIAL_STEP_123",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1751707366,
+       "hash_b": 3381599586,
+       "name": "TUTORIAL_STEP_256",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ハンターは弓による射撃を得意とする\r\n遠隔攻撃の名手です。空の敵、大型敵相手の\r\n弱点狙撃で特に真価を発揮します\r\n\r\n＜基本操作＞\r\n　【<KC HOLD_BOW>】弓構え\r\n　構えながら【<KC SHOOT>】弓射ち\r\n　【<KC RELOAD>】矢の装填\r\n　【<KC ATTACK1>】前蹴り",
+      "また、矢の装填ゲージの水色と青の部分は装填の\r\n<COL ffdc78>《ジャストタイミング》</COL>を示しています\r\nそのタイミングで<PADM>【<ICON STG_TOUCH>ボタン】<KEYM>【<ICON KB_R>】</KEYM>を押すと<COL ffdc78>\r\n《達人装填》</COL>となりスキが短縮、威力が上昇します\r\n\r\n　青（Ｇｒｅａｔ！！）\r\n　　　　スキ短縮、 弓射ちの初撃が３本に\r\n\r\n　水色（Ｇｏｏｄ！）\r\n　　　　スキ短縮"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 4,
+     "polygon_num": 2,
+     "texture_num": 0,
+     "bounding_sphere": [179.5979, -614.61945, -2721.44, 2889.1814],
+     "bounding_box": [-2580.2124, -614.61945, -5538.94, 0.0, 2939.4082, -614.61945, 96.06018, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [179.5979, -614.61945, -2721.44, 3943.9648]
+      }
+     ],
+     "materials": [
+      "SCR030_D_lake__25"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 4,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 6,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 3,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [179.5979, -614.61945, -2721.44, 2889.1814],
+         "aabb": [-2580.2124, -614.61945, -5538.94, 0.0, 2939.4082, -614.61945, 96.06018, 0.0],
+         "obb": [-0.50000995, 0.0, 0.86601967, 0.0, 0.86601967, 0.0, 0.50000995, 0.0, 0.0, 1.0, 0.0, 0.0, 179.59851, -614.61945, -2721.4395, 1.0, 2120.273, 1962.6469, 0.0, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "iLY3RaWnGcQShV/Ff/5//z9/7AApwZVE9MlMRKWnGcTQHsBCf/5//z9/7ACURJVEqPrlw6WnGcSFF63Ff/5//z9/7AApwSrBZkMhxaWnGcQAUunEf/5//z9/7ACURCrB",
+     "indices": "AAACAAEAAQACAAMA"
+    }
+   }
+  }
+ }
+}

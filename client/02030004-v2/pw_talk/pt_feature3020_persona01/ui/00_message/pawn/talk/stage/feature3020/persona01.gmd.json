@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "かなり状態の良い塔ですね\r\n割と最近まで、人の手が入っていたようです",
+      "こういった場所は必ず魔物やならず者が\r\n潜んでいます\r\n覚者さま、周囲にご注意を",
+      "何か使えるものがあるかもしれませんね"
+     ]
+    }
+   }
+  }
+ }
+}

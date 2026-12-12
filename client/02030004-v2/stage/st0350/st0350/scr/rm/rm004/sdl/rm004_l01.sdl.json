@@ -1,0 +1,9091 @@
+{
+ "class": "rScheduler",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "scheduler": {
+    "V22": {
+     "crc": 2571296016,
+     "frame_max": 86400,
+     "floor_frame": false,
+     "reserved": 0,
+     "base_track": 0,
+     "meta_data": 5916,
+     "tracks": [
+      {
+       "track_type": 1,
+       "track_type_name": "TYPE_ROOT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 0,
+         "text": "Root"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 3,
+       "track_type_name": "TYPE_SYSTEM",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 5,
+         "text": "Shadow"
+        }
+       },
+       "prop_index": 2081148047,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 12,
+         "text": "mManagementEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 0,
+       "key_value": 8,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 30,
+         "text": "SpotShadowMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 12,
+       "key_value": 24,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 256
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 48,
+         "text": "SpotShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 28,
+       "key_value": 40,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 66,
+         "text": "PointShadowMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 44,
+       "key_value": 56,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 64
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 85,
+         "text": "PointShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 60,
+       "key_value": 72,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 104,
+         "text": "mQueryEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 76,
+       "key_value": 88,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 117,
+         "text": "mQueryDispEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 92,
+       "key_value": 104,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 134,
+         "text": "mQueryFrameLatencyTolerance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 108,
+       "key_value": 120,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 3
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 162,
+         "text": "mQueryVisibleThresholdPixelNumber"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 124,
+       "key_value": 136,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 196,
+         "text": "mFadeDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 140,
+       "key_value": 152,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 5000.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 210,
+         "text": "mVisibleDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 156,
+       "key_value": 168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 8000.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 227,
+         "text": "mResourceNum"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 172,
+       "key_value": 184,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 240,
+         "text": "mAttenuationDelta"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 188,
+       "key_value": 200,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.05
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 258,
+         "text": "mBlendWeightPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 204,
+       "key_value": 216,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 279,
+         "text": "mThresholdPriorityDelta"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 220,
+       "key_value": 232,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 303,
+         "text": "BlinkPointLightA50"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 236,
+       "key_value": 248,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 252,
+       "key_value": 264,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [7.242334, 4.635094, 2.027854, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 280,
+       "key_value": 296,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 300,
+       "key_value": 312,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 316,
+       "key_value": 328,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-254.04443, 325.45654, 508.04312, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 344,
+       "key_value": 360,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 364,
+       "key_value": 376,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 700.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 379,
+         "text": "mBlinkEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 380,
+       "key_value": 392,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 392,
+         "text": "LightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 396,
+       "key_value": 408,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [8.1, 4.474441, 2.057401, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 403,
+         "text": "mBlinkIntensityMax"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 424,
+       "key_value": 440,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 422,
+         "text": "mBlinkIntensityMin"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 444,
+       "key_value": 456,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 441,
+         "text": "mBlinkSpeed"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 460,
+       "key_value": 472,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 35.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 453,
+         "text": "mBlinkAmpRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 476,
+       "key_value": 488,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 469,
+         "text": "mBlinkSpeedRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 492,
+       "key_value": 504,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 487,
+         "text": "PointShadowExt"
+        }
+       },
+       "prop_index": 111423333,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 502,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 508,
+       "key_value": 520,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 515,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 524,
+       "key_value": 536,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 530,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 540,
+       "key_value": 552,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 128
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 539,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 556,
+       "key_value": 568,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 8192.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 559,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 572,
+       "key_value": 584,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 575,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 588,
+       "key_value": 600,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 590,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 604,
+       "key_value": 616,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 611,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 620,
+       "key_value": 632,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 624,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 636,
+       "key_value": 648,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 637,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 652,
+       "key_value": 664,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 649,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 668,
+       "key_value": 680,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 666,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 684,
+       "key_value": 696,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 677,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 700,
+       "key_value": 712,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 32,
+       "name": {
+        "meta": {
+         "at": 696,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 716,
+       "key_value": 728,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 17
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 710,
+         "text": "BlinkPointLightA51"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 732,
+       "key_value": 744,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 748,
+       "key_value": 760,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [7.521916, 7.598509, 2.127584, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 776,
+       "key_value": 792,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 796,
+       "key_value": 808,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 812,
+       "key_value": 824,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-61.973877, 314.3529, -1143.552, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 840,
+       "key_value": 856,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 10.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 860,
+       "key_value": 872,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 600.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 379,
+         "text": "mBlinkEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 876,
+       "key_value": 888,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 392,
+         "text": "LightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 892,
+       "key_value": 904,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [8.1, 5.184, 2.268001, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 403,
+         "text": "mBlinkIntensityMax"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 920,
+       "key_value": 936,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 422,
+         "text": "mBlinkIntensityMin"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 940,
+       "key_value": 952,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 441,
+         "text": "mBlinkSpeed"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 956,
+       "key_value": 968,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 35.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 453,
+         "text": "mBlinkAmpRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 972,
+       "key_value": 984,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 47,
+       "name": {
+        "meta": {
+         "at": 469,
+         "text": "mBlinkSpeedRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 988,
+       "key_value": 1000,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 487,
+         "text": "PointShadowExt"
+        }
+       },
+       "prop_index": 111423333,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 502,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1004,
+       "key_value": 1016,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 515,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1020,
+       "key_value": 1032,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 530,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1036,
+       "key_value": 1048,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 128
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 539,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1052,
+       "key_value": 1064,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 8192.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 559,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1068,
+       "key_value": 1080,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 575,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1084,
+       "key_value": 1096,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 590,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1100,
+       "key_value": 1112,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 611,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1116,
+       "key_value": 1128,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 624,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1132,
+       "key_value": 1144,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 637,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1148,
+       "key_value": 1160,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 649,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1164,
+       "key_value": 1176,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 666,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1180,
+       "key_value": 1192,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 677,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1196,
+       "key_value": 1208,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 62,
+       "name": {
+        "meta": {
+         "at": 696,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1212,
+       "key_value": 1224,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 47
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 729,
+         "text": "BlinkPointLightA52"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1228,
+       "key_value": 1240,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1244,
+       "key_value": 1256,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [5.796075, 2.799736, 1.622901, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1272,
+       "key_value": 1288,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1292,
+       "key_value": 1304,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1308,
+       "key_value": 1320,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-2344.5642, 201.83247, -2813.1108, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1336,
+       "key_value": 1352,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1356,
+       "key_value": 1368,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 700.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 379,
+         "text": "mBlinkEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1372,
+       "key_value": 1384,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 392,
+         "text": "LightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1388,
+       "key_value": 1400,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [8.1, 4.600801, 2.268001, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 403,
+         "text": "mBlinkIntensityMax"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1416,
+       "key_value": 1432,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 422,
+         "text": "mBlinkIntensityMin"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1436,
+       "key_value": 1448,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 441,
+         "text": "mBlinkSpeed"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1452,
+       "key_value": 1464,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 35.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 453,
+         "text": "mBlinkAmpRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1468,
+       "key_value": 1480,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 77,
+       "name": {
+        "meta": {
+         "at": 469,
+         "text": "mBlinkSpeedRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1484,
+       "key_value": 1496,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 487,
+         "text": "PointShadowExt"
+        }
+       },
+       "prop_index": 111423333,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 502,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1500,
+       "key_value": 1512,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 515,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1516,
+       "key_value": 1528,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 530,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1532,
+       "key_value": 1544,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 128
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 539,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1548,
+       "key_value": 1560,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 8192.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 559,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1564,
+       "key_value": 1576,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 575,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1580,
+       "key_value": 1592,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 590,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1596,
+       "key_value": 1608,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 611,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1612,
+       "key_value": 1624,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 624,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1628,
+       "key_value": 1640,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 637,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1644,
+       "key_value": 1656,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 649,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1660,
+       "key_value": 1672,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 666,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1676,
+       "key_value": 1688,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 677,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1692,
+       "key_value": 1704,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 92,
+       "name": {
+        "meta": {
+         "at": 696,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1708,
+       "key_value": 1720,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 77
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 748,
+         "text": "BlinkPointLightA53"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1724,
+       "key_value": 1736,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1740,
+       "key_value": 1752,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [5.796075, 2.799736, 1.622901, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1768,
+       "key_value": 1784,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1788,
+       "key_value": 1800,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1804,
+       "key_value": 1816,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [2334.7107, 297.84897, -3819.7146, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1832,
+       "key_value": 1848,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 10.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1852,
+       "key_value": 1864,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 600.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 379,
+         "text": "mBlinkEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1868,
+       "key_value": 1880,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 392,
+         "text": "LightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1884,
+       "key_value": 1896,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [8.1, 4.600801, 2.268001, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 403,
+         "text": "mBlinkIntensityMax"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1912,
+       "key_value": 1928,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 422,
+         "text": "mBlinkIntensityMin"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1932,
+       "key_value": 1944,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 441,
+         "text": "mBlinkSpeed"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1948,
+       "key_value": 1960,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 35.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 453,
+         "text": "mBlinkAmpRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1964,
+       "key_value": 1976,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 107,
+       "name": {
+        "meta": {
+         "at": 469,
+         "text": "mBlinkSpeedRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1980,
+       "key_value": 1992,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 487,
+         "text": "PointShadowExt"
+        }
+       },
+       "prop_index": 111423333,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 502,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1996,
+       "key_value": 2008,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 515,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2012,
+       "key_value": 2024,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 530,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2028,
+       "key_value": 2040,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 128
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 539,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2044,
+       "key_value": 2056,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 8192.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 559,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2060,
+       "key_value": 2072,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 575,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2076,
+       "key_value": 2088,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 590,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2092,
+       "key_value": 2104,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 611,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2108,
+       "key_value": 2120,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 624,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2124,
+       "key_value": 2136,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 637,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2140,
+       "key_value": 2152,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 649,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2156,
+       "key_value": 2168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 666,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2172,
+       "key_value": 2184,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 677,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2188,
+       "key_value": 2200,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 696,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2204,
+       "key_value": 2216,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 107
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 767,
+         "text": "BlinkPointLightA54"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2220,
+       "key_value": 2232,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2236,
+       "key_value": 2248,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [5.796075, 2.799736, 1.622901, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2264,
+       "key_value": 2280,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2284,
+       "key_value": 2296,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2300,
+       "key_value": 2312,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [1542.5989, 279.06726, -1650.7532, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2328,
+       "key_value": 2344,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2348,
+       "key_value": 2360,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 700.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 379,
+         "text": "mBlinkEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2364,
+       "key_value": 2376,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 392,
+         "text": "LightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2380,
+       "key_value": 2392,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [8.1, 4.600801, 2.268001, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 403,
+         "text": "mBlinkIntensityMax"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2408,
+       "key_value": 2424,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 422,
+         "text": "mBlinkIntensityMin"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2428,
+       "key_value": 2440,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 441,
+         "text": "mBlinkSpeed"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2444,
+       "key_value": 2456,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 35.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 453,
+         "text": "mBlinkAmpRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2460,
+       "key_value": 2472,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 137,
+       "name": {
+        "meta": {
+         "at": 469,
+         "text": "mBlinkSpeedRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2476,
+       "key_value": 2488,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 487,
+         "text": "PointShadowExt"
+        }
+       },
+       "prop_index": 111423333,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 502,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2492,
+       "key_value": 2504,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 515,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2508,
+       "key_value": 2520,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 530,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2524,
+       "key_value": 2536,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 128
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 539,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2540,
+       "key_value": 2552,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 8192.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 559,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2556,
+       "key_value": 2568,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 575,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2572,
+       "key_value": 2584,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 590,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2588,
+       "key_value": 2600,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 611,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2604,
+       "key_value": 2616,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 624,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2620,
+       "key_value": 2632,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 637,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2636,
+       "key_value": 2648,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 649,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2652,
+       "key_value": 2664,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 666,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2668,
+       "key_value": 2680,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 677,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2684,
+       "key_value": 2696,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 152,
+       "name": {
+        "meta": {
+         "at": 696,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2700,
+       "key_value": 2712,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 137
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 786,
+         "text": "BlinkPointLightA55"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2716,
+       "key_value": 2728,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2732,
+       "key_value": 2744,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [5.796075, 2.799736, 1.622901, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2760,
+       "key_value": 2776,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2780,
+       "key_value": 2792,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2796,
+       "key_value": 2808,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [493.90204, 314.3529, -4170.785, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2824,
+       "key_value": 2840,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2844,
+       "key_value": 2856,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 700.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 379,
+         "text": "mBlinkEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2860,
+       "key_value": 2872,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 392,
+         "text": "LightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2876,
+       "key_value": 2888,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [8.1, 5.184, 2.268001, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 403,
+         "text": "mBlinkIntensityMax"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2904,
+       "key_value": 2920,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 422,
+         "text": "mBlinkIntensityMin"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2924,
+       "key_value": 2936,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 441,
+         "text": "mBlinkSpeed"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2940,
+       "key_value": 2952,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 35.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 453,
+         "text": "mBlinkAmpRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2956,
+       "key_value": 2968,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 167,
+       "name": {
+        "meta": {
+         "at": 469,
+         "text": "mBlinkSpeedRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2972,
+       "key_value": 2984,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 487,
+         "text": "PointShadowExt"
+        }
+       },
+       "prop_index": 111423333,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 502,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2988,
+       "key_value": 3000,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 515,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3004,
+       "key_value": 3016,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 530,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3020,
+       "key_value": 3032,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 128
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 539,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3036,
+       "key_value": 3048,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 8192.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 559,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3052,
+       "key_value": 3064,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 575,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3068,
+       "key_value": 3080,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 590,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3084,
+       "key_value": 3096,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 611,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3100,
+       "key_value": 3112,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 624,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3116,
+       "key_value": 3128,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 637,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3132,
+       "key_value": 3144,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 649,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3148,
+       "key_value": 3160,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 666,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3164,
+       "key_value": 3176,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 677,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3180,
+       "key_value": 3192,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 182,
+       "name": {
+        "meta": {
+         "at": 696,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3196,
+       "key_value": 3208,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 167
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 805,
+         "text": "BlinkPointLightA56"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3212,
+       "key_value": 3224,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3228,
+       "key_value": 3240,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [5.814425, 1.890154, 0.348865, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3256,
+       "key_value": 3272,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3276,
+       "key_value": 3288,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3292,
+       "key_value": 3304,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-1045.4529, 314.3529, -1806.7759, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3320,
+       "key_value": 3336,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3340,
+       "key_value": 3352,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 600.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 379,
+         "text": "mBlinkEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3356,
+       "key_value": 3368,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 392,
+         "text": "LightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3372,
+       "key_value": 3384,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [8.1, 5.184, 2.268001, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 403,
+         "text": "mBlinkIntensityMax"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3400,
+       "key_value": 3416,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 422,
+         "text": "mBlinkIntensityMin"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3420,
+       "key_value": 3432,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 441,
+         "text": "mBlinkSpeed"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3436,
+       "key_value": 3448,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 35.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 453,
+         "text": "mBlinkAmpRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3452,
+       "key_value": 3464,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 197,
+       "name": {
+        "meta": {
+         "at": 469,
+         "text": "mBlinkSpeedRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3468,
+       "key_value": 3480,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 487,
+         "text": "PointShadowExt"
+        }
+       },
+       "prop_index": 111423333,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 502,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3484,
+       "key_value": 3496,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 515,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3500,
+       "key_value": 3512,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 530,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3516,
+       "key_value": 3528,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 128
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 539,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3532,
+       "key_value": 3544,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 8192.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 559,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3548,
+       "key_value": 3560,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 575,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3564,
+       "key_value": 3576,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 590,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3580,
+       "key_value": 3592,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 611,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3596,
+       "key_value": 3608,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 624,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3612,
+       "key_value": 3624,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 637,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3628,
+       "key_value": 3640,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 649,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3644,
+       "key_value": 3656,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 666,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3660,
+       "key_value": 3672,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 677,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3676,
+       "key_value": 3688,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 212,
+       "name": {
+        "meta": {
+         "at": 696,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3692,
+       "key_value": 3704,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 197
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 824,
+         "text": "DayNightSpotLight3"
+        }
+       },
+       "prop_index": 1346365498,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3708,
+       "key_value": 3720,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 843,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3724,
+       "key_value": 3736,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 180
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3740,
+       "key_value": 3752,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [4.148, 5.76816, 6.1, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3768,
+       "key_value": 3784,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [658.16473, 1668.5886, -2096.146, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3800,
+       "key_value": 3816,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 800.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3820,
+       "key_value": 3832,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 2500.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 853,
+         "text": "mCone"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3836,
+       "key_value": 3848,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 90.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 859,
+         "text": "mSpread"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3852,
+       "key_value": 3864,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 70.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 867,
+         "text": "mFalloff"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3868,
+       "key_value": 3880,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.5
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 876,
+         "text": "mLightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3884,
+       "key_value": 3896,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [4.148, 5.76816, 6.1, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 888,
+         "text": "mLightDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3912,
+       "key_value": 3928,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-0.4783, -0.862119, -0.167274, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 898,
+         "text": "LightShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3944,
+       "key_value": 3960,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 916,
+         "text": "LightShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3964,
+       "key_value": 3976,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 934,
+         "text": "mEnableNightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3980,
+       "key_value": 3992,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 227,
+       "name": {
+        "meta": {
+         "at": 952,
+         "text": "mNightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3996,
+       "key_value": 4008,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [1.05855, 1.737057, 3.285821, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 964,
+         "text": "PointLight_S"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 243,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4024,
+       "key_value": 4040,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 243,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4044,
+       "key_value": 4056,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.5625, 0.87375, 0.9375, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 243,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4072,
+       "key_value": 4088,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 243,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4092,
+       "key_value": 4104,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 243,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4108,
+       "key_value": 4120,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [965.3081, 691.0112, -1540.658, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 243,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4136,
+       "key_value": 4152,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 243,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4156,
+       "key_value": 4168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 900.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 977,
+         "text": "DayNightPointLight"
+        }
+       },
+       "prop_index": 1615324988,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4172,
+       "key_value": 4184,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 843,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4188,
+       "key_value": 4200,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 127
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4204,
+       "key_value": 4216,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [1.0, 1.0, 1.0, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4232,
+       "key_value": 4248,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-599.8208, 645.9641, -4104.6816, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4264,
+       "key_value": 4280,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4284,
+       "key_value": 4296,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 900.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 996,
+         "text": "mEnableBlink"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4300,
+       "key_value": 4312,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 876,
+         "text": "mLightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4316,
+       "key_value": 4328,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.5625, 0.87375, 0.9375, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 898,
+         "text": "LightShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4344,
+       "key_value": 4360,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 916,
+         "text": "LightShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4364,
+       "key_value": 4376,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 1009,
+         "text": "mEnableTimeCtrl"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4380,
+       "key_value": 4392,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 1025,
+         "text": "On Hour"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4396,
+       "key_value": 4408,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 18
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 1033,
+         "text": "On Minute"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4412,
+       "key_value": 4424,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 1043,
+         "text": "On Change msec"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4428,
+       "key_value": 4440,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 30
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 1058,
+         "text": "Off Hour"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4444,
+       "key_value": 4456,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 22
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 1067,
+         "text": "Off Minute"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4460,
+       "key_value": 4472,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 1078,
+         "text": "Off Change msec"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4476,
+       "key_value": 4488,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 30
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 403,
+         "text": "mBlinkIntensityMax"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4492,
+       "key_value": 4504,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 422,
+         "text": "mBlinkIntensityMin"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4508,
+       "key_value": 4520,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 441,
+         "text": "mBlinkSpeed"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4524,
+       "key_value": 4536,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 35.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 453,
+         "text": "mBlinkAmpRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4540,
+       "key_value": 4552,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 469,
+         "text": "mBlinkSpeedRandom"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4556,
+       "key_value": 4568,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 934,
+         "text": "mEnableNightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4572,
+       "key_value": 4584,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 251,
+       "name": {
+        "meta": {
+         "at": 952,
+         "text": "mNightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4588,
+       "key_value": 4600,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.150432, 0.270322, 0.498575, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 964,
+         "text": "PointLight_S"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 276,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4616,
+       "key_value": 4632,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 276,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4636,
+       "key_value": 4648,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.202009, 0.383363, 0.420508, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 276,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4664,
+       "key_value": 4680,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 276,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4684,
+       "key_value": 4696,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 276,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4700,
+       "key_value": 4712,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [1795.4517, 56.017082, -5249.129, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 276,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4728,
+       "key_value": 4744,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 276,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4748,
+       "key_value": 4760,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 700.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 964,
+         "text": "PointLight_S"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 284,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4764,
+       "key_value": 4776,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 284,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4780,
+       "key_value": 4792,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.5625, 0.87375, 0.9375, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 284,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4808,
+       "key_value": 4824,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 284,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4828,
+       "key_value": 4840,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 284,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4844,
+       "key_value": 4856,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [2333.6877, 165.04819, -571.95575, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 284,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4872,
+       "key_value": 4888,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 284,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4892,
+       "key_value": 4904,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 500.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 964,
+         "text": "PointLight_S"
+        }
+       },
+       "prop_index": 460849085,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 292,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4908,
+       "key_value": 4920,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 292,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4924,
+       "key_value": 4936,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.5625, 0.87375, 0.9375, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 292,
+       "name": {
+        "meta": {
+         "at": 336,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4952,
+       "key_value": 4968,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 292,
+       "name": {
+        "meta": {
+         "at": 349,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4972,
+       "key_value": 4984,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 292,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4988,
+       "key_value": 5000,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-2612.5754, 188.95906, 226.59164, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 292,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5016,
+       "key_value": 5032,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 50.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 292,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5036,
+       "key_value": 5048,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 800.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 1094,
+         "text": "DayNightSpotLight1"
+        }
+       },
+       "prop_index": 1346365498,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5052,
+       "key_value": 5064,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 843,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5068,
+       "key_value": 5080,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 180
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5084,
+       "key_value": 5096,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [48.42487, 50.0, 44.19887, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5112,
+       "key_value": 5128,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [103.22582, 2071.2063, 2784.9531, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5144,
+       "key_value": 5160,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1450.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5164,
+       "key_value": 5176,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1850.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 853,
+         "text": "mCone"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5180,
+       "key_value": 5192,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 30.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 859,
+         "text": "mSpread"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5196,
+       "key_value": 5208,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 15.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 867,
+         "text": "mFalloff"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5212,
+       "key_value": 5224,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.5
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 876,
+         "text": "mLightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5228,
+       "key_value": 5240,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [11.0, 10.868001, 9.900002, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 888,
+         "text": "mLightDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5256,
+       "key_value": 5272,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.00007, -1.0, -0.000071, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 898,
+         "text": "LightShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5288,
+       "key_value": 5304,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 916,
+         "text": "LightShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5308,
+       "key_value": 5320,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 934,
+         "text": "mEnableNightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5324,
+       "key_value": 5336,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 300,
+       "name": {
+        "meta": {
+         "at": 952,
+         "text": "mNightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5340,
+       "key_value": 5352,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [1.059077, 1.785681, 3.444235, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 1113,
+         "text": "DayNightSpotLight2"
+        }
+       },
+       "prop_index": 1346365498,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 322,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5368,
+       "key_value": 5384,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 843,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5388,
+       "key_value": 5400,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 180
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5404,
+       "key_value": 5416,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [48.42487, 50.0, 44.19887, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 362,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5432,
+       "key_value": 5448,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [3713.169, 1271.4209, -710.55725, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 367,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5464,
+       "key_value": 5480,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1100.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5484,
+       "key_value": 5496,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1550.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 853,
+         "text": "mCone"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5500,
+       "key_value": 5512,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 40.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 859,
+         "text": "mSpread"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5516,
+       "key_value": 5528,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 15.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 867,
+         "text": "mFalloff"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5532,
+       "key_value": 5544,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.5
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 876,
+         "text": "mLightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5548,
+       "key_value": 5560,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [11.0, 10.868001, 9.900002, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 888,
+         "text": "mLightDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5576,
+       "key_value": 5592,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-0.194576, -0.98084, 0.00962, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 898,
+         "text": "LightShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5608,
+       "key_value": 5624,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 916,
+         "text": "LightShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5628,
+       "key_value": 5640,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 934,
+         "text": "mEnableNightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5644,
+       "key_value": 5656,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 316,
+       "name": {
+        "meta": {
+         "at": 952,
+         "text": "mNightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5660,
+       "key_value": 5672,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [1.05855, 1.737057, 3.285821, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 1132,
+         "text": "SpotShadowExt3"
+        }
+       },
+       "prop_index": 824998830,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 502,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5688,
+       "key_value": 5704,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 515,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5708,
+       "key_value": 5720,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 530,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5724,
+       "key_value": 5736,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 256
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 539,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5740,
+       "key_value": 5752,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 6000.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 559,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5756,
+       "key_value": 5768,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 575,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5772,
+       "key_value": 5784,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 611,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5788,
+       "key_value": 5800,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 624,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5804,
+       "key_value": 5816,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 637,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5820,
+       "key_value": 5832,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 649,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5836,
+       "key_value": 5848,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 666,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5852,
+       "key_value": 5864,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 677,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5868,
+       "key_value": 5880,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 696,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5884,
+       "key_value": 5896,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 316
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 332,
+       "name": {
+        "meta": {
+         "at": 590,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5900,
+       "key_value": 5912,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

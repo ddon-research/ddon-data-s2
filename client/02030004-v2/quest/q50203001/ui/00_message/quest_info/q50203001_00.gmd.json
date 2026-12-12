@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f26ecfa110138c3ce5a28106236a1fe9f6397b6d177fe0bec9ff7846dbc15270"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4276807930,
+       "hash_b": 3325180858,
+       "name": "q50203001_00_66",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4276807930,
+       "hash_b": 3325180858,
+       "name": "q50203001_00_66",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1769902049,
+       "hash_b": 2181428199,
+       "name": "q50203001_00_2728",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4046129558,
+       "hash_b": 3587072600,
+       "name": "q50203001_00_2729",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "大地の怒り・限界域",
+      "竜の翼たる歴戦の覚者たちよ\r\n侵食されゆく大地に怒り\r\n我を忘れた強大な魔物が現れた\r\n白き竜の力をもってこれを退けよ",
+      "制限時間内に甲竜を討伐し《<SPOT 877>村》の安全を確保する",
+      "呪符を探し出し 破壊して魔物を打ち払う"
+     ]
+    }
+   }
+  }
+ }
+}

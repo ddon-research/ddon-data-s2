@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a05298fe52d8f9d99c572a14181e624ac67ae7cbeb18446f496713e336381659"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2294474511,
+       "hash_b": 2995299901,
+       "name": "q40000206_00_206",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2294474511,
+       "hash_b": 2995299901,
+       "name": "q40000206_00_206",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mysree Grove Wildlife Survey",
+      "ミスリウ深部には<LQEM>というものが生息しているのだが、私はその調査をしていてね\r\n<LQVA>体ほどその対象と戦い、どういった反応、行動、習性があったか教えて欲しいのだ"
+     ]
+    }
+   }
+  }
+ }
+}

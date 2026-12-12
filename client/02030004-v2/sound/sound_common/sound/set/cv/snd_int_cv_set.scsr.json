@@ -1,0 +1,32 @@
+{
+ "class": "rSoundCurveSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "sound_curve_set": {
+    "V2": {
+     "lists": {
+      "elided": "numeric array",
+      "count": 11120,
+      "item_shape": "object id,volume_curve,effect_send_curve,lfe_curve",
+      "sha256": "dea0eab260dd5ece44620c1df354c7f248ff26e5c3ac3ddf30687b33a75cd004"
+     },
+     "curve_refs": {
+      "elided": "numeric array",
+      "count": 291,
+      "item_shape": "number",
+      "sha256": "67efd8977256e90764ab0f13536656a2cf403063f178e95799f0fa35e3fabeee"
+     },
+     "curves": {
+      "elided": "numeric array",
+      "count": 291,
+      "item_shape": "object max_distance,zero_dist_value,max_dist_value,elements",
+      "sha256": "0d3501f4fbb000b369826b123f8611201f4d6c3b50c891678be142342d7c58fa"
+     }
+    }
+   }
+  }
+ }
+}

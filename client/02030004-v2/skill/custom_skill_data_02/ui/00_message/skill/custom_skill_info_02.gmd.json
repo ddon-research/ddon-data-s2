@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2270d2436dbd3088cc737e7c1f921c2cc6bda4b7ae4c2177139683ca908669f3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1379932459,
+       "hash_b": 930254878,
+       "name": "CUSTOM_SKILL_INFO_02_20",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2757905562,
+       "hash_b": 2821312202,
+       "name": "CUSTOM_SKILL_INFO_02_21",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1009468269,
+       "hash_b": 663544205,
+       "name": "CUSTOM_SKILL_INFO_02_24",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1702212616,
+       "hash_b": 3535088631,
+       "name": "CUSTOM_SKILL_INFO_02_22",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2025125910,
+       "hash_b": 2312449516,
+       "name": "CUSTOM_SKILL_INFO_02_29",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2472010169,
+       "hash_b": 1307473187,
+       "name": "CUSTOM_SKILL_INFO_02_23",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3389593308,
+       "hash_b": 3101146969,
+       "name": "CUSTOM_SKILL_INFO_02_25",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 186576462,
+       "hash_b": 3259718244,
+       "name": "CUSTOM_SKILL_INFO_02_26",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4006656100,
+       "hash_b": 3058949517,
+       "name": "CUSTOM_SKILL_INFO_02_30",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 418573781,
+       "hash_b": 688423769,
+       "name": "CUSTOM_SKILL_INFO_02_31",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4248615935,
+       "hash_b": 1561330864,
+       "name": "CUSTOM_SKILL_INFO_02_27",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2392239527,
+       "hash_b": 378434360,
+       "name": "CUSTOM_SKILL_INFO_02_28",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3592767192,
+       "hash_b": 2082580408,
+       "name": "CUSTOM_SKILL_INFO_02_129",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3632228883,
+       "hash_b": 3639988367,
+       "name": "CUSTOM_SKILL_INFO_02_130",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dashes past the target with blades extended, delivering\r\nslashes that can be followed with further attacks on contact.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases moving distance.\r\nIncreases number of further attacks (1→3).</COL>",
+      "Steps in with a blade strike that sends\r\nthe target aloft. Additional button presses\r\nthrow and detonate a store of powder.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases number of hits.</COL>",
+      "Pulls back momentarily afore unleashing a\r\nfrontal kick. Using it as an evasive\r\nmaneuver increases its power.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Motion changes. Increases number of hits.</COL>",
+      "Casts out your seeker rope to snare lightweight foes,\r\npulling them to the ground to incapacitate them.\r\n<COL ffdc78>LV UP: Increases the force of the pull.\r\nLV.6: Increase range of the effect.\r\nIncreases total enemies affected (1→3).</COL>",
+      "Hook the ground with your seeker rope, performing\r\na dive attack towards the ground. A high altitude\r\nwill increase the power. Can be activated in the air.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Inflicts stagger on surrounding enemies.</COL>",
+      "Leaps forward in a flying kick, then uses the\r\ntarget as a foothold to jump still higher.\r\nCan be activated in the air.\r\n<COL ffdc78>LV UP: Increases force of the jump.\r\nLV.6: Breaks enemy guard.</COL>",
+      "Returns the user to a neutral stance, eliminating\r\nopenings caused by other actions. Cannot be performed\r\ncontinously. Can be activated in the air.\r\n<COL ffdc78>LV UP: Reduces the restriction time between uses.\r\nLV.6: Can be used anytime, except when restrained.</COL>",
+      "Places an explosive on the ground to\r\nbe detonated from afar.\r\n<COL ffdc78>LV UP: Increases damage. Decreases charge time.\r\nLV.6: Increases number of hits.\r\nAdds wind pressure to the blast.</COL>",
+      "Rotate your daggers at high speed, slashing nearby\r\nenemies. Use the <PADM>left stick<KEYM>move key</KEYM> to move while rotating.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases movement distance.\r\nIncreases number of hits.</COL>",
+      "Grapple the enemy with your seeker rope, staggering\r\nthem and sliding through with a sharp attack.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases movement distance.</COL>",
+      "Sets your body ablaze, inflicting damage to enemies\r\nyou touch and adds Fire attribute to your attacks.\r\nHowever, your health will gradually drain during use.\r\n<COL ffdc78>LV UP: Increases damage. Decreases health drain.\r\nLV.6: Increases duration of the effect.</COL>",
+      "敵の攻撃を受け流し、瞬時に背後に回り込んで\r\n致命の一撃を与える\r\n<COL ffdc78>LV UP毎に攻撃威力の上昇\r\nLV.６で攻撃ヒット数増加／受付時間延長／\r\n攻撃アクション中であればいつでも発動可能</COL>",
+      "自身の周囲に火薬を撒き、\r\nダガーで弾いて爆発を起こす\r\n空中でも発動可能\r\n<COL ffdc78>LV UP毎に攻撃威力の上昇\r\nLV.６で攻撃ヒット数増加</COL>",
+      "シーカーロープを放って敵を捕らえ、反動を利用して\r\n激しく斬りこみながら距離を詰める\r\nボタン追加入力で追撃を繰り出す。空中でも発動可能\r\n<COL ffdc78>LV UP毎に攻撃威力の上昇\r\nLV.６で攻撃ヒット数増加</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

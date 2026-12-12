@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "深域を訪れし覚者よ――",
+      "さらなる力を求むるのならば\r\n力を示し、証を得よ",
+      "淀み荒ぶる竜力への道は\r\n我が二手の先に――"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "しかし、恐ろしい技術力です\r\nアークがいったいどのように造られたかを\r\n思うと、感嘆以外ありませんね――",
+      "また、例の妙な改造が施された魔物たちが\r\n行く手を守っているのでしょう\r\n厄介ですが、憐れなものです",
+      "黒と白と金の内装――\r\n確かに美しくはあるのですが、どうにも素直に\r\n称える気になれません",
+      "あぁ、また――！\r\n脳裏に、言葉のようなものが微かに浮かんでは\r\n消えてゆく――そんな気がしませんか",
+      "さて――\r\nこの怪しき宮の奥には\r\n何が待ち構えているのやら"
+     ]
+    }
+   }
+  }
+ }
+}

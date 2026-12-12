@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7ab4084073bfd1df802948fecda32178c4c183ecf0a692bf655e92212efd3d82"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 204384081,
+       "hash_b": 1911241875,
+       "name": "q20995003_00_274",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 204384081,
+       "hash_b": 1911241875,
+       "name": "q20995003_00_274",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 204384081,
+       "hash_b": 1911241875,
+       "name": "q20995003_00_274",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 204384081,
+       "hash_b": 1911241875,
+       "name": "q20995003_00_274",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3908129979,
+       "hash_b": 2304168393,
+       "name": "q20995003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "炎と岩よりい出し者",
+      "Defeat the enemy encountered",
+      "<NAME AREA>付近で\r\n不気味な物音が周辺に響いているらしい",
+      "あれには本当まいったね\r\nようやくメルゴダにやってこれたというのに\r\nここの魔物はケタ違いだ\r\nこれでは仕事になりやしないよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

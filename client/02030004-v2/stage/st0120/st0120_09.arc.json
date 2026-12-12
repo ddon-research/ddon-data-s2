@@ -1,0 +1,26 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0120\\etc\\st0120_00m00n_e17",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0120\\etc\\st0120_00m00n_e75",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\collision\\sfd001_00_hg029",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\collision\\sfd001_00_eg029",
+   "type_id": 1375500191,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者隊の砦、グリッテン砦\r\nすごく――立派です",
+      "またオーク達が攻めてきたら\r\nなんとかやっつけないと――",
+      "この砦がなかったら、もしかしたら\r\n神殿までオークが迫っていたかも――"
+     ]
+    }
+   }
+  }
+ }
+}

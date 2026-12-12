@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7fb7e1cab82c27fa832f75f7d8e39aeea1845634e991a268534f292d3539cad8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 782513192,
+       "hash_b": 1218970635,
+       "name": "q60200120_00_99",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 782513192,
+       "hash_b": 1218970635,
+       "name": "q60200120_00_99",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 999310001,
+       "hash_b": 1317730188,
+       "name": "q60200120_00_1858",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 175457315,
+       "hash_b": 669101051,
+       "name": "q60200120_00_2038",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2451620436,
+       "hash_b": 1881815620,
+       "name": "q60200120_00_2039",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 377520017,
+       "hash_b": 2917208613,
+       "name": "q60200120_00_2040",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2396387814,
+       "hash_b": 4197090202,
+       "name": "q60200120_00_2041",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2747647174,
+       "hash_b": 423716403,
+       "name": "q60200120_00_1859",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2858529253,
+       "hash_b": 1910431267,
+       "name": "q60200120_00_1860",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 842282898,
+       "hash_b": 638930844,
+       "name": "q60200120_00_1861",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Sorcerer Trial 1",
+      "To learn new Sorcerer tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"Glowworm Cave\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

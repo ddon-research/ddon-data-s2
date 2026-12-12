@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "敵との戦闘で一度も死亡状態になりませんでした\r\nクリア時のボーナス報酬が多くなります",
+      "q210000096ハズレメッセージ",
+      "パーティメンバーが死亡状態になりました\r\nクリア時のボーナス報酬が少なくなります"
+     ]
+    }
+   }
+  }
+ }
+}

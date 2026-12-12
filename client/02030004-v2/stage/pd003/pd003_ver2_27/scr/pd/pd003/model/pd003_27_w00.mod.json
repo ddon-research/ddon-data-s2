@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 64,
+     "polygon_num": 94,
+     "texture_num": 0,
+     "bounding_sphere": [-1779.0732, -585.0001, -2304.9219, 2431.8875],
+     "bounding_box": [-3150.541, -585.0003, -4407.8315, 0.0, -407.6055, -584.9999, -202.0123, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-1779.0732, -585.0001, -2304.9219, 2510.6082]
+      }
+     ],
+     "materials": [
+      "SCR031_D3_lake__water00"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 64,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 28,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 1236594729,
+       "index_ofs": 0,
+       "index_num": 282,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 63,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-1779.0732, -585.0001, -2304.9219, 2431.8875],
+         "aabb": [-3150.541, -585.0003, -4407.8315, 0.0, -407.6055, -584.9999, -202.0123, 0.0],
+         "obb": [-0.24283913, 8.756894e-9, 0.97006655, 0.0, 0.97006655, -8.3566924e-8, 0.24283913, 0.0, 8.3192e-8, 1.0, 1.1798549e-8, 0.0, -2070.7732, -585.0002, -2147.2935, 1.0, 2112.813, 1450.7174, 0.00021362305, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:1792-bytes:sha256-of-text:637eb9ce372fba20",
+     "indices": "AQAXAAUABQAXAAAABQAAAAsACwAAAAwADAAAABcADAAXAB0AHQAXABgAGAAXAAEAGAAfAB0AHQAfACMAHQAjABoAHQAaAAwADAAaAAoADAAKAAMADAADAAsACwADAAIAAgADAAkAAgAJAAQABAAJAAgACAAJAAoACgAJAAMAEQAUABIAEgAUABUAEgAVABYAFgAVABoAGgAVABkAGgAZABwAHAAZABsAHAAbAAcAHAAHAAYABgAHAAgABgAIAAoABgAKABwAHAAKABoAGgAjABYAFgAjACkAFgApAB4AFgAeABIAEgAeABMAEgATABEAEQATABAAEAATAB4AEAAeAA0AEAANAA8ADwANAA4ADgANACIAIgANAB4AIgAeACkAIgApACEAIgAhAA4AJwApACMAJwAjACYAJgAjAB8AJgAfACAAJgAgACwAJgAsACcAJwAsACoAJwAqADwAPAAqAD0APQAqACsAPQArAC0APQAtAD4APQA+ADwAPAA+ADsANQA2ADcANwA2ADkANwA5ADgAOAA5ACgAKAA5ADoAKAA6ACUAJQA6ACQAJQAkACEAJQAhACkAJQApACgAKAApACcAKAAnADgAOAAnADwAOAA8ADsAOAA7ADcANwA7ADUAMwA0ADIAMgA0ADEAMgAxADAAMAAxAD8AMAA/AC4ALgA/AC8ALgAvAC0ALQAvAD4APgAvAD8APgA/ADsAOwA/ADEAOwAxADQAOwA0ADUANQA0ADMA"
+    }
+   }
+  }
+ }
+}

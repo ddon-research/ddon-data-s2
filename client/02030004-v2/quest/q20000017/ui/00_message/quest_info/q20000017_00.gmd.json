@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d486c25506a786fee766c0b06b1d0fff597e28c05a0f5cc470cb01bb46967e01"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1430926012,
+       "hash_b": 1412620678,
+       "name": "q20000017_00_226",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1430926012,
+       "hash_b": 1412620678,
+       "name": "q20000017_00_226",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1430926012,
+       "hash_b": 1412620678,
+       "name": "q20000017_00_226",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1430926012,
+       "hash_b": 1412620678,
+       "name": "q20000017_00_226",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3897145253,
+       "hash_b": 3781491863,
+       "name": "q20000017_00_962",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3897145253,
+       "hash_b": 3781491863,
+       "name": "q20000017_00_962",
+       "link": 6
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3897145253,
+       "hash_b": 3781491863,
+       "name": "q20000017_00_962",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fabio's Collectibles",
+      "ファビオの願いを聞き入れ\r\n該当の物品を集める",
+      "From <NAME AREA>,\r\nThere are reports of someone who is begging for help",
+      "あのファビオという覚者、いまだによく解らぬ\r\n謁見の間にもめったに顔を出さず\r\nモノ集めに興じているというではないか\r\nやつらの強さはたしかに認めるが、あの気紛れだけは\r\nどうにも容認しがたい",
+      "Deliver <SQDI NAME> x<SQDI NUM> to Fabio (need: <SQDI DNUM>)",
+      "Deliver <SQDI NAME> x<SQDI NUM> to Fabio (need: <SQDI DNUM>)",
+      "Deliver <SQDI NAME> x<SQDI NUM> to Fabio (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

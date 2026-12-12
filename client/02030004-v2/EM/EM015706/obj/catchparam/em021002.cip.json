@@ -1,0 +1,29 @@
+{
+ "class": "rCatchInfoParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "catch_info_param": {
+    "V18": {
+     "records": [
+      {
+       "catch_type": 12,
+       "catch_type_name": "CATCH_TYPE_GOLD_DRAGON",
+       "catch_action_tbl_no": 2,
+       "is_const": true,
+       "rev_adjust": false,
+       "const_scale_off": true,
+       "const_joint_no": 8,
+       "loop_timer": 70.0,
+       "lever_gacha_point": 200,
+       "is_check_slave_dist": false,
+       "check_slave_dist": 200.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

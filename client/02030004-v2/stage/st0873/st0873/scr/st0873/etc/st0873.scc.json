@@ -1,0 +1,106 @@
+{
+ "class": "rStageConnect",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_connect": {
+    "V1": {
+     "connectors": [
+      {
+       "kind": 0,
+       "pos": [1200.0, 800.00024, -10089.1045],
+       "parts_no": 0,
+       "map_group": 0
+      },
+      {
+       "kind": 0,
+       "pos": [1200.0, 800.00006, -4400.0],
+       "parts_no": 0,
+       "map_group": 0
+      },
+      {
+       "kind": 0,
+       "pos": [2999.1387, -320.59134, -20400.0],
+       "parts_no": 2,
+       "map_group": 1
+      },
+      {
+       "kind": 0,
+       "pos": [-2998.9426, -325.04626, -20400.0],
+       "parts_no": 2,
+       "map_group": 1
+      },
+      {
+       "kind": 0,
+       "pos": [-4026.0066, -2096.7236, -31850.0],
+       "parts_no": 4,
+       "map_group": 2
+      },
+      {
+       "kind": 0,
+       "pos": [4032.252, -2098.93, -31850.0],
+       "parts_no": 4,
+       "map_group": 2
+      },
+      {
+       "kind": 0,
+       "pos": [-3550.59, -1999.0767, -40288.023],
+       "parts_no": 6,
+       "map_group": 3
+      },
+      {
+       "kind": 0,
+       "pos": [-4539.6323, -1999.0767, -40288.023],
+       "parts_no": 6,
+       "map_group": 3
+      },
+      {
+       "kind": 0,
+       "pos": [-5554.9727, -1999.0767, -40288.023],
+       "parts_no": 6,
+       "map_group": 3
+      },
+      {
+       "kind": 0,
+       "pos": [-1735.1335, -3215.9744, -53163.49],
+       "parts_no": 8,
+       "map_group": 4
+      },
+      {
+       "kind": 0,
+       "pos": [-1253.2169, -3205.4092, -46269.742],
+       "parts_no": 8,
+       "map_group": 4
+      },
+      {
+       "kind": 0,
+       "pos": [6460.8564, -3199.0767, -48275.207],
+       "parts_no": 8,
+       "map_group": 4
+      },
+      {
+       "kind": 0,
+       "pos": [1447.1053, -4394.194, -60849.492],
+       "parts_no": 10,
+       "map_group": 5
+      },
+      {
+       "kind": 0,
+       "pos": [-1459.5204, -4396.284, -60857.97],
+       "parts_no": 10,
+       "map_group": 5
+      }
+     ],
+     "connections": {
+      "elided": "numeric array",
+      "count": 441,
+      "item_shape": "object index_num,index",
+      "sha256": "53ee8df550b5734b0bd36f612085fc369781be7832c20370b9b7846970398aab"
+     }
+    }
+   }
+  }
+ }
+}

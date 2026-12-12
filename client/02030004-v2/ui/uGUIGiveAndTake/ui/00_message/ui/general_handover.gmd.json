@@ -1,0 +1,244 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a380ed7a7fce3e98616a8aa53811d0ea86e8d26c1595ce4d2c4db313cabe5413"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1441987399,
+       "hash_b": 3369975254,
+       "name": "HANDOVER_MSG_TITLE_M_TITLE00",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1106383605,
+       "hash_b": 3296167424,
+       "name": "HANDOVER_MSG_TITLE_M_TITLE01",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4070535316,
+       "hash_b": 2340860985,
+       "name": "HANDOVER_MSG_BTN_ALL",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2673717509,
+       "hash_b": 1527092657,
+       "name": "HANDOVER_MSG_BTN_NONE",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2855325021,
+       "hash_b": 2557582229,
+       "name": "HANDOVER_MSG_BTN_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2113087523,
+       "hash_b": 3515468410,
+       "name": "HANDOVER_MSG_TITLE_M_TITLE02",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1777582481,
+       "hash_b": 3710120364,
+       "name": "HANDOVER_MSG_TITLE_M_TITLE03",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2018938929,
+       "hash_b": 770222549,
+       "name": "HANDOVER_MSG_TAB_CONSUME",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1862196805,
+       "hash_b": 2387397512,
+       "name": "HANDOVER_MSG_TAB_EQUIP",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 630959786,
+       "hash_b": 1962539903,
+       "name": "HANDOVER_MSG_TAB_MATERIAL",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 39035127,
+       "hash_b": 630660146,
+       "name": "HANDOVER_MSG_TAB_SPECIAL",
+       "link": 6
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4286579566,
+       "hash_b": 3320211749,
+       "name": "HANDOVER_MSG_BTN_FINISH",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 99704207,
+       "hash_b": 4201992846,
+       "name": "HANDOVER_MSG_TITLE_M_TITLE04",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 301052989,
+       "hash_b": 4141836632,
+       "name": "HANDOVER_MSG_TITLE_M_TITLE05",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2348224920,
+       "hash_b": 2813020896,
+       "name": "HANDOVER_MSG_DIALOG_00",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3764850805,
+       "hash_b": 2745539363,
+       "name": "HANDOVER_MSG_DIALOG_YES",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1342010429,
+       "hash_b": 3711443025,
+       "name": "HANDOVER_MSG_DIALOG_NO",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 901671631,
+       "hash_b": 418392914,
+       "name": "HANDOVER_MSG_ANNOUCE_00",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1736690650,
+       "hash_b": 3897145582,
+       "name": "HANDOVER_MSG_DIALOG_01",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3281796990,
+       "hash_b": 2276160902,
+       "name": "HANDOVER_MSG_ANNOUCE_01",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2289017693,
+       "hash_b": 946777852,
+       "name": "HANDOVER_MSG_DIALOG_02",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1679522079,
+       "hash_b": 2005687538,
+       "name": "HANDOVER_MSG_DIALOG_03",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 42715116,
+       "hash_b": 4248277179,
+       "name": "HANDOVER_MSG_ANNOUCE_02",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2361816082,
+       "hash_b": 1129415833,
+       "name": "HANDOVER_MSG_DIALOG_04",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Receive",
+      "Receive",
+      "Receive All",
+      "Destroy All",
+      "Cancel",
+      "Present",
+      "Present",
+      "Consumable",
+      "Equipment",
+      "Material",
+      "Special",
+      "Complete",
+      "Delivery",
+      "Delivery",
+      "Do you want to return without receiving items?\r\nItems received will be returned.",
+      "Yes",
+      "No",
+      "You cannot receive it because the destination is full",
+      "Are you sure you want to discard all items\r\nwithout receiving them?",
+      "You received an item",
+      "Are you sure you want to cancel\r\nitem delivery?",
+      "Are you sure you want to deliver\r\nthe selected items?",
+      "You delivered an item",
+      "Item is not selected.\r\nAre you sure you want to cancel delivery?"
+     ]
+    }
+   }
+  }
+ }
+}

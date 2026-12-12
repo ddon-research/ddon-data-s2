@@ -1,0 +1,657 @@
+{
+ "class": "rScenario",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "scenario": {
+    "V15": {
+     "minor_version": 6,
+     "objects": [
+      {
+       "dti": 1706194405,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 497335874,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "Param",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "Shape",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "Arg",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mIndex",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 975295511,
+       "init": false,
+       "properties": [
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mTaskType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mBootType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mStatus",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mDetectAttr",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mCheckType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mPriority",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1531104150,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "Name",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "CheckAngle",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "CheckRange",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "CheckToward",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "AngleFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "TowardFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 132,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpZone",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 32
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 47,
+         "name": "mZoneBoundingBox",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1109533866,
+       "init": false,
+       "properties": [
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsNativeData",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDecay",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mVertex",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mBottom",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mHeight",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mConcaveCrossPos",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mFlgConvex",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mConcaveStatus",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1419887955,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mTouchType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mFSMList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rScenario",
+      "mArray": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "cScenarioData",
+         "Arg": {
+          "$class": "0x54a1c553",
+          "mFSMList": {
+           "$class": "MtArray",
+           "mAutoDelete": false,
+           "mpArray": []
+          },
+          "mTouchType": 0
+         },
+         "Param": {
+          "$class": "cScenarioParam",
+          "mBootType": 3,
+          "mBootType_name": "SCENARIO_BOOT_ONCE",
+          "mCheckType": 0,
+          "mCheckType_name": "SCENARIO_CHECK_OR",
+          "mDetectAttr": 1,
+          "mPriority": 4,
+          "mPriority_name": "SCENARIO_PRIO_04_DEF",
+          "mStatus": 0,
+          "mStatus_names": [
+           "SCENARIO_STATUS_NONE"
+          ],
+          "mTaskType": 2,
+          "mTaskType_name": "SCENARIO_TASK_FSM"
+         },
+         "Shape": {
+          "$class": "AreaHitShape",
+          "AngleFlag": false,
+          "CheckAngle": 0.0,
+          "CheckRange": 0.0,
+          "CheckToward": 0.0,
+          "Name": [131, 96, 131, 133, 129, 91, 131, 103, 131, 138, 131, 65, 131, 139, 131, 75, 131, 67, 131, 104, 151, 112],
+          "TowardFlag": false,
+          "mZoneBoundingBox": {
+           "maxpos": [3059.094, 1248.594, 2335.186],
+           "maxpos_pad": 0.0,
+           "minpos": [-2871.1736, -80.3165, -2696.221],
+           "minpos_pad": 0.0
+          },
+          "mpZone": {
+           "$class": "nZone::ShapeInfoArea",
+           "mBottom": -80.3165,
+           "mConcaveCrossPos": [30.647812, -80.3165, -2059.061, 0.0],
+           "mConcaveStatus": 0,
+           "mDecay": 1.0,
+           "mFlgConvex": true,
+           "mHeight": 1328.9105,
+           "mIsNativeData": false,
+           "mVertex": [
+            [2949.0085, -80.3165, 2335.186, 0.0],
+            [3059.094, -80.3165, -2615.0093, 0.0],
+            [-2150.6907, -80.3165, -2696.221, 0.0],
+            [-2871.1736, -80.3165, 2246.8604, 0.0]
+           ]
+          }
+         },
+         "mIndex": -1
+        },
+        {
+         "$class": "cScenarioData",
+         "Arg": {
+          "$class": "0x54a1c553",
+          "mFSMList": {
+           "$class": "MtArray",
+           "mAutoDelete": false,
+           "mpArray": []
+          },
+          "mTouchType": 0
+         },
+         "Param": {
+          "$class": "cScenarioParam",
+          "mBootType": 3,
+          "mBootType_name": "SCENARIO_BOOT_ONCE",
+          "mCheckType": 0,
+          "mCheckType_name": "SCENARIO_CHECK_OR",
+          "mDetectAttr": 1,
+          "mPriority": 4,
+          "mPriority_name": "SCENARIO_PRIO_04_DEF",
+          "mStatus": 0,
+          "mStatus_names": [
+           "SCENARIO_STATUS_NONE"
+          ],
+          "mTaskType": 2,
+          "mTaskType_name": "SCENARIO_TASK_FSM"
+         },
+         "Shape": {
+          "$class": "AreaHitShape",
+          "AngleFlag": false,
+          "CheckAngle": 0.0,
+          "CheckRange": 0.0,
+          "CheckToward": 0.0,
+          "Name": [131, 96, 131, 133, 129, 91, 131, 103, 131, 138, 131, 65, 131, 139, 131, 75, 131, 67, 131, 104, 151, 112],
+          "TowardFlag": false,
+          "mZoneBoundingBox": {
+           "maxpos": [1134.3232, 757.72064, -5715.69],
+           "maxpos_pad": 0.0,
+           "minpos": [-1125.1653, -323.43915, -6987.866],
+           "minpos_pad": 0.0
+          },
+          "mpZone": {
+           "$class": "nZone::ShapeInfoArea",
+           "mBottom": -323.43915,
+           "mConcaveCrossPos": [116.40372, -323.43915, -6734.26, 0.0],
+           "mConcaveStatus": 0,
+           "mDecay": 1.0,
+           "mFlgConvex": true,
+           "mHeight": 1081.1598,
+           "mIsNativeData": false,
+           "mVertex": [
+            [1134.3232, -323.43915, -5735.4736, 0.0],
+            [1044.8975, -323.43915, -6969.039, 0.0],
+            [-1125.1653, -323.43915, -6987.866, 0.0],
+            [-1098.1292, -323.43915, -5715.69, 0.0]
+           ]
+          }
+         },
+         "mIndex": -1
+        },
+        {
+         "$class": "cScenarioData",
+         "Arg": {
+          "$class": "0x54a1c553",
+          "mFSMList": {
+           "$class": "MtArray",
+           "mAutoDelete": false,
+           "mpArray": []
+          },
+          "mTouchType": 0
+         },
+         "Param": {
+          "$class": "cScenarioParam",
+          "mBootType": 3,
+          "mBootType_name": "SCENARIO_BOOT_ONCE",
+          "mCheckType": 0,
+          "mCheckType_name": "SCENARIO_CHECK_OR",
+          "mDetectAttr": 1,
+          "mPriority": 4,
+          "mPriority_name": "SCENARIO_PRIO_04_DEF",
+          "mStatus": 0,
+          "mStatus_names": [
+           "SCENARIO_STATUS_NONE"
+          ],
+          "mTaskType": 2,
+          "mTaskType_name": "SCENARIO_TASK_FSM"
+         },
+         "Shape": {
+          "$class": "AreaHitShape",
+          "AngleFlag": false,
+          "CheckAngle": 0.0,
+          "CheckRange": 0.0,
+          "CheckToward": 0.0,
+          "Name": [131, 96, 131, 133, 129, 91, 131, 103, 131, 138, 131, 65, 131, 139, 131, 75, 131, 67, 131, 104, 151, 112],
+          "TowardFlag": false,
+          "mZoneBoundingBox": {
+           "maxpos": [717.70996, -91.70245, -8682.985],
+           "maxpos_pad": 0.0,
+           "minpos": [-735.917, -935.6779, -9464.256],
+           "minpos_pad": 0.0
+          },
+          "mpZone": {
+           "$class": "nZone::ShapeInfoArea",
+           "mBottom": -935.6779,
+           "mConcaveCrossPos": [40.844086, -935.6779, -9294.071, 0.0],
+           "mConcaveStatus": 0,
+           "mDecay": 1.0,
+           "mFlgConvex": true,
+           "mHeight": 843.97546,
+           "mIsNativeData": false,
+           "mVertex": [
+            [717.70996, -935.6779, -8682.985, 0.0],
+            [698.36426, -935.6779, -9464.256, 0.0],
+            [-735.917, -935.6779, -9425.929, 0.0],
+            [-705.2435, -935.6779, -8702.596, 0.0]
+           ]
+          }
+         },
+         "mIndex": -1
+        }
+       ]
+      },
+      "mQuality": 2
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\01_hud\\action00",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00",
+   "type_id": 1312388119,
+   "quality": 2,
+   "offset": 34704
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00_BM",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 35312
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_03",
+   "type_id": 1312388119,
+   "quality": 2,
+   "offset": 451160
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_03_BM",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 451400
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00",
+   "type_id": 1312388119,
+   "quality": 2,
+   "offset": 891624
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00_BM",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 891760
+  },
+  {
+   "path": "effect\\rtt\\ui\\e_ui002_00",
+   "type_id": 661514423,
+   "quality": 2,
+   "offset": 1131016
+  },
+  {
+   "path": "ui\\01_hud\\anger_break",
+   "type_id": 1275967545,
+   "quality": 2,
+   "offset": 1131896
+  },
+  {
+   "path": "ui\\01_hud\\hud02_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1132208
+  },
+  {
+   "path": "ui\\01_hud\\boss_effect_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1151800
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_vivi02_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1192480
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_vivi02",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 1195424
+  },
+  {
+   "path": "ui\\01_hud\\shake00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1195592
+  },
+  {
+   "path": "ui\\01_hud\\shake00",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1219824
+  },
+  {
+   "path": "ui\\01_hud\\gauge_angericon_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1222344
+  },
+  {
+   "path": "ui\\01_hud\\gauge_angericon",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1224864
+  },
+  {
+   "path": "ui\\01_hud\\gauge_enemy00",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1227424
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_retry_00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1238672
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_retry",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 1294752
+  },
+  {
+   "path": "ui\\02_retry\\retry",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1294872
+  },
+  {
+   "path": "ui\\00_message\\ui\\retry",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 1299800,
+   "stream": {
+    "sha256": "4f30c7c836548cfa16e161e5cede0fe1e68a296e2b4846dd79bec0bf7855df76",
+    "zlib": "eJzVU0toE1EUnX6sOjYKFvGDi1dXdhNbWgtKaYjpNIYmmZhMqlUhvEzeNIOTeWE+rUERdCG4EV25EwSXpSII1i7c+EF3deUHEXUhuHGnLsTPfdOXNplYbbEKXrjw5tx7z/1ONDEkNLc0CbWyiesZgGdbBGEtvBVy0jlM8p49O5M4++7WzUNVfxZ96dmuT5nI4xs7OdYMip5Mz2UG3qb6OQZUwva9s3cfP+/8mOBYK2hAK99p2jm1V+XYGtCnl791fX7b1TPJsTbQo6UP3V/m0lsucYzVdcHtffWmSbw9xbF1oDuuX3t5/1Rr+z2OrQfd+r50pePqsf2vOSaChmZehPYdeN3xlWMbQHv6Zsc76Wm6jY+kHRQ/eDY3I/ae7+dYAPRVtm+613z0UObYRtDSl3ObL188fkuvH+cfydoV+rP+ReH/lcAKfNtWKed3ED/W/oeca1bov/4XtpYV8DT7vjcK/1421Lxb/3KuVfzVVl3SkpIeyyUy0VxaGo2NSrmElMzmMoocGamxZaS4FFFy4WRSziYjUo0lKYXTOTmrpOSMUgOnpGQ4rozlpCOpWhpG68OicnyIGZKSzzAUC8flWnujzV9mNSSVOSincjIUsUR/SiwyIilLNQ/BS5h4W40pGw21YelYojHEA8mEPkHQpO4UkffGBhqmlkqElEGwTZBNDKI6CCOLW0vEKdJCUIhj20ERXCpXObCDnCJBBsNVwIMBcSAix1E43NPX0zc4Rl1IYxgoD66aZuiqQwrziVnYYYJPmMS2UYHkdUN3sKNTMziwBxgGhSwUsliBxupD2CwAotIJYiHNBd4iwYZTDHrOA6Ph+CCKUqNATBQlJduh5nyISktlgzjEqCxEV6hrIduxiDkO8QFxoVJs2JR5Ea89E8XMCdcwiYW9CiuIaBrMBiJ2sxAVPGgZ8rF27CItI1u1CHzrGkuBChSZ1EFFDGTEpO540V+g3SWELeI52y5/TGIT5srKAMhiq2Ajg9F6HXoDHgbp7h70kc2PLrQcRtfWzfGAiOvo6qYd4otQfK15Y/KazhMVu/Z8BgyZSrrNWBtaDMK51OX9+a7qDnMJGxzc4hEGxF80ytyhP9+BhpZ7oAHxtxda9x/pGhRlVWwHDmg5889Xqitgs0DwX9Zvto6wutcfaUIEYQA="
+   }
+  },
+  {
+   "path": "ui\\02_retry\\retryitem00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1300688
+  },
+  {
+   "path": "ui\\02_retry\\retryitem01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1321312
+  },
+  {
+   "path": "ui\\02_retry\\retryitem02_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1339272
+  },
+  {
+   "path": "ui\\02_retry\\retry00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1358200
+  },
+  {
+   "path": "ui\\07_localize\\jpn\\word01_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1376080
+  },
+  {
+   "path": "ui\\01_hud\\place_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1623808
+  },
+  {
+   "path": "ui\\02_retry\\item00mask_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1642496
+  },
+  {
+   "path": "ui\\02_retry\\item01mask_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1689088
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_event_00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1701784
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_event",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 1728688
+  },
+  {
+   "path": "ui\\02_retry\\retry_select",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1728848
+  },
+  {
+   "path": "ui\\01_hud\\gauge_enemy01",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1736584
+  },
+  {
+   "path": "ui\\01_hud\\aim00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1741560
+  },
+  {
+   "path": "ui\\01_hud\\aim",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1769224
+  },
+  {
+   "path": "ui\\00_message\\ui\\pick_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 1776360,
+   "stream": {
+    "sha256": "0fa4d3caecd90aba18c04bac4d213c2cd70054cfbafe07066d19d6b991cdacbd",
+    "zlib": "eJxz93VhYGJmZEAGnFA8A4i3AjE7EIekVpSEpyaB5S9seXQrNpjhP0w9SHfvGTaxhjePZQSgYkxA3Fr1rdXz8uJCeagYMxA/YOqbwy764IwBVIwFiC9WJ175uPLDNGeoGCtI7Tb/yWr5b0pCoGJsQBwwg7Hrp+CWOUlQMZC7ft0P+VFcsvBIEVSMA4hf73cV5Dl2RLKFgTLwHwgYBhAwMgwuwEpj8zmwiLExDA3ATqY+FjxyTAwjEzBT2byCzOTs+KLU5MzUstT41DwEH8jNKoBwM0tSc+OLU3NSk0uQBPLyMYQSc3LSU5EFUHk5mbmZqCaUYFMRn5tYwRCUmpwKdAOcDgbbpVCekZmcoQBSq1CSr1BanMrgl1+SkZmXzhCSmJ2q4JiTA2YwROaXKiQn5gFtUMjIz0lRyM0vSlXIT1MAqi0Ga9cDKSmCmJSUmK4AFE4rzclRSMxLUahEaC6CWK8A9BlQbypYfTEOvXoMALnirIQAAAAAAA=="
+   }
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1776800
+  },
+  {
+   "path": "ui\\00_common\\btn_emphasis",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1802192
+  },
+  {
+   "path": "ui\\00_common\\btn_toggle",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1803856
+  },
+  {
+   "path": "ui\\02_pick\\pick01",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1806704
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1813072
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1833064
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 1847488
+  },
+  {
+   "path": "ui\\01_hud\\damage",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1847856
+  },
+  {
+   "path": "ui\\01_hud\\gauge_shake",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1849528
+  }
+ ]
+}

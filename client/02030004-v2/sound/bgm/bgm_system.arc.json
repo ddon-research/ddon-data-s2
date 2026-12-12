@@ -1,0 +1,11 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\stream\\bgm\\bgm_system\\bgm_system",
+   "type_id": 377338879,
+   "quality": 2
+  }
+ ]
+}

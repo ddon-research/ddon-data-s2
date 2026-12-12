@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [398.76715, 444.28516, 221.76251, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-209.50848, -80.22193, -84.00093, 0.0],
+       "low": 129,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [391.83127, 400.28238, 169.55971, 0.0],
+       "vertex_base": 516,
+       "quant_offset": [-209.50848, -36.21915, -57.907986, 0.0],
+       "low": 30,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [398.76715, 444.28516, 221.76251, 0.0],
+       "vertex_base": 636,
+       "quant_offset": [-209.50848, -80.22193, -84.00093, 0.0],
+       "low": 892,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [337.55884, 337.6575, 133.9131, 0.0],
+       "vertex_base": 4204,
+       "quant_offset": [-199.5155, 12.967473, -53.651752, 0.0],
+       "low": 21,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 1072,
+       "item_shape": "object origin,weight",
+       "sha256": "69104d7e194e156d626025340f3f25cb3b8e7a020dd728d5e031742e34e22eb9"
+      }
+     }
+    }
+   }
+  }
+ }
+}

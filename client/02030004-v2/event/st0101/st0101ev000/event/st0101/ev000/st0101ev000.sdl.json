@@ -1,0 +1,1619 @@
+{
+ "class": "rScheduler",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "scheduler": {
+    "V22": {
+     "crc": 2571296016,
+     "frame_max": 2544,
+     "floor_frame": false,
+     "reserved": 0,
+     "base_track": 0,
+     "meta_data": 940,
+     "tracks": [
+      {
+       "track_type": 1,
+       "track_type_name": "TYPE_ROOT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 0,
+         "text": "Root"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 2,
+       "name": {
+        "meta": {
+         "at": 5,
+         "text": "Movie"
+        }
+       },
+       "prop_index": 258992216,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 11,
+         "text": "mPresentationMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 0,
+       "key_value": 8,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 29,
+         "text": "mLoop"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 12,
+       "key_value": 24,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 35,
+         "text": "mAudioEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 28,
+       "key_value": 40,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 5,
+         "text": "Movie"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 44,
+       "key_value": 56,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 381,
+           "type_id": 838243286,
+           "class": "rMovieOnDisk",
+           "path": "movie\\st0101ev000"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 48,
+         "text": "mpRenderTarget"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 60,
+       "key_value": 72,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 403,
+           "type_id": 2013850128,
+           "class": "rRenderTargetTexture",
+           "path": "movie\\fullscreen"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 2,
+       "name": {
+        "meta": {
+         "at": 63,
+         "text": "ImagePlaneFilter"
+        }
+       },
+       "prop_index": 346344521,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 5,
+       "prop_type_name": "TYPE_U16",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 80,
+         "text": "mPass"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 76,
+       "key_value": 88,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 6
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 86,
+         "text": "mpTexture"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 92,
+       "key_value": 104,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 424,
+           "type_id": 2013850128,
+           "class": "rRenderTargetTexture",
+           "path": "movie\\fullscreen"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 96,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 108,
+       "key_value": 120,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 100000
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 4,
+       "track_type_name": "TYPE_SCHEDULER",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "word": 0
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 4,
+       "name": {
+        "meta": {
+         "at": 106,
+         "text": "SE"
+        }
+       },
+       "prop_index": 1062759872,
+       "unit_group": 0
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 109,
+         "text": "mpStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 124,
+       "key_value": 136,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 445,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\se\\st0101\\ev000\\st0101ev000"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 118,
+         "text": "mPrepareId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 140,
+       "key_value": 152,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "mStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 156,
+       "key_value": 168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 3
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 139,
+         "text": "mStreamCallFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 172,
+       "key_value": 184,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mStreamMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 188,
+       "key_value": 200,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 167,
+         "text": "mpEndStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 204,
+       "key_value": 216,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 493,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\se\\st0101\\ev000\\st0101ev000"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 179,
+         "text": "mEndStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 220,
+       "key_value": 232,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 4,
+       "prop_type_name": "TYPE_U8",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 192,
+         "text": "mEndReqMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 236,
+       "key_value": 248,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 4,
+       "name": {
+        "meta": {
+         "at": 204,
+         "text": "Dialog"
+        }
+       },
+       "prop_index": 1062759872,
+       "unit_group": 0
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 109,
+         "text": "mpStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 252,
+       "key_value": 264,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 541,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\jp\\st0101\\ev000\\st0101ev000_dia"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 118,
+         "text": "mPrepareId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 268,
+       "key_value": 280,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "mStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 284,
+       "key_value": 296,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 3
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 139,
+         "text": "mStreamCallFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 300,
+       "key_value": 312,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mStreamMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 316,
+       "key_value": 328,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 167,
+         "text": "mpEndStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 332,
+       "key_value": 344,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 593,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\jp\\st0101\\ev000\\st0101ev000_dia"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 179,
+         "text": "mEndStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 348,
+       "key_value": 360,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 4,
+       "prop_type_name": "TYPE_U8",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 192,
+         "text": "mEndReqMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 364,
+       "key_value": 376,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 4,
+       "name": {
+        "meta": {
+         "at": 211,
+         "text": "BGM"
+        }
+       },
+       "prop_index": 1062759872,
+       "unit_group": 0
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 109,
+         "text": "mpStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 380,
+       "key_value": 392,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 645,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\bgm\\st0101\\st0101_ev000_bgm"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "mStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 396,
+       "key_value": 408,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 3
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 139,
+         "text": "mStreamCallFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 412,
+       "key_value": 424,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mStreamMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 428,
+       "key_value": 440,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 4,
+       "prop_type_name": "TYPE_U8",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 192,
+         "text": "mEndReqMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 444,
+       "key_value": 456,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 167,
+         "text": "mpEndStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 460,
+       "key_value": 472,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 693,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\bgm\\st0101\\st0101_ev000_bgm"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 179,
+         "text": "mEndStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 476,
+       "key_value": 488,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 215,
+         "text": "mDemoStartFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 492,
+       "key_value": 504,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 118,
+         "text": "mPrepareId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 508,
+       "key_value": 520,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 20
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 4,
+       "track_type_name": "TYPE_SCHEDULER",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "word": 0
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 3,
+       "track_type_name": "TYPE_SYSTEM",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 230,
+         "text": "Vibration"
+        }
+       },
+       "prop_index": 703898283,
+       "unit_group": 0
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 240,
+         "text": "mpVibration"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 524,
+       "key_value": 536,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 741,
+           "type_id": 897585896,
+           "class": "rVibration",
+           "path": "event\\event"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 252,
+         "text": "mDeltaTimeScale"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 540,
+       "key_value": 552,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 268,
+         "text": "mVibListNo"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 556,
+       "key_value": 616,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        },
+        {
+         "frame": 286,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 940,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 974,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1532,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1548,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1568,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1592,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1647,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1714,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1752,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1780,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 279,
+         "text": "mVibPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 664,
+       "key_value": 680,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 255
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 292,
+         "text": "mVibPad"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 684,
+       "key_value": 696,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 300,
+         "text": "mVibCamera"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 700,
+       "key_value": 712,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 311,
+         "text": "mVibPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 716,
+       "key_value": 728,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.0, 0.0, 0.0, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 319,
+         "text": "mpVibUnit"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 744,
+       "key_value": 760,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 329,
+         "text": "mVibUnitParentNo"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 764,
+       "key_value": 776,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": -1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 346,
+         "text": "mVibFinishTime"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 780,
+       "key_value": 792,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 15,
+       "track_type_name": "TYPE_EVENT",
+       "prop_type": 24,
+       "prop_type_name": "TYPE_EVENT",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 361,
+         "text": "Request"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 796,
+       "key_value": 856,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 286,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 940,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 974,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 1532,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 1548,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 1568,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 1592,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 1647,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 1714,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 1752,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        },
+        {
+         "frame": 1780,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 15,
+       "track_type_name": "TYPE_EVENT",
+       "prop_type": 24,
+       "prop_type_name": "TYPE_EVENT",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 369,
+         "text": "Stop"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 904,
+       "key_value": 920,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 15,
+       "track_type_name": "TYPE_EVENT",
+       "prop_type": 24,
+       "prop_type_name": "TYPE_EVENT",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 374,
+         "text": "Finish"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 924,
+       "key_value": 936,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 2,
+         "mode_name": "MODE_TRIGGER",
+         "value": {
+          "event": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

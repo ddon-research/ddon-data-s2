@@ -1,0 +1,1491 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 470,
+       "spot_id_name": "Deenan Woods",
+       "item_array": [
+        {
+         "item_id": 7831,
+         "item_id_name": "Blessed Drop•7831",
+         "item_id_description": "液体系のクラフト用素材\r\n豊かな生命力に満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7846,
+         "item_id_name": "Forest Chernozem•7846",
+         "item_id_description": "砂系のクラフト用素材\r\n森の奥地で採れる柔らかい土",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7970,
+         "item_id_name": "Black Wood•7970",
+         "item_id_description": "木材系のクラフト用素材\r\n断面まで漆黒で硬質な希少木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7984,
+         "item_id_name": "Deenan Hyssop•7984",
+         "item_id_description": "草花系のクラフト用素材\r\nディナン地方に自生している植物",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7999,
+         "item_id_name": "Pearl Mushroom•7999",
+         "item_id_description": "キノコ系のクラフト用素材\r\n真珠のような白い光沢を持つ小キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7995,
+         "item_id_name": "High Quality Gala Mushroom•7995",
+         "item_id_description": "キノコ系のクラフト用素材\r\n精力増進作用のある特上のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 31,
+         "enemy_group_id_name": "Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 19,
+         "enemy_group_id_name": "Glutton Ooze",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 130,
+         "enemy_group_id_name": "Sling Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 159,
+         "enemy_group_id_name": "Killer Bee",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 73,
+         "enemy_group_id_name": "Ent",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 97,
+         "enemy_group_id_name": "Dread Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 95,
+         "enemy_group_id_name": "Brute Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 114,
+         "enemy_group_id_name": "Rabbit",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 113,
+         "enemy_group_id_name": "Buck",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 20,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 112,
+         "enemy_group_id_name": "Doe",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 20,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 109,
+         "enemy_group_id_name": "Boar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 475,
+       "spot_id_name": "Erte Deenan",
+       "item_array": [
+        {
+         "item_id": 7831,
+         "item_id_name": "Blessed Drop•7831",
+         "item_id_description": "液体系のクラフト用素材\r\n豊かな生命力に満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7846,
+         "item_id_name": "Forest Chernozem•7846",
+         "item_id_description": "砂系のクラフト用素材\r\n森の奥地で採れる柔らかい土",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7904,
+         "item_id_name": "Topaz•7904",
+         "item_id_description": "宝石系のクラフト用素材\r\n橙色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7970,
+         "item_id_name": "Black Wood•7970",
+         "item_id_description": "木材系のクラフト用素材\r\n断面まで漆黒で硬質な希少木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7984,
+         "item_id_name": "Deenan Hyssop•7984",
+         "item_id_description": "草花系のクラフト用素材\r\nディナン地方に自生している植物",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7983,
+         "item_id_name": "King Bay Leaf•7983",
+         "item_id_description": "草花系のクラフト用素材\r\n勝利を称える葉として有名なハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 31,
+         "enemy_group_id_name": "Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 64,
+         "enemy_group_id_name": "Mist Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 63,
+         "enemy_group_id_name": "Mist Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 61,
+         "enemy_group_id_name": "Mist Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 130,
+         "enemy_group_id_name": "Sling Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 159,
+         "enemy_group_id_name": "Killer Bee",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 97,
+         "enemy_group_id_name": "Dread Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 95,
+         "enemy_group_id_name": "Brute Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 14,
+         "enemy_group_id_name": "Orc Battler",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 157,
+         "enemy_group_id_name": "Orc Bringer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 158,
+         "enemy_group_id_name": "Orc Trooper",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 114,
+         "enemy_group_id_name": "Rabbit",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 12,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 494,
+       "spot_id_name": "Divine Blossom Terrace",
+       "item_array": [
+        {
+         "item_id": 10674,
+         "item_id_name": "Unspecified Weapon",
+         "item_id_description": "何らかの「武器」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7983,
+         "item_id_name": "King Bay Leaf•7983",
+         "item_id_description": "草花系のクラフト用素材\r\n勝利を称える葉として有名なハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7979,
+         "item_id_name": "Blue Flower•7979",
+         "item_id_description": "草花系のクラフト用素材\r\n青い花弁とわずかな魔力を持つ草花",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7859,
+         "item_id_name": "Gold Ore•7859",
+         "item_id_description": "鉱石系のクラフト用素材\r\n金（ゴールド）を含んだ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9062,
+         "item_id_name": "Cerussite•9062",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白くつるりとした特殊鉛を含む鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7894,
+         "item_id_name": "Agate•7894",
+         "item_id_description": "宝石系のクラフト用素材\r\n不透明な朱の縞目模様がある宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 76,
+         "enemy_group_id_name": "Armored Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 40,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 495,
+       "spot_id_name": "Le Karvas Arma",
+       "item_array": [
+        {
+         "item_id": 10674,
+         "item_id_name": "Unspecified Weapon",
+         "item_id_description": "何らかの「武器」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7851,
+         "item_id_name": "White Shining Sand•7851",
+         "item_id_description": "砂系のクラフト用素材\r\n白く輝く非常にきめの細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9062,
+         "item_id_name": "Cerussite•9062",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白くつるりとした特殊鉛を含む鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7894,
+         "item_id_name": "Agate•7894",
+         "item_id_description": "宝石系のクラフト用素材\r\n不透明な朱の縞目模様がある宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7970,
+         "item_id_name": "Black Wood•7970",
+         "item_id_description": "木材系のクラフト用素材\r\n断面まで漆黒で硬質な希少木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7964,
+         "item_id_name": "White Wood•7964",
+         "item_id_description": "木材系のクラフト用素材\r\n白く非常に硬質で折れにくい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 31,
+         "enemy_group_id_name": "Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 130,
+         "enemy_group_id_name": "Sling Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 70,
+         "enemy_group_id_name": "Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 75,
+         "enemy_group_id_name": "Colossus",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 73,
+         "enemy_group_id_name": "Ent",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 71,
+         "enemy_group_id_name": "Mole Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 84,
+         "enemy_group_id_name": "Griffin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 89,
+         "enemy_group_id_name": "Sphinx",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 98,
+         "enemy_group_id_name": "Ogre",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 170,
+         "enemy_group_id_name": "Silver Roar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 523,
+       "spot_id_name": "Le Karvas Salto",
+       "item_array": [
+        {
+         "item_id": 7851,
+         "item_id_name": "White Shining Sand•7851",
+         "item_id_description": "砂系のクラフト用素材\r\n白く輝く非常にきめの細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7846,
+         "item_id_name": "Forest Chernozem•7846",
+         "item_id_description": "砂系のクラフト用素材\r\n森の奥地で採れる柔らかい土",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9062,
+         "item_id_name": "Cerussite•9062",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白くつるりとした特殊鉛を含む鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7983,
+         "item_id_name": "King Bay Leaf•7983",
+         "item_id_description": "草花系のクラフト用素材\r\n勝利を称える葉として有名なハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7990,
+         "item_id_name": "Bluecurrant•7990",
+         "item_id_description": "草花系のクラフト用素材\r\n青い果汁と効能の詰まった小果実",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7995,
+         "item_id_name": "High Quality Gala Mushroom•7995",
+         "item_id_description": "キノコ系のクラフト用素材\r\n精力増進作用のある特上のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 32,
+         "enemy_group_id_name": "Wolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 128,
+         "enemy_group_id_name": "Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 130,
+         "enemy_group_id_name": "Sling Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 73,
+         "enemy_group_id_name": "Ent",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 98,
+         "enemy_group_id_name": "Ogre",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 97,
+         "enemy_group_id_name": "Dread Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 95,
+         "enemy_group_id_name": "Brute Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 71,
+         "enemy_group_id_name": "Mole Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 546,
+       "spot_id_name": "Forest People's Tunnel",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7829,
+         "item_id_name": "Healing Drop•7829",
+         "item_id_description": "液体系のクラフト用素材\r\nわずかな生命力の宿る不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7859,
+         "item_id_name": "Gold Ore•7859",
+         "item_id_description": "鉱石系のクラフト用素材\r\n金（ゴールド）を含んだ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9061,
+         "item_id_name": "Pyrite•9061",
+         "item_id_description": "鉱石系のクラフト用素材\r\n黄色みを帯びた硬質な鉄鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7999,
+         "item_id_name": "Pearl Mushroom•7999",
+         "item_id_description": "キノコ系のクラフト用素材\r\n真珠のような白い光沢を持つ小キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 16,
+         "enemy_group_id_name": "Slime",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 40,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 128,
+         "enemy_group_id_name": "Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 559,
+       "spot_id_name": "Sunset Terrace",
+       "item_array": [
+        {
+         "item_id": 7726,
+         "item_id_name": "Marbled Beast-Steak•7726",
+         "item_id_description": "肉系のクラフト用素材\r\nグルメ垂涎の高級食材。生食できない",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7859,
+         "item_id_name": "Gold Ore•7859",
+         "item_id_description": "鉱石系のクラフト用素材\r\n金（ゴールド）を含んだ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7861,
+         "item_id_name": "Hematite•7861",
+         "item_id_description": "鉱石系のクラフト用素材\r\n赤みを帯びた金属を含む頑丈な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7962,
+         "item_id_name": "Brown Wood•7962",
+         "item_id_description": "木材系のクラフト用素材\r\n茶色でやや硬めの木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7968,
+         "item_id_name": "Pine Lumber•7968",
+         "item_id_description": "木材系のクラフト用素材\r\n上質で密度の高いマツの木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 128,
+         "enemy_group_id_name": "Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 130,
+         "enemy_group_id_name": "Sling Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 73,
+         "enemy_group_id_name": "Ent",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 97,
+         "enemy_group_id_name": "Dread Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 95,
+         "enemy_group_id_name": "Brute Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 560,
+       "spot_id_name": "Moonlight Terrace",
+       "item_array": [
+        {
+         "item_id": 7726,
+         "item_id_name": "Marbled Beast-Steak•7726",
+         "item_id_description": "肉系のクラフト用素材\r\nグルメ垂涎の高級食材。生食できない",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7859,
+         "item_id_name": "Gold Ore•7859",
+         "item_id_description": "鉱石系のクラフト用素材\r\n金（ゴールド）を含んだ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7861,
+         "item_id_name": "Hematite•7861",
+         "item_id_description": "鉱石系のクラフト用素材\r\n赤みを帯びた金属を含む頑丈な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7983,
+         "item_id_name": "King Bay Leaf•7983",
+         "item_id_description": "草花系のクラフト用素材\r\n勝利を称える葉として有名なハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7978,
+         "item_id_name": "Red Sage•7978",
+         "item_id_description": "草花系のクラフト用素材\r\n鮮やかな赤い葉と薬効をもつハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 16,
+         "enemy_group_id_name": "Slime",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 40,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 128,
+         "enemy_group_id_name": "Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 130,
+         "enemy_group_id_name": "Sling Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 70,
+         "enemy_group_id_name": "Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 561,
+       "spot_id_name": "Sacred Tree Terrace",
+       "item_array": [
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7984,
+         "item_id_name": "Deenan Hyssop•7984",
+         "item_id_description": "草花系のクラフト用素材\r\nディナン地方に自生している植物",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7990,
+         "item_id_name": "Bluecurrant•7990",
+         "item_id_description": "草花系のクラフト用素材\r\n青い果汁と効能の詰まった小果実",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 130,
+         "enemy_group_id_name": "Sling Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 159,
+         "enemy_group_id_name": "Killer Bee",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 40,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 73,
+         "enemy_group_id_name": "Ent",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 41,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 114,
+         "enemy_group_id_name": "Rabbit",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 15,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 595,
+       "spot_id_name": "Blue Waterway",
+       "item_array": [
+        {
+         "item_id": 7726,
+         "item_id_name": "Marbled Beast-Steak•7726",
+         "item_id_description": "肉系のクラフト用素材\r\nグルメ垂涎の高級食材。生食できない",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7859,
+         "item_id_name": "Gold Ore•7859",
+         "item_id_description": "鉱石系のクラフト用素材\r\n金（ゴールド）を含んだ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7899,
+         "item_id_name": "Sapphire•7899",
+         "item_id_description": "宝石系のクラフト用素材\r\n青く輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 20,
+         "enemy_group_id_name": "Ooze",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 128,
+         "enemy_group_id_name": "Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 130,
+         "enemy_group_id_name": "Sling Forest Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 98,
+         "enemy_group_id_name": "Ogre",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 697,
+       "spot_id_name": "Heavenly Terrace",
+       "item_array": [
+        {
+         "item_id": 11800,
+         "item_id_name": "Feather Chiffon•11800",
+         "item_id_description": "布系のクラフト用素材\r\n重さを感じない薄く軽やかな布",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11799,
+         "item_id_name": "Soft Tectrix•11799",
+         "item_id_description": "羽根系のクラフト用素材\r\n丸みを帯びて羽軸まで柔らかい羽毛",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9159,
+         "item_id_name": "Alchemic Wood•9159",
+         "item_id_description": "木材系のクラフト用素材\r\n錬金術により人工的に作られた超硬度木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7726,
+         "item_id_name": "Marbled Beast-Steak•7726",
+         "item_id_description": "肉系のクラフト用素材\r\nグルメ垂涎の高級食材。生食できない",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 214,
+         "enemy_group_id_name": "Strix",
+         "enemy_named_id": 845,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 129,
+         "enemy_group_id_name": "Forest Goblin Fighter",
+         "enemy_named_id": 845,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 845,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 73,
+         "enemy_group_id_name": "Ent",
+         "enemy_named_id": 1077,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 26,
+         "enemy_group_id_name": "Wyrm",
+         "enemy_named_id": 846,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 635,
+       "spot_id_name": "Groan Nos",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 241,
+         "enemy_named_id_name": "淀みの泥人形",
+         "level": 41,
+         "rank": 3
+        },
+        {
+         "enemy_group_id": 19,
+         "enemy_group_id_name": "Glutton Ooze",
+         "enemy_named_id": 242,
+         "enemy_named_id_name": "淀みの水精",
+         "level": 41,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 636,
+       "spot_id_name": "Elnea Spring",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 64,
+         "enemy_group_id_name": "Mist Fighter",
+         "enemy_named_id": 243,
+         "enemy_named_id_name": "Wandering Spirit of the Spring",
+         "level": 45,
+         "rank": 8
+        },
+        {
+         "enemy_group_id": 63,
+         "enemy_group_id_name": "Mist Hunter",
+         "enemy_named_id": 245,
+         "enemy_named_id_name": "Wandering Spirit of the Spring",
+         "level": 45,
+         "rank": 8
+        },
+        {
+         "enemy_group_id": 61,
+         "enemy_group_id_name": "Mist Sorcerer",
+         "enemy_named_id": 246,
+         "enemy_named_id_name": "Wandering Spirit of the Spring",
+         "level": 45,
+         "rank": 8
+        }
+       ]
+      },
+      {
+       "spot_id": 637,
+       "spot_id_name": "Sazu Deenan",
+       "item_array": [
+        {
+         "item_id": 10676,
+         "item_id_name": "Unspecified Jewelry",
+         "item_id_description": "何らかの「ジュエリー」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 170,
+         "enemy_group_id_name": "Silver Roar",
+         "enemy_named_id": 248,
+         "enemy_named_id_name": "Elf Eater ",
+         "level": 45,
+         "rank": 7
+        }
+       ]
+      },
+      {
+       "spot_id": 728,
+       "spot_id_name": "Big Tree Dell",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 73,
+         "enemy_group_id_name": "Ent",
+         "enemy_named_id": 898,
+         "enemy_named_id_name": "Heretic ",
+         "level": 68,
+         "rank": 12
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

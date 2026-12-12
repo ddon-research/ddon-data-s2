@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "禊の神殿たぁ、よく言ったもんです\r\n水の流れで神殿全部を浄化してるって\r\nことなんでしょうね",
+      "ちっ、やっぱ内部にもそれなりの魔物が\r\n入り込んでやがる\r\n神殿だってのに、忌々しいぜ",
+      "この離殿を抜けりゃ、湖の対岸です\r\nバートランドとザンドラ東部、どっちに出ても\r\nそう安心はできませんが",
+      "覚者さま、気ぃ付けてくださいよ\r\n他所見して、出会いがしらに攻撃されちゃ\r\nたまりません",
+      "使えそうなものは持って行きましょう\r\n上等なアイテムや宝なんかもありそうですぜ"
+     ]
+    }
+   }
+  }
+ }
+}

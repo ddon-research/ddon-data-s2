@@ -1,0 +1,76 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q60215005",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60215005_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34008,
+   "stream": {
+    "sha256": "14f6b9bffc2cbb27e980257d108043aff01eb34245e43d30050cc24badac3d97",
+    "zlib": "eJxz93VhYGJmZEAG7FBcA8R6jBB2SGpFSXhqElhe6dXNCada+VNBbEYohokJQs1gAuKtajmLth7YWacEFWMG4qfmXm/3bjZZaAIVYwHiSRvlS5mU/n9zg4qxArGX7QS2wxMW80VAxdiA2Hb30Xk1jBmRWQwDB5gYBh9gYxhagIVhFFAT/AcCapjDyjC4ADMB+UIzAyNDUwMD03gDg3hDC0sCAkamRhgixgYYIoYYIkYYIsYMbolFiXmJCgE5iZl5xQohRZmJOVYKT9fve7ppx+PG1c/6dz1u6nzcOOHp3o0Mj5tWPG5e9bhp0ePmeY+bdj5u2v+4ec/jxm6giie7up/s3va4cd2LlZufb9nwuGnSi8Z5jxt7ebmeTu1/ubDnxfLFzzbuAhnYM/FxUwPDi1X7n83f/XJWF1DL09ZmoMTTCRNBRjW2oJrQz2ATHOAfomBpZGz3uHHHs6kTn/VvQVLexvBszqrn85c+bgQ6rPvl2inPO1eC9K7oe7JnwuPGmUBBBoRvOnY/buqy8QtwVrA0NAeat+L57B0vVrdD1QWlFuQXlSiU5CuAlRiZGhjaKWTmKUBcYGFubscAAFyE7zEAAAAAAAAA"
+   }
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60215005",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 34472
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60215005",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34512
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60215005",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 34616
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60215005_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34840
+  },
+  {
+   "path": "quest\\60215005\\st0120_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34880
+  },
+  {
+   "path": "quest\\60215005\\q60215005_st0120",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 34952
+  },
+  {
+   "path": "quest\\60215005\\npc\\battle_npc2",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 35800
+  },
+  {
+   "path": "quest\\60215005\\npc\\battle_npc",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 38824
+  },
+  {
+   "path": "quest\\60215005\\fa005_marker_npc",
+   "type_id": 447335827,
+   "quality": 2,
+   "offset": 41768
+  }
+ ]
+}

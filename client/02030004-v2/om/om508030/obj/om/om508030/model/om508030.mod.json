@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1029,
+     "polygon_num": 778,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, 99.86416, 0.0, 108.16701],
+     "bounding_box": [-38.91758, -0.220011, -41.19252, 0.0, 38.91758, 199.94833, 41.19252, 0.0],
+     "model_info": {
+      "middist": 4000,
+      "lowdist": 6000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, 99.86416, 0.0, 115.01411]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__B_N_E_m00_80"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65013,
+       "vertex_num": 1029,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 2334,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 1028,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 99.86416, 0.0, 108.16701],
+         "aabb": [-38.91758, -0.220011, -41.19252, 0.0, 38.91758, 199.94833, 41.19252, 0.0],
+         "obb": [-0.0019870794, 0.99998605, -0.0048999796, 0.0, 0.78745073, -0.0014555228, -0.6163759, 0.0, 0.6163745, 0.00508328, 0.78743684, 0.0, -0.8926522, 99.76819, -1.3544861, 1.0, 100.155106, 33.903114, 35.380447, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:24696-bytes:sha256-of-text:96c75a8fd7473f9f",
+     "indices": "omitted:base64:4668-bytes:sha256-of-text:b07b79797d54f20c"
+    }
+   }
+  }
+ }
+}

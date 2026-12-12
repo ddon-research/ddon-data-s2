@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5b9c2390ca4e052448d4851cd690636ef7a0aeb7928a256e70ff3e15b9134d5d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2497339377,
+       "hash_b": 4150180589,
+       "name": "q20075008_00_308",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2497339377,
+       "hash_b": 4150180589,
+       "name": "q20075008_00_308",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2497339377,
+       "hash_b": 4150180589,
+       "name": "q20075008_00_308",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2497339377,
+       "hash_b": 4150180589,
+       "name": "q20075008_00_308",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3403358004,
+       "hash_b": 283461662,
+       "name": "q20075008_00_1157",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3046211827,
+       "hash_b": 1827060322,
+       "name": "q20075008_00_1150",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2933264198,
+       "hash_b": 1005303635,
+       "name": "q20075008_00_804",
+       "link": 9
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2887493325,
+       "hash_b": 3207150937,
+       "name": "q20075008_00_1158",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1582008924,
+       "hash_b": 3279001884,
+       "name": "q20075008_00_1152",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2933264198,
+       "hash_b": 1005303635,
+       "name": "q20075008_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking Demon Commander's Belt",
+      "依頼者の願いを聞き入れ\r\n力を貸す",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "オークどもめ、どうも近頃水面下でなにやら\r\n企んでいるようだが、その実態はまだ掴めて\r\nいない。これは直接《ガルドノック砦》へ向かい\r\nことの次第を明らかにしなければならないだろう\r\n背後にあの最も臭い奴――総大将モゴックが\r\n絡んでいる可能性も否定できないからな",
+      "Investigate Gardnox Fortress for clues",
+      "Defeat the enemy encountered",
+      "Report to the requester",
+      "Investigate Flocwald Bridge",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

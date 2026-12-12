@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4625aa49afa27c98da126601a5875b2dd460e8edb33185979bc1507e3d72c978"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3030487600,
+       "hash_b": 2102613707,
+       "name": "q40000064_00_64",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3030487600,
+       "hash_b": 2102613707,
+       "name": "q40000064_00_64",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Where'd That Come From?!",
+      "この間さぁ、びっくりしたよ。あれが出たんだもの！\r\nほら、<LQEM>！\r\nもしローテスに来たら大変だよ\r\n<LQVA>体いたからやっつけてよ！"
+     ]
+    }
+   }
+  }
+ }
+}

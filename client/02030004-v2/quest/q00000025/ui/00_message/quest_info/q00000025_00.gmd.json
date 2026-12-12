@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a82517e7609ec9358f58d398e6c7c44b505eb485368675e8243a3032a7eb709e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 19004459,
+       "hash_b": 3294544375,
+       "name": "q00000025_00_25",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 19004459,
+       "hash_b": 3294544375,
+       "name": "q00000025_00_25",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4133653665,
+       "hash_b": 2839680740,
+       "name": "q00000025_00_1058",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1849101014,
+       "hash_b": 4270425947,
+       "name": "q00000025_00_1059",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1737719797,
+       "hash_b": 2518040395,
+       "name": "q00000025_00_1060",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4291230082,
+       "hash_b": 3252530932,
+       "name": "q00000025_00_1061",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2353624410,
+       "hash_b": 964762677,
+       "name": "q00000025_00_1062",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2093689868,
+       "hash_b": 3779833804,
+       "name": "q00000025_00_1245",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2391112493,
+       "hash_b": 672976321,
+       "name": "q00000025_00_1202",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Crimson Crystal",
+      "レオの使いとしてグリッテン砦に向かい\r\n覚者ヴァネッサに補給物資を届ける",
+      "Go to Gritten Fort and report to Vanessa",
+      "Go to the Small Cave Tombs",
+      "Defeat the monster encountered",
+      "Report back to Vanessa at Gritten Fort",
+      "Report back to Leo in Audience Chamber",
+      "Report to Mysial in Audience Chamber",
+      "Present the Blood Orb to obtain the power of the White Dragon"
+     ]
+    }
+   }
+  }
+ }
+}

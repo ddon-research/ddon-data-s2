@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5357333b7ccbe40112e3585420cf4131b32a2a8a74dc29be085d78105d7d3e30"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3015364425,
+       "hash_b": 3736969733,
+       "name": "HISTORY_STEP_57",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　レオを中心とした決死隊はズールを倒すという華々\r\nしい戦果を上げる一方で、新たなアークの出現を許し\r\nてしまった。だが、最大の事件はレオの留守中に神殿\r\nで起こったことだろう\r\n\r\n　神殿は魔物の侵入を許してしまっていた。しかも小\r\n賢しいことに魔物どもの破壊活動は陽動だったのだ\r\n\r\n　あろうことか敵の目的はミシアルの誘拐だった。神\r\n殿内の警備を強化していた騎士団が出し抜かれたのも\r\n無理はない\r\n\r\n　敵の中心にいて魔物を差配していたのは覚者イリス\r\nだった。その姿を頼もしく感じる者がほとんどで、ま\r\nさか彼女が敵側だとは誰も思わなかった\r\n\r\n　イリスの要求はズールの命が納められた器とミシア\r\nルの交換だ。かばい続けたレオもここに至り覚悟を固\r\nめたようだ"
+     ]
+    }
+   }
+  }
+ }
+}

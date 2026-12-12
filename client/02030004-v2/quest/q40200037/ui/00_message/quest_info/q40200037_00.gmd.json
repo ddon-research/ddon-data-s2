@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "276b022074ad8754e7efee0eee634f221a31d3f1abbbd73fd3be586187be3bfd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3486917934,
+       "hash_b": 3290177500,
+       "name": "q40200037_00_338",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3486917934,
+       "hash_b": 3290177500,
+       "name": "q40200037_00_338",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "魔赤島での楽しみ",
+      "ここらへんで採れる物を漬け込んだ酒で一杯やるのが最近の楽しみでな\r\n他のやつらに分けてやることもあるが、中々好評だぜ\r\n<LQIM>が<LQVA>つほどあれば予備を作れるんだがな"
+     ]
+    }
+   }
+  }
+ }
+}

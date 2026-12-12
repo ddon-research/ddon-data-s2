@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dfe1e9841f0c019c92d27ab3642f7e93152597d8a55678fbdbb8d3bc9508e249"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2630327908,
+       "hash_b": 3857060876,
+       "name": "q40000252_00_252",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2630327908,
+       "hash_b": 3857060876,
+       "name": "q40000252_00_252",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "限られたメルゴダ",
+      "メルゴダに残された資源はそう多くありません\r\nその中で、<LQIM>を<LQVA>個手に入れることは難しいかもしれませんが、どうか"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0201\\ev003\\fsm\\n0005",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\n0006",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\st0201ev003",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\n0002",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\n0003",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\n0004",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0201\\ev003",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\n0007",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\em021000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\sdl\\st0201ev003_day",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\sdl\\st0201ev003_night",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0201\\ev003",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0201\\ev003\\st0201_ev003_n0001",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\n6000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev003\\fsm\\st0201ev003",
+   "type_id": 1723094544,
+   "quality": 2
+  }
+ ]
+}

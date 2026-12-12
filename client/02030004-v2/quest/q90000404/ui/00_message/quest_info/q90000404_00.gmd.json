@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e92ae2e2ea699b2b019656da95b390fda083def47e61bb129bfaf03ccee8adf0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2314018353,
+       "hash_b": 3111840760,
+       "name": "q90000404_00_59",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2314018353,
+       "hash_b": 3111840760,
+       "name": "q90000404_00_59",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2314018353,
+       "hash_b": 3111840760,
+       "name": "q90000404_00_59",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2314018353,
+       "hash_b": 3111840760,
+       "name": "q90000404_00_59",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ancient Warrior",
+      "",
+      "Ancient Warrior (Final Reward)",
+      "報酬配分が確定した\r\n覚者は受け取り手続きを済ませてくれ\r\n今後も騎士と覚者は協力して事態解決に当たろう"
+     ]
+    }
+   }
+  }
+ }
+}

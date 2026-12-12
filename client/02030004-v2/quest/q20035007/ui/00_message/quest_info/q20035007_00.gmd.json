@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f04d83317b601d9c88db9c7d79cdf7b66d86bbea361fb00fc5b2bb24ca4d1dd2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2318628164,
+       "hash_b": 1764514217,
+       "name": "q20035007_00_107",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2318628164,
+       "hash_b": 1764514217,
+       "name": "q20035007_00_107",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2318628164,
+       "hash_b": 1764514217,
+       "name": "q20035007_00_107",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2318628164,
+       "hash_b": 1764514217,
+       "name": "q20035007_00_107",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2868914371,
+       "hash_b": 2067145232,
+       "name": "q20035007_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Desire to Feed",
+      "Defeat the enemy encountered",
+      "<NAME AREA>から緊急報告\r\n至急、魔物らしき脅威を排除されたし、とのこと",
+      "沢の近くで洗いものをしていたら足を滑らせ\r\nそのまま川でおぼれて――気付いたら洞窟の中でした\r\nその奥から何か唸り声がして、逃げ出した私を\r\nいつまでも追いかけてくるんです\r\nもう必死で、まる半日走り続けました\r\nあんな怖い思いはもう、二度とごめんです",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

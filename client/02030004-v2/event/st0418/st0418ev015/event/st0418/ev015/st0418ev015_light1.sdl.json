@@ -1,0 +1,6172 @@
+{
+ "class": "rScheduler",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "scheduler": {
+    "V22": {
+     "crc": 2571296016,
+     "frame_max": 3814,
+     "floor_frame": false,
+     "reserved": 0,
+     "base_track": 0,
+     "meta_data": 6332,
+     "tracks": [
+      {
+       "track_type": 1,
+       "track_type_name": "TYPE_ROOT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 0,
+         "text": "Root"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 3,
+       "track_type_name": "TYPE_SYSTEM",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 5,
+         "text": "WeatherManager"
+        }
+       },
+       "prop_index": 23040018,
+       "unit_group": 0
+      },
+      {
+       "track_type": 5,
+       "track_type_name": "TYPE_OBJECT",
+       "prop_type": 1,
+       "prop_type_name": "TYPE_CLASS",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 20,
+         "text": "mEventWeather"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 2,
+       "name": {
+        "meta": {
+         "at": 34,
+         "text": "CustomFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 0,
+       "key_value": 8,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1024
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 2,
+       "name": {
+        "meta": {
+         "at": 45,
+         "text": "FogStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 12,
+       "key_value": 24,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 500.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 2,
+       "name": {
+        "meta": {
+         "at": 54,
+         "text": "FogEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 28,
+       "key_value": 40,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 20000.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 2,
+       "name": {
+        "meta": {
+         "at": 61,
+         "text": "FogColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 44,
+       "key_value": 56,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.013251, 0.01914, 0.028749, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 70,
+         "text": "InfiniteLight"
+        }
+       },
+       "prop_index": 1501692701,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 72,
+       "key_value": 88,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 92,
+       "key_value": 104,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 108,
+       "key_value": 136,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 52
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 20
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 52
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 20
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 52
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 20
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 52
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 101,
+         "text": "mAttr"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 164,
+       "key_value": 168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 10
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 172,
+       "key_value": 248,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [3.0, 2.553952, 1.47205, 0.0]
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.5, 2.128293, 1.226708, 0.0]
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [3.0, 2.553952, 1.47205, 0.0]
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [3.0, 2.553952, 1.47205, 0.0]
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [3.0, 2.553952, 1.47205, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [3.0, 2.553952, 1.47205, 0.0]
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [3.0, 2.553952, 1.47205, 0.0]
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [3.0, 2.553952, 1.47205, 0.0]
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [3.0, 2.553952, 1.47205, 0.0]
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [8.0, 6.810538, 3.925467, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 114,
+         "text": "mMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 536,
+       "key_value": 552,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 120,
+         "text": "mBalance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 556,
+       "key_value": 568,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 572,
+       "key_value": 584,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 142,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 588,
+       "key_value": 632,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.8
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.3
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.8
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.3
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.8
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.4
+         }
+        },
+        {
+         "frame": 3041,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.4
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.8
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.7
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.4
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.4
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 676,
+       "key_value": 776,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.837982, -0.479968, 0.259648, 0.0]
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.079442, 0.306697, -0.948486, 0.0]
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.381644, 0.326366, -0.864774, 0.0]
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.1688, 0.607216, -0.776399, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.954826, -0.214224, 0.205949, 0.0]
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.962974, -0.269367, -0.011056, 0.0]
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.316815, 0.372683, -0.872202, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.442508, -0.086263, -0.892606, 0.0]
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.290284, 0.000104, -0.956941, 0.0]
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.009105, 0.249804, -0.968254, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.705331, -0.180017, -0.68564, 0.0]
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.232907, -0.245758, -0.940935, 0.0]
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.664102, 0.165799, -0.729027, 0.0]
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.575777, 0.044086, -0.816418, 0.0]
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.477671, 0.192624, -0.857162, 0.0]
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.763657, -0.075382, -0.641207, 0.0]
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-0.090177, 0.355188, -0.930435, 0.0]
+         }
+        },
+        {
+         "frame": 3019,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.316815, 0.372683, -0.872202, 0.0]
+         }
+        },
+        {
+         "frame": 3041,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.540393, 0.08048, -0.837555, 0.0]
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.477671, 0.192624, -0.857162, 0.0]
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.554837, -0.010264, -0.831896, 0.0]
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.602546, 0.031419, -0.797465, 0.0]
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.532623, -0.142186, -0.619831, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 160,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1144,
+       "key_value": 1160,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 255
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 170,
+         "text": "Inf_spe"
+        }
+       },
+       "prop_index": 1501692701,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1164,
+       "key_value": 1176,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1180,
+       "key_value": 1192,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1196,
+       "key_value": 1208,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 52
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 101,
+         "text": "mAttr"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1212,
+       "key_value": 1224,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 8
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1228,
+       "key_value": 1256,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.0, 2.0, 2.0, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.0, 2.0, 2.0, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.0, 2.0, 2.0, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.0, 2.0, 2.0, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 114,
+         "text": "mMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1320,
+       "key_value": 1336,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 120,
+         "text": "mBalance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1340,
+       "key_value": 1352,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": -1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1356,
+       "key_value": 1368,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 142,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1372,
+       "key_value": 1384,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1388,
+       "key_value": 1480,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.168848, -0.971873, 0.164176, 0.0]
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.769307, -0.340297, -0.540708, 0.0]
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.179057, 0.062611, -0.981844, 0.0]
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.461553, 0.101448, -0.881293, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.811363, -0.553994, 0.186495, 0.0]
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.554111, 0.128043, -0.822536, 0.0]
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.947562, -0.306642, -0.089987, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.931151, -0.187375, -0.312807, 0.0]
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.184573, 0.778622, -0.599733, 0.0]
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.244932, 0.120505, -0.962022, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.507023, -0.81664, -0.27573, 0.0]
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.93237, 0.351321, 0.085202, 0.0]
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.919223, -0.301234, -0.253548, 0.0]
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.113283, -0.413008, -0.903654, 0.0]
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.742875, -0.242836, -0.623833, 0.0]
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.911541, -0.033596, -0.409834, 0.0]
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.947562, -0.306642, -0.089987, 0.0]
+         }
+        },
+        {
+         "frame": 3041,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.876814, 0.297427, -0.377802, 0.0]
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.966084, 0.022473, -0.25725, 0.0]
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.139525, 0.375017, -0.916458, 0.0]
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.975444, 0.213876, -0.052591, 0.0]
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.842381, 0.361968, -0.399216, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 19,
+       "name": {
+        "meta": {
+         "at": 160,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1832,
+       "key_value": 1848,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 255
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 178,
+         "text": "Inf_Edge_EM"
+        }
+       },
+       "prop_index": 1501692701,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1852,
+       "key_value": 1928,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 1944,
+       "key_value": 2024,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2044,
+       "key_value": 2056,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 36
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 101,
+         "text": "mAttr"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2060,
+       "key_value": 2072,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 8
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2076,
+       "key_value": 2120,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [15.0, 12.769758, 7.36025, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.0, 1.702634, 0.981367, 0.0]
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 8.513172, 4.906833, 0.0]
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.0, 1.702634, 0.981367, 0.0]
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405268, 1.962734, 0.0]
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.0, 1.702634, 0.981367, 0.0]
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 8.513172, 4.906833, 0.0]
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 114,
+         "text": "mMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2296,
+       "key_value": 2312,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 120,
+         "text": "mBalance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2316,
+       "key_value": 2328,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2332,
+       "key_value": 2344,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.0
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 142,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2352,
+       "key_value": 2408,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.0
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1.0
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.0
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1.0
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.7
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.0
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.7
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1.0
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.7
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 0.0
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2452,
+       "key_value": 2536,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.837982, -0.479968, 0.259648, 0.0]
+         }
+        },
+        {
+         "frame": 148,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.732526, 0.663504, -0.152211, 0.0]
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.616779, 0.291268, -0.731264, 0.0]
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.951269, 0.063818, -0.301686, 0.0]
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.592927, 0.313124, -0.741883, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.82345, 0.069849, 0.563073, 0.0]
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.879551, 0.216445, 0.423723, 0.0]
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.801933, -0.086196, -0.591163, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.442508, -0.086263, -0.892606, 0.0]
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.956486, -0.200306, -0.212162, 0.0]
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.008061, 0.269755, -0.962895, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.758757, 0.024644, -0.650908, -0.0]
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.144488, 0.202493, -0.968566, 0.0]
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.758757, 0.024644, -0.650908, 0.0]
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.643338, 0.251814, -0.722984, 0.0]
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.758757, 0.024644, -0.650908, 0.0]
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.144488, 0.202493, -0.968566, 0.0]
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.801933, -0.086196, -0.591163, 0.0]
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.147373, 0.211639, -0.966173, 0.0]
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.670765, 0.189801, -0.716972, 0.0]
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.428723, 0.316885, -0.846038, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 31,
+       "name": {
+        "meta": {
+         "at": 160,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2872,
+       "key_value": 2888,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 255
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 190,
+         "text": "Inf_Edge_PL"
+        }
+       },
+       "prop_index": 1501692701,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2892,
+       "key_value": 2904,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2908,
+       "key_value": 2920,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2924,
+       "key_value": 2936,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 16
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 101,
+         "text": "mAttr"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2940,
+       "key_value": 2952,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 8
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2956,
+       "key_value": 2968,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [1.0, 0.851317, 0.490683, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 114,
+         "text": "mMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 2984,
+       "key_value": 3000,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 120,
+         "text": "mBalance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3004,
+       "key_value": 3016,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3020,
+       "key_value": 3032,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 142,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3036,
+       "key_value": 3048,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3052,
+       "key_value": 3144,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.837982, -0.479968, 0.259648, 0.0]
+         }
+        },
+        {
+         "frame": 148,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.732526, 0.663504, -0.152211, 0.0]
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.616779, 0.291268, -0.731264, 0.0]
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.94093, -0.034709, -0.336817, -0.0]
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.592927, 0.313124, -0.741883, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.82345, 0.069849, 0.563073, 0.0]
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.879551, 0.216445, 0.423723, 0.0]
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.801933, -0.086196, -0.591163, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.442508, -0.086263, -0.892606, 0.0]
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.956486, -0.200306, -0.212162, 0.0]
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.008061, 0.269755, -0.962895, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.758757, 0.024644, -0.650908, -0.0]
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.144488, 0.202493, -0.968566, 0.0]
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.758757, 0.024644, -0.650908, 0.0]
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.643338, 0.251814, -0.722984, 0.0]
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.758757, 0.024644, -0.650908, 0.0]
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.144488, 0.202493, -0.968566, 0.0]
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.801933, -0.086196, -0.591163, 0.0]
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.147373, 0.211639, -0.966173, 0.0]
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.670765, 0.189801, -0.716972, 0.0]
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.428723, 0.316885, -0.846038, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 43,
+       "name": {
+        "meta": {
+         "at": 160,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3480,
+       "key_value": 3496,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 255
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 202,
+         "text": "Inf_sub"
+        }
+       },
+       "prop_index": 1501692701,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3500,
+       "key_value": 3544,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3556,
+       "key_value": 3592,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3604,
+       "key_value": 3640,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 52
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 32
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 52
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 32
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 52
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 36
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 101,
+         "text": "mAttr"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3664,
+       "key_value": 3672,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 10
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3676,
+       "key_value": 3704,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [4.0, 3.405269, 1.962733, 0.0]
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [2.0, 1.702634, 0.981367, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 114,
+         "text": "mMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3784,
+       "key_value": 3800,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 120,
+         "text": "mBalance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3804,
+       "key_value": 3816,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3820,
+       "key_value": 3832,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 142,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3836,
+       "key_value": 3848,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.4
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 3852,
+       "key_value": 3912,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.837982, -0.479968, 0.259648, 0.0]
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.079442, 0.306697, -0.948486, 0.0]
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.004356, 0.562481, -0.826799, 0.0]
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.1688, 0.607216, -0.776399, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.954826, -0.214224, 0.205949, 0.0]
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.962974, -0.269367, -0.011056, 0.0]
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.316815, 0.372683, -0.872202, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.442508, -0.086263, -0.892606, 0.0]
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.290284, 0.000104, -0.956941, 0.0]
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.009105, 0.249804, -0.968254, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.442508, -0.086263, -0.892606, 0.0]
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.609253, 0.728737, -0.312657, 0.0]
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-0.442508, -0.086263, -0.892606, 0.0]
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.316815, 0.372683, -0.872202, 0.0]
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.821715, 0.180691, -0.540495, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 55,
+       "name": {
+        "meta": {
+         "at": 160,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4152,
+       "key_value": 4168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 255
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 210,
+         "text": "PointLight1"
+        }
+       },
+       "prop_index": 1235500942,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4172,
+       "key_value": 4184,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4188,
+       "key_value": 4200,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4204,
+       "key_value": 4216,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 32
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 101,
+         "text": "mAttr"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4220,
+       "key_value": 4232,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 72
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4236,
+       "key_value": 4248,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.0, 0.0, 0.0, 0.0]
+         }
+        },
+        {
+         "frame": 3713,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.0, 0.0, 0.0, 0.0]
+         }
+        },
+        {
+         "frame": 3761,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [20.0, 16.881294, 9.316773, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 114,
+         "text": "mMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4296,
+       "key_value": 4312,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 120,
+         "text": "mBalance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4316,
+       "key_value": 4328,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4332,
+       "key_value": 4344,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 142,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4348,
+       "key_value": 4360,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 222,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4364,
+       "key_value": 4376,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-11.0, -3.0, 3.0, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 227,
+         "text": "mpParent"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4392,
+       "key_value": 4408,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 236,
+         "text": "mParentNo"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4412,
+       "key_value": 4424,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 150
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 246,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4428,
+       "key_value": 4440,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 10.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 67,
+       "name": {
+        "meta": {
+         "at": 253,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4444,
+       "key_value": 4456,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 14.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 258,
+         "text": "PointLight2"
+        }
+       },
+       "prop_index": 1235500942,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4460,
+       "key_value": 4472,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4476,
+       "key_value": 4488,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4492,
+       "key_value": 4504,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 32
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 101,
+         "text": "mAttr"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4508,
+       "key_value": 4520,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 72
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4524,
+       "key_value": 4536,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [0.0, 0.0, 0.0, 0.0]
+         }
+        },
+        {
+         "frame": 3713,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.0, 0.0, 0.0, 0.0]
+         }
+        },
+        {
+         "frame": 3761,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [20.0, 16.881294, 9.316773, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 114,
+         "text": "mMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4584,
+       "key_value": 4600,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 120,
+         "text": "mBalance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4604,
+       "key_value": 4616,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4620,
+       "key_value": 4632,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 142,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4636,
+       "key_value": 4648,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 222,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4652,
+       "key_value": 4664,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [10.0, -3.0, -1.0, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 227,
+         "text": "mpParent"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4680,
+       "key_value": 4696,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 236,
+         "text": "mParentNo"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4700,
+       "key_value": 4712,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 151
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 246,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4716,
+       "key_value": 4728,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 10.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 82,
+       "name": {
+        "meta": {
+         "at": 253,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4732,
+       "key_value": 4744,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 14.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 270,
+         "text": "PointLight_S"
+        }
+       },
+       "prop_index": 605123198,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 97,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4748,
+       "key_value": 4760,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 97,
+       "name": {
+        "meta": {
+         "at": 160,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4764,
+       "key_value": 4776,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 127
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 97,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 4780,
+       "key_value": 4840,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [20.0, 19.345463, 10.0, 0.0]
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [8.0, 7.738185, 4.0, 0.0]
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [20.0, 19.345463, 10.0, 0.0]
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [10.0, 9.672731, 5.0, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 97,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "ShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5064,
+       "key_value": 5080,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 97,
+       "name": {
+        "meta": {
+         "at": 142,
+         "text": "ShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5084,
+       "key_value": 5096,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 97,
+       "name": {
+        "meta": {
+         "at": 222,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5100,
+       "key_value": 5128,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-31654.918, 6400.403, -31135.428, 0.0]
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-31654.918, 6400.403, -31135.428, 0.0]
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-31755.918, 6400.403, -31075.428, 0.0]
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "vector": [-31654.918, 6400.403, -31135.428, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 97,
+       "name": {
+        "meta": {
+         "at": 246,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5192,
+       "key_value": 5288,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2160.0
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 470.0
+         }
+        },
+        {
+         "frame": 271,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 470.0
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": -150.0
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": -160.0
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2160.0
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1360.0
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 600.0
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1780.0
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 610.0
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 630.0
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1780.0
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 120.0
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1590.0
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": -50.0
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1590.0
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1110.0
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 930.0
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1520.0
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 820.0
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1910.0
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1170.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 97,
+       "name": {
+        "meta": {
+         "at": 253,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5376,
+       "key_value": 5464,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2310.0
+         }
+        },
+        {
+         "frame": 150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1380.0
+         }
+        },
+        {
+         "frame": 271,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1721.0
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2490.0
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 4180.0
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2330.0
+         }
+        },
+        {
+         "frame": 1141,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2110.0
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2084.0
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2030.0
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 839.0
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1668.0
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2030.0
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2729.0
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1870.0
+         }
+        },
+        {
+         "frame": 2166,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2490.0
+         }
+        },
+        {
+         "frame": 2481,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 2460.0
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 4469.0
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1828.0
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1870.0
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1750.0
+         }
+        },
+        {
+         "frame": 3393,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 3138.0
+         }
+        },
+        {
+         "frame": 3544,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "float": 1628.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 23,
+       "name": {
+        "meta": {
+         "at": 283,
+         "text": "DayNightSpotLight00"
+        }
+       },
+       "prop_index": 1346365498,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5552,
+       "key_value": 5560,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5564,
+       "key_value": 5576,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 94,
+         "text": "mGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5580,
+       "key_value": 5608,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        },
+        {
+         "frame": 184,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 48
+         }
+        },
+        {
+         "frame": 1391,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 49
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 160,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5624,
+       "key_value": 5640,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 180
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 107,
+         "text": "mColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5644,
+       "key_value": 5656,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [13.546296, 13.025667, 9.408665, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 222,
+         "text": "mPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5672,
+       "key_value": 5688,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-32015.398, 9831.279, -31292.346, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 246,
+         "text": "mStart"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5704,
+       "key_value": 5720,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1900.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 253,
+         "text": "mEnd"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5724,
+       "key_value": 5736,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 5339.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 303,
+         "text": "mCone"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5740,
+       "key_value": 5752,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 131.29999
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 309,
+         "text": "mSpread"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5756,
+       "key_value": 5768,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 56.38
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 317,
+         "text": "mFalloff"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5772,
+       "key_value": 5784,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 2.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 326,
+         "text": "mLightColor"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5788,
+       "key_value": 5800,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [7.5, 7.211751, 5.209172, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 338,
+         "text": "mLightDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5816,
+       "key_value": 5832,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [0.159224, -0.985527, -0.058166, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 348,
+         "text": "LightShadowGroup0"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5848,
+       "key_value": 5864,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 106,
+       "name": {
+        "meta": {
+         "at": 366,
+         "text": "LightShadowGroup1"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5868,
+       "key_value": 5880,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 3,
+       "name": {
+        "meta": {
+         "at": 384,
+         "text": "SpotShadowExt2"
+        }
+       },
+       "prop_index": 824998830,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 84,
+         "text": "Move"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5884,
+       "key_value": 5896,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 89,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5900,
+       "key_value": 5960,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 271,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 377,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 871,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1063,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1219,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1336,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1509,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1636,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1771,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2031,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2606,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2934,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3199,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3283,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 399,
+         "text": "mShadowGroup"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5976,
+       "key_value": 5992,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 412,
+         "text": "mShadowMapType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 5996,
+       "key_value": 6008,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 427,
+         "text": "mMapSize"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6012,
+       "key_value": 6024,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 128
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 436,
+         "text": "mShadowViewDistance"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6028,
+       "key_value": 6040,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 5000.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 456,
+         "text": "mAlphaThreshold"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6044,
+       "key_value": 6056,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.125
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 472,
+         "text": "mMappedToLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6060,
+       "key_value": 6072,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 487,
+         "text": "mManagedType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6076,
+       "key_value": 6088,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 500,
+         "text": "mVSMBlurType"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6092,
+       "key_value": 6104,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 513,
+         "text": "mDispersion"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6108,
+       "key_value": 6120,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 525,
+         "text": "mVarianceEpsilon"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6124,
+       "key_value": 6136,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 0.0001
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 542,
+         "text": "mPmaxPower"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6140,
+       "key_value": 6152,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 4.0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 553,
+         "text": "mTargetLightEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6156,
+       "key_value": 6168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 12,
+       "track_type_name": "TYPE_REF",
+       "prop_type": 2,
+       "prop_type_name": "TYPE_CLASSREF",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 572,
+         "text": "mpTargetLight"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6172,
+       "key_value": 6184,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "ref": 106
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 586,
+         "text": "ShadowMapCacheEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6188,
+       "key_value": 6200,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 607,
+         "text": "mLightPos"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6204,
+       "key_value": 6216,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-32015.398, 9831.279, -31292.346, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 8,
+       "track_type_name": "TYPE_VECTOR",
+       "prop_type": 20,
+       "prop_type_name": "TYPE_VECTOR3",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 338,
+         "text": "mLightDir"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6232,
+       "key_value": 6248,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "vector": [-0.653054, -0.757276, -0.007225, 0.0]
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 617,
+         "text": "mLightCone"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6264,
+       "key_value": 6280,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 69.00798
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 122,
+       "name": {
+        "meta": {
+         "at": 628,
+         "text": "mLightSpread"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6284,
+       "key_value": 6296,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 6.439003
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 3,
+       "track_type_name": "TYPE_SYSTEM",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 641,
+         "text": "Shadow"
+        }
+       },
+       "prop_index": 2081148047,
+       "unit_group": 0
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 143,
+       "name": {
+        "meta": {
+         "at": 648,
+         "text": "mQueryEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6300,
+       "key_value": 6312,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 9,
+       "track_type_name": "TYPE_FLOAT",
+       "prop_type": 12,
+       "prop_type_name": "TYPE_F32",
+       "parent_index": 143,
+       "name": {
+        "meta": {
+         "at": 661,
+         "text": "mAttenuationDelta"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 6316,
+       "key_value": 6328,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 3,
+         "mode_name": "MODE_LINEAR",
+         "value": {
+          "float": 1.0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1c2cdba327b8a0dfe9ae126e77b2b51c5247e9dcf29ba5d52316098855269357"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1818460204,
+       "hash_b": 1001897170,
+       "name": "TUTORIAL_STEP_31",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 659588102,
+       "hash_b": 2735581218,
+       "name": "TUTORIAL_STEP_202",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 721071495,
+       "hash_b": 573941748,
+       "name": "TUTORIAL_STEP_442",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2629991417,
+       "hash_b": 4259633140,
+       "name": "TUTORIAL_STEP_30",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《エクストリームミッション》が解放されました！</COL>\r\n\r\n<COL ffdc78>《エクストリームミッション》</COL>は選ばれた\r\n覚者のみ挑戦できる高難度コンテンツです",
+      "制限時間内に指定された敵を討伐できればクリアとなり\r\n他では見られない特殊な報酬が入手できます\r\n\r\nただし、時間切れの場合はミッション失敗となり\r\n報酬は一切得られません",
+      "また、ミッション開始時には\r\n《ミッション専用アイテム》が毎回支給されます\r\n\r\n《ミッション専用アイテム》以外の消費アイテムを\r\n持ち込むことはできません\r\n\r\n※それまでに持っていた消費アイテムは\r\n　ミッション終了時にアイテムバッグに戻されます",
+      "エクストリームミッションは、\r\nグランドミッション同様\r\n《エントリーボード》から参加申請可能です\r\n\r\n窓口のNPCに話しかけ、\r\n《エクストリームミッション》から参加してください\r\n\r\n腕に覚えのある覚者は十分に装備を整えた上で挑戦し\r\n最後に待つ強大な敵を目指しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

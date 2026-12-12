@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8ba22921c14d360c0026bf6de6682bbd1b6266657cf34ca8513680ddf77ccea2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 696867475,
+       "hash_b": 61372562,
+       "name": "q60215002_00_135",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 696867475,
+       "hash_b": 61372562,
+       "name": "q60215002_00_135",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 811811363,
+       "hash_b": 2391780740,
+       "name": "q60215002_00_1958",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2822161492,
+       "hash_b": 3645127739,
+       "name": "q60215002_00_1959",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1453587418,
+       "hash_b": 558094531,
+       "name": "q60215002_00_1957",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3262921430,
+       "hash_b": 1733392756,
+       "name": "q60215002_00_2407",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Farana Plains Trial: 響き来る滅亡",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm details from <NPC 2507> in <SPOT 877>",
+      "問題となる場所を調査する",
+      "諸悪の根源となる魔物を討伐する",
+      "Report to <NPC 2507> in <SPOT 877>"
+     ]
+    }
+   }
+  }
+ }
+}

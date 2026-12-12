@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 317,
+     "polygon_num": 302,
+     "texture_num": 0,
+     "bounding_sphere": [104.08832, 190.92699, 9.400864, 613.17993],
+     "bounding_box": [-456.04694, -93.102264, -376.03775, 0.0, 664.2236, 474.95624, 394.83948, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [104.08832, 190.92699, 9.400864, 736.8765]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 317,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 906,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 316,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [104.08832, 190.92699, 9.400864, 613.17993],
+         "aabb": [-456.04694, -93.102264, -376.03775, 0.0, 664.2236, 474.95624, 394.83948, 0.0],
+         "obb": [0.9275249, 0.23441501, -0.29111335, 0.0, 0.35261855, -0.2905707, 0.8895105, 0.0, -0.12392558, 0.92769516, 0.3521707, 0.0, 86.687775, 112.30586, -35.667503, 1.0, 512.0654, 390.84128, 273.9151, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:7608-bytes:sha256-of-text:9849ca0977b7e94c",
+     "indices": "omitted:base64:1812-bytes:sha256-of-text:39415103cf74a95e"
+    }
+   }
+  }
+ }
+}

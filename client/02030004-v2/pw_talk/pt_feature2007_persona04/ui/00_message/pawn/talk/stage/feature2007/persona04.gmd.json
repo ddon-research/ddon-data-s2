@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この洞窟は堅牢かつ空間の広さも十分\r\n拠点として申し分ない",
+      "主よ、抗侵薬の手持ちは重々確認を",
+      "新規情報、他の隊員の調査結果についても\r\nこまめな確認を"
+     ]
+    }
+   }
+  }
+ }
+}

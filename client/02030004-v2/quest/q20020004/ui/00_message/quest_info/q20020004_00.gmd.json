@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "995607c7fea2db48e78a83835223208b4c808b62a717622584c9db19a19dd591"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 275382421,
+       "hash_b": 1197922580,
+       "name": "q20020004_00_50",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 275382421,
+       "hash_b": 1197922580,
+       "name": "q20020004_00_50",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 275382421,
+       "hash_b": 1197922580,
+       "name": "q20020004_00_50",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 275382421,
+       "hash_b": 1197922580,
+       "name": "q20020004_00_50",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2451795875,
+       "hash_b": 4097672323,
+       "name": "q20020004_00_835",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2819726920,
+       "hash_b": 2750043278,
+       "name": "q20020004_00_837",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Lise's Lost Property",
+      "リズの願いを聞き入れ\r\n落し物を探索する",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "バートランドで見かけた、あの可憐な少女――\r\n彼女は何か大切なものを無くして、途方に暮れている\r\nように見えました\r\n私はなぜか、その独特の雰囲気にのまれて\r\n声をかけるきっかけを失ったのです\r\nあれから彼女は、望むものを取り戻せたのでしょうか",
+      "Retrieve the lost item within the Foul Water Channel",
+      "Report to Lise"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "68949f5046886195f266840a13aa1812a44dac5bad89fa532f177de2ea8ab657"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2182779666,
+       "hash_b": 3721948454,
+       "name": "GMD_CLAN_LIST_TAB_JOIN_REQ",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 265165769,
+       "hash_b": 3639586994,
+       "name": "GMD_CLAN_LIST_TAB_INVITE",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3267013683,
+       "hash_b": 1555102053,
+       "name": "GMD_CLAN_LIST_TAB_APPLY",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2017499440,
+       "hash_b": 3743582084,
+       "name": "GMD_CLAN_LIST_TAB_INVITED",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2001117931,
+       "hash_b": 2352790507,
+       "name": "GMD_CLAN_LIST_TOP_EN",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1314948443,
+       "hash_b": 128251893,
+       "name": "GMD_CLAN_LIST_TOP_JP",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1504186188,
+       "hash_b": 1265067286,
+       "name": "GMD_CLAN_LIST_COLUMN_NAME",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 213397531,
+       "hash_b": 3962727079,
+       "name": "GMD_CLAN_LIST_COLUMN_CLAN",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 935089988,
+       "hash_b": 2418470064,
+       "name": "GMD_CLAN_LIST_COLUMN_DATE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 327255496,
+       "hash_b": 2543029913,
+       "name": "GMD_CLAN_LIST_NO_JOIN_REQ",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 123499225,
+       "hash_b": 1439860851,
+       "name": "GMD_CLAN_LIST_NO_INVITE",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3743564732,
+       "hash_b": 20787987,
+       "name": "GMD_CLAN_LIST_NO_APPLY",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1793585707,
+       "hash_b": 2782524167,
+       "name": "GMD_CLAN_LIST_NO_INVITED",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1545428659,
+       "hash_b": 135773281,
+       "name": "GMD_CLAN_LIST_TAB_INVITED_DIRECT",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Applications",
+      "Invitations",
+      "Applications",
+      "Invitations",
+      "Clan List",
+      "Clan List",
+      "Name",
+      "Clan",
+      "Date",
+      "There are no applicants.",
+      "There are no invitations.",
+      "加入申請していません",
+      "招待されていません",
+      "Direct Invites"
+     ]
+    }
+   }
+  }
+ }
+}

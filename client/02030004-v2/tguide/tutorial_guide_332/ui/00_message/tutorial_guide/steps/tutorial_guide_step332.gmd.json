@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d5a974f98d3c031625099cb36326c2c854bc7b23ab32ccba3cc23c02ba658c8c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2570195041,
+       "hash_b": 4213818725,
+       "name": "TUTORIAL_STEP_517",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1739010031,
+       "hash_b": 53354909,
+       "name": "TUTORIAL_STEP_519",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《プレイポイントショップ》が開放されました！</COL>\r\n\r\n<COL ffdc78>《プレイポイントショップ》</COL>とは\r\n各ジョブのさらなる成長に関わる要素を\r\nプレイポイント（PP）で購入できる施設です",
+      "プレイポイントショップは\r\n白竜神殿のレンテンを訪ねることで利用できます\r\n\r\nプレイポイントで入手できる様々な要素で\r\n自分のスタイルを極めていきましょう"
+     ]
+    }
+   }
+  }
+ }
+}

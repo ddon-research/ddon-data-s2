@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b2d728ef1cf1e671599c51efad425d00156425b0241148ea442e63ce0d0f2ba6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1978438778,
+       "hash_b": 4092013983,
+       "name": "TUTORIAL_STEP_427",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 987037338,
+       "hash_b": 2573572319,
+       "name": "TUTORIAL_STEP_473",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>≪覚者の自室≫を入手しました！</COL>\r\n\r\n<COL ffdc78>≪覚者の自室≫</COL>では、メインポーンを\r\n<COL ffdc78>≪パートナーポーン≫</COL>に設定することで\r\n一緒に住むことができます\r\n\r\nパートナーポーンは\r\nリムストーンの≪メインポーン≫から\r\n設定することができます\r\n\r\nまた、パートナーポーンはロストする事がありません",
+      "パートナーポーンとは一緒に冒険に出かけたり\r\nクラフトを依頼したり\r\n自室でご褒美をあげることで\r\n絆を深める事ができます\r\n\r\n絆を深めていけば、パートナーポーンから\r\n特別なエモートや髪型などの提案をされたり、\r\nフォトモードで呼びかけに応えてくれるように\r\nなるかもしれません"
+     ]
+    }
+   }
+  }
+ }
+}

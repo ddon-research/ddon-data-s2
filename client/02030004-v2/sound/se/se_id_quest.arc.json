@@ -1,0 +1,101 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_new_caution",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_new_clear",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_boad_queast_all_clear",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_accept",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_start",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_desicoverd",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_update",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_clear",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_caution",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_party_reward",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_end",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_failed",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_quest_ex_up_date",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_stage_x_start",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_stage_x_clear",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_next_stage",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\wave\\id_quest_clan_dungeon_unlock",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\id_quest",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_quest\\id_quest",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

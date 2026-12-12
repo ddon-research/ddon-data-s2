@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "67732b484ef45659d18e9ac496dac192cc9471068f9d9e7f10b41bbb8f898316"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3289138818,
+       "hash_b": 1621962291,
+       "name": "NORMAL_SKILL_COMMAND_04_61",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4002495227,
+       "hash_b": 3378086537,
+       "name": "NORMAL_SKILL_COMMAND_04_62",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4145680684,
+       "hash_b": 2919897375,
+       "name": "NORMAL_SKILL_COMMAND_04_63",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3148595721,
+       "hash_b": 1103224252,
+       "name": "NORMAL_SKILL_COMMAND_04_64",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2720066014,
+       "hash_b": 647120426,
+       "name": "NORMAL_SKILL_COMMAND_04_65",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2294125991,
+       "hash_b": 2405886608,
+       "name": "NORMAL_SKILL_COMMAND_04_66",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 299774957,
+       "hash_b": 2340447639,
+       "name": "NORMAL_SKILL_COMMAND_04_68",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 139794490,
+       "hash_b": 3973316097,
+       "name": "NORMAL_SKILL_COMMAND_04_69",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 654658220,
+       "hash_b": 4052780752,
+       "name": "NORMAL_SKILL_COMMAND_04_146",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<KC ATTACK2>を押す",
+      "<KC ATTACK1>を押す、再度押すと解除",
+      "<KC ATTACK1>を押す、再度押すと解除",
+      "<KC SKILL_NORMAL1>を押す、再度押すと解除",
+      "<KC SKILL_NORMAL1>を押す、再度押すと解除",
+      "<KC SKILL_NORMAL2>を押す",
+      "空中で<KC JUMP>を押す",
+      "しがみつき中に<KC ATTACK1>を押す、再度押すと解除",
+      "しがみつき中に<KC SKILL_NORMAL1>を押す、再度押すと解除"
+     ]
+    }
+   }
+  }
+ }
+}

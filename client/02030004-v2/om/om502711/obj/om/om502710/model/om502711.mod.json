@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 183,
+     "polygon_num": 154,
+     "texture_num": 0,
+     "bounding_sphere": [-0.14949417, 56.005745, -0.18921208, 56.006115],
+     "bounding_box": [-14.06402, 0.000152, -3.390541, 0.0, 13.765032, 112.01134, 3.012117, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.14949417, 56.005745, -0.18921208, 57.796963]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__B_N_E0_m00_3"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 183,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 462,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 182,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.14949417, 56.005745, -0.18921208, 56.006115],
+         "aabb": [-14.06402, 0.000152, -3.390541, 0.0, 13.765032, 112.01134, 3.012117, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.14949417, 56.005745, -0.18921208, 1.0, 13.914526, 56.005592, 3.201329, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:4392-bytes:sha256-of-text:7a5cddb411742b23",
+     "indices": "omitted:base64:924-bytes:sha256-of-text:31b64c5ca2ab1e51"
+    }
+   }
+  }
+ }
+}

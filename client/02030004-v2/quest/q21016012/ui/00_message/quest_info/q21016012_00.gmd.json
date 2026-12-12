@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fefa183d8e18e71b7dfa294dce08cee9983e60ff5898fc3243aed794378a41db"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 120824328,
+       "hash_b": 3183301312,
+       "name": "q21016012_00_584",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 120824328,
+       "hash_b": 3183301312,
+       "name": "q21016012_00_584",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 120824328,
+       "hash_b": 3183301312,
+       "name": "q21016012_00_584",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 120824328,
+       "hash_b": 3183301312,
+       "name": "q21016012_00_584",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 487397725,
+       "hash_b": 1545245568,
+       "name": "q21016012_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2237177642,
+       "hash_b": 198246975,
+       "name": "q21016012_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3818399443,
+       "hash_b": 2753394552,
+       "name": "q21016012_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1529256913,
+       "hash_b": 2970401349,
+       "name": "q21016012_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Rampage of Old Soldiers",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "ダナほどではないけれど、この村も\r\nそれなりに戦士は多いでな\r\n未だ侵食魔に抗えているのは、それが理由よ\r\nだけども、老いて引退してしまった戦士は\r\nみな、平和に慣れてしまうのじゃ――",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

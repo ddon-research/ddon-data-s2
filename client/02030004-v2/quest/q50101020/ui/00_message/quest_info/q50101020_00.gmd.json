@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e6454fdef2ecbf9e8741bce159d1397ac626501005e997250aabbfb4093fcf91"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3966199005,
+       "hash_b": 930712392,
+       "name": "q50101020_00_40",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3966199005,
+       "hash_b": 930712392,
+       "name": "q50101020_00_40",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3654308633,
+       "hash_b": 2389664002,
+       "name": "q50101020_00_1699",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 858490037,
+       "hash_b": 74412743,
+       "name": "q50101020_00_1700",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2877162178,
+       "hash_b": 1403315064,
+       "name": "q50101020_00_1701",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Call of the Catacombs",
+      "竜の翼たる歴戦の覚者たちよ\r\n竜力渦巻く地へ向かい\r\n巣くう亡者たちを駆逐せよ",
+      "制限時間内にダンジョンの奥に潜む敵を討伐する",
+      "扉を守る魔物を討伐する",
+      "亡者の主を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "さぁ、水路の先を目指すとしましょう",
+      "なるほど、古い時代に作られた水路ですね\r\nまだそれなりに機能しているようですが",
+      "覚者さま、有毒な水が溜まっているかもしれません\r\n怪しい色をした水溜まりへは\r\n入らないほうがよろしいでしょう",
+      "《盗賊の小鍵》があれば、簡単な錠前なら\r\n開くことができるかと\r\n坑道や水路では重宝しますよ",
+      "じめっとした場所には、じめっとした\r\n魔物達が棲みつくもの\r\n致し方ありません"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 517,
+     "stage_no_name": "Bandit Hideout",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [-2676.712, 12.494446, -28985.295],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [82.60672, 23.820755, -968.5542],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

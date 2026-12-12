@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ハイデルは我々ポーンにとっても\r\nもっとも縁深き場所\r\nなにせ、我がマスターとの契約の地ですから！",
+      "おのれ！　オークが少なからず\r\n侵入しているようです\r\nどこから入り込んだのでしょう",
+      "ハーブを見かけたらありったけ\r\n摘んでおきましょう！\r\n神殿に戻ったら私が薬にしますので！",
+      "比較的穏やかなハイデルでも\r\n時に大型の魔物が現れます\r\n気は抜けませんね！",
+      "ブリアやミスリウへは十分徒歩でいけますよ\r\nもちろん、マスターとなら地の果てまでも！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1fdfce334b67c7d3f754fb7dbfb68decf381bd9c337422608851e4f45a6bbe13"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3710668685,
+       "hash_b": 1116975094,
+       "name": "SAME_LETTER_211_368",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3477881949,
+       "hash_b": 511356815,
+       "name": "SAME_LETTER_211_369",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3371017170,
+       "hash_b": 3788342885,
+       "name": "SAME_LETTER_211_370",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3666716674,
+       "hash_b": 3173287452,
+       "name": "SAME_LETTER_211_371",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3962418290,
+       "hash_b": 1478461079,
+       "name": "SAME_LETTER_211_372",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4266508194,
+       "hash_b": 83265262,
+       "name": "SAME_LETTER_211_373",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2171440274,
+       "hash_b": 1226342848,
+       "name": "SAME_LETTER_211_374",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "H",
+      "h",
+      "Ｈ",
+      "ｈ",
+      "Η",
+      "Н",
+      "н"
+     ]
+    }
+   }
+  }
+ }
+}

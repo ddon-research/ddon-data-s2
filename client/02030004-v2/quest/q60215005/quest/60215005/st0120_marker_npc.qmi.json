@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 120,
+     "stage_no_name": "Farana Plains",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-26401.576, -241.09335, 4266.758],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-14678.588, -593.2063, 4110.3037],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-15150.607, -614.0073, 5944.338],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

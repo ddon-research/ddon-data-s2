@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "96247baf3993a577bed366ee9c7d3d159499d20a7b0cfd8a9e00edc6da0df60a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2637521820,
+       "hash_b": 2047990256,
+       "name": "q00020100_00_45",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2637521820,
+       "hash_b": 2047990256,
+       "name": "q00020100_00_45",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3621780679,
+       "hash_b": 31808435,
+       "name": "q00020100_00_1745",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1334475440,
+       "hash_b": 1445906956,
+       "name": "q00020100_00_1744",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2438830260,
+       "hash_b": 3069677739,
+       "name": "q00020100_00_1765",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 817948023,
+       "hash_b": 707606640,
+       "name": "q00020100_00_1743",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2828362496,
+       "hash_b": 2112268751,
+       "name": "q00020100_00_1742",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3675975640,
+       "hash_b": 2243566350,
+       "name": "q00020100_00_1741",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1129277871,
+       "hash_b": 3530656433,
+       "name": "q00020100_00_1740",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Loeg's Illness",
+      "Find a way to treat Loeg's illness",
+      "Go to Lise, who is in Mayleaf's Bedroom",
+      "Ask Camus at the Pawn Cathedral about the treatment of the scarlet sickness",
+      "Ask Alvar about the locations of the medicinal plant required to make the medicine",
+      "Find the place where the medicinal plants grow based on the hints given",
+      "Deliver the herbs to Camus",
+      "Return to Loeg's side",
+      "Report to Mayleaf in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

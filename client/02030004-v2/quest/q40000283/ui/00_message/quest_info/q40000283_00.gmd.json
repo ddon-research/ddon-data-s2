@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e92ae2e2ea699b2b019656da95b390fda083def47e61bb129bfaf03ccee8adf0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1516828243,
+       "hash_b": 2686014690,
+       "name": "q40000283_00_284",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1516828243,
+       "hash_b": 2686014690,
+       "name": "q40000283_00_284",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Come No Closer",
+      "<LQEM>には決して近寄るべからず\r\n<LQVA>、倒したなれば、それはもはや英雄の行いである\r\n成ったならば、我祝福を送らん"
+     ]
+    }
+   }
+  }
+ }
+}

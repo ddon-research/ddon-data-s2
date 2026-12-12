@@ -1,0 +1,1010 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "0047b877acaa3b40e7fbd8f2a454b14338da713e3fa956745c8c304fe0a5e753"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 517,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3448.2478,
+              "bottom": -996.9668,
+              "vertex": [2193.1165, -996.9668, 644.2295, 0.0, 2175.4421, -996.9668, -3561.164, 0.0, -2018.5769, -996.9668, -3489.3706, 0.0, -1936.1392, -996.9668, 759.13184, 0.0],
+              "concave_cross_pos": [101.24255, -996.9668, -3908.4104, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3355.417,
+              "bottom": -999.03906,
+              "vertex": [1437.8943, -999.03906, -3215.8413, 0.0, 1461.9205, -999.03906, -5412.0137, 0.0, -818.406, -999.03906, -6121.9746, 0.0, -1650.2783, -999.03906, -3208.1685, 0.0],
+              "concave_cross_pos": [229.67229, -999.03906, -6097.562, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3738.863,
+            "bottom": -983.5254,
+            "vertex": [4438.654, -983.5254, 853.21313, 0.0, 4432.1675, -983.5254, -4417.875, 0.0, -2744.2158, -983.5254, -4263.9443, 0.0, -2520.5393, -983.5254, 1005.46216, 0.0],
+            "concave_cross_pos": [-146.21252, -983.5254, -3794.4893, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3828.916,
+            "bottom": -999.31445,
+            "vertex": [-1906.6355, -999.31445, -3979.313, 0.0, 2414.0273, -999.31445, -3979.313, 0.0, 1401.8163, -999.31445, -8183.523, 0.0, -1101.5142, -999.31445, -8183.523, 0.0],
+            "concave_cross_pos": [-151.51392, -999.31445, -4929.313, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 517,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3445.7307,
+              "bottom": -974.0703,
+              "vertex": [-2188.9048, -974.0703, -4834.052, 0.0, -802.7045, -974.0703, -8280.441, 0.0, -6378.838, -974.0703, -7868.76, 0.0, -6342.9707, -974.0703, -4724.913, 0.0],
+              "concave_cross_pos": [-345.88388, -974.0703, -6495.9385, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4028.6924,
+              "bottom": -1016.9422,
+              "vertex": [-782.2173, -1016.9422, -8116.1406, 0.0, -1912.0728, -1016.9422, -11276.587, 0.0, -4929.87, -1016.9422, -11243.201, 0.0, -4967.9097, -1016.9422, -7669.551, 0.0],
+              "concave_cross_pos": [-2945.238, -1016.9422, -10210.033, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3743.9768,
+            "bottom": -1000.0,
+            "vertex": [-1969.2834, -1000.0, -4435.0396, 0.0, 1238.1316, -1000.0, -12424.133, 0.0, -6557.3765, -1000.0, -12458.418, 0.0, -6683.7773, -1000.0, -4311.452, 0.0],
+            "concave_cross_pos": [549.46606, -1000.0, -7064.082, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3496.4165,
+            "bottom": -957.26953,
+            "vertex": [-2236.6628, -957.26953, -5068.493, 0.0, 685.05786, -957.26953, -5233.3916, 0.0, 387.04376, -957.26953, -7799.218, 0.0, -687.147, -957.26953, -8740.064, 0.0],
+            "concave_cross_pos": [-662.9561, -957.26953, -6749.218, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 517,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3143.6643,
+              "bottom": -286.3186,
+              "vertex": [2825.692, -286.3186, -13401.473, 0.0, 2841.8467, -286.3186, -15903.811, 0.0, -5245.62, -286.3186, -15881.161, 0.0, -5205.717, -286.3186, -13286.547, 0.0],
+              "concave_cross_pos": [-85.32837, -286.3186, -14842.855, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3288.7942,
+              "bottom": -480.42993,
+              "vertex": [2156.0103, -480.42993, -15592.724, 0.0, 1648.478, -480.42993, -18002.447, 0.0, -2671.8503, -480.42993, -19063.08, 0.0, -5086.9834, -480.42993, -15569.3545, 0.0],
+              "concave_cross_pos": [-164.60721, -480.42993, -15204.16, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4136.748,
+            "bottom": -1000.0,
+            "vertex": [4646.5576, -1000.0, -11955.952, 0.0, 2942.979, -1000.0, -19512.186, 0.0, -5491.044, -1000.0, -20123.953, 0.0, -5470.2046, -1000.0, -10987.298, 0.0],
+            "concave_cross_pos": [-312.6225, -1000.0, -14821.892, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 517,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1000.0,
+              "vertex": [10128.176, -1000.0, -12807.464, 0.0, 10115.493, -1000.0, -18957.75, 0.0, 2219.043, -1000.0, -18913.312, 0.0, 2270.715, -1000.0, -12800.427, 0.0],
+              "concave_cross_pos": [6622.753, -1000.0, -15905.754, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5143.331,
+            "bottom": -1744.0166,
+            "vertex": [10931.732, -1744.0166, -12307.612, 0.0, 10931.171, -1744.0166, -19005.578, 0.0, 1182.7332, -1744.0166, -19024.629, 0.0, 660.3424, -1744.0166, -12383.234, 0.0],
+            "concave_cross_pos": [6644.6924, -1744.0166, -16251.87, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 517,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3734.6096,
+              "bottom": -1000.0,
+              "vertex": [1573.572, -1000.0, -22636.244, 0.0, 1579.9978, -1000.0, -24652.52, 0.0, -5442.535, -1000.0, -24587.318, 0.0, -5387.582, -1000.0, -19525.975, 0.0],
+              "concave_cross_pos": [-1997.5448, -1000.0, -21906.361, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4005.3135,
+            "bottom": -1000.0,
+            "vertex": [4368.8223, -1000.0, -19244.965, 0.0, 4483.7886, -1000.0, -25900.66, 0.0, -5981.0986, -1000.0, -25741.504, 0.0, -5947.319, -1000.0, -19155.016, 0.0],
+            "concave_cross_pos": [-735.5882, -1000.0, -18968.562, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4295.1265,
+            "bottom": -999.31445,
+            "vertex": [972.588, -999.31445, -23277.516, 0.0, 1018.7993, -999.31445, -27301.518, 0.0, -980.6681, -999.31445, -27255.156, 0.0, -1026.8794, -999.31445, -22632.814, 0.0],
+            "concave_cross_pos": [-54.04004, -999.31445, -26012.531, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 517,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3287.7056,
+              "bottom": -514.6172,
+              "vertex": [5899.2144, -514.6172, -24875.186, 0.0, 5615.611, -514.6172, -33463.48, 0.0, -5291.552, -514.6172, -33386.066, 0.0, -5398.012, -514.6172, -24726.945, 0.0],
+              "concave_cross_pos": [-5253.102, -514.6172, -33224.266, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4209.391,
+            "bottom": -964.8164,
+            "vertex": [6125.0425, -964.8164, -24806.057, 0.0, 5906.0923, -964.8164, -33837.613, 0.0, -5711.292, -964.8164, -33592.812, 0.0, -5902.571, -964.8164, -21321.574, 0.0],
+            "concave_cross_pos": [-306.04025, -964.8164, -28624.209, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 517,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -995.66113,
+              "vertex": [-4710.173, -995.66113, -27873.68, 0.0, -1228.0049, -995.66113, -27057.145, 0.0, -593.0727, -995.66113, -31016.098, 0.0, -4710.173, -995.66113, -31016.098, 0.0],
+              "concave_cross_pos": [-3760.172, -995.66113, -29966.098, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2561.6304,
+            "bottom": -575.36426,
+            "vertex": [-5188.1367, -575.36426, -26883.445, 0.0, 1490.3115, -575.36426, -26866.705, 0.0, -486.8399, -575.36426, -31290.008, 0.0, -5188.1367, -575.36426, -31306.748, 0.0],
+            "concave_cross_pos": [-1246.6577, -575.36426, -29051.12, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 517,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3716.9758,
+              "bottom": -977.81445,
+              "vertex": [5884.9355, -977.81445, -28509.43, 0.0, 5786.9424, -977.81445, -33272.33, 0.0, -1800.8981, -977.81445, -32450.56, 0.0, 993.5353, -977.81445, -29276.883, 0.0],
+              "concave_cross_pos": [3356.3594, -977.81445, -30474.168, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4189.8657,
+            "bottom": -943.7373,
+            "vertex": [6529.0625, -943.7373, -27408.52, 0.0, 7438.6587, -943.7373, -34604.75, 0.0, -3192.903, -943.7373, -32906.605, 0.0, 781.3938, -943.7373, -27300.227, 0.0],
+            "concave_cross_pos": [2545.2278, -943.7373, -30123.479, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 517,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3291.633,
+              "bottom": -999.3164,
+              "vertex": [3560.236, -999.3164, -20777.293, 0.0, 3656.4612, -999.3164, -22765.943, 0.0, -195.97363, -999.3164, -22683.477, 0.0, -186.03125, -999.3164, -20685.18, 0.0],
+              "concave_cross_pos": [1436.0111, -999.3164, -21677.973, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4454.382,
+            "bottom": -1461.6257,
+            "vertex": [3887.3257, -1461.6257, -19671.162, 0.0, 3968.745, -1461.6257, -24064.475, 0.0, -3934.9487, -1461.6257, -21722.11, 0.0, -3947.333, -1461.6257, -19648.305, 0.0],
+            "concave_cross_pos": [1642.7148, -1461.6257, -21161.707, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 9,
+       "ids": [
+        {
+         "area": 517,
+         "group": 9,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Volden Mines"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -545.01025,
+              "vertex": [1877.9424, -545.01025, -7408.198, 0.0, 4600.99, -545.01025, -5824.495, 0.0, 4600.99, -545.01025, -11043.8955, 0.0, 1877.9424, -545.01025, -11043.8955, 0.0],
+              "concave_cross_pos": [2827.9424, -545.01025, -9993.8955, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3641.7566,
+            "bottom": -990.7084,
+            "vertex": [1544.6549, -990.7084, -4922.624, 0.0, 5186.4077, -990.7084, -4922.624, 0.0, 5186.4077, -990.7084, -11204.154, 0.0, 1544.6549, -990.7084, -11204.154, 0.0],
+            "concave_cross_pos": [3315.5327, -990.7084, -9333.277, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

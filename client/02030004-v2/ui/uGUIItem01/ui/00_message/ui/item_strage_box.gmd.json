@@ -1,0 +1,730 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1e1eda1c99229d28a979d451ff4c48eb932d9b3f9614f1181ad6018a833ef711"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3183667606,
+       "hash_b": 2487891491,
+       "name": "title_item",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1585032674,
+       "hash_b": 96538982,
+       "name": "title_item_strage",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3738121189,
+       "hash_b": 3337502451,
+       "name": "option_disposal",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1985793846,
+       "hash_b": 1323780356,
+       "name": "option_use",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3302413953,
+       "hash_b": 3788665383,
+       "name": "option_hold",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2792434299,
+       "hash_b": 4128846345,
+       "name": "option_sheathe",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1225846547,
+       "hash_b": 359075919,
+       "name": "heading_howmany_disposal",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 711847496,
+       "hash_b": 3232200421,
+       "name": "option_equip",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 146487172,
+       "hash_b": 1845113460,
+       "name": "title_fee_e",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 486786094,
+       "hash_b": 2486260506,
+       "name": "title_fee",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2211057174,
+       "hash_b": 2600676298,
+       "name": "title_strage",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 307814118,
+       "hash_b": 368783185,
+       "name": "option_move",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3147684633,
+       "hash_b": 2435883467,
+       "name": "submenu_sort_name",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1485766670,
+       "hash_b": 2350833725,
+       "name": "submenu_sort_better",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3421773303,
+       "hash_b": 597694261,
+       "name": "submenu_sort_buy_ascending",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 649236627,
+       "hash_b": 1867217702,
+       "name": "submenu_sort_buy_descending",
+       "link": -1
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2473286065,
+       "hash_b": 2466832522,
+       "name": "submenu_buy",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2211758931,
+       "hash_b": 1295207203,
+       "name": "submenu_select_all",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1020213602,
+       "hash_b": 1223759287,
+       "name": "submenu_release_all",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2322822518,
+       "hash_b": 535571159,
+       "name": "item_title_item_en",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 205785447,
+       "hash_b": 851107455,
+       "name": "item_title_item_jp",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2711714532,
+       "hash_b": 1106427250,
+       "name": "itempost_title_itempost_en",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 4114571499,
+       "hash_b": 32735894,
+       "name": "itempost_title_itempost_jp",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1325355697,
+       "hash_b": 1502880993,
+       "name": "option_send_bag",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1956500472,
+       "hash_b": 2019284844,
+       "name": "option_send_box",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2883646020,
+       "hash_b": 2761218698,
+       "name": "option_send_exbox",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2586196433,
+       "hash_b": 889959860,
+       "name": "option_send_num_specified",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 307634608,
+       "hash_b": 772714147,
+       "name": "option_drag",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2292995168,
+       "hash_b": 3638981838,
+       "name": "item_msg_pop_put",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2357716480,
+       "hash_b": 1705207378,
+       "name": "item_msg_pop_switch",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 993057264,
+       "hash_b": 1668666847,
+       "name": "item_msg_pop_sum",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3346980892,
+       "hash_b": 1587623543,
+       "name": "item_msg_pop_exchange",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 1684670463,
+       "hash_b": 3924758413,
+       "name": "item_msg_pop_unexchangeable",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 126591462,
+       "hash_b": 3799106297,
+       "name": "item_msg_pop_move",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2035734938,
+       "hash_b": 1765484829,
+       "name": "item_title_storage_en",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2720868208,
+       "hash_b": 2661556576,
+       "name": "item_title_sell_en",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2068062739,
+       "hash_b": 2841864019,
+       "name": "item_title_keyitem_en",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1721943407,
+       "hash_b": 388146020,
+       "name": "item_msg_guid_tostorage",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3255839424,
+       "hash_b": 4175137477,
+       "name": "item_btnguide_buy",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2631744866,
+       "hash_b": 3552424517,
+       "name": "item_btnguide_multichoice",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 4293261193,
+       "hash_b": 2248379934,
+       "name": "item_conf_disposal",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 2930739533,
+       "hash_b": 1882894954,
+       "name": "item_conf_buy",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3406156688,
+       "hash_b": 3807650701,
+       "name": "item_title_depositbox_en",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 616529113,
+       "hash_b": 1912555540,
+       "name": "item_title_depositbox_jp",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 659235510,
+       "hash_b": 3720860033,
+       "name": "option_send_depositbox",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 4632789,
+       "hash_b": 2068094318,
+       "name": "item_msg_guid_todeposit",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1652066194,
+       "hash_b": 2349326233,
+       "name": "item_btnguide_select_all",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1853025492,
+       "hash_b": 1911759119,
+       "name": "item_btnguide_select_all_cancel",
+       "link": 38
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 185735692,
+       "hash_b": 515833232,
+       "name": "submenu_jump_onlineshop",
+       "link": 49
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 4274583791,
+       "hash_b": 1155998997,
+       "name": "item_conf_jump_onlineshop",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 2942102960,
+       "hash_b": 3005431584,
+       "name": "title_leftbox_e",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2970195739,
+       "hash_b": 4076771636,
+       "name": "title_leftbox_j",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1672406553,
+       "hash_b": 177884578,
+       "name": "title_rightbox_e",
+       "link": 33
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 898877533,
+       "hash_b": 2963214566,
+       "name": "title_rightbox_j",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 2243596521,
+       "hash_b": 1947162169,
+       "name": "option_send_leftbox",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1264837098,
+       "hash_b": 3715525031,
+       "name": "option_send_rightbox",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 2373045455,
+       "hash_b": 3907644532,
+       "name": "item_msg_guid_toleftbox",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 267645305,
+       "hash_b": 3797477971,
+       "name": "item_msg_guid_torightbox",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 2219433094,
+       "hash_b": 1612616946,
+       "name": "pulldown_itembag_1",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3189115797,
+       "hash_b": 2129025,
+       "name": "pulldown_itembag_2",
+       "link": 55
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 519289691,
+       "hash_b": 540400464,
+       "name": "pulldown_itembag_3",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 3400115635,
+       "hash_b": 3227364455,
+       "name": "pulldown_itembag_4",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 971799953,
+       "hash_b": 2347560221,
+       "name": "pulldown_storage_normal_1",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 991016644,
+       "hash_b": 501206768,
+       "name": "pulldown_storage_ex_1",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 3755603735,
+       "hash_b": 3012862154,
+       "name": "pulldown_deposit_normal_1",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 4175340953,
+       "hash_b": 360442986,
+       "name": "pulldown_deposit_ex_1",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 3072335171,
+       "hash_b": 4042408009,
+       "name": "pulldown_itempost",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 1255970498,
+       "hash_b": 1354222634,
+       "name": "option_send_targeting",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 3683193713,
+       "hash_b": 2929175576,
+       "name": "option_targeting_itembag_1",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 4044648200,
+       "hash_b": 123928738,
+       "name": "option_targeting_itembag_2",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 3902751967,
+       "hash_b": 1613798196,
+       "name": "option_targeting_itembag_3",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 2754516986,
+       "hash_b": 2415615895,
+       "name": "option_targeting_itembag_4",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 289076510,
+       "hash_b": 1882210227,
+       "name": "option_targeting_storage_normal_1",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 3006628091,
+       "hash_b": 2852115640,
+       "name": "option_targeting_storage_ex_1",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 972479989,
+       "hash_b": 2230670093,
+       "name": "option_targeting_deposit_normal_1",
+       "link": 12
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 814385330,
+       "hash_b": 3920493160,
+       "name": "option_targeting_deposit_ex_1",
+       "link": 69
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 89219496,
+       "hash_b": 1709395265,
+       "name": "option_targeting_itempost",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 3254925478,
+       "hash_b": 3385079694,
+       "name": "option_targeting_itembag_0",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Possessed Items",
+      "Key Items",
+      "Discard",
+      "Use",
+      "Hold",
+      "Stash",
+      "How many to discard?",
+      "Equipment",
+      "Reward Box",
+      "Reward Box",
+      "Storage Box",
+      "Move",
+      "Sort (Name)",
+      "Sort",
+      "Sort (Equipment)",
+      "Sort (Materials)",
+      "Sell",
+      "Select All",
+      "Release All",
+      "Item Bag",
+      "Item Bag",
+      "Item Post",
+      "Item Post",
+      "Send to Item Bag",
+      "Send to Storage Box",
+      "Send to Expansion",
+      " (Amount)",
+      "Drag",
+      "Putく",
+      "Tab Switch",
+      "Sum",
+      "Swap",
+      "Cannot be swapped",
+      "Move",
+      "Storage Box",
+      "Sell",
+      "Key Item",
+      "Go to Storage Box",
+      "Buy",
+      "Select Multiple",
+      "Are you sure you want to discard the following?",
+      "Are you sure you want to sell the following?\r\n\r\nSell Price: <VAL GOLD>",
+      "Storage Chest",
+      "Storage Chest",
+      "Send to Storage Chest",
+      "Go to Storage Chest",
+      "Select All",
+      "Deselect All",
+      "Open the Online Shop",
+      "Are you sure you want to\r\nopen the Online Shop?",
+      "Left Box",
+      "Left Box",
+      "Right Box",
+      "Right Box",
+      "Send to Left Box",
+      "Send to Right Box",
+      "Move to Left Box",
+      "Move to Right Box",
+      "<COL EBF1DE>Item Bag (Consumable)</COL>",
+      "<COL EBF1DE>Item Bag (Material)</COL>",
+      "<COL EBF1DE>Item Bag (Equipment)</COL>",
+      "<COL EBF1DE>Item Bag (Job)</COL>",
+      "<COL F2DCDB>Storage Box (Normal)</COL>",
+      "<COL F2DCDB>Storage Box (Expansion)</COL>",
+      "<COL DAEEF3>Storage Chest (Normal)</COL>",
+      "<COL DAEEF3>Storage Chest (Expansion)</COL>",
+      "<COL FDE9D9>Item Post</COL>",
+      "Send to Specified",
+      "Item Bag (Consumable)",
+      "Item Bag (Material)",
+      "Item Bag (Equipment)",
+      "Item Bag (Job)",
+      "Storage Box (Normal)",
+      "Storage Box (Expansion)",
+      "Storage Chest (Normal)",
+      "Storage Chest (Expansion)",
+      "Item Post",
+      "Item Bag"
+     ]
+    }
+   }
+  }
+ }
+}

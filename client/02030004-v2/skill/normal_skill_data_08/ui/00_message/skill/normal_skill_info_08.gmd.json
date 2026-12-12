@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "86c66752e6148c1c4bd1ac47bf516a48cf529cae35ef217e61db758ec41f87e0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3034192202,
+       "hash_b": 1695099464,
+       "name": "NORMAL_SKILL_INFO_08_113",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3840831553,
+       "hash_b": 794264248,
+       "name": "NORMAL_SKILL_INFO_08_114",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 912445657,
+       "hash_b": 1921191219,
+       "name": "NORMAL_SKILL_INFO_08_115",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2592487216,
+       "hash_b": 2499714478,
+       "name": "NORMAL_SKILL_INFO_08_116",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1208653736,
+       "hash_b": 3374977573,
+       "name": "NORMAL_SKILL_INFO_08_117",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 988734758,
+       "hash_b": 4443214,
+       "name": "NORMAL_SKILL_INFO_08_118",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3898754494,
+       "hash_b": 1570194373,
+       "name": "NORMAL_SKILL_INFO_08_119",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3242475672,
+       "hash_b": 220997820,
+       "name": "NORMAL_SKILL_INFO_08_120",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 331931648,
+       "hash_b": 1358473015,
+       "name": "NORMAL_SKILL_INFO_08_121",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3207333865,
+       "hash_b": 3062183850,
+       "name": "NORMAL_SKILL_INFO_08_122",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1839245169,
+       "hash_b": 3948001313,
+       "name": "NORMAL_SKILL_INFO_08_123",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 287242548,
+       "hash_b": 2263617917,
+       "name": "NORMAL_SKILL_INFO_08_135",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "闘波の矢を生成し、魔道弓を前方に向けて構える\r\n空中でも発動可能",
+      "魔道弓を敵に向け、対象を捉える\r\n捉える敵が多いほど、闘波の矢の威力上昇速度が\r\n速くなる。空中でも発動可能",
+      "捉えた敵に向けて闘波の矢を放ち、攻撃を与える\r\n空中でも発動可能",
+      "闘波の矢の威力を強化する\r\n空中でも発動可能",
+      "助真の矢を生成し、魔道弓を前方に向けて構える\r\n空中でも発動可能",
+      "魔道弓を味方に向け、対象を捉える\r\n捉える味方が多いほど、助真の矢の回復力\r\n上昇速度が速くなる。空中でも発動可能",
+      "捉えた味方に向けて助真の矢を放ち、味方の傷を癒す\r\n空中でも発動可能",
+      "助真の矢の威力を強化する\r\n空中でも発動可能",
+      "前方に蹴りを放つ\r\n空中でも発動可能",
+      "自身の傷を癒す\r\n空中でも発動可能",
+      "照準をより多数の目標に合わせ、狙いを定める\r\n空中でも発動可能",
+      "しがみついた状態から、魔矢を放ち\r\nスタミナを癒す魔法陣を発現させる"
+     ]
+    }
+   }
+  }
+ }
+}

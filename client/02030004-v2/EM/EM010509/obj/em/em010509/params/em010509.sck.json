@@ -1,0 +1,34 @@
+{
+ "class": "rStatusCheck",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "status_check": {
+    "V4": {
+     "records": [
+      {
+       "group": 1,
+       "result": 16,
+       "type_": 9,
+       "system_param": [4108.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": true
+      },
+      {
+       "group": 2,
+       "result": 16,
+       "type_": 9,
+       "system_param": [4108.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

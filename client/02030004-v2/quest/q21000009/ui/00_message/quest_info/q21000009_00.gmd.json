@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dca7414e9d514a2f580f95147a2e510d9bfe6b0c6d5d9376fef3f26701b3e125"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1505348564,
+       "hash_b": 2941654562,
+       "name": "q21000009_00_321",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1505348564,
+       "hash_b": 2941654562,
+       "name": "q21000009_00_321",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1505348564,
+       "hash_b": 2941654562,
+       "name": "q21000009_00_321",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1505348564,
+       "hash_b": 2941654562,
+       "name": "q21000009_00_321",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3080351204,
+       "hash_b": 103347162,
+       "name": "q21000009_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3289768252,
+       "hash_b": 4269031707,
+       "name": "q21000009_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1547724619,
+       "hash_b": 2847920292,
+       "name": "q21000009_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2491612757,
+       "hash_b": 3321333855,
+       "name": "q21000009_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Wandering Light",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "突然目の前が暗くなったと思ったら\r\n仲間は皆倒れていました\r\n次の瞬間、自分も奇っ怪な光に包まれたと思ったら\r\n意識が遠のいて――\r\nその時、妻の顔が脳裏に浮かびました\r\n歯を食いしばって走ったら帰ってこれたんです",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

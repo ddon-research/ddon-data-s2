@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うわぁ、広いですね！！\r\nここなら大勢で思いっきり運動できそうですよ",
+      "この遺跡、大きな魔物が\r\nたくさん集まってくるみたいです\r\nなんでだろう",
+      "床のうずまき模様、リム――かなぁ？"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "743b0b44b6fe4543c31d951a9863954086813e01547fc5f8c165783b855b89e4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2231805456,
+       "hash_b": 435922950,
+       "name": "q40200009_00_309",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2231805456,
+       "hash_b": 435922950,
+       "name": "q40200009_00_309",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "衛生環境の維持のため",
+      "拠点近くで<LQEM>をよく見かけるのが気がかりだわ――\r\n住環境の衛生には細心の注意を払っておきたいもの\r\n一人あたり<LQVA>体の討伐をお願い"
+     ]
+    }
+   }
+  }
+ }
+}

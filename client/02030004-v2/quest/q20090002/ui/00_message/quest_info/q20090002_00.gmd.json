@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6cc1cd34a49adb187db71665d4ff5c2c6cb4a5c827d4a81391229ae15264cc61"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1863418537,
+       "hash_b": 1390767854,
+       "name": "q20090002_00_187",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1863418537,
+       "hash_b": 1390767854,
+       "name": "q20090002_00_187",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1863418537,
+       "hash_b": 1390767854,
+       "name": "q20090002_00_187",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1863418537,
+       "hash_b": 1390767854,
+       "name": "q20090002_00_187",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3814828459,
+       "hash_b": 1797148131,
+       "name": "q20090002_00_1050",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2067017692,
+       "hash_b": 1020648540,
+       "name": "q20090002_00_1051",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3719538459,
+       "hash_b": 2992208203,
+       "name": "q20090002_00_1108",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2878868161,
+       "hash_b": 935554735,
+       "name": "q20090002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "禁じられし知識",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "<NAME AREA>には今\r\n覚者の助けを欲する者がいるらしい",
+      "あんな場所に珍しく、人がいると思ってさ\r\nどんな奴かと見に行ったら\r\nなんだか胡散臭い男だったよ\r\nあたしは相手にしなかったけれどね\r\n手を貸すも貸さないもあんたの勝手さ",
+      "＜旧地下実験所＞に隠された禁書を探す（残り３）",
+      "＜旧地下実験所＞に隠された禁書を探す（残り２）",
+      "＜旧地下実験所＞に隠された禁書を探す（残り１）",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

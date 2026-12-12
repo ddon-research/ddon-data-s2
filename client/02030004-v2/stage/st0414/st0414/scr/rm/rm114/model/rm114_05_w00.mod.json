@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 10,
+     "polygon_num": 8,
+     "texture_num": 0,
+     "bounding_sphere": [-4796.0317, -39.999996, -6835.06, 2729.565],
+     "bounding_box": [-6250.0425, -39.999996, -9145.12, 0.0, -3342.0212, -39.999996, -4525.0, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-4796.0317, -39.999996, -6835.06, 2729.565]
+      }
+     ],
+     "materials": [
+      "SCR030_D2_lake__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 10,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 24,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 9,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-4796.0317, -39.999996, -6835.06, 2729.565],
+         "aabb": [-6250.0425, -39.999996, -9145.12, 0.0, -3342.0212, -39.999996, -4525.0, 0.0],
+         "obb": [0.28332216, 0.0, 0.9590248, 0.0, 0.9590248, 0.0, -0.28332216, 0.0, 0.0, 1.0, 0.0, 0.0, -4641.756, -39.999996, -6880.6377, 1.0, 2627.358, 1584.1515, 0.0, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "V+BQxf//H8IAaI3Ff/5//wB/f/7Cr4nCV+BQxf//H8LVadLFf/5//wB/f/7Cr+W8WnSYxf//H8LVadLFf/5//wB/f/7/POW8jq5kxf//H8J75A7Gf/5//wB/f/62Lwg8WnSYxf//H8J75A7Gf/5//wB/f/7/PAg8WnSYxf//H8IAaI3Ff/5//wB/fv7/PInCjq5kxf//H8IAaI3Ff/5//wB/f/62L4nCjq5kxf//H8LVadLFf/5//wB/f/62L+W8V1DDxf//H8J75A7Gf/5//wB/f/4JQQg8V1DDxf//H8LVadLFf/5//wB/f/4JQeW8",
+     "indices": "AAABAAYABgABAAcABgAHAAUABQAHAAIAAgAHAAMAAgADAAQAAgAEAAgAAgAIAAkA"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "class": "rEnemyStatusChange",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_status_change": {
+    "V9": {
+     "records": [
+      {
+       "group_no": 0,
+       "group_sub_no": 0,
+       "next_group_sub_no": 0,
+       "next_group_sub_one_go": false,
+       "select_no": 0,
+       "type_": 12,
+       "repeat_setting": 1,
+       "change_status": 1,
+       "system_param_wait": 0.0,
+       "param": [0.0, 0.0],
+       "system_param": [0.0, 0.0, 0.0],
+       "bit_contrl_command": 4,
+       "bit_contrl_command_name": "COMMAND_NOT",
+       "type_reverse": false
+      },
+      {
+       "group_no": 1,
+       "group_sub_no": 0,
+       "next_group_sub_no": 0,
+       "next_group_sub_one_go": false,
+       "select_no": 0,
+       "type_": 13,
+       "repeat_setting": 1,
+       "change_status": 3,
+       "system_param_wait": 0.0,
+       "param": [0.0, 0.0],
+       "system_param": [0.0, 0.0, 0.0],
+       "bit_contrl_command": 0,
+       "bit_contrl_command_name": "COMMAND_SET",
+       "type_reverse": false
+      },
+      {
+       "group_no": 1,
+       "group_sub_no": 0,
+       "next_group_sub_no": 0,
+       "next_group_sub_one_go": false,
+       "select_no": 1,
+       "type_": 4,
+       "repeat_setting": 1,
+       "change_status": 3,
+       "system_param_wait": 0.0,
+       "param": [0.0, 0.0],
+       "system_param": [1.0, 0.0, 0.0],
+       "bit_contrl_command": 2,
+       "bit_contrl_command_name": "COMMAND_CUT",
+       "type_reverse": false
+      },
+      {
+       "group_no": 2,
+       "group_sub_no": 0,
+       "next_group_sub_no": 0,
+       "next_group_sub_one_go": false,
+       "select_no": 1,
+       "type_": 13,
+       "repeat_setting": 1,
+       "change_status": 2,
+       "system_param_wait": 0.0,
+       "param": [0.0, 0.0],
+       "system_param": [0.0, 0.0, 0.0],
+       "bit_contrl_command": 0,
+       "bit_contrl_command_name": "COMMAND_SET",
+       "type_reverse": false
+      },
+      {
+       "group_no": 2,
+       "group_sub_no": 0,
+       "next_group_sub_no": 0,
+       "next_group_sub_one_go": false,
+       "select_no": 2,
+       "type_": 4,
+       "repeat_setting": 1,
+       "change_status": 2,
+       "system_param_wait": 0.0,
+       "param": [0.0, 0.0],
+       "system_param": [1.0, 0.0, 0.0],
+       "bit_contrl_command": 0,
+       "bit_contrl_command_name": "COMMAND_SET",
+       "type_reverse": false
+      },
+      {
+       "group_no": 3,
+       "group_sub_no": 0,
+       "next_group_sub_no": 0,
+       "next_group_sub_one_go": false,
+       "select_no": 0,
+       "type_": 11,
+       "repeat_setting": 2,
+       "change_status": 10,
+       "system_param_wait": 0.0,
+       "param": [0.0, 0.0],
+       "system_param": [0.0, 0.0, 0.0],
+       "bit_contrl_command": 1,
+       "bit_contrl_command_name": "COMMAND_OR",
+       "type_reverse": false
+      },
+      {
+       "group_no": 3,
+       "group_sub_no": 0,
+       "next_group_sub_no": 0,
+       "next_group_sub_one_go": false,
+       "select_no": 1,
+       "type_": 4,
+       "repeat_setting": 2,
+       "change_status": 10,
+       "system_param_wait": 0.0,
+       "param": [0.0, 0.0],
+       "system_param": [1.0, 0.0, 0.0],
+       "bit_contrl_command": 2,
+       "bit_contrl_command_name": "COMMAND_CUT",
+       "type_reverse": false
+      },
+      {
+       "group_no": 3,
+       "group_sub_no": 0,
+       "next_group_sub_no": 0,
+       "next_group_sub_one_go": false,
+       "select_no": 2,
+       "type_": 4,
+       "repeat_setting": 2,
+       "change_status": 10,
+       "system_param_wait": 0.0,
+       "param": [0.0, 0.0],
+       "system_param": [1.0, 0.0, 0.0],
+       "bit_contrl_command": 1,
+       "bit_contrl_command_name": "COMMAND_OR",
+       "type_reverse": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

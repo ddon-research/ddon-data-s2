@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 2817,
+     "polygon_num": 2932,
+     "texture_num": 0,
+     "bounding_sphere": [-44.11396, 9.817109, 18.893635, 119.26231],
+     "bounding_box": [-140.1429, -15.062304, -76.08118, 0.0, 51.91498, 34.69652, 113.86845, 0.0],
+     "model_info": {
+      "middist": 3000,
+      "lowdist": 6000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-44.11396, 9.817109, 18.893635, 137.33447]
+      }
+     ],
+     "materials": [
+      "SCR005_AN_NUKI_BCoff__BAN_1_m00_1"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 63485,
+       "vertex_num": 2817,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 1,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 8796,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 2816,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-44.11396, 9.817109, 18.893635, 119.26231],
+         "aabb": [-140.1429, -15.062304, -76.08118, 0.0, 51.91498, 34.69652, 113.86845, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -44.11396, 9.817109, 18.893635, 1.0, 96.028946, 24.879414, 94.97481, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:67608-bytes:sha256-of-text:35ed6abb45da639a",
+     "indices": "omitted:base64:17592-bytes:sha256-of-text:e6209f7247721fba"
+    }
+   }
+  }
+ }
+}

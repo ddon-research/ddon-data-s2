@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1f04d6d8b29e82f02b7ce4520e00b4f4efb092b33574375ddebce5e07c2c9714"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2852498138,
+       "hash_b": 1178109362,
+       "name": "q40200081_00_419",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2852498138,
+       "hash_b": 1178109362,
+       "name": "q40200081_00_419",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "毎日の疲労度調査",
+      "日々の戦いと、その疲れの関係を知りたいんだ\r\n軽く<LQEM>を<LQVA>匹ほど討伐して\r\nその後の体の調子を聞かせてもらえないかな？"
+     ]
+    }
+   }
+  }
+ }
+}

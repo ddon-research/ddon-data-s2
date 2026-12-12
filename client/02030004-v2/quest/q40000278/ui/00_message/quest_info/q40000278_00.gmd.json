@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e9688f4866f7e8a132e54d0c62bfc0b83d34350394076434e9f3f6e0b70e3b7e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1572488064,
+       "hash_b": 2555006856,
+       "name": "q40000278_00_278",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1572488064,
+       "hash_b": 2555006856,
+       "name": "q40000278_00_278",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Reproducing Elven Tools",
+      "エルフ族が使っていた道具の再現を試みている\r\nその材料に<LQIM>が必要らしい\r\n外にでる時に<LQVA>個採ってきてくれ\r\n成功すれば、ぼく達の生活も多少便利になるかもしれないし"
+     ]
+    }
+   }
+  }
+ }
+}

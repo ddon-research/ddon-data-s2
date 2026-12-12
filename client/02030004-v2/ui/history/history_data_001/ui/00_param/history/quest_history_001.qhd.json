@@ -1,0 +1,340 @@
+{
+ "class": "rQuestHistoryData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "quest_history_data": {
+    "V1": {
+     "records": [
+      {
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens",
+       "image_id": 1,
+       "sort_id": 1
+      },
+      {
+       "quest_id": 2,
+       "quest_id_name": "The Slumbering God",
+       "image_id": 2,
+       "sort_id": 2
+      },
+      {
+       "quest_id": 25,
+       "quest_id_name": "The Crimson Crystal",
+       "image_id": 3,
+       "sort_id": 6
+      },
+      {
+       "quest_id": 3,
+       "quest_id_name": "Envoy of Reconciliation",
+       "image_id": 4,
+       "sort_id": 3
+      },
+      {
+       "quest_id": 4,
+       "quest_id_name": "Soldiers of the Rift",
+       "image_id": 5,
+       "sort_id": 4
+      },
+      {
+       "quest_id": 26,
+       "quest_id_name": "A Servant's Pledge",
+       "image_id": 6,
+       "sort_id": 5
+      },
+      {
+       "quest_id": 5,
+       "quest_id_name": "The Dull Grey Ark",
+       "image_id": 7,
+       "sort_id": 7
+      },
+      {
+       "quest_id": 6,
+       "quest_id_name": "The Girl in the Forest",
+       "image_id": 8,
+       "sort_id": 8
+      },
+      {
+       "quest_id": 27,
+       "quest_id_name": "The Goblin King",
+       "image_id": 9,
+       "sort_id": 9
+      },
+      {
+       "quest_id": 7,
+       "quest_id_name": "The House of Steam",
+       "image_id": 10,
+       "sort_id": 10
+      },
+      {
+       "quest_id": 9,
+       "quest_id_name": "The Assailed Fort",
+       "image_id": 11,
+       "sort_id": 11
+      },
+      {
+       "quest_id": 10,
+       "quest_id_name": "The Castle of Dusk",
+       "image_id": 12,
+       "sort_id": 12
+      },
+      {
+       "quest_id": 11,
+       "quest_id_name": "The God's Awakening",
+       "image_id": 13,
+       "sort_id": 13
+      },
+      {
+       "quest_id": 12,
+       "quest_id_name": "The Girl Clad in Darkness",
+       "image_id": 14,
+       "sort_id": 14
+      },
+      {
+       "quest_id": 13,
+       "quest_id_name": "The Stolen Heart",
+       "image_id": 15,
+       "sort_id": 15
+      },
+      {
+       "quest_id": 14,
+       "quest_id_name": "The Roars of a Thousand",
+       "image_id": 16,
+       "sort_id": 16
+      },
+      {
+       "quest_id": 15,
+       "quest_id_name": "Return to Yore",
+       "image_id": 17,
+       "sort_id": 17
+      },
+      {
+       "quest_id": 16,
+       "quest_id_name": "A Friendly Visit",
+       "image_id": 18,
+       "sort_id": 18
+      },
+      {
+       "quest_id": 17,
+       "quest_id_name": "The Course of Life",
+       "image_id": 19,
+       "sort_id": 19
+      },
+      {
+       "quest_id": 28,
+       "quest_id_name": "A Brief Respite",
+       "image_id": 20,
+       "sort_id": 20
+      },
+      {
+       "quest_id": 18,
+       "quest_id_name": "The Ark, Once More",
+       "image_id": 21,
+       "sort_id": 21
+      },
+      {
+       "quest_id": 19,
+       "quest_id_name": "Thinking of a Friend",
+       "image_id": 22,
+       "sort_id": 22
+      },
+      {
+       "quest_id": 29,
+       "quest_id_name": "The Beast's Final Moments",
+       "image_id": 23,
+       "sort_id": 23
+      },
+      {
+       "quest_id": 20,
+       "quest_id_name": "The Entrusted Future",
+       "image_id": 24,
+       "sort_id": 24
+      },
+      {
+       "quest_id": 21,
+       "quest_id_name": "The Quandary of Soldiers",
+       "image_id": 25,
+       "sort_id": 25
+      },
+      {
+       "quest_id": 22,
+       "quest_id_name": "The Dwellers of the Golden Land",
+       "image_id": 26,
+       "sort_id": 26
+      },
+      {
+       "quest_id": 23,
+       "quest_id_name": "The Golden Key",
+       "image_id": 27,
+       "sort_id": 27
+      },
+      {
+       "quest_id": 24,
+       "quest_id_name": "The Great Alchemist",
+       "image_id": 28,
+       "sort_id": 28
+      },
+      {
+       "quest_id": 30,
+       "quest_id_name": "Be Forevermore, White Dragon",
+       "image_id": 29,
+       "sort_id": 29
+      },
+      {
+       "quest_id": 20010,
+       "quest_id_name": "The Storm That Brought a Tragedy",
+       "image_id": 0,
+       "sort_id": 30
+      },
+      {
+       "quest_id": 20020,
+       "quest_id_name": "The Girl Who Lost Her Memories",
+       "image_id": 0,
+       "sort_id": 31
+      },
+      {
+       "quest_id": 20030,
+       "quest_id_name": "The Corruption and the Knights",
+       "image_id": 0,
+       "sort_id": 32
+      },
+      {
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters",
+       "image_id": 0,
+       "sort_id": 33
+      },
+      {
+       "quest_id": 20050,
+       "quest_id_name": "Eliminate the Corrosion Infestation",
+       "image_id": 0,
+       "sort_id": 34
+      },
+      {
+       "quest_id": 20060,
+       "quest_id_name": "The Man from Another Land",
+       "image_id": 0,
+       "sort_id": 35
+      },
+      {
+       "quest_id": 20070,
+       "quest_id_name": "The Fate of Lestania",
+       "image_id": 0,
+       "sort_id": 36
+      },
+      {
+       "quest_id": 20080,
+       "quest_id_name": "A Fresh Incident",
+       "image_id": 0,
+       "sort_id": 37
+      },
+      {
+       "quest_id": 20090,
+       "quest_id_name": "Negotiations",
+       "image_id": 0,
+       "sort_id": 38
+      },
+      {
+       "quest_id": 20100,
+       "quest_id_name": "Loeg's Illness",
+       "image_id": 0,
+       "sort_id": 39
+      },
+      {
+       "quest_id": 20110,
+       "quest_id_name": "A Strange Land's Light",
+       "image_id": 0,
+       "sort_id": 40
+      },
+      {
+       "quest_id": 20120,
+       "quest_id_name": "The Lone Arisen",
+       "image_id": 0,
+       "sort_id": 41
+      },
+      {
+       "quest_id": 20130,
+       "quest_id_name": "Straying Power",
+       "image_id": 0,
+       "sort_id": 42
+      },
+      {
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One",
+       "image_id": 0,
+       "sort_id": 43
+      },
+      {
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent",
+       "image_id": 0,
+       "sort_id": 44
+      },
+      {
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown",
+       "image_id": 0,
+       "sort_id": 45
+      },
+      {
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers",
+       "image_id": 0,
+       "sort_id": 46
+      },
+      {
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming",
+       "image_id": 0,
+       "sort_id": 47
+      },
+      {
+       "quest_id": 20190,
+       "quest_id_name": "Gallant Footsteps",
+       "image_id": 0,
+       "sort_id": 48
+      },
+      {
+       "quest_id": 20200,
+       "quest_id_name": "The Darkness of the Heart",
+       "image_id": 0,
+       "sort_id": 49
+      },
+      {
+       "quest_id": 20210,
+       "quest_id_name": "The Spirit Land",
+       "image_id": 0,
+       "sort_id": 50
+      },
+      {
+       "quest_id": 20220,
+       "quest_id_name": "Within the Infected Tree",
+       "image_id": 0,
+       "sort_id": 51
+      },
+      {
+       "quest_id": 20230,
+       "quest_id_name": "Restoration Requirements",
+       "image_id": 0,
+       "sort_id": 52
+      },
+      {
+       "quest_id": 20240,
+       "quest_id_name": "Reason and Bonds",
+       "image_id": 0,
+       "sort_id": 53
+      },
+      {
+       "quest_id": 20250,
+       "quest_id_name": "The New Generation",
+       "image_id": 0,
+       "sort_id": 54
+      }
+     ]
+    }
+   }
+  }
+ }
+}

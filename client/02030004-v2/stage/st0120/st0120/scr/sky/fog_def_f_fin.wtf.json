@@ -1,0 +1,37 @@
+{
+ "class": "rWeatherFogInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "weather_fog_info": {
+    "V3": {
+     "records": [
+      {
+       "time": 14400000,
+       "start": 1000.0,
+       "end": 200000.0,
+       "exponent_density": 16.0,
+       "color": [0.0045, 0.0048, 0.0055]
+      },
+      {
+       "time": 43200000,
+       "start": 1000.0,
+       "end": 250000.0,
+       "exponent_density": 16.0,
+       "color": [0.5, 0.65, 1.0]
+      },
+      {
+       "time": 73800000,
+       "start": 1000.0,
+       "end": 200000.0,
+       "exponent_density": 16.0,
+       "color": [0.0045, 0.0048, 0.0055]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

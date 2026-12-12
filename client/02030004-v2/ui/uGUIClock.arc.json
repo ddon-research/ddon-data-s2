@@ -1,0 +1,36 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\01_hud\\noticeicon_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_rodan_mini_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_rodan_mini",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_onlinest_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_onlinest",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_hud\\time",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

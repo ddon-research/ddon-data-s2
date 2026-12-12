@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b7a7ebdeab6110d1746a16c1c55e8cbc2a3b6dec00b7287fd7e2ab9024b2270a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 513310642,
+       "hash_b": 1746702662,
+       "name": "TUTORIAL_STEP_225",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3176233926,
+       "hash_b": 4166119737,
+       "name": "TUTORIAL_STEP_76",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2009231864,
+       "hash_b": 1775585810,
+       "name": "TUTORIAL_STEP_75",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4048704015,
+       "hash_b": 2602812342,
+       "name": "TUTORIAL_STEP_413",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 862908425,
+       "hash_b": 1156966023,
+       "name": "TUTORIAL_STEP_407",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>パーティープレイ時は、リーダーが設定した\r\n優先クエストがメンバー全員にとっての\r\n優先クエストになり、画面の目的表示も\r\n切替わります</COL>\r\n\r\nまた、エリアランクやメインクエスト進行に\r\n伴うレスタニア全体の状況も、リーダーの\r\n進行度に合わせた状態になっています\r\n\r\nその２点は必ず覚えておきましょう",
+      "パーティーメンバーの情報は\r\n画面上のゲージやミニマップで確認できます\r\n\r\nパーティーメンバーが倒れた時は\r\nすぐ助け起こす、はぐれていないか確認するなど\r\n仲間の状態にも注意しましょう",
+      "また、クエスト達成や敵討伐時の獲得経験値、\r\nクリア報酬アイテムは、パーティーメンバーと\r\nあなたのレベル差により変化します\r\n\r\nもっともレベルが高いメンバーが\r\n基準となり、差があるほど報酬に影響するため\r\n強い覚者の協力を仰ぐ場合は留意しましょう",
+      "もし他のプレイヤーや、そのポーンを含んだ\r\nパーティーを編成している場合は、ポーンの\r\n召喚／帰還ルールが一部、ソロ時と異なります\r\n\r\n<COL ffdc78>　　●パーティー編成後に新たにポーンを\r\n　　　召喚できるのは、リーダーのみです\r\n　　（パーティーが３人以下の場合のみ）</COL>\r\n\r\n<COL ffdc78>　　●ポーンを外せるのは、そのポーンの\r\n　　　オーナーのみです</COL>",
+      "最後に、パーティープレイ中にパーティー\r\nから離脱した場合は、白竜神殿からの\r\n再開になります\r\n\r\n遠方へ冒険に出ている場合は注意しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

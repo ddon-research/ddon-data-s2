@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3d3f92096801dbf6152f5057bc4c38ce8165fb2589a74b8289a0eec275427799"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 681330010,
+       "hash_b": 1851951869,
+       "name": "q40200011_00_311",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 681330010,
+       "hash_b": 1851951869,
+       "name": "q40200011_00_311",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "薬効検証のため",
+      "まだはっきりとは言えないものの\r\n<LQIM>を加工すれば医薬品として使えるかもしれないわ\r\n効果を検証したいから、<LQVA>個調達をお願い"
+     ]
+    }
+   }
+  }
+ }
+}

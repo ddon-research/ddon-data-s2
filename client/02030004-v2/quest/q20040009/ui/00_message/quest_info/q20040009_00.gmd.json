@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a09ce957cc06eb01f769d4fd262473b841c91fa13c2fb70b1556a287a0a0dc22"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1978239928,
+       "hash_b": 1384914156,
+       "name": "q20040009_00_250",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1978239928,
+       "hash_b": 1384914156,
+       "name": "q20040009_00_250",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1978239928,
+       "hash_b": 1384914156,
+       "name": "q20040009_00_250",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1978239928,
+       "hash_b": 1384914156,
+       "name": "q20040009_00_250",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3888370032,
+       "hash_b": 23249198,
+       "name": "q20040009_00_995",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 760273742,
+       "hash_b": 2431023621,
+       "name": "q20040009_00_996",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3723567259,
+       "hash_b": 1454706979,
+       "name": "q20040009_00_997",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2099536854,
+       "hash_b": 3831028764,
+       "name": "q20040009_00_920",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Wounded Honor",
+      "ゲルトの願いを聞き入れ\r\n捕らえられた騎士団員を救出する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "さっき鉱山から帰ってきたんだけど\r\nいまゲルト騎士団長はキノザに逗留しているんだね\r\n何か任務があったのかな？\r\n険しい顔はいつも通りだから、仕事か湯治かは\r\nよくわからなかったよ",
+      "Search for the knights trapped within the Bandit Hideout",
+      "Defeat the formidable enemy encountered",
+      "Talk to the knight",
+      "Report to Gerd"
+     ]
+    }
+   }
+  }
+ }
+}

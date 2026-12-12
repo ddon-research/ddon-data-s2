@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0223ab162ae9609b4363a98d0c714f548286b49b6508e67ba660537b6bc1f41d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1398180006,
+       "hash_b": 3723958786,
+       "name": "NORMAL_SKILL_COMMAND_01_4",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3276545703,
+       "hash_b": 2278784912,
+       "name": "NORMAL_SKILL_COMMAND_01_5",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1181739938,
+       "hash_b": 1892082456,
+       "name": "NORMAL_SKILL_COMMAND_01_13",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 182335623,
+       "hash_b": 2668439483,
+       "name": "NORMAL_SKILL_COMMAND_01_14",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2695612771,
+       "hash_b": 1431084944,
+       "name": "NORMAL_SKILL_COMMAND_01_18",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3105940148,
+       "hash_b": 840893446,
+       "name": "NORMAL_SKILL_COMMAND_01_19",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 324342608,
+       "hash_b": 4166958125,
+       "name": "NORMAL_SKILL_COMMAND_01_15",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 969436969,
+       "hash_b": 1370099863,
+       "name": "NORMAL_SKILL_COMMAND_01_16",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 541279486,
+       "hash_b": 922323713,
+       "name": "NORMAL_SKILL_COMMAND_01_17",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1981256849,
+       "hash_b": 1015600816,
+       "name": "NORMAL_SKILL_COMMAND_01_22",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1872543558,
+       "hash_b": 1541098790,
+       "name": "NORMAL_SKILL_COMMAND_01_23",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Repeatedly press <KC ATTACK1>",
+      "After pressing <KC ATTACK1>, delay a moment and press\r\n<KC ATTACK1> repeatedly.",
+      "After holding <KC ATTACK2> for a little while, release it.",
+      "After holding <KC ATTACK2> for a little while, release it.",
+      "Press <KC ATTACK1> while in the air.",
+      "Press <KC ATTACK2> while in the air.",
+      "Press <KC WEAPON_SUB>",
+      "Press <KC WEAPON_SUB> just as an enemy attacks.",
+      "Press <KC CATAPULT>",
+      "While being knocked away, press <KC JUMP>",
+      "While climbing an enemy, press <KC ATTACK1>"
+     ]
+    }
+   }
+  }
+ }
+}

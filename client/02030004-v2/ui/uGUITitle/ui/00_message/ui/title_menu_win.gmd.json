@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "40f6022f068fca999c76dc3f3972e4c3edd9773d22fa31f81ace8265a15aeb6e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2029456711,
+       "hash_b": 3976311330,
+       "name": "title_copyright",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1701690113,
+       "hash_b": 1043605112,
+       "name": "title_alert",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2023611009,
+       "hash_b": 1048279436,
+       "name": "titile_version",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3858557065,
+       "hash_b": 3466951492,
+       "name": "title_alert_index",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "#CAPCOM CO., LTD. 2015 ALL RIGHTS RESERVED.",
+      "",
+      "Version：",
+      "Warning"
+     ]
+    }
+   }
+  }
+ }
+}

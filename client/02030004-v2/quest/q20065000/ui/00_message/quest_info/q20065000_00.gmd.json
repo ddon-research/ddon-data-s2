@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6512b2bd1bda9fb78af2361ac5c867f4ae9c19608630d593b3137c857c3d84eb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1226337891,
+       "hash_b": 1711175834,
+       "name": "q20065000_00_139",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1226337891,
+       "hash_b": 1711175834,
+       "name": "q20065000_00_139",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1226337891,
+       "hash_b": 1711175834,
+       "name": "q20065000_00_139",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1226337891,
+       "hash_b": 1711175834,
+       "name": "q20065000_00_139",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 253520084,
+       "hash_b": 2812233914,
+       "name": "q20065000_00_806",
+       "link": 6
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 781150443,
+       "hash_b": 2720689783,
+       "name": "q20065000_00_840",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 253520084,
+       "hash_b": 2812233914,
+       "name": "q20065000_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Faint Ill Omen",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\n夜も明けきらない森の中で\r\nそれは恐ろしい、魔物の叫び声が聞こえたわ\r\nあたしたちは生きた心地もなく\r\n夜道を駆けるように、村に帰ったの、ええ本当に\r\n森で採取した、野草も茸も何もかも放り投げてね",
+      "Defeat the enemy encountered",
+      "Search for the next enemy",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

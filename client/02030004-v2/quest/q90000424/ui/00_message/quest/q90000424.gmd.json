@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "魔物討伐の報酬が支給されている\r\n保管ボックスより受け取ってくれ",
+      "先の戦闘評価が終わっている\r\n報酬を支給するので受け取ってくれ",
+      "先の魔物討伐の戦果が発表されています",
+      "報酬も支給されていますので、\r\nレスタニアニュースにて確認くださいね"
+     ]
+    }
+   }
+  }
+ }
+}

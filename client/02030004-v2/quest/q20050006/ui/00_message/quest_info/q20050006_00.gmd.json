@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4d7cd8b2aa29e61bdc77a6be38d4dcda87123573eb05a48e61b4b5669fc4a916"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 627955834,
+       "hash_b": 2661061911,
+       "name": "q20050006_00_251",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 627955834,
+       "hash_b": 2661061911,
+       "name": "q20050006_00_251",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 627955834,
+       "hash_b": 2661061911,
+       "name": "q20050006_00_251",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 627955834,
+       "hash_b": 2661061911,
+       "name": "q20050006_00_251",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2856917569,
+       "hash_b": 846018575,
+       "name": "q20050006_00_1124",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Witch of the Forest",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "<NAME AREA>に\r\n覚者に会って相談に乗ってほしい人物がいるという",
+      "最初に断るけど、これ、ヨタ話だからな\r\nリンウッド近くの山小屋に、すげえ美人が住んでる話\r\n――あれ？　興味ない？\r\nまあいいさ、とにかくその彼女が\r\n何か薬の材料を欲しがっているらしいんだ\r\nどうよ？　コレ、イケんじゃない？",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

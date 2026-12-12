@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6d7572713030ad3f53fa1df6fa011fd130f59f4eafd5213aed6641f7337381e9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2001066360,
+       "hash_b": 1090766599,
+       "name": "q29999991_00_305",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2001066360,
+       "hash_b": 1090766599,
+       "name": "q29999991_00_305",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2001066360,
+       "hash_b": 1090766599,
+       "name": "q29999991_00_305",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2001066360,
+       "hash_b": 1090766599,
+       "name": "q29999991_00_305",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 460629899,
+       "hash_b": 934516733,
+       "name": "q29999991_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "須田テスト突発！",
+      "Defeat the enemy encountered",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "テスト目撃情報です",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "大地に変色が見られますね\r\n元々このような地質なのか、それとも――\r\nどちらにせよ、何だか禍々しいような印象を受けます",
+      "この地は全てが未知の領域です\r\n覚者さま、くれぐれもお気をつけください",
+      "切り立った岩で構成された島のようですね\r\n足元にはくれぐれもご注意を",
+      "これほど広い海を一望したのは初めてです\r\n海の果てには何があるのでしょう――",
+      "何か使えそうなものがあれば持って帰りましょう"
+     ]
+    }
+   }
+  }
+ }
+}

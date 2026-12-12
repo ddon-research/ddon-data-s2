@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "188d758a42653aba19e1739d7bbff2dd4ad9b72694229ed3f6f3e56a1c6a7447"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3297611348,
+       "hash_b": 1096109195,
+       "name": "q90000423_00_70",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3297611348,
+       "hash_b": 1096109195,
+       "name": "q90000423_00_70",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3297611348,
+       "hash_b": 1096109195,
+       "name": "q90000423_00_70",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3297611348,
+       "hash_b": 1096109195,
+       "name": "q90000423_00_70",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lost Order",
+      "",
+      "",
+      "事態は一定の収束をみた、迎撃態勢は解除する\r\n覚者の協力については報酬を用意している\r\n集計結果を待ってほしい"
+     ]
+    }
+   }
+  }
+ }
+}

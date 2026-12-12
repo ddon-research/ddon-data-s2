@@ -1,0 +1,15 @@
+{
+ "class": "rEnemyMaterialTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_material_table": {
+    "V260": {
+     "records": []
+    }
+   }
+  }
+ }
+}

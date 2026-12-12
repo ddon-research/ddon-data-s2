@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "42744a83681e90d276bf609fd1d71b76118333662b47f7705b3daccf02f59e7d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2519847345,
+       "hash_b": 75889857,
+       "name": "q20035004_00_104",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2519847345,
+       "hash_b": 75889857,
+       "name": "q20035004_00_104",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2519847345,
+       "hash_b": 75889857,
+       "name": "q20035004_00_104",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2519847345,
+       "hash_b": 75889857,
+       "name": "q20035004_00_104",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2106689032,
+       "hash_b": 2266709075,
+       "name": "q20035004_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Wandering Knights",
+      "Defeat the enemy encountered",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "俺さ、情報屋、やろうと思ってんだ\r\n噂話とか、騎士団の裏情報とかマジ詳しいし、ネタの\r\n鮮度に敏感っつうの？\r\nついさっきも、騎士団が巡回した直後の地下墓地に\r\n魔物の気配がしたんだ\r\nどう？　俺の嗅覚、大したもんだろ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

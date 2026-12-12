@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この辺りは他の地域と比べても\r\n侵食が進んでしまっているようです",
+      "森の奥の方、木々が赤く枯死しています\r\n大地が侵食されてしまったせいでしょうね",
+      "何やら様子のおかしい侵食魔が――\r\n大地と共に、侵食がより進んでしまったようですね",
+      "覚者さま、抗侵薬はたくさんお持ちでしょうか？\r\n侵食魔が多いので、手持ちが少なければ\r\n拠点に取りに戻ってもよいかもしれません",
+      "これだけ侵食が進んでしまっては\r\nこの地域の住人も苦労されていることでしょうね――"
+     ]
+    }
+   }
+  }
+ }
+}

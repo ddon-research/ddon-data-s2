@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\numbox",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\pop_number01",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

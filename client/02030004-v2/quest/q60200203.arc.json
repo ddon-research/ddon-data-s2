@@ -1,0 +1,111 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "quest\\60200203\\st0940_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\q60200203_st0940",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\q60200203_st0539",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\q60200203_st0514",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\npc\\master_12_1",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\st0514_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\st0940_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\st0539_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\st0539_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\st0514_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\npc\\master_12",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60200203_00",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60200203",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60200203",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60200203",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60200203_00",
+   "type_id": 323398500,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\npc\\master_11_1",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\npc\\master_11",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\npc\\master_02",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200203\\npc\\master_01",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60200203",
+   "type_id": 606843546,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "df2ccb13bef4c14fae29295968aa17fc7e90a57998d751a4cfdba470d0d807ea"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1548511962,
+       "hash_b": 2673760567,
+       "name": "q40000055_00_55",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1548511962,
+       "hash_b": 2673760567,
+       "name": "q40000055_00_55",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Does Anyone Have This?",
+      "ほらアレ、<LQIM>持ってない？\r\nええとね、<LQVA>コくらい手に入れておきたいんだ。噂によるとね、コレの価値がそろそろ上がるんじゃないかって言われてるの。内緒よ\r\nお礼もちゃんとするから！"
+     ]
+    }
+   }
+  }
+ }
+}

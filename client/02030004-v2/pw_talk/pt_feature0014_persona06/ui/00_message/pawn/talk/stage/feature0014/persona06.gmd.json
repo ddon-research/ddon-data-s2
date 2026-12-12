@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "花がたくさん咲いて、きれいな森ですね！\r\nこんなに色んな色の花が一度に咲く場所って\r\n中々ないですよ！",
+      "覚者さま！\r\nちょっとだけ川に足を浸けにいきませんか？\r\nきっと冷たくて気持ちいいですよ",
+      "さっき、すごくきれいな色をした鳥がいましたよ！\r\n鳴き声はあんまりきれいじゃなかったけど――",
+      "こんなにきれいな場所なのに\r\nハイキングに来る人もいないんですね\r\n不思議だなぁ",
+      "ねぇ、覚者さま\r\nこのきれいな景色に侵食魔は似合いませんよね――\r\nここを守るためにも、ぼくたちがんばりましょうね！"
+     ]
+    }
+   }
+  }
+ }
+}

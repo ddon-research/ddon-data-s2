@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b0ba107e3fce04a2339de31cc07d068fe813bbf3d3d514074ea4e4cb94313273"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2348842233,
+       "hash_b": 4250555205,
+       "name": "q40000022_00_22",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2348842233,
+       "hash_b": 4250555205,
+       "name": "q40000022_00_22",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Travel Safety",
+      "そろそろ、定期警戒のタイミングだ\r\n今回は<LQEM>の分布状況を確認の上、規定数である<LQVA>体以上を討伐して報告するように\r\n強制ではないが、自主的な参加を求める。手当支給あり"
+     ]
+    }
+   }
+  }
+ }
+}

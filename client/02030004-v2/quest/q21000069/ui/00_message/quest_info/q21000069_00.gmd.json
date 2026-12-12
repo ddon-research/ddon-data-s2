@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "de07d558d681d9290faa624bc159da0b6169e9cf301c29b8b2fd3819a65d1d8c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2977484676,
+       "hash_b": 3053799360,
+       "name": "q21000069_00_388",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2977484676,
+       "hash_b": 3053799360,
+       "name": "q21000069_00_388",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2977484676,
+       "hash_b": 3053799360,
+       "name": "q21000069_00_388",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2977484676,
+       "hash_b": 3053799360,
+       "name": "q21000069_00_388",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2454574348,
+       "hash_b": 2550898196,
+       "name": "q21000069_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 169366395,
+       "hash_b": 3485470635,
+       "name": "q21000069_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2039996323,
+       "hash_b": 933018986,
+       "name": "q21000069_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "猪突猛進",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "ゾマに集うのは戦闘狂みたいな人ばかりでね――\r\n僕みたいな穏健派からしたら、なんと野蛮なことか\r\n腕力がなくたって生き残っていくことはできる\r\nあの声がデカイおっさんに教えてやりたいぜ",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

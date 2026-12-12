@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1a0ddc974775ec71ea33cb3f352a8854f32dadbbd839f6c351868bb4ab758ac1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2487390911,
+       "hash_b": 877858098,
+       "name": "HISTORY_STEP_98",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　セシリーの容態は一進一退ということだろうか。こ\r\nのような事態に陥った顛末を記しておく\r\n\r\n　ロイグの赤色病は快癒したが、旧知との対話も、セ\r\nシリーの記憶を呼び戻すことはなかった。しかし、ロ\r\nイグは、侵食魔の島に関する新たな情報をもたらした\r\n\r\n　記憶が戻らず焦るセシリーは、わたしの反対意見を\r\n退け覚者たちとともに島に渡った\r\n\r\n　島はセシリーをつけ狙う黒騎士の本拠地だ、そこへ\r\n乗り込もうなどとは、罠に飛び込むゴブリンのような\r\nもの\r\n\r\n　案の定、黒騎士が現れ、セシリーは生死の境を彷徨\r\nうことになった\r\n\r\n　セシリーの回復を祈る気持ちに偽りはないが、もっ\r\nと強く引き止めるべきだったという思いと、これで黒\r\n騎士は目的を果たしたのではないかという、淡い期待\r\nの両方が我が胸中にある"
+     ]
+    }
+   }
+  }
+ }
+}

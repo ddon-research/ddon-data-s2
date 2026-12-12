@@ -1,0 +1,595 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "73be6413c1e5a3c7f22a5dd50e7c9061255b53f980d4fc440f86279313570d96"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 315602951,
+       "hash_b": 1657037955,
+       "name": "msg_SUB_MENU_PROFILE",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4018698432,
+       "hash_b": 4201359179,
+       "name": "msg_SUB_MENU_STATUS",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 326835728,
+       "hash_b": 1467335759,
+       "name": "msg_SUB_MENU_TELL",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3717654302,
+       "hash_b": 3537463368,
+       "name": "msg_SUB_MENU_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2106660178,
+       "hash_b": 2964864999,
+       "name": "msg_SUB_MENU_KICK",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2719860363,
+       "hash_b": 697517342,
+       "name": "msg_SUB_MENU_LEADER",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3330715714,
+       "hash_b": 4019723616,
+       "name": "msg_SUB_MENU_CANCEL_INVITE",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 344203278,
+       "hash_b": 3402264347,
+       "name": "msg_SUB_MENU_INVITE",
+       "link": 5
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1699640280,
+       "hash_b": 2904297240,
+       "name": "msg_SUB_MENU_PARTY_DETAIL",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 354677350,
+       "hash_b": 224467534,
+       "name": "msg_SUB_MENU_PARTY_JOIN",
+       "link": 49
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2687995397,
+       "hash_b": 1312678372,
+       "name": "msg_SUB_MENU_PARTY_DECLINE",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3821689002,
+       "hash_b": 1246561391,
+       "name": "msg_SUB_MENU_APPLY_CLAN",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 834029366,
+       "hash_b": 994581799,
+       "name": "msg_SUB_MENU_CANCEL_APPLY_CLAN",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1048935698,
+       "hash_b": 1161967613,
+       "name": "msg_SUB_MENU_ALLOW_APPLY_CLAN",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3590003374,
+       "hash_b": 4159146215,
+       "name": "msg_SUB_MENU_DENY_APPLY_CLAN",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 238383557,
+       "hash_b": 1107959188,
+       "name": "msg_SUB_MENU_CLAN_DETAIL",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1661708514,
+       "hash_b": 3521445195,
+       "name": "msg_SUB_MENU_CLAN_INVITE",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2759641057,
+       "hash_b": 588455245,
+       "name": "msg_SUB_MENU_CANCEL_CLAN_INVITE",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 364589025,
+       "hash_b": 2037866991,
+       "name": "msg_SUB_MENU_ALLOW_INVITE_CLAN",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3573782768,
+       "hash_b": 2899409944,
+       "name": "msg_SUB_MENU_DENY_INVITE_CLAN",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3849945320,
+       "hash_b": 3420295206,
+       "name": "msg_SUB_MENU_EXPEL_CLAN_MEMBER",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 81568414,
+       "hash_b": 3859425614,
+       "name": "msg_SUB_MENU_CHANGE_CLAN_MASTER",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3229810419,
+       "hash_b": 4192928963,
+       "name": "msg_SUB_MENU_SET_CLAN_LEADER",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2937376393,
+       "hash_b": 155979363,
+       "name": "msg_SUB_MENU_RESET_CLAN_LEADER",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3536369378,
+       "hash_b": 2392655426,
+       "name": "msg_SUB_MENU_CANCEL_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3962128755,
+       "hash_b": 1264174857,
+       "name": "msg_SUB_MENU_ALLOW_APPLY_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 589300935,
+       "hash_b": 779044449,
+       "name": "msg_SUB_MENU_DENY_APPLY_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2589276778,
+       "hash_b": 2636757937,
+       "name": "msg_SUB_MENU_REMOVE_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 909311169,
+       "hash_b": 2025016674,
+       "name": "msg_SUB_MENU_FAVORITE_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1477330614,
+       "hash_b": 3086341626,
+       "name": "msg_SUB_MENU_FAVORITE_PAWN",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1982579099,
+       "hash_b": 509083479,
+       "name": "msg_SUB_MENU_FAVORITE_OFF",
+       "link": 2
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2768768367,
+       "hash_b": 834559042,
+       "name": "msg_SUB_MENU_RENTAL_PAWN",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 289273692,
+       "hash_b": 1020052275,
+       "name": "msg_SUB_MENU_CUSTOMIZE_PAWN",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 704116428,
+       "hash_b": 821557086,
+       "name": "msg_SUB_MENU_PAWN_DELETE",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1534057194,
+       "hash_b": 3824281596,
+       "name": "msg_SUB_MENU_PAWN_REG_SETTING",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2141282453,
+       "hash_b": 566004188,
+       "name": "msg_SUB_MENU_PAWN_HISTORY",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 594127182,
+       "hash_b": 2816456258,
+       "name": "msg_SUB_MENU_PAWN_RETURN",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 4289106554,
+       "hash_b": 3832911184,
+       "name": "msg_SUB_MENU_CARD",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2456748240,
+       "hash_b": 1349105111,
+       "name": "msg_SUB_MENU_GROUP_CHAT",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3756882030,
+       "hash_b": 2897071688,
+       "name": "msg_SUB_MENU_GROUP_CHAT_KICK",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 1816536511,
+       "hash_b": 157401093,
+       "name": "msg_SUB_MENU_AUTORUN",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3473747228,
+       "hash_b": 938187676,
+       "name": "msg_SUB_MENU_ADD_BLACKLIST",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 627307727,
+       "hash_b": 3421376122,
+       "name": "msg_SUB_MENU_REMOVE_BLACKLIST",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1802754988,
+       "hash_b": 3436359071,
+       "name": "msg_SUB_MENU_DELETE_MAIL",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 617551329,
+       "hash_b": 1709419320,
+       "name": "msg_SUB_MENU_PARTY_BREAKUP",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 1728197269,
+       "hash_b": 1275010463,
+       "name": "msg_SUB_MENU_START_QUICKPARTY",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1624613343,
+       "hash_b": 3192088154,
+       "name": "msg_SUB_MENU_EDIT_QUICKPARTY",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 678525126,
+       "hash_b": 3454564963,
+       "name": "msg_SUB_MENU_PAWN_CARD",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3081352010,
+       "hash_b": 2330074268,
+       "name": "msg_SUB_MENU_FAVORITE_FRIEND_OFF",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 2166403649,
+       "hash_b": 4007752709,
+       "name": "msg_SUB_MENU_FAVORITE_PAWN_OFF",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 360758361,
+       "hash_b": 3197501743,
+       "name": "msg_SUB_MENU_LOST_PAWN_RESCUE",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3096174507,
+       "hash_b": 1110061468,
+       "name": "msg_SUB_MENU_PAWN_TALK",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1009909516,
+       "hash_b": 4227414911,
+       "name": "msg_SUB_MENU_SP_DISTRIBUTE",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1878407298,
+       "hash_b": 3636913957,
+       "name": "msg_SUB_MENU_ENTRY_INVITATION",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 2476285947,
+       "hash_b": 2346107645,
+       "name": "msg_SUB_MENU_CRAFTSKILLRESET",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 329802165,
+       "hash_b": 2395044493,
+       "name": "msg_SUB_MENU_PARTNERPAWN_SET",
+       "link": 41
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1164692126,
+       "hash_b": 2697786818,
+       "name": "msg_SUB_MENU_CLAN_INVITE_DIRECT",
+       "link": 62
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 1183236506,
+       "hash_b": 279081295,
+       "name": "msg_SUB_MENU_KEYCONFIG_EDIT_NAME",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1404952458,
+       "hash_b": 4279376468,
+       "name": "msg_SUB_MENU_KEYCONFIG_COPY",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 1457184626,
+       "hash_b": 798420117,
+       "name": "msg_SUB_MENU_KEYCONFIG_CHANGE_BLANK",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 2413428485,
+       "hash_b": 3281105450,
+       "name": "msg_SUB_MENU_KEYCONFIG_CHANGE_BEFORE",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 822334448,
+       "hash_b": 2856057910,
+       "name": "msg_SUB_MENU_KEYCONFIG_CHANGE_INITIALIZATION",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 3875810270,
+       "hash_b": 4112694863,
+       "name": "msg_SUB_MENU_CLAN_AUTHORITY_SETTING",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "View Arisen Profile",
+      "View Status and Equipment",
+      "Send Tell",
+      "Send Friend Request",
+      "Kick from Party",
+      "Promote to Party Leader",
+      "Cancel Party Invite",
+      "Invite to Party",
+      "View Party List",
+      "Accept Party Invite",
+      "Decline Party Invite",
+      "Apply to Clan",
+      "Cancel Clan Application",
+      "Accept Application",
+      "Decline Application",
+      "Clan Information",
+      "Invite to Clan",
+      "Cancel Clan Invite",
+      "Accept Clan Invite",
+      "Deny Clan Invite",
+      "Expel from Clan",
+      "Transfer Clan Master",
+      "Promote to Leader",
+      "Remove Leader Status",
+      "Cancel Friend Request",
+      "Accept Friend Request",
+      "Decline Friend Request",
+      "Remove from Friends",
+      "Add Friend to Favorites",
+      "Add Pawn to Favorites",
+      "Remove from Favorites",
+      "Hire Pawn",
+      "Customize Pawn Reactions",
+      "Delete Pawn",
+      "Set Pawn Privacy",
+      "View Pawn Rental History",
+      "Return Pawn",
+      "View Arisen Profile",
+      "Invite to Group Chat",
+      "Kick from Group Chat",
+      "Follow with Autorun",
+      "Add to Blacklist",
+      "Remove from Blacklist",
+      "Delete Mail",
+      "Disband Party",
+      "Start Quick Party",
+      "Edit Settings",
+      "View Pawn Profile",
+      "Remove Friend from Favorites",
+      "Remove Pawn from Favorites",
+      "Rescue Pawn",
+      "Talk to Pawn",
+      "Distribute Rental Points",
+      "Invite to Entryboard",
+      "Reset Craft Points",
+      "Set Partner Pawn",
+      "Invite to Clan",
+      "Edit Name",
+      "Copy",
+      "Set Blank",
+      "Restore Previous",
+      "Restore Default",
+      "Clan Permissions"
+     ]
+    }
+   }
+  }
+ }
+}

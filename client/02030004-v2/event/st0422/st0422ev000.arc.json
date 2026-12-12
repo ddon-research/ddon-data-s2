@@ -1,0 +1,71 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0422\\ev000\\fsm\\n0019",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0422\\ev000\\fsm\\n6103",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0422\\ev000\\fsm\\n6102",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0422\\ev000\\fsm\\n6101",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0422\\ev000\\fsm\\n6000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0422\\ev000\\fsm\\st0422ev000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0422\\ev000",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0422\\ev000",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0422\\ev000\\sdl\\st0422ev000_night",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0422\\ev000\\sdl\\st0422ev000_day",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em021002\\vo\\wave\\em021002_vo_roar_l1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\ev\\st0422ev000\\ev_st0422ev000",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\ev\\st0422ev000\\ev_st0422ev000",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

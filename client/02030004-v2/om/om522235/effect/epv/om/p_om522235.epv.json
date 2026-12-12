@@ -1,0 +1,268 @@
+{
+ "class": "rEffectProvider",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect_provider": {
+    "V20": {
+     "effect_indices": [
+      {
+       "elements": []
+      },
+      {
+       "elements": []
+      },
+      {
+       "elements": []
+      },
+      {
+       "elements": []
+      },
+      {
+       "elements": []
+      },
+      {
+       "elements": []
+      },
+      {
+       "elements": [
+        {
+         "effect_release_ver": 0,
+         "effect_lists": [
+          "effect\\efl\\om\\om522235\\l_om522235_02",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ],
+         "effect_2d": "",
+         "resource_type": 0,
+         "effect_type": 0,
+         "set_type": 3,
+         "end_type": 1,
+         "group_flag": 4294967295,
+         "material_flag": 4294967295,
+         "position": [0.0, 0.0, 0.0],
+         "cam_ofs": [0.0, 0.0, 0.0],
+         "direction": [0.0, 0.0, 0.0],
+         "direction_amp": [0.0, 0.0, 0.0],
+         "axis_type": 6,
+         "order": 4,
+         "parent_no": 0,
+         "joint_no": 4294967295,
+         "pos_type": 0,
+         "rot_type": 0,
+         "default_color": 4284874751,
+         "default_color_rate": 1.0,
+         "default_color_mode": 0,
+         "alpha_scale": 1.0,
+         "light_priority": 160,
+         "scale": 1.0,
+         "scale_amp": 0.0,
+         "delta_time_coef": 1.0,
+         "incidence_angle_enable": false,
+         "land_set_enable": false,
+         "land_dir_enable": false,
+         "om_material_enable": false,
+         "zone_correct_type": 0,
+         "loop_frame": 1,
+         "e2d_type": 0,
+         "land_length": 100.0,
+         "custom_flag": 2082,
+         "parent_relation_flag": 4294967232,
+         "adhesion_divide_max": 0,
+         "weather_on_bit": [4294967295],
+         "zone_on_bit": 4294967295,
+         "quake_type": 0,
+         "create_cost": 0,
+         "finish_fade_out_frame": 0.0
+        }
+       ]
+      },
+      {
+       "elements": [
+        {
+         "effect_release_ver": 0,
+         "effect_lists": [
+          "effect\\efl\\om\\ocm\\l_ocm03_00",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ],
+         "effect_2d": "",
+         "resource_type": 0,
+         "effect_type": 0,
+         "set_type": 0,
+         "end_type": 1,
+         "group_flag": 4294967295,
+         "material_flag": 4294967295,
+         "position": [0.0, 106.0, 0.0],
+         "cam_ofs": [0.0, 0.0, 0.0],
+         "direction": [0.0, 0.0, 0.0],
+         "direction_amp": [0.0, 0.0, 0.0],
+         "axis_type": 6,
+         "order": 4,
+         "parent_no": 0,
+         "joint_no": 4294967295,
+         "pos_type": 0,
+         "rot_type": 0,
+         "default_color": 4280491555,
+         "default_color_rate": 1.0,
+         "default_color_mode": 0,
+         "alpha_scale": 1.0,
+         "light_priority": 160,
+         "scale": 1.0,
+         "scale_amp": 0.0,
+         "delta_time_coef": 1.0,
+         "incidence_angle_enable": false,
+         "land_set_enable": false,
+         "land_dir_enable": false,
+         "om_material_enable": false,
+         "zone_correct_type": 0,
+         "loop_frame": 1,
+         "e2d_type": 0,
+         "land_length": 100.0,
+         "custom_flag": 2081,
+         "parent_relation_flag": 4294967295,
+         "adhesion_divide_max": 0,
+         "weather_on_bit": [4294967295],
+         "zone_on_bit": 4294967295,
+         "quake_type": 0,
+         "create_cost": 0,
+         "finish_fade_out_frame": 0.0
+        }
+       ]
+      },
+      {
+       "elements": [
+        {
+         "effect_release_ver": 0,
+         "effect_lists": [
+          "effect\\efl\\om\\om522235\\l_om522235_01",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ],
+         "effect_2d": "",
+         "resource_type": 0,
+         "effect_type": 0,
+         "set_type": 0,
+         "end_type": 1,
+         "group_flag": 4294967295,
+         "material_flag": 4294967295,
+         "position": [0.0, 0.0, 0.0],
+         "cam_ofs": [0.0, 0.0, 0.0],
+         "direction": [0.0, 0.0, 0.0],
+         "direction_amp": [0.0, 0.0, 0.0],
+         "axis_type": 6,
+         "order": 4,
+         "parent_no": 0,
+         "joint_no": 4294967295,
+         "pos_type": 0,
+         "rot_type": 0,
+         "default_color": 4280491555,
+         "default_color_rate": 0.35,
+         "default_color_mode": 0,
+         "alpha_scale": 1.0,
+         "light_priority": 160,
+         "scale": 1.0,
+         "scale_amp": 0.0,
+         "delta_time_coef": 1.0,
+         "incidence_angle_enable": false,
+         "land_set_enable": false,
+         "land_dir_enable": false,
+         "om_material_enable": false,
+         "zone_correct_type": 0,
+         "loop_frame": 1,
+         "e2d_type": 0,
+         "land_length": 100.0,
+         "custom_flag": 2081,
+         "parent_relation_flag": 4294967295,
+         "adhesion_divide_max": 0,
+         "weather_on_bit": [4294967295],
+         "zone_on_bit": 4294967295,
+         "quake_type": 0,
+         "create_cost": 0,
+         "finish_fade_out_frame": 0.0
+        }
+       ]
+      },
+      {
+       "elements": [
+        {
+         "effect_release_ver": 0,
+         "effect_lists": [
+          "effect\\efl\\om\\om522235\\l_om522235_00",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ],
+         "effect_2d": "",
+         "resource_type": 0,
+         "effect_type": 0,
+         "set_type": 0,
+         "end_type": 1,
+         "group_flag": 4294967295,
+         "material_flag": 4294967295,
+         "position": [0.0, 0.0, 0.0],
+         "cam_ofs": [0.0, 0.0, 0.0],
+         "direction": [0.0, 0.0, 0.0],
+         "direction_amp": [0.0, 0.0, 0.0],
+         "axis_type": 6,
+         "order": 4,
+         "parent_no": 0,
+         "joint_no": 4294967295,
+         "pos_type": 0,
+         "rot_type": 0,
+         "default_color": 4283083434,
+         "default_color_rate": 1.0,
+         "default_color_mode": 0,
+         "alpha_scale": 1.0,
+         "light_priority": 160,
+         "scale": 1.0,
+         "scale_amp": 0.0,
+         "delta_time_coef": 1.0,
+         "incidence_angle_enable": false,
+         "land_set_enable": false,
+         "land_dir_enable": false,
+         "om_material_enable": false,
+         "zone_correct_type": 0,
+         "loop_frame": 1,
+         "e2d_type": 0,
+         "land_length": 100.0,
+         "custom_flag": 2080,
+         "parent_relation_flag": 4294967295,
+         "adhesion_divide_max": 0,
+         "weather_on_bit": [4294967295],
+         "zone_on_bit": 4294967295,
+         "quake_type": 0,
+         "create_cost": 0,
+         "finish_fade_out_frame": 0.0
+        }
+       ]
+      }
+     ],
+     "mot_syncs": [],
+     "events": []
+    }
+   }
+  }
+ }
+}

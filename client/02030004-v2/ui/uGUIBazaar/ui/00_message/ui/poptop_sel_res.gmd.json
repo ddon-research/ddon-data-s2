@@ -1,0 +1,856 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5010f4c0a2bdcec125d6543b7391c15db34781464a8567eb10287f2485142300"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3044502253,
+       "hash_b": 3907751976,
+       "name": "poptop_bazaar_disp_exhibit_warehouse",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2701891028,
+       "hash_b": 3793603702,
+       "name": "poptop_bazaar_disp_exhibit_item",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1651710521,
+       "hash_b": 3236045916,
+       "name": "poptop_bazaar_disp_exhibit",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3630831000,
+       "hash_b": 3433813240,
+       "name": "poptop_bazaar_situation",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1768982159,
+       "hash_b": 1932151096,
+       "name": "poptop_bazaar_exhibit",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4257207325,
+       "hash_b": 3765839952,
+       "name": "poptop_bazaar_buy",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2125528334,
+       "hash_b": 1629384262,
+       "name": "poptop_bazaar_jp",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2737641761,
+       "hash_b": 3211678299,
+       "name": "poptop_bazaar_en",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1425822140,
+       "hash_b": 687095978,
+       "name": "poptop_bazaar_disp_posnum",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3415587518,
+       "hash_b": 3017473288,
+       "name": "poptop_contriinfo",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3508642892,
+       "hash_b": 2045590629,
+       "name": "poptop_spotinfo",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1471669188,
+       "hash_b": 2250352739,
+       "name": "poptop_questinfo",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1263735917,
+       "hash_b": 3431539821,
+       "name": "poptop_areamaster_jp",
+       "link": 4
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1920283613,
+       "hash_b": 1192323187,
+       "name": "poptop_areamaster_en",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2168639282,
+       "hash_b": 737257924,
+       "name": "poptop_profile_set",
+       "link": 11
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 436804021,
+       "hash_b": 170435714,
+       "name": "poptop_quick_party",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1004705861,
+       "hash_b": 2960366973,
+       "name": "poptop_clan_clan_name",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 558954053,
+       "hash_b": 1921900986,
+       "name": "poptop_rim_stone_support_pawn",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1513634974,
+       "hash_b": 1072568900,
+       "name": "poptop_rim_stone_main_pawn",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2833897675,
+       "hash_b": 1401152907,
+       "name": "poptop_rim_stone_pawn_search",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1570008332,
+       "hash_b": 205511194,
+       "name": "poptop_entryboard_extend",
+       "link": 78
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3727477200,
+       "hash_b": 3970972817,
+       "name": "poptop_entryboard_cancel_entry",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2963069428,
+       "hash_b": 559693725,
+       "name": "poptop_entryboard_search_union",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1059526972,
+       "hash_b": 3473922218,
+       "name": "poptop_entryboard_sally",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3393244004,
+       "hash_b": 2618736784,
+       "name": "poptop_entryboard_num",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2694334326,
+       "hash_b": 2876523937,
+       "name": "poptop_entryboard_entry",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2604722511,
+       "hash_b": 121779510,
+       "name": "poptop_entryboard_menu",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3004681605,
+       "hash_b": 964190766,
+       "name": "poptop_entryboard_title",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 4021008081,
+       "hash_b": 2631790809,
+       "name": "poptop_clan_invite_list",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2362317947,
+       "hash_b": 1799953139,
+       "name": "poptop_clan_join_list",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1715736797,
+       "hash_b": 3727938878,
+       "name": "poptop_pawn_join",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2329495863,
+       "hash_b": 523928658,
+       "name": "poptop_player_search",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2293698178,
+       "hash_b": 1712638798,
+       "name": "poptop_member_info",
+       "link": 10
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2689233946,
+       "hash_b": 1108951605,
+       "name": "poptop_color_change",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2039284133,
+       "hash_b": 2251740486,
+       "name": "poptop_crest_attach",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 4186930552,
+       "hash_b": 1648105705,
+       "name": "poptop_equip_build",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2046195449,
+       "hash_b": 2669130542,
+       "name": "poptop_item_create",
+       "link": 9
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 799421724,
+       "hash_b": 2457219942,
+       "name": "poptop_craft_jp",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1377234768,
+       "hash_b": 190215829,
+       "name": "poptop_craft_en",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2579587923,
+       "hash_b": 3703526355,
+       "name": "poptop_ability",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2096861171,
+       "hash_b": 355829037,
+       "name": "poptop_skill",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 972469461,
+       "hash_b": 4264361419,
+       "name": "poptop_job",
+       "link": 7
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2580344953,
+       "hash_b": 111052657,
+       "name": "poptop_battle_assist_jp",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 458993433,
+       "hash_b": 1921711364,
+       "name": "poptop_battle_assist_en",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2161389655,
+       "hash_b": 2413525486,
+       "name": "poptop_jp",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3662055648,
+       "hash_b": 3434502047,
+       "name": "poptop_lv",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2537502287,
+       "hash_b": 2346689848,
+       "name": "poptop_item_state",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1508881551,
+       "hash_b": 3973827822,
+       "name": "poptop_point_sep",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2791485564,
+       "hash_b": 547353729,
+       "name": "poptop_clan_en",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 745368676,
+       "hash_b": 2521044206,
+       "name": "poptop_party_jp",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1373484584,
+       "hash_b": 258232605,
+       "name": "poptop_party_en",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1118246854,
+       "hash_b": 4142255293,
+       "name": "poptop_scout",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 833924892,
+       "hash_b": 2168343111,
+       "name": "poptop_clan_reave",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 561130555,
+       "hash_b": 3101171484,
+       "name": "poptop_clan_management",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1571848106,
+       "hash_b": 1997294228,
+       "name": "poptop_clan_entry_now",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 687087555,
+       "hash_b": 180111325,
+       "name": "poptop_clan_not_join",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1721695218,
+       "hash_b": 3721124347,
+       "name": "poptop_clan_invite",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3614339201,
+       "hash_b": 2632383006,
+       "name": "poptop_clan_join",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1048817674,
+       "hash_b": 4214478752,
+       "name": "poptop_clan_scout_entry",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 4160927204,
+       "hash_b": 1745492055,
+       "name": "poptop_clan_search",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 2440458721,
+       "hash_b": 470771245,
+       "name": "poptop_clan_create",
+       "link": 23
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 4228805072,
+       "hash_b": 1322392106,
+       "name": "poptop_clan_jp",
+       "link": 17
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 3963520210,
+       "hash_b": 2903758188,
+       "name": "poptop_issue",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3151963652,
+       "hash_b": 3109643642,
+       "name": "poptop_bazaar_exhibit_en",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 418950211,
+       "hash_b": 1946647219,
+       "name": "poptop_clan_entry_cancel",
+       "link": 26
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 3848670973,
+       "hash_b": 2498079137,
+       "name": "poptop_clan_entry_check",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 1223731374,
+       "hash_b": 4233003902,
+       "name": "poptop_warehouse_en",
+       "link": 40
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 2152523374,
+       "hash_b": 3801511996,
+       "name": "poptop_warehouse_jp",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2179168356,
+       "hash_b": 1195131563,
+       "name": "poptop_entryboard_reentry",
+       "link": 12
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 3621652353,
+       "hash_b": 1579693345,
+       "name": "poptop_entryboard_newspaper",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 3570175183,
+       "hash_b": 1460047918,
+       "name": "poptop_clan_member_num",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 3432600122,
+       "hash_b": 852333173,
+       "name": "poptop_rim_stone_lost_pawn",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 499908036,
+       "hash_b": 970869100,
+       "name": "poptop_entryboard_password_release",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 148686585,
+       "hash_b": 667180118,
+       "name": "poptop_entryboard_comment_input",
+       "link": 30
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 3173675262,
+       "hash_b": 3779454940,
+       "name": "poptop_entryboard_member_check",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 1718668416,
+       "hash_b": 1348383742,
+       "name": "poptop_entryboard_entry_invitation_pt",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2575017626,
+       "hash_b": 2525523387,
+       "name": "poptop_entryboard_ready",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 281314772,
+       "hash_b": 1088638054,
+       "name": "poptop_clan_interval_now",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 3015002270,
+       "hash_b": 4082528207,
+       "name": "poptop_entryboard_less_member_go",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 2574396812,
+       "hash_b": 535769109,
+       "name": "poptop_depositbox_menutop_en",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 3502514983,
+       "hash_b": 2242002468,
+       "name": "poptop_depositbox_menutop_jp",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 2494376391,
+       "hash_b": 758729872,
+       "name": "poptop_depositbox_menu_01",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 3680988438,
+       "hash_b": 2295103592,
+       "name": "poptop_clan_invite_direct",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 2164701556,
+       "hash_b": 2804488296,
+       "name": "poptop_depositbox_menu_ex01",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 1535830731,
+       "hash_b": 1731861821,
+       "name": "poptop_lot_normal",
+       "link": 0
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 4278567308,
+       "hash_b": 3273377128,
+       "name": "poptop_lot_box",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 276796759,
+       "hash_b": 340872524,
+       "name": "poptop_gp_charge",
+       "link": 0
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 1956749092,
+       "hash_b": 2210194966,
+       "name": "poptop_deli_box",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 4101913622,
+       "hash_b": 195774589,
+       "name": "poptop_clan_kyoten_4",
+       "link": 63
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 154619836,
+       "hash_b": 139060592,
+       "name": "poptop_clan_kyoten_1",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 3944783077,
+       "hash_b": 152535435,
+       "name": "poptop_clan_kyoten_2",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 66924525,
+       "hash_b": 165519906,
+       "name": "poptop_clan_kyoten_3",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Sell from Storage Box",
+      "Sell from Item Bag",
+      "Sell",
+      "Exhibit Status",
+      "Sell",
+      "Buy",
+      "Menu",
+      "Menu",
+      "Exhibits:",
+      "View Reputation",
+      "Spot Info",
+      "World Quest Info",
+      "Area Master",
+      "Area Master",
+      "Edit Profile",
+      "Quick Party",
+      "<NAME CLAN> <NAME CLAN_S>",
+      "Support Pawns",
+      "Main Pawns",
+      "Pawn Search",
+      "Extend Time",
+      "Cancel Entry",
+      "Search Entries",
+      "Sortie",
+      "<VAL>/<VAL>",
+      "エントリー中",
+      "Menu",
+      "Entry Board",
+      "View Invites",
+      "View Applications",
+      "Invite Pawn",
+      "Player Search",
+      "Check Party Members",
+      "Change Color",
+      "Mount Crest",
+      "Enhance Equipment",
+      "Craft Item",
+      "Menu",
+      "Menu",
+      "Augments",
+      "Skills",
+      "Vocation",
+      "戦技補佐",
+      "Battle Assist",
+      "JP<JP>",
+      "Lv<LV>",
+      "Production Status",
+      "Pawn Status",
+      "Clan",
+      "Party",
+      "Party",
+      "Scout",
+      "Leave",
+      "Clan Status",
+      "スカウトエントリー中",
+      "None",
+      "View Invites",
+      "View Applications",
+      "Scout",
+      "Clan Search",
+      "Found Clan",
+      "Clan",
+      "Support Goods",
+      "Sell",
+      "Stop Scouting",
+      "View Recruits",
+      "Menu",
+      "Menu",
+      "Reregister",
+      "Check Event",
+      "<VAL> members",
+      "Lost Pawns",
+      "Remove Password",
+      "Edit Comment",
+      "Check Members",
+      "Party Invite",
+      "Ready",
+      "Interval Duration",
+      "Form Small Party",
+      "Menu",
+      "Menu",
+      "Withdraw / Deposit",
+      "Direct Invites",
+      "Expansion",
+      "Normal Lot",
+      "Box Lot",
+      "Check Golden Gemstones",
+      "Item Post",
+      "Pawn Expedition Corps Status",
+      "Hall Expansion",
+      "Pawn Expedition Corps Support",
+      "Change Clan Officers"
+     ]
+    }
+   }
+  }
+ }
+}

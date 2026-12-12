@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e3f9911f07fb4cccaa056f4b65d1ed9a3806361b0ce874622396d5bffb287b35"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2098951609,
+       "hash_b": 2885524604,
+       "name": "q40200077_00_415",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2098951609,
+       "hash_b": 2885524604,
+       "name": "q40200077_00_415",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "遠出準備",
+      "万が一の遠出に備えて準備をしているんだが\r\n<LQIM>の手持ちがこころもとなくてな\r\n<LQVA>個ほど探しているのだ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\id\\id_com\\wave\\id_com_22_new_caution",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_com\\wave\\id_com_22_new_clear",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_com\\wave\\id_com_22_boad_queast_all_clear",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_com\\id_com_22",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_com\\id_com_22",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

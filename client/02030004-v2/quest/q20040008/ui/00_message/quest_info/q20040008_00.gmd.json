@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1455d10f9e571c422aca74007784d4981823136f92656100a4d6e824d65746fc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3594868184,
+       "hash_b": 552669399,
+       "name": "q20040008_00_249",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3594868184,
+       "hash_b": 552669399,
+       "name": "q20040008_00_249",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3594868184,
+       "hash_b": 552669399,
+       "name": "q20040008_00_249",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3594868184,
+       "hash_b": 552669399,
+       "name": "q20040008_00_249",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3727251231,
+       "hash_b": 1275500234,
+       "name": "q20040008_00_991",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1687205893,
+       "hash_b": 77199617,
+       "name": "q20040008_00_1129",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 733391189,
+       "hash_b": 3675556361,
+       "name": "q20040008_00_1130",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3741085888,
+       "hash_b": 3038389120,
+       "name": "q20040008_00_1045",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2769028823,
+       "hash_b": 3462716722,
+       "name": "q20040008_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Volden Poisonous Springs Investigation",
+      "依頼者の願いを聞き入れ\r\n該当場所を調査し物品を収集する",
+      "<NAME AREA>から\r\n悩みを解決したいという相談の声が届いている",
+      "覚者全員に通達がある\r\nボルド鉱山で周期的に発生している毒沼の範囲が\r\n著しい拡大傾向にある\r\n現場を通行の際は充分に気をつけるように\r\nまた原因解決への協力要請があれば、積極的に\r\n応えるように",
+      "Investigate the polluted spring (3 left)",
+      "Investigate the polluted spring (2 left)",
+      "Investigate the polluted spring (1 left)",
+      "Defeat the attacking enemies",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

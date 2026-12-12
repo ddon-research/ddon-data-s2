@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "騎士団の調査隊から、島内に危険な魔物が\r\n出没すると報告がきていてな\r\nそれが一件ではなく、数件に渡っているのだ",
+      "これは早急に手を打たねば\r\nいつ怪我人が出るか分からん――\r\nお前の力を貸してくれないか！",
+      "隊士の報告によれば\r\n見たこともない恐ろしい魔物だったとのことだ！",
+      "くれぐれも気をつけるようにな",
+      "今回ばかりは流石のお前も厳しいかと思っていたが\r\nやり遂げてくれたか！",
+      "お前の働きで危機が一つ取り除かれたばかりか\r\n隊士の士気も上がるだろう\r\n礼を言うぞ！"
+     ]
+    }
+   }
+  }
+ }
+}

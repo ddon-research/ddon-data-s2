@@ -1,0 +1,64 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q20050004",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20050004",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33248
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20050004",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33304
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20050004",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33376
+  },
+  {
+   "path": "quest\\20050004\\st0401_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34208
+  },
+  {
+   "path": "quest\\20050004\\q20050004_st0401",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 34248
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20050004_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 35656
+  },
+  {
+   "path": "quest\\20050004\\st0401_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 35696
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20050004_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 35880,
+   "stream": {
+    "sha256": "0eb2ed1d9711ea9678f4d244896c0eb2fd4bfa79a3c44f2ebf40c5c19714698d",
+    "zlib": "eJztUs9PE1EQfpRfpqaJf8LiCeNli2BqYoxVkYPioTF68IAYFiFBK2UF9bTvbUtbWyNKKqJAKYVSSqkgkpBC2oMX9erJgzE67LY9GD14x9nn1vjjRIiGGCeddN4333xvZva1tJ4glsoK8qPtMt2P/sJCSC3+n5VuyOelSzz/furihb2fX74z4grTy9gejC2mlzEB40rTy5ho3lWF/vaVf/+b1C31qIlVo9fdfLD4xZHPukysBv3c5vP6U3Pyxw4TM/raTVZfp+usjn6yPash/45tov3tO6v+gGYt2XlWTf7bTrbeBlFsEkWxsU0U25oObu9sx/hX5JD4G2L/GXGIjeRkj3tA8vQJx9rlLqlD6L4qnO6+3CWTjdx4aXK9qPiAZkqxh0C9wO4X6QTQO5pvBljYZtXDfi3zCPOF4Jw2TDFfejwIDIMQ0QL+Yn4e6AjQ6EY2pKs+TOu3l4AGOJLFGqBhLhsCmiwp8cJKjCMMaBw5NmtJiQLzAsX8/OEzztZmwelqdh7BkzZ0j8PIS+jpp/waL/mgRPDHe8SqBNC72CbQHNDRT+uop6kRoAug0IJ/SPMFi6PYX0Z/NlFIRVETcWBJYAvA1kBdBjUAagpUFdgToLM2azmZA5WaMFbQcdQAOmjMZRJWgE2DiouIGzJsEWhKm1nWlVmcDptY8vGJ47xDLy8NAQuimD4W1XI+TZnWx5TSPK58thgLl5l5XAmwYQRxHOzGuHiEY0HeOTOU2BSoaaR824TByhn7NPrEfIrT2caqomUTxWTKWIYpzZdFJ4FG+BcJEJcke7qlfknAVyF0mm8EH4dxbMHjgNtzRTjejoT6A0KP1Cnv20pJw9ZL7N9Lrrk9siC7Ockj9V6X+mTJQ74CVzrcpw=="
+   }
+  }
+ ]
+}

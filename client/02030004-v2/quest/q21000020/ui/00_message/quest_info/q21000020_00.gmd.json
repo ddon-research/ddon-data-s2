@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "07b7f787d3e153fe469985e923155a3e426c65b9434aa2e9a96a47373270ebba"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2543061539,
+       "hash_b": 3230073677,
+       "name": "q21000020_00_332",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2543061539,
+       "hash_b": 3230073677,
+       "name": "q21000020_00_332",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2543061539,
+       "hash_b": 3230073677,
+       "name": "q21000020_00_332",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2543061539,
+       "hash_b": 3230073677,
+       "name": "q21000020_00_332",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3832554307,
+       "hash_b": 1418314291,
+       "name": "q21000020_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2082841908,
+       "hash_b": 54678412,
+       "name": "q21000020_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 262810092,
+       "hash_b": 4213104973,
+       "name": "q21000020_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Lakeside Danger",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "森林浴なんて、からだに良いかなと思ってさ――\r\n子どもを連れて散歩に行ってみたんだ\r\nでも、ちょっと深い所まで行き過ぎてね――\r\n見たこともない魔物が飛び回ってるじゃないか\r\nでも、子どもがそれ見て喜んじゃってねぇ――\r\nやっぱり男の子ってああいうのが好きなんだね",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

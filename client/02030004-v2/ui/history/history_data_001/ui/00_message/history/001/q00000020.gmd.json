@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1481096da169a5ef3d878094b991ff0c498dfe1484613f944b97505c47772e0f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3242126999,
+       "hash_b": 1348387057,
+       "name": "HISTORY_STEP_62",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　レオはミシアルを連れ帰ることができなかった。誇\r\nり高き巫女は命を敵に利用されることを拒み、同時\r\nに、レオたちに勝機を与えるために自らの命を断った\r\nのだ\r\n\r\n　その献身でレオは敵を打ち倒すことができたが、そ\r\nの敵とは、かつての盟友であるイリスだ\r\n\r\n　なんという悲劇だろうか。だが、出来事が巡り巡っ\r\nた結果の運命の悪戯による悲劇ではない。裏で巧みに\r\n登場人物たちを操った者がいるのだ。忌まわしきディ\r\nアマンテスだ\r\n\r\n　封じられた錬金術師に対抗するために、魔物の命を\r\n白竜に捧げ、竜力の加護を得るべきだとわたしは考え\r\nた。クラウスは、魔物の命を使って敵の本拠に乗り込\r\nむべきだと主張した\r\n\r\n　しかし、我々の論争は無駄に終わった。魔物の命を\r\n所持したままレオが姿を消してしまっていたのだ"
+     ]
+    }
+   }
+  }
+ }
+}

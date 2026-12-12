@@ -1,0 +1,15 @@
+{
+ "class": "rBitTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "bit_table": {
+    "V2": {
+     "records": []
+    }
+   }
+  }
+ }
+}

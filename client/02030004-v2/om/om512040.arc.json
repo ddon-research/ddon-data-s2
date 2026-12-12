@@ -1,0 +1,56 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\om\\om512040\\model\\om512040_001_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om512040\\model\\om512040_001_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om512040\\model\\om512040",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om512040\\model\\om512040",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om512040\\wave\\om512040_pickup",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om512040\\wave\\om512040_put",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om512040\\wave\\om512040_walk",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om512040\\wave\\om512040_break",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om512040\\om512040",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om512040\\om512040",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

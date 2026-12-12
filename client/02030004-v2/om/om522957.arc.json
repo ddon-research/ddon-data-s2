@@ -1,0 +1,151 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\om\\om522950\\collision\\om522957_e00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\om\\om522890\\l_om522890_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\om\\p_om522957",
+   "type_id": 303635361,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\collision\\om522957_h00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522953\\wave\\om522950_m4_a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522953\\wave\\om522950_m4_b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522953\\wave\\om522950_m4_c",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522950\\wave\\om522950_rock_eq_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522950\\wave\\om522950_rock_eq_r_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522953\\om522953",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522953\\om522953",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\motion\\om522957_mot",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522953\\om522953",
+   "type_id": 1285711912,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_07_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_07_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_08_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_08_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_05_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_13_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_13_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_03_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522950_03_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522957",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522950\\model\\om522957",
+   "type_id": 1486968918,
+   "quality": 2
+  }
+ ]
+}

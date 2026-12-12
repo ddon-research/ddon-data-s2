@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9c5d9e52da37623c61fbff071322b88e4b59bf178217afc5159d389b4d65d245"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1058847462,
+       "hash_b": 3426754863,
+       "name": "q21014023_00_610",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1058847462,
+       "hash_b": 3426754863,
+       "name": "q21014023_00_610",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1058847462,
+       "hash_b": 3426754863,
+       "name": "q21014023_00_610",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1058847462,
+       "hash_b": 3426754863,
+       "name": "q21014023_00_610",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2945377465,
+       "hash_b": 244471044,
+       "name": "q21014023_00_1275",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1146416662,
+       "hash_b": 2701489786,
+       "name": "q21014023_00_1277",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1635210656,
+       "hash_b": 1427845256,
+       "name": "q21014023_00_1265",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3314890223,
+       "hash_b": 2416879286,
+       "name": "q21014023_00_1233",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Time Restriction: 暁の採泥道",
+      "【時限採取クエスト：4時から7時（GT）】\r\nエリアマスターから話を聞き\r\n特定条件の間に採取を行い納品する",
+      "<NAME AREA>のエリアマスターは\r\n覚者へ相談したい事があるらしい",
+      "エランは流れる水が多いため\r\n土粒が削られて、滑らかな土壌が作られる\r\n栄養の多い上質な泥は、レスタニアの\r\n物好きな貴婦人どもに高く売れるだろう――\r\nま、頼まれても売る気は無いがな",
+      "Gather party members in the camp from \"4 to 7 GT\"",
+      "Listen to details from the requester from \"4 to 7 GT\"",
+      "Obtain <SQDI NAME> x<SQDI NUM> at <AREA 14> from \"4 to 7 GT\"",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the Area Master"
+     ]
+    }
+   }
+  }
+ }
+}

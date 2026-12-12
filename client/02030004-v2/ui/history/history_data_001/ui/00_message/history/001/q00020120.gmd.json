@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6585e78fc7ee57b0b0932aacbbb553f7fec46755b0aad9cc11e3a702cd0f5978"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1294807992,
+       "hash_b": 3822798052,
+       "name": "HISTORY_STEP_99",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　レオに助力を求める提案はロイグのものだ。レオの\r\n保護下にあった時に聞きかじった話を持ち出したらし\r\nい\r\n\r\n　レオの放浪の目的は、大勢の覚者に分散された覚者\r\nとしての資質、強さを、増強するその特別な方法を探\r\nすことにあった。確かに、その力があれば黒騎士を倒\r\nすことが可能になるのかもしれない\r\n\r\n　古文書の中に答えを見つけ、いよいよ実行に移すと\r\nいう頃合いに取り入ることができたのもロイグの手柄\r\nだ\r\n\r\n　神殿を去ったレオをどこまで信用していいのか、そ\r\nの判断は行動をともにする覚者たちに任せて、わたし\r\nはセシリーの回復を祈ることにしよう"
+     ]
+    }
+   }
+  }
+ }
+}

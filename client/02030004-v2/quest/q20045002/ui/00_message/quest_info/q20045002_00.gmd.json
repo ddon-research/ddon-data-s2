@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6b7fb34be6967f0fb6edb827271f8d641eaae2a1b74ddd8ca329c781fb2f8461"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1723537178,
+       "hash_b": 1395434338,
+       "name": "q20045002_00_114",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1723537178,
+       "hash_b": 1395434338,
+       "name": "q20045002_00_114",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1723537178,
+       "hash_b": 1395434338,
+       "name": "q20045002_00_114",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1723537178,
+       "hash_b": 1395434338,
+       "name": "q20045002_00_114",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2069022467,
+       "hash_b": 41530726,
+       "name": "q20045002_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Shadows within the Cave",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\nくそっ、せっかくまとまった銀が採れたってのに\r\nゆうべ仕事場からの帰りに落としちまった！\r\nあのへんは夜になると魔物がうようよ出やがるから\r\n誰かに拾われる前に、昼間に探さねえと――\r\nまだ残ってりゃいいが",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

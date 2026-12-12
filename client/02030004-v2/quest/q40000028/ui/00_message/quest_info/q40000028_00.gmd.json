@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0851e3241bad83e1ed92159e59befac36b8e1d1dfee0bc3299d9659e701b9d98"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2869272325,
+       "hash_b": 3063456402,
+       "name": "q40000028_00_28",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2869272325,
+       "hash_b": 3063456402,
+       "name": "q40000028_00_28",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Gritten Fort: Cooperation",
+      "<LQEM>退治協力要請\r\n上記対象の目撃情報があった\r\n危険度はそれほど高くないものの、ハイデル平原方面への侵入も懸念されるため、<LQVA>体の討伐協力を頼む"
+     ]
+    }
+   }
+  }
+ }
+}

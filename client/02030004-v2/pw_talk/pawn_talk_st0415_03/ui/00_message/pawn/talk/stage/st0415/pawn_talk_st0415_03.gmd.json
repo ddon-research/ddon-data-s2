@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "水中神殿ですよ、マスター！\r\n湖の底に回廊を作るとは驚きです！",
+      "いたる所に水が流れていますね！\r\n見るも入るも、涼しげで良いではありませんか！",
+      "この離殿は、かつて栄えた大陸の北部と\r\n中部を結ぶ連絡路でもあったようです",
+      "周りを探せばアイテムや使えるものが\r\n落ちてるかもしれませんよ！",
+      "どこから何が来ようが\r\nねじ伏せるのみっ！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [553.2001, 417.09897, 248.5729, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-318.8978, -46.010754, -132.36128, 0.0],
+       "low": 616,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [553.2001, 381.60184, 244.38219, 0.0],
+       "vertex_base": 2464,
+       "quant_offset": [-318.8978, -15.661458, -132.36128, 0.0],
+       "low": 55,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [553.2001, 417.09897, 248.5729, 0.0],
+       "vertex_base": 2684,
+       "quant_offset": [-318.8978, -46.010754, -132.36128, 0.0],
+       "low": 145,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [395.9834, 388.17813, 149.22003, 0.0],
+       "vertex_base": 3264,
+       "quant_offset": [-207.74844, -17.089912, -82.9818, 0.0],
+       "low": 21,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 837,
+       "item_shape": "object origin,weight",
+       "sha256": "62108a44d91cbbd6a7b02c73643416195613d27de3c4848a191a75a05ddda0aa"
+      }
+     }
+    }
+   }
+  }
+ }
+}

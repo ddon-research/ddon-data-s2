@@ -1,0 +1,85 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a5c14664914697230e50a9b00b74fe09b77ea9bfc92576a43eadaabbcc358249"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4191988723,
+       "hash_b": 995683592,
+       "name": "CYCLE_QUEST_INFO_42",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1486559907,
+       "hash_b": 3579877373,
+       "name": "CYCLE_QUEST_INFO_42ex1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3078058532,
+       "hash_b": 88572399,
+       "name": "CYCLE_QUEST_INFO_42ex2",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3955007523,
+       "hash_b": 1739713905,
+       "name": "CYCLE_QUEST_INFO_43",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 121297745,
+       "hash_b": 3077618387,
+       "name": "CYCLE_QUEST_INFO_43ex1",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3906384854,
+       "hash_b": 1733799105,
+       "name": "CYCLE_QUEST_INFO_43ex2",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Demon of Darkness Awakens",
+      "《ボルド大坑道》に腐死竜の召喚を目論む\r\n魔物の軍勢が集まってきている――\r\nどうやらすでに召喚の儀を終えてしまった後のようだ\r\n脅威はそればかりではなく、腐死竜の召喚をした\r\n魔物たちは更なる軍勢の拡大を狙っているらしい\r\n各召喚士群を全滅させ、最奥に潜む腐死竜へ挑め",
+      "白竜神殿・騎士団詰所のデュークと話し\r\nゲルト団長からの通達について確認せよ",
+      "本作戦進行中",
+      "ボルド大坑道にて召喚士の名を持つワイトの軍勢が\r\n魔物を呼び寄せている\r\n魔壁を打ち破り、封印された最奥の地へ急げ",
+      "ボルド大坑道にて召喚士の名を持つワイトの軍勢が\r\n魔物を呼び寄せている\r\n白衛騎士団が部隊を投じて調査にあたっていたが\r\n早期の対処が必須とゲルト団長が判断\r\n覚者への協力要請が伝えられた\r\n召喚士群を至急全滅させ、封印せし魔壁内部へ急げ",
+      "戦果分析中",
+      "カースドラゴンの完全復活は防がれた\r\n各々の戦果については追って報告があるので\r\nそれまでは待機とする",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

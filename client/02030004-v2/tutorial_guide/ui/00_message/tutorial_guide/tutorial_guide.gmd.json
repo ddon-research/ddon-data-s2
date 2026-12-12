@@ -1,0 +1,1594 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "da96eb57ebd627636d5dfa526b938657801724c36534325d3b565eb28c1d8559"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1802852515,
+       "hash_b": 1448947405,
+       "name": "TUTORIAL_8",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2803503335,
+       "hash_b": 2079837736,
+       "name": "TUTORIAL_24",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1234015149,
+       "hash_b": 3817174111,
+       "name": "TUTORIAL_27",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1191472564,
+       "hash_b": 8370970,
+       "name": "TUTORIAL_29",
+       "link": 154
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2338225084,
+       "hash_b": 1304005395,
+       "name": "TUTORIAL_31",
+       "link": 65
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1707735286,
+       "hash_b": 3586863460,
+       "name": "TUTORIAL_32",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2305524751,
+       "hash_b": 2719655753,
+       "name": "TUTORIAL_33",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2402649306,
+       "hash_b": 1234097638,
+       "name": "TUTORIAL_35",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1638008720,
+       "hash_b": 3522981777,
+       "name": "TUTORIAL_36",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1865152905,
+       "hash_b": 839295188,
+       "name": "TUTORIAL_38",
+       "link": 157
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2206827888,
+       "hash_b": 1171732217,
+       "name": "TUTORIAL_39",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1439602650,
+       "hash_b": 960674518,
+       "name": "TUTORIAL_40",
+       "link": 61
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1476094057,
+       "hash_b": 3605108364,
+       "name": "TUTORIAL_42",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3143177360,
+       "hash_b": 2704277665,
+       "name": "TUTORIAL_43",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1401984783,
+       "hash_b": 3537291385,
+       "name": "TUTORIAL_46",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2981828079,
+       "hash_b": 1191022865,
+       "name": "TUTORIAL_49",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2144664660,
+       "hash_b": 3835202882,
+       "name": "TUTORIAL_53",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2039151745,
+       "hash_b": 252510189,
+       "name": "TUTORIAL_55",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2535292875,
+       "hash_b": 2541634970,
+       "name": "TUTORIAL_56",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2076115762,
+       "hash_b": 3769619383,
+       "name": "TUTORIAL_57",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 33177798,
+       "hash_b": 1502073791,
+       "name": "TUTORIAL_66",
+       "link": 49
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3981982783,
+       "hash_b": 777405842,
+       "name": "TUTORIAL_67",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 259243743,
+       "hash_b": 3128761594,
+       "name": "TUTORIAL_68",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3822174758,
+       "hash_b": 3450637015,
+       "name": "TUTORIAL_69",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3274287319,
+       "hash_b": 4156239091,
+       "name": "TUTORIAL_70",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 797692974,
+       "hash_b": 2154478302,
+       "name": "TUTORIAL_71",
+       "link": 45
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3239860068,
+       "hash_b": 404226217,
+       "name": "TUTORIAL_72",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 767437725,
+       "hash_b": 1875482244,
+       "name": "TUTORIAL_73",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3343013809,
+       "hash_b": 4086067718,
+       "name": "TUTORIAL_74",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 736111432,
+       "hash_b": 2220745771,
+       "name": "TUTORIAL_75",
+       "link": 46
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 3312953346,
+       "hash_b": 472866396,
+       "name": "TUTORIAL_76",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 701879547,
+       "hash_b": 1811859569,
+       "name": "TUTORIAL_77",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3422443035,
+       "hash_b": 4292186393,
+       "name": "TUTORIAL_78",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 660351714,
+       "hash_b": 2281965364,
+       "name": "TUTORIAL_79",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1673617709,
+       "hash_b": 3024547520,
+       "name": "TUTORIAL_80",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2405637588,
+       "hash_b": 3281484013,
+       "name": "TUTORIAL_81",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1704944120,
+       "hash_b": 1607638127,
+       "name": "TUTORIAL_86",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2302483713,
+       "hash_b": 671287874,
+       "name": "TUTORIAL_87",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1796644833,
+       "hash_b": 3156759338,
+       "name": "TUTORIAL_88",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1273951504,
+       "hash_b": 2252338446,
+       "name": "TUTORIAL_91",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2776200794,
+       "hash_b": 508383097,
+       "name": "TUTORIAL_92",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1239091875,
+       "hash_b": 1771886932,
+       "name": "TUTORIAL_93",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1303442885,
+       "hash_b": 1839957921,
+       "name": "TUTORIAL_97",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 2902572437,
+       "hash_b": 3452243040,
+       "name": "TUTORIAL_100",
+       "link": 26
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 592669170,
+       "hash_b": 3555851866,
+       "name": "TUTORIAL_102",
+       "link": 24
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2311225569,
+       "hash_b": 3706423111,
+       "name": "TUTORIAL_103",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1310076526,
+       "hash_b": 3766641459,
+       "name": "TUTORIAL_107",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1397231577,
+       "hash_b": 3121397141,
+       "name": "TUTORIAL_109",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 689270178,
+       "hash_b": 2932636352,
+       "name": "TUTORIAL_110",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 4005675821,
+       "hash_b": 2460327604,
+       "name": "TUTORIAL_114",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1146104382,
+       "hash_b": 2646599593,
+       "name": "TUTORIAL_115",
+       "link": 21
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2110600957,
+       "hash_b": 3592401448,
+       "name": "TUTORIAL_118",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 3613188078,
+       "hash_b": 3641035573,
+       "name": "TUTORIAL_119",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 3569939113,
+       "hash_b": 80582717,
+       "name": "TUTORIAL_121",
+       "link": 16
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 4027305949,
+       "hash_b": 367203098,
+       "name": "TUTORIAL_122",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1520051918,
+       "hash_b": 452553223,
+       "name": "TUTORIAL_123",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 3113071925,
+       "hash_b": 935200084,
+       "name": "TUTORIAL_124",
+       "link": 18
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 320625702,
+       "hash_b": 950303817,
+       "name": "TUTORIAL_125",
+       "link": 19
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 937386322,
+       "hash_b": 696973166,
+       "name": "TUTORIAL_126",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 713113829,
+       "hash_b": 1929652680,
+       "name": "TUTORIAL_128",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 1356604062,
+       "hash_b": 1740959389,
+       "name": "TUTORIAL_131",
+       "link": 13
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1948196842,
+       "hash_b": 1995072954,
+       "name": "TUTORIAL_132",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2533919761,
+       "hash_b": 1538067177,
+       "name": "TUTORIAL_135",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3016470885,
+       "hash_b": 1250132430,
+       "name": "TUTORIAL_136",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 67402177,
+       "hash_b": 521610869,
+       "name": "TUTORIAL_139",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 4093823742,
+       "hash_b": 2344573830,
+       "name": "TUTORIAL_143",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 387275013,
+       "hash_b": 2801284309,
+       "name": "TUTORIAL_144",
+       "link": 8
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3666342874,
+       "hash_b": 3886830651,
+       "name": "TUTORIAL_152",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 1880496841,
+       "hash_b": 3904253222,
+       "name": "TUTORIAL_153",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 2466351410,
+       "hash_b": 3320922741,
+       "name": "TUTORIAL_154",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 965763105,
+       "hash_b": 3404413800,
+       "name": "TUTORIAL_155",
+       "link": 2
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 492002645,
+       "hash_b": 3687166031,
+       "name": "TUTORIAL_156",
+       "link": 1
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 883938,
+       "hash_b": 2169204457,
+       "name": "TUTORIAL_158",
+       "link": 152
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 2862388721,
+       "hash_b": 2387679220,
+       "name": "TUTORIAL_159",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 2835921078,
+       "hash_b": 1402553596,
+       "name": "TUTORIAL_161",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 660237521,
+       "hash_b": 1303230150,
+       "name": "TUTORIAL_163",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 3293445930,
+       "hash_b": 1626003861,
+       "name": "TUTORIAL_164",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 1859917369,
+       "hash_b": 1878040712,
+       "name": "TUTORIAL_165",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 1243556685,
+       "hash_b": 2128489391,
+       "name": "TUTORIAL_166",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 3767452254,
+       "hash_b": 1908691634,
+       "name": "TUTORIAL_167",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 1463880442,
+       "hash_b": 609285385,
+       "name": "TUTORIAL_168",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 4258325481,
+       "hash_b": 726305812,
+       "name": "TUTORIAL_169",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 2274197906,
+       "hash_b": 1066027841,
+       "name": "TUTORIAL_170",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 165631477,
+       "hash_b": 566147451,
+       "name": "TUTORIAL_172",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 1079586589,
+       "hash_b": 65253173,
+       "name": "TUTORIAL_174",
+       "link": 165
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 3939026446,
+       "hash_b": 217699880,
+       "name": "TUTORIAL_175",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 3456891770,
+       "hash_b": 500653327,
+       "name": "TUTORIAL_176",
+       "link": 0
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 1687818857,
+       "hash_b": 315434002,
+       "name": "TUTORIAL_177",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 3545619149,
+       "hash_b": 1197048745,
+       "name": "TUTORIAL_178",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 2042901470,
+       "hash_b": 1212414644,
+       "name": "TUTORIAL_179",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 1451305387,
+       "hash_b": 1668068834,
+       "name": "TUTORIAL_180",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 4228956344,
+       "hash_b": 1819725055,
+       "name": "TUTORIAL_181",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 3637771724,
+       "hash_b": 2102937560,
+       "name": "TUTORIAL_182",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 3218128384,
+       "hash_b": 857103915,
+       "name": "TUTORIAL_195",
+       "link": 133
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 3940692714,
+       "hash_b": 364461419,
+       "name": "TUTORIAL_208",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 1081334777,
+       "hash_b": 446907510,
+       "name": "TUTORIAL_209",
+       "link": 0
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 2428457105,
+       "hash_b": 24771134,
+       "name": "TUTORIAL_211",
+       "link": 40
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 3028053477,
+       "hash_b": 274166041,
+       "name": "TUTORIAL_212",
+       "link": 39
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 4261025549,
+       "hash_b": 839542615,
+       "name": "TUTORIAL_214",
+       "link": 42
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 1940439914,
+       "hash_b": 742298989,
+       "name": "TUTORIAL_216",
+       "link": 0
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 1861673693,
+       "hash_b": 1991265227,
+       "name": "TUTORIAL_218",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 3295087566,
+       "hash_b": 2041197270,
+       "name": "TUTORIAL_219",
+       "link": 0
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 1835192218,
+       "hash_b": 2876774595,
+       "name": "TUTORIAL_220",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 3354601097,
+       "hash_b": 2757911006,
+       "name": "TUTORIAL_221",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 3811580925,
+       "hash_b": 3041716985,
+       "name": "TUTORIAL_222",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 2864079125,
+       "hash_b": 2534538423,
+       "name": "TUTORIAL_224",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 618968434,
+       "hash_b": 2300907149,
+       "name": "TUTORIAL_226",
+       "link": -1
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 2390056033,
+       "hash_b": 2252306320,
+       "name": "TUTORIAL_227",
+       "link": 0
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 2469101014,
+       "hash_b": 3702630710,
+       "name": "TUTORIAL_229",
+       "link": 0
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 3916832685,
+       "hash_b": 3362877027,
+       "name": "TUTORIAL_230",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 1139275454,
+       "hash_b": 3345684350,
+       "name": "TUTORIAL_231",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 1730464714,
+       "hash_b": 3594886233,
+       "name": "TUTORIAL_232",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 3451200217,
+       "hash_b": 3646940484,
+       "name": "TUTORIAL_233",
+       "link": 0
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 782414114,
+       "hash_b": 4095248919,
+       "name": "TUTORIAL_234",
+       "link": 0
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 2217957425,
+       "hash_b": 4211274506,
+       "name": "TUTORIAL_235",
+       "link": 0
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 2700109125,
+       "hash_b": 3928782893,
+       "name": "TUTORIAL_236",
+       "link": 0
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 174165078,
+       "hash_b": 3845521712,
+       "name": "TUTORIAL_237",
+       "link": 0
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 3182314738,
+       "hash_b": 2963449483,
+       "name": "TUTORIAL_238",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 390049249,
+       "hash_b": 3216564118,
+       "name": "TUTORIAL_239",
+       "link": 0
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 3287950250,
+       "hash_b": 977152322,
+       "name": "TUTORIAL_240",
+       "link": 0
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 1768671929,
+       "hash_b": 891572319,
+       "name": "TUTORIAL_241",
+       "link": 0
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 1302919117,
+       "hash_b": 604691320,
+       "name": "TUTORIAL_242",
+       "link": 0
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 3879280350,
+       "hash_b": 722510437,
+       "name": "TUTORIAL_243",
+       "link": 0
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 2931778614,
+       "hash_b": 156087339,
+       "name": "TUTORIAL_245",
+       "link": 0
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 552448081,
+       "hash_b": 393823761,
+       "name": "TUTORIAL_247",
+       "link": 0
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 1035178470,
+       "hash_b": 1308072119,
+       "name": "TUTORIAL_249",
+       "link": 0
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 1206842269,
+       "hash_b": 1496801250,
+       "name": "TUTORIAL_250",
+       "link": 0
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 3384551418,
+       "hash_b": 1191423448,
+       "name": "TUTORIAL_252",
+       "link": 0
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 1663946473,
+       "hash_b": 1209652421,
+       "name": "TUTORIAL_253",
+       "link": 0
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 715895809,
+       "hash_b": 1782891147,
+       "name": "TUTORIAL_255",
+       "link": 0
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 2767806566,
+       "hash_b": 1953509553,
+       "name": "TUTORIAL_257",
+       "link": 0
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 322349250,
+       "hash_b": 568629002,
+       "name": "TUTORIAL_258",
+       "link": 0
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 3123932310,
+       "hash_b": 4080450847,
+       "name": "TUTORIAL_261",
+       "link": 0
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 3614845706,
+       "hash_b": 3225755766,
+       "name": "TUTORIAL_264",
+       "link": 0
+      },
+      {
+       "index": 134,
+       "same_hash_different_name": false,
+       "hash_a": 1495596909,
+       "hash_b": 3732001356,
+       "name": "TUTORIAL_266",
+       "link": 0
+      },
+      {
+       "index": 135,
+       "same_hash_different_name": false,
+       "hash_a": 4088731262,
+       "hash_b": 3513494353,
+       "name": "TUTORIAL_267",
+       "link": 0
+      },
+      {
+       "index": 136,
+       "same_hash_different_name": false,
+       "hash_a": 1148903130,
+       "hash_b": 2231307498,
+       "name": "TUTORIAL_268",
+       "link": 0
+      },
+      {
+       "index": 137,
+       "same_hash_different_name": false,
+       "hash_a": 4008392649,
+       "hash_b": 2347070967,
+       "name": "TUTORIAL_269",
+       "link": 0
+      },
+      {
+       "index": 138,
+       "same_hash_different_name": false,
+       "hash_a": 1042791585,
+       "hash_b": 2420100031,
+       "name": "TUTORIAL_271",
+       "link": 90
+      },
+      {
+       "index": 139,
+       "same_hash_different_name": false,
+       "hash_a": 4193456686,
+       "hash_b": 2891329483,
+       "name": "TUTORIAL_275",
+       "link": 0
+      },
+      {
+       "index": 140,
+       "same_hash_different_name": false,
+       "hash_a": 3228438253,
+       "hash_b": 3891690058,
+       "name": "TUTORIAL_278",
+       "link": 0
+      },
+      {
+       "index": 141,
+       "same_hash_different_name": false,
+       "hash_a": 1795155966,
+       "hash_b": 3907781463,
+       "name": "TUTORIAL_279",
+       "link": 0
+      },
+      {
+       "index": 142,
+       "same_hash_different_name": false,
+       "hash_a": 205293411,
+       "hash_b": 3785251407,
+       "name": "TUTORIAL_286",
+       "link": 87
+      },
+      {
+       "index": 143,
+       "same_hash_different_name": false,
+       "hash_a": 291677908,
+       "hash_b": 3138421993,
+       "name": "TUTORIAL_288",
+       "link": 89
+      },
+      {
+       "index": 144,
+       "same_hash_different_name": false,
+       "hash_a": 3849130184,
+       "hash_b": 2984554886,
+       "name": "TUTORIAL_293",
+       "link": 0
+      },
+      {
+       "index": 145,
+       "same_hash_different_name": false,
+       "hash_a": 108692275,
+       "hash_b": 2627985109,
+       "name": "TUTORIAL_294",
+       "link": 77
+      },
+      {
+       "index": 146,
+       "same_hash_different_name": false,
+       "hash_a": 2901109280,
+       "hash_b": 2478417864,
+       "name": "TUTORIAL_295",
+       "link": 76
+      },
+      {
+       "index": 147,
+       "same_hash_different_name": false,
+       "hash_a": 582598215,
+       "hash_b": 2374850034,
+       "name": "TUTORIAL_297",
+       "link": 78
+      },
+      {
+       "index": 148,
+       "same_hash_different_name": false,
+       "hash_a": 1072144368,
+       "hash_b": 3607333716,
+       "name": "TUTORIAL_299",
+       "link": 80
+      },
+      {
+       "index": 149,
+       "same_hash_different_name": false,
+       "hash_a": 2895262073,
+       "hash_b": 3032819200,
+       "name": "TUTORIAL_301",
+       "link": 0
+      },
+      {
+       "index": 150,
+       "same_hash_different_name": false,
+       "hash_a": 2287012877,
+       "hash_b": 2783685927,
+       "name": "TUTORIAL_302",
+       "link": 0
+      },
+      {
+       "index": 151,
+       "same_hash_different_name": false,
+       "hash_a": 583066910,
+       "hash_b": 2867975226,
+       "name": "TUTORIAL_303",
+       "link": 0
+      },
+      {
+       "index": 152,
+       "same_hash_different_name": false,
+       "hash_a": 3252123365,
+       "hash_b": 2276899689,
+       "name": "TUTORIAL_304",
+       "link": 0
+      },
+      {
+       "index": 153,
+       "same_hash_different_name": false,
+       "hash_a": 1334157954,
+       "hash_b": 2575452499,
+       "name": "TUTORIAL_306",
+       "link": 0
+      },
+      {
+       "index": 154,
+       "same_hash_different_name": false,
+       "hash_a": 3843312529,
+       "hash_b": 2526556238,
+       "name": "TUTORIAL_307",
+       "link": 0
+      },
+      {
+       "index": 155,
+       "same_hash_different_name": false,
+       "hash_a": 1170450130,
+       "hash_b": 3837775305,
+       "name": "TUTORIAL_314",
+       "link": 0
+      },
+      {
+       "index": 156,
+       "same_hash_different_name": false,
+       "hash_a": 4015148993,
+       "hash_b": 3953505492,
+       "name": "TUTORIAL_315",
+       "link": 0
+      },
+      {
+       "index": 157,
+       "same_hash_different_name": false,
+       "hash_a": 3415306933,
+       "hash_b": 4203429875,
+       "name": "TUTORIAL_316",
+       "link": 0
+      },
+      {
+       "index": 158,
+       "same_hash_different_name": false,
+       "hash_a": 1627429798,
+       "hash_b": 4119938798,
+       "name": "TUTORIAL_317",
+       "link": 10
+      },
+      {
+       "index": 159,
+       "same_hash_different_name": false,
+       "hash_a": 3579543109,
+       "hash_b": 2110632541,
+       "name": "TUTORIAL_320",
+       "link": 0
+      },
+      {
+       "index": 160,
+       "same_hash_different_name": false,
+       "hash_a": 2143983446,
+       "hash_b": 1926744896,
+       "name": "TUTORIAL_321",
+       "link": 0
+      },
+      {
+       "index": 161,
+       "same_hash_different_name": false,
+       "hash_a": 1527360034,
+       "hash_b": 1677279335,
+       "name": "TUTORIAL_322",
+       "link": 0
+      },
+      {
+       "index": 162,
+       "same_hash_different_name": false,
+       "hash_a": 4053287729,
+       "hash_b": 1826830714,
+       "name": "TUTORIAL_323",
+       "link": 0
+      },
+      {
+       "index": 163,
+       "same_hash_different_name": false,
+       "hash_a": 2631730349,
+       "hash_b": 1603314707,
+       "name": "TUTORIAL_326",
+       "link": 0
+      },
+      {
+       "index": 164,
+       "same_hash_different_name": false,
+       "hash_a": 911011262,
+       "hash_b": 1351277838,
+       "name": "TUTORIAL_327",
+       "link": 0
+      },
+      {
+       "index": 165,
+       "same_hash_different_name": false,
+       "hash_a": 2172855578,
+       "hash_b": 85883573,
+       "name": "TUTORIAL_328",
+       "link": 0
+      },
+      {
+       "index": 166,
+       "same_hash_different_name": false,
+       "hash_a": 722652169,
+       "hash_b": 168035240,
+       "name": "TUTORIAL_329",
+       "link": 85
+      },
+      {
+       "index": 167,
+       "same_hash_different_name": false,
+       "hash_a": 1364176498,
+       "hash_b": 516211965,
+       "name": "TUTORIAL_330",
+       "link": 0
+      },
+      {
+       "index": 168,
+       "same_hash_different_name": false,
+       "hash_a": 3743250965,
+       "hash_b": 15742663,
+       "name": "TUTORIAL_332",
+       "link": 0
+      },
+      {
+       "index": 169,
+       "same_hash_different_name": false,
+       "hash_a": 1972146950,
+       "hash_b": 267014106,
+       "name": "TUTORIAL_333",
+       "link": 0
+      },
+      {
+       "index": 170,
+       "same_hash_different_name": false,
+       "hash_a": 2526740733,
+       "hash_b": 581771401,
+       "name": "TUTORIAL_334",
+       "link": 148
+      },
+      {
+       "index": 171,
+       "same_hash_different_name": false,
+       "hash_a": 1007348206,
+       "hash_b": 766990740,
+       "name": "TUTORIAL_335",
+       "link": 81
+      },
+      {
+       "index": 172,
+       "same_hash_different_name": false,
+       "hash_a": 415880346,
+       "hash_b": 1016713907,
+       "name": "TUTORIAL_336",
+       "link": 0
+      },
+      {
+       "index": 173,
+       "same_hash_different_name": false,
+       "hash_a": 2992127369,
+       "hash_b": 864267182,
+       "name": "TUTORIAL_337",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Main Quests",
+      "Using the Area Map",
+      "Basic Abilities",
+      "Shortcut Bar",
+      "Hazardous Locations",
+      "Board Quest",
+      "Enemies to be Fought",
+      "The White Dragon Temple",
+      "Priority Quests",
+      "NPCs",
+      "Using the Minimap",
+      "Lestania News",
+      "World Quests",
+      "Quest Recommended Level",
+      "Chat Log",
+      "Basic Growth",
+      "Climbing",
+      "Obtaining Items",
+      "Using Items",
+      "Tactical Role of the Elemental Archer",
+      "Tactical Role of the Fighter",
+      "Tactical Role of the Priest",
+      "Tactical Role of the Hunter",
+      "Tactical Role of the Shield Sage",
+      "Tactical Role of the Seeker",
+      "Tactical Role of the Warrior",
+      "Tactical Role of the Sorcerer",
+      "Basic Tactics: Fighter",
+      "Basic Tactics: Priest",
+      "Basic Tactics: Hunter",
+      "Basic Tactics: Shield Sage",
+      "Basic Tactics: Seeker",
+      "Basic Tactics: Warrior",
+      "Basic Tactics: Sorcerer",
+      "Basic Tactics: Elemental Archer",
+      "Beauty Shop",
+      "Trading Goods",
+      "装備品",
+      "Storage Box",
+      "Dragon's Keystone and Rift Teleport",
+      "Inn",
+      "Bazaar",
+      "Party Creation",
+      "Important Points of Party Play",
+      "Acquiring Combat Manuevers",
+      "Grand Missions",
+      "Extreme Missions",
+      "Arisen's Further Growth and Dragon Force Augmentation",
+      "Job Roles (Role in Combat)",
+      "Auto-Run",
+      "Retrying Quests",
+      "Job Masters",
+      "拠点の利用",
+      "世界の探索",
+      "Blood Orb Exchange",
+      "Area Masters",
+      "Basic Growth of a Pawn",
+      "Pawns",
+      "Hiring and Organizing Pawns",
+      "Resurrecting Pawns",
+      "Craft Room",
+      "Crafting Basic Items",
+      "Customizing Equipment",
+      "Achievements",
+      "Clans",
+      "Item Limits",
+      "Quest Limits",
+      "Suspend/Resume Game",
+      "The Arisen",
+      "Raid Boss Combat",
+      "Battle for Gritten Fort",
+      "The Crucible of Demons",
+      "Casting Light into Darkness",
+      "Custom Skills",
+      "Job Training Log",
+      "Portcrystals",
+      "Means of Recovery",
+      "Situation in Lestania",
+      "Stamp Bonus",
+      "Strengthening Equipment with Crests",
+      "Treasure Lot",
+      "Basic Tactics: Alchemist",
+      "Tactical Role of the Alchemist",
+      "Advanced Tactics: Fighter",
+      "How to Continue Quests",
+      "戦徒の契り",
+      "着飾り装備",
+      "Advanced Tactics: Hunter",
+      "Advanced Tactics: Priest",
+      "Advanced Tactics：Shield Sage",
+      "Clinging",
+      "Leaving to the Field",
+      "Recovering Revivals",
+      "Return to Temple",
+      "Fighting Large Enemies",
+      "Using the Progress Marker",
+      "Advanced Tactics: Seeker",
+      "Advanced Tactics: Sorcerer",
+      "Advanced Tactics: Elemental Archer",
+      "Advanced Tactics: Warrior",
+      "Advanced Tactics: Alchemist",
+      "Ancient Warrior",
+      "The Lost Order",
+      "The Dazzling Gold",
+      "Pawn Reaction Settings",
+      "Pawn Commands",
+      "Rift Teleport with Party",
+      "Withdrawing",
+      "ロストポーンの救出",
+      "便利なフリーマーカー",
+      "Purchasing World Quest Information",
+      "Reap Rewards for the World Quest",
+      "魔物警戒スポットの強敵",
+      "Blood Orb Enemies",
+      "Coordinated Actions",
+      "エリアマスターの支援品",
+      "Challenge Ranking",
+      "Area Rank and Leveling Up",
+      "Tutorial Guide",
+      "Crafting Level Test",
+      "Area Quests",
+      "未知なるジョブへの挑戦",
+      "Party Rewards",
+      "Allocating Craft Points",
+      "Dealing With Weakness",
+      "Responding to Party Invites",
+      "メインクエストのボス戦時の注意点",
+      "レスタニア序節　到達",
+      "レスタニア第二節　到達",
+      "鑑定交換",
+      "レスタニア第三節　到達",
+      "覚者の自室",
+      "鑑定ジュエリー",
+      "覚者のさらなる成長・戦技の継承",
+      "侵食魔について：小型敵",
+      "汚染植物について",
+      "スピリットランサーの戦法：基本",
+      "スピリットランサーの戦法：追記",
+      "スピリットランサーの戦術的役割",
+      "侵食魔について：大型敵 ",
+      "Bloodbane Isle's Feast of Madness",
+      "The Demon of Darkness Awakens",
+      "Phantasmic Great Dragon",
+      "歪みの執行人",
+      "侵食の大災 序説　到達",
+      "侵食の大災 第二節　到達",
+      "新エリア解放",
+      "Average Item Rank (IR)",
+      "ポーン遠征隊",
+      "辺境の礎",
+      "Custom Skill Palette Switching",
+      "Furniture",
+      "エリアランクキャップ解放",
+      "大型敵との戦い：ブレイクアイコン",
+      "大型敵との戦い：特殊状態",
+      "Ancient Temple's Death Struggle",
+      "呼び覚まされし竜",
+      "Play Points",
+      "クランレベルとクラン拠点",
+      "ある探検家の軌跡",
+      "ポーンからのお願い",
+      "大地の怒り",
+      "降臨せし闇",
+      "侵食の大災 第三節　到達",
+      "侵食の大災 第四節　到達",
+      "狂侵魔の触芽",
+      "鍛練の小部屋",
+      "クランダンジョン",
+      "Play Point Shop",
+      "エリア目視調査",
+      "アルケミストの戦法：追記２",
+      "闇の再動",
+      "オンラインショップ",
+      "メールの確認"
+     ]
+    }
+   }
+  }
+ }
+}

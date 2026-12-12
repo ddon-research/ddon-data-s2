@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0398e79c344710b7d9772ab5ff2affa1a1e06ff5baf5815ed50d3bd51cc36180"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2572242275,
+       "hash_b": 2627954793,
+       "name": "q60214000_00_130",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2572242275,
+       "hash_b": 2627954793,
+       "name": "q60214000_00_130",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1468116862,
+       "hash_b": 3429203253,
+       "name": "q60214000_00_1943",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 684404921,
+       "hash_b": 2959511369,
+       "name": "q60214000_00_1944",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3486787849,
+       "hash_b": 2611932298,
+       "name": "q60214000_00_1942",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1738700173,
+       "hash_b": 4201483508,
+       "name": "q60214000_00_2408",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Elan Water Grove Trial: 闇より響く遠吠え",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm details from <NPC 556> in <SPOT 876>",
+      "問題となる場所を調査する",
+      "諸悪の根源となる魔物を討伐する",
+      "Report to <NPC 556> in <SPOT 876>"
+     ]
+    }
+   }
+  }
+ }
+}

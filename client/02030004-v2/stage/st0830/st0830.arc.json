@@ -1,0 +1,286 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0830\\etc\\st0830",
+   "type_id": 1730093530,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\hoshi2_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\w_st_no_sky",
+   "type_id": 346535369,
+   "quality": 2
+  },
+  {
+   "path": "effect\\wep\\w_pd003_f",
+   "type_id": 1636196989,
+   "quality": 2
+  },
+  {
+   "path": "effect\\zon\\pd\\c_pd003_00",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\occ_pd003",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_debris1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_debris2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_ghost1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_ghost2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_river_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_water_slide_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_poison_river_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\asset\\bubble\\wave\\bg_bubble_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\asset\\lake\\wave\\bg_lake_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_water_fall1_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_water_fall2_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_water_fall3_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_water_fall4_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_water_fall5_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\asset\\sewer\\wave\\bg_asset_sewer1_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\asset\\sewer\\wave\\bg_asset_sewer2_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_wind",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_cave_wind_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_water_drop_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_water_drop_r_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_base_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\wave\\bg_pd003_base_r_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\bg_pd003",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\asset\\bubble\\bg_bubble",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\bg_pd003",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\seq\\pd003_ghost",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\seq\\pd003_debris",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\seg_pd003",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\rv\\snd_reverb_list",
+   "type_id": 590226060,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd003\\tri_pd003",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_field00\\02bgm_pd_003_02",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_battle\\bgm_battle",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\etc\\st0830\\st0830",
+   "type_id": 574865884,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\mod_tex\\mod_tex_00_CM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\sdl\\li\\s_li_cm",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "effect\\sdl\\la\\s_la_cm",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0830\\etc\\st0830",
+   "type_id": 772923662,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd003\\etc\\pd003_21_p",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd003\\etc\\pd003_09_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd003\\etc\\pd003_21_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd003\\etc\\pd003_ver2",
+   "type_id": 1750923967,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0830\\etc\\st0830",
+   "type_id": 1509381429,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd003\\sdl\\pd003_f01",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd003\\etc\\pd003_25_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0830\\etc\\st0830_p",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0830\\etc\\st0830_e",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0830\\etc\\st0830_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd003\\etc\\pd003_25_p",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd003\\etc\\pd003_04_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0830\\etc\\st0830_t",
+   "type_id": 708256813,
+   "quality": 2
+  }
+ ]
+}

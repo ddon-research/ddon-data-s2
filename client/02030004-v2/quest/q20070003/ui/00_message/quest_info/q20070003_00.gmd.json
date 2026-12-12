@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "937c0dc32d0632d908c38b8e478837eade25fb6fd7c468f71279c52800c52b8b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1142091183,
+       "hash_b": 2215423735,
+       "name": "q20070003_00_167",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1142091183,
+       "hash_b": 2215423735,
+       "name": "q20070003_00_167",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1142091183,
+       "hash_b": 2215423735,
+       "name": "q20070003_00_167",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1142091183,
+       "hash_b": 2215423735,
+       "name": "q20070003_00_167",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 585154997,
+       "hash_b": 3812161377,
+       "name": "q20070003_00_1027",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4088792357,
+       "hash_b": 3920686825,
+       "name": "q20070003_00_1096",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1810072402,
+       "hash_b": 3195764566,
+       "name": "q20070003_00_1097",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 120937152,
+       "hash_b": 1122695412,
+       "name": "q20070003_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "To Steal from Orcs",
+      "モルテンの願いを聞き入れ\r\n望む物品を集める",
+      "<NAME AREA>からの噂では\r\n腕に覚えのある者を、求める人物がいるそうだ",
+      "素材コレクターのモルテンが\r\nオーク相手に、大仕事を計画しているらしい\r\nあの男、いつも計画は大胆だが\r\n肝心の危険な役回りは他人に振るくせがあるうえ\r\n少々ケチくさいってのが玉に傷だ\r\nまぁ、興味あるのなら付き合ってみるのもいいだろう",
+      "Search for supplies within Gardnox Fortress (3 left)",
+      "Search for supplies within Gardnox Fortress (2 left)",
+      "Search for supplies within Gardnox Fortress (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

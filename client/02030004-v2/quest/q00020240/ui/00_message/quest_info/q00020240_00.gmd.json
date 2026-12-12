@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "50ad1e23135c8ca97ed029f9b509d41a0e22a41f41f7675688c8d49d6246d7e9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1456227922,
+       "hash_b": 3677430103,
+       "name": "q00020240_00_56",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1456227922,
+       "hash_b": 3677430103,
+       "name": "q00020240_00_56",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1611986024,
+       "hash_b": 1840395292,
+       "name": "q00020240_00_2167",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 114576785,
+       "hash_b": 3263054171,
+       "name": "q00020240_00_2168",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2659306470,
+       "hash_b": 2511720676,
+       "name": "q00020240_00_2169",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4165038623,
+       "hash_b": 981050787,
+       "name": "q00020240_00_2166",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Reason and Bonds",
+      "精霊竜との決戦のため、樹内上層にある\r\n精霊竜のねぐらを目指す",
+      "始まりの洞へ向かう",
+      "＜精霊竜のねぐら＞を目指す",
+      "精霊竜を倒す",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

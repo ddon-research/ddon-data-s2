@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a055509e7d00ed4ba656e3b2119c925d983594011bab77d183c743cb98750790"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2469488028,
+       "hash_b": 2487723032,
+       "name": "q40200105_00_443",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2469488028,
+       "hash_b": 2487723032,
+       "name": "q40200105_00_443",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ハーブ採取の穴場",
+      "良いハーブが採れる穴場に<LQEM>が現れて退かないんだ\r\nこのままじゃハーブを切らしちまうよ\r\nあの<LQVA>匹をどうにかしとくれ"
+     ]
+    }
+   }
+  }
+ }
+}

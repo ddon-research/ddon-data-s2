@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "10fd0961cc07658eb0d8190e6e5ab82935a5b68a97927cbe62a4cbcea8477bd3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 317387234,
+       "hash_b": 55113070,
+       "name": "TUTORIAL_STEP_103",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1099843151,
+       "hash_b": 3117292333,
+       "name": "TUTORIAL_STEP_240",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《宿屋》</COL>で休息すると、\r\n傷ついた体を癒すことができます\r\n\r\n体力やスタミナは最大値まで回復し\r\n状態異常も解消します\r\n\r\n宿屋はレスタニア各地の拠点で利用できます\r\n旅先で場所を知っておくと安心です",
+      "また、死亡状態になった後、\r\n拠点から再出発した時におこる状態異常\r\n<COL ffdc78>《弱化の治療》</COL>も可能です\r\n\r\nこの治療は初回以降、必要価格が大幅に上がりますが\r\n価格は日ごとにリセットされます"
+     ]
+    }
+   }
+  }
+ }
+}

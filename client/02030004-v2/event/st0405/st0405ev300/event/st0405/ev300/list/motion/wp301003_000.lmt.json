@@ -1,0 +1,1085 @@
+{
+ "class": "rMotionList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "motion_list": {
+    "V67": {
+     "blocks": [
+      {
+       "Motion": {
+        "param": 7,
+        "frame_num": 51,
+        "loop_frame": -1,
+        "base_trans": [213.99887, 107.26847, -928.6204, 0.0],
+        "base_quat": [-0.20696644, -0.013855153, -0.58164644, 0.7865496],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 12
+       }
+      },
+      {
+       "Motion": {
+        "param": 17,
+        "frame_num": 122,
+        "loop_frame": -1,
+        "base_trans": [237.52954, 114.98534, -824.8974, 0.0],
+        "base_quat": [-0.0802261, -0.7117001, -0.59512407, 0.364519],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 22
+       }
+      },
+      {
+       "Motion": {
+        "param": 27,
+        "frame_num": 113,
+        "loop_frame": -1,
+        "base_trans": [286.8467, 118.18858, -648.4161, 0.0],
+        "base_quat": [0.06555915, -0.65922225, -0.5725624, 0.48301175],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 32
+       }
+      },
+      {
+       "Motion": {
+        "param": 37,
+        "frame_num": 74,
+        "loop_frame": -1,
+        "base_trans": [272.23282, 120.85509, -646.6963, 0.0],
+        "base_quat": [-0.12716195, -0.55860066, -0.57077885, 0.58822334],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 42
+       }
+      },
+      {
+       "Motion": {
+        "param": 47,
+        "frame_num": 113,
+        "loop_frame": -1,
+        "base_trans": [268.8623, 120.46586, -648.3433, 0.0],
+        "base_quat": [-0.38852182, -0.3648606, -0.59990305, 0.5966941],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 52
+       }
+      },
+      {
+       "Motion": {
+        "param": 57,
+        "frame_num": 175,
+        "loop_frame": -1,
+        "base_trans": [231.5278, 113.755135, -632.3539, 0.0],
+        "base_quat": [0.1401195, -0.76180315, -0.61085624, 0.16394266],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 62
+       }
+      },
+      {
+       "Motion": {
+        "param": 67,
+        "frame_num": 88,
+        "loop_frame": -1,
+        "base_trans": [117.37571, 101.16965, -1078.4642, 0.0],
+        "base_quat": [0.6615681, -0.7381016, -0.038576603, 0.12667108],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 71
+       }
+      },
+      {
+       "Params": [
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 14,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 10,
+         "value": [-0.20657349, -0.43980974, -0.49268803, 0.72190946],
+         "ex": 8
+        },
+        {
+         "kind": 4,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 11,
+         "value": [123.07587, 111.60624, -1249.0009, 1.0],
+         "ex": 9
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [0.23371565, 0.8461789, 0.20702255, 0.09756446],
+        "bottom": [-0.3032637, -0.4534666, -0.68949676, 0.69752365]
+       }
+      },
+      {
+       "ParamEx": {
+        "range": [90.923004, 12.946838, 320.38043, 0.00001],
+        "bottom": [123.07587, 100.5058, -1249.0009, 0.0]
+       }
+      },
+      {
+       "Keys": "UANo8gcUCQOI+fESmwII/8ASiwqO4voSDxKfuEcRhSFFkxAQzDFWbucQ2krIQ/ER91u7InUSl3QcEsMSxYTvFN4TA50DG5wUNK2UI78US73+MlAUsdVPQGsT+N2YQz8ScN63RQoSQOdLU6kT+N/HV1UWycegU0QZAa+jTvQauZWxR4QacHw6RRIZoWsAWSAZNlPMesoZGzvLn38ZIiOfvbkXPxuK4GMYYBpG+kYZMRls8uwXOSiT1cEWCDh9t9oX91iGhm4YlGoNTpgWmHR9J4wVaIa0DYEUlJc0AXITqa+GB1ET9r7aIBwUM84jRDoVGd65YgYVgPZVf98T7f44jAwSGv/mhjwSI/eqh3YUiO4UifQWM93cjZIZ7cuJlSocVbMYm6weUpsZl/EfTYNnhYwO"
+      },
+      {
+       "Keys": "CAB32wgAAQBbAiTzHgcBAGQFWPcbDQEAlAb4/9ERAQBcCI/1KxUBABAJbOXiFwIARAjRvE4cAQA0CCqkdR4BAGwJS4loIAEAZwqMaKIiAQD1C7xKIiUBAKgOHTXtJwEAVBEVJJUrAQDFFSQUcjABAOYbVgiONQEAHiOUAW47AQATKwgAdUIBAOU0YQpQSgEAsz8hJG1SAQB3THJIHVsBAMVZbHBSZAEATWcdkkttAQANc02xj3YBANt8F8WofwEAcoZ41iyIAQAqkC3eFpABABqYb+ZBlwEAJp5P5GmdAQDHo3XZ6aIBAD2oi8h/pwEA86nVuJWrAQBnq7+sbK4BAI6sMaGGsAEASKsslySyAQCTqJuPobMBAIunv4JatQEAcKaCcyG3AQAopXJi/LgBAFulylBKuwEABabcOo2+AQCeqOwkh8IBAJGu9RQRxwEAKLU0CHjMAQBivZgGOdIBAEPH6AvG2AEANdKZHfHfAQCU3YMzyOcBAEvp2k3Z7wEAvvQLa9/3AQD4/7eF+P8AAA=="
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 13
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 14
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 15
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 16
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 51]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 51]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 51]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 51]
+       ]
+      },
+      {
+       "Params": [
+        {
+         "kind": 14,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 20,
+         "value": [-0.01450224, -0.7267306, -0.4459343, 0.5222978],
+         "ex": 18
+        },
+        {
+         "kind": 4,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 21,
+         "value": [213.64401, 123.70234, -885.43097, 1.0],
+         "ex": 19
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [0.13744362, 0.18719196, 0.27594373, 0.18531418],
+        "bottom": [-0.14815329, -0.7951828, -0.6700881, 0.33698362]
+       }
+      },
+      {
+       "ParamEx": {
+        "range": [32.911255, 10.185768, 68.713806, 0.00001],
+        "bottom": [213.64401, 114.38721, -885.43097, 0.0]
+       }
+      },
+      {
+       "Keys": "v19vz/Af+D+u8J4fMh8t/5Yd5w5//iActA6X+CcbrQ4I7yQa7A6E4NsYege12zYY0wdI0qwWHw8XtccUHCUrj0UTpEJ1cwsT0WikXLETCJD/Q7gUtbj6KY4VRurmC2EW6fp3AbgW4fo4AawW2OpxDMYWuOIKFKkWKdKOId4W37FCPmgXI4rtW9IXbHq7bsUYbIITdwIaKXpkgXQaImoyjVUagVqXl6EZ3Ergm6AY9UJqmakX+EJgkrsWRUMhicIVzENKhAMVRjxlglsUwTzQf9UTPj3beVcTk0WFb6oS+02AY/wRRk61WXMRJ06kV84QvEVZXVYQPz3MZBEQuDSZbDQQQzSdcLoQDTxKbz4R/kPRascRCUzLZ00SKUyvZrsSS0z+ZggTZlRFZz4Tb1TTZmsTY1QnZXQjVVwGYD8TWFwHXxsTalxCXvESj1S8XckSolxAXKgihlzbWI4Se1wbWHUSf1wQWEYShlR7WR4ihVRUXRYidkz5YCkiXkzvYRgiVUzwYPQhbExdYbwhdkzJYq8xjExDZM4hnEzPYtEx3kzPYb1BIEWpZt4hHEXbaPcRDEWWaf0RBUVbaQAiFk3AZSUSEE1OZCMi2kzOYbkh0UxLXiUR3EwKXeoQ60yPW8og9kyzV8ow+1zGT/8g1FwnTOQgu1zvStAQtVz0SukgoGQaSmERhmSzSaYRXGxFSdoRRGwQSfshWWxpRyESXmztR0ASTmx6R2ESKHTKRoESB3RSRoMS9HMSRmoC"
+      },
+      {
+       "Keys": "CAAX6ggAAQDWDvj/gh4BAEUWyvyqOgEAxRm3771QAQC0GALXoWIBAGgZDbjgcQEAzBxsnbh9AQCGIZeL5IQBAOoo/37jiQEADjKdclyMAQBpO6Ndn4wBAMdCl0MLigEA90ctKByGAQDeTcUQ2YEBADRROQDUfwEAfFcIADOAAQBHZJQHBYUBAHp0vRNijAEAh4krJt2WAQBjn3I2raIBAEO1nz9RrgEA0sl0RGq6AQDX2yNKwMYBAF/pL1ju0QEAWfJebBzcAQAN+fp74uQBAFv9cIaO7AEA1v+0iy3zAQD4/8uLjvgBAKr9bYdc/AEAwPqdgeH+AQAg9uh3+P8BAG7wYWqz/wIA9uQ7S938AQDX3zg/LPsBAKbbxDQm+QEAHth+LUb3AQB01d4nkPUBAM/Tqh/n8wEAHtPZFlLyAQDG0lgPKvEBAL3SEgp98AEAatKlB1HwAQAY03kJ1fAEABfXixpQ9QIAwdh9HiH3AwB92C8fdvgIANHQQxaW+gMAQc+JFCL7BAA0zj8SivoFACvPIRJq+AoAHc6uFubyBQBLz1sZGPADAKPPNxt+7wMA2c5mHpnvBAADzPYewe4CAJ/JUB9E7QUAMMHnGo3mAwD1vFMW3+MDANW4ehSE4gIA57ahE27iAgAHt78TzeICANS4gxSr4gMAy7nzELXhAQDHuQ8Pf+EAAA=="
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 23
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 24
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 25
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 26
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 122]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 122]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 122]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 122]
+       ]
+      },
+      {
+       "Params": [
+        {
+         "kind": 15,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 30,
+         "value": [-0.0051799286, -0.6126148, -0.6082187, 0.5047239],
+         "ex": 28
+        },
+        {
+         "kind": 4,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 31,
+         "value": [272.70337, 117.82809, -655.8984, 1.0],
+         "ex": 29
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [0.10331605, 0.075473785, 0.046788335, 0.07926354],
+        "bottom": [-0.014708539, -0.6823278, -0.61935073, 0.42837277]
+       }
+      },
+      {
+       "ParamEx": {
+        "range": [14.788666, 1.5629349, 8.067139, 0.00001],
+        "bottom": [272.05804, 116.62565, -656.279, 0.0]
+       }
+      },
+      {
+       "Keys": "Guk+9hUW7z3xHw71OfoYCfY1+ycG8i30MwrkK9ksDNwq1y0J3ybRNwvUJsxCBNIvzUsJ1i/SMgzYI84pCtofzSYG3SLJPQvbKdFSDtwhyEwN3SLXMQ7gHNdTD+QTzV0G9ATQOQb3CtlHDvgR5koa/BjtPR70JegqI+0v6RYl6DTqJSjSVesjJrdz2hklsHXeIBuze9oaGbd23R8euHPaHSO5btgVKrVm1zY4rFK+FD+qTbM1UJdSnRpXj1OTFGGGToQ4fWdDShuIWkU5KqZDUCYUtTRiHhS/KnMQKcQUiQIbyw6VABjWDJwGHuUJrg0Y9ATEExb8BNgkEfsO4jMe8CPgVyzURO2SFcRP/6gN"
+      },
+      {
+       "Keys": "MwvvxBsMBACLDdmfdQIEAEMLX3VBAAMARwcaXEgFBwCZAnc8QR4HABUAnjp9LQsAFgfWGtsqDABsB8oJiT4NAF8LOwHIRgcASgyNGMdLBAAADvBD2EYCAFQO2FmkSQMAphNWbQRbAwByFxpnVGADAN8ee1o3YwQAtS2KQZdmBAB+QE45pXMDALBRyzn9iAIAQV7YOpGcAwDUdbdbPcECAAKJs2nF1AMAs6jef6LsAgAFwHemsfkCAMDWZMz3/wIAXuxX7vj/AgD4//j/ffkAAA=="
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 33
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 34
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 35
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 36
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 113]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 113]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 113]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 113]
+       ]
+      },
+      {
+       "Params": [
+        {
+         "kind": 15,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 40,
+         "value": [0.010641335, -0.5701387, -0.6691271, 0.4765475],
+         "ex": 38
+        },
+        {
+         "kind": 4,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 41,
+         "value": [286.18774, 116.28426, -653.4372, 1.0],
+         "ex": 39
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [0.22011097, 0.18351349, 0.11225766, 0.19027248],
+        "bottom": [-0.20946963, -0.5701387, -0.6691271, 0.4765475]
+       }
+      },
+      {
+       "ParamEx": {
+        "range": [21.819244, 4.573677, 13.821655, 0.00001],
+        "bottom": [266.8777, 116.28141, -660.51794, 0.0]
+       }
+      },
+      {
+       "Keys": "/AQEACjmHQQjINQzDjgoxkoWWRHAWRRnG7xkGHERtnEYehWuexmEFqeEHIgWnosflBKUkyKQHYeYI5kjaaclohBaryqlHEy3LawUQb0vrigzyDO0EyrTNLMtGuNCxyoK8lTWGAX3YtsWBPpo5BIE+3PkHQb8eOoXCfh/7x4N9oTzExPwiPQ1KtiU8yU4x6D2FT68rvMYQbW59BxCrMn4EUCk1v0lNpjt/xgzkPf/FTOJ//AeOIH49CNIbfPgF05n7NkrVFvp0DhXS+bPIVhC58ZUUjbmsjpSLuKtOlUl4aBIXhbekR9gE9+SCw=="
+      },
+      {
+       "Keys": "ieIwACWDAgBE7OcBa3YCAI32xg41ZgEAK/v2F01cAQBs/iIgAVEBAPj/6CiiRAEAgf+dMck3AQDS/Hc6zSoBAMP3dUOtHgEALfCTTIAUAQAq5oFTbQwBABzZ3lj5BQEANsm3WRMCAgBWpJhgqAABAMmRG2wIAAEAwH+tdusBAQCZbiN/tAUBANteqYXmCgIAPEM2jEMVAgBjLFaTOhkCAOUYxZOaGwEAXBG8lQIdAQAPCzyYlR4BACsGOJveIAEAqgIznvsjAQCtAD6hRygBAAgAA6QTLQEA6gCaphszAgDXBWGtrUADACsRWbvKVgMA3h0C1rBpAwDfJRDeT3wCAMcqCd70iwMAuzIz3MKtAgAfNlTcVsECAN84Rd100AIAWTtr4K3bAwAoPq7l/uUJAE5AmfRe+AUAMj99/in/AQDYPvj/+P8AAA=="
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 43
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 44
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 45
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 46
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 74]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 74]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 74]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 74]
+       ]
+      },
+      {
+       "Params": [
+        {
+         "kind": 15,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 50,
+         "value": [-0.40791556, -0.3593842, -0.6002334, 0.5866581],
+         "ex": 48
+        },
+        {
+         "kind": 5,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 51,
+         "value": [268.16757, 120.0953, -645.45715, 1.0],
+         "ex": 49
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [0.07294002, 0.082446605, 0.06065917, 0.07344413],
+        "bottom": [-0.42847565, -0.4061539, -0.61086655, 0.57413703]
+       }
+      },
+      {
+       "ParamEx": {
+        "range": [4.4701233, 0.94960785, 6.9003296, 0.00001],
+        "bottom": [267.5654, 120.053535, -650.2164, 0.0]
+       }
+      },
+      {
+       "Keys": "SZEtLkxkbx8cRohGFAs6pyYRBD2+EBECOM0HEAVN1gQZEkHXDRgfM9gTExM/5RYEEi3uFwUaKfcWDS82/BozSCn1J01oIeQ5bIYuylCYqTGagtjYGIyS6ugUgKLw9xh0r/r9FGu6/PgoXcvw9V1O5b/fIUnst9YnP/O1zB8/87PMKkv0n8YvW/ONwBRi7oa5HWXsfL0kX+d7qF5F5HWeNjboa442KPdZfioc/ExvLAr4SFgTBPVATh0E7j5AGgfoNzgcD+IrPyEp2B06IDvQGj07S8AlRF9fpDNJeH+HMk8/i4EwUQA="
+      },
+      {
+       "Keys": "KBKtBCAksQMiN7sHN07hBUw29ARZIvcDWBXvBUoI2ANREdMDbSDaBKQz4ALBS90C3GzQA/WZrwL2qZgC5LJ9BZrPNgKB3h8CdPEQA2rxCANk2Q4FW70oBFmQQQNGekcFIU08BAsdMgMJGC4FIl0pBTiKMghMeUgCT3NKAU1wSQA="
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 53
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 54
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 55
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 56
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 113]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 113]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 113]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 113]
+       ]
+      },
+      {
+       "Params": [
+        {
+         "kind": 14,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 60,
+         "value": [-0.2685226, -0.13051766, -0.5444958, 0.7838272],
+         "ex": 58
+        },
+        {
+         "kind": 4,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 61,
+         "value": [271.2641, 104.90054, -674.3929, 1.0],
+         "ex": 59
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [0.5243952, 0.88383055, 0.12197697, 0.66322744],
+        "bottom": [-0.3842757, -0.76180315, -0.648962, 0.16394266]
+       }
+      },
+      {
+       "ParamEx": {
+        "range": [56.706085, 10.635284, 50.294434, 0.00001],
+        "bottom": [231.5278, 103.19377, -682.6483, 0.0]
+       }
+      },
+      {
+       "Keys": "yLGz2uYe+rGYzdseK6q9vMEec6oYrKouD6OKjXYeWJvigFYel5N/djke1pOgbBkeCpTIZQEeL4yyY/AdR4zfZOcdTowNaN0dS4R/adEdQYTxaL4dL4RmZqkdHYRdYY8dEISXWXAdB4RTT1EdBYRMRCotD3w6MOQcFHy0J8csHXztF5YcGnwpEX8cD3xkDGYcBHzbCE4cAHyQBjgcA3wCBSA8IHRXAuQrM3QDAcgrPmw0AbMrPWwpA6kbOmyoBKpLI2yyCsc7IWz7CtJbLnSAB9RbNmz4B8pLM2zzCchbNGzvDMtLL2wvD9BrI2x1D9l7B3QBEeY78nOMEvQ71XMeFAs8tXO7Eyg8jXvcFU4sbHuyGWssPoNJIIcsBYNhKqYc5oKwL7gcwopDNMoclopdN9ssMpLdO/McBZqAPgMd55kkQxod2KEFST0d1qHkUGcd4qkAWpctC6o4bv8tN7L3gWMeRbqciYseSMIFj6ceOsI3krUeIMpwlLge99Hnl7MexNmXnacek+EBpZseauHhrpQeSeF3uJMeKelGv4ou6eiew2cevuhlyVUej+hszzweZOj71SYeO/CW3RAeGvC35wMeCPjS8P0dD/hh8wIeNPip8Rged/jt6z8e0fgz42seNfm42pken/m308seAPpr0f8eSPrQ1TQfgvJx43UfsPLM8q8f0OpZ/t0f6eIS//AfEtvF7uAfddPby7sfDtRSpJMflsx1kYMfoMzJjHIfU8Qukmgf3sPnnmkfc8MgpFMfMMPNnCcfGbvijO8e/bJvhsEe16orjZweqKKmnYQejJogqV8ehpIVricelIpFrd4t2HJgpysdCmsMor0cWlvykR4c21NHekcbgkTSZTcaKzWhWgcZwS2AVdAXPB7uU5YWlxYrUVcV3w6yTAIUKw/CSZ0SjQfcTUgR+AdIUBAA"
+      },
+      {
+       "Keys": "omitted:base64:808-bytes:sha256-of-text:ea4e9537355b9bdc"
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 63
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 64
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 65
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 66
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 175]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 175]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 175]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 175]
+       ]
+      },
+      {
+       "Params": [
+        {
+         "kind": 6,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 69,
+         "value": [0.5447688, -0.6630707, -0.3612044, 0.36482272]
+        },
+        {
+         "kind": 4,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "keys": 70,
+         "value": [217.25154, 104.78466, -622.7651, 1.0],
+         "ex": 68
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [99.87583, 19.40036, 455.69916, 0.00001],
+        "bottom": [117.37571, 88.96018, -1078.4642, 0.0]
+       }
+      },
+      {
+       "Keys": "1gWOTlbfIgGDROaOS7slAfHCVO9BzycBFsHf7zwrKQG5gI7vvgzWAe/BI++6NNcBtMLtjrts2QEkQ/2OwBzbATODTe/HzNsBTYO4n8vM2wGKwyKwyqDbAc1DYJDIwNsB8sN0UMfQ2wEdxG0Ax+zbAS8EXjDH8NsBK4RRwMf82wEVBEfAyBjcAfkDQmDKbNwBx0NAAMyk3AFlAzdwzXzcAWiDPvDMYNwBaoNDoMxM3AFlA0KgzEjcAV6DOSDNWNwBVQMscM1U3AFGAxYQzQjcATUD+4/MuNsBCUPcP8xw2wG0QsEfzCDbAVTCrw/M0NoB3QGk78t02gFaAZIvzGTaAeUAgB/LDNoBg4B2v8mY2QEAgIUvynzZAcLAYjA0HyYBusAusDNXJgHGwBlQNfMmAfvAE1A2MycBboEUIDiTJwEGghewO0MoAV7CF8A+4ygBxEIkAEEbKQHMwj9wQlcpAT5CWxBClykBlsFlUD7jKAHzwFYgOhMoAUbAPcA3rycBXMDMr8ho2AHkAOXPyHzYAT+BBhDIZNgBVwEhIMiA2AFBgTsQyJTYAc+AT8DGHNgBoQBcYMW81wFLQFkwxZjXAUbAyI86jygBbYDmDz1rKQGcwANQPxMqAdGAB4BC6yoBQ8ELQEhHLAGwwRFASo8sASiCEIBJCywBk4L4j0WfKgHFQs9/Q78pAQ/Dt69EmykBqcO0D0jDKQGeA7OPRR8pAVZDvj9CnygB4wLIfz4fKAFTwsPvPDMoAaCBvY88mygB94C77zpvKAFLQL3POUMoAWCARIDG3NcB1wBJcMdM2AEAAVLAyNTYAQ/BbFDHpNgBBgGPEMas2AHBQIkQxoDYAXzAeUDGTNgBZ4Bo0MNY1wE9gE0wwATWAV9Azq9DMysB6ADXD0a/KwFVQdpfRqsrAc5B4D9GZysBBoLYD0NXKgA="
+      },
+      {
+       "Keys": "+P/L0Pj/AQAk7abbxv8BAIHbZ+TG/gEAfsxR7jL9AQCWv1r5APsBAAG3+P/E+AEAr7G2/of2AQCKrrXzZfQBAJOsAOkP8wEAWqyh3o3xAQDjrKbWaPABABOvjc8Q7wEAtrFayqPtAQC9tFPF8+sDABe+g7RL5wIAT8T4qnPkAQCKxyOp+uIBAIXKkqXj4QEAr830oN7gAQAm0TKc3N8CAMvYwpEg3gEAuNz9jGLdAgCu5MyFEdwBAGjnooSd2wEAWer9hCfbAQCu7L2IyNoBAP7tvIxx2gEA+O4Pi97ZAQAk7iKGTNkBALzspHeD2AEALeu7WGbXAQAg6HU6ntYBAGPlXR5I1QEAr+KqCbbTAQAo4AgAotEBAHjc7AW7zgEAfdcqFBrLAQD70tsoEccBAKbNAkdSwgEAT8j+ZjK9AQD8wmyAx7cBAMO9E45NsgEAfbjik8ysAQBosr2NTqcBABys9321oQEA5qWEbkOcAQCUn6ddL5cBAPaanVP4kQEAvJXuSjeNAQCikQxHLokBAGSOOlZshQEAEYwmcCyCAQAOimCOi38BAHWI46r5fAEAsYYcvVB6AQBegxvB9ncBALd+6LzUdAEAjnsdrsFxAQAreBWhoW4BAN9z4pNHawEAoWzQiNxmAQBLZSWAF2IBADdf4oAGXQEA51hAiz1XAQDeUSieKFEBAE5Kya/hSgEAeUJnv1dEAQA8O0zH0D0BAH4128FINwEAtC7vtAIxAQCTKOCjyCoBADMi85a/JAEAIx1HjHUfAQDtF5yMtBoBAIsUUY5RFgEACxKNnKYSAQA2EAqu+Q8BAOoNKsNgDQEAhQvCzdUKAQCFCS/JSQgBAFMGRMHCBQEAFQMksuACAQAIABqhCAAAAA=="
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 72
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 73
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 74
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 75
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 88]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 88]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 88]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 88]
+       ]
+      }
+     ],
+     "motions": [
+      null,
+      0,
+      null,
+      1,
+      2,
+      3,
+      4,
+      null,
+      5,
+      6
+     ]
+    }
+   }
+  }
+ }
+}

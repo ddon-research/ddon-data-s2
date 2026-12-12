@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ad87b79273237e0c979f1e1c7e47da181847e79c77e1acaf8e07941863be7ff1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3752883218,
+       "hash_b": 1278938749,
+       "name": "TUTORIAL_STEP_537",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3111177707,
+       "hash_b": 3824646970,
+       "name": "TUTORIAL_STEP_538",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《オンラインショップ》</COL>では\r\n<COL ffdc78>《黄金石》</COL>を使って\r\n覚者の成長や冒険を強力にサポートしてくれる\r\n各種サービスやアイテムを購入することができます\r\n\r\n特典や有効期限にも注意しながら\r\nプレイスタイルにあったサービスを\r\n有効に利用しましょう",
+      "購入済みの未使用コースについては\r\n【<KC UI_GAME_MENU>】ゲームメニュー<COL ffdc78>《オンラインショップ》にある\r\n《オンラインステーション》の《未使用コース》</COL>から\r\n確認することができます"
+     ]
+    }
+   }
+  }
+ }
+}

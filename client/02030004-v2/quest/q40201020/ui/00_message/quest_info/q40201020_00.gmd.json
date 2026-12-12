@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dd4c27f663faa8b916f2000e14162dc3f4e3f720c6347bd97832d613f10faae8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2562656642,
+       "hash_b": 472003146,
+       "name": "q40201020_00_360",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2562656642,
+       "hash_b": 472003146,
+       "name": "q40201020_00_360",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ザンドラ東部：物資供給",
+      "エリアマスターのナディアだけど、お願いしたいことがあるの\r\n最近<LQIM>が中々手に入りにくくて困ってるの\r\n時間をかけてもいいから、<LQVA>個ほど集めてきてくれるとありがたいわ"
+     ]
+    }
+   }
+  }
+ }
+}

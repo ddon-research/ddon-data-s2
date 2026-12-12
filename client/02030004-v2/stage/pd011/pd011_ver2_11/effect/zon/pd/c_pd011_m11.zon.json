@@ -1,0 +1,2671 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 1,
+     "category_attribute": 104447,
+     "category_dti_id": 1277735529,
+     "category_name": "EffectColorControl",
+     "contents_list_num": 8,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1661058981,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "mCorrectType",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseSkyColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseMixColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUsePointLightSupplement",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mEnvMapPowerScale",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 495758099,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "mCorrectType",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseSkyColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseMixColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUsePointLightSupplement",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mEnvMapPowerScale",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 333893043,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "mCorrectType",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseSkyColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseMixColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUsePointLightSupplement",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mEnvMapPowerScale",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1586232459,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "mCorrectType",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseSkyColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseMixColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUsePointLightSupplement",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mEnvMapPowerScale",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 416676087,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "mCorrectType",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseSkyColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseMixColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUsePointLightSupplement",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mEnvMapPowerScale",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 890980543,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "mCorrectType",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseSkyColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseMixColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUsePointLightSupplement",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 15,
+          "name": "mShadowColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowColorBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mShadowIntensityBlend",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mEnvMapPowerScale",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZCEffectColorControlBase",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffbf803f",
+            "mColorBlend": 0.4,
+            "mCorrectType": 1,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.85,
+            "mShadowColor": "#ffbf803f",
+            "mShadowColorBlend": 0.4,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.85,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlColorOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 6,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.62,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.0,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlDayOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 3,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.615,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.615,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlDisregard",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 5,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.85,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.85,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlNightOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 4,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.735,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.735,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlWater",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffbf9b3b",
+            "mColorBlend": 0.35,
+            "mCorrectType": 2,
+            "mEnvMapPowerScale": 0.0515,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.72,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.35,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.72,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 1,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZCEffectColorControlBase",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffff7033",
+            "mColorBlend": 0.5,
+            "mCorrectType": 1,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ffff7033",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlColorOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 6,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.26,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.26,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDayOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 3,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 1.0,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 1.0,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDisregard",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.5,
+            "mCorrectType": 5,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlNightOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 4,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.28,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.28,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlWater",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffd8a326",
+            "mColorBlend": 0.5,
+            "mCorrectType": 2,
+            "mEnvMapPowerScale": 0.135,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.2,
+            "mShadowColor": "#ffd8a326",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.2,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 2,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZCEffectColorControlBase",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffff7033",
+            "mColorBlend": 0.35,
+            "mCorrectType": 1,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.85,
+            "mShadowColor": "#ffff7033",
+            "mShadowColorBlend": 0.35,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.85,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlColorOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 6,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.7,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.7,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDayOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 3,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.615,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.615,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDisregard",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 5,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.75,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.75,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlNightOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 4,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.735,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.735,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlWater",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffd2a02c",
+            "mColorBlend": 0.6,
+            "mCorrectType": 2,
+            "mEnvMapPowerScale": 0.19,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.75,
+            "mShadowColor": "#ffd2a02c",
+            "mShadowColorBlend": 0.6,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.75,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 3,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZCEffectColorControlBase",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffbf803f",
+            "mColorBlend": 0.4,
+            "mCorrectType": 1,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.85,
+            "mShadowColor": "#ffbf803f",
+            "mShadowColorBlend": 0.4,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.85,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlColorOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 6,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.62,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.0,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlDayOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 3,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.615,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.615,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlDisregard",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 5,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.85,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.85,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlNightOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 4,
+            "mEnvMapPowerScale": 0.185,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.735,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.735,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           },
+           {
+            "$class": "cZCEffectColorControlWater",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffbf9b3b",
+            "mColorBlend": 0.35,
+            "mCorrectType": 2,
+            "mEnvMapPowerScale": 0.0515,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.72,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.35,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.72,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": false,
+            "mUseShadowColor": false,
+            "mUseSkyColor": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 4,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZCEffectColorControlBase",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffff7033",
+            "mColorBlend": 0.5,
+            "mCorrectType": 1,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ffff7033",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlColorOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 6,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.26,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.26,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDayOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 3,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 1.0,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 1.0,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDisregard",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.5,
+            "mCorrectType": 5,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlNightOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 4,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.28,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.28,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlWater",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffd8a326",
+            "mColorBlend": 0.5,
+            "mCorrectType": 2,
+            "mEnvMapPowerScale": 0.135,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.2,
+            "mShadowColor": "#ffd8a326",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.2,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 5,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZCEffectColorControlBase",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffff7033",
+            "mColorBlend": 0.5,
+            "mCorrectType": 1,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ffff7033",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlColorOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 6,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.26,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.26,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDayOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 3,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 1.0,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 1.0,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDisregard",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.5,
+            "mCorrectType": 5,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlNightOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 4,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.28,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.28,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlWater",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffd8a326",
+            "mColorBlend": 0.5,
+            "mCorrectType": 2,
+            "mEnvMapPowerScale": 0.135,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.2,
+            "mShadowColor": "#ffd8a326",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.2,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 6,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZCEffectColorControlBase",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffff7033",
+            "mColorBlend": 0.5,
+            "mCorrectType": 1,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ffff7033",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlColorOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 6,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.26,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.26,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDayOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 3,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 1.0,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 1.0,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDisregard",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.5,
+            "mCorrectType": 5,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlNightOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 4,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.28,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.28,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlWater",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffd8a326",
+            "mColorBlend": 0.5,
+            "mCorrectType": 2,
+            "mEnvMapPowerScale": 0.135,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.2,
+            "mShadowColor": "#ffd8a326",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.2,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 7,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZCEffectColorControlBase",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffff7033",
+            "mColorBlend": 0.5,
+            "mCorrectType": 1,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ffff7033",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlColorOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 6,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.26,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.26,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDayOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 3,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 1.0,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 1.0,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlDisregard",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.5,
+            "mCorrectType": 5,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.35,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.35,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlNightOff",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffffffff",
+            "mColorBlend": 0.0,
+            "mCorrectType": 4,
+            "mEnvMapPowerScale": 0.65,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.28,
+            "mShadowColor": "#ff000000",
+            "mShadowColorBlend": 0.0,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.28,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           },
+           {
+            "$class": "cZCEffectColorControlWater",
+            "Native": true,
+            "Use": true,
+            "mColor": "#ffd8a326",
+            "mColorBlend": 0.5,
+            "mCorrectType": 2,
+            "mEnvMapPowerScale": 0.135,
+            "mIntensity": 0.0,
+            "mIntensityBlend": 0.2,
+            "mShadowColor": "#ffd8a326",
+            "mShadowColorBlend": 0.5,
+            "mShadowIntensity": 0.0,
+            "mShadowIntensityBlend": 0.2,
+            "mUseMixColor": false,
+            "mUsePointLightSupplement": true,
+            "mUseShadowColor": false,
+            "mUseSkyColor": false
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [],
+     "groups": [
+      {
+       "global_layout_indices": [],
+       "grid": {
+        "grid": {
+         "bounding_aabb": [-5264.54443359375, -1947.3682861328125, -10222.955078125, 0.0, 5255.099609375, 7648.8154296875, 32.32958984375, 0.0],
+         "cell_mode": 0,
+         "cells": {
+          "static": {
+           "infos": [
+            {
+             "leaf_num": 6,
+             "leaf_start": 0,
+             "padding": 0
+            },
+            {
+             "leaf_num": 4,
+             "leaf_start": 9,
+             "padding": 0
+            },
+            {
+             "leaf_num": 3,
+             "leaf_start": 6,
+             "padding": 0
+            },
+            {
+             "leaf_num": 3,
+             "leaf_start": 13,
+             "padding": 0
+            }
+           ],
+           "params": [5, 7, 4, 6, 1, 0, 5, 4, 0, 4, 6, 2, 0, 4, 3, 0]
+          }
+         },
+         "grid_num_x": 2,
+         "grid_num_z": 2
+        },
+        "regist_infos": [
+         {
+          "max": [5255.099609375, 7648.8154296875, 32.32958984375],
+          "min": [-5264.54443359375, -210.33602905273438, -10222.955078125],
+          "param": 0
+         },
+         {
+          "max": [-207.45953369140625, 2369.77978515625, -5493.22412109375],
+          "min": [-1091.5166015625, -778.2306518554688, -6075.70556640625],
+          "param": 1
+         },
+         {
+          "max": [1570.5478515625, 2369.77978515625, -5614.89794921875],
+          "min": [1217.1011962890625, -778.230712890625, -6075.70556640625],
+          "param": 2
+         },
+         {
+          "max": [2950.691162109375, 2333.1611328125, -287.30419921875],
+          "min": [1198.005859375, -427.9808349609375, -2104.64892578125],
+          "param": 3
+         },
+         {
+          "max": [2509.279296875, 741.565673828125, -4588.95849609375],
+          "min": [-515.5100708007812, -930.122802734375, -5340.5693359375],
+          "param": 4
+         },
+         {
+          "max": [-1102.0640869140625, 813.7737426757812, -3994.47509765625],
+          "min": [-2428.59814453125, -1947.3682861328125, -5296.208984375],
+          "param": 5
+         },
+         {
+          "max": [266.73797607421875, 1058.05859375, -5961.36669921875],
+          "min": [-878.5346069335938, -725.7715454101562, -6809.61376953125],
+          "param": 6
+         },
+         {
+          "max": [-1802.83837890625, 956.3309326171875, -7217.591796875],
+          "min": [-3563.08349609375, -725.7715454101562, -8404.349609375],
+          "param": 7
+         }
+        ]
+       },
+       "group_id": -1,
+       "index": 0,
+       "layout_indices": [0, 1, 2, 3, 4, 5, 6, 7]
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 2,
+       "contents_pool_id": 2,
+       "group_id": -1,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 700,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-5263.54443359375, -209.33602905273438, -10221.955078125, 0.0, 5254.099609375, 7647.8154296875, 31.32958984375, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 2
+      },
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 0,
+       "group_id": -1,
+       "index": 1,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 725,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-1090.5166015625, -777.2306518554688, -6074.70556640625, 0.0, -208.45953369140625, 2368.77978515625, -5494.22412109375, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 0
+      },
+      {
+       "contents_pool_group_id": 3,
+       "contents_pool_id": 3,
+       "group_id": -1,
+       "index": 2,
+       "index_of_layout_group": 2,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 725,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [1218.1011962890625, -777.230712890625, -6074.70556640625, 0.0, 1569.5478515625, 2368.77978515625, -5615.89794921875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 3
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "group_id": -1,
+       "index": 3,
+       "index_of_layout_group": 3,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 750,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [1199.005859375, -426.9808349609375, -2103.64892578125, 0.0, 2949.691162109375, 2332.1611328125, -288.30419921875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 1
+      },
+      {
+       "contents_pool_group_id": 4,
+       "contents_pool_id": 4,
+       "group_id": -1,
+       "index": 4,
+       "index_of_layout_group": 4,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 750,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": -929.122802734375,
+          "concave_cross_pos": [0.0, -929.122802734375, 0.0, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 1669.6884765625,
+          "vertex": [2103.148193359375, -929.122802734375, -4589.95849609375, 0.0, 2508.279296875, -929.122802734375, -5339.5693359375, 0.0, -514.5100708007812, -929.122802734375, -5339.5693359375, 0.0, -514.5100708007812, -929.122802734375, -4589.95849609375, 0.0]
+         }
+        }
+       },
+       "unique_id": 4
+      },
+      {
+       "contents_pool_group_id": 5,
+       "contents_pool_id": 5,
+       "group_id": -1,
+       "index": 5,
+       "index_of_layout_group": 5,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 750,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-2427.59814453125, -1946.3682861328125, -5295.208984375, 0.0, -1103.0640869140625, 812.7737426757812, -3995.47509765625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 5
+      },
+      {
+       "contents_pool_group_id": 6,
+       "contents_pool_id": 6,
+       "group_id": -1,
+       "index": 6,
+       "index_of_layout_group": 6,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 750,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-877.5346069335938, -724.7715454101562, -6808.61376953125, 0.0, 265.73797607421875, 1057.05859375, -5962.36669921875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 6
+      },
+      {
+       "contents_pool_group_id": 7,
+       "contents_pool_id": 7,
+       "group_id": -1,
+       "index": 7,
+       "index_of_layout_group": 7,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 750,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-3562.08349609375, -724.7715454101562, -8403.349609375, 0.0, -1803.83837890625, 955.3309326171875, -7218.591796875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 7
+      }
+     ],
+     "unique_ids": [1, 3, 0, 2, 4, 5, 6, 7]
+    }
+   }
+  }
+ }
+}

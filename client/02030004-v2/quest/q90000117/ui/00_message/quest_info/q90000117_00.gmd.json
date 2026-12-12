@@ -1,0 +1,199 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cf1025d8f342b7b6cbe1b728e9beff28ec23a62096eec068770caf8bd0d4780b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 665122214,
+       "hash_b": 4207647728,
+       "name": "q90000117_00_42",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 665122214,
+       "hash_b": 4207647728,
+       "name": "q90000117_00_42",
+       "link": 17
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1131162298,
+       "hash_b": 1879285053,
+       "name": "q90000117_00_1342",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3677990093,
+       "hash_b": 667421826,
+       "name": "q90000117_00_1343",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2759013130,
+       "hash_b": 1540095742,
+       "name": "q90000117_00_1344",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1009169789,
+       "hash_b": 201355073,
+       "name": "q90000117_00_1345",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1336490405,
+       "hash_b": 4099726720,
+       "name": "q90000117_00_1346",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3623665618,
+       "hash_b": 2744601663,
+       "name": "q90000117_00_1347",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2973500971,
+       "hash_b": 207305080,
+       "name": "q90000117_00_1348",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 694779996,
+       "hash_b": 1536207047,
+       "name": "q90000117_00_1349",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1716490508,
+       "hash_b": 2216549327,
+       "name": "q90000117_00_1350",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 820225634,
+       "hash_b": 2287939580,
+       "name": "q90000117_00_1341",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 201645175,
+       "hash_b": 2407436773,
+       "name": "q90000117_00_1484",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2488359424,
+       "hash_b": 3635740762,
+       "name": "q90000117_00_1485",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3890140888,
+       "hash_b": 552186523,
+       "name": "q90000117_00_1486",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2139836591,
+       "hash_b": 1998725924,
+       "name": "q90000117_00_1487",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 424405334,
+       "hash_b": 3639498339,
+       "name": "q90000117_00_1488",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 665122214,
+       "hash_b": 4207647728,
+       "name": "q90000117_00_42",
+       "link": 18
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 665122214,
+       "hash_b": 4207647728,
+       "name": "q90000117_00_42",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Battle for Gritten Fort: Desperate Battle",
+      "全員が生きて帰れるかどうかわからない\r\n決死の大規模戦闘がついに始まってしまった\r\n地獄の扉が開き、悪夢がなだれ込んでくる\r\n確実な勝機などどこにもない\r\n己の腕を信じ、仲間を信じ、奇跡を信じるほかはない\r\n白竜の加護を胸に、覚者の矜持を見せろ！",
+      "Escort Leo and defeat the enemy at the target locations",
+      "Aim to aquire 16000pt or more",
+      "急襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "急襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "強襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した強襲部隊を撃破で戦功ボーナス",
+      "強襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した強襲部隊を撃破で戦功ボーナス",
+      "特攻部隊が出現、戦功ボーナスのチャンス",
+      "発見した特攻部隊を撃破で戦功ボーナス",
+      "特攻部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した特攻部隊を撃破で戦功ボーナス",
+      "総大将を撃破し、防衛を完遂せよ",
+      "Battle for Gritten Fort: Desperate Battle (Result Reward)",
+      "悪夢の大群が押し寄せる大規模戦闘だ\r\n己の腕と奇跡、白竜の加護を信じるしかない\r\nさあ覚者の矜持を見せよ！"
+     ]
+    }
+   }
+  }
+ }
+}

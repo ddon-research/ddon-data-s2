@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "“シェドレアン大神殿”での問題を\r\n解決してくれたみたいね！\r\nアデルドナハからも、礼をいっておいてくれと\r\n言われたよ――",
+      "今は戦果の分析中だから\r\nもうしばらく待っていてちょうだい",
+      "今回のミッションでは物凄いはたらきを\r\nしてくれたみたいね！",
+      "戦果の報酬として、シークレットアビリティが\r\n付与されるよ\r\n受け取ってちょうだい"
+     ]
+    }
+   }
+  }
+ }
+}

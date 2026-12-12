@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "採取も大切な調査の一つです！\r\n役立ちそうなものがあれば持ち帰りましょう",
+      "まさかレスタニアを離れての冒険ができるとは！\r\n危険であることを踏まえても、胸が高鳴ります！",
+      "新手の侵食魔はもちろん、魔物以外にも\r\n脅威となるものがあるかも知れません\r\n注意しておくにこしたことはないですね！",
+      "マスター、足元にはご注意を！\r\n高低差が多い地形です",
+      "大海原を一望するというのは気分が良いものですね！"
+     ]
+    }
+   }
+  }
+ }
+}

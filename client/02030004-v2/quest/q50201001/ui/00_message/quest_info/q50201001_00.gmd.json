@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bcf228a01512aa2f2ed553e807753140299112acfa1a669893565ae0af1179be"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3247611459,
+       "hash_b": 2385691703,
+       "name": "q50201001_00_52",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3247611459,
+       "hash_b": 2385691703,
+       "name": "q50201001_00_52",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2049687165,
+       "hash_b": 3333895087,
+       "name": "q50201001_00_2460",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3799922698,
+       "hash_b": 2440864272,
+       "name": "q50201001_00_2461",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "歪みの執行人・限界域",
+      "竜の翼たる歴戦の覚者たちよ\r\n侵食された島に現れた\r\n新たな脅威を討ち果たせ",
+      "制限時間内に強力な侵食魔を討伐する",
+      "敵集団を殲滅し仲間の元に戻る"
+     ]
+    }
+   }
+  }
+ }
+}

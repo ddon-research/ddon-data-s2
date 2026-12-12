@@ -1,0 +1,126 @@
+struct Output {
+    @location(0) out_8_0_: vec4<f32>,
+}
+
+var<private> v0_: vec4<f32>;
+var<private> v1_: vec4<f32>;
+@group(0) @binding(0) 
+var<uniform> c: array<vec4<f32>, 256>;
+var<private> r0_: vec4<f32>;
+var<private> r1_: vec4<f32>;
+@group(1) @binding(0) 
+var t0_: texture_2d<f32>;
+@group(1) @binding(1) 
+var s0_: sampler;
+var<private> r2_: vec4<f32>;
+var<private> oC0_: vec4<f32>;
+
+@fragment 
+fn main(@location(2) in_v0_: vec4<f32>, @location(3) in_v1_: vec4<f32>) -> Output {
+    v0_ = in_v0_;
+    v1_ = in_v1_;
+    let _e6 = c[1];
+    r0_.x = _e6.x;
+    r0_.y = _e6.y;
+    let _e13 = r0_;
+    let _e22 = v1_;
+    r1_ = ((_e13.xyxy * vec4<f32>(-1f, 0f, 1f, 0.5f).xyzy) + _e22.xyxy);
+    let _e28 = r1_;
+    let _e33 = textureSample(t0_, s0_, _e28.xy);
+    r2_ = _e33;
+    let _e36 = r1_;
+    let _e37 = _e36.zwzw;
+    let _e42 = textureSample(t0_, s0_, _e37.xy);
+    r1_ = _e42;
+    let _e45 = r1_;
+    let _e48 = r2_;
+    r0_.z = (_e45.yyyy + _e48.yyyy).z;
+    let _e55 = r0_;
+    let _e64 = v1_;
+    r1_ = ((_e55.xyxy * vec4<f32>(-1f, 0f, 1f, 0.5f).yxyz) + _e64.xyxy);
+    let _e70 = r1_;
+    let _e75 = textureSample(t0_, s0_, _e70.xy);
+    r2_ = _e75;
+    let _e78 = r1_;
+    let _e79 = _e78.zwzw;
+    let _e84 = textureSample(t0_, s0_, _e79.xy);
+    r1_ = _e84;
+    let _e87 = r0_;
+    let _e90 = r2_;
+    r0_.z = (_e87.zzzz + _e90.yyyy).z;
+    let _e97 = r1_;
+    let _e100 = r0_;
+    r0_.z = (_e97.yyyy + _e100.zzzz).z;
+    let _e107 = r0_;
+    let _e115 = v1_;
+    let _e117 = ((_e107 * vec4<f32>(-1f, 0f, 1f, 0.5f).xzzw) + _e115);
+    r0_.x = _e117.x;
+    r0_.y = _e117.y;
+    let _e124 = r0_;
+    let _e129 = textureSample(t0_, s0_, _e124.xy);
+    r1_ = _e129;
+    let _e132 = r0_;
+    let _e135 = r1_;
+    r0_.x = (_e132.zzzz + _e135.yyyy).x;
+    let _e143 = c[1];
+    let _e146 = v1_;
+    let _e148 = (_e143.xxyw + _e146.xxyw);
+    r0_.y = _e148.y;
+    r0_.z = _e148.z;
+    let _e155 = r0_;
+    let _e156 = _e155.yzzw;
+    let _e161 = textureSample(t0_, s0_, _e156.xy);
+    r2_ = _e161;
+    let _e164 = r0_;
+    let _e167 = r2_;
+    r0_.x = (_e164.xxxx + _e167.yyyy).x;
+    let _e175 = c[1];
+    let _e179 = v1_;
+    let _e181 = (-(_e175.xxyw) + _e179.xxyw);
+    r0_.y = _e181.y;
+    r0_.z = _e181.z;
+    let _e188 = r0_;
+    let _e189 = _e188.yzzw;
+    let _e194 = textureSample(t0_, s0_, _e189.xy);
+    r2_ = _e194;
+    let _e197 = r0_;
+    let _e200 = r2_;
+    r0_.x = (_e197.xxxx + _e200.yyyy).x;
+    let _e207 = r1_;
+    let _e210 = r0_;
+    r0_.x = (_e207.yyyy + _e210.xxxx).x;
+    let _e217 = r0_;
+    r0_.x = (_e217.xxxx * vec4<f32>(-1f, 0f, 1f, 0.5f).wwww).x;
+    let _e230 = r0_;
+    r1_.x = min(_e230.xxxx, vec4<f32>(-1f, 0f, 1f, 0.5f).zzzz).x;
+    let _e243 = v1_;
+    let _e248 = textureSample(t0_, s0_, _e243.xy);
+    r0_ = _e248;
+    let _e251 = r1_;
+    let _e254 = r0_;
+    r2_.w = max(_e251.xxxx, _e254.yyyy).w;
+    let _e261 = r0_;
+    let _e262 = _e261.yyyy;
+    r2_.x = _e262.x;
+    r2_.y = _e262.y;
+    r2_.z = _e262.z;
+    let _e271 = r2_;
+    let _e273 = v0_;
+    r0_ = (_e271 * _e273);
+    let _e277 = r0_;
+    r0_.x = vec4(inverseSqrt(abs(_e277.xxxx.w))).x;
+    let _e287 = r0_;
+    oC0_.x = vec4((1f / _e287.xxxx.w)).x;
+    let _e297 = r0_;
+    r0_.x = vec4(inverseSqrt(abs(_e297.yyyy.w))).x;
+    let _e307 = r0_;
+    oC0_.y = vec4((1f / _e307.xxxx.w)).y;
+    let _e317 = r0_;
+    r0_.x = vec4(inverseSqrt(abs(_e317.zzzz.w))).x;
+    let _e327 = r0_;
+    oC0_.w = _e327.wwww.w;
+    let _e333 = r0_;
+    oC0_.z = vec4((1f / _e333.xxxx.w)).z;
+    let _e343 = oC0_;
+    return Output(_e343);
+}

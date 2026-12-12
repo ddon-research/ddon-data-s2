@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c0ec78df23be610f4f7d62487e710d388314fcd0ea13d340776d41720bc9a366"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2574784790,
+       "hash_b": 3065450366,
+       "name": "q40000093_00_93",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2574784790,
+       "hash_b": 3065450366,
+       "name": "q40000093_00_93",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Restocking",
+      "軽い仕事はどうだい？　売り物にする<LQIM>を<LQVA>個、俺に届けてくれよ\r\nもちろん、品は卸値で買い取らせてもらうぜ\r\nあと、そのうちビッグになって店を持ったら、特別に割引してやるからさ！"
+     ]
+    }
+   }
+  }
+ }
+}

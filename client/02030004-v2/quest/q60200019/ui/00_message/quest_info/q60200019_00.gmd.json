@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c9acc826d38ef58ec2f05e6bcc5e3a73e400c5b614bb102821d0c89327f362d9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 44205637,
+       "hash_b": 2266786544,
+       "name": "q60200019_00_206",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 44205637,
+       "hash_b": 2266786544,
+       "name": "q60200019_00_206",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3973169309,
+       "hash_b": 1676539956,
+       "name": "q60200019_00_2741",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2673757253,
+       "hash_b": 2612087541,
+       "name": "q60200019_00_2742",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 118213170,
+       "hash_b": 3430603594,
+       "name": "q60200019_00_2743",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2017547765,
+       "hash_b": 2960730422,
+       "name": "q60200019_00_2744",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2857608430,
+       "hash_b": 3573494572,
+       "name": "q60200019_00_2761",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Path to Miracles (3)",
+      "Grant Nicholas's request",
+      "Give a Christmas Greeting to Seneka in chat",
+      "Use the emote \"Greet 2\" to Seneka",
+      "Take a commemorative photo with Seneka",
+      "Report to Nicholas",
+      "(ﾒ|メ|め)(ﾘ|リ|り)(ｰ|ー).*(ｸ|ク|く)(ﾘ|リ|り)(ｽ|ス|す)(ﾏ|マ|ま)(ｽ|ス|す)"
+     ]
+    }
+   }
+  }
+ }
+}

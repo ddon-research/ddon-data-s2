@@ -1,0 +1,41 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\stream\\ev\\bgm\\st0200\\st0200_ev015_bgm",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0200\\ev015\\st0200ev015_dia",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\se\\st0200\\ev015\\st0200ev015",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "movie\\fullscreen",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0200\\ev015",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0200\\ev015\\st0200ev015",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0200\\ev015",
+   "type_id": 322508730,
+   "quality": 2
+  }
+ ]
+}

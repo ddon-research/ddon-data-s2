@@ -1,0 +1,91 @@
+{
+ "class": "rAIPawnEmParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "a_i_pawn_em_param": {
+    "V15": {
+     "head": {
+      "distance": 450.0,
+      "range_size": 50.0,
+      "root_point": 0
+     },
+     "records": [
+      {
+       "em_status_no": 1,
+       "weak_attr_flag": [672, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [2, 0],
+       "active_core_region_no": -1,
+       "add_prio": 4,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 1,
+       "weak_attr_flag": [0, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [2, 0],
+       "active_core_region_no": -1,
+       "add_prio": 3,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 1,
+       "weak_attr_flag": [640, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 3,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 1,
+       "weak_attr_flag": [67108864, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 3,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 1,
+       "weak_attr_flag": [336, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 2,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

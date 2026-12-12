@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b89a1c71f6fd24ad20f9aca481f5bd088b553d3a59cccf7e8d4797a992da4ac8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 95332499,
+       "hash_b": 979121016,
+       "name": "PAWN_SHARE_RANGE_RES_ANYONE",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1360661142,
+       "hash_b": 3062694791,
+       "name": "PAWN_SHARE_RANGE_RES_FRIEND_ONLY",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 321847239,
+       "hash_b": 4093370112,
+       "name": "PAWN_SHARE_RANGE_RES_CRAN_ONLY",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1375493387,
+       "hash_b": 1773915949,
+       "name": "PAWN_SHARE_RANGE_RES_FRIEND_CRAN_ONLY",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1326541130,
+       "hash_b": 2865980687,
+       "name": "PAWN_SHARE_RANGE_RES_NOBODY",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Anyone",
+      "Friends only",
+      "Clan only",
+      "Friends and Clan only",
+      "Private"
+     ]
+    }
+   }
+  }
+ }
+}

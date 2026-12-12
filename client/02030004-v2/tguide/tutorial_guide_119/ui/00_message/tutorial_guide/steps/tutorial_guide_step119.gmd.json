@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bd006c729cf676e7400733ab109e80908c284b00b8e9dbfac3420f0d0c286b9a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3191561410,
+       "hash_b": 846031943,
+       "name": "TUTORIAL_STEP_93",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>各地の拠点には瞬間移動《リム転移》に\r\n使える《拠点の礎》が存在します</COL>\r\n\r\n瞬時に目的の拠点に到着できるため、\r\nよく利用する拠点は<COL ffdc78>《マイ拠点》</COL>に登録し\r\n探索範囲を広げましょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "class": "rEmSoundTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_sound_table": {
+    "V261": {
+     "records": [
+      {
+       "idx": 1,
+       "sound_res_no": 0,
+       "sound_no": 505,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 4,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 2,
+       "sound_res_no": 0,
+       "sound_no": 506,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 253,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

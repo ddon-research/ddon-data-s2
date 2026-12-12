@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c2836c5523ee7af539f36587725b23a224fd06a79423d04b09f822957749ee5a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2149892493,
+       "hash_b": 1254476074,
+       "name": "HISTORY_STEP_92",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　おしなべて侵食魔は強い傾向にあるが、その中でも\r\n長く騎士団を手こずらせていた侵食魔の討伐作戦がド\r\nリード城を舞台に実行され、成功裡に終わった\r\n\r\n　また、長く音信が途絶えていたレオが現れ、フィン\r\nダムから来たロイグなる男を保護していることを告げ\r\nていったという\r\n\r\n　セシリーとロイグを引き合わせれば、我々の欲する\r\n情報は手に入る可能性が高まるが、レオの思惑も大い\r\nに気になるところである"
+     ]
+    }
+   }
+  }
+ }
+}

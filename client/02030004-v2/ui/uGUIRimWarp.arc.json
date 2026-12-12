@@ -1,0 +1,100 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\03_warp\\lobbyWarpLocationList",
+   "type_id": 860825677,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\ui\\rim_transport",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32912,
+   "stream": {
+    "sha256": "29eb575398202a11f9dd0fdb2b9dafa28e4e1123ee92f5698e62377a54de79e3",
+    "zlib": "eJy9VntsFEUYnz4ocm0p0rOthdrRKBooNYqRJjZX+xApUkpoba1/sM7dTe827O1edudojxhjqSJJoSmBQBorVtOkgLEiAS3Y+kDiKwr+QWxJfJ+8lD/UINGEWr+5nb3unZS0JTrJ73b29z3nm+/b3KM1VSg5JQnZFxYYSkbo0xSEZsO+nrayRuqOypu6pb49O0cX8/3NAG7dWNF/2L99cMsC4QNM0aqsrqJgRdeB5YIDV8jr+wTXrrl9vFZwqYBlV0882FD9/pgquFkAR3BXx/7aj1zPCS4NsH7075HX912gLwqO5/Xy+Kut9w+Fd78huJsAkSzvx9/2r3QOCW4Ot1/SsyAScRZ/LjgHIHflJpL0QevhiODSAcOLjt958OvnnxiD/W2ADEBLxz1Fndtz7nCKMmUCnOnju/48eeRqkeDmAtpPNBwYaeraXya4LICRc/aH7t6nfq0X3DyOt3P/6Ms/u1QTHK+hlvf7qU1Xlo12CW4+YNPmS99v2zvg6BNcNs8p63KBv9B5ZlBwTsDJH5ekPnB8ft5ngrsFENhwumbfmz/v+U5wOYCRF8rWf5GUffSy4HIBa3bvuKtkoCctNdnk8gAd7Eyn76Fv3s0R3K2AY0s/fGn8ma8eXpxsniEf0LTqr8bDhzJkl9Djdz98hFw42PH02OOCWwjY0ZvjKPjt1JP+ZPN+CgCnF817y5Xur3tW6PFa/3LfpeorUlXvTsEVAkqSt3xZvdMX6hfcTFfmFHScCe9JaGqL1ycPTX8VTlEvVTxzryGbLZ4Lp+AnK+HdgW5s8T4bh3UtmfUdyLFxc2cQI30augUz8J+W8D5/Er189P+s7En4jBn4SkE3thJHbhb6b9acaegymSlUUjSDSR6ZhaVmLaR6CZM1VYiMkFvy6sSnqdeW6XJAYjpRjaCmMxsf4+xmfkq8suqTPCFdpyqTggrxUKQFudBmoTE/1S1apz7ZAJktrsevyWBneQuSME8DeWWiaD6bH4+fejZYtN1PvETbSPUWXWZU0CKwqrH44FY8k6Q69f47dZGHHpcHr5HpmqgqVMND47MJhIOaIUdjxBQ8fMekkEERPOG4UpBJLUQPRtNFClhLKgnEaOswlpYZL8FUkQMyQ1TXNd0kmomsiHczIzvjo0xSYpxZ+vjrNvWIokNloHfIRo2XETHijvaAvWGAsuSJPFGURCpAZDWRUzS3O65Bfzr2ysX24UjbwPm+TlQV7dG7DfwYDRtMUyn8xVJoNMu18OPRgSUKatJCmOgUQ4PR4pgKZhq2a60TN4yJgWvCeIV1sDrQ9zC7Kq6iBpNVM6F1cjPDlabAwJWaaoQC0CTlEC8McY2Q2LQQNRqS2cJDy2c6jKh/6rVHKJvc3mpEMJaNTIc9LUgcNHVs1fw6XmLtPyU353oOnO9+5+K2Q7EixadrxBWVV8S8jRkUIWZchkrXlNc8guvW1ta7wNDAEyPIUySx/OBK+c1i2cCqhmGqDNmtUBz9ztiDRfUwkwMUR2ciLpEWmfl5KjhIdBbGfohAW4MyBCtGpZW1q3Fzs9ezvMSF6+Ms1nLt0ntBwTWF03KTTMdEFAVGiOplIn/eoqUN5atd2KAeTfXyE/OZgM/PdVItRitgUqEmcSed4GL9Aj1dQQxql8GwWzTmQz8xHCjS1h1p64+0vRZp3xvZ3Heuo/f85qNmE5wb3Bppe88cwahON6oLueP7wZoeA5UrCkpolUBQoegf5SMjmAAAAAA="
+   }
+  },
+  {
+   "path": "ui\\02_news\\map_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 34248
+  },
+  {
+   "path": "ui\\03_warp\\warp_point_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 151448
+  },
+  {
+   "path": "ui\\03_warp\\lobby_map_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 153288
+  },
+  {
+   "path": "ui\\02_news\\field003_map_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 253456
+  },
+  {
+   "path": "ui\\02_news\\field004_map_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 369712
+  },
+  {
+   "path": "ui\\02_map\\mmap00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 482808
+  },
+  {
+   "path": "ui\\02_map\\map01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 502992
+  },
+  {
+   "path": "ui\\02_map\\mmapicon_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 570464
+  },
+  {
+   "path": "ui\\00_common\\icon_map",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 587144
+  },
+  {
+   "path": "ui\\00_common\\p_save0_001_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 593008
+  },
+  {
+   "path": "ui\\00_common\\icon_load00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 611864
+  },
+  {
+   "path": "ui\\00_common\\load_icon",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 615768
+  },
+  {
+   "path": "ui\\03_warp\\warp",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 617808
+  }
+ ]
+}

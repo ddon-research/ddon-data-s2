@@ -1,0 +1,15 @@
+{
+ "class": "rRageTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "rage_table": {
+    "V257": {
+     "records": []
+    }
+   }
+  }
+ }
+}

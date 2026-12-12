@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d9c5817e294b227c00d93d864b41f72e8a008f0696c9a8a8e4905a0f99167b36"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 967677991,
+       "hash_b": 829205296,
+       "name": "q00000016_00_16",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 967677991,
+       "hash_b": 829205296,
+       "name": "q00000016_00_16",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4249892507,
+       "hash_b": 1874023749,
+       "name": "q00000016_00_1014",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 576680782,
+       "hash_b": 1694917660,
+       "name": "q00000016_00_1553",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1694871788,
+       "hash_b": 947438842,
+       "name": "q00000016_00_1015",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 378158132,
+       "hash_b": 3223615035,
+       "name": "q00000016_00_1016",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1561717897,
+       "hash_b": 419796576,
+       "name": "q00000016_00_1554",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2397026883,
+       "hash_b": 2549081988,
+       "name": "q00000016_00_1017",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3894346682,
+       "hash_b": 941855427,
+       "name": "q00000016_00_1018",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3309333246,
+       "hash_b": 1322125279,
+       "name": "q00000016_00_1555",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3067078182,
+       "hash_b": 3063067934,
+       "name": "q00000016_00_1556",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1883932109,
+       "hash_b": 1877476220,
+       "name": "q00000016_00_1019",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2045702382,
+       "hash_b": 125287276,
+       "name": "q00000016_00_1020",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Friendly Visit",
+      "ガルドノック砦に向かい\r\nキースヒルトの命の器を奪還する",
+      "Go to Drawan Village and find out how to enter Gardnox Fortress",
+      "Talk to Sunny in the Drawan Village inn",
+      "Go to the Orcs' location",
+      "Defeat the Orcs to obtain the key to the fortress",
+      "Pick up the key to Gardnox Fortress",
+      "Break into Gardnox Fortress by using the key",
+      "Find a way to enter the heart of the fortress",
+      "Use the levers to open the main gate of the fortress",
+      "Search for the Vessel of Life",
+      "Defeat Mogok",
+      "Report back to Leo in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "98fdc1933210f077d3aa62b52fba8b741c5b620487e7b2be0513b1191e35696e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4160146390,
+       "hash_b": 1261871771,
+       "name": "q60200022_00_198",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4160146390,
+       "hash_b": 1261871771,
+       "name": "q60200022_00_198",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 552216090,
+       "hash_b": 3685697837,
+       "name": "q60200022_00_2756",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1006724632,
+       "hash_b": 3835705019,
+       "name": "q60200022_00_2763",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クリスマスイベントNPCセット用",
+      "",
+      "メリークリスマス",
+      "(ﾒ|メ|め)(ﾘ|リ|り)(ｰ|ー).*(ｸ|ク|く)(ﾘ|リ|り)(ｽ|ス|す)(ﾏ|マ|ま)(ｽ|ス|す)"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20070006",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20070006",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32800
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20070006",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32816
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20070006",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33496
+  },
+  {
+   "path": "quest\\20070006\\q20070006_st0545",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 33720
+  },
+  {
+   "path": "quest\\20070006\\st0545_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34400
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20070006_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 35064
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20070006_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 35104,
+   "stream": {
+    "sha256": "6359406de51b2ca66ee9dfe9490de8eac770a490be9494455b5a5b65f83e9f49",
+    "zlib": "eJztUs9LVFEUfo4/goFZtItocRGC2j1/VBIiDDyLgikyy1WI1U0HdEbHKXQT79y0zDdi4/TLdBzFHMtyxgxKVPR/iJZu4syb5kHraFfnXt+AFbRxIYGHd+C875z7fd95754NGJqntETbGQfc7Kd84Nmum3lftIVfV/202fLp6Nsv7bIucbOIHaTa42YRq6S61M0iVuNqlVEePnIodjd7/rHhYuWUW9nv891b35JXXaxCzgU/L09d8/xo1/6f+Emxl/pl2n78K8r3ULtC24/dRE+1rp/Sdf1kq663Vp+o2zVQpddU/Y7U6bV/jFRV12pnIuEudjHEWXNHMNTOomHmD4WjHTyi5TaSzvR6wRxEyDgzzxEGUIwVYAphxB6cQxHzee3hCYktryCMawjDCEkUDxFG6y/4A43M39Tob6DTCAIhhYL6FvV93vyTuDMxm9ucsUc/yr4YQriPsOAs0mDGHn2D8N6eXUKIOalNKQxpJW9p9to9+51FQ4XNOOmQOprgmC9ccvnMklZ+XCjdBMIr4kVBxTTRISz6vAivVcdSXi0isIcJiROZHV9H+LAtrValsSHlnYp5n7ewsSqVxFh+ZBLhGfkqpK1iXwmYUFhYQiEU/lKxxqSDojPaVTpIqoUHFPtSftKU65ig9BJky9WRkghZhEeKJZVbW3aeJnbKb38WRZ1WG2flCaGoST2TW7WUMSUt+7S0+JqaK7qisQXN4Ld4W5TRX2c8xLuCvJcFQ6zS4Dfa+uWlaOGdnZVaE+8OR6LyhsjBCO+5zXujdE8M3hm8wyOs/vIl4xyTP76B9bkvVwINfx1gx0Kc3zztzhty5rj2CwyksZM="
+   }
+  }
+ ]
+}

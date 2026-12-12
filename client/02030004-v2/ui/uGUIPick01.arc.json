@@ -1,0 +1,40 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\pick_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "0fa4d3caecd90aba18c04bac4d213c2cd70054cfbafe07066d19d6b991cdacbd",
+    "zlib": "eJxz93VhYGJmZEAGnFA8A4i3AjE7EIekVpSEpyaB5S9seXQrNpjhP0w9SHfvGTaxhjePZQSgYkxA3Fr1rdXz8uJCeagYMxA/YOqbwy764IwBVIwFiC9WJ175uPLDNGeoGCtI7Tb/yWr5b0pCoGJsQBwwg7Hrp+CWOUlQMZC7ft0P+VFcsvBIEVSMA4hf73cV5Dl2RLKFgTLwHwgYBhAwMgwuwEpj8zmwiLExDA3ATqY+FjxyTAwjEzBT2byCzOTs+KLU5MzUstT41DwEH8jNKoBwM0tSc+OLU3NSk0uQBPLyMYQSc3LSU5EFUHk5mbmZqCaUYFMRn5tYwRCUmpwKdAOcDgbbpVCekZmcoQBSq1CSr1BanMrgl1+SkZmXzhCSmJ2q4JiTA2YwROaXKiQn5gFtUMjIz0lRyM0vSlXIT1MAqi0Ga9cDKSmCmJSUmK4AFE4rzclRSMxLUahEaC6CWK8A9BlQbypYfTEOvXoMALnirIQAAAAAAA=="
+   }
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33208
+  },
+  {
+   "path": "ui\\00_common\\btn_emphasis",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 58600
+  },
+  {
+   "path": "ui\\00_common\\btn_toggle",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 60264
+  },
+  {
+   "path": "ui\\02_pick\\pick01",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 63112
+  }
+ ]
+}

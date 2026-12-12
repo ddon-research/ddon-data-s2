@@ -1,0 +1,31 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "大木の様子を調べた",
+      "特に異常は見つからない",
+      "大木の様子を調べた",
+      "少し皮がはがれている",
+      "大木の様子を調べた",
+      "いたって健康のようだ",
+      "大木の様子を調べた",
+      "ずいぶんと傷んでいる",
+      "大木の様子を調べた"
+     ]
+    }
+   }
+  }
+ }
+}

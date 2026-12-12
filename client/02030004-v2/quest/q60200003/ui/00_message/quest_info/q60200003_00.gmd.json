@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6ba303c56cd748b94bfc217dfc544a8a851daaf77a96a8d2c7fe7b37da187f0e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1518742891,
+       "hash_b": 1369668183,
+       "name": "q60200003_00_141",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1518742891,
+       "hash_b": 1369668183,
+       "name": "q60200003_00_141",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 971722365,
+       "hash_b": 2372634725,
+       "name": "q60200003_00_1972",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 857044325,
+       "hash_b": 1056306607,
+       "name": "q60200003_00_1992",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Signs of Chaos",
+      "新たな任務を受けるため、再びアイザックを訪ねる",
+      "Confirm the details from the Arisen Corps Regimental Soldier",
+      "Talk to Isaac in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

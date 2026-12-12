@@ -1,0 +1,221 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\stream\\note\\jp\\pw\\pw_f05_07\\pw_f05_07",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_atk_s_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_atk_s_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_atk_s_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_atk_m_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_atk_m_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_atk_m_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_atk_l_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_atk_l_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_tame_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_tame_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dash_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dash_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_breath",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_s_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_s_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_s_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_m_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_m_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_m_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_l_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_l_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_die",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_pain_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_dam_pain_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_mgc_pri",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_mgc_post_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_mgc_post_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_act_bre_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_act_bre_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_04",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_05",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_06",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_07",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_08",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_02_b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_04_b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\wave\\hm_vo_pf_05_emo_06_b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\hm_vo_pf_05",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\vo\\pf_05\\hm_vo_pf_05",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

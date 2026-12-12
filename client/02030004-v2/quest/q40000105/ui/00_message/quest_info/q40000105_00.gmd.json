@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "aaff3d28c9ba092cd58d9f4adcd17c8184dd875a75983e7f41b03d6baebd120c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 749743601,
+       "hash_b": 3568949300,
+       "name": "q40000105_00_105",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 749743601,
+       "hash_b": 3568949300,
+       "name": "q40000105_00_105",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Enemy of the Valley",
+      "俺ぁ、ある程度の魔物はさばけるが、<LQEM>には背を向けちまった\r\n宝探しも命あっての物種だからな\r\nもしあんな奴を<LQVA>匹倒せる奴がいるなら教えてほしいね"
+     ]
+    }
+   }
+  }
+ }
+}

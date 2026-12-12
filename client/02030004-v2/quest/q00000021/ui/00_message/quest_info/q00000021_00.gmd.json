@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "039c595d0ea4703372b056862adc2d705db6d101cffcf9f56186cb7ea446ccaa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2056504230,
+       "hash_b": 3927968641,
+       "name": "q00000021_00_21",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2056504230,
+       "hash_b": 3927968641,
+       "name": "q00000021_00_21",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 744250911,
+       "hash_b": 3029213877,
+       "name": "q00000021_00_1037",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1465285351,
+       "hash_b": 31070431,
+       "name": "q00000021_00_1196",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1251796966,
+       "hash_b": 457332722,
+       "name": "q00000021_00_1038",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3536413073,
+       "hash_b": 1284097613,
+       "name": "q00000021_00_1039",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1449778260,
+       "hash_b": 2437082668,
+       "name": "q00000021_00_1040",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3460061731,
+       "hash_b": 3330899859,
+       "name": "q00000021_00_1041",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3182679803,
+       "hash_b": 1054199122,
+       "name": "q00000021_00_1042",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Quandary of Soldiers",
+      "Go after Leo who has disappeared and is heading for the Third Ark",
+      "Procure a ship in the Temple's harbor to go to the Third Ark",
+      "Prepare and head to the Third Ark by ship",
+      "Seek out Gerd in the Third Ark",
+      "Go after Leo",
+      "Hold off Leo",
+      "Head towards the depths of the Third Ark",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

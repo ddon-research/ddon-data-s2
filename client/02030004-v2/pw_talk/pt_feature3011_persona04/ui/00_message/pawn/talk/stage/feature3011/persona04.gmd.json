@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "主の手を煩わせぬよう、自戒する――！",
+      "異界は、訪れし覚者の力が反映される\r\n敵の力もまた同様",
+      "さまよえる戦徒はもはや、意思なき影\r\n盲目に覚者を求める、倒すべき敵",
+      "異界の狭間はどの世界にも属さぬ淵\r\nそれゆえ空虚でただ、静か――",
+      "急ぎ、ロスト対象の救出を"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1084 @@
+{
+ "class": "rGUI",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui": {
+    "V21f13": {
+     "attr": 0,
+     "update_time": 1401088510,
+     "instance_id": 5,
+     "flow_id": 4,
+     "variable_id": 1,
+     "start_instance_index": 1,
+     "inst_exe_param_num": 3,
+     "vertex_buffer_size": 0,
+     "base_z": 2,
+     "framerate_mode": 1,
+     "language_setting_no": 0,
+     "view_size": [1297, 720],
+     "start_flow_index": 1,
+     "inst_exe_param_offset": 1,
+     "sections": {
+      "animations": [
+       {
+        "id": 1,
+        "object_num": 2,
+        "sequence_num": 1,
+        "drawable_object_num": 1,
+        "animate_param_num": 1,
+        "object_index": 0,
+        "name_offset": 0,
+        "sequence_index": 0
+       }
+      ],
+      "sequences": [
+       {
+        "id": 1,
+        "frame_count": 17,
+        "name_offset": 13
+       }
+      ],
+      "objects": [
+       {
+        "id": 1,
+        "init_param_num": 0,
+        "animate_param_num": 0,
+        "next_index": 4294967295,
+        "child_index": 1,
+        "name_offset": 0,
+        "dti_id": 473969240,
+        "init_param_index": 0,
+        "obj_sequence_index": 0,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 2,
+        "init_param_num": 21,
+        "animate_param_num": 1,
+        "next_index": 4294967295,
+        "child_index": 4294967295,
+        "name_offset": 21,
+        "dti_id": 459477923,
+        "init_param_index": 0,
+        "obj_sequence_index": 1,
+        "extend_data_offset": 4294967295
+       }
+      ],
+      "obj_sequences": [
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 21,
+        "param_index": 0
+       },
+       {
+        "attr": 2,
+        "init_param_num": 0,
+        "param_num": 1,
+        "loop_start": 0,
+        "frame_count": 17,
+        "init_param_index": 21,
+        "param_index": 0
+       }
+      ],
+      "init_params": [
+       {
+        "param_type": 18,
+        "prop_name_offset": 93,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 104,
+        "value": {
+         "control_point": {
+          "horizontal": "left",
+          "vertical": "top"
+         }
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 117,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 122,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 127,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 132,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 137,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 146,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 164,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 182,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 198,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 214,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 230,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 238,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 247,
+        "value": {
+         "inline": 2
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 260,
+        "value": {
+         "vectors": [
+          [32.0, 16.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 7,
+        "prop_name_offset": 265,
+        "value": {
+         "ints": [1]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 273,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 280,
+        "value": {
+         "vectors": [
+          [255.0, 255.0, 255.0, 255.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 292,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 300,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 32.0, 16.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 292,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 313,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 318,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 137,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 333,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 146,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 164,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 182,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 198,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 214,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 122,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 127,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 132,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 343,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 348,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 238,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 353,
+        "value": {
+         "inline": 2
+        }
+       },
+       {
+        "param_type": 13,
+        "prop_name_offset": 366,
+        "value": {
+         "ints": [-1]
+        }
+       },
+       {
+        "param_type": 11,
+        "prop_name_offset": 377,
+        "value": {
+         "ints": [1]
+        }
+       },
+       {
+        "param_type": 16,
+        "prop_name_offset": 389,
+        "value": {
+         "ints": [1]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 400,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 117,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 292,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 313,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 318,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 137,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 406,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 415,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 333,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 426,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 146,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 164,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 182,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 198,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 214,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 122,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 127,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 132,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 343,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 348,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 238,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 353,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 443,
+        "value": {
+         "vectors": [
+          [1.0, 1.0, 1.0, 1.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 454,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 292,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 313,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 318,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 137,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 406,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 415,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 333,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 426,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 146,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 164,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 182,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 198,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 214,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 122,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 127,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 132,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 343,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 348,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 238,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 353,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 443,
+        "value": {
+         "vectors": [
+          [1.0, 1.0, 1.0, 1.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 454,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       }
+      ],
+      "params": [
+       {
+        "param_type": 4,
+        "key_num": 18,
+        "parent_id": 2,
+        "prop_name_offset": 300,
+        "frame_offset": 0,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 32.0, 16.0],
+          [32.0, 0.0, 64.0, 16.0],
+          [64.0, 0.0, 96.0, 16.0],
+          [0.0, 16.0, 32.0, 32.0],
+          [32.0, 16.0, 64.0, 32.0],
+          [64.0, 16.0, 96.0, 32.0],
+          [0.0, 32.0, 32.0, 48.0],
+          [32.0, 32.0, 64.0, 48.0],
+          [64.0, 32.0, 96.0, 48.0],
+          [0.0, 48.0, 32.0, 64.0],
+          [32.0, 48.0, 64.0, 64.0],
+          [64.0, 48.0, 96.0, 64.0],
+          [0.0, 64.0, 32.0, 80.0],
+          [32.0, 64.0, 64.0, 80.0],
+          [64.0, 64.0, 96.0, 80.0],
+          [0.0, 80.0, 32.0, 96.0],
+          [32.0, 80.0, 64.0, 96.0],
+          [64.0, 80.0, 96.0, 96.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "key_num": 1,
+        "parent_id": 4,
+        "prop_name_offset": 467,
+        "frame_offset": 18,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "key_num": 1,
+        "parent_id": 2,
+        "prop_name_offset": 467,
+        "frame_offset": 19,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "key_num": 1,
+        "parent_id": 3,
+        "prop_name_offset": 467,
+        "frame_offset": 20,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       }
+      ],
+      "instances": [
+       {
+        "id": 2,
+        "attr": 0,
+        "next_index": 4294967295,
+        "child_index": 4294967295,
+        "init_param_num": 22,
+        "name_offset": 0,
+        "dti_id": 497711579,
+        "init_param_index": 21,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 3,
+        "attr": 0,
+        "next_index": 4294967295,
+        "child_index": 2,
+        "init_param_num": 22,
+        "name_offset": 28,
+        "dti_id": 1100687399,
+        "init_param_index": 43,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 4,
+        "attr": 0,
+        "next_index": 4294967295,
+        "child_index": 0,
+        "init_param_num": 22,
+        "name_offset": 33,
+        "dti_id": 1100687399,
+        "init_param_index": 65,
+        "extend_data_offset": 4294967295
+       }
+      ],
+      "flows": [
+       {
+        "id": 2,
+        "flow_type": 1,
+        "attr": 0,
+        "name_offset": 42,
+        "next_index": 0
+       },
+       {
+        "id": 1,
+        "flow_type": 0,
+        "attr": 0,
+        "name_offset": 46,
+        "next_index": 2
+       },
+       {
+        "id": 3,
+        "flow_type": 2,
+        "attr": 0,
+        "name_offset": 52,
+        "next_index": 0
+       }
+      ],
+      "flow_processes": [
+       {
+        "is_loop": 0,
+        "loop_start": 0,
+        "total_frame": 0,
+        "param_num": 0,
+        "param_index": 1,
+        "action_num": 0,
+        "end_condition_type": 2,
+        "end_condition_param": 0,
+        "next_index": 0,
+        "action_index": 0
+       }
+      ],
+      "flow_inputs": [],
+      "flow_switches": [],
+      "flow_functions": [],
+      "actions": [],
+      "input_conditions": [],
+      "switch_operators": [],
+      "switch_conditions": [],
+      "variables": [],
+      "textures": [
+       {
+        "id": 1,
+        "rtype": 0,
+        "resize": false,
+        "l": 0,
+        "t": 0,
+        "r": 128,
+        "b": 128,
+        "clamp": [0.0, 0.0, 1.0, 1.0],
+        "inv_size": [0.0078125, 0.0078125],
+        "path_offset": 57,
+        "name_offset": 83
+       }
+      ],
+      "fonts": [],
+      "font_filters": [],
+      "messages": [],
+      "gui_resources": [],
+      "general_resources": [],
+      "camera_settings": [],
+      "keys": [
+       {
+        "frame": 0,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 1,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 2,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 3,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 4,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 5,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 6,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 7,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 8,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 9,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 10,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 11,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 12,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 13,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 14,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 15,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 16,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 17,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 3,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 3,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 3,
+        "mode": 0,
+        "curve_offset": 0
+       }
+      ],
+      "extend_data": [],
+      "strings": [
+       "fix_clanicon",
+       "DEFAULT",
+       "f_icon",
+       "Null",
+       "Null_all",
+       "End",
+       "Start",
+       "icon",
+       "ui\\00_common\\clan_icon_ID",
+       "clan_icon",
+       "BlendState",
+       "ControlPoint",
+       "Mask",
+       "PosX",
+       "PosY",
+       "PosZ",
+       "Priority",
+       "ReferencePosition",
+       "ReferenceRotation",
+       "ReferenceScaleX",
+       "ReferenceScaleY",
+       "ReferenceScaleZ",
+       "Reverse",
+       "Rotation",
+       "SamplerState",
+       "Size",
+       "Texture",
+       "Tiling",
+       "VertexColor",
+       "Visible",
+       "mTextureRect",
+       "Play",
+       "Mouse Reaction",
+       "Alignment",
+       "SclX",
+       "SclY",
+       "ColorControl",
+       "ResourceId",
+       "AnimationId",
+       "SequenceId",
+       "Speed",
+       "DrawPass",
+       "DepthState",
+       "ResolutionAdjust",
+       "ColorScale",
+       "AmbientColor",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "vertices": [],
+      "absent": [
+       "camera_settings"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

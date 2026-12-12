@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うわぁ――\r\nここ、一体何でできているんでしょう\r\n灯りとか見たことない形です\r\nどうやって光ってるんだろう",
+      "変な魔物がいるみたいですよ、覚者さま\r\n外にいる普通のとは違って\r\n金色の装具がついたヤツが",
+      "床も壁も、見たことない細工です\r\nすごいなぁ\r\n作った人達の工房を見てみたいですね",
+      "うーん、何だろう\r\nさっきから誰かの声みたいなものが\r\n聞こえるような、聞こえないような――",
+      "ヘンテコな間取りですね\r\n外から見るよりずっと広いや\r\nどうなっているんでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

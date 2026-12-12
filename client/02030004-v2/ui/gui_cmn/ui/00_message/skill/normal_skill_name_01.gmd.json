@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a07f5e4d63ecabe14fe8cd2af998fe4c5409555b7d403007a44f86135b83e116"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3715217581,
+       "hash_b": 1355340910,
+       "name": "NORMAL_SKILL_NAME_01_4",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 822436591,
+       "hash_b": 522858080,
+       "name": "NORMAL_SKILL_NAME_01_5",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3881473582,
+       "hash_b": 850002323,
+       "name": "NORMAL_SKILL_NAME_01_13",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1210463482,
+       "hash_b": 1489540413,
+       "name": "NORMAL_SKILL_NAME_01_14",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4204517936,
+       "hash_b": 1774847880,
+       "name": "NORMAL_SKILL_NAME_01_18",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 213487489,
+       "hash_b": 4136720732,
+       "name": "NORMAL_SKILL_NAME_01_19",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3187958091,
+       "hash_b": 3348351977,
+       "name": "NORMAL_SKILL_NAME_01_15",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2131991001,
+       "hash_b": 3171888852,
+       "name": "NORMAL_SKILL_NAME_01_16",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2301742184,
+       "hash_b": 575959040,
+       "name": "NORMAL_SKILL_NAME_01_17",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 263726607,
+       "hash_b": 4125331379,
+       "name": "NORMAL_SKILL_NAME_01_22",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4187648958,
+       "hash_b": 1790497127,
+       "name": "NORMAL_SKILL_NAME_01_23",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Onslaught",
+      "Dire Onslaught",
+      "Guard Break",
+      "Strong Guard Break",
+      "Jump Slash",
+      "Helm Splitter",
+      "Guard",
+      "Deflect",
+      "Linking Throw",
+      "Controlled Fall",
+      "Gouge"
+     ]
+    }
+   }
+  }
+ }
+}

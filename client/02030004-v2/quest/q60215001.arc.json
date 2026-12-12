@@ -1,0 +1,70 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60215001",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60215001_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32816,
+   "stream": {
+    "sha256": "c9c46a11957b2a68f4ca3789986d9ff92857ae0ceefc5eabff11379837571b32",
+    "zlib": "eJxz93VhYGJmZEAGHFDcB8RGQCl2IB2SWlESnpoElu/l38n/nfeaJYjNCMUwMUGoGUxA7KGwuKzX0KpHCSrGDMQT1uiw+jSnlZhAxViA2H7Zt3dGCz7edoOKsQLx79kTTpi/mv4lAirGBsQ9skcDOqpjFmdBxUDuYlIKWFcwPzq6hmEUUAL+AwG1zQTFDxsVzWNiGAW0AMxUNo+FCmawkqmv0MzAyNDUwMAw3sAg3tDYhJCApakphogZhgiaLiNjUwsMEUsMEXMGt8SixLxEhYCcxMy8YoWQoszEHCuFZwtaXqzqfNy47um6jsdNXc+nrmJ43LTicfOqx02LHjfPe9y083HT/sfNex43dj9u6nyyq/vJ7m1A1S9Wbn6+ZcPjpkkvGuc9buzl5Xo6tf/lwp4Xyxc/27jrcePqZz0THzc1MDjn56VlFuUqlGeWZCjY+AU4KxiZGljYKWTmKdgEB/iHKFiYm9sxIExdtf/Z/N0gUxf2PG5sY3i5dsrzzpUg/oq+J3smPG6c+bipm+Fl79bHjT0vJux93LjwceOyx40tjxtXgcnuZ32LgIoYnnZuetwENGE+WOm6x01NQNOe7Gh43tkONAyqKCi1IL+oRKEkH7fDAGsR8HEAAAAAAAAA"
+   }
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60215001",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33304
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60215001",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33456
+  },
+  {
+   "path": "quest\\60215001\\fa005_marker_om",
+   "type_id": 447335827,
+   "quality": 2,
+   "offset": 33536
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60215001",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33592
+  },
+  {
+   "path": "quest\\60215001\\st0120_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34376
+  },
+  {
+   "path": "quest\\60215001\\st0120_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34400
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60215001_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34448
+  },
+  {
+   "path": "quest\\60215001\\q60215001_st0120",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 34488
+  }
+ ]
+}

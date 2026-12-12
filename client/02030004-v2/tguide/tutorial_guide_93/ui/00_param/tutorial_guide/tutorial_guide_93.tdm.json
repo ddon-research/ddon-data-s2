@@ -1,0 +1,31 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 93,
+     "title_gmd_idx_text": "Bazaar",
+     "category_gmd_idx": 314,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 115
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 115
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 177
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "944ced9cfd51f35a3642425a9a7f8ce7811fe507a3b379a191e812d341627635"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1597682881,
+       "hash_b": 409616332,
+       "name": "q60205001_00_137",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1597682881,
+       "hash_b": 409616332,
+       "name": "q60205001_00_137",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4164015647,
+       "hash_b": 3286682930,
+       "name": "q60205001_00_1963",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2273003992,
+       "hash_b": 3219472206,
+       "name": "q60205001_00_1964",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1617186920,
+       "hash_b": 2486000781,
+       "name": "q60205001_00_1962",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dowe Valley Trial: The Cries from the Bottom of the Well",
+      "ダウ渓谷の問題解決のため\r\n見捨てられた井戸を調査し\r\n内部を確認する",
+      "見捨てられた井戸へ向かい内部を確認する",
+      "Defeat the demonic threat",
+      "Report to Hayden in Jingen village"
+     ]
+    }
+   }
+  }
+ }
+}

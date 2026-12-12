@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0d87f808a6784cf3e57016510d9b3526827cf10014599887695f92ecc6dd4691"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 265644387,
+       "hash_b": 26543025,
+       "name": "CUSTOM_SKILL_INFO_03_32",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2543609492,
+       "hash_b": 2385521910,
+       "name": "CUSTOM_SKILL_INFO_03_37",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4193729746,
+       "hash_b": 2664324453,
+       "name": "CUSTOM_SKILL_INFO_03_33",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1451990534,
+       "hash_b": 4104964555,
+       "name": "CUSTOM_SKILL_INFO_03_34",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1639854885,
+       "hash_b": 292254242,
+       "name": "CUSTOM_SKILL_INFO_03_36",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3828773068,
+       "hash_b": 3316538238,
+       "name": "CUSTOM_SKILL_INFO_03_38",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 303310205,
+       "hash_b": 1526007210,
+       "name": "CUSTOM_SKILL_INFO_03_39",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2695482295,
+       "hash_b": 1811388191,
+       "name": "CUSTOM_SKILL_INFO_03_35",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2395210508,
+       "hash_b": 814870474,
+       "name": "CUSTOM_SKILL_INFO_03_42",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3119623727,
+       "hash_b": 3579204643,
+       "name": "CUSTOM_SKILL_INFO_03_40",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1339292574,
+       "hash_b": 1242368759,
+       "name": "CUSTOM_SKILL_INFO_03_41",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2028361405,
+       "hash_b": 2949296414,
+       "name": "CUSTOM_SKILL_INFO_03_43",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1419000351,
+       "hash_b": 2778603473,
+       "name": "CUSTOM_SKILL_INFO_03_131",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 4168146422,
+       "hash_b": 1138986828,
+       "name": "CUSTOM_SKILL_INFO_03_132",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fire multiple arrows in quick succession.\r\nStaggers large enemies.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases arrows fired (3→5).</COL>",
+      "Fires a shot capable of piercing multiple targets.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Shortens the interval between hits,\r\nincreasing the likelihood of hitting more times.</COL>",
+      "Fires three arrows in a wedge pattern.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases arrows fired (3→5).</COL>",
+      "Fires an arrow that produces a deafening\r\nblare on impact, breaking enemy guard.\r\nWill also launch nearby enemies.\r\n<COL ffdc78>LV UP: Increases blow power.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Sends a wall of arrows skyward to\r\nrain down on a broad area.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases number of hits.</COL>",
+      "Looses a spinning arrow that delivers a\r\nbarrage of hits to an area.\r\nEspecially effective with status arrows.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases number of hits.</COL>",
+      "Applies an explosive stun effect to all\r\narrows loaded. Increases damage inflicted.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Draws the bow with all the user's might,\r\nthen looses a shot straight ahead.\r\nPower increases if released immediately.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases total charge stages (1→2).</COL>",
+      "Quickly dodges backwards, creating distance\r\nbetween you and your enemies.\r\n<COL ffdc78>LV UP: Decreases Stamina cost.\r\nIncreases Endurance during usage.\r\nLV.6: Motion changes. Increases invulnerability time.</COL>",
+      "Coat multiple arrows in gunpowder and send them\r\nskyward to rain down on a broad area.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases arrows fired (3→5).</COL>",
+      "Continously shoot multiple arrows as you press\r\nthe button. As you shoot more arrows, it becomes\r\neasier to stagger enemies.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases attack speed.</COL>",
+      "全霊の力で弓を引き、絶大な威力の矢を放つ\r\n溜め満了の瞬間に放つと威力が大幅に上昇し、\r\n残り体力が低い敵ほど効果が高い\r\n<COL ffdc78>LV UP毎に攻撃威力の上昇\r\nLV.６で溜め時間短縮</COL>",
+      "連鎖的に爆発する火薬を巻きつけた矢を\r\n上空に放つ\r\n射撃時にボタン長押しで起爆高度が上昇\r\n<COL ffdc78>LV UP毎に攻撃威力の上昇\r\nLV.６で爆発回数増加</COL>",
+      "敵に密着し、矢筒内の矢を全て番えて渾身の力で放つ\r\nしがみつき状態からでも可能\r\n<COL ffdc78>LV UP毎に攻撃威力の上昇\r\nLV.６で溜め段階上昇（２→３）\r\nボタン入力回数減少</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "588919e44403ee3a02fc936eb43785b20fdfd7ac4510f284533466de39a8e19e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1014810042,
+       "hash_b": 3324491833,
+       "name": "q40200086_00_424",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1014810042,
+       "hash_b": 3324491833,
+       "name": "q40200086_00_424",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "憎きハーブ泥棒",
+      "もう、信じられない！\r\n干しておいたハーブが根こそぎ消えたんですよ\r\nきっと<LQEM>が持っていったに決まってます\r\nハーブを摘んでいる時から<LQVA>匹くらい\r\nずっと周囲をうろついていましたから！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c33b13ecdca0b18cfc8c20710fdcc482fc13ecc29b5c0505fef3bd1e35d72e87"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4029894493,
+       "hash_b": 297365026,
+       "name": "q20070004_00_151",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4029894493,
+       "hash_b": 297365026,
+       "name": "q20070004_00_151",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4029894493,
+       "hash_b": 297365026,
+       "name": "q20070004_00_151",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4029894493,
+       "hash_b": 297365026,
+       "name": "q20070004_00_151",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1624762580,
+       "hash_b": 2845295574,
+       "name": "q20070004_00_1029",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2544126421,
+       "hash_b": 3597498575,
+       "name": "q20070004_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1021863086,
+       "hash_b": 2198484429,
+       "name": "q20070004_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Perfect Warrior",
+      "レントの願いを聞き入れ\r\n対象の敵を討伐する",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "これは内緒の話だがな\r\nオーク砦で、暴れてくれる\r\n屈強な戦士を捜している――\r\n引き受けてくれるつもりなら\r\nこの場所へ向かい、レントという男に話しかけてくれ",
+      "Defeat the specified enemy within Gardnox Fortress",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

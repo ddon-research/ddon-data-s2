@@ -1,0 +1,56 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\wp\\wp302\\wp302042\\model\\wp302042_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302042\\model\\wp302042_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\obj_b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302042\\model\\wp302042_CMM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDCube0_CM",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302042\\model\\wp302042_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302042\\model\\wp302042_e_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302042\\model\\wp302042",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302042\\model\\wp302042",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\wp\\wp302\\wp302042\\model\\wp302042",
+   "type_id": 769761086,
+   "quality": 2
+  }
+ ]
+}

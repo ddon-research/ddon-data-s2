@@ -1,0 +1,36 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "You have my thanks!\r\nMight I ask of you to investigate the Volden Mines Large Tunnels?",
+      "As the story goes, the Volden\r\nTunnels' collapse is credited to a creature\r\nof grand proportions.",
+      "Arisen, I would ask that you \r\nconfirm the existence of such a troublesome\r\nbeast once and for all.",
+      "Fell the giant should it exist!\r\nDefeating the likes of a cyclops would come \r\nnatural to an Arisen of your prowess.",
+      "Also, while the rubble blocking\r\nthe entrance has been cleared, there's\r\nlike to be weak rock formations inside.",
+      "Should your path be blocked\r\nby rubble, there should be gunpowder barrels nearby.\r\nYou can use them to blast your way through.",
+      "――Otherwise, I've often heard that a \r\ncyclops lurks the tunnels. That sort of strength\r\nmight also work just as well!",
+      "What!?\r\nThe cause of the collapse wasn't a cyclops,\r\nbut rather a golem?",
+      "Ah, that explains it!\r\n'Tis no wonder it collapsed――",
+      "Alas, it's bothersome in its own right.\r\nWith this, it'll be a while afore we\r\ncan continue our redevelopment.",
+      "We'll have to doubly survey the area.\r\nLightly damaged areas may hold aught left.",
+      "Anyroad, you have my thanks.\r\nPray, make use of our spas at your leisure!",
+      "覚者さん、《ボルド大坑道》の巨人の件\r\nなにとぞよろしくお願いしますよ",
+      "あそこが再開発できるなら\r\nキノザにとってこれ以上ない朗報ですからな！"
+     ]
+    }
+   }
+  }
+ }
+}

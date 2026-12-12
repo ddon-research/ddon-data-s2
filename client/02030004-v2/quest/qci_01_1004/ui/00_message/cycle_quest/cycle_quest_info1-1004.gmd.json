@@ -1,0 +1,85 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b684612e3382560cddf52c280caa8f2cd4b90233385d5300411bd61c15c3bc9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2958853299,
+       "hash_b": 2475551405,
+       "name": "CYCLE_QUEST_INFO_46",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4251786026,
+       "hash_b": 2253464836,
+       "name": "CYCLE_QUEST_INFO_46ex1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 310473645,
+       "hash_b": 1450586902,
+       "name": "CYCLE_QUEST_INFO_46ex2",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2721877859,
+       "hash_b": 3479497428,
+       "name": "CYCLE_QUEST_INFO_47",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2731334360,
+       "hash_b": 3829467178,
+       "name": "CYCLE_QUEST_INFO_47ex1",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1293988447,
+       "hash_b": 879107640,
+       "name": "CYCLE_QUEST_INFO_47ex2",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ancient Temple's Death Struggle",
+      "おぞましい数の侵食魔が《シェドレアン大神殿》に\r\n跋扈しはじめた――魔物は神殿全域を蝕んでいるため\r\n討伐隊メンバーを２手に分けて一気に殲滅する作戦を\r\n遂行中とのことだ\r\n侵食が極度に進行した魔物も確認されているようで\r\n侵食魔への対策は怠らぬよう厳命が下っている",
+      "ダナ・セントラムのデリーンより\r\nシェドレアン大神殿での問題を確認せよ",
+      "本作戦進行中",
+      "フィンダム大陸にて、侵食魔の動きが\r\n活発になっているとの情報が届いている\r\nファーラナ平原にあるダナ村にて詳細を調べよ",
+      "シェドレアン大神殿全域に侵食魔が出現した\r\nアデルドナハと共する戦士が、急ぎ対応に向かったが\r\nおびただしい数の侵食魔を前に救援要請が届いている\r\nシェドレアン大神殿へ進攻し、侵食魔の拡がりを\r\n最小限に食い止めよ",
+      "戦果分析中",
+      "古代神殿に巣食った侵食魔は一掃された\r\nレスタニアの覚者への戦果は後程、通達される\r\nそれまでは待機とする",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

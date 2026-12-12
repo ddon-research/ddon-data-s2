@@ -1,0 +1,74 @@
+{
+ "class": "rEffectStrip",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect_strip": {
+    "V20080912": {
+     "header_320c": 0,
+     "joint_num": 0,
+     "total_vertex_num": 8,
+     "total_index_num": 0,
+     "params": [
+      {
+       "word_4": 0,
+       "vertices": [
+        {
+         "position": [88.65553, 0.0, 0.0],
+         "joints": [0, 0, 0, 0],
+         "normal": [0.0, 0.0, 1.0],
+         "weights": [255, 0, 0, 0]
+        },
+        {
+         "position": [62.68893, 0.0, -62.68893],
+         "joints": [0, 0, 0, 0],
+         "normal": [0.0, 0.0, 1.0],
+         "weights": [255, 0, 0, 0]
+        },
+        {
+         "position": [0.0, 0.0, -88.65553],
+         "joints": [0, 0, 0, 0],
+         "normal": [0.0, 0.0, 1.0],
+         "weights": [255, 0, 0, 0]
+        },
+        {
+         "position": [-62.68893, 0.0, -62.68893],
+         "joints": [0, 0, 0, 0],
+         "normal": [0.0, 0.0, 1.0],
+         "weights": [255, 0, 0, 0]
+        },
+        {
+         "position": [-88.65553, 0.0, 0.0],
+         "joints": [0, 0, 0, 0],
+         "normal": [0.0, 0.0, 1.0],
+         "weights": [255, 0, 0, 0]
+        },
+        {
+         "position": [-62.68893, 0.0, 62.68893],
+         "joints": [0, 0, 0, 0],
+         "normal": [0.0, 0.0, 1.0],
+         "weights": [255, 0, 0, 0]
+        },
+        {
+         "position": [0.0, 0.0, 88.65553],
+         "joints": [0, 0, 0, 0],
+         "normal": [0.0, 0.0, 1.0],
+         "weights": [255, 0, 0, 0]
+        },
+        {
+         "position": [62.68893, 0.0, 62.68893],
+         "joints": [0, 0, 0, 0],
+         "normal": [0.0, 0.0, 1.0],
+         "weights": [255, 0, 0, 0]
+        }
+       ],
+       "indices": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

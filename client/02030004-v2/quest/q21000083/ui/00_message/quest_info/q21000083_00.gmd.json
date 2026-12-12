@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9482f05c77572642222d910b2e41b22867d85955cfe41efab448501240aec0b9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 23786987,
+       "hash_b": 3667554847,
+       "name": "q21000083_00_363",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 23786987,
+       "hash_b": 3667554847,
+       "name": "q21000083_00_363",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 23786987,
+       "hash_b": 3667554847,
+       "name": "q21000083_00_363",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 23786987,
+       "hash_b": 3667554847,
+       "name": "q21000083_00_363",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 655524543,
+       "hash_b": 2160053591,
+       "name": "q21000083_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3209102536,
+       "hash_b": 3614727400,
+       "name": "q21000083_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3435694096,
+       "hash_b": 791211561,
+       "name": "q21000083_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "命知らずの地",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "ここ禁域にいれば、気味の悪い魔物に出くわすなんざ\r\n日常茶飯事もいいとこさ\r\nむしろ、その刺激がやめられない\r\nそう、そういう馬鹿な奴が集まってくるのさ\r\n――たまらないね",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

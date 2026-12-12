@@ -1,0 +1,51 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_s09",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_p205",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_p72",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_e29",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_p210",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_p213",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_p212",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_p211",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0873\\etc\\st0873_19m00n_p215",
+   "type_id": 355479284,
+   "quality": 2
+  }
+ ]
+}

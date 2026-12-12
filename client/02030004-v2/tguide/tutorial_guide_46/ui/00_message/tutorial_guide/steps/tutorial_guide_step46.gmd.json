@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "db49ccdd062a2b1b930ab58410de9596dbbc08c907884060311c971706bb2851"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 580388037,
+       "hash_b": 365539922,
+       "name": "TUTORIAL_STEP_150",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1841173909,
+       "hash_b": 3393503578,
+       "name": "TUTORIAL_STEP_149",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 233969956,
+       "hash_b": 3175263743,
+       "name": "TUTORIAL_STEP_280",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2813262156,
+       "hash_b": 43945501,
+       "name": "TUTORIAL_STEP_390",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《チャット》</COL>は、ゲームプレイ中に\r\n他のプレイヤーとコミュニケーションを\r\n取るための基本ツールです\r\n\r\nまた<COL ffdc78>《チャットログ》</COL>にはそれまでの\r\nチャット発言が記録され、\r\nゲーム中の状況告知も流れます\r\n\r\n【<KC UI_CHAT>】を押してチャットモードに\r\n切替え、発言を入力しましょう",
+      "表示させる情報はフィルタリングできます\r\n　【<KC UI_LB>／<KC UI_RB>】でチャンネル切替\r\n　（＋）からチャンネル追加\r\n\r\n　入力欄などで【<KC UI_RT>】を押すとログ拡大\r\n　【<KC KEY_UP>／<KC KEY_DOWN>】でログ確認\r\n\r\n<COL ffdc78>拡大した状態であれば、発言者を直接選んで\r\n話しかけたり、プロフィール確認やパーティー要請、\r\nフレンド申請できます</COL>",
+      "<COL ffdc78>誰に対して発言するかは\r\nチャット入力欄上の《対象メニュー》で\r\n切替えられます</COL>\r\n\r\n不特定多数向け、パーティーメンバー向け\r\nグループチャットメンバー向けなど、\r\n話しかける相手を変えたい場合に利用しましょう\r\n\r\n操作方法は入力欄下のガイドで確認できます",
+      "チャット会話対象タイプは、以下になります\r\n\r\n　<COL ffdc78>Say</COL> ：周りのプレイヤー\r\n　<COL ffdc78>Shout</COL> ：同ワールドのプレイヤー全員\r\n　<COL ffdc78>Party</COL> ：パーティーメンバー\r\n　<COL ffdc78>Tell</COL> ：特定の個人\r\n　<COL ffdc78>Clan</COL> ：クランメンバー\r\n　<COL ffdc78>Group</COL> ：グループチャットメンバー\r\n　<COL ffdc78>Entry Board</COL> ：エントリーボード参加者"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f04be0e9faeb58e3967b4d6ba4003bd9f49e952b6a2269dd5060dfad6512cfaa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3834562312,
+       "hash_b": 989569018,
+       "name": "q60200025_00_217",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3834562312,
+       "hash_b": 989569018,
+       "name": "q60200025_00_217",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2826337814,
+       "hash_b": 411934498,
+       "name": "q60200025_00_2806",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 807663713,
+       "hash_b": 1329991325,
+       "name": "q60200025_00_2807",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1457734040,
+       "hash_b": 3767172058,
+       "name": "q60200025_00_2808",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3468085231,
+       "hash_b": 3074550373,
+       "name": "q60200025_00_2809",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4293521200,
+       "hash_b": 705369224,
+       "name": "q60200025_00_2764",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1740400967,
+       "hash_b": 2109769015,
+       "name": "q60200025_00_2765",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 338945439,
+       "hash_b": 2241607670,
+       "name": "q60200025_00_2766",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2355520488,
+       "hash_b": 3528959561,
+       "name": "q60200025_00_2767",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3936803345,
+       "hash_b": 2107364110,
+       "name": "q60200025_00_2768",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 302566808,
+       "hash_b": 2992441985,
+       "name": "q60200025_00_2782",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Shape of Love for Someone (2)",
+      "シェリーの導きで意中の相手にお菓子を渡す",
+      "Make chocolate with the recipe you were given",
+      "Report to Shelly",
+      "Give chocolate to your favorite NPC",
+      "Report to Shelly",
+      "(ﾁ|チ|ち)(ｮ|ョ|ょ)(ｺ|コ|こ)(ﾚ|レ|れ)(ｰ|ー)(ﾄ|ト|と)",
+      "(ｴ|エ|え)(ﾘ|リ|り)(ｵ|オ|お)(ｯ|ッ|っ)(ﾄ|ト|と)",
+      "(ｸ|ク|く)(ﾗ|ラ|ら)(ｳ|ウ|う)(ｽ|ス|す)",
+      "(ﾒ|メ|め)(ｲ|イ|い)(ﾘ|リ|り)(ｰ|ー)(ﾌ|フ|ふ)",
+      "(ﾘ|リ|り)(ｽﾞ|ズ|ず)",
+      "(ｶﾞ|ガ|が)(ﾙ|ル|る)(ﾄﾞ|ド|ど)(ﾘ|リ|り)(ﾝ|ン|ん)"
+     ]
+    }
+   }
+  }
+ }
+}

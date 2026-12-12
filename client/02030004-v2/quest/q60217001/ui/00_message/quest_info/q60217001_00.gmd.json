@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8c860be27e14df8fbd14c76d7ff6829de425f2a6b734fff3ded7bf52766f0c72"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 798660850,
+       "hash_b": 1590461107,
+       "name": "q60217001_00_177",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 798660850,
+       "hash_b": 1590461107,
+       "name": "q60217001_00_177",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 203414463,
+       "hash_b": 1650928149,
+       "name": "q60217001_00_2367",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1793024582,
+       "hash_b": 3450560338,
+       "name": "q60217001_00_2368",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4069188657,
+       "hash_b": 2590035693,
+       "name": "q60217001_00_2369",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3182228833,
+       "hash_b": 1173208549,
+       "name": "q60217001_00_2370",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 637104918,
+       "hash_b": 304491610,
+       "name": "q60217001_00_2371",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2487901640,
+       "hash_b": 900512682,
+       "name": "q60217001_00_2366",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Kingal Canyon Trial: 悪逆の証明",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm with <NPC 2707> in <SPOT 879>",
+      "事件の調査を行う",
+      "魔物を討伐する",
+      "魔族の痕跡を調査する（残り２）",
+      "魔族の痕跡を調査する（残り１）",
+      "Report to <NPC 2707> in <SPOT 879>"
+     ]
+    }
+   }
+  }
+ }
+}

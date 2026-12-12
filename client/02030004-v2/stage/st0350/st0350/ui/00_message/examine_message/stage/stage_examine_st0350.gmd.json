@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "“すりきれた羊皮紙”",
+      "――このブリアのどこかには\r\n見る者の目を奪う、１０００のサファイアに\r\n匹敵する美しい財宝が眠ると言われている",
+      "それを知った村の者は財宝へと手を伸ばし\r\n海神がその行いに、怒りにて報いた――",
+      "財宝のありかは村に伝わり\r\nそして海神の怒りもまた伝わった――"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "57a13903963126f482c102b79c96f59b17e8424a03fff18863bb7881dc40f257"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1860233357,
+       "hash_b": 3582069674,
+       "name": "MSG_EDITCHNAME",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1257793702,
+       "hash_b": 216275912,
+       "name": "MSG_RESIZE_J",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3859662650,
+       "hash_b": 3950877799,
+       "name": "MSG_FLTRDEL",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4019021197,
+       "hash_b": 3697791877,
+       "name": "MSG_NOTABLEADDCH",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3154447808,
+       "hash_b": 13957179,
+       "name": "MSG_EDIT",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2645200747,
+       "hash_b": 1164187476,
+       "name": "MSG_DELCH",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 275639397,
+       "hash_b": 320958383,
+       "name": "MSG_GUIDE_EDTICH_J",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1256282612,
+       "hash_b": 1645565670,
+       "name": "MSG_EDITCH",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3146348417,
+       "hash_b": 2457469467,
+       "name": "MSG_SETFILTER",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1873886117,
+       "hash_b": 4223669528,
+       "name": "MSG_SELECT_J",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3577852300,
+       "hash_b": 1882593861,
+       "name": "MSG_SENDMSG_J",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1097298674,
+       "hash_b": 2245336750,
+       "name": "MSG_RECORD_J",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1519467620,
+       "hash_b": 81518201,
+       "name": "MSG_NONAME",
+       "link": 9
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 20945395,
+       "hash_b": 569761666,
+       "name": "MSG_VIEWLOG",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1794850363,
+       "hash_b": 445602306,
+       "name": "MSG_INPUTSTART",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 656127615,
+       "hash_b": 3053611420,
+       "name": "MSG_CHEDIT",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1522110570,
+       "hash_b": 1233828530,
+       "name": "MSG_CHATMODE",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3910069157,
+       "hash_b": 3259364721,
+       "name": "CHAT_MSG_INPUTMODE_JP",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3168597968,
+       "hash_b": 3454486814,
+       "name": "MSG_ADDCH",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1712412466,
+       "hash_b": 1231773338,
+       "name": "MSG_CHANGE_TO",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2631358904,
+       "hash_b": 1894339986,
+       "name": "MSG_SWITCH_CH",
+       "link": 15
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2731714045,
+       "hash_b": 1156124035,
+       "name": "MSG_NOT_SPEAK_A_WHILE",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 76988604,
+       "hash_b": 575085416,
+       "name": "MSG_NOT_SPEAK_A_FEW_SECONDS",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Enter channel name",
+      "Resize",
+      "Are you sure you want to delete this channel?",
+      "You cannot add anymore channels",
+      "Edit",
+      "Delete Channel",
+      "チャンネルの編集",
+      "Edit Channel",
+      "Set channel filter",
+      "Select",
+      "Send",
+      "History",
+      "You must enter a channel name.",
+      "View Log",
+      "Input",
+      "Edit Channel",
+      "Chat Mode",
+      "あ",
+      "Add Channel",
+      "Change Destination",
+      "Switch Channel",
+      "Cannot speak for a while.",
+      "Cannot speak for <VAL> seconds."
+     ]
+    }
+   }
+  }
+ }
+}

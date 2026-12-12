@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3d3f92096801dbf6152f5057bc4c38ce8165fb2589a74b8289a0eec275427799"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2686917718,
+       "hash_b": 371101097,
+       "name": "q40000293_00_293",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2686917718,
+       "hash_b": 371101097,
+       "name": "q40000293_00_293",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "大いに調べ究明すべき物",
+      "<LQIM>は大いに関心を寄せる所である\r\n<LQVA>つ持てるのであれば、こころゆくまで様々な角度からの検証ができよう\r\nもし何者か報せを見し者あれば、そう覚え応ずるを望む"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 48,
+     "polygon_num": 24,
+     "texture_num": 0,
+     "bounding_sphere": [532.6582, 481.7304, -1194.758, 2232.4824],
+     "bounding_box": [-763.243, 180.94322, -2987.5618, 0.0, 1828.5593, 782.5176, 598.0457, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [532.6582, 481.7304, -1194.758, 2232.4824]
+      }
+     ],
+     "materials": [
+      "SCR008_constant__12"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 48,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2815938614,
+       "index_ofs": 0,
+       "index_num": 72,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 47,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [532.6582, 481.7304, -1194.758, 2232.4824],
+         "aabb": [-763.243, 180.94322, -2987.5618, 0.0, 1828.5593, 782.5176, 598.0457, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 532.6582, 481.7304, -1194.758, 1.0, 1295.9011, 300.78717, 1792.8037, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:960-bytes:sha256-of-text:059d10eb0491806f",
+     "indices": "AQACAAAAAAACAAMABQAGAAQABAAGAAcACQAKAAgACAAKAAsADQAOAAwADAAOAA8AEQASABAAEAASABMAFQAWABQAFAAWABcAGQAaABgAGAAaABsAHQAeABwAHAAeAB8AIQAiACAAIAAiACMAJQAmACQAJAAmACcAKQAqACgAKAAqACsALQAuACwALAAuAC8A"
+    }
+   }
+  }
+ }
+}

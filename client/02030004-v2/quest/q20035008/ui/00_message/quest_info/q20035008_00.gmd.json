@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "304dad86db29fc41ba080f9ea58076d2966de4afc8e69309c51bcd368b495ab3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3862643301,
+       "hash_b": 1767010080,
+       "name": "q20035008_00_108",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3862643301,
+       "hash_b": 1767010080,
+       "name": "q20035008_00_108",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3862643301,
+       "hash_b": 1767010080,
+       "name": "q20035008_00_108",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3862643301,
+       "hash_b": 1767010080,
+       "name": "q20035008_00_108",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2436182438,
+       "hash_b": 3243067869,
+       "name": "q20035008_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Echoing Roars in the Tunnel",
+      "Defeat the enemy encountered",
+      "<NAME AREA>からの目撃情報を整理中\r\nおそらく強力な魔物の関与が濃厚とされる",
+      "あたしは――あんなでも、やっぱり実の息子ですから\r\n信じてやりたいんです\r\n予言だ神のお告げだと、回りの人は不気味がりますが\r\nあれは単に、怯えているだけなんです\r\nみんなに災いに遭って欲しくない一心で\r\n魔物が来る、近くまで来てる、と――",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+D:\ddon-data-s2\client\02030004-v3.new\sa\DX9\root\sc\DX9\root.spkg.hlsl\2127_ps_004c7354.hlsl(202,21-35): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
+D:\ddon-data-s2\client\02030004-v3.new\sa\DX9\root\sc\DX9\root.spkg.hlsl\2127_ps_004c7354.hlsl(229,21-35): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
+D:\ddon-data-s2\client\02030004-v3.new\sa\DX9\root\sc\DX9\root.spkg.hlsl\2127_ps_004c7354.hlsl(256,21-35): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
+D:\ddon-data-s2\client\02030004-v3.new\sa\DX9\root\sc\DX9\root.spkg.hlsl\2127_ps_004c7354.hlsl(283,21-35): warning X3571: pow(f, e) will not work for negative f, use abs(f) or conditionally handle negative values if you expect them
+

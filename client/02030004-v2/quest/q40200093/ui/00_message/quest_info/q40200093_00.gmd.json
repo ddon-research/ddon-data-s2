@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3cf77df34a225f9c5e790ab3c766cbb086787f4bf6fd25fe620d36eecff921d7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1556228936,
+       "hash_b": 4176582139,
+       "name": "q40200093_00_431",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1556228936,
+       "hash_b": 4176582139,
+       "name": "q40200093_00_431",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "見るのも嫌なヤツらの影",
+      "<LQIM>が<LQVA>個いるんですけど\r\nその、採りにいくのはちょっと――\r\n侵食魔に遭遇したらと思うと億劫になってしまって――"
+     ]
+    }
+   }
+  }
+ }
+}

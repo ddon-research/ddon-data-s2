@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6a6a9e627238cf4675e5a959183bd58bf1aad35836448d873fcee17c33c9fe50"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3998737823,
+       "hash_b": 2613694737,
+       "name": "q20095009_00_208",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3998737823,
+       "hash_b": 2613694737,
+       "name": "q20095009_00_208",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3998737823,
+       "hash_b": 2613694737,
+       "name": "q20095009_00_208",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3998737823,
+       "hash_b": 2613694737,
+       "name": "q20095009_00_208",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 944352940,
+       "hash_b": 420868357,
+       "name": "q20095009_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "よみがえる古戦士",
+      "Defeat the enemy encountered",
+      "先日から<NAME AREA>で\r\n怪しい影がうごめくのを見たと言う噂が広まっている",
+      "まぁ、俺に言わせてみればだが\r\n何も覚者ばかりが不老ではないということだ\r\n俺の言葉を疑うならば、この場所を訪れてみると良い\r\nきっと運が良ければ俺の言う\r\n不老の戦士に会えるかもな",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

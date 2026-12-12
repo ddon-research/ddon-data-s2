@@ -1,0 +1,26 @@
+{
+ "class": "rEmScaleTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_scale_table": {
+    "V257": {
+     "records": [
+      {
+       "bone_no": 7,
+       "frame": 30.0,
+       "scale": [1.0, 1.0, 1.0]
+      },
+      {
+       "bone_no": 7,
+       "frame": 15.0,
+       "scale": [1.5, 1.5, 1.5]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

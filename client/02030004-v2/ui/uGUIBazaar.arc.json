@@ -1,0 +1,224 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\03_bazzar\\pop_bazzarinfo",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 58160
+  },
+  {
+   "path": "ui\\03_bazzar\\bazzar_pos",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 61272
+  },
+  {
+   "path": "ui\\00_message\\ui\\bazaar",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 62216,
+   "stream": {
+    "sha256": "7c39daebb2ddd0efd0cfbd212b6703bfe68296940caed19a1957761e8a2f7df4",
+    "zlib": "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"
+   }
+  },
+  {
+   "path": "sound\\se\\id\\id_bazaar\\wave\\id_bazzer_sales",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 65800
+  },
+  {
+   "path": "sound\\se\\id\\id_bazaar\\id_bazaar",
+   "type_id": 366445307,
+   "quality": 2,
+   "offset": 101272
+  },
+  {
+   "path": "sound\\se\\id\\id_bazaar\\id_bazaar",
+   "type_id": 466372966,
+   "quality": 2,
+   "offset": 101384
+  },
+  {
+   "path": "ui\\00_message\\ui\\poptop_sel_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 101568,
+   "stream": {
+    "sha256": "8b8f452d0035c3f6b480a2f361c5eafb421cd9728a1e632c8dcad115c8f84768",
+    "zlib": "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"
+   }
+  },
+  {
+   "path": "ui\\00_common\\numbox",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 104592
+  },
+  {
+   "path": "ui\\00_common\\numpager",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 107056
+  },
+  {
+   "path": "ui\\00_common\\pulldown",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 108376
+  },
+  {
+   "path": "ui\\03_bazzar\\bazzar_itemsearch",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 111328
+  },
+  {
+   "path": "ui\\03_bazzar\\pop_itemlist",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 119096
+  },
+  {
+   "path": "ui\\00_common\\pop_tooltip",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 124128
+  },
+  {
+   "path": "ui\\00_common\\pop_cmd01",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 125440
+  },
+  {
+   "path": "ui\\03_bazzar\\pop_pricesetting",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 127584
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 132424
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 310544
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 528816
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 755848
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 984552
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 1200320
+  },
+  {
+   "path": "ui\\03_shop\\pop_sale00",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1230320
+  },
+  {
+   "path": "ui\\00_common\\btn_emphasis",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1235392
+  },
+  {
+   "path": "ui\\03_bazzar\\bazzar_dealsheet",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1237056
+  },
+  {
+   "path": "ui\\00_common\\topsel_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1244608
+  },
+  {
+   "path": "ui\\03_entryboard\\effect_btn_sortie_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1260184
+  },
+  {
+   "path": "ui\\00_common\\selector00",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1268824
+  },
+  {
+   "path": "ui\\00_common\\clan_emblembase00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1271120
+  },
+  {
+   "path": "ui\\00_common\\clan_emblembase01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1276784
+  },
+  {
+   "path": "ui\\00_common\\clanemblem\\emblem00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1283912
+  },
+  {
+   "path": "ui\\00_common\\clanemblem",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1284928
+  },
+  {
+   "path": "ui\\00_common\\clan_icon_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1287104
+  },
+  {
+   "path": "ui\\00_common\\clan_icon",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1290344
+  },
+  {
+   "path": "ui\\00_common\\pop_topsel",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1291288
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q00000028",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q00000028",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 35008
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q00000028",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 35024
+  },
+  {
+   "path": "ui\\00_message\\quest\\q00000028",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 35056
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q00000028_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 35440
+  },
+  {
+   "path": "quest\\00000028\\st0200_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 35480
+  },
+  {
+   "path": "quest\\00000028\\q00000028_st0571",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 35520
+  },
+  {
+   "path": "quest\\00000028\\q00000028_st0200",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 35688
+  },
+  {
+   "path": "quest\\00000028\\npc\\n0002",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 36376
+  },
+  {
+   "path": "quest\\00000028\\st0571_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 40584
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q00000028_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 40608,
+   "stream": {
+    "sha256": "a76c34e85d880ff46d89172710c00eb14afcb0559ae9d8eb93d30940a212a595",
+    "zlib": "eJxz93VhYGJmZEAGHFDcA8QSQCl2IB2SWlESnpoElj9fdPzphXW/AkBsRiiGiQlAzWACYj+T1gMaZoGFClAxZiBu7fI0YPyV3WkEFWMBYstNFyKmL5+l5gIVYwXih3bx2mGix+6FQcXYgHjaDq7NL1t4OzOgYiB3TZi0/vXkh70CVQyjgFLARKQ6ZiLVsaLx/wMBwygYMoAdhzgLA30BGwlqCw3AwMgi3sAg3sgCP9/QwNwATcTUAlONIYaIEYaIMZqIkYEZg6OCU1FmappCUGpxQWZJKsPj5vmPm7Y/blr0uHn148Z1LxfOeNzY8rhp0ovGeY8be5+2Ln3c1PO4qZvBsThbIbEovzQvRSEtv0jBt7I4MzGHwSc/PxuJr5BYolCSkQo0PCexUiG4JLEkMz9PISWzuKQoM7mEITwxJ1uhPLMkA6Y8Mw+sPCQ1tyAnVSEdbHzxwCgDAPP5uuYAAA=="
+   }
+  }
+ ]
+}

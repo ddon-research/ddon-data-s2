@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3b862bec145883205b3a0ca6a4af4d54f8db16e56ca5b1ede3675529b17338c8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1667178822,
+       "hash_b": 952316431,
+       "name": "NORMAL_SKILL_INFO_01_4",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2402024196,
+       "hash_b": 1998700545,
+       "name": "NORMAL_SKILL_INFO_01_5",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3705238124,
+       "hash_b": 3471917095,
+       "name": "NORMAL_SKILL_INFO_01_13",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1940246712,
+       "hash_b": 2761151625,
+       "name": "NORMAL_SKILL_INFO_01_14",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3239591538,
+       "hash_b": 2509325884,
+       "name": "NORMAL_SKILL_INFO_01_18",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 926575555,
+       "hash_b": 181016808,
+       "name": "NORMAL_SKILL_INFO_01_19",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2240251145,
+       "hash_b": 1002998365,
+       "name": "NORMAL_SKILL_INFO_01_15",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1150320027,
+       "hash_b": 1096052576,
+       "name": "NORMAL_SKILL_INFO_01_16",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2998020138,
+       "hash_b": 3725537716,
+       "name": "NORMAL_SKILL_INFO_01_17",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 876331597,
+       "hash_b": 163106311,
+       "name": "NORMAL_SKILL_INFO_01_22",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3256457212,
+       "hash_b": 2531496147,
+       "name": "NORMAL_SKILL_INFO_01_23",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Perform a continuous attack with your sword.",
+      "Pausing after your first swing allows you to follow\r\nup with a powerful concentrated attack.",
+      "Perform a strong overhead swing, holding down longer \r\nfor increased power that's capable of breaking an enemies \r\nguard. It is also possible to topple the enemy.\r\n<COL ffdc78>LV UP Increase attack power\r\nEvolve into \"Strong Guard Break\" allowing you to guard\r\nbreak without max power.</COL>",
+      "Perform a stronger overhead swing capable of breaking\r\nand enemies guard, holding down longer for increased power. \r\nA longer hold has a better chance to topple.",
+      "Swing your sword while in the air.",
+      "Slash downwards while airborne, falling down onto the\r\nenemy. Increased power at an increased height.",
+      "Hold your shield strong to block enemy attacks.\r\nCan also be activated while in the air.",
+      "Timing your block just as the enemy attacks you,\r\nwill deflect their attack.\r\nCan also be activated while in the air.",
+      "Posed in a crouched position, toss a close companion\r\ninto the air.",
+      "Recover quickly from being knocked down by an enemy.",
+      "While clinging onto an enemy, thrust your sword into\r\nthem. Continuous press increases attack count."
+     ]
+    }
+   }
+  }
+ }
+}

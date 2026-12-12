@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2d85ae8e55c1ef35053b5517ea89b3b7fada9b957a927d77873c92b5cb12bbe0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3554875081,
+       "hash_b": 3479000710,
+       "name": "q00020130_00_34",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3554875081,
+       "hash_b": 3479000710,
+       "name": "q00020130_00_34",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1018484705,
+       "hash_b": 4263700292,
+       "name": "q00020130_00_1610",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2766229910,
+       "hash_b": 2850649851,
+       "name": "q00020130_00_1611",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3614367054,
+       "hash_b": 1370866746,
+       "name": "q00020130_00_1612",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1329290041,
+       "hash_b": 108942725,
+       "name": "q00020130_00_1613",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 812762366,
+       "hash_b": 2055055353,
+       "name": "q00020130_00_1614",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2820948617,
+       "hash_b": 766916166,
+       "name": "q00020130_00_1615",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Straying Power",
+      "竜力の淀みに立ち入るため\r\nレオの待つ禊の神殿へ向かう",
+      "Go to Leo waiting in the Temple of Purification",
+      "Go to Leo waiting in the back of the temple",
+      "Go to the location of the Dragon Force Stagnation",
+      "Defeat the Phantasmic Great Dragon",
+      "Go to Cecily in the White Dragon Temple",
+      "Report to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

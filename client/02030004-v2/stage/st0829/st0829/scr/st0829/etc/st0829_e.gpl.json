@@ -1,0 +1,1072 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "ffa19ad195d0b9092bd0cd5604826b1068579b812036a21500c69e9edc5781df"
+     },
+     "groups": [
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 829,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1537.8766,
+              "bottom": 935.55505,
+              "vertex": [-1297.6592, 935.55505, -12544.58, 0.0, 1190.1406, 935.55505, -12544.58, 0.0, 1195.5857, 935.55505, -16549.438, 0.0, -1292.2141, 935.55505, -16549.438, 0.0],
+              "concave_cross_pos": [-99.144104, 935.55505, -14673.682, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1669.102,
+            "bottom": 935.55505,
+            "vertex": [-1404.0321, 935.55505, -12373.715, 0.0, 1296.0486, 935.55505, -12373.715, 0.0, 1301.9586, 935.55505, -16720.307, 0.0, -1398.1221, 935.55505, -16720.307, 0.0],
+            "concave_cross_pos": [-99.144104, 935.55505, -14673.682, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2382.4358,
+            "bottom": 158.52979,
+            "vertex": [-1050.4312, 158.52979, -10849.27, 0.0, 949.56885, 158.52979, -10849.27, 0.0, 949.56885, 158.52979, -12849.27, 0.0, -1050.4312, 158.52979, -12849.27, 0.0],
+            "concave_cross_pos": [-100.43121, 158.52979, -11799.27, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 829,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2357.809,
+              "bottom": 485.5904,
+              "vertex": [4645.4087, 485.5904, -21996.477, 0.0, 9213.574, 485.5904, -21996.477, 0.0, 9213.574, 485.5904, -25974.844, 0.0, 4645.4087, 485.5904, -25974.844, 0.0],
+              "concave_cross_pos": [6584.5815, 485.5904, -23935.66, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": 30.545898,
+              "vertex": [3246.3486, 30.545898, -23393.445, 0.0, 5246.3486, 30.545898, -23393.445, 0.0, 5246.3486, 30.545898, -25393.445, 0.0, 3246.3486, 30.545898, -25393.445, 0.0],
+              "concave_cross_pos": [4196.3486, 30.545898, -24343.445, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2524.4102,
+            "bottom": 485.5904,
+            "vertex": [4484.0176, 485.5904, -21855.924, 0.0, 9374.966, 485.5904, -21855.924, 0.0, 9374.966, 485.5904, -26115.396, 0.0, 4484.0176, 485.5904, -26115.396, 0.0],
+            "concave_cross_pos": [6584.5815, 485.5904, -23935.66, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2902.2815,
+            "bottom": -323.43677,
+            "vertex": [1692.7588, -323.43677, -23043.273, 0.0, 4630.2734, -323.43677, -23217.35, 0.0, 4630.2734, -323.43677, -25217.35, 0.0, 1655.7664, -323.43677, -24580.35, 0.0],
+            "concave_cross_pos": [3580.2725, -323.43677, -24167.35, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 829,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2133.147,
+              "bottom": -1189.8693,
+              "vertex": [-5001.7827, -1189.8693, -48343.652, 0.0, 2844.558, -1189.8693, -48340.195, 0.0, 2844.558, -1189.8693, -52062.023, 0.0, -5021.5415, -1189.8693, -52062.023, 0.0],
+              "concave_cross_pos": [-1053.4905, -1189.8693, -49515.668, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2489.3313,
+            "bottom": -1189.8693,
+            "vertex": [-5656.0356, -1189.8693, -48033.367, 0.0, 3500.4585, -1189.8693, -48029.32, 0.0, 3500.4585, -1189.8693, -52372.6, 0.0, -5679.0903, -1189.8693, -52372.6, 0.0],
+            "concave_cross_pos": [-1053.4905, -1189.8693, -49515.668, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -967.43713,
+            "vertex": [-4080.241, -967.43713, -51959.023, 0.0, -2080.241, -967.43713, -51959.023, 0.0, -2080.241, -967.43713, -53959.023, 0.0, -4080.241, -967.43713, -53959.023, 0.0],
+            "concave_cross_pos": [-3130.241, -967.43713, -52909.023, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 829,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3226.1504,
+              "bottom": -457.91895,
+              "vertex": [-1613.0752, -457.91895, 1021.5846, 0.0, 1613.0752, -457.91895, 1021.5846, 0.0, 1613.0752, -457.91895, -1363.1533, 0.0, -1613.0752, -457.91895, -1363.1533, 0.0],
+              "concave_cross_pos": [-50.00006, -457.91895, -541.4904, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3367.0493,
+            "bottom": -457.91895,
+            "vertex": [-2881.5596, -457.91895, 2290.0684, 0.0, 2881.5596, -457.91895, 2290.0684, 0.0, 2881.5596, -457.91895, -2706.7632, 0.0, -2881.5596, -457.91895, -2706.7632, 0.0],
+            "concave_cross_pos": [-50.00006, -457.91895, -541.4904, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 829,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1685.5371,
+              "bottom": -512.67456,
+              "vertex": [-1893.9258, -512.67456, -4416.219, 0.0, 3618.1084, -512.67456, -4269.205, 0.0, 3312.1343, -512.67456, -8442.07, 0.0, -2189.619, -512.67456, -8509.705, 0.0],
+              "concave_cross_pos": [487.36224, -512.67456, -6473.669, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1866.169,
+            "bottom": -512.67456,
+            "vertex": [-2173.1562, -512.67456, -2926.6716, 0.0, 3929.5776, -512.67456, -2763.903, 0.0, 3590.8145, -512.67456, -10652.936, 0.0, -2500.5378, -512.67456, -10727.819, 0.0],
+            "concave_cross_pos": [487.36224, -512.67456, -6473.669, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 829,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1356.5978,
+              "bottom": -660.754,
+              "vertex": [-2334.0825, -660.754, -38248.992, 0.0, 2132.4326, -660.754, -38248.992, 0.0, 1958.4502, -660.754, -44029.035, 0.0, -2334.0825, -660.754, -42715.484, 0.0],
+              "concave_cross_pos": [-150.82513, -660.754, -40432.24, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2440.935,
+            "bottom": -660.754,
+            "vertex": [-2597.8782, -660.754, -37940.39, 0.0, 3937.6443, -660.754, -38150.277, 0.0, 2211.7666, -660.754, -44416.746, 0.0, -2597.8782, -660.754, -42944.96, 0.0],
+            "concave_cross_pos": [-150.82513, -660.754, -40432.24, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2606.6436,
+            "bottom": -1313.0312,
+            "vertex": [-1407.3284, -1313.0312, -35741.773, 0.0, 1199.3147, -1313.0312, -35741.773, 0.0, 1199.3147, -1313.0312, -38348.39, 0.0, -1407.3284, -1313.0312, -38348.39, 0.0],
+            "concave_cross_pos": [-154.0069, -1313.0312, -36995.082, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 829,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1207.4724,
+              "bottom": -199.51385,
+              "vertex": [-2238.0852, -199.51385, -29345.154, 0.0, 2267.6091, -199.51385, -29345.154, 0.0, 2267.6091, -199.51385, -34141.895, 0.0, -2238.0852, -199.51385, -34141.895, 0.0],
+              "concave_cross_pos": [-35.238213, -199.51385, -31839.05, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1637.4004,
+            "bottom": -448.72363,
+            "vertex": [-2632.0923, -448.72363, -25025.973, 0.0, 2661.6162, -448.72363, -25025.973, 0.0, 2661.6162, -448.72363, -35554.55, 0.0, -2632.0923, -448.72363, -35554.55, 0.0],
+            "concave_cross_pos": [-35.238213, -448.72363, -31839.05, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 9,
+       "ids": [
+        {
+         "area": 829,
+         "group": 9,
+         "split_x": 0,
+         "split_z": 9
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3729.758,
+              "bottom": -835.55884,
+              "vertex": [-3686.5874, -835.55884, -60934.363, 0.0, 2689.4773, -835.55884, -61110.176, 0.0, 2784.3147, -835.55884, -67625.8, 0.0, -3456.6724, -835.55884, -67625.8, 0.0],
+              "concave_cross_pos": [-386.1797, -835.55884, -64455.31, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4168.7666,
+            "bottom": -835.55884,
+            "vertex": [-4071.3882, -835.55884, -59655.973, 0.0, 3055.1658, -835.55884, -59852.48, 0.0, 3161.1665, -835.55884, -68014.44, 0.0, -3814.4119, -835.55884, -68014.44, 0.0],
+            "concave_cross_pos": [-386.1797, -835.55884, -64455.31, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 829,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 9
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3037.4788,
+              "bottom": -881.76855,
+              "vertex": [-1593.3668, -881.76855, -54913.598, 0.0, 1439.3638, -881.76855, -54911.95, 0.0, 1444.1119, -881.76855, -58755.61, 0.0, -1593.3668, -881.76855, -58755.61, 0.0],
+              "concave_cross_pos": [-124.6275, -881.76855, -57186.88, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4721.547,
+            "bottom": -881.76855,
+            "vertex": [-1905.6199, -881.76855, -52598.85, 0.0, 2808.5452, -881.76855, -52596.305, 0.0, 2815.925, -881.76855, -59734.11, 0.0, -1905.6199, -881.76855, -59734.11, 0.0],
+            "concave_cross_pos": [404.49503, -881.76855, -57100.11, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 12,
+       "ids": [
+        {
+         "area": 829,
+         "group": 12,
+         "split_x": 0,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2365.2498,
+              "bottom": -2217.693,
+              "vertex": [-2142.21, -2217.693, -72032.88, 0.0, 2109.7693, -2217.693, -72100.95, 0.0, 2585.816, -2217.693, -78539.336, 0.0, -2280.5022, -2217.693, -78628.734, 0.0],
+              "concave_cross_pos": [14.240021, -2217.693, -75629.984, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3676.8044,
+            "bottom": -2800.0005,
+            "vertex": [-2948.0452, -2800.0005, -71252.805, 0.0, 3207.582, -2800.0005, -71425.13, 0.0, 3211.8242, -2800.0005, -79037.41, 0.0, -2909.2502, -2800.0005, -79408.22, 0.0],
+            "concave_cross_pos": [-283.02667, -2800.0005, -75358.23, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 15,
+       "ids": [
+        {
+         "area": 829,
+         "group": 15,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -449.37427,
+              "vertex": [6335.2373, -449.37427, -24627.125, 0.0, 8335.236, -449.37427, -24627.125, 0.0, 8335.236, -449.37427, -26627.125, 0.0, 6335.2373, -449.37427, -26627.125, 0.0],
+              "concave_cross_pos": [7285.2373, -449.37427, -25577.125, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -97.28467,
+            "vertex": [2133.498, -97.28467, -21787.596, 0.0, 10720.861, -97.28467, -20653.48, 0.0, 11853.304, -97.28467, -28764.227, 0.0, 3320.232, -97.28467, -27146.334, 0.0],
+            "concave_cross_pos": [7151.591, -97.28467, -25047.773, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

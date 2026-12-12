@@ -1,0 +1,26 @@
+{
+ "class": "rEmWarpParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_warp_param": {
+    "V3": {
+     "records": [
+      {
+       "warp_dist": [200.0, 800.0, 1500.0],
+       "ground_check_dist": 800.0,
+       "is_ground_check_extend": true
+      },
+      {
+       "warp_dist": [300.0, 0.0, 0.0],
+       "ground_check_dist": 800.0,
+       "is_ground_check_extend": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

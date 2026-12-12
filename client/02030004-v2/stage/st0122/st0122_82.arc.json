@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\sfd\\sfd001\\collision\\sfd001_02_hg120",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\collision\\sfd001_02_eg120",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0122\\etc\\st0122_door_82",
+   "type_id": 1706194405,
+   "quality": 2
+  }
+ ]
+}

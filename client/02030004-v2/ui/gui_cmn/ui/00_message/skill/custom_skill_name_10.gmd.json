@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a347bd2c3c69e988a9037903c9df33ed5526cd42dc6660dec685ab48303693c6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2361991616,
+       "hash_b": 4203379110,
+       "name": "CUSTOM_SKILL_NAME_10_143",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3707586763,
+       "hash_b": 2966737238,
+       "name": "CUSTOM_SKILL_NAME_10_144",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2727677882,
+       "hash_b": 192794176,
+       "name": "CUSTOM_SKILL_NAME_10_146",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3497098548,
+       "hash_b": 3256094763,
+       "name": "CUSTOM_SKILL_NAME_10_149",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 242346067,
+       "hash_b": 3976224477,
+       "name": "CUSTOM_SKILL_NAME_10_145",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1880731426,
+       "hash_b": 1453933003,
+       "name": "CUSTOM_SKILL_NAME_10_147",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3727380991,
+       "hash_b": 1723885340,
+       "name": "CUSTOM_SKILL_NAME_10_150",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 50191788,
+       "hash_b": 2680201120,
+       "name": "CUSTOM_SKILL_NAME_10_148",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Aurom Fang",
+      "Aurom Slay",
+      "Col Spike",
+      "Wall Grasta",
+      "Col Storm",
+      "Shukris Blast",
+      "Cure Grasta",
+      "Shukris Guard"
+     ]
+    }
+   }
+  }
+ }
+}

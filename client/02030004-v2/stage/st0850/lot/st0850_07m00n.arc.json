@@ -1,0 +1,36 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0850\\etc\\st0850_07m00n_p20",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0850\\etc\\st0850_07m00n_p21",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0850\\etc\\st0850_07m00n_p207",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0850\\etc\\st0850_07m00n_s02",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0850\\etc\\st0850_07m00n_e13",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0850\\etc\\st0850_07m00n_t13",
+   "type_id": 355479284,
+   "quality": 2
+  }
+ ]
+}

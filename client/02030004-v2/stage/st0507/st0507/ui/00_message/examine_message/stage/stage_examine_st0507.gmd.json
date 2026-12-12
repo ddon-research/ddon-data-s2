@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "我、悟ったり\r\n死こそ真なる救済――\r\n破滅と無こそ真の静寂――",
+      "あぁ、ナディア、すまない――\r\nもう君の元へ戻れそうにない",
+      "だが、思った通りだった\r\n“黒い騎士”こそが呪われた秘宝の正体だ",
+      "あの騎士の身体に同化した装具\r\nまさに秘宝というべき、\r\n見たこともない宝剣に宝弓――",
+      "だがああ、その騎士に破れた者は、\r\n呪われた秘宝に囚われた者は\r\nもはやここから出られない",
+      "おそらく、俺も――"
+     ]
+    }
+   }
+  }
+ }
+}

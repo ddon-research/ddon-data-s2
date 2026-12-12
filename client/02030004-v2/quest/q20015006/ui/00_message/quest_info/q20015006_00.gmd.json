@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d395563a47f500f23bea31a249726e07b14f050e5df6d4543a21df257bfaadae"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2579094496,
+       "hash_b": 258933073,
+       "name": "q20015006_00_420",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2579094496,
+       "hash_b": 258933073,
+       "name": "q20015006_00_420",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2579094496,
+       "hash_b": 258933073,
+       "name": "q20015006_00_420",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2579094496,
+       "hash_b": 258933073,
+       "name": "q20015006_00_420",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3162951923,
+       "hash_b": 134440721,
+       "name": "q20015006_00_1180",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 617830020,
+       "hash_b": 1607005870,
+       "name": "q20015006_00_1181",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1465703004,
+       "hash_b": 2811511919,
+       "name": "q20015006_00_1182",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Urgent Inspection: Breya Coast Treasure Expedition",
+      "探索者から話を聞き\r\n探索の障害排除に協力する",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "貴重な財宝を探し求める者が\r\n様々な場所をうろついているようだ\r\n各地にて覚者の協力を求めているとの事",
+      "Investigate the specified location",
+      "Defeat the encountered dangerous enemy",
+      "Report back to the Seeker"
+     ]
+    }
+   }
+  }
+ }
+}

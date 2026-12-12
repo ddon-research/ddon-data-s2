@@ -1,0 +1,2173 @@
+{
+ "class": "rScheduler",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "scheduler": {
+    "V22": {
+     "crc": 2571296016,
+     "frame_max": 6000,
+     "floor_frame": false,
+     "reserved": 0,
+     "base_track": 0,
+     "meta_data": 1312,
+     "tracks": [
+      {
+       "track_type": 1,
+       "track_type_name": "TYPE_ROOT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "meta": {
+         "at": 0,
+         "text": "Root"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 2,
+       "name": {
+        "meta": {
+         "at": 5,
+         "text": "Movie"
+        }
+       },
+       "prop_index": 258992216,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 11,
+         "text": "mPresentationMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 0,
+       "key_value": 8,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 29,
+         "text": "mLoop"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 12,
+       "key_value": 24,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 35,
+         "text": "mAudioEnable"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 28,
+       "key_value": 40,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 5,
+         "text": "Movie"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 44,
+       "key_value": 56,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 273,
+           "type_id": 838243286,
+           "class": "rMovieOnDisk",
+           "path": "movie\\st0101ev070"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 1,
+       "name": {
+        "meta": {
+         "at": 48,
+         "text": "mpRenderTarget"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 60,
+       "key_value": 72,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 295,
+           "type_id": 2013850128,
+           "class": "rRenderTargetTexture",
+           "path": "movie\\fullscreen"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 2,
+       "name": {
+        "meta": {
+         "at": 63,
+         "text": "ImagePlaneFilter"
+        }
+       },
+       "prop_index": 346344521,
+       "unit_group": 0
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 5,
+       "prop_type_name": "TYPE_U16",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 80,
+         "text": "mPass"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 76,
+       "key_value": 88,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 6
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 86,
+         "text": "mpTexture"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 92,
+       "key_value": 104,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 316,
+           "type_id": 2013850128,
+           "class": "rRenderTargetTexture",
+           "path": "movie\\fullscreen"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 7,
+       "name": {
+        "meta": {
+         "at": 96,
+         "text": "mPriority"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 108,
+       "key_value": 120,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 100000
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 4,
+       "track_type_name": "TYPE_SCHEDULER",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "word": 0
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 4,
+       "name": {
+        "meta": {
+         "at": 106,
+         "text": "SE"
+        }
+       },
+       "prop_index": 1062759872,
+       "unit_group": 0
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 109,
+         "text": "mpStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 124,
+       "key_value": 136,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 337,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\se\\st0101\\ev070\\st0101ev070"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 118,
+         "text": "mPrepareId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 140,
+       "key_value": 152,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "mStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 156,
+       "key_value": 168,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 3
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 139,
+         "text": "mStreamCallFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 172,
+       "key_value": 184,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mStreamMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 188,
+       "key_value": 200,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 4,
+       "prop_type_name": "TYPE_U8",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 167,
+         "text": "mEndReqMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 204,
+       "key_value": 216,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 179,
+         "text": "mpEndStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 220,
+       "key_value": 232,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 385,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\se\\st0101\\ev070\\st0101ev070"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 12,
+       "name": {
+        "meta": {
+         "at": 191,
+         "text": "mEndStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 236,
+       "key_value": 248,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 4,
+       "name": {
+        "meta": {
+         "at": 204,
+         "text": "DIALOG"
+        }
+       },
+       "prop_index": 1062759872,
+       "unit_group": 0
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 109,
+         "text": "mpStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 252,
+       "key_value": 264,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 433,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\jp\\st0101\\ev070\\st0101ev070_dia"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 118,
+         "text": "mPrepareId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 268,
+       "key_value": 280,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "mStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 284,
+       "key_value": 296,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 3
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 139,
+         "text": "mStreamCallFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 300,
+       "key_value": 312,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mStreamMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 316,
+       "key_value": 328,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 4,
+       "prop_type_name": "TYPE_U8",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 167,
+         "text": "mEndReqMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 332,
+       "key_value": 344,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 179,
+         "text": "mpEndStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 348,
+       "key_value": 360,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 485,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\jp\\st0101\\ev070\\st0101ev070_dia"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 21,
+       "name": {
+        "meta": {
+         "at": 191,
+         "text": "mEndStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 364,
+       "key_value": 376,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 4,
+       "name": {
+        "meta": {
+         "at": 211,
+         "text": "BGM"
+        }
+       },
+       "prop_index": 1062759872,
+       "unit_group": 0
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 109,
+         "text": "mpStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 380,
+       "key_value": 392,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 537,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\bgm\\st0101\\st0101_ev070_bgm"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 10,
+       "prop_type_name": "TYPE_S32",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 118,
+         "text": "mPrepareId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 396,
+       "key_value": 408,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 20
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 129,
+         "text": "mStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 412,
+       "key_value": 424,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 3
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 139,
+         "text": "mStreamCallFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 428,
+       "key_value": 440,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 155,
+         "text": "mStreamMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 444,
+       "key_value": 456,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 4,
+       "prop_type_name": "TYPE_U8",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 167,
+         "text": "mEndReqMode"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 460,
+       "key_value": 472,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 179,
+         "text": "mpEndStream"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 476,
+       "key_value": 488,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 585,
+           "type_id": 377338879,
+           "class": "rSoundStreamRequest",
+           "path": "sound\\stream\\ev\\bgm\\st0101\\st0101_ev070_bgm"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 191,
+         "text": "mEndStreamId"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 492,
+       "key_value": 504,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 30,
+       "name": {
+        "meta": {
+         "at": 215,
+         "text": "mDemoStartFlag"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 508,
+       "key_value": 520,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 4,
+       "track_type_name": "TYPE_SCHEDULER",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 0,
+       "name": {
+        "word": 0
+       },
+       "prop_index": 0,
+       "unit_group": 0
+      },
+      {
+       "track_type": 2,
+       "track_type_name": "TYPE_UNIT",
+       "prop_type": 0,
+       "prop_type_name": "TYPE_UNDEFINED",
+       "parent_index": 17,
+       "name": {
+        "meta": {
+         "at": 230,
+         "text": "GUITelop"
+        }
+       },
+       "prop_index": 1810260385,
+       "unit_group": 0
+      },
+      {
+       "track_type": 13,
+       "track_type_name": "TYPE_RESOURCE",
+       "prop_type": 128,
+       "prop_type_name": "TYPE_CUSTOM",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 239,
+         "text": "MessageResource"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 524,
+       "key_value": 536,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "resource": {
+           "at": 633,
+           "type_id": 606843546,
+           "class": "rGUIMessage",
+           "path": "ui\\00_message\\event\\st0101\\ev070"
+          }
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 11,
+       "track_type_name": "TYPE_BOOL",
+       "prop_type": 3,
+       "prop_type_name": "TYPE_BOOL",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 255,
+         "text": "Draw"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 540,
+       "key_value": 888,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 160,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 379,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 398,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 546,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 564,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 664,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 820,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 959,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1106,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1161,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1169,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1209,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1211,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1247,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1249,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1299,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1599,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1717,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 1769,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 1925,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2001,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2034,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2044,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2107,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2112,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2296,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2357,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2442,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2457,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2545,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2580,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2659,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2678,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2749,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2772,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2878,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2887,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 2951,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 2958,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3009,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3014,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3082,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3089,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3150,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3173,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3209,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3223,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3285,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3477,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3581,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3586,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3631,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3669,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3776,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3784,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 3828,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 3877,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4003,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 4032,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4147,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 4164,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4209,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 4224,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4312,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 4333,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4412,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 4456,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4559,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 4576,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4728,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 4759,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4838,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 4847,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 4950,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 5055,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 5125,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 5144,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 5282,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 5322,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 5356,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 5366,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 5412,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        },
+        {
+         "frame": 5419,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": true
+         }
+        },
+        {
+         "frame": 5525,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "bool": false
+         }
+        }
+       ]
+      },
+      {
+       "track_type": 6,
+       "track_type_name": "TYPE_INT",
+       "prop_type": 6,
+       "prop_type_name": "TYPE_U32",
+       "parent_index": 41,
+       "name": {
+        "meta": {
+         "at": 260,
+         "text": "MessageIndex"
+        }
+       },
+       "prop_index": 0,
+       "unit_group": 0,
+       "key_frame": 976,
+       "key_value": 1144,
+       "keys": [
+        {
+         "frame": 0,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 0
+         }
+        },
+        {
+         "frame": 398,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 1
+         }
+        },
+        {
+         "frame": 564,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 2
+         }
+        },
+        {
+         "frame": 820,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 3
+         }
+        },
+        {
+         "frame": 1106,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 4
+         }
+        },
+        {
+         "frame": 1169,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 5
+         }
+        },
+        {
+         "frame": 1211,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 6
+         }
+        },
+        {
+         "frame": 1249,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 7
+         }
+        },
+        {
+         "frame": 1599,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 8
+         }
+        },
+        {
+         "frame": 1769,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 9
+         }
+        },
+        {
+         "frame": 2001,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 10
+         }
+        },
+        {
+         "frame": 2044,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 11
+         }
+        },
+        {
+         "frame": 2112,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 12
+         }
+        },
+        {
+         "frame": 2357,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 13
+         }
+        },
+        {
+         "frame": 2457,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 14
+         }
+        },
+        {
+         "frame": 2580,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 15
+         }
+        },
+        {
+         "frame": 2678,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 16
+         }
+        },
+        {
+         "frame": 2772,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 17
+         }
+        },
+        {
+         "frame": 2887,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 18
+         }
+        },
+        {
+         "frame": 2958,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 19
+         }
+        },
+        {
+         "frame": 3014,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 20
+         }
+        },
+        {
+         "frame": 3089,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 21
+         }
+        },
+        {
+         "frame": 3173,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 22
+         }
+        },
+        {
+         "frame": 3223,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 23
+         }
+        },
+        {
+         "frame": 3477,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 24
+         }
+        },
+        {
+         "frame": 3586,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 25
+         }
+        },
+        {
+         "frame": 3669,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 26
+         }
+        },
+        {
+         "frame": 3784,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 27
+         }
+        },
+        {
+         "frame": 3877,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 28
+         }
+        },
+        {
+         "frame": 4032,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 29
+         }
+        },
+        {
+         "frame": 4164,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 30
+         }
+        },
+        {
+         "frame": 4224,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 31
+         }
+        },
+        {
+         "frame": 4333,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 32
+         }
+        },
+        {
+         "frame": 4456,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 33
+         }
+        },
+        {
+         "frame": 4576,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 34
+         }
+        },
+        {
+         "frame": 4759,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 35
+         }
+        },
+        {
+         "frame": 4847,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 36
+         }
+        },
+        {
+         "frame": 5055,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 37
+         }
+        },
+        {
+         "frame": 5144,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 38
+         }
+        },
+        {
+         "frame": 5322,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 39
+         }
+        },
+        {
+         "frame": 5366,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 40
+         }
+        },
+        {
+         "frame": 5419,
+         "mode": 0,
+         "mode_name": "MODE_CONSTANT",
+         "value": {
+          "int": 41
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,591 @@
+{
+ "class": "rWeatherEffectParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "weather_effect_param": {
+    "V3": {
+     "mp_param_list_0": [],
+     "mp_param_list_1": [
+      {
+       "time": 10800000,
+       "efc_color_param_color_rgba": 4292774170,
+       "efc_color_param_color_blend": 0.6,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.87,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4292774170,
+       "efc_color_param_shadow_color_blend": 0.6,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.87
+      },
+      {
+       "time": 14400000,
+       "efc_color_param_color_rgba": 4292774170,
+       "efc_color_param_color_blend": 0.6,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.81,
+       "efc_color_param_env_map_power_scale": 0.197,
+       "efc_color_param_shadow_color_rgba": 4292774170,
+       "efc_color_param_shadow_color_blend": 0.6,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.81
+      },
+      {
+       "time": 18000000,
+       "efc_color_param_color_rgba": 4285556017,
+       "efc_color_param_color_blend": 0.6,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.6,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4290808866,
+       "efc_color_param_shadow_color_blend": 0.6,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.75
+      },
+      {
+       "time": 36000000,
+       "efc_color_param_color_rgba": 4285302667,
+       "efc_color_param_color_blend": 0.6,
+       "efc_color_param_intensity": 0.5,
+       "efc_color_param_intensity_blend": 0.4,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4285812756,
+       "efc_color_param_shadow_color_blend": 0.6,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.5
+      },
+      {
+       "time": 43200000,
+       "efc_color_param_color_rgba": 4285302667,
+       "efc_color_param_color_blend": 0.6,
+       "efc_color_param_intensity": 0.5,
+       "efc_color_param_intensity_blend": 0.4,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4285812756,
+       "efc_color_param_shadow_color_blend": 0.6,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.5
+      },
+      {
+       "time": 64800000,
+       "efc_color_param_color_rgba": 4285556017,
+       "efc_color_param_color_blend": 0.6,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.6,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4289557527,
+       "efc_color_param_shadow_color_blend": 0.6,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.7
+      },
+      {
+       "time": 72000000,
+       "efc_color_param_color_rgba": 4292774170,
+       "efc_color_param_color_blend": 0.6,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.83,
+       "efc_color_param_env_map_power_scale": 0.191,
+       "efc_color_param_shadow_color_rgba": 4292774170,
+       "efc_color_param_shadow_color_blend": 0.6,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.83
+      },
+      {
+       "time": 75600000,
+       "efc_color_param_color_rgba": 4292774170,
+       "efc_color_param_color_blend": 0.6,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.87,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4292774170,
+       "efc_color_param_shadow_color_blend": 0.6,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.87
+      }
+     ],
+     "mp_param_list_2": [
+      {
+       "time": 10800000,
+       "efc_color_param_color_rgba": 4293368089,
+       "efc_color_param_color_blend": 0.5,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.85,
+       "efc_color_param_env_map_power_scale": 0.048,
+       "efc_color_param_shadow_color_rgba": 4293368089,
+       "efc_color_param_shadow_color_blend": 0.5,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.85
+      },
+      {
+       "time": 18000000,
+       "efc_color_param_color_rgba": 4284722005,
+       "efc_color_param_color_blend": 0.2,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.7,
+       "efc_color_param_env_map_power_scale": 0.052,
+       "efc_color_param_shadow_color_rgba": 4290415635,
+       "efc_color_param_shadow_color_blend": 0.5,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.7
+      },
+      {
+       "time": 43200000,
+       "efc_color_param_color_rgba": 4291420788,
+       "efc_color_param_color_blend": 0.1,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.45,
+       "efc_color_param_env_map_power_scale": 0.17,
+       "efc_color_param_shadow_color_rgba": 4289759003,
+       "efc_color_param_shadow_color_blend": 0.5,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.6
+      },
+      {
+       "time": 61200000,
+       "efc_color_param_color_rgba": 4287412849,
+       "efc_color_param_color_blend": 0.2,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.7,
+       "efc_color_param_env_map_power_scale": 0.052,
+       "efc_color_param_shadow_color_rgba": 4289759003,
+       "efc_color_param_shadow_color_blend": 0.5,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.7
+      },
+      {
+       "time": 68400000,
+       "efc_color_param_color_rgba": 4294295562,
+       "efc_color_param_color_blend": 0.4,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.7,
+       "efc_color_param_env_map_power_scale": 0.052,
+       "efc_color_param_shadow_color_rgba": 4290809356,
+       "efc_color_param_shadow_color_blend": 0.5,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.75
+      },
+      {
+       "time": 72000000,
+       "efc_color_param_color_rgba": 4293373465,
+       "efc_color_param_color_blend": 0.5,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.83,
+       "efc_color_param_env_map_power_scale": 0.0485,
+       "efc_color_param_shadow_color_rgba": 4293373465,
+       "efc_color_param_shadow_color_blend": 0.5,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.83
+      },
+      {
+       "time": 75600000,
+       "efc_color_param_color_rgba": 4293368089,
+       "efc_color_param_color_blend": 0.5,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.86,
+       "efc_color_param_env_map_power_scale": 0.0477,
+       "efc_color_param_shadow_color_rgba": 4293368089,
+       "efc_color_param_shadow_color_blend": 0.5,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.86
+      }
+     ],
+     "mp_param_list_3": [
+      {
+       "time": 10800000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.577,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.577
+      },
+      {
+       "time": 14880000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.691,
+       "efc_color_param_env_map_power_scale": 0.197,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.691
+      },
+      {
+       "time": 18000000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.88,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.75
+      },
+      {
+       "time": 36000000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 1.0,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.97
+      },
+      {
+       "time": 43200000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 1.0,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.97
+      },
+      {
+       "time": 68400000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.88,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.79
+      },
+      {
+       "time": 71460000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.653,
+       "efc_color_param_env_map_power_scale": 0.191,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.653
+      },
+      {
+       "time": 75600000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.577,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.577
+      }
+     ],
+     "mp_param_list_4": [
+      {
+       "time": 10800000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.773,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.773
+      },
+      {
+       "time": 14880000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.659,
+       "efc_color_param_env_map_power_scale": 0.197,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.659
+      },
+      {
+       "time": 18000000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.48,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.6
+      },
+      {
+       "time": 36000000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.32,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.4
+      },
+      {
+       "time": 43200000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 2.0,
+       "efc_color_param_intensity_blend": 0.32,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.4
+      },
+      {
+       "time": 68400000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.48,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.56
+      },
+      {
+       "time": 71460000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.697,
+       "efc_color_param_env_map_power_scale": 0.191,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.697
+      },
+      {
+       "time": 75600000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.773,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.773
+      }
+     ],
+     "mp_param_list_5": [
+      {
+       "time": 10800000,
+       "efc_color_param_color_rgba": 4289956114,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.87,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4289956114,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.87
+      },
+      {
+       "time": 14880000,
+       "efc_color_param_color_rgba": 4289956114,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.81,
+       "efc_color_param_env_map_power_scale": 0.197,
+       "efc_color_param_shadow_color_rgba": 4289956114,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.81
+      },
+      {
+       "time": 18000000,
+       "efc_color_param_color_rgba": 4286755540,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.6,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4288901160,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.75
+      },
+      {
+       "time": 36000000,
+       "efc_color_param_color_rgba": 4289058021,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.4,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4288901160,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.5
+      },
+      {
+       "time": 43200000,
+       "efc_color_param_color_rgba": 4289973968,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.4,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4285876511,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.5
+      },
+      {
+       "time": 68400000,
+       "efc_color_param_color_rgba": 4288731135,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.6,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4289945873,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.7
+      },
+      {
+       "time": 71460000,
+       "efc_color_param_color_rgba": 4289956114,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.83,
+       "efc_color_param_env_map_power_scale": 0.191,
+       "efc_color_param_shadow_color_rgba": 4289956114,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.83
+      },
+      {
+       "time": 75600000,
+       "efc_color_param_color_rgba": 4289956114,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.87,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4289956114,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.87
+      }
+     ],
+     "mp_param_list_6": [
+      {
+       "time": 10800000,
+       "efc_color_param_color_rgba": 4294967294,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.732,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4294967294,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.732
+      },
+      {
+       "time": 14880000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.636,
+       "efc_color_param_env_map_power_scale": 0.197,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.636
+      },
+      {
+       "time": 18000000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.45,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.57
+      },
+      {
+       "time": 36000000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.3,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.37
+      },
+      {
+       "time": 43200000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.3,
+       "efc_color_param_env_map_power_scale": 0.6,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.37
+      },
+      {
+       "time": 68400000,
+       "efc_color_param_color_rgba": 4294967295,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.45,
+       "efc_color_param_env_map_power_scale": 0.4,
+       "efc_color_param_shadow_color_rgba": 4294967295,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.52
+      },
+      {
+       "time": 71460000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.668,
+       "efc_color_param_env_map_power_scale": 0.191,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.668
+      },
+      {
+       "time": 75600000,
+       "efc_color_param_color_rgba": 4294901503,
+       "efc_color_param_color_blend": 0.0,
+       "efc_color_param_intensity": 0.0,
+       "efc_color_param_intensity_blend": 0.732,
+       "efc_color_param_env_map_power_scale": 0.179,
+       "efc_color_param_shadow_color_rgba": 4294901503,
+       "efc_color_param_shadow_color_blend": 0.0,
+       "efc_color_param_shadow_intensity": 0.0,
+       "efc_color_param_shadow_intensity_blend": 0.732
+      }
+     ]
+    }
+   }
+  }
+ }
+}

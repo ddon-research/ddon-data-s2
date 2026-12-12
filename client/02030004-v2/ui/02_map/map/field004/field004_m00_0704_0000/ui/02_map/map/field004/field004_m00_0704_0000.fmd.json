@@ -1,0 +1,126 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 16,
+       "mess_id": 876,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [19.5506, 24.975903],
+       "world_pos": [-54494.008, 5522.839, 49759.023],
+       "disp_wide_map": true,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 11,
+       "mess_id": 894,
+       "id": 511206,
+       "stage_no": -1,
+       "point": [23.304993, 23.968885],
+       "world_pos": [-16950.076, 3900.8394, 39688.86],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      },
+      {
+       "kind": 11,
+       "mess_id": 891,
+       "id": 511072,
+       "stage_no": -1,
+       "point": [19.422201, 24.540209],
+       "world_pos": [-55777.984, 7995.0933, 45402.094],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 771,
+       "id": 0,
+       "stage_no": -1,
+       "point": [23.2701, 26.1306],
+       "world_pos": [-17299.0, 16022.0, 61306.0],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 882,
+       "id": 0,
+       "stage_no": -1,
+       "point": [21.6083, 22.2677],
+       "world_pos": [-33917.0, 2912.0, 22677.0],
+       "disp_wide_map": true,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      },
+      {
+       "kind": 7,
+       "mess_id": 934,
+       "id": 0,
+       "stage_no": -1,
+       "point": [18.9464, 23.1802],
+       "world_pos": [-60536.0, 7900.0, 31802.0],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 935,
+       "id": 0,
+       "stage_no": -1,
+       "point": [19.6159, 23.5189],
+       "world_pos": [-53841.0, 8100.0, 35189.0],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 918,
+       "id": 0,
+       "stage_no": -1,
+       "point": [20.5584, 20.8345],
+       "world_pos": [-44416.0, 323.0, 8345.0],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      },
+      {
+       "kind": 7,
+       "mess_id": 919,
+       "id": 0,
+       "stage_no": -1,
+       "point": [23.7507, 23.4413],
+       "world_pos": [-12493.0, 2917.0, 34413.0],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      },
+      {
+       "kind": 18,
+       "mess_id": 917,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [20.510624, 21.786837],
+       "world_pos": [-44893.77, 3633.339, 17868.37],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

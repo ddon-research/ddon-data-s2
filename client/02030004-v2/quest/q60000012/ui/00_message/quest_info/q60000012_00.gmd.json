@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "43c48393429fa197566d47bfc7eac549a15aa3a38692fe87c26661e469a58841"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1210143059,
+       "hash_b": 3245055172,
+       "name": "q60000012_00_15",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1210143059,
+       "hash_b": 3245055172,
+       "name": "q60000012_00_15",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2428836200,
+       "hash_b": 862672158,
+       "name": "q60000012_00_1531",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1747315068,
+       "hash_b": 3697144641,
+       "name": "q60000012_00_1204",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3756197944,
+       "hash_b": 3974506006,
+       "name": "q60000012_00_1528",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1203146319,
+       "hash_b": 3140335529,
+       "name": "q60000012_00_1529",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 393180859,
+       "hash_b": 2690515261,
+       "name": "q60000012_00_1203",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1954100273,
+       "hash_b": 207202370,
+       "name": "q60000012_00_1113",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 143695647,
+       "hash_b": 1688257697,
+       "name": "q60000012_00_1530",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2159793752,
+       "hash_b": 499438509,
+       "name": "q60000012_00_1292",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3762309030,
+       "hash_b": 2244582301,
+       "name": "q60000012_00_1279",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 187935734,
+       "hash_b": 1884969534,
+       "name": "q60000012_00_1114",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 286964001,
+       "hash_b": 3077522330,
+       "name": "q60000012_00_1538",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 592375825,
+       "hash_b": 3517828688,
+       "name": "q60000012_00_2794",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Arisen's Abilities",
+      "覚者ファビオの教示に応えるため\r\n宿場区にいるアーチボルトに挨拶に行く",
+      "Return to Fabio",
+      "Introduce yourself to Archibald at the Relay Station District",
+      "Equip a Skill via the Change Vocation/Skills menu at Archibald",
+      "Talk to Archibald again",
+      "Report back to Fabio",
+      "Accept a quest from the Quest Board",
+      "Complete a quest from the Quest Board",
+      "Report the quest clear to Fabio",
+      "Check the \"Rewards\" of the Storage Box",
+      "Report back to Fabio",
+      "オンラインショップで指定の商品を無料購入する",
+      "Report back to Fabio"
+     ]
+    }
+   }
+  }
+ }
+}

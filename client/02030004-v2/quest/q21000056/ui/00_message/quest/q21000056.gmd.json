@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ねぇ――ちょっと厄介な事が起きたみたいなの",
+      "ここ一帯のダンジョンの奥深くに\r\n穢らわしい魔物が湧いて出たようなの\r\nおまけに、このゾマを目指すような動きもあるとか",
+      "他でもない貴方にお願いよ\r\nロマンの地に似つかわしくない魔物たちを\r\n排除してきて頂戴――できるわね",
+      "こういう危機が迫ると\r\nなんだかワクワクしてきちゃうのよね――\r\n悪い癖かしら、ふふ――",
+      "あら、早かったのね\r\nふふ――強い人って素敵だわ",
+      "報酬、少しだけ色をつけてあげる\r\nあなただけ――特別よ"
+     ]
+    }
+   }
+  }
+ }
+}

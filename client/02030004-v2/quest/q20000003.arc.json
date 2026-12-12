@@ -1,0 +1,46 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20000003",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20000003_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 33664
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20000003",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33728
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20000003",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 35232
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20000003",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 35592
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20000003_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 35760,
+   "stream": {
+    "sha256": "a477610cd617c85ef8af57805cab3fecb040512232c9491a4e2ee50c38fa55b2",
+    "zlib": "eJzlUltLVFEYPd51dCx6DILzEJQEMZe8UUoj6kChlEpCL6LTEYdGrZljRPRw9tHBW2aaF8bSUcxxRs3RIPGSSfQDegh6qKBozxlPD70MFNJLfXuzJ80hcBLzoQ8XfHvttdZeR8ZcUsjFxsVwW+cAA6FfxHFcEuwVwk2xUqih93GzxVm9zqtusscwhLmDsMcyhDme7GEwTsfeigesfchImLnUV3WWcQmAVRfvCh0+On6RcYmAL22Jb75bfbctjCO9htLLS4s2ak40MS4ZUCC/z2s5l/+6lXEpgMz49onT7762uBinAYQevHxrzvi2Mc24VIDzyEDBxmKef5VxaYDyQ5VX6oIVplewpwO0BIOhycsnLbc+Ml36Fl2I2/9J26Eugfs3k7qH2Um78Gr/wpPC/Z8Tv8f5iTvQaP7A/4DZziVz+zvXDTo6xiqdrsqQu7tzjl7/O6HXZeVuZ7J1EUyEK9sQwRgjmFMRTOa2OrlZ2yR6oz5SYmrgTQ6H1SFWN4jHHJs7h2U/bvZh2YPlJYxmA8+HP48+w3KvikYw6tJq1idGgrNryr2WYLuE0bQysBCceKx655Vuv+olQmW+A6MeLHdyZ0pNJUW8qazIlA9KjPyBlQ6tRvUMqZITopUOHxX2BmeeYOQCB+XvYNQCO5bbMRqEnSNn9AjLcmC1H6POwCLkz677ljGaUrrm1PkxOGIkU89mdyiJ0SjEaTUYga8LoxWM4MUO1dMJMeRpku/GyEtv/cpcD5ac6w/dSvs4ZKtj3mCzE+qRABB6wEpKyVDQTbg+tXVKXZ4mZUb71n0LtMZ9GjepSs0YtQWW4ZlJaE4aEJ+HfoubKjtJBm1NOH9QmsDoLgnr8/7yBaVhuFVal8MBzPpJ6oc/EvAUyxKWEHRTxuegbPjLaFvUjdES/Tj4R4xTN9xOcYWCzXpDsPNincDbrBahwSE4eLGRnusFu6UOfggO/ngObxNqxYydyrOjk2dFJ8+MTn4qOrkxOrkhOrmeycuEa412kQjO26qbHJwZzFR7QbDXW+lFRbXN0iiKAt9Yy5vtVtga+GIwRXh/AjEQX0IAAAAAAA=="
+   }
+  }
+ ]
+}

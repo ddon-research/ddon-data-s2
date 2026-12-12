@@ -1,0 +1,41 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "etc\\goods_general",
+   "type_id": 1380209768,
+   "quality": 2
+  },
+  {
+   "path": "etc\\goods_material",
+   "type_id": 1380209768,
+   "quality": 2
+  },
+  {
+   "path": "etc\\goods_dogma02",
+   "type_id": 1380209768,
+   "quality": 2
+  },
+  {
+   "path": "etc\\goods_dogma03",
+   "type_id": 1380209768,
+   "quality": 2
+  },
+  {
+   "path": "etc\\goods_dogma01",
+   "type_id": 1380209768,
+   "quality": 2
+  },
+  {
+   "path": "etc\\goods_equip",
+   "type_id": 1380209768,
+   "quality": 2
+  },
+  {
+   "path": "etc\\goods_item",
+   "type_id": 1380209768,
+   "quality": 2
+  }
+ ]
+}

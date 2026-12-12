@@ -1,0 +1,30 @@
+{
+ "class": "rEmEffectTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_effect_table": {
+    "V258": {
+     "head": {
+      "dmy": 0
+     },
+     "records": [
+      {
+       "idx": 1,
+       "effect_sync_bit_no": 0,
+       "effect_res_no": 1,
+       "effect_end_type": 4,
+       "effect_index_no": 2,
+       "effect_element_no": 3,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

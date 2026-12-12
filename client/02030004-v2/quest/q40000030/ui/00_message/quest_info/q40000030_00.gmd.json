@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bfdf647221cb120765f0c6879eded1056cda45df2c8895827d607978d2bb5f6e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2500194391,
+       "hash_b": 1599331966,
+       "name": "q40000030_00_30",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2500194391,
+       "hash_b": 1599331966,
+       "name": "q40000030_00_30",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: 砦の征伐任務",
+      "エリアマスターとしての<LQEM>討伐要請だ\r\n守備区域で上記対象が多数確認されたと報告があった\r\n神殿、近隣への甚大な被害に発展する前に砦をあげて掃討する。各自<LQVA>体の討伐にかかってくれ"
+     ]
+    }
+   }
+  }
+ }
+}

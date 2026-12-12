@@ -1,0 +1,100 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_font\\ddo_font_retry_00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_retry",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 88848
+  },
+  {
+   "path": "ui\\02_retry\\retry",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 88968
+  },
+  {
+   "path": "ui\\00_message\\ui\\retry",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 93896,
+   "stream": {
+    "sha256": "4f30c7c836548cfa16e161e5cede0fe1e68a296e2b4846dd79bec0bf7855df76",
+    "zlib": "eJzVU0toE1EUnX6sOjYKFvGDi1dXdhNbWgtKaYjpNIYmmZhMqlUhvEzeNIOTeWE+rUERdCG4EV25EwSXpSII1i7c+EF3deUHEXUhuHGnLsTPfdOXNplYbbEKXrjw5tx7z/1ONDEkNLc0CbWyiesZgGdbBGEtvBVy0jlM8p49O5M4++7WzUNVfxZ96dmuT5nI4xs7OdYMip5Mz2UG3qb6OQZUwva9s3cfP+/8mOBYK2hAK99p2jm1V+XYGtCnl791fX7b1TPJsTbQo6UP3V/m0lsucYzVdcHtffWmSbw9xbF1oDuuX3t5/1Rr+z2OrQfd+r50pePqsf2vOSaChmZehPYdeN3xlWMbQHv6Zsc76Wm6jY+kHRQ/eDY3I/ae7+dYAPRVtm+613z0UObYRtDSl3ObL188fkuvH+cfydoV+rP+ReH/lcAKfNtWKed3ED/W/oeca1bov/4XtpYV8DT7vjcK/1421Lxb/3KuVfzVVl3SkpIeyyUy0VxaGo2NSrmElMzmMoocGamxZaS4FFFy4WRSziYjUo0lKYXTOTmrpOSMUgOnpGQ4rozlpCOpWhpG68OicnyIGZKSzzAUC8flWnujzV9mNSSVOSincjIUsUR/SiwyIilLNQ/BS5h4W40pGw21YelYojHEA8mEPkHQpO4UkffGBhqmlkqElEGwTZBNDKI6CCOLW0vEKdJCUIhj20ERXCpXObCDnCJBBsNVwIMBcSAix1E43NPX0zc4Rl1IYxgoD66aZuiqQwrziVnYYYJPmMS2UYHkdUN3sKNTMziwBxgGhSwUsliBxupD2CwAotIJYiHNBd4iwYZTDHrOA6Ph+CCKUqNATBQlJduh5nyISktlgzjEqCxEV6hrIduxiDkO8QFxoVJs2JR5Ea89E8XMCdcwiYW9CiuIaBrMBiJ2sxAVPGgZ8rF27CItI1u1CHzrGkuBChSZ1EFFDGTEpO540V+g3SWELeI52y5/TGIT5srKAMhiq2Ajg9F6HXoDHgbp7h70kc2PLrQcRtfWzfGAiOvo6qYd4otQfK15Y/KazhMVu/Z8BgyZSrrNWBtaDMK51OX9+a7qDnMJGxzc4hEGxF80ytyhP9+BhpZ7oAHxtxda9x/pGhRlVWwHDmg5889Xqitgs0DwX9Zvto6wutcfaUIEYQA="
+   }
+  },
+  {
+   "path": "ui\\02_retry\\retryitem00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 94784
+  },
+  {
+   "path": "ui\\02_retry\\retryitem01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 115408
+  },
+  {
+   "path": "ui\\02_retry\\retryitem02_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 133368
+  },
+  {
+   "path": "ui\\02_retry\\retry00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 152296
+  },
+  {
+   "path": "ui\\07_localize\\jpn\\word01_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 170176
+  },
+  {
+   "path": "ui\\01_hud\\place_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 417904
+  },
+  {
+   "path": "ui\\02_retry\\item00mask_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 436592
+  },
+  {
+   "path": "ui\\02_retry\\item01mask_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 483184
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_event_00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 495880
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_event",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 522784
+  },
+  {
+   "path": "ui\\02_retry\\retry_select",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 522944
+  }
+ ]
+}

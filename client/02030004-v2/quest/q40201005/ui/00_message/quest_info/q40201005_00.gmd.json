@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3d0a54bb89c85ae4e99727ecab1144809de666b625aa7655ebde41db74c1dc9c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 902488903,
+       "hash_b": 1643142983,
+       "name": "q40201005_00_345",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 902488903,
+       "hash_b": 1643142983,
+       "name": "q40201005_00_345",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ミスリウ森林：治安維持討伐",
+      "リンウッドに長期滞在、もしくは何度も来る予定の人はいるかしら？\r\n<LQEM> <LQEM>の討伐をお願いしたいのだけど\r\nゆっくりでいいから、お願いできないかしら"
+     ]
+    }
+   }
+  }
+ }
+}

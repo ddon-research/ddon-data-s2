@@ -1,0 +1,433 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "343cac222ec5543792d3cf24f2c0e90d048f8dc000de378679cdcd98e0a6ebfc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 558319392,
+       "hash_b": 3699672860,
+       "name": "ng_word_charcter_238",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3358318059,
+       "hash_b": 566854514,
+       "name": "ng_word_charcter_241",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3269574074,
+       "hash_b": 543015968,
+       "name": "ng_word_charcter_243",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 895659585,
+       "hash_b": 573255295,
+       "name": "ng_word_charcter_244",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3720289609,
+       "hash_b": 585174486,
+       "name": "ng_word_charcter_245",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1068027408,
+       "hash_b": 599746861,
+       "name": "ng_word_charcter_246",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3614801176,
+       "hash_b": 594889348,
+       "name": "ng_word_charcter_247",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 199225255,
+       "hash_b": 659733907,
+       "name": "ng_word_charcter_248",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3808582831,
+       "hash_b": 664313402,
+       "name": "ng_word_charcter_249",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 784677730,
+       "hash_b": 2382983604,
+       "name": "ng_word_charcter_250",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3323496554,
+       "hash_b": 2395165213,
+       "name": "ng_word_charcter_251",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 995228608,
+       "hash_b": 2367815440,
+       "name": "ng_word_charcter_254",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 832281489,
+       "hash_b": 2360719426,
+       "name": "ng_word_charcter_256",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3645253785,
+       "hash_b": 2357173227,
+       "name": "ng_word_charcter_257",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 99400230,
+       "hash_b": 2287496444,
+       "name": "ng_word_charcter_258",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3979413806,
+       "hash_b": 2291289941,
+       "name": "ng_word_charcter_259",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1016120801,
+       "hash_b": 2758214724,
+       "name": "ng_word_charcter_260",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3561846505,
+       "hash_b": 2762811373,
+       "name": "ng_word_charcter_261",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 911910320,
+       "hash_b": 2784183062,
+       "name": "ng_word_charcter_262",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3733395128,
+       "hash_b": 2772000959,
+       "name": "ng_word_charcter_263",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 688129347,
+       "hash_b": 2807007968,
+       "name": "ng_word_charcter_264",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3252270667,
+       "hash_b": 2810554697,
+       "name": "ng_word_charcter_265",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1772197103,
+       "hash_b": 2293921563,
+       "name": "ng_word_charcter_280",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1668019390,
+       "hash_b": 2301505609,
+       "name": "ng_word_charcter_282",
+       "link": 32
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2343978934,
+       "hash_b": 2313425888,
+       "name": "ng_word_charcter_283",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2498291525,
+       "hash_b": 2337856022,
+       "name": "ng_word_charcter_285",
+       "link": 28
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1996436508,
+       "hash_b": 2315697901,
+       "name": "ng_word_charcter_286",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2175972341,
+       "hash_b": 2864837845,
+       "name": "ng_word_charcter_326",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3049624130,
+       "hash_b": 2922127467,
+       "name": "ng_word_charcter_328",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1561862474,
+       "hash_b": 2934309826,
+       "name": "ng_word_charcter_329",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1395356875,
+       "hash_b": 32297645,
+       "name": "ng_word_charcter_339",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1087349643,
+       "hash_b": 3590684826,
+       "name": "ng_word_charcter_371",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 430015783,
+       "hash_b": 1345319582,
+       "name": "ng_word_charcter_401",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2784775906,
+       "hash_b": 2176812463,
+       "name": "ng_word_charcter_498",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1294073322,
+       "hash_b": 2171971078,
+       "name": "ng_word_charcter_499",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1808643788,
+       "hash_b": 2370283311,
+       "name": "ng_word_charcter_500",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2198865348,
+       "hash_b": 2374861958,
+       "name": "ng_word_charcter_501",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1627903645,
+       "hash_b": 2362695805,
+       "name": "ng_word_charcter_502",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2312791445,
+       "hash_b": 2350498772,
+       "name": "ng_word_charcter_503",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2119792238,
+       "hash_b": 2389649803,
+       "name": "ng_word_charcter_504",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2525283686,
+       "hash_b": 2393180706,
+       "name": "ng_word_charcter_505",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1955796543,
+       "hash_b": 2415619801,
+       "name": "ng_word_charcter_506",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2622399799,
+       "hash_b": 2402372976,
+       "name": "ng_word_charcter_507",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1088698248,
+       "hash_b": 2333522535,
+       "name": "ng_word_charcter_508",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2822341760,
+       "hash_b": 2346490318,
+       "name": "ng_word_charcter_509",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dragon's Dogma",
+      "Administrator",
+      "USERSUPPORT",
+      "GAMESUPPORT",
+      "AREA MASTER",
+      "INFORMATION",
+      "GAMEMASTER",
+      "AREAMASTER",
+      "JOB MASTER",
+      "JOBMASTER",
+      "OFFICIAL",
+      "SUPPORT",
+      "VAGINA",
+      "CAPCOM",
+      "SYSTEM",
+      "CAPCON",
+      "CAPKOM",
+      "CAPKON",
+      "KAPCOM",
+      "KAPCON",
+      "KAPKOM",
+      "KAPKON",
+      "BITCH",
+      "PENIS",
+      "PUSSY",
+      "ADMIN",
+      "EVENT",
+      "FUCK",
+      "ANAL",
+      "CUNT",
+      "anus",
+      "http",
+      "SEX",
+      "ttp:",
+      "docomo.ne.jp",
+      "mopera.net",
+      "dwmail.jp",
+      "softbank.ne.jp",
+      "i.softbank.jp",
+      "disney.ne.jp",
+      "vodafone.ne.jp",
+      "ezweb.ne.jp",
+      "ezweb.ne.jp",
+      "hotmail.com",
+      "hotmail.co.jp"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "class": "rJointInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "joint_info": {
+    "V259": {
+     "records": [
+      {
+       "jnt_no": 4,
+       "attr": 1,
+       "radius": 150.0,
+       "ofs_pos": [0.0, 100.0, 20.0],
+       "joint_info_id": 0
+      },
+      {
+       "jnt_no": 89,
+       "attr": 1,
+       "radius": 180.0,
+       "ofs_pos": [0.0, 160.0, 0.0],
+       "joint_info_id": 1
+      },
+      {
+       "jnt_no": 131,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 2
+      },
+      {
+       "jnt_no": 136,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 3
+      },
+      {
+       "jnt_no": 137,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 4
+      },
+      {
+       "jnt_no": 150,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 5
+      },
+      {
+       "jnt_no": 153,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 6
+      },
+      {
+       "jnt_no": 154,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 7
+      },
+      {
+       "jnt_no": 83,
+       "attr": 3,
+       "radius": 100.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 8
+      },
+      {
+       "jnt_no": 2,
+       "attr": 3,
+       "radius": 250.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 9
+      },
+      {
+       "jnt_no": 250,
+       "attr": 1,
+       "radius": 150.0,
+       "ofs_pos": [0.0, -60.0, 0.0],
+       "joint_info_id": 10
+      },
+      {
+       "jnt_no": 229,
+       "attr": 3,
+       "radius": 80.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 11
+      },
+      {
+       "jnt_no": 251,
+       "attr": 1,
+       "radius": 150.0,
+       "ofs_pos": [0.0, -60.0, 0.0],
+       "joint_info_id": 12
+      },
+      {
+       "jnt_no": 73,
+       "attr": 3,
+       "radius": 80.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 13
+      },
+      {
+       "jnt_no": 12,
+       "attr": 3,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 14
+      },
+      {
+       "jnt_no": 74,
+       "attr": 3,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 15
+      },
+      {
+       "jnt_no": 19,
+       "attr": 3,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 16
+      },
+      {
+       "jnt_no": 15,
+       "attr": 3,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 17
+      },
+      {
+       "jnt_no": 93,
+       "attr": 3,
+       "radius": 70.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 18
+      },
+      {
+       "jnt_no": 80,
+       "attr": 1,
+       "radius": 0.0,
+       "ofs_pos": [0.0, 170.0, 0.0],
+       "joint_info_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

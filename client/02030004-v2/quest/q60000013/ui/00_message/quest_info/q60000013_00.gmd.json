@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "62d5154268f513d914a706f7c1a10a183f4158b46db7a720a6568db4472404fd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1237310319,
+       "hash_b": 1395472532,
+       "name": "q60000013_00_16",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1237310319,
+       "hash_b": 1395472532,
+       "name": "q60000013_00_16",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1660985173,
+       "hash_b": 2430898094,
+       "name": "q60000013_00_1115",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 277812109,
+       "hash_b": 1756904815,
+       "name": "q60000013_00_1116",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2296026618,
+       "hash_b": 1064545488,
+       "name": "q60000013_00_1117",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2836269116,
+       "hash_b": 3979413153,
+       "name": "q60000013_00_1381",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3906502358,
+       "hash_b": 1753595813,
+       "name": "q60000013_00_1501",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2606232078,
+       "hash_b": 2430143844,
+       "name": "q60000013_00_1502",
+       "link": 5
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3994692611,
+       "hash_b": 2428492183,
+       "name": "q60000013_00_1118",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3001140874,
+       "hash_b": 1969730227,
+       "name": "q60000013_00_1286",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Temple's Tradespeople",
+      "キャメロンの頼みを聞き入れ\r\n神殿内の仕入れ作業についての相談に乗る",
+      "Listen to Ferguson in the Shopping District",
+      "Listen to Kittridge in the Shopping District",
+      "Listen to Ophelia in the Temple Square",
+      "Listen to Barton in the Relay Station District",
+      "Get information from Mel",
+      "Purchase a Beast-Steak from the Material Shop",
+      "Deliver the Beast-Steak to Barton",
+      "Report back to Cameron"
+     ]
+    }
+   }
+  }
+ }
+}

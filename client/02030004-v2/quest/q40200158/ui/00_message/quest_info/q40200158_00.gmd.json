@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ace6d0eeddba642c57a9550142274388475b9b7a3dfec0d88c585e71d0f745ee"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3833233812,
+       "hash_b": 3166799856,
+       "name": "q40200158_00_496",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3833233812,
+       "hash_b": 3166799856,
+       "name": "q40200158_00_496",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "節約を重ねて",
+      "節約に節約を重ねているつもりだが\r\n<LQIM>が底を尽きそうだ\r\n急ぎ<LQVA>個ほど手配できないか相談させてくれ"
+     ]
+    }
+   }
+  }
+ }
+}

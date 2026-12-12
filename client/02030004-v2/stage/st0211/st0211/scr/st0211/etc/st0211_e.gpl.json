@@ -1,0 +1,21 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "a6ca6b607dadd8bc51aa8ee946ad8eede4eeb1aaa148bbcb93bbae8d282c5ebb"
+     },
+     "groups": []
+    }
+   }
+  }
+ }
+}

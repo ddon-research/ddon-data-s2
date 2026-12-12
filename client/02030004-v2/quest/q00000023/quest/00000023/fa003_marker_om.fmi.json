@@ -1,0 +1,50 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 3,
+     "field_area_id_name": "Mergoda Royal Palace Level",
+     "marker_info_list": [
+      {
+       "pos": [-11026.438, -206.02718, -30491.365],
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-13331.123, -224.77267, -30756.484],
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "group_no": 2,
+       "unique_id": 2
+      },
+      {
+       "pos": [-13331.123, -224.77267, -30756.484],
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "group_no": 4,
+       "unique_id": 3
+      },
+      {
+       "pos": [-8757.708, -210.6919, -30568.342],
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "group_no": 4,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

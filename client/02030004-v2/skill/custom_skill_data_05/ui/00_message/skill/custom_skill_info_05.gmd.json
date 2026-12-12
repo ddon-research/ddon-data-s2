@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c141a5cb5a635a928f98637f5d0158b6ffb08bd391245b31d19763db5b3c3c07"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3306027550,
+       "hash_b": 2520287605,
+       "name": "CUSTOM_SKILL_INFO_05_56",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1082505719,
+       "hash_b": 1123917865,
+       "name": "CUSTOM_SKILL_INFO_05_58",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3064458310,
+       "hash_b": 3718708989,
+       "name": "CUSTOM_SKILL_INFO_05_59",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2190731499,
+       "hash_b": 991138811,
+       "name": "CUSTOM_SKILL_INFO_05_60",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3047572936,
+       "hash_b": 3738445842,
+       "name": "CUSTOM_SKILL_INFO_05_62",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1957805402,
+       "hash_b": 2756234543,
+       "name": "CUSTOM_SKILL_INFO_05_61",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1132728441,
+       "hash_b": 1099921094,
+       "name": "CUSTOM_SKILL_INFO_05_63",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 858763183,
+       "hash_b": 157538209,
+       "name": "CUSTOM_SKILL_INFO_05_57",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 450553628,
+       "hash_b": 3031874748,
+       "name": "CUSTOM_SKILL_INFO_05_65",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3687653262,
+       "hash_b": 3458881921,
+       "name": "CUSTOM_SKILL_INFO_05_66",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3975721645,
+       "hash_b": 737010280,
+       "name": "CUSTOM_SKILL_INFO_05_64",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 770656831,
+       "hash_b": 1366361941,
+       "name": "CUSTOM_SKILL_INFO_05_67",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 444692013,
+       "hash_b": 742602207,
+       "name": "CUSTOM_SKILL_INFO_05_136",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3060109764,
+       "hash_b": 3393103170,
+       "name": "CUSTOM_SKILL_INFO_05_135",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "For a period of time, when an attack is blocked,\r\na shockwave will be emitted.\r\n<COL ffdc78>LV UP: Increases duration of the effect.\r\nLV.6: Increases damage.</COL>",
+      "Channel a light from your rod towards the enemy.\r\nSlowly accumulates the Torpor debilitation over time.\r\nWith more than 1 Force Gauge, the effect will increase.\r\n<COL ffdc78>LV UP: Increases the rate of Torpor accumulation.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Channel a light from your rod towards the enemy.\r\nSlowly accumulates the Sleep debilitation over time.\r\nWith more than 1 Force Gauge, the effect will increase.\r\n<COL ffdc78>LV UP: Increases the rate of Sleep accumulation.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Rush forward with your greatshield, blowing away enemies.\r\nWith more than 1 Force Gauge, the effect will increase.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases moving distance and number of hits.</COL>",
+      "Decreases attribute damage taken and debilitation build-up\r\nfor nearby allies. (Determined by element granted to rod)\r\nWith more than 1 Force Gauge, the duration will increase.\r\n<COL ffdc78>LV UP: Increases duration and power of the effect.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Shake the earth, staggering enemies in a\r\nwide range. Staggers large enemies and\r\nsome formidable foes.\r\n<COL ffdc78>LV UP: Shortens casting time.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Use magick to create an anchor, binding the enemy.\r\nInflicts ATK Down, MATK Down, and slowly builds\r\nDEF Down, MDEF Down to large and some formidable enemies.\r\n<COL ffdc78>LV UP: Decrease Stamina cost. Increase Debilitation rate.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Create walls of magick that increase the range\r\nof your shield's ability to block.\r\n<COL ffdc78>LV UP: Increases duration of the effect.\r\nLV.6: Makes the effect protect all of your sides.</COL>",
+      "Channel a light from your rod towards the enemy.\r\nSlowly accumulates a debilitation that decreases attribute\r\ndefense of enemies. (Determined by element granted to rod)\r\n<COL ffdc78>LV UP: Increases the rate of debilitation accumulation.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Deflect enemy attacks with your greatshield, stunning them.\r\nThe impact will accumulate debilitations on enemies.\r\nWith more than 1 Force Gauge, the effect will increase.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases the duration of the counter stance.</COL>",
+      "Guard an area around you,\r\nnullifying damage for all allies nearby.\r\n<COL ffdc78>LV UP: Shortens casting time.\r\nLV.6: Increases the size of the effect.</COL>",
+      "魔法のアンカーを射出し、捕らえた敵から攻力を\r\n吸収することでフォースゲージを溜める\r\nヒット中、<PADM>左スティック<KEYM>移動キー</KEYM>で任意方向へ移動可能\r\n<COL ffdc78>LV UP毎にヒット中のスタミナ消費減少\r\nLV.６で射程距離延長</COL>",
+      "ロッドの放射光を敵に照らしつづけることで\r\n敵に石化の状態異常値を蓄積させる\r\nフォースゲージ１本以上の時、消費して技性能上昇\r\n<COL ffdc78>LV UP毎に石化の異常値上昇\r\nLV.６で照射範囲拡大</COL>",
+      "周囲の敵を巻きこみながら大盾を振り払う\r\n敵の攻撃を防ぎながら発動で威力が上昇\r\nフォースゲージ１本以上の時、消費して技性能上昇\r\n<COL ffdc78>LV UP毎に攻撃威力の上昇\r\nLV.６で盾ガード値上昇／ヒット数増加</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

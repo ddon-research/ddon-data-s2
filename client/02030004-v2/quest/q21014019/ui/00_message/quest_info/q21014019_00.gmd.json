@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "eb26462e57b3bf3e5e3601fbf6d9b0cc213b7ecd917e6d1295a9e4eb22f87cb9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 294930836,
+       "hash_b": 1822946771,
+       "name": "q21014019_00_606",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 294930836,
+       "hash_b": 1822946771,
+       "name": "q21014019_00_606",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 294930836,
+       "hash_b": 1822946771,
+       "name": "q21014019_00_606",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 294930836,
+       "hash_b": 1822946771,
+       "name": "q21014019_00_606",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4239883312,
+       "hash_b": 3338038629,
+       "name": "q21014019_00_1254",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1692596807,
+       "hash_b": 2436758746,
+       "name": "q21014019_00_1255",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 393049759,
+       "hash_b": 1767984667,
+       "name": "q21014019_00_1256",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2402873576,
+       "hash_b": 1051385764,
+       "name": "q21014019_00_1257",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "毒秘めし同胞",
+      "【偶発討伐クエスト】\r\n出現した危険な魔物を追い詰め\r\n討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "違う種でも、やけに仲が良い魔物を\r\n見かけたことはない？\r\nそういう奴らには、手を出さない方が得策よ\r\n万が一片方を取り逃がしでもしたら、\r\n地の果てまでも追ってくるでしょうね――",
+      "出現した魔物を討伐する",
+      "逃亡した魔物が残した痕跡を調べる",
+      "魔物の行方を追う",
+      "危険な魔物を追い詰め、止めを刺す"
+     ]
+    }
+   }
+  }
+ }
+}

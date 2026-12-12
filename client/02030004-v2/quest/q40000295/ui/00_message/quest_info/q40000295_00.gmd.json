@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "540aaacbbe9f376e0f6790803568db355d0f87f643bbac28c522d42fec46e864"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2552387004,
+       "hash_b": 3444426617,
+       "name": "q40000295_00_295",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2552387004,
+       "hash_b": 3444426617,
+       "name": "q40000295_00_295",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "相当のモノ好き仲間へ",
+      "よう！　わざわざ禁域にまできたお前さんに頼みごとだ\r\nもしこの辺りで<LQIM>ってアイテムを見つけたら、<LQVA>個俺に送ってくれないか？\r\nいやぁ、錬金術の都跡なんて、珍品コレクターからしたらパラダイスみたいな場所だよな！"
+     ]
+    }
+   }
+  }
+ }
+}

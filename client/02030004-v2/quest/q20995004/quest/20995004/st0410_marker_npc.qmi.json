@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 410,
+     "stage_no_name": "Mergoda Ruins: Lower Level",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [9335.708, 1548.7653, -53521.617],
+       "group_no": 1,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

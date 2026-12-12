@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dce50190aa1f8af1ebb9ee51285ebeba72d27588f3699689c5460e5baed681ca"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1954551013,
+       "hash_b": 1223183815,
+       "name": "HISTORY_STEP_59",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　覚者、騎士団、神殿で祈った人々、メルゴダの人々\r\nが知勇を出し合い、ついにディアマンテスを命の器に\r\n封じるに至った\r\n\r\n　いや、表現を抑える必要はないだろう。高らかに宣\r\n言しようではないか。我々は勝利した。最強の敵に勝\r\n利したのだ。なんと素晴らしい日だろう"
+     ]
+    }
+   }
+  }
+ }
+}

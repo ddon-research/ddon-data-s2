@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ec73eba30a25a1655f66bacb3abbb462bf40d9d8836f1251165874eebadc8514"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4042164686,
+       "hash_b": 3507570081,
+       "name": "q20030007_00_244",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4042164686,
+       "hash_b": 3507570081,
+       "name": "q20030007_00_244",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4042164686,
+       "hash_b": 3507570081,
+       "name": "q20030007_00_244",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4042164686,
+       "hash_b": 3507570081,
+       "name": "q20030007_00_244",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4274724309,
+       "hash_b": 1935489249,
+       "name": "q20030007_00_925",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1155803157,
+       "hash_b": 2268153871,
+       "name": "q20030007_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4020766062,
+       "hash_b": 3528852749,
+       "name": "q20030007_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Spectator",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "いま<NAME AREA>にいる何者かが\r\n心配事に胸を曇らせ、覚者の助力を求めているようだ",
+      "自分なんかはまだまだ未熟ですから、民家を巡って\r\n御用聞きのようなことをやっているんです\r\nこないだは井戸の異変に悩む人がいたので\r\n調査を申し入れたら「あんたじゃちょっとなあ」と\r\n断られてしまいました\r\nええ、少しだけヘコみました",
+      "Defeat the enemies in \"Partly-Dug Well\"",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

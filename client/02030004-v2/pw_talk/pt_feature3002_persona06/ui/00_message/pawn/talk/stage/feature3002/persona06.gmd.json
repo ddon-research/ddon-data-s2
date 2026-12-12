@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "洞窟とか地下って、何だかわくわくしますね！",
+      "宝箱とか道具とかいい素材とか\r\nあったら全部持って帰りましょう！",
+      "気を付けてくださいね！\r\n物陰から魔物が飛び掛かって\r\nくるかもしれません",
+      "ちょっと先が見えにくいですね\r\nランタン火種って、まだありましたっけ"
+     ]
+    }
+   }
+  }
+ }
+}

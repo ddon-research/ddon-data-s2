@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 376,
+     "polygon_num": 220,
+     "texture_num": 0,
+     "bounding_sphere": [1.8228722, 4.6760263, 4.804302, 117.84974],
+     "bounding_box": [-106.20016, -10.420774, -86.74459, 0.0, 109.8459, 19.772827, 96.353195, 0.0],
+     "model_info": {
+      "middist": 3000,
+      "lowdist": 6000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [1.8228722, 4.6760263, 4.804302, 142.40114]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_m00_"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 376,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 660,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 375,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [1.8228722, 4.6760263, 4.804302, 117.84974],
+         "aabb": [-106.20016, -10.420774, -86.74459, 0.0, 109.8459, 19.772827, 96.353195, 0.0],
+         "obb": [0.98259044, 0.024593968, 0.18414976, 0.0, -0.18463469, 0.019147191, 0.98262066, 0.0, -0.020640593, 0.9995141, -0.023354746, 0.0, 4.2028127, 5.1996794, 6.235904, 1.0, 101.28035, 87.56064, 14.147784, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:9024-bytes:sha256-of-text:534bbbacd7855c61",
+     "indices": "omitted:base64:1320-bytes:sha256-of-text:d9f6bee9a13dc4e5"
+    }
+   }
+  }
+ }
+}

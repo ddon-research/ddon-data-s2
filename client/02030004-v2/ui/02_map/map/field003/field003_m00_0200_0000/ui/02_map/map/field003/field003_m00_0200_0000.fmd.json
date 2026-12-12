@@ -1,0 +1,38 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 18,
+       "mess_id": 723,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [3.413, 7.878402],
+       "world_pos": [-15870.005, 2522.7207, -1215.979],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 7,
+       "mess_id": 736,
+       "id": 0,
+       "stage_no": -1,
+       "point": [4.6818, 8.2644],
+       "world_pos": [-3182.0, 1508.0, 2644.0],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,646 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\sfd\\sfd001\\collision\\sfd001_02_eg999",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\sdl\\sfd001_l02",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2grass152_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock050_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock150_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2soil151_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\blendnormalmap_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock151_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2grass150_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2gravel150_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2soil153_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone150_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2soil152_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2grass151_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone051_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone051_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone053_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone054_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone052_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone055_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2soil054_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md02",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md02",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood150_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md03",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md03",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2tree050_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2tree150_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md04",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md04",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock200_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock200_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock201_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock202_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2grass202_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock100_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2grass200_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2soil200_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock050_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2soil053_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock051_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2grass055_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md05",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md05",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood051_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood051_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2wood052_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md06",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md06",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md07",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md07",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_150_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_150_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_154_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_154_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_155_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_155_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_157_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_157_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_158_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_161_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_161_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_163_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_163_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_153_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_162_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_162_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_159_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_152_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_152_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_164_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_160_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_160_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_156_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_156_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_151_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_151_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2fm00_165_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md10",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md10",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock010_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock010_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2mt000_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2rock011_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_99_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_99_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\waterfall01_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\waterfall03_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\waterfall00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDCube4_CM",
+   "type_id": 2013850128,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\st100_wave00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\water\\st100_sea00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\DDBaseCube0_CM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_w00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_w00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_w01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_w01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_152_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_151_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_150_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_154_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_02_00",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_153_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_02_01",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_02_02",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_02_03",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_02_04",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\grass\\sfd001_02_05",
+   "type_id": 658093436,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone050_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_2stone050_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md08",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md08",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md09",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md09",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md11",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md11",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md12",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md12",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md13",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md13",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md14",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\model\\sfd001_02_md14",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\sdl\\sfd001_m02",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sfd\\sfd001\\collision\\sfd001_02_hg999",
+   "type_id": 1375500191,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あれだ！　あれが《命の器》！",
+      "図版で見たとおり！",
+      "オマイがアルケミーの継承者とな？",
+      "世継ぎなど",
+      "いらん！",
+      "誰が誰やら――",
+      "覚者たちよ！\r\n",
+      "まず我ら騎士団に任せよ！",
+      "この新手の敵の戦いぶり――\r\nしかと検分されたし！",
+      "（息遣い）",
+      "（息遣い）",
+      "ウオオオオオォォォォッッ！"
+     ]
+    }
+   }
+  }
+ }
+}

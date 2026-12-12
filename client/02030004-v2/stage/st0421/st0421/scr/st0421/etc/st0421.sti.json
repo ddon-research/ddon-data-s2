@@ -1,0 +1,139 @@
+{
+ "class": "rStageInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_info": {
+    "V81": {
+     "stage_no": 421,
+     "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+     "stage_no_area_name": "Mergoda Ruins",
+     "model": {
+      "class": "rScheduler",
+      "path": "scr\\rm\\rm110\\sdl\\rm110_m01"
+     },
+     "filter": {
+      "class": "rScheduler",
+      "path": "scr\\rm\\rm110\\sdl\\rm110_f01"
+     },
+     "sbc": [
+      {
+       "scr": {
+        "class": "rCollision",
+        "path": "scr\\rm\\rm110\\collision\\rm110_01_h00"
+       },
+       "eff": {
+        "class": "rCollision",
+        "path": "scr\\rm\\rm110\\collision\\rm110_01_e00"
+       }
+      },
+      {},
+      {}
+     ],
+     "navi_mesh": {
+      "class": "rNavigationMesh",
+      "path": "scr\\rm\\rm110\\etc\\rm110_01_nav"
+     },
+     "start_pos": {
+      "class": "rStartPos",
+      "path": "scr\\st0421\\etc\\st0421"
+     },
+     "cmr_prm_lst_evt": {
+      "class": "rCameraParamList",
+      "path": "scr\\st0421\\etc\\st0421_evt"
+     },
+     "pos": [0.0, 0.0, 0.0],
+     "ang": 0.0,
+     "sce_load_flag": 3,
+     "sce_load_flag_names": [
+      "LOAD_FLAG_SCE_DOOR",
+      "LOAD_FLAG_SCE_FSM"
+     ],
+     "flag": 16,
+     "weather_stage_info": {
+      "class": "rWeatherStageInfo",
+      "path": "scr\\sky\\w_st_def"
+     },
+     "weather_param_info_tbl": {
+      "class": "rWeatherParamInfoTbl",
+      "path": "scr\\sky\\w_param_def_mergoda"
+     },
+     "weather_param_efc_info": {
+      "class": "rWeatherParamEfcInfo",
+      "path": "effect\\wep\\w_sky_0418"
+     },
+     "stage_light_schdl": {
+      "class": "rScheduler",
+      "path": "scr\\rm\\rm110\\sdl\\rm110_l01"
+     },
+     "epv": {
+      "class": "rEffectProvider",
+      "path": "effect\\epv\\st\\st\\st0421\\p_st0421_00"
+     },
+     "epv_index_always": 0,
+     "epv_index_day": 1,
+     "epv_index_night": 2,
+     "zone_list": [
+      {
+       "class": "rZone",
+       "path": "effect\\zon\\st\\c_st0421_00"
+      },
+      null,
+      {
+       "class": "rZone",
+       "path": "effect\\zon\\st\\e_st0421_00"
+      },
+      null
+     ],
+     "zone_indoor_scr": {
+      "class": "rZone",
+      "path": "scr\\rm\\rm110\\etc\\rm110_indoor01"
+     },
+     "day_night_light_chg_frame": 20.0,
+     "day_night_fog_chg_frame": 20.0,
+     "sky_infinite_light_group_type": 1,
+     "zone_unit_ctrl": [
+      {
+       "class": "rZone",
+       "path": "scr\\rm\\rm110\\etc\\rm110_om01"
+      },
+      {
+       "class": "rZone",
+       "path": "scr\\rm\\rm110\\etc\\rm110_light01"
+      },
+      {
+       "class": "rZone",
+       "path": "scr\\rm\\rm110\\etc\\rm110_scr01"
+      }
+     ],
+     "sound_zone": [
+      null,
+      null,
+      null
+     ],
+     "eq_length": [1200.0, 2000.0, 2800.0, 4000.0],
+     "sound_info": {
+      "class": "rSoundAreaInfo",
+      "path": "sound\\etc\\st0421\\st0421"
+     },
+     "effect_schdl": {
+      "class": "rScheduler",
+      "path": "effect\\sdl\\li\\s_li_cm"
+     },
+     "lantern_schdl": {
+      "class": "rScheduler",
+      "path": "effect\\sdl\\la\\s_la_cm"
+     },
+     "is_craft_stage": false,
+     "grass_visible_percent_mul_value": 0.5,
+     "grass_fade_begin_distance": 2000.0,
+     "grass_fade_end_distance": 3000.0,
+     "performance_flag": 65391,
+     "another_map_name": ""
+    }
+   }
+  }
+ }
+}

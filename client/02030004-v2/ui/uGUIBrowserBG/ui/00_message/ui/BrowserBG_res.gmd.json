@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "df759a57e72e89cc96d43dee4d32a3ede01ba1c44a3fa9d576114a43c4fd1faa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3338860055,
+       "hash_b": 3494017124,
+       "name": "NFB_MSG_TITLE_E",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1370646211,
+       "hash_b": 3537765269,
+       "name": "NFB_MSG_BACK",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1397889424,
+       "hash_b": 2011240099,
+       "name": "NFB_MSG_RETURN",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3827710082,
+       "hash_b": 401167701,
+       "name": "NFB_MSG_ADVANCE",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3793464192,
+       "hash_b": 3774188228,
+       "name": "NFB_MSG_RELOAD",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Web Browser",
+      "Back",
+      "Return",
+      "Forward",
+      "Reload"
+     ]
+    }
+   }
+  }
+ }
+}

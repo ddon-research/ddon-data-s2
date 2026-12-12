@@ -1,0 +1,836 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\game\\hit\\wep302",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\share\\hit_damage_0point_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\share\\shl_mgc_hit",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_damage_share",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\erosion\\erosion_hit_b_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\erosion\\erosion_hit_b_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\erosion\\erosion_hit_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\erosion\\erosion_hit_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_erosion",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bow\\bow_hit_medium_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bow\\bow_hit_medium_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bow\\bow_hit_medium_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bow\\bow_hit_large_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bow\\bow_hit_large_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bow\\bow_hit_large_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_bow",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_erosion",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\em_hit_large",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep303",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\water\\water_hit_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\water\\water_hit_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\water\\water_hit_b_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\water\\water_hit_b_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_water",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_water",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_a_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_a_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_a_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_b_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_b_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_b_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_slash_c_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_knock_b_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_knock_b_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_knock_b_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_knock_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_knock_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_knock_c_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_blood_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\body\\body_blood_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_body",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_body",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\em_hit_mid",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\em_hit_small",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\wep\\wave\\wep_com_en_fire",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\wep\\wave\\wep_com_en_ice",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\wep\\wave\\wep_com_en_thunder",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\wep\\wave\\wep_com_en_light",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\wep\\wave\\wep_com_en_dark",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\wep\\wp_enchant",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\wep\\wp_enchant",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\iron\\iron_hit_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\iron\\iron_hit_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\iron\\iron_hit_c_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\iron\\iron_hit_not",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_iron",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_iron",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep308",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_fire_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_fire_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_ice_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_ice_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_thundr_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_thundr_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_light_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_light_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_dark_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\hit_dark_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\spl_en_fire_hit",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\spl_en_ice_hit",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\spl_en_tndr_hit",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\spl_en_holy_hit",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\wave\\spl_en_dark_hit",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\hit_enchant",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\enchant\\hit\\hit_enchant",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep301",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep300",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep309",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\wood\\wood_hit_b_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\wood\\wood_hit_b_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\wood\\wood_hit_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\wood\\wood_hit_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_wood",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_wood",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\ice\\ice_hit_b_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\ice\\ice_hit_b_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\ice\\ice_hit_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\ice\\ice_hit_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_ice",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_ice",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\week\\weak_point_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\week\\weak_point_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_week",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_week2",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep311",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep304",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\smoke\\smoke_hit_b_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\smoke\\smoke_hit_b_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\smoke\\smoke_hit_b_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_smoke",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_smoke",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\add\\hit_pl_local_s_add_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\add\\hit_pl_local_s_add_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\add\\hit_pl_local_m_add_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\add\\hit_pl_local_m_add_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\add\\hit_pl_local_l_add_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\add\\hit_pl_local_l_add_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\add\\hit_koukateki_add",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_pl_local_add",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_pl_local_add",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep310",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep305",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_week",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep307",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep312",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep306",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wep313",
+   "type_id": 1815626477,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\stone\\stone_hit_b_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\stone\\stone_hit_b_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\stone\\stone_hit_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\stone\\stone_hit_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_stone",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_stone",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\alche\\alche_hit_b_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\alche\\alche_hit_b_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\alche\\alche_hit_c_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\alche\\alche_hit_c_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_alche",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_alche",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bone\\bone_hit_c_alt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bone\\bone_hit_c_alt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\wave\\bone\\bone_hit_c_alt_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_bone",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\hit\\hit_bone",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_non_start_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_fire_start_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_ice_start_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_tund_start_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_light_start_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_dark_start_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_heal_start_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\magic_cast_start",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_non_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_fire_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_ice_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_tund_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_light_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_dark_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_heal_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast_comp_low",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_gauge_comp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\magic_cast_comp",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_non_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_fire_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_ice_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_tund_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_light_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_dark_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_cure_loop",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast2_end",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\magic_cast2_start",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\wave\\mgc_cast3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\magic_cast3",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\game\\magic\\magic_cast\\magic_cast",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,1325 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "5826b6cb95281ef4aa5c9b6d610c99f41201d549269464418eeb5b0948330c0a"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 588,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 588,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands",
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3250.9355,
+              "bottom": -721.5665,
+              "vertex": [5619.215, -721.5665, 772.6704, 0.0, 5623.713, -721.5665, -8861.419, 0.0, -2203.4292, -721.5665, -8717.771, 0.0, -2192.9355, -721.5665, 755.40186, 0.0],
+              "concave_cross_pos": [831.0802, -721.5665, -7711.8896, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3641.422,
+              "bottom": -726.5383,
+              "vertex": [5940.456, -726.5383, -7842.9966, 0.0, 5911.1504, -726.5383, -8463.521, 0.0, 1333.8773, -726.5383, -11176.99, 0.0, 1378.1058, -726.5383, -7813.6904, 0.0],
+              "concave_cross_pos": [3976.664, -726.5383, -9473.433, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2425.0273,
+              "bottom": 392.17987,
+              "vertex": [2868.2114, 392.17987, -9805.708, 0.0, 4868.21, 392.17987, -9805.708, 0.0, 4868.21, 392.17987, -11805.708, 0.0, 2868.2114, 392.17987, -11805.708, 0.0],
+              "concave_cross_pos": [3818.2117, 392.17987, -10755.708, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4013.7466,
+            "bottom": -938.9629,
+            "vertex": [5940.565, -938.9629, 905.7859, 0.0, 5987.815, -938.9629, -11440.234, 0.0, -2720.318, -938.9629, -11412.619, 0.0, -2705.657, -938.9629, 814.31323, 0.0],
+            "concave_cross_pos": [230.0, -938.9629, -4901.0977, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 588,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1000.0,
+              "vertex": [-626.8011, -1000.0, -14425.266, 0.0, 4343.1055, -1000.0, -14425.266, 0.0, 4343.1055, -1000.0, -21333.428, 0.0, -642.1104, -1000.0, -20714.941, 0.0],
+              "concave_cross_pos": [323.19858, -1000.0, -17344.857, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1417.8506,
+              "bottom": -163.48987,
+              "vertex": [-2283.261, -163.48987, -11596.148, 0.0, 2093.2659, -163.48987, -11596.148, 0.0, 2083.2026, -163.48987, -14842.454, 0.0, -2283.261, -163.48987, -14840.678, 0.0],
+              "concave_cross_pos": [-1333.2611, -163.48987, -13790.678, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4136.83,
+            "bottom": -1500.002,
+            "vertex": [-3485.4028, -1500.002, -11326.328, 0.0, 6479.79, -1500.002, -11445.262, 0.0, 6491.6216, -1500.002, -22521.084, 0.0, -3485.4028, -1500.002, -24276.879, 0.0],
+            "concave_cross_pos": [5441.6206, -1500.002, -21471.084, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1474.6454,
+            "bottom": -212.91711,
+            "vertex": [-490.9568, -212.91711, -8539.616, 0.0, 1310.3357, -212.91711, -8977.871, 0.0, 1029.0892, -212.91711, -11501.624, 0.0, -970.9107, -212.91711, -11501.624, 0.0],
+            "concave_cross_pos": [-20.910843, -212.91711, -10451.624, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 588,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2606.5493,
+              "bottom": -924.3844,
+              "vertex": [6116.324, -924.3844, -16793.861, 0.0, 6128.737, -924.3844, -18923.6, 0.0, 4639.9556, -924.3844, -18853.371, 0.0, 4616.704, -924.3844, -16806.994, 0.0],
+              "concave_cross_pos": [5596.3184, -924.3844, -17773.5, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3969.9922,
+            "bottom": -1339.2944,
+            "vertex": [6137.5527, -1339.2944, -15972.225, 0.0, 6181.4707, -1339.2944, -21603.914, 0.0, 2734.8086, -1339.2944, -21612.232, 0.0, 2748.1077, -1339.2944, -15981.085, 0.0],
+            "concave_cross_pos": [4412.9507, -1339.2944, -17953.555, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 588,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4402.843,
+              "bottom": -1000.0,
+              "vertex": [2319.7964, -1000.0, -21392.734, 0.0, 2310.2307, -1000.0, -27504.986, 0.0, -1880.1497, -1000.0, -27593.588, 0.0, -1882.6433, -1000.0, -21401.16, 0.0],
+              "concave_cross_pos": [461.9118, -1000.0, -24760.666, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4743.9976,
+            "bottom": -1000.0,
+            "vertex": [2534.2285, -1000.0, -18948.922, 0.0, 2588.0554, -1000.0, -31240.19, 0.0, -2649.0151, -1000.0, -31168.104, 0.0, -2540.2395, -1000.0, -19049.531, 0.0],
+            "concave_cross_pos": [487.83942, -1000.0, -22639.22, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 588,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2908.4822,
+              "bottom": -55.486267,
+              "vertex": [6935.0605, -55.486267, -28901.953, 0.0, 6934.336, -55.486267, -33460.742, 0.0, -1913.4125, -55.486267, -33578.062, 0.0, -1925.0956, -55.486267, -28896.498, 0.0],
+              "concave_cross_pos": [655.1054, -55.486267, -30348.271, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3715.312,
+            "bottom": -100.025696,
+            "vertex": [7527.364, -100.025696, -26430.547, 0.0, 7467.616, -100.025696, -33738.61, 0.0, -2299.2686, -100.025696, -33910.35, 0.0, -2268.8403, -100.025696, -26363.379, 0.0],
+            "concave_cross_pos": [1472.0896, -100.025696, -31441.059, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 588,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 932.8447,
+              "bottom": -1255.8835,
+              "vertex": [5036.4917, -1255.8835, -31783.602, 0.0, 5009.508, -1255.8835, -33783.016, 0.0, -3077.1543, -1255.8835, -33832.316, 0.0, -3140.6392, -1255.8835, -31832.918, 0.0],
+              "concave_cross_pos": [56.190735, -1255.8835, -32757.953, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1161.56,
+            "bottom": -1343.434,
+            "vertex": [5161.382, -1343.434, -31502.479, 0.0, 5220.463, -1343.434, -34202.29, 0.0, -3416.1284, -1343.434, -34261.367, 0.0, -3361.1401, -1343.434, -31636.12, 0.0],
+            "concave_cross_pos": [4141.3604, -1343.434, -33182.26, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2984.7803,
+            "bottom": -1347.2375,
+            "vertex": [1047.7905, -1347.2375, -33435.66, 0.0, 995.03, -1347.2375, -39379.93, 0.0, -1063.2439, -1347.2375, -39348.805, 0.0, -1090.3253, -1347.2375, -33490.117, 0.0],
+            "concave_cross_pos": [-126.88037, -1347.2375, -35971.734, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 588,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 588,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands",
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2182.46,
+              "bottom": -1255.8835,
+              "vertex": [5057.672, -1255.8835, -33751.625, 0.0, 5009.508, -1255.8835, -44427.113, 0.0, -3077.1543, -1255.8835, -45168.727, 0.0, -3119.459, -1255.8835, -33800.94, 0.0],
+              "concave_cross_pos": [56.190735, -1255.8835, -32757.953, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1168.3617,
+              "bottom": -1075.1632,
+              "vertex": [-1436.4211, -1075.1632, -32184.129, 0.0, 4967.7563, -1075.1632, -32184.129, 0.0, 4967.7563, -1075.1632, -34184.13, 0.0, -1436.4211, -1075.1632, -34184.13, 0.0],
+              "concave_cross_pos": [-486.42096, -1075.1632, -33134.13, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2647.499,
+            "bottom": -1343.434,
+            "vertex": [5161.382, -1343.434, -31502.479, 0.0, 5220.463, -1343.434, -36186.777, 0.0, -3416.1284, -1343.434, -36241.62, 0.0, -3361.1401, -1343.434, -31636.12, 0.0],
+            "concave_cross_pos": [4141.3604, -1343.434, -33182.26, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2984.7803,
+            "bottom": -1347.2375,
+            "vertex": [5943.954, -1347.2375, -34304.51, 0.0, 5938.963, -1347.2375, -47840.383, 0.0, -3313.0132, -1347.2375, -48203.094, 0.0, -3156.8833, -1347.2375, -34290.94, 0.0],
+            "concave_cross_pos": [-126.88037, -1347.2375, -35971.734, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 588,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 7
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3354.876,
+              "bottom": -1476.9768,
+              "vertex": [4498.157, -1476.9768, -43765.676, 0.0, 4569.4976, -1476.9768, -51141.227, 0.0, -3099.5962, -1476.9768, -51319.797, 0.0, -3132.7224, -1476.9768, -43931.49, 0.0],
+              "concave_cross_pos": [298.37677, -1476.9768, -47411.246, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3896.57,
+            "bottom": -1744.637,
+            "vertex": [4800.2495, -1744.637, -41206.562, 0.0, 4890.126, -1744.637, -53280.277, 0.0, -3311.2646, -1744.637, -53448.625, 0.0, -3315.1265, -1744.637, -41110.96, 0.0],
+            "concave_cross_pos": [-31.64235, -1744.637, -47455.594, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 9,
+       "ids": [
+        {
+         "area": 588,
+         "group": 9,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2443.9282,
+              "bottom": -786.593,
+              "vertex": [3600.858, -786.593, -53133.883, 0.0, 3573.9578, -786.593, -58026.008, 0.0, -2729.5237, -786.593, -58209.93, 0.0, -2644.9944, -786.593, -53108.535, 0.0],
+              "concave_cross_pos": [13.369293, -786.593, -56241.383, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4158.4756,
+            "bottom": -2169.3606,
+            "vertex": [4956.7544, -2169.3606, -50673.695, 0.0, 4964.782, -2169.3606, -58196.895, 0.0, -3536.9365, -2169.3606, -58370.95, 0.0, -3553.3296, -2169.3606, -50801.83, 0.0],
+            "concave_cross_pos": [719.4612, -2169.3606, -55311.965, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3683.5437,
+            "bottom": -1402.6086,
+            "vertex": [3207.2969, -1402.6086, -57401.57, 0.0, 3229.3228, -1402.6086, -59178.254, 0.0, -4332.021, -1402.6086, -61360.75, 0.0, -4283.2373, -1402.6086, -57398.152, 0.0],
+            "concave_cross_pos": [249.33096, -1402.6086, -58349.86, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 588,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 9
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3632.3455,
+              "bottom": -1369.4055,
+              "vertex": [5395.908, -1369.4055, -56674.9, 0.0, 5425.3877, -1369.4055, -62745.555, 0.0, -4312.5396, -1369.4055, -64626.867, 0.0, -4184.3267, -1369.4055, -56578.066, 0.0],
+              "concave_cross_pos": [113.70264, -1369.4055, -60114.73, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4316.532,
+            "bottom": -1765.1707,
+            "vertex": [5523.1313, -1765.1707, -53512.324, 0.0, 5606.7646, -1765.1707, -64133.34, 0.0, -4464.7236, -1765.1707, -65819.4, 0.0, -4351.9463, -1765.1707, -53660.312, 0.0],
+            "concave_cross_pos": [239.95142, -1765.1707, -60759.42, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 588,
+         "group": 11,
+         "split_x": 0,
+         "split_z": 10
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1000.0,
+              "vertex": [3250.3196, -1000.0, -66793.57, 0.0, 3250.7954, -1000.0, -71743.41, 0.0, -3686.9424, -1000.0, -71701.43, 0.0, -3698.1025, -1000.0, -66614.836, 0.0],
+              "concave_cross_pos": [-321.92322, -1000.0, -69755.805, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -1000.0,
+            "vertex": [4768.2734, -1000.0, -64778.977, 0.0, 4746.7227, -1000.0, -74872.49, 0.0, -4625.959, -1000.0, -74725.05, 0.0, -4595.386, -1000.0, -65729.67, 0.0],
+            "concave_cross_pos": [-239.16412, -1000.0, -69780.72, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 13,
+       "ids": [
+        {
+         "area": 588,
+         "group": 13,
+         "split_x": 0,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3653.3423,
+              "bottom": -1093.6211,
+              "vertex": [5982.6504, -1093.6211, -71584.59, 0.0, 5935.282, -1093.6211, -82880.9, 0.0, -4359.905, -1093.6211, -82846.37, 0.0, -4318.6177, -1093.6211, -71473.84, 0.0],
+              "concave_cross_pos": [394.5586, -1093.6211, -75575.86, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4329.551,
+            "bottom": -1553.2511,
+            "vertex": [6404.555, -1553.2511, -70053.07, 0.0, 6111.7603, -1553.2511, -83339.97, 0.0, -4960.1143, -1553.2511, -83316.65, 0.0, -4585.8877, -1553.2511, -69855.836, 0.0],
+            "concave_cross_pos": [570.1428, -1553.2511, -75182.414, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 14,
+       "ids": [
+        {
+         "area": 588,
+         "group": 14,
+         "split_x": 0,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Zandora Wastelands"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2559.7256,
+              "bottom": -493.10156,
+              "vertex": [6008.844, -493.10156, -75484.57, 0.0, 5796.1685, -493.10156, -80274.0, 0.0, 1501.8486, -493.10156, -80376.35, 0.0, 1732.2568, -493.10156, -75367.26, 0.0],
+              "concave_cross_pos": [4196.27, -493.10156, -78138.42, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4313.75,
+            "bottom": -1479.0056,
+            "vertex": [6364.703, -1479.0056, -75102.516, 0.0, 5970.0684, -1479.0056, -83303.26, 0.0, -5236.2793, -1479.0056, -83276.05, 0.0, -5076.9707, -1479.0056, -74901.445, 0.0],
+            "concave_cross_pos": [507.9049, -1479.0056, -78598.4, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

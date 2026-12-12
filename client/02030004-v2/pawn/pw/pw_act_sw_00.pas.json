@@ -1,0 +1,166 @@
+{
+ "class": "rAIPawnActNoSwitch",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "a_i_pawn_act_no_switch": {
+    "V5": {
+     "head": {
+      "magic": 706054705
+     },
+     "records": [
+      {
+       "em_act_no": 0,
+       "pw_act_no": 3028586926,
+       "type_flag": [8],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_PAY_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 3,
+       "pw_act_no": 821632837,
+       "type_flag": [9],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_MOVE_WALK",
+         "PW_ACT_SW_TYPE_PAY_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 6,
+       "pw_act_no": 2904120968,
+       "type_flag": [8],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_PAY_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 12,
+       "pw_act_no": 3028586926,
+       "type_flag": [4],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 14,
+       "pw_act_no": 3028586926,
+       "type_flag": [8],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_PAY_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 17,
+       "pw_act_no": 3028586926,
+       "type_flag": [4],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 23,
+       "pw_act_no": 821632837,
+       "type_flag": [5],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_MOVE_WALK",
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 25,
+       "pw_act_no": 821632837,
+       "type_flag": [5],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_MOVE_WALK",
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 26,
+       "pw_act_no": 821632837,
+       "type_flag": [6],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_MOVE_RUN",
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 28,
+       "pw_act_no": 821632837,
+       "type_flag": [6],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_MOVE_RUN",
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 32,
+       "pw_act_no": 2904120968,
+       "type_flag": [6],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_MOVE_RUN",
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 38,
+       "pw_act_no": 1859720285,
+       "type_flag": [6],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_MOVE_RUN",
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 39,
+       "pw_act_no": 2793547937,
+       "type_flag": [4],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_DRAWN_WEAPON"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4208,
+       "pw_act_no": 116374249,
+       "type_flag": [0]
+      },
+      {
+       "em_act_no": 4209,
+       "pw_act_no": 2682710867,
+       "type_flag": [0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

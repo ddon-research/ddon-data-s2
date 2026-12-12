@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あぁ、覚者か――見たところ、腕は立つようだな\r\nならば頼みがある\r\n",
+      "《侵食魔の巣窟》に住み着いた、\r\n凶暴な魔物を退治して欲しいんだ",
+      "並みの開拓者じゃ歯が立たんヤツらしい\r\n俺が行ってもいいんだが、正直手が回らなくてな\r\n被害が大きくなる前に頼むぞ\r\n",
+      "どうした？\r\nまだ退治してくれてないのか",
+      "何かあってからでは遅いんだ\r\n《侵食魔の巣窟》だ、頼んだぞ",
+      "おお、やってくれたか\r\n俺の目に狂いは無かったな\r\n",
+      "これからも何か頼むかもしれないが、\r\nその時はよろしくな\r\n"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "48cd7e2822465a029abb667cc4336522eb18034bb6039cdf1670500ea0745035"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 263786381,
+       "hash_b": 970329591,
+       "name": "q60215001_00_134",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 263786381,
+       "hash_b": 970329591,
+       "name": "q60215001_00_134",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1990402120,
+       "hash_b": 2352624013,
+       "name": "q60215001_00_1955",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 86813840,
+       "hash_b": 1952875340,
+       "name": "q60215001_00_1956",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4009141823,
+       "hash_b": 3690045490,
+       "name": "q60215001_00_1954",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3364920315,
+       "hash_b": 4103596599,
+       "name": "q60215001_00_2358",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1355095436,
+       "hash_b": 2740747144,
+       "name": "q60215001_00_2359",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2924487170,
+       "hash_b": 1532731248,
+       "name": "q60215001_00_2357",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Farana Plains Trial: 栄誉の守り番",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm with <NPC 2508> in <SPOT 877>",
+      "事件の調査を行う",
+      "魔物を討伐する",
+      "鍵が落ちていないか探す",
+      "割れた鍵のもう一片を探す",
+      "Report to <NPC 2508> in <SPOT 877>"
+     ]
+    }
+   }
+  }
+ }
+}

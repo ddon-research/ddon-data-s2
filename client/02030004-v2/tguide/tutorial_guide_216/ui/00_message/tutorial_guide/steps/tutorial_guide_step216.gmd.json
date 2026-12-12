@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "346f464c242539ae8af11d67b2af9c16700a6c3b4b34e77612cca5fb75871b84"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1453628390,
+       "hash_b": 2781343618,
+       "name": "TUTORIAL_STEP_343",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "敵から受けた攻撃に耐え、《リベンジゲージ》を\r\n溜めることで攻撃力がアップします\r\n特に【<KC ATTACK2>】魔人斬りの\r\n破壊力が大きく上昇します\r\n\r\n　【<KC AVOID>】耐魔の身構え（リベンジゲージ上昇）\r\n\r\nまた、味方を力強く打ち上げることもできます\r\n　【<KC CATAPULT>】連係投げ"
+     ]
+    }
+   }
+  }
+ }
+}

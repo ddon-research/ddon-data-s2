@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "293f09a9bc10e0e2659f293f65f8f021a0dbf378ab33d30dbcdb6461abc63fdc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4075398345,
+       "hash_b": 2350479554,
+       "name": "q40200050_00_388",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4075398345,
+       "hash_b": 2350479554,
+       "name": "q40200050_00_388",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Elan Demon Extermination",
+      "この庵の主として、そしてエラン水林の管理者としてお願いいたします\r\n最近増えすぎた傾向にある<LQEM>について――\r\n生態系のバランスを守るため、<LQVA>体ほど討伐していただける方を募集しています"
+     ]
+    }
+   }
+  }
+ }
+}

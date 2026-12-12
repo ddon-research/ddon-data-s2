@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1666b7956d552139983bc32ef30cc4c8fbc1eab5710ebab437bc8d8cae1e6ee5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1339911624,
+       "hash_b": 4060204868,
+       "name": "q00020170_00_49",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1339911624,
+       "hash_b": 4060204868,
+       "name": "q00020170_00_49",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2870005790,
+       "hash_b": 395950890,
+       "name": "q00020170_00_2088",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 860182121,
+       "hash_b": 1079126677,
+       "name": "q00020170_00_2089",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2086881081,
+       "hash_b": 2682214813,
+       "name": "q00020170_00_2090",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1050777717,
+       "hash_b": 3784989331,
+       "name": "q00020170_00_2116",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3786333600,
+       "hash_b": 3945753546,
+       "name": "q00020170_00_2451",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3828793678,
+       "hash_b": 3356805154,
+       "name": "q00020170_00_2091",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2545503638,
+       "hash_b": 810056419,
+       "name": "q00020170_00_2092",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 267176929,
+       "hash_b": 1736698716,
+       "name": "q00020170_00_2093",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1889948710,
+       "hash_b": 461379872,
+       "name": "q00020170_00_2094",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3908293201,
+       "hash_b": 1280018591,
+       "name": "q00020170_00_2095",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2608619145,
+       "hash_b": 3021421150,
+       "name": "q00020170_00_2096",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 53074174,
+       "hash_b": 3822889953,
+       "name": "q00020170_00_2097",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Village of Soldiers",
+      "フィンダムへ渡り、はぐれた仲間を捜索する",
+      "Speak with Cecily waiting in front of Protectors' Hut",
+      "ファーラナ平原にあるダナの集落を目指す",
+      "Speak with Cecily",
+      "Speak with the Area Master, Razanail",
+      "ダナの集落にある礎を解放する",
+      "ダナの付近にあるアデルドナハの住居を訪ねる",
+      "Speak to Adelnodaha",
+      "＜ダナウィンの挑堂＞へ入り試練と相対する",
+      "Defeat the monster encountered",
+      "ダナの集落の族長ピサルへ報告に行く",
+      "Speak with Cecily",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

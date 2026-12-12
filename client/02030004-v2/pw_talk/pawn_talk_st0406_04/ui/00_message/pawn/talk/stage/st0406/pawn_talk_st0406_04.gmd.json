@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "もろい岩壁は、火薬樽での破砕が可能\r\n見取り図を確認し、道が続くならその対応を",
+      "木組みの足場では周囲に注意を\r\nふとした油断で落下した場合、命に関わる",
+      "坑道と足場は複雑に交差している\r\n主よ、特にはしごの見落としがなきよう",
+      "採掘ポイントにはピッケルが必要\r\n特に坑道では、多めの準備を",
+      "洞窟にも有用なアイテムは多数存在\r\n鉱石のみならず各種素材は入手を",
+      "入り組んだ洞窟では\r\n地図での定期的な場所把握を勧める"
+     ]
+    }
+   }
+  }
+ }
+}

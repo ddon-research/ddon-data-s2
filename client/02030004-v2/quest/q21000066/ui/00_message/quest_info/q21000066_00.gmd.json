@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2f0a7e7468c14fd442137646193c4cffd5635e8a7a678c95a2c64ffbd210db6d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3879864654,
+       "hash_b": 3786187076,
+       "name": "q21000066_00_385",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3879864654,
+       "hash_b": 3786187076,
+       "name": "q21000066_00_385",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3879864654,
+       "hash_b": 3786187076,
+       "name": "q21000066_00_385",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3879864654,
+       "hash_b": 3786187076,
+       "name": "q21000066_00_385",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3223211079,
+       "hash_b": 2438888676,
+       "name": "q21000066_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1481361968,
+       "hash_b": 3331714395,
+       "name": "q21000066_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 734283496,
+       "hash_b": 1053384602,
+       "name": "q21000066_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Deathly Black Shadow",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "村の子どもがいなくなったっていうんで探しに来たら\r\n俺の方が迷子になっちまったってワケ\r\nそんでしばらく彷徨してたらさ――\r\nあの化け物に出会ったってわけさ\r\n怪物、幸運にも俺に気づいていなかったからね\r\n命からがら、逃げてきたってわけだ",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

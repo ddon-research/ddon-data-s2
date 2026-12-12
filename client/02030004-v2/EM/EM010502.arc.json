@@ -1,0 +1,936 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\em\\em010502\\params\\em010502_jnt",
+   "type_id": 1187224004,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\params\\collisionBit",
+   "type_id": 1397543980,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 63560526,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_face00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_face00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\textures\\obj_b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\damage00_d_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_face00_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_body00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_body00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_body00_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_cloth00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_cloth00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502_cloth00_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 636967631,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\workrateBit",
+   "type_id": 1397543980,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 1398974006,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 1503541994,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\syncBit",
+   "type_id": 1397543980,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\localbit",
+   "type_id": 1397543980,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\montageBit",
+   "type_id": 1397543980,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 1472898117,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\motion\\em010500_at\\em010500_at",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\motion\\em010500_dm\\em010500_dm",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\motion\\em010500_co\\em010500_co",
+   "type_id": 1988234625,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em_010502_00",
+   "type_id": 844803237,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 1316627834,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\motion\\em010500_co\\em010500_co",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\collision\\em010502",
+   "type_id": 429676224,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\collision\\em010502_atk",
+   "type_id": 429676224,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\emParams\\thinkLeg2",
+   "type_id": 1496732627,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\motion\\em010500_at\\em010500_at",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\motion\\em010500_dm\\em010500_dm",
+   "type_id": 2140795409,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 1257313462,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 1016626567,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\EmLvUp\\s_phy_b_ma_c",
+   "type_id": 1142037459,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 650765880,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 1614543981,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\params\\em0105",
+   "type_id": 2045723134,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502",
+   "type_id": 918859531,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\params\\em010500",
+   "type_id": 1310782531,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\ik\\em010500",
+   "type_id": 1209775666,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\model\\em010502",
+   "type_id": 527998700,
+   "quality": 2
+  },
+  {
+   "path": "camera\\cam\\em\\em010502",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\params\\em010500",
+   "type_id": 2129426602,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\ik\\em010500",
+   "type_id": 125607322,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502_status",
+   "type_id": 2141185255,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\em010502_shl\\wave\\shl_em010502_suicidal_expl1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\em010502_shl\\wave\\shl_em010502_suicidal_expl2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\em010502_shl\\wave\\shl_em010502_fireball_appear1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\em010502_shl\\em010502_shl",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\shl\\em010502_shl\\em010502_shl",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\collision\\em010502_shl",
+   "type_id": 429676224,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_02",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_01",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_01",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm10_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm10_00_PM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm04_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm04_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm003_05",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm10_01",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm10_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm02_04",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm02_04_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm02_03",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm02_03_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm02_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm02_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm00_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\em0105\\em010502\\l_em010502_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_03",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_03_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\em0105\\em010502\\l_em010502_01",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\em\\em0105\\p_em010502",
+   "type_id": 303635361,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\params\\em010500",
+   "type_id": 117095616,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\ik\\em010500_damage",
+   "type_id": 996951356,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\ik\\em010500",
+   "type_id": 491049511,
+   "quality": 2
+  },
+  {
+   "path": "obj\\catchparam\\em010502",
+   "type_id": 1099706359,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 615081749,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 2122691624,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502",
+   "type_id": 365734412,
+   "quality": 2
+  },
+  {
+   "path": "obj\\catchparam\\em_undead_s",
+   "type_id": 1795105297,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010500\\params\\em010500",
+   "type_id": 1512467920,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_fs_l1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_fs_l2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_fs_r1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_fs_r2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_appear1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_appear2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_appear",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_eat1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_eat2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_lick1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_lick2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_mvmt1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_mvmt2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_body_slide1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_body_slide2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_hand_grab",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_knee_down",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\se\\wave\\em010500_whs",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010502\\se\\em010502",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em_share\\wave\\em_share_catch",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em_share\\em_share_catch",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010502\\se\\em010502",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "obj\\em\\em010502\\params\\em010502_01",
+   "type_id": 50557339,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_01\\m_cm01_01_00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_01\\m_cm01_01_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_01\\m_cm01_01_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_01\\m_cm01_01_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\em0105\\em010500\\l_em010500_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_01\\m_cm09_01_00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\mod_tex\\mod_tex_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\mod_tex\\mod_tex_00_CM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\mod_tex\\mod_tex_00_MM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_01\\m_cm09_01_02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_01\\m_cm09_01_00b_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_01\\m_cm09_01_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_01\\m_cm09_01_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_00a_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_00c_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_00_AM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_00b_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\ecm\\ecm028\\l_ecm028_00_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm003_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\ecm\\ecm000\\l_ecm000_00_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\ecm\\ecm000\\l_ecm000_31_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\ecm\\ecm000\\l_ecm000_31_01",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm001_53",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_04",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm01_02\\m_cm01_02_04",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm001_54",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm03_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm03_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm001_56",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\ecm\\ecm000\\l_ecm000_33_01",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\ecm\\ecm000\\l_ecm000_35_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm001_77",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm09_00",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm09_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm001_59",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm001_60",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm001_79",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\cm\\cm000\\l_cm001_80",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_00d_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm09_00\\m_cm09_00_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\em\\ecm\\ecm000\\l_ecm000_25_04",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\em\\em0105\\p_em0105",
+   "type_id": 303635361,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_atk_s1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_atk_s2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_atk_s3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_atk_l1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_atk_l2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_atk_l3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dam_s1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dam_s2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dam_s3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dam_l1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dam_l2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dam_l3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_moan_s1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_moan_s2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_moan_s3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_moan_l1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_moan_l2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_moan_l3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dia1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dia2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010500\\vo\\wave\\a\\em010500_vo_a_dia3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010502\\vo\\em010502_vo",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010502\\vo\\em010502_vo",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\em\\em010502\\em010502",
+   "type_id": 1285711912,
+   "quality": 2
+  }
+ ]
+}

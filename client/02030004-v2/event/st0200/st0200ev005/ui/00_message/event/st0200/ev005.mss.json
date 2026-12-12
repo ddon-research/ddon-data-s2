@@ -1,0 +1,247 @@
+{
+ "class": "rMsgSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "msg_set": {
+    "V3": {
+     "groups": [
+      {
+       "group_serial": 10964,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93354,
+         "gmd_index": 0,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 1,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10965,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93355,
+         "gmd_index": 1,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 2,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10966,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93356,
+         "gmd_index": 2,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 3,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10967,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93357,
+         "gmd_index": 3,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 4,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10968,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93358,
+         "gmd_index": 4,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 5,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10969,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93359,
+         "gmd_index": 5,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 6,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10970,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93360,
+         "gmd_index": 6,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 7,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10971,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93361,
+         "gmd_index": 7,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 8,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10972,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93362,
+         "gmd_index": 8,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 9,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10973,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93363,
+         "gmd_index": 9,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 10,
+         "talk_face_type": 0
+        }
+       ]
+      },
+      {
+       "group_serial": 10974,
+       "npc_id": 12,
+       "npc_id_name": "Fabio",
+       "group_name_serial": 0,
+       "group_type": 0,
+       "name_disp_off": true,
+       "messages": [
+        {
+         "msg_serial": 93364,
+         "gmd_index": 10,
+         "msg_type": 0,
+         "jump_group_serial": 0,
+         "disp_type": 0,
+         "disp_time": 0,
+         "set_motion": 0,
+         "voice_req_no": 11,
+         "talk_face_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

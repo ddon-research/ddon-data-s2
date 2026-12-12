@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bf7f8ea740fdf28caff501c0ca0c300dad52d791a1996ae97c53bdc39866c953"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1650560845,
+       "hash_b": 61754002,
+       "name": "q40000038_00_38",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1650560845,
+       "hash_b": 61754002,
+       "name": "q40000038_00_38",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Gritten Fort: Collection",
+      "<LQIM>調達依頼\r\n現在、戦闘での消費が激しく医薬品材料の在庫が少なくなっている\r\n手が空いている者は<LQVA>個の調達に協力願いたい"
+     ]
+    }
+   }
+  }
+ }
+}

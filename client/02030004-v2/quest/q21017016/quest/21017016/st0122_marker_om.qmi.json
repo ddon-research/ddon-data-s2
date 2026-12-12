@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 122,
+     "stage_no_name": "Kingal Canyon",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [38108.715, 7523.7, -84784.39],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [36024.812, 7497.054, -74828.2],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

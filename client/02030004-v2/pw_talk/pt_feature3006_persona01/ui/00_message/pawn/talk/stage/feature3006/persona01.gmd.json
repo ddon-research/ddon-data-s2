@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この辺りの侵食の勢いには\r\nすさまじいものがありますね",
+      "木々が枯れて、幹まで赤くくすんでいます\r\n侵食が進むとこんな状態になってしまうとは――",
+      "魔物たちも、ひどく侵食されて\r\n姿形まで変わってしまっていますね",
+      "こういった場所は必ず魔物やならず者が\r\n潜んでいます\r\n覚者さま、周囲にご注意を"
+     ]
+    }
+   }
+  }
+ }
+}

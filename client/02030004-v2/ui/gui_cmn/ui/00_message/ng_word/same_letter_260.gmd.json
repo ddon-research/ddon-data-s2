@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cb3b98d1ebfc4e067537a13663091dc41d8f3944f7340f367d3a4a1fcb8c654b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 143355598,
+       "hash_b": 2139557946,
+       "name": "SAME_LETTER_260_621",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1043034814,
+       "hash_b": 2596016305,
+       "name": "SAME_LETTER_260_622",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 743143790,
+       "hash_b": 3327463624,
+       "name": "SAME_LETTER_260_623",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ﾐ",
+      "み",
+      "ミ"
+     ]
+    }
+   }
+  }
+ }
+}

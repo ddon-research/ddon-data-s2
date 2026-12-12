@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 4536,
+     "polygon_num": 1516,
+     "texture_num": 0,
+     "bounding_sphere": [-93.65204, 209.37115, 48.239456, 576.7696],
+     "bounding_box": [-471.9856, -239.3623, -404.6708, 0.0, 284.68152, 658.1046, 501.14972, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-93.65204, 209.37115, 48.239456, 741.3675]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__22"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 4536,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 4548,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 4535,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-93.65204, 209.37115, 48.239456, 576.7696],
+         "aabb": [-471.9856, -239.3623, -404.6708, 0.0, 284.68152, 658.1046, 501.14972, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -93.65204, 209.37115, 48.239456, 1.0, 378.33356, 448.73346, 452.91028, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:108864-bytes:sha256-of-text:a03ccbfb028929fd",
+     "indices": "omitted:base64:9096-bytes:sha256-of-text:f389f5a607805fd1"
+    }
+   }
+  }
+ }
+}

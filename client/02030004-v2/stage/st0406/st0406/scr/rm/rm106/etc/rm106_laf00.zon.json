@@ -1,0 +1,776 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 1,
+     "category_attribute": 104447,
+     "category_dti_id": 1030038759,
+     "category_name": "LightAndFog",
+     "contents_list_num": 2,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 2090945656,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 4,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "DayFogParam",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 4,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "NightFogParam",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 2007256842,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mHeightStart",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mHeightEnd",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mHeightDensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 16
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 20,
+          "name": "mHeightColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mDensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mStart",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mEnd",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mDiffuseBlendFactor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 16
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 20,
+          "name": "mColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 103530472,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 4,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "DayHemiParam",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 4,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "NightHemiParam",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 434882751,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 16
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 20,
+          "name": "mLightColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 16
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 20,
+          "name": "mRevColor",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 16
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 20,
+          "name": "mLightDir",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "LightShadowGroup0",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "LightShadowGroup1",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneCategoryDayNightColorFog",
+            "DayFogParam": {
+             "$class": "cDayNightColorFogParam",
+             "mColor": [0.027, 0.03114, 0.033, 0.0],
+             "mDensity": 0.5,
+             "mDiffuseBlendFactor": 1.0,
+             "mEnd": 6000.0,
+             "mHeightColor": [0.0112, 0.016768, 0.0208, 0.0],
+             "mHeightDensity": 0.5,
+             "mHeightEnd": -6000.0,
+             "mHeightStart": -1000.0,
+             "mStart": 1000.0
+            },
+            "Native": true,
+            "NightFogParam": {
+             "$class": "cDayNightColorFogParam",
+             "mColor": [0.027, 0.03114, 0.033, 0.0],
+             "mDensity": 0.5,
+             "mDiffuseBlendFactor": 1.0,
+             "mEnd": 6000.0,
+             "mHeightColor": [0.0112, 0.016768, 0.0208, 0.0],
+             "mHeightDensity": 0.5,
+             "mHeightEnd": -6000.0,
+             "mHeightStart": -1000.0,
+             "mStart": 1000.0
+            },
+            "Use": true
+           },
+           {
+            "$class": "cZoneCategoryDayNightHemiSphere",
+            "DayHemiParam": {
+             "$class": "cDayNightLightParam",
+             "LightShadowGroup0": 1.0,
+             "LightShadowGroup1": 0.0,
+             "mLightColor": [0.018, 0.042, 0.03984, 0.0],
+             "mLightDir": [0.0001, 1.0, -0.0, 0.0],
+             "mRevColor": [0.012736, 0.014, 0.006, 0.0]
+            },
+            "Native": true,
+            "NightHemiParam": {
+             "$class": "cDayNightLightParam",
+             "LightShadowGroup0": 1.0,
+             "LightShadowGroup1": 0.0,
+             "mLightColor": [0.018, 0.042, 0.03984, 0.0],
+             "mLightDir": [0.0001, 1.0, -0.0, 0.0],
+             "mRevColor": [0.012736, 0.014, 0.006, 0.0]
+            },
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 1,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneCategoryDayNightColorFog",
+            "DayFogParam": {
+             "$class": "cDayNightColorFogParam",
+             "mColor": [0.021, 0.0138, 0.009, 0.0],
+             "mDensity": 0.7,
+             "mDiffuseBlendFactor": 1.0,
+             "mEnd": 8000.0,
+             "mHeightColor": [0.112, 0.0736, 0.048, 0.0],
+             "mHeightDensity": 0.7,
+             "mHeightEnd": -10000.0,
+             "mHeightStart": -4000.0,
+             "mStart": 1000.0
+            },
+            "Native": true,
+            "NightFogParam": {
+             "$class": "cDayNightColorFogParam",
+             "mColor": [0.021, 0.0138, 0.009, 0.0],
+             "mDensity": 0.7,
+             "mDiffuseBlendFactor": 1.0,
+             "mEnd": 8000.0,
+             "mHeightColor": [0.112, 0.0736, 0.048, 0.0],
+             "mHeightDensity": 0.7,
+             "mHeightEnd": -10000.0,
+             "mHeightStart": -4000.0,
+             "mStart": 1000.0
+            },
+            "Use": true
+           },
+           {
+            "$class": "cZoneCategoryDayNightHemiSphere",
+            "DayHemiParam": {
+             "$class": "cDayNightLightParam",
+             "LightShadowGroup0": 1.0,
+             "LightShadowGroup1": 0.0,
+             "mLightColor": [0.085, 0.051438, 0.015, 0.0],
+             "mLightDir": [0.0001, 1.0, -0.0, 0.0],
+             "mRevColor": [0.017, 0.015274, 0.003, 0.0]
+            },
+            "Native": true,
+            "NightHemiParam": {
+             "$class": "cDayNightLightParam",
+             "LightShadowGroup0": 1.0,
+             "LightShadowGroup1": 0.0,
+             "mLightColor": [0.085, 0.051438, 0.015, 0.0],
+             "mLightDir": [0.999848, 0.017452, -0.0, 0.0],
+             "mRevColor": [0.017, 0.015274, 0.003, 0.0]
+            },
+            "Use": true
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [0],
+     "groups": [
+      {
+       "global_layout_indices": [],
+       "grid": {
+        "grid": {
+         "bounding_aabb": [-3951.94384765625, -17096.8515625, -50976.4296875, 0.0, 26333.1328125, 12010.31640625, -16435.69921875, 0.0],
+         "cell_mode": 0,
+         "cells": {
+          "static": {
+           "infos": [
+            {
+             "leaf_num": 1,
+             "leaf_start": 0,
+             "padding": 0
+            },
+            {
+             "leaf_num": 2,
+             "leaf_start": 4,
+             "padding": 0
+            },
+            {
+             "leaf_num": 3,
+             "leaf_start": 11,
+             "padding": 0
+            },
+            {
+             "leaf_num": 2,
+             "leaf_start": 22,
+             "padding": 0
+            },
+            {
+             "leaf_num": 1,
+             "leaf_start": 1,
+             "padding": 0
+            },
+            {
+             "leaf_num": 2,
+             "leaf_start": 6,
+             "padding": 0
+            },
+            {
+             "leaf_num": 3,
+             "leaf_start": 14,
+             "padding": 0
+            },
+            {
+             "leaf_num": 2,
+             "leaf_start": 24,
+             "padding": 0
+            },
+            {
+             "leaf_num": 1,
+             "leaf_start": 2,
+             "padding": 0
+            },
+            {
+             "leaf_num": 2,
+             "leaf_start": 8,
+             "padding": 0
+            },
+            {
+             "leaf_num": 3,
+             "leaf_start": 17,
+             "padding": 0
+            },
+            {
+             "leaf_num": 2,
+             "leaf_start": 26,
+             "padding": 0
+            },
+            {
+             "leaf_num": 1,
+             "leaf_start": 3,
+             "padding": 0
+            },
+            {
+             "leaf_num": 1,
+             "leaf_start": 10,
+             "padding": 0
+            },
+            {
+             "leaf_num": 2,
+             "leaf_start": 20,
+             "padding": 0
+            },
+            {
+             "leaf_num": 1,
+             "leaf_start": 28,
+             "padding": 0
+            }
+           ],
+           "params": [0, 0, 0, 0, 2, 0, 2, 0, 2, 0, 0, 2, 1, 0, 2, 1, 0, 2, 1, 0, 1, 0, 2, 1, 2, 1, 2, 1, 1]
+          }
+         },
+         "grid_num_x": 4,
+         "grid_num_z": 4
+        },
+        "regist_infos": [
+         {
+          "max": [14099.310546875, 12007.005859375, -16435.69921875],
+          "min": [-3951.94384765625, -17096.849609375, -49234.04296875],
+          "param": 0
+         },
+         {
+          "max": [26333.1328125, 12010.31640625, -23474.3359375],
+          "min": [14766.88671875, -17096.8515625, -50849.3125],
+          "param": 1
+         },
+         {
+          "max": [19900.724609375, 12010.31640625, -25140.130859375],
+          "min": [4093.794921875, -17096.8515625, -50976.4296875],
+          "param": 2
+         }
+        ]
+       },
+       "group_id": 1,
+       "index": 0,
+       "layout_indices": [1, 2, 3]
+      },
+      {
+       "global_layout_indices": [0, 3452816845],
+       "grid": {
+        "grid": {
+         "bounding_aabb": [-1.0, -1.0, -1.0, 0.0, 1.0, 1.0, 1.0, 0.0],
+         "cell_mode": 0,
+         "cells": {
+          "static": {
+           "infos": [
+            {
+             "leaf_num": 1,
+             "leaf_start": 0,
+             "padding": 0
+            }
+           ],
+           "params": [0]
+          }
+         },
+         "grid_num_x": 1,
+         "grid_num_z": 1
+        },
+        "regist_infos": [
+         {
+          "max": [2.0, 2.0, 2.0],
+          "min": [-2.0, -2.0, -2.0],
+          "param": 0
+         }
+        ]
+       },
+       "group_id": -1,
+       "index": 1,
+       "layout_indices": [0]
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 0,
+       "group_id": -1,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 1,
+       "priority": 1,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": "global"
+       },
+       "unique_id": 0
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "group_id": 1,
+       "index": 1,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "obb": {
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0,
+          "obb": [0.9827370047569275, 0.0, -0.18500599265098572, 0.0, 0.0, 1.0, 0.0, 0.0, 0.18500599265098572, 0.0, 0.9827370047569275, 0.0, 5073.68310546875, -2544.92236328125, -32834.87109375, 1.0, 6263.869140625, 14550.927734375, 15507.015625, 0.0]
+         }
+        }
+       },
+       "unique_id": 1
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "group_id": 1,
+       "index": 2,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "obb": {
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0,
+          "obb": [0.9999290108680725, 0.0, 0.011888000182807446, 0.0, 0.0, 1.0, 0.0, 0.0, -0.011888000182807446, 0.0, 0.9999290108680725, 0.0, 20550.009765625, -2543.26806640625, -37161.82421875, 1.0, 5620.599609375, 14552.583984375, 13620.6376953125, 0.0]
+         }
+        }
+       },
+       "unique_id": 2
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "group_id": 1,
+       "index": 3,
+       "index_of_layout_group": 2,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "obb": {
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0,
+          "obb": [0.9999290108680725, 0.0, 0.011888000182807446, 0.0, 0.0, 1.0, 0.0, 0.0, -0.011888000182807446, 0.0, 0.9999290108680725, 0.0, 11997.259765625, -2543.26806640625, -38058.28125, 1.0, 7750.54052734375, 14552.583984375, 12825.921875, 0.0]
+         }
+        }
+       },
+       "unique_id": 3
+      }
+     ],
+     "unique_ids": [0, 1, 2, 3]
+    }
+   }
+  }
+ }
+}

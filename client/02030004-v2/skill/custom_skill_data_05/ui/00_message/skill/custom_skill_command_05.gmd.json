@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2acf65b27c7339551ad076359f56c55e789a71731899b3b4a38fadbf15c4cfa8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2787015814,
+       "hash_b": 1818135093,
+       "name": "CUSTOM_SKILL_COMMAND_05_56",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1065212620,
+       "hash_b": 1756890418,
+       "name": "CUSTOM_SKILL_COMMAND_05_58",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 653717787,
+       "hash_b": 267099812,
+       "name": "CUSTOM_SKILL_COMMAND_05_59",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3671576720,
+       "hash_b": 3487267646,
+       "name": "CUSTOM_SKILL_COMMAND_05_60",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3921774398,
+       "hash_b": 24923154,
+       "name": "CUSTOM_SKILL_COMMAND_05_62",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3277650759,
+       "hash_b": 2827542696,
+       "name": "CUSTOM_SKILL_COMMAND_05_61",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4031425769,
+       "hash_b": 1714411396,
+       "name": "CUSTOM_SKILL_COMMAND_05_63",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3214235473,
+       "hash_b": 185405859,
+       "name": "CUSTOM_SKILL_COMMAND_05_57",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2775602203,
+       "hash_b": 4005005489,
+       "name": "CUSTOM_SKILL_COMMAND_05_65",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2414684258,
+       "hash_b": 1195582475,
+       "name": "CUSTOM_SKILL_COMMAND_05_66",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3170598860,
+       "hash_b": 2313425703,
+       "name": "CUSTOM_SKILL_COMMAND_05_64",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2523268021,
+       "hash_b": 537968541,
+       "name": "CUSTOM_SKILL_COMMAND_05_67",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3208908828,
+       "hash_b": 2070219702,
+       "name": "CUSTOM_SKILL_COMMAND_05_136",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 613631617,
+       "hash_b": 2260109339,
+       "name": "CUSTOM_SKILL_COMMAND_05_135",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "セットボタンを押す\r\n<KC JUMP>で終了\r\n<PADM>右スティック<KEYM>マウス移動</KEYM>で照射角度を調整",
+      "セットボタンを押す\r\n<KC JUMP>で終了\r\n<PADM>右スティック<KEYM>マウス移動</KEYM>で照射角度を調整",
+      "Press the assigned button.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "セットボタンを押す\r\n<KC JUMP>で終了\r\n<PADM>右スティック<KEYM>マウス移動</KEYM>で照射角度を調整",
+      "Press the assigned button just as enemy attacks.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "セットボタンを押して詠唱、詠唱完了で発動",
+      "セットボタンを押す\r\n<KC JUMP>で終了\r\n<PADM>右スティック<KEYM>マウス移動</KEYM>で照射角度を調整",
+      "セットボタンを押す"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8e50639c266b0594e35cd5e643aaa366d06430931be161cc7a47b711c0332e0f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1801539608,
+       "hash_b": 3179905222,
+       "name": "q20100000_00_147",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1801539608,
+       "hash_b": 3179905222,
+       "name": "q20100000_00_147",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1801539608,
+       "hash_b": 3179905222,
+       "name": "q20100000_00_147",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1801539608,
+       "hash_b": 3179905222,
+       "name": "q20100000_00_147",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3295880987,
+       "hash_b": 3813920020,
+       "name": "q20100000_00_1054",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3035153165,
+       "hash_b": 1357787306,
+       "name": "q20100000_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 345795305,
+       "hash_b": 941669240,
+       "name": "q20100000_00_837",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Expedition Preparations",
+      "リズの願いを聞き入れ\r\n遺跡の敵を討伐する",
+      "<NAME AREA>近くで\r\n途方に暮れた様子の者が見かけられた",
+      "ついさっきよぉ、こんな森の奥でだよ\r\n進むに進めず、立ち往生している女の子を\r\n見かけたんだよ\r\n思わず、おら、大丈夫かと、声を掛けたら\r\n「あっち行って」って――\r\nまいったね、ありゃ",
+      "Defeat the specified enemy within the Sunset Terrace",
+      "Defeat the enemy encountered",
+      "Report to Lise"
+     ]
+    }
+   }
+  }
+ }
+}

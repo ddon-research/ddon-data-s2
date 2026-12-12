@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "すごくしっかりした水路ですね\r\n出来てからどれくらい経ってるんでしょう",
+      "水が淀むと、毒が発生するそうです\r\n変な色の水はご注意を",
+      "簡単な錠なら、《盗賊の小鍵》で\r\nなんとかなるかも――",
+      "この水路がちゃんと使えれば\r\nこれからも十分人の役に立ちそうですね",
+      "結構、地面がぬるぬるしてますね"
+     ]
+    }
+   }
+  }
+ }
+}

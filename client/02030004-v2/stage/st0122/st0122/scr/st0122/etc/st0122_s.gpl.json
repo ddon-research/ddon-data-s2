@@ -1,0 +1,1599 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "ecca686e0bd4099c47f07e20a5e5c92d125ca73099d2a99386d26ef85ad62941"
+     },
+     "groups": [
+      {
+       "data_common": 134217728,
+       "ids": [
+        {
+         "area": 122,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217729,
+       "ids": [
+        {
+         "area": 122,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 24,
+         "split_z": 9
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 28,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 27,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 28,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 29,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 23,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 26,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 27,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 29,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 26,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 27,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 25,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 26,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 2,
+         "split_x": 27,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 27,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 29,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 24,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 25,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 26,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 27,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 25,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 26,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 27,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 25,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 27,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 25,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 26,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 27,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 28,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 25,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 26,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 3,
+         "split_x": 27,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 24,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 25,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 29,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 23,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 25,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 26,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 27,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 28,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 24,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 27,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 28,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 29,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 23,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 24,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 25,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 26,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 27,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 28,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 29,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 28,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 25,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 4,
+         "split_x": 26,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 29,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 28,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 28,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 29,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 30,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 26,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 27,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 24,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 25,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 26,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 27,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 29,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 5,
+         "split_x": 26,
+         "split_z": 16
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 23,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 24,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 27,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 28,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 24,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 25,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 29,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 23,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 24,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 25,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 28,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 29,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 25,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 27,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 25,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 26,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 6,
+         "split_x": 27,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 24,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 27,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 24,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 25,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 27,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 28,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 29,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 27,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 28,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 29,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 25,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 28,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 26,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 28,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 7,
+         "split_x": 29,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 122,
+         "group": 10,
+         "split_x": 25,
+         "split_z": 15
+        },
+        {
+         "area": 122,
+         "group": 10,
+         "split_x": 26,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 122,
+         "group": 11,
+         "split_x": 26,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 12,
+       "ids": [
+        {
+         "area": 122,
+         "group": 12,
+         "split_x": 24,
+         "split_z": 14
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 13,
+       "ids": [
+        {
+         "area": 122,
+         "group": 13,
+         "split_x": 27,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 13,
+         "split_x": 27,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 14,
+       "ids": [
+        {
+         "area": 122,
+         "group": 14,
+         "split_x": 28,
+         "split_z": 14
+        },
+        {
+         "area": 122,
+         "group": 14,
+         "split_x": 28,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 15,
+       "ids": [
+        {
+         "area": 122,
+         "group": 15,
+         "split_x": 27,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 15,
+         "split_x": 28,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 15,
+         "split_x": 27,
+         "split_z": 13
+        },
+        {
+         "area": 122,
+         "group": 15,
+         "split_x": 28,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 16,
+       "ids": [
+        {
+         "area": 122,
+         "group": 16,
+         "split_x": 29,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 16,
+         "split_x": 30,
+         "split_z": 12
+        },
+        {
+         "area": 122,
+         "group": 16,
+         "split_x": 29,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 17,
+       "ids": [
+        {
+         "area": 122,
+         "group": 17,
+         "split_x": 28,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 17,
+         "split_x": 29,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 17,
+         "split_x": 28,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 18,
+       "ids": [
+        {
+         "area": 122,
+         "group": 18,
+         "split_x": 27,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 18,
+         "split_x": 28,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 19,
+       "ids": [
+        {
+         "area": 122,
+         "group": 19,
+         "split_x": 24,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 19,
+         "split_x": 25,
+         "split_z": 11
+        },
+        {
+         "area": 122,
+         "group": 19,
+         "split_x": 25,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 20,
+       "ids": [
+        {
+         "area": 122,
+         "group": 20,
+         "split_x": 24,
+         "split_z": 10
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 21,
+       "ids": [
+        {
+         "area": 122,
+         "group": 21,
+         "split_x": 27,
+         "split_z": 10
+        },
+        {
+         "area": 122,
+         "group": 21,
+         "split_x": 28,
+         "split_z": 10
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon",
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 22,
+       "ids": [
+        {
+         "area": 122,
+         "group": 22,
+         "split_x": 25,
+         "split_z": 14
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 23,
+       "ids": [
+        {
+         "area": 122,
+         "group": 23,
+         "split_x": 27,
+         "split_z": 14
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 200,
+       "ids": [
+        {
+         "area": 122,
+         "group": 200,
+         "split_x": 29,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21017005,
+       "quest_no_name": "Time Restriction: Daybreak Mining",
+       "layout_flag_no": 4326,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 201,
+       "ids": [
+        {
+         "area": 122,
+         "group": 201,
+         "split_x": 29,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21017006,
+       "quest_no_name": "Time Restriction: Fine Weather Treasure Hunt",
+       "layout_flag_no": 4327,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 202,
+       "ids": [
+        {
+         "area": 122,
+         "group": 202,
+         "split_x": 28,
+         "split_z": 9
+        }
+       ],
+       "ids_area_name": [
+        "Kingal Canyon"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21017023,
+       "quest_no_name": "Time Restriction: 曇天の採掘道",
+       "layout_flag_no": 4688,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

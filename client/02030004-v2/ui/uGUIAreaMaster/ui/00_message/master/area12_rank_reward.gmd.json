@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "32dd4592f904f987bd246fdacef4bc57b991c5f5f69eae5ce76531f78f71e6df"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 419548956,
+       "hash_b": 2661536496,
+       "name": "AREA_RANK_REWARD_171",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4212530245,
+       "hash_b": 2684204555,
+       "name": "AREA_RANK_REWARD_172",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 332115789,
+       "hash_b": 2671220130,
+       "name": "AREA_RANK_REWARD_173",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3829972150,
+       "hash_b": 2638315517,
+       "name": "AREA_RANK_REWARD_174",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 211095486,
+       "hash_b": 2643156052,
+       "name": "AREA_RANK_REWARD_175",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4001553639,
+       "hash_b": 2631219375,
+       "name": "AREA_RANK_REWARD_176",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 106917871,
+       "hash_b": 2619284230,
+       "name": "AREA_RANK_REWARD_177",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3673554256,
+       "hash_b": 2553867281,
+       "name": "AREA_RANK_REWARD_178",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 841502296,
+       "hash_b": 2566049720,
+       "name": "AREA_RANK_REWARD_179",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2866706587,
+       "hash_b": 499012457,
+       "name": "AREA_RANK_REWARD_180",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2146940667,
+       "hash_b": 156908393,
+       "name": "AREA_RANK_REWARD_241",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2648728994,
+       "hash_b": 134504338,
+       "name": "AREA_RANK_REWARD_242",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1966986922,
+       "hash_b": 147749947,
+       "name": "AREA_RANK_REWARD_243",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2193540433,
+       "hash_b": 179869284,
+       "name": "AREA_RANK_REWARD_244",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3662306877,
+       "hash_b": 738654554,
+       "name": "AREA_RANK_REWARD_335",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "Unblock area \"An Alchemist's Home\"",
+      "New powerful enemy at \"Alchemy Laboratory\"",
+      "Unblock area \"Elixir Refining Chamber\"",
+      "Support goods rank up",
+      "Introduction to \"Alchemist\" Job Master",
+      "New powerful enemy at \"Palace Plaza\"",
+      "Support goods rank up",
+      "New powerful enemy at \"Mergan Alchemdia\"",
+      "Support goods rank up",
+      "Release \"Mergoda Ruins\" Portcrystals",
+      "New powerful enemy at \"Mergodan Residence\"",
+      "Unblock area \"Secret Proving Ground\"",
+      "New powerful enemy at \"Secret Proving Ground\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

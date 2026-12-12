@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "お天気次第で、エリアの表情は変わるもの――\r\n月明かりや雨雲の下には、それに相応しい\r\n者達が現れるようです",
+      "お出かけの際は地図の確認も\r\nのんびり向かうも結構ですし、\r\n転移してしまうのもよろしいかと",
+      "魔物警戒スポット、近くにあるかもしれませんね\r\n討伐ついでに良いアイテムを入手できれば\r\n儲けものです",
+      "広大なるこの地を貴方さまと歩む、この道程――\r\nああ、それだけで詩的とすら感じます",
+      "しかし、エリアマスター殿には頭が上がりませんね\r\n魔物やクエストの情報から、支援まで"
+     ]
+    }
+   }
+  }
+ }
+}

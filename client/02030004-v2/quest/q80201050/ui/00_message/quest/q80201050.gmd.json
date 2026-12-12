@@ -1,0 +1,30 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "<STG 120>にいって一緒に写真を撮りましょう",
+      "<STG 120>で一緒に写真を撮ってみたいです",
+      "<STG 120>に行きましょう！写真を撮りましょう！",
+      "<STG 120>で素晴らしい景色を見つけました\r\n一緒に行ってみませんか",
+      "<STG 120>で一緒に写真を撮ってもいいですよ",
+      "<STG 120>に行って、一緒に写真を撮りたいです\r\nいかがですか？",
+      "<STG 120>へ今すぐ行こう！記念撮影だ！",
+      "<STG 120>に素敵な場所があるみたいよ\r\n一緒に行って写真撮影なんてどう？"
+     ]
+    }
+   }
+  }
+ }
+}

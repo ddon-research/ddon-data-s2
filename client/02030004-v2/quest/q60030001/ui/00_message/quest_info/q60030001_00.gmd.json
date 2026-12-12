@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b6320702df31e4962a49aade9224ddcb11a805e03f34cf14899e3f5a3f761dad"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 35070393,
+       "hash_b": 3552072326,
+       "name": "q60030001_00_57",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 35070393,
+       "hash_b": 3552072326,
+       "name": "q60030001_00_57",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2969466381,
+       "hash_b": 959520852,
+       "name": "q60030001_00_1394",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 682356858,
+       "hash_b": 1861923307,
+       "name": "q60030001_00_1395",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1529117858,
+       "hash_b": 2527462186,
+       "name": "q60030001_00_1396",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mysree Forest Trial: An Ancient Emissary",
+      "ミスリウ森林の問題解決のため\r\n古の祭祀場へ向かいエントを討伐する",
+      "古の祭祀場へ向かいエントを確認する",
+      "Defeat the enemy threat",
+      "Report to Patricia in Lynwood village"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "afc13a984367fd7530f2b0f93b3d3d2944cac86492127f4eb4a05678fea30755"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2793377415,
+       "hash_b": 828869967,
+       "name": "WEAPON_CTGR_0",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1282891623,
+       "hash_b": 3051571182,
+       "name": "WEAPON_CTGR_1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2837392134,
+       "hash_b": 3810467404,
+       "name": "WEAPON_CTGR_2",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1125645030,
+       "hash_b": 1738265837,
+       "name": "WEAPON_CTGR_3",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3099510149,
+       "hash_b": 1323805960,
+       "name": "WEAPON_CTGR_4",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1387664485,
+       "hash_b": 3395512233,
+       "name": "WEAPON_CTGR_5",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3084804100,
+       "hash_b": 2627681803,
+       "name": "WEAPON_CTGR_6",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1574351332,
+       "hash_b": 404485290,
+       "name": "WEAPON_CTGR_7",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2617055363,
+       "hash_b": 3462909377,
+       "name": "WEAPON_CTGR_8",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1911933283,
+       "hash_b": 1256392544,
+       "name": "WEAPON_CTGR_9",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2341242170,
+       "hash_b": 2820313197,
+       "name": "WEAPON_CTGR_11",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 66633465,
+       "hash_b": 2238103746,
+       "name": "WEAPON_CTGR_12",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3439613319,
+       "hash_b": 681439896,
+       "name": "WEAPON_CTGR_13",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "",
+      "One-handed sword",
+      "Shield",
+      "Greatsword",
+      "Greatshield",
+      "Rod",
+      "Daggers",
+      "Bow",
+      "Magick Gauntlet",
+      "Magick Bow",
+      "Staff",
+      "Archistaff",
+      "Spirit Lance"
+     ]
+    }
+   }
+  }
+ }
+}

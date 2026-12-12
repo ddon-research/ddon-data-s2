@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6989e83771767b11ab87229b032a6e3cd3f4cfc9d10bdab4c0527f844bc75208"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2246968427,
+       "hash_b": 4039723638,
+       "name": "HISTORY_STEP_39",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　思えば、はじめて白竜の前に立ったのは物心がつい\r\nた頃だった\r\n\r\n　竜はただ眠っているように見えた。呼んでも、応え\r\nはなく、ただ生暖かい呼気が顔を撫でた\r\n\r\n　生きているのに応えてもらえない。それがとても悲\r\nしく――わたしは泣いた。白竜の側に仕えて、いつか\r\n言葉を交わしたいと思ったのはその時だったはずだ\r\n\r\n　以来、眠りと覚醒の狭間からレスタニアを見守る白\r\n竜とともに、わたしは、あった。白竜の完全なる回\r\n復、そしてその場に居合わせることは長年の願いだ\r\n\r\n　「命の器」と命がそれを可能にするのだろう。しか\r\nし方策を見つけたことを喜ぶことができない\r\n\r\n　我々は禁忌に触れてしまった。幸せな結末が待って\r\nいるとは思えないのだ。我々はどんな代償を払うこと\r\nになるのだろう"
+     ]
+    }
+   }
+  }
+ }
+}

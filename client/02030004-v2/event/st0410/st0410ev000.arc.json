@@ -1,0 +1,131 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0410\\ev000\\list\\camera\\camera",
+   "type_id": 969220160,
+   "quality": 2
+  },
+  {
+   "path": "event\\texture\\NullWhite",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\se\\st0410\\ev000\\st0410ev000",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\bgm\\st0410\\st0410_ev000_bgm",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm07_02\\m_cm07_02_01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm07_02\\m_cm07_02_AM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm07_02\\m_cm07_02_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm07_02\\m_cm07_02_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_04",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm05_04_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0410\\ev000\\st0410_ev000_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0410\\ev000\\st0410_ev000_01",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm06_06\\m_cm06_06_00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm06_06\\m_cm06_06_02",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm06_06\\m_cm06_06_02",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm06_06\\m_cm06_06_01",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\cm\\m_cm06_06\\m_cm06_06_01",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\ev\\st0410\\ev000\\st0410_ev000_02",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0410\\ev000\\st0410ev000",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0410\\ev000",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0410\\ev000",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0410\\ev000\\st0410ev000_light3",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0410\\ev000\\st0410ev000_light2",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0410\\ev000\\st0410ev000_light1",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0410\\ev000\\st0410ev000_light4",
+   "type_id": 1275967545,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さま、言うまでもありませんが\r\nここぁオーク野郎どもの本拠地です\r\nどっから狙われてるか分かりませんよ",
+      "ドラワンの村にゃ、なるべく顔出して\r\nやっちゃいかがです？\r\n覚者さまの存在は村の励みになるはずですぜ",
+      "ちっ、血と錆びとオーク臭が\r\nあちこちからしてきやがる――",
+      "そういや、どっかでオークどもが魔犬を\r\nしつけてるって聞きましたぜ\r\n面倒なことするもんです",
+      "ガルドノック砦の周囲にゃ、どっから湧くのか\r\n大量のオークが居付いてるそうです\r\n一掃にゃあ時間がかりそうですぜ"
+     ]
+    }
+   }
+  }
+ }
+}

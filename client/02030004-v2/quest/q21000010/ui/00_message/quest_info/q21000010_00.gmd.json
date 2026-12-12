@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b9d842149d3b9031baa0c19a51a7b6bb071e08400e2d1523dc9a85108fd1a97"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1841104661,
+       "hash_b": 4251314415,
+       "name": "q21000010_00_322",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1841104661,
+       "hash_b": 4251314415,
+       "name": "q21000010_00_322",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1841104661,
+       "hash_b": 4251314415,
+       "name": "q21000010_00_322",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1841104661,
+       "hash_b": 4251314415,
+       "name": "q21000010_00_322",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 835258069,
+       "hash_b": 1913211500,
+       "name": "q21000010_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "届かぬ気持ち",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "神殿のあの食材屋さん――\r\nなんか最近困ってるみたいよ\r\n魔物のせいで商品の仕入れが滞ってて\r\n納得のいく品揃えにできないみたい\r\n私としても晩のおかずのメニューが減るのは嫌だし",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

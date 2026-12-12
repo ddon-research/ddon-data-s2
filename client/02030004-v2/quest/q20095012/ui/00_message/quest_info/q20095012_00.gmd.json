@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8948bf223dc9f0a8e05f1539c3bffb9e24b2595ee8f88050c32fcbcb97afe7ef"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1711100875,
+       "hash_b": 3593373327,
+       "name": "q20095012_00_211",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1711100875,
+       "hash_b": 3593373327,
+       "name": "q20095012_00_211",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1711100875,
+       "hash_b": 3593373327,
+       "name": "q20095012_00_211",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1711100875,
+       "hash_b": 3593373327,
+       "name": "q20095012_00_211",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3759753372,
+       "hash_b": 1429942534,
+       "name": "q20095012_00_1139",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1572905761,
+       "hash_b": 3292814686,
+       "name": "q20095012_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1743934154,
+       "hash_b": 2475920723,
+       "name": "q20095012_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "溶熱に燃える巨躯",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>から緊急報告\r\n至急、魔物らしき脅威を排除されたし、とのこと",
+      "地響きがしたから辺りの様子をうかがってたらよ、\r\n全身がまるで炉みたいな\r\nでっかい魔物がのし歩いてやがったんだ\r\nもちろん一目散に逃げ帰ったね",
+      "Search for the enemy at the specified location",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

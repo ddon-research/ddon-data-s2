@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8ae02090c65861ff55e172ac81f425b0bdb9ecbad627240615db970ee0fc18ed"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4157035335,
+       "hash_b": 4141476790,
+       "name": "NORMAL_SKILL_NAME_02_24",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 31786742,
+       "hash_b": 1770173794,
+       "name": "NORMAL_SKILL_NAME_02_25",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3237150308,
+       "hash_b": 320753759,
+       "name": "NORMAL_SKILL_NAME_02_26",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 919645141,
+       "hash_b": 2353335947,
+       "name": "NORMAL_SKILL_NAME_02_27",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 302581101,
+       "hash_b": 2193714271,
+       "name": "NORMAL_SKILL_NAME_02_32",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3828043996,
+       "hash_b": 496644747,
+       "name": "NORMAL_SKILL_NAME_02_33",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1165671821,
+       "hash_b": 3353049347,
+       "name": "NORMAL_SKILL_NAME_02_28",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3008948284,
+       "hash_b": 1484793815,
+       "name": "NORMAL_SKILL_NAME_02_29",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 624732238,
+       "hash_b": 1728501686,
+       "name": "NORMAL_SKILL_NAME_02_30",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3542023679,
+       "hash_b": 4166879586,
+       "name": "NORMAL_SKILL_NAME_02_31",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2086821675,
+       "hash_b": 2453609932,
+       "name": "NORMAL_SKILL_NAME_02_36",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2319452826,
+       "hash_b": 224674584,
+       "name": "NORMAL_SKILL_NAME_02_37",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4192869570,
+       "hash_b": 1190802576,
+       "name": "NORMAL_SKILL_NAME_02_38",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 264784243,
+       "hash_b": 3651234372,
+       "name": "NORMAL_SKILL_NAME_02_39",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Carve",
+      "Roundhouse Kick",
+      "Hundred Kisses",
+      "Scarlet Kisses",
+      "Triple Cut",
+      "Helm Splitter",
+      "Rope Stance",
+      "Throw Rope",
+      "Forward Roll",
+      "Linking Throw",
+      "Sky Wall Jump",
+      "Double Jump",
+      "乱斬り",
+      "大乱斬り"
+     ]
+    }
+   }
+  }
+ }
+}

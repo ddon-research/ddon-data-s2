@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b003a9540c98ffc31363c4285769c00e528f269bc8402ba062292d5d1b45d73d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3516673865,
+       "hash_b": 1176516959,
+       "name": "q60200012_00_145",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3516673865,
+       "hash_b": 1176516959,
+       "name": "q60200012_00_145",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2770513534,
+       "hash_b": 154049118,
+       "name": "q60200012_00_1994",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1031219209,
+       "hash_b": 1592069089,
+       "name": "q60200012_00_1995",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1324917969,
+       "hash_b": 2797189408,
+       "name": "q60200012_00_1996",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3601670822,
+       "hash_b": 4050790559,
+       "name": "q60200012_00_1997",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Treasure Sleeping in the Ark",
+      "新たに見つかったダンジョンの調査",
+      "調査地についてテル村のアルフレドから話を聞く",
+      "アーク裏層を開放し、ダンジョン内へ入る",
+      "最奥にある宝箱を調査する",
+      "Report to Isaac"
+     ]
+    }
+   }
+  }
+ }
+}

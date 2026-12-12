@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 493,
+     "polygon_num": 322,
+     "texture_num": 0,
+     "bounding_sphere": [-3.2076797, 43.71359, 18.787983, 121.69574],
+     "bounding_box": [-93.712524, -1.142113, -65.354904, 0.0, 87.297165, 88.56929, 102.93087, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-3.2076797, 43.71359, 18.787983, 131.46553]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__6"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 493,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 966,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 492,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-3.2076797, 43.71359, 18.787983, 121.69574],
+         "aabb": [-93.712524, -1.142113, -65.354904, 0.0, 87.297165, 88.56929, 102.93087, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -3.2076797, 43.71359, 18.787983, 1.0, 90.504845, 44.8557, 84.14288, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:11832-bytes:sha256-of-text:fe8333779e8e27a7",
+     "indices": "omitted:base64:1932-bytes:sha256-of-text:d75c0bc84b5152c2"
+    }
+   }
+  }
+ }
+}

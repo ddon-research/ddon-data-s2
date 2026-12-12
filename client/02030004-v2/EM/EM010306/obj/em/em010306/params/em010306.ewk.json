@@ -1,0 +1,24 @@
+{
+ "class": "rEmWorkRateTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_work_rate_table": {
+    "V258": {
+     "records": [
+      {
+       "work_rate": 1.0,
+       "work_rate_status": 2
+      },
+      {
+       "work_rate": 1.0,
+       "work_rate_status": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

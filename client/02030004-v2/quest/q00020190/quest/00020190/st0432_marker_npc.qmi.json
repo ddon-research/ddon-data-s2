@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 432,
+     "stage_no_name": "Shadolean Great Temple",
+     "stage_no_area_name": "Kingal Canyon",
+     "info_list": [
+      {
+       "pos": [-262.885, -525.6615, -13731.386],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-306.61493, -371.6956, -12078.235],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [333.99054, -452.6789, -12611.425],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-401.2676, -465.61377, -13214.849],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-5.674969, 0.0, 19952.6],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [217.51201, 0.000092, 20061.115],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-261.9731, 0.000092, 20025.59],
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [309.4997, 0.000122, 20233.377],
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [-15.597412, -488.60144, -13135.214],
+       "group_no": 3,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

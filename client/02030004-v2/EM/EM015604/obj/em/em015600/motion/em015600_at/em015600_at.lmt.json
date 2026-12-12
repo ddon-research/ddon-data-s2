@@ -1,0 +1,16 @@
+{
+ "class": "rMotionList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "motion_list": {
+    "V67": {
+     "blocks": [],
+     "motions": []
+    }
+   }
+  }
+ }
+}

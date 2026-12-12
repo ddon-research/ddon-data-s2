@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fa5e5c8d07a30203f2a6943a1530d79d123b35172a391ecbf0cc4267a4b4dc30"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 353312519,
+       "hash_b": 3146510355,
+       "name": "q90000206_00_79",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 353312519,
+       "hash_b": 3146510355,
+       "name": "q90000206_00_79",
+       "link": 4
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3748600065,
+       "hash_b": 327196565,
+       "name": "q90000206_00_1781",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2900399577,
+       "hash_b": 3957075284,
+       "name": "q90000206_00_1782",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 353312519,
+       "hash_b": 3146510355,
+       "name": "q90000206_00_79",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 353312519,
+       "hash_b": 3146510355,
+       "name": "q90000206_00_79",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Crucible of Demons: Blaze",
+      "《魔物のるつぼ》への侵攻作戦は\r\nより困難な局面に入りつつある\r\n時番を仕留めながら、より多くの竜族を討伐するのだ！\r\n狙うはもちろん、爆炎の大竜エルダードラゴン！",
+      "竜族を討伐し、8000pt以上獲得を目指せ",
+      "Find and defeat \"Time Bonus\" enemies for a time bonus",
+      "The Crucible of Demons: Blaze (Result Reward)",
+      "竜族の勢力が勢いを増している！\r\n腕に自信がある奴は、今すぐ港洞に集まってくれ\r\n皆で力を合わせて爆炎の大竜を仕留めるぞ！"
+     ]
+    }
+   }
+  }
+ }
+}

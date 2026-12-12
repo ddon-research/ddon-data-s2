@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ea8db3611061163fe5ed1c282c0a2d1e00269d74aa30a6c5978f82ada148c4ee"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1137510101,
+       "hash_b": 3964728298,
+       "name": "q20095011_00_210",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1137510101,
+       "hash_b": 3964728298,
+       "name": "q20095011_00_210",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1137510101,
+       "hash_b": 3964728298,
+       "name": "q20095011_00_210",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1137510101,
+       "hash_b": 3964728298,
+       "name": "q20095011_00_210",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2337345002,
+       "hash_b": 946422557,
+       "name": "q20095011_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "虚ろなる剣戟",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\n俺の戦友は、今でもあの戦場を彷徨っている\r\n一日でも早く、俺は奴を故郷に\r\n連れて帰ってやらにゃぁならん\r\nまた今晩も、俺は奴を捜しにいくよ\r\n誰か奴を見かけたら、すぐに俺に知らせてくれ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

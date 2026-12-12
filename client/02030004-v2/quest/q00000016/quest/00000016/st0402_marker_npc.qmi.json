@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 402,
+     "stage_no_name": "Gardnox Fortress",
+     "stage_no_area_name": "Northern Betland Plains",
+     "info_list": [
+      {
+       "pos": [-2302.8333, -29.230469, -13178.744],
+       "group_no": 2,
+       "unique_id": 4
+      },
+      {
+       "pos": [-1722.5182, -29.230469, -13339.688],
+       "group_no": 2,
+       "unique_id": 3
+      },
+      {
+       "pos": [-1693.8638, -29.230469, -13004.378],
+       "group_no": 2,
+       "unique_id": 2
+      },
+      {
+       "pos": [-2963.469, -29.2305, -13099.094],
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

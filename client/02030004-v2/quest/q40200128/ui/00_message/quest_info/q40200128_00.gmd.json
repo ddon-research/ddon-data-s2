@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fcc2ea96d15ac6a9e6dc0d38549e7d5a84efc82a24e8f5f4d97e476a544de02d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1068279890,
+       "hash_b": 2450419681,
+       "name": "q40200128_00_466",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1068279890,
+       "hash_b": 2450419681,
+       "name": "q40200128_00_466",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ちゃんと支払う",
+      "資材集めに行く道に<LQEM><LQVA>匹いた！\r\nこれじゃシゴトにならない\r\nやっつけてくれたらゴールド払う\r\nはやくやっつけて、はやく"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_tutorial\\tutorial_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_tutorial\\tutorial_blank_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\numpager",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\p_save0_001_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_load00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\load_icon",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_tutorial\\pop_tutorial",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\tutorial",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "f85fd6852cdd4f9c48ec1576945c0014f6099548dec89532642c541478b06a27",
+    "zlib": "eJxz93VhYGJmZEAG7FA8GYiToOyQ1IqS8NQksLzN4c9ZcuXfjGDqQbr/T6z+csz5qYoYVIwJiFlzuUIMlyzw1YGKMQNxbonC1f6+l65OUDEWIN7p6B989Zw4bwRUjBWIbRNmPRM84PwxGyrGBsSctnVp2fWn2hoYUAEbA/0BCxYxVoaRBRgZqAf+AwHDKBiUgIlC/cwMtAEhoSH+QZ6OPvG+we7xAf4BIZ4hPq6oomCheANDrKJGqKLOiSWp6flFlaiifv5AEk3INdzNMwzNJmcf/2CgUGlJflFmYg4WBtx4xzyFxKKSzOScVIW0/CKFkozMYoVkqKRCSn5qsUJefolCakVmcQmDX2p5anGJgltmWSqDc05+cSoDAIqZdJkA"
+   }
+  }
+ ]
+}

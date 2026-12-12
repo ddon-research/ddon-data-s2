@@ -1,0 +1,85 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "58b5aafc657abe54353667545695592e2488b37089dd216ded043c5c4fb58637"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1310515923,
+       "hash_b": 139584753,
+       "name": "CYCLE_QUEST_INFO_48",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2001050644,
+       "hash_b": 3072567379,
+       "name": "CYCLE_QUEST_INFO_48ex1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2561275027,
+       "hash_b": 1728364097,
+       "name": "CYCLE_QUEST_INFO_48ex2",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1551689987,
+       "hash_b": 1421403272,
+       "name": "CYCLE_QUEST_INFO_49",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 686054886,
+       "hash_b": 3576923517,
+       "name": "CYCLE_QUEST_INFO_49ex1",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3339203937,
+       "hash_b": 85234543,
+       "name": "CYCLE_QUEST_INFO_49ex2",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "呼び覚まされし竜",
+      "フィンダムの未来を賭けた精霊竜との戦いは\r\n芯なる樹の樹内で起きた出来事のひとつとして\r\nこの聖なる不思議な場所に記憶された\r\nその記憶を求める一部の覚者にとって\r\nそれは過去を越える壮絶な試練となって\r\n相対することになるだろう",
+      "ダナ・セントラムのリアガンより\r\n芯なる樹が記憶する戦いについて確認せよ",
+      "本作戦進行中",
+      "ダナ・セントラムのリアガンより\r\n芯なる樹が記憶する戦いについて\r\n詳細を調べよ",
+      "フィンダムの未来を賭けた精霊竜との戦いは\r\n芯なる樹の樹内で起きた出来事のひとつとして\r\nこの聖なる不思議な場所に記憶されている\r\n再びその戦いの中に身を投じ、覚者として\r\n壮絶な試練を乗り越えよ",
+      "戦果分析中",
+      "一部の覚者に向けた芯なる樹が記憶する\r\n戦いへの挑戦は、一先ず終わったようだ\r\nその試練を経た覚者へ、モードレットより\r\n後程報酬が送られる",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

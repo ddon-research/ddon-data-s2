@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "af5c94c32011909ed1005f6f70ed1ba694347eda1cf3cd1c9f883ae7dcb12470"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3896157064,
+       "hash_b": 995233913,
+       "name": "q60080002_00_68",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3896157064,
+       "hash_b": 995233913,
+       "name": "q60080002_00_68",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1052597667,
+       "hash_b": 2470889444,
+       "name": "q60080002_00_1427",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1484645466,
+       "hash_b": 1015722659,
+       "name": "q60080002_00_1428",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3223872045,
+       "hash_b": 1799430940,
+       "name": "q60080002_00_1429",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Betland Plains Trial: Pursuing the Orc Company",
+      "バートランド平原の問題解決のため\r\n戦鬼の影穴を探し当て、部隊の指揮官\r\n戦鬼ゲソムを討伐する",
+      "戦鬼の影穴を探し戦鬼ゲソムを発見する",
+      "Defeat the enemy threat",
+      "Report to Scherzo in Gritten Fort"
+     ]
+    }
+   }
+  }
+ }
+}

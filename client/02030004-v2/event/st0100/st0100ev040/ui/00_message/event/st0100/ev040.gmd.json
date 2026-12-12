@@ -1,0 +1,34 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "狙いはエルフだぞ！　いいな？\r\n小さいぞ！　見逃すな！",
+      "エルフ！　エルフ！",
+      "メイリーフ\r\n俺から離れるな！",
+      "奴らは僕が引きつける",
+      "メイリーフを頼む",
+      "いや、敵は俺たちが引き受ける",
+      "あんたみたいな優男に\r\nあの大軍は無理だ",
+      "エルフ！？",
+      "そう――ただの優男ではない",
+      "さあ、愚かなオークどもよ！\r\nエルフの命欲しくば――いざ！",
+      "応援に行かないの？",
+      "エルフなら\r\nうまく逃げ切るさ"
+     ]
+    }
+   }
+  }
+ }
+}

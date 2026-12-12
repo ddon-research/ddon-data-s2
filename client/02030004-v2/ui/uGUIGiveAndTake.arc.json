@@ -1,0 +1,52 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\general_handover",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "52943aa909e0844771049a1955edde2b6652a569bfed4fcc9639290355fa63d1",
+    "zlib": "eJzVlFloE0EYx6ep8YimtvXEAxdqURClrYoHSFi3a40ku22SVouWsE3GurLZrdlZawUPUKpSqQqKRwUFEfFAUAQFURBPFFEf9EGox4v6IGIrKt5+k0xLmktFBR34M5Pfd86XSSq85ciWm4MS10imGhtC40H94BzAq8hCXB+zV3zqqn5woeNGtz+NflvYxaOWpitjGYMwtLPxQNesMy2tsxnLBdlP1R04tcu+WGasD6judsmxXe0r9mDG7KCiiW/WrL655d4axvqCdlx6o57oLOrYxxjtq3R7zar7R19MPstYf5D46Ku++Zan7S5jA0DHTrYXr/v0gTxnzAF6f9BvKxuzuzgnJ55/IEjPXf+tWH12dRQbySDQtrpOe5vP+ljGmBM050xnwSL18TuZsTzQnoL3rU8WHD+iMTYYZOU3PClqP3xoA2P5NJZ8kau4mR3tjBWA7iy/ON036fXI04wVgh7e2tDw6pz7xU3GhoDWuvZfbrGOb3rK2FA6v0PG5s8n9ZkfGBsGGtc8Oty1ZGtTvi3OhoNeXm+1nd8+48sExkbQOuTa1r0bqwSXDf23K/8H9iFp2OAMvvSt0LcxLI2Nvq1c9O8t+rUXZrA5fzHX7zyD4ejPrgL099fAv5x/KNvp/5z9J2Po73LQH6jdLw3LSzh/g5Vsn89L5XKN6At6/RXBgDvgEYPe+F5Sks1Y2ts4NyAFeY8nFUqyJKZSgZcE0ZMtf1k249QkIz83KMiSv9orphrEqmp3ZSr28gHR5+Y9qRZ/pSikGGjT89yS2z8/W1/Tshmn9zaWQw25Ipg8ZYZrRX9aLsm9MS9JcrUgZkqT/DX1uJemdy9Lj6dmyJLBfRry4RBWV+LkneM1DZVjk0SN5thZUPQQ1lBlFJtYJz27YOimFVHqNYzEFZbaGKHQqxAcVRUN+RtxiO6CEWnUMMGQUYPk0eaEg8E1GxbXpOiEIwYXxcSK6lyTSpYZFoGPtBtVb+BUgiOmy+lw051xHAZHTePqMYvD4SmoFptIMlAtJA0pum50J8GQAjxDimVijizDXBhup+oKUQ2dU01uqQW35KM41o5psUN3X2HVDCnRMKdAuVgrTkdqj5A14opV7ulP0WPumROHYnN1OqgXtBSfiitLI3EXp4NewcQaDhEoE59OrDRzSKhNR0ZvSGfRHTHF6fhBSwnNfAc+luoBAAA="
+   }
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33728
+  },
+  {
+   "path": "ui\\00_common\\cr_icon01",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 59120
+  },
+  {
+   "path": "ui\\00_common\\btn_emphasis",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 60776
+  },
+  {
+   "path": "ui\\00_common\\btn_toggle",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 62440
+  },
+  {
+   "path": "ui\\00_common\\numpager",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 65288
+  },
+  {
+   "path": "ui\\02_transfer\\transfer",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 66608
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7da735137459fd82e6ac0ccf728ff8fcd5db1386d6af09b55be1ffd90c8ca2cb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1369265748,
+       "hash_b": 3612056205,
+       "name": "q00000017_00_17",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1369265748,
+       "hash_b": 3612056205,
+       "name": "q00000017_00_17",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 299746381,
+       "hash_b": 3888738044,
+       "name": "q00000017_00_1021",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Course of Life",
+      "持ち帰った命の器を白竜に捧げる",
+      "Speak with Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

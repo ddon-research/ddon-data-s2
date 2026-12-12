@@ -1,0 +1,1153 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "9d08d21804d4b51cb4290f4b2bc42b317445aa4a70de9557cf7c889dee5c52be"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 401,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1658.5348,
+              "bottom": -2703.463,
+              "vertex": [1178.5288, -2703.463, 12023.176, 0.0, 1415.6453, -2703.463, 9860.392, 0.0, -2499.901, -2703.463, 8160.3335, 0.0, -2623.1528, -2703.463, 9717.14, 0.0],
+              "concave_cross_pos": [2062.845, -2703.463, 10550.185, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1312.779,
+              "bottom": -2480.733,
+              "vertex": [378.23724, -2480.733, 9875.041, 0.0, 1183.089, -2480.733, 9989.414, 0.0, 1720.8938, -2480.733, 8863.365, 0.0, 1030.5205, -2480.733, 8575.397, 0.0],
+              "concave_cross_pos": [928.03345, -2480.733, 9537.934, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1547.0276,
+              "bottom": -2428.0981,
+              "vertex": [874.7467, -2428.0981, 12027.903, 0.0, 4888.773, -2428.0981, 12027.903, 0.0, 4771.1304, -2428.0981, 10934.371, 0.0, 874.7467, -2428.0981, 7063.2734, 0.0],
+              "concave_cross_pos": [1824.7467, -2428.0981, 11077.903, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3288.9565,
+            "bottom": -3934.0913,
+            "vertex": [5442.337, -3934.0913, 12060.662, 0.0, 4889.851, -3934.0913, 8614.013, 0.0, 36.972412, -3934.0913, 9283.184, 0.0, -8.613037, -3934.0913, 12199.304, 0.0],
+            "concave_cross_pos": [2352.3533, -3934.0913, 10638.835, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3471.6033,
+            "bottom": -3042.4182,
+            "vertex": [375.97363, -3042.4182, 12199.071, 0.0, 450.9602, -3042.4182, 9357.13, 0.0, -2657.4734, -3042.4182, 8277.7, 0.0, -3752.9043, -3042.4182, 9938.445, 0.0],
+            "concave_cross_pos": [-1257.1714, -3042.4182, 9993.6045, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1502.3163,
+            "bottom": -2471.763,
+            "vertex": [1551.4548, -2471.763, 10095.146, 0.0, 1845.9585, -2471.763, 8856.347, 0.0, 948.2532, -2471.763, 8476.103, 0.0, 108.98395, -2471.763, 9676.295, 0.0],
+            "concave_cross_pos": [1527.7141, -2471.763, 9259.955, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870914,
+       "ids": [
+        {
+         "area": 401,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2184.069,
+              "bottom": -3725.7612,
+              "vertex": [2192.1426, -3725.7612, 8507.305, 0.0, 2675.1816, -3725.7612, 3669.1262, 0.0, -1649.1891, -3725.7612, 3237.5256, 0.0, -1656.4681, -3725.7612, 8353.205, 0.0],
+              "concave_cross_pos": [810.6764, -3725.7612, 5641.2593, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1489.9183,
+              "bottom": -3104.7856,
+              "vertex": [-2384.4485, -3104.7856, 5707.0327, 0.0, -1498.0604, -3104.7856, 6540.1562, 0.0, -1498.0604, -3104.7856, 3191.675, 0.0, -2384.4485, -3104.7856, 3707.0327, 0.0],
+              "concave_cross_pos": [-1434.4487, -3104.7856, 4757.0327, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": 0.0,
+              "vertex": [-1033.894, 0.0, 1868.2349, 0.0, 297.80664, 0.0, 1068.3345, 0.0, 1769.9814, 0.0, -931.6655, 0.0, -1033.894, 0.0, -2004.9038, 0.0],
+              "concave_cross_pos": [-83.89404, 0.0, 118.33447, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2452.8867,
+              "bottom": -4090.051,
+              "vertex": [1751.1698, -4090.051, 8532.023, 0.0, 4051.4229, -4090.051, 7881.859, 0.0, 4563.2144, -4090.051, 6203.6426, 0.0, 2382.5195, -4090.051, 3610.2434, 0.0],
+              "concave_cross_pos": [3001.4226, -4090.051, 6931.859, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2328.3682,
+              "bottom": -3684.2163,
+              "vertex": [-2131.6633, -3684.2163, 3400.9048, 0.0, 2911.4768, -3684.2163, 3969.1238, 0.0, 2767.8767, -3684.2163, 1969.1234, 0.0, 295.95337, -3684.2163, 888.0381, 0.0],
+              "concave_cross_pos": [1717.8766, -3684.2163, 3019.1235, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3815.7036,
+            "bottom": -4677.8643,
+            "vertex": [3280.0344, -4677.8643, 9395.992, 0.0, 8406.101, -4677.8643, 3585.6423, 0.0, -555.79504, -4677.8643, 460.0039, 0.0, 1194.8657, -4677.8643, 8346.555, 0.0],
+            "concave_cross_pos": [679.2614, -4677.8643, 4464.1567, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3340.8145,
+            "bottom": -4069.0874,
+            "vertex": [1418.333, -4069.0874, 8444.972, 0.0, -372.23584, -4069.0874, 1001.63403, 0.0, -2337.4978, -4069.0874, 2879.0083, 0.0, -2117.928, -4069.0874, 8445.48, 0.0],
+            "concave_cross_pos": [-1834.522, -4069.0874, 4540.3804, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2057.9102,
+            "bottom": -3590.9019,
+            "vertex": [22.957642, -3590.9019, 9269.83, 0.0, 1805.672, -3590.9019, 8051.3374, 0.0, -1734.3701, -3590.9019, 8072.607, 0.0, -1513.291, -3590.9019, 8739.166, 0.0],
+            "concave_cross_pos": [112.47168, -3590.9019, 8520.187, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1782.4453,
+            "bottom": -3049.3213,
+            "vertex": [-1670.085, -3049.3213, 8239.707, 0.0, -1712.9626, -3049.3213, 5991.164, 0.0, -4676.278, -3049.3213, 6781.087, 0.0, -4442.125, -3049.3213, 8440.509, 0.0],
+            "concave_cross_pos": [-4096.912, -3049.3213, 6831.087, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2788.7898,
+            "bottom": -4576.8667,
+            "vertex": [-1775.4194, -4576.8667, 6993.527, 0.0, -907.7915, -4576.8667, 2505.961, 0.0, -4019.609, -4576.8667, 2591.9463, 0.0, -4174.689, -4576.8667, 4857.3403, 0.0],
+            "concave_cross_pos": [-2408.5068, -4576.8667, 4807.3403, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1052.5144,
+            "bottom": -3235.1367,
+            "vertex": [-1301.5854, -3235.1367, 3109.539, 0.0, -172.47955, -3235.1367, 1246.5653, 0.0, -1635.4354, -3235.1367, 91.87793, 0.0, -2694.5789, -3235.1367, 1346.5653, 0.0],
+            "concave_cross_pos": [-1585.4354, -3235.1367, 1296.5653, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 401,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1589.9705,
+              "bottom": -2332.3406,
+              "vertex": [-785.2117, -2332.3406, -625.97284, 0.0, -5146.1084, -2332.3406, -3943.8188, 0.0, -6861.6113, -2332.3406, -1150.1433, 0.0, -3204.5967, -2332.3406, 1223.3967, 0.0],
+              "concave_cross_pos": [-4095.5234, -2332.3406, -888.4895, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1741.6213,
+            "bottom": -2341.2815,
+            "vertex": [-2757.3447, -2341.2815, 1897.2655, 0.0, -462.5244, -2341.2815, -1270.6392, 0.0, -5205.374, -2341.2815, -4120.768, 0.0, -7122.684, -2341.2815, -1170.6392, 0.0],
+            "concave_cross_pos": [-4972.9795, -2341.2815, -1220.6392, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1529.7495,
+            "bottom": -818.4028,
+            "vertex": [-5160.6562, -818.4028, -2611.0874, 0.0, -4588.013, -818.4028, -2737.3364, 0.0, -4604.8564, -818.4028, -3071.711, 0.0, -5240.4634, -818.4028, -2968.807, 0.0],
+            "concave_cross_pos": [-4898.8447, -818.4028, -2950.198, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870916,
+       "ids": [
+        {
+         "area": 401,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2997.3792,
+              "bottom": -447.29492,
+              "vertex": [-4541.1904, -447.29492, 3774.981, 0.0, -4347.0107, -447.29492, 105.38818, 0.0, -8213.904, -447.29492, -235.09229, 0.0, -8483.598, -447.29492, 3169.5464, 0.0],
+              "concave_cross_pos": [-5884.4834, -447.29492, 1641.0466, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3020.2773,
+              "bottom": -423.5525,
+              "vertex": [-4153.1123, -423.5525, 373.99805, 0.0, -4112.9507, -423.5525, -4580.2583, 0.0, -7689.8135, -423.5525, -5492.162, 0.0, -8265.4375, -423.5525, -50.90399, 0.0],
+              "concave_cross_pos": [-6235.1675, -423.5525, -2380.6426, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1010.97327,
+              "vertex": [-5083.2314, -1010.97327, 2289.11, 0.0, -3083.2314, -1010.97327, 1987.8282, 0.0, -3083.2314, -1010.97327, 1156.2185, 0.0, -5083.2314, -1010.97327, -125.193115, 0.0],
+              "concave_cross_pos": [-4133.2314, -1010.97327, 1339.1101, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3594.7856,
+            "bottom": -584.6885,
+            "vertex": [-4491.9575, -584.6885, 4291.3096, 0.0, -4241.327, -584.6885, 25.987183, 0.0, -8482.019, -584.6885, -396.0078, 0.0, -9307.462, -584.6885, 3284.8643, 0.0],
+            "concave_cross_pos": [-5447.3384, -584.6885, 1541.3707, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2258.9753,
+            "bottom": -381.79248,
+            "vertex": [-2788.668, -381.79248, 2178.7146, 0.0, -2426.8325, -381.79248, 999.6389, 0.0, -4428.84, -381.79248, 128.50806, 0.0, -4581.4985, -381.79248, 1746.4915, 0.0],
+            "concave_cross_pos": [-2476.8325, -381.79248, 1049.6389, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2069.6182,
+            "bottom": -181.41028,
+            "vertex": [-2329.9487, -181.41028, 1239.6267, 0.0, -1386.0033, -181.41028, -1986.3463, 0.0, -4277.043, -181.41028, -1913.5515, 0.0, -4103.0103, -181.41028, 1104.3447, 0.0],
+            "concave_cross_pos": [-3251.7437, -181.41028, 550.7768, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1809.4896,
+            "bottom": -224.18762,
+            "vertex": [-595.3169, -224.18762, 1676.1116, 0.0, -401.78943, -224.18762, 771.57275, 0.0, -2470.896, -224.18762, -104.68359, 0.0, -2836.222, -224.18762, 1957.7327, 0.0],
+            "concave_cross_pos": [-1825.6766, -224.18762, 1088.3402, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1371.4786,
+            "bottom": -226.91675,
+            "vertex": [-2931.3667, -226.91675, 4001.9343, 0.0, -2614.2651, -226.91675, 2199.0942, 0.0, -4773.538, -226.91675, 2133.4282, 0.0, -4963.929, -226.91675, 4138.789, 0.0],
+            "concave_cross_pos": [-4052.6787, -226.91675, 2501.398, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3464.9377,
+            "bottom": -508.58868,
+            "vertex": [-4039.8213, -508.58868, 249.26562, 0.0, -3907.7036, -508.58868, -4627.4214, 0.0, -7981.75, -508.58868, -5500.651, 0.0, -8612.353, -508.58868, 62.94458, 0.0],
+            "concave_cross_pos": [-6345.734, -508.58868, -2057.8435, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3157.5837,
+            "bottom": -467.35327,
+            "vertex": [-6044.6743, -467.35327, 6890.4155, 0.0, -5839.8506, -467.35327, 3576.831, 0.0, -8137.047, -467.35327, 3199.4014, 0.0, -8575.946, -467.35327, 6634.8545, 0.0],
+            "concave_cross_pos": [-7139.4507, -467.35327, 5061.0, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 401,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1159.1688,
+              "bottom": -110.77759,
+              "vertex": [-5951.713, -110.77759, -192.00665, 0.0, -6064.8755, -110.77759, -5030.858, 0.0, -7823.8896, -110.77759, -5053.8086, 0.0, -8238.137, -110.77759, 277.0796, 0.0],
+              "concave_cross_pos": [-6120.398, -110.77759, -2404.4976, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2309.9224,
+            "bottom": -326.51855,
+            "vertex": [-5172.278, -326.51855, -381.2854, 0.0, -5323.764, -326.51855, -4981.4, 0.0, -7983.371, -326.51855, -5171.204, 0.0, -8563.418, -326.51855, 240.21857, 0.0],
+            "concave_cross_pos": [-6746.28, -326.51855, -2963.375, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2556.9783,
+            "bottom": -304.5974,
+            "vertex": [-4146.003, -304.5974, 3753.325, 0.0, -4065.3599, -304.5974, -512.27637, 0.0, -8488.771, -304.5974, -608.0454, 0.0, -8463.248, -304.5974, 2989.9768, 0.0],
+            "concave_cross_pos": [-6051.4854, -304.5974, 1595.9635, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -14.24173,
+            "vertex": [-5318.6777, -14.24173, -945.4132, 0.0, -4310.56, -14.24173, -1218.316, 0.0, -4013.151, -14.24173, -2434.6016, 0.0, -5350.998, -14.24173, -2568.1294, 0.0],
+            "concave_cross_pos": [-4999.926, -14.24173, -1481.707, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 401,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1855.7166,
+              "bottom": -2493.2546,
+              "vertex": [-2096.5254, -2493.2546, 6621.8667, 0.0, -2157.4268, -2493.2546, 4695.8594, 0.0, -5159.5435, -2493.2546, 4841.8237, 0.0, -4833.22, -2493.2546, 6442.4556, 0.0],
+              "concave_cross_pos": [-4231.368, -2493.2546, 5695.3447, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2289.7188,
+              "bottom": -1190.7717,
+              "vertex": [-2802.1711, -1190.7717, 7673.6816, 0.0, -2168.6812, -1190.7717, 4856.681, 0.0, -6030.9697, -1190.7717, 4466.5244, 0.0, -6272.8086, -1190.7717, 6889.345, 0.0],
+              "concave_cross_pos": [-2949.3638, -1190.7717, 4777.819, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3581.0586,
+            "bottom": -3324.612,
+            "vertex": [-2099.6763, -3324.612, 6944.7764, 0.0, -2116.041, -3324.612, 4113.695, 0.0, -5322.1895, -3324.612, 4281.174, 0.0, -5563.874, -3324.612, 9177.959, 0.0],
+            "concave_cross_pos": [-4602.685, -3324.612, 5793.4414, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3484.5498,
+            "bottom": -987.4863,
+            "vertex": [-4054.0386, -987.4863, 6973.2065, 0.0, -3607.843, -987.4863, 4610.503, 0.0, -8165.2466, -987.4863, 3615.336, 0.0, -8147.152, -987.4863, 6483.11, 0.0],
+            "concave_cross_pos": [-7026.156, -987.4863, 5349.5903, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -857.277,
+            "vertex": [-1848.1805, -857.277, 7471.33, 0.0, -1896.5609, -857.277, 4970.3945, 0.0, -4566.8706, -857.277, 4896.5205, 0.0, -4719.458, -857.277, 10448.14, 0.0],
+            "concave_cross_pos": [-3696.078, -857.277, 7696.7793, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

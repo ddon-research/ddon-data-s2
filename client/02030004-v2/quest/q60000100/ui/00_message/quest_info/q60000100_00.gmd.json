@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "23e03eaf9e2713c32e22ce74e2ed707d60a1d1edfc7ea2fa4100bfdc97de4077"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 388273662,
+       "hash_b": 1259240465,
+       "name": "q60000100_00_49",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 388273662,
+       "hash_b": 1259240465,
+       "name": "q60000100_00_49",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1719720761,
+       "hash_b": 2231163802,
+       "name": "q60000100_00_1785",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Further Signs of Misfortune",
+      "白竜の導きに従い\r\n竜王の指輪を破壊するための任務を授かる",
+      "謁見の間のジョゼフに話を聞く"
+     ]
+    }
+   }
+  }
+ }
+}

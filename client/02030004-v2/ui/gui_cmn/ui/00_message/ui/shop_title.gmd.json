@@ -1,0 +1,478 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "10a4f1b587265d1a503b5842a123df030a79b57f355a7c017769540a56375ecf"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1102521892,
+       "hash_b": 2399535884,
+       "name": "shop_title_rim_stone_sub",
+       "link": 34
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2951669956,
+       "hash_b": 359063418,
+       "name": "shop_title_clan",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 380700540,
+       "hash_b": 228734434,
+       "name": "shop_title_clan_sub",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 789310923,
+       "hash_b": 2369029585,
+       "name": "shop_title_cycle_contents",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3671589056,
+       "hash_b": 1247503268,
+       "name": "shop_title_cycle_contents_sub",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 154735701,
+       "hash_b": 1168345426,
+       "name": "shop_title_warehouse",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1933421391,
+       "hash_b": 2270557271,
+       "name": "shop_title_warehouse_sub",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1248690939,
+       "hash_b": 2312469811,
+       "name": "shop_title_craft",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1817938466,
+       "hash_b": 1500349593,
+       "name": "shop_title_craft_sub",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1425414552,
+       "hash_b": 1084158829,
+       "name": "shop_title_area_master",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1112516690,
+       "hash_b": 2525861907,
+       "name": "shop_title_area_master_sub",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2387843152,
+       "hash_b": 4163297786,
+       "name": "shop_title_inn",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2878294628,
+       "hash_b": 3510637473,
+       "name": "shop_title_inn_sub",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2625888282,
+       "hash_b": 368215846,
+       "name": "shop_title_bazaar",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2506008300,
+       "hash_b": 1219659466,
+       "name": "shop_title_bazaar_sub",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2061753288,
+       "hash_b": 1618975345,
+       "name": "shop_title_party_support",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 4119764230,
+       "hash_b": 3481925627,
+       "name": "shop_title_party_support_sub",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 52026309,
+       "hash_b": 1386687489,
+       "name": "shop_title_shop",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1442089374,
+       "hash_b": 4240249772,
+       "name": "shop_title_shop_sub",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 137129303,
+       "hash_b": 3468765815,
+       "name": "shop_title_orb_shop",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2849277193,
+       "hash_b": 795912971,
+       "name": "shop_title_orb_shop_sub",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 556020823,
+       "hash_b": 3417539170,
+       "name": "shop_title_arts_support",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1527782362,
+       "hash_b": 1786309339,
+       "name": "shop_title_arts_support_sub",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1060784489,
+       "hash_b": 3360626260,
+       "name": "shop_title_job_master",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2727690531,
+       "hash_b": 878393302,
+       "name": "shop_title_job_master_sub",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 412013962,
+       "hash_b": 1070610953,
+       "name": "shop_title_beauty_parlor",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2015781407,
+       "hash_b": 3154165456,
+       "name": "shop_title_beauty_parlor_sub",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 287786640,
+       "hash_b": 4066661498,
+       "name": "shop_title_revival_recover",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 821697553,
+       "hash_b": 3892822245,
+       "name": "shop_title_revival_recover_sub",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1566135315,
+       "hash_b": 2442339692,
+       "name": "shop_title_delivery",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2018365413,
+       "hash_b": 1215707122,
+       "name": "shop_title_delivery_sub",
+       "link": 32
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3407953545,
+       "hash_b": 2856318120,
+       "name": "shop_title_rim_stone",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3731571356,
+       "hash_b": 2733728336,
+       "name": "shop_title_gacha",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 959908479,
+       "hash_b": 1339424615,
+       "name": "shop_title_gacha_sub",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1287824595,
+       "hash_b": 2734205273,
+       "name": "shop_title_quest_board",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2565411192,
+       "hash_b": 2864879337,
+       "name": "shop_title_quest_board_sub",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1331030228,
+       "hash_b": 1521012948,
+       "name": "shop_title_end_contents",
+       "link": 35
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 4260957450,
+       "hash_b": 3926276980,
+       "name": "shop_title_end_contents_sub",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 38394938,
+       "hash_b": 2691432681,
+       "name": "shop_title_appraise_sub",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2792998703,
+       "hash_b": 249395830,
+       "name": "shop_title_appraise",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3863129379,
+       "hash_b": 2873844311,
+       "name": "shop_title_depositbox_sub",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3330911465,
+       "hash_b": 2381477366,
+       "name": "shop_title_depositbox",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3177616978,
+       "hash_b": 2951583075,
+       "name": "shop_title_boxgacha",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 295801356,
+       "hash_b": 4080735218,
+       "name": "shop_title_boxgacha_sub",
+       "link": 42
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3106892670,
+       "hash_b": 228407196,
+       "name": "shop_title_pp_shop",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 4068970669,
+       "hash_b": 39205298,
+       "name": "shop_title_pp_shop_sub",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 691662346,
+       "hash_b": 4059522419,
+       "name": "shop_title_clan_base",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3023071089,
+       "hash_b": 718377326,
+       "name": "shop_title_clan_quest",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 898652475,
+       "hash_b": 3856986376,
+       "name": "shop_title_clan_quest_sub",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1495620305,
+       "hash_b": 1509976837,
+       "name": "shop_title_clan_dungeon",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Riftstone",
+      "Clan",
+      "Clan",
+      "Grand Mission",
+      "Grand Mission",
+      "Warehouse",
+      "Storage Box",
+      "Craft",
+      "Craft",
+      "Area Master",
+      "Area Master",
+      "Inn",
+      "Inn",
+      "Bazaar",
+      "Bazaar",
+      "Party Support",
+      "冒険仲介",
+      "Shop",
+      "Shop",
+      "Orb Shop",
+      "Orb Shop",
+      "Arts Support",
+      "Arts Support",
+      "Job Master",
+      "Job Master",
+      "Beauty Salon",
+      "Beauty Salon",
+      "Revival Recover",
+      "Recover Revival Power",
+      "Delivery",
+      "Delivery",
+      "Riftstone",
+      "Treasure Lot",
+      "Treasure Lot",
+      "Quest Board",
+      "Quest Board",
+      "Extreme Missions",
+      "Extreme Missions",
+      "Appraisal Exchange",
+      "Appraise",
+      "Storage Chest",
+      "Storage Chest",
+      "Box Treasure Lot",
+      "Box Treasure Lot",
+      "Play Point Shop",
+      "Play Point Shop",
+      "Clan Hall Management",
+      "Clan Quest",
+      "Clan Quest",
+      "Clan Dungeon"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "89840d3a4ed9b36412c010fe60e750d55c624407e2c6c8e2159e47a6e6555181"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1254496075,
+       "hash_b": 2101505524,
+       "name": "album_msg_header_j",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2582027284,
+       "hash_b": 1190535690,
+       "name": "album_msg_header_e",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 383724571,
+       "hash_b": 1209656003,
+       "name": "album_msg_category",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1064637096,
+       "hash_b": 1705769806,
+       "name": "album_msg_photo_num",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1865514498,
+       "hash_b": 3417672765,
+       "name": "album_msg_title_j",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 166840315,
+       "hash_b": 1685715322,
+       "name": "album_msg_title_e",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2470947512,
+       "hash_b": 1142140220,
+       "name": "album_msg_enfullsize",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4234681009,
+       "hash_b": 1661375864,
+       "name": "album_msg_date",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 44417506,
+       "hash_b": 470848729,
+       "name": "album_msg_separation",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3398276680,
+       "hash_b": 1266675947,
+       "name": "album_msg_time",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 454620282,
+       "hash_b": 926794793,
+       "name": "album_msg_num",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3437650403,
+       "hash_b": 836349561,
+       "name": "album_msg_conf_delete",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1983179014,
+       "hash_b": 2136203744,
+       "name": "album_msg_photo_up",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2531455569,
+       "hash_b": 1298453148,
+       "name": "album_msg_non_photo_up",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Preview",
+      "Photo Preview",
+      "Category",
+      "アルバム保存枚数：",
+      "Album",
+      "Photo Album",
+      "Fullscreen",
+      "<DATE>",
+      "/",
+      "<TIME>",
+      "<VAL>",
+      "写真を削除します。よろしいですか？",
+      "写真の投稿",
+      "撮影された写真がないため、投稿できません"
+     ]
+    }
+   }
+  }
+ }
+}

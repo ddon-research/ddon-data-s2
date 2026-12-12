@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fa94ac359c230df74b33e41b255e5eed9f7351251f1fc427d868fce70cca4fca"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3223467198,
+       "hash_b": 239546618,
+       "name": "q40000231_00_231",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3223467198,
+       "hash_b": 239546618,
+       "name": "q40000231_00_231",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Crafting Woes",
+      "どうにもウチのポーン、不器用なのか思うような高品質武器がなかなか作れなくってなぁ。素材が足りない足りない\r\nってことで、<LQIM>を<LQVA>個調達してくれないか？\r\nううむ、成長のさせ方が良くなかったのかなぁ　"
+     ]
+    }
+   }
+  }
+ }
+}

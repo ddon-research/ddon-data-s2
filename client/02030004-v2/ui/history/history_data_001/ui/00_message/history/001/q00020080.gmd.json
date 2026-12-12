@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9da48783f7d1e31883bfe10a459839603000a9c1154dca4afdef5df265515b49"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3820596315,
+       "hash_b": 32456395,
+       "name": "HISTORY_STEP_95",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　島の調査に赴いていた覚者が新たな難敵に遭遇した\r\nようだ。何か良くないことの前触れなのだろうか。い\r\nや、おそらく、その通りなのだろう\r\n\r\n　フィンダムに乗り込んで、侵食の元凶を見つけ出し\r\nて排除すべしという声は以前からあったが、実現に向\r\nけて動き出す時が来たようだ\r\n\r\n　追記：白竜、そしてわたしの直轄である特命部隊の\r\n人選を悪し様に言う者は少なくなかった。しかし、そ\r\nの者たちは今回のガルドリンの英雄的な行動をどう考\r\nえるのだろう。エリオットの義理に篤い言動をどう考\r\nえるのだろうか"
+     ]
+    }
+   }
+  }
+ }
+}

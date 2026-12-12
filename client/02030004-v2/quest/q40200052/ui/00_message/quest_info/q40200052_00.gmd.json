@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bf7f8ea740fdf28caff501c0ca0c300dad52d791a1996ae97c53bdc39866c953"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2004168631,
+       "hash_b": 3290038684,
+       "name": "q40200052_00_390",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2004168631,
+       "hash_b": 3290038684,
+       "name": "q40200052_00_390",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "特製の装具",
+      "少しでもここの役に立とうと思って装具を編んでるんだよ\r\n<LQIM>があと<LQVA>つあれば、１つ完成するんだけど\r\nどこかで手に入らないものかね"
+     ]
+    }
+   }
+  }
+ }
+}

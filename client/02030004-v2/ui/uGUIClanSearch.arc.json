@@ -1,0 +1,154 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\07_localize\\jpn\\word_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 58160
+  },
+  {
+   "path": "ui\\00_common\\checkbox",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 290992
+  },
+  {
+   "path": "ui\\00_common\\pulldown",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 292288
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 295240
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 473360
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 691632
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 918664
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1147368
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 1363136
+  },
+  {
+   "path": "ui\\00_common\\checklist",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1393136
+  },
+  {
+   "path": "ui\\00_common\\clan_emblembase00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1395872
+  },
+  {
+   "path": "ui\\00_common\\clan_emblembase01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1401536
+  },
+  {
+   "path": "ui\\00_common\\clanemblem\\emblem00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 1408664
+  },
+  {
+   "path": "ui\\00_common\\clanemblem",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1409680
+  },
+  {
+   "path": "ui\\00_common\\edit_btn",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1411856
+  },
+  {
+   "path": "ui\\00_common\\numpager",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1413448
+  },
+  {
+   "path": "ui\\02_clan\\clansearch",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1414768
+  },
+  {
+   "path": "ui\\00_message\\ui\\clan_search",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 1425488,
+   "stream": {
+    "sha256": "fea12136a2d0de676bd7cff6cd67eab498cf3c27d7b68be25704bebc902a8dad",
+    "zlib": "eJxz93VhYGJmZEAG4lAsw8TAwAiUYgeyQ1IrSsJTk8DyPx0XvDSVO5kIUw/SbbZaV3CXUmqNKFQMqJWBa8a3KTL6tydpQcWYgdjS/66MUlyYiyNUjAWI1x3e426lVCoSDhVjBeJmgYXMT65Gb8iFirEB8aRD9/YL5l+53wwVA7mL9UF3wpegFeLToGIcQJzSceR3IcfywrVQd3ACcSPLdtHe2oYzJ6HquIB464ftgrcPa/15ChXjBuJYHgP92fOqM39BxXiA+OjEefsf7iu6LggNJl4gfrBzQwtfxZUfWlAxPiBO3SvaoxCZo+kIFeMH4sm8Uht2Wh2TjIKKCQCxwYnXi0+4dX0og4oJgtypfX/Plyc/i3qhYkJAvInnZ+urFYk/F0HFhEF6UyzPa/32098OFRMB4r2qlZ8t/lV+PgcVA8XBn+cVcva8rD3PoGJiIMyTfvPuu33V4EChEeAlUT0XEWpE8cgJMdAWCJOglh+Nz4JFzX8gYKAy4GOgPWAlUb0YDnFBIvSKEJBnY6AMMGIR48Chlp1Es0H5mweJz0mEHmYG2gNuLGLOPo5+8cGujkHOHvG+we7xfo6+rhiCQY5+3hiCvq6+Tq5BmML+ISH+GKKOIZ5YzA0OifTBFPXHtMvZ0c/Z1QdTP4Tp5OiMy3nxPp7BIRhyLo4hWKwN8nENDsYhHB+AIgEKEKDRvp5oZsPsxCkRHBLvF+qLTQ5d2NPPxTUi3tUPi6AXqmOCPfyDQnBHHLoZ4Fj2D4l38w/1c8Ea/0CpIF9HoA9yEvMU/BJzUxmCEvOyGR43L3zcvPlx84THzXueTd3A4JtfUpLP4JhcklmWWVKpEJIJVBhcUpkDJFMTi5IzGJwT85JTcxicEpOzGXxTc5NSi4oZ3PJL81JSUxhswhx97J7sXvpkRzeE/XRCL5SrmvJ+7zzVlMeN+x43LofxnuzaBRUAq1bQVwDTEB7EpTBbkdgQSiEkMb0Y4gewZHlisUJefolCGsgtegw2ID8rgALCTgHBjg+2YwAAZmFwNQA="
+   }
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\wave\\id_clan_found",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1426360
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\wave\\id_clan_join",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1506088
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\wave\\id_clan_lv_up",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 1560336
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\id_clan",
+   "type_id": 366445307,
+   "quality": 2,
+   "offset": 1607920
+  },
+  {
+   "path": "sound\\se\\id\\id_clan\\id_clan",
+   "type_id": 466372966,
+   "quality": 2,
+   "offset": 1608064
+  }
+ ]
+}

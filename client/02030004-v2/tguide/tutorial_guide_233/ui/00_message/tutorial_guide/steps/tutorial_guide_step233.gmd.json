@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "579e84cbc41b0ed3fb2a314feac32845d30a688c0e92dc7fd1b0a3fcfd8e48de"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2907750996,
+       "hash_b": 2969629655,
+       "name": "TUTORIAL_STEP_370",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 889537571,
+       "hash_b": 3872088680,
+       "name": "TUTORIAL_STEP_371",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "エリアランクが上がると、時として新たな\r\n強敵が<COL ffdc78>《魔物警戒スポット》</COL>に登場します\r\n\r\n<COL ffdc78>そういった強敵には固有の名前がついており\r\n討伐すると高グレードの装備や珍しいアイテムを\r\n手に入れることができます</COL>",
+      "それらエリアの強敵は、フィールドの\r\n専用ロケーションや封鎖ダンジョンの奥などで\r\n待ち構えています\r\n\r\n時にはエリア試練クエストの討伐対象になる\r\nこともあるため、十分準備して挑みましょう"
+     ]
+    }
+   }
+  }
+ }
+}

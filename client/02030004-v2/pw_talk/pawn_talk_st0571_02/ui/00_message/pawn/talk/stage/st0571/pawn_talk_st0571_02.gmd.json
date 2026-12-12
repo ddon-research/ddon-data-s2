@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "アーク――\r\nいつ来ても、ここは妙なところですね",
+      "ど、どんな敵が現れても、覚者さまを\r\nお守りしなければ――！",
+      "どこを見ても、すごく高度な技術で\r\n造られているようです",
+      "扉の枠や細工は――全部金？\r\nいや、でも、どうなのでしょう",
+      "レスタニアでは見かけない文様が\r\nあちこちに刻まれていますね"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e35d24c4845bfd06381f2e1c146208f3f724fa53b44ec23691c69351c37af604"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1700884588,
+       "hash_b": 2918121884,
+       "name": "AREA_RANK_REWARD_37",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2302746076,
+       "hash_b": 1792675769,
+       "name": "AREA_RANK_REWARD_38",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2602636812,
+       "hash_b": 909316032,
+       "name": "AREA_RANK_REWARD_39",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1021793219,
+       "hash_b": 1016784250,
+       "name": "AREA_RANK_REWARD_40",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 780621843,
+       "hash_b": 1618208003,
+       "name": "AREA_RANK_REWARD_41",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 405226595,
+       "hash_b": 2236147080,
+       "name": "AREA_RANK_REWARD_42",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 172445619,
+       "hash_b": 3651266033,
+       "name": "AREA_RANK_REWARD_43",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1969716355,
+       "hash_b": 2488263391,
+       "name": "AREA_RANK_REWARD_44",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1728542547,
+       "hash_b": 3366380198,
+       "name": "AREA_RANK_REWARD_45",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1369926435,
+       "hash_b": 765321773,
+       "name": "AREA_RANK_REWARD_46",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2964976388,
+       "hash_b": 3667172937,
+       "name": "AREA_RANK_REWARD_206",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1482965004,
+       "hash_b": 3663642080,
+       "name": "AREA_RANK_REWARD_207",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2228146867,
+       "hash_b": 3732490999,
+       "name": "AREA_RANK_REWARD_208",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1813209531,
+       "hash_b": 3736299870,
+       "name": "AREA_RANK_REWARD_209",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3938732634,
+       "hash_b": 2255862745,
+       "name": "AREA_RANK_REWARD_329",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"Poachers' Camp\"",
+      "New powerful enemy at \"Inias Wetlands\"",
+      "Unblock area \"Greenleaf Terrace\"",
+      "Support goods rank up",
+      "Restore path \"Deenan Mountain Road\" to \"Deenan Woods\"",
+      "New powerful enemy at \"聖獣の間\"",
+      "New powerful enemy at \"Nameless Deserted Village\"",
+      "New powerful enemy at \"The Giant's Bed\"",
+      "Support goods rank up",
+      "Release \"Mysree Grove\" Portcrystals",
+      "New powerful enemy at \"Deep Misty Woods\"",
+      "Unblock area \"Misty Illusion Terrace\"",
+      "New powerful enemy at \"Misty Illusion Terrace\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "class": "rStageInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_info": {
+    "V81": {
+     "stage_no": 580,
+     "stage_no_name": "Lakebottom Connecting Passage",
+     "stage_no_area_name": "Eastern Zandora",
+     "sbc": [
+      {},
+      {},
+      {}
+     ],
+     "start_pos": {
+      "class": "rStartPos",
+      "path": "scr\\st0580\\etc\\st0580"
+     },
+     "pos": [0.0, 0.0, 0.0],
+     "ang": 0.0,
+     "sce_load_flag": 0,
+     "flag": 8,
+     "weather_stage_info": {
+      "class": "rWeatherStageInfo",
+      "path": "scr\\sky\\w_st_no_sky"
+     },
+     "wep": {
+      "class": "rWeatherEffectParam",
+      "path": "effect\\wep\\w_pd003_f"
+     },
+     "epv_index_always": -1,
+     "epv_index_day": -1,
+     "epv_index_night": -1,
+     "zone_list": [
+      {
+       "class": "rZone",
+       "path": "effect\\zon\\pd\\c_pd003_00"
+      },
+      null,
+      null,
+      null
+     ],
+     "day_night_light_chg_frame": 20.0,
+     "day_night_fog_chg_frame": 20.0,
+     "sky_infinite_light_group_type": 1,
+     "zone_unit_ctrl": [
+      null,
+      null,
+      null
+     ],
+     "sound_zone": [
+      null,
+      null,
+      null
+     ],
+     "eq_length": [1200.0, 2000.0, 2800.0, 4000.0],
+     "sound_info": {
+      "class": "rSoundAreaInfo",
+      "path": "sound\\etc\\st0580\\st0580"
+     },
+     "effect_schdl": {
+      "class": "rScheduler",
+      "path": "effect\\sdl\\li\\s_li_cm"
+     },
+     "lantern_schdl": {
+      "class": "rScheduler",
+      "path": "effect\\sdl\\la\\s_la_cm"
+     },
+     "is_craft_stage": false,
+     "grass_visible_percent_mul_value": 1.0,
+     "grass_fade_begin_distance": 3000.0,
+     "grass_fade_end_distance": 5000.0,
+     "performance_flag": 65519,
+     "another_map_name": ""
+    }
+   }
+  }
+ }
+}

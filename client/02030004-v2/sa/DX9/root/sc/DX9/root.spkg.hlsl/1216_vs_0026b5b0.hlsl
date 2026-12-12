@@ -1,0 +1,80 @@
+float4 CBLatticeDeform__packed3 : register(c12);
+sampler2D SSPoint__tWcVtfPos : register(s0);
+row_major float3x4 fSbNullWorldMatrix : register(c8);
+float2 fScreenHalfPixelOffset : register(c11);
+row_major float4x4 fViewProj : register(c1);
+row_major float3x4 fWorld : register(c5);
+
+void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : POSITION0, out float4 o0 : POSITION0, out float2 o1 : COLOR0, out float4 o2 : TEXCOORD0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    float4 r3;
+    float4 r4;
+    float4 r5;
+    float4 r6;
+    [branch] if (v1.z < -7000.0) {
+        r0 = v2.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
+        r1.x = dot(fWorld[0], r0);
+        r1.y = dot(fWorld[1], r0);
+        r1.z = dot(fWorld[2], r0);
+    } else {
+        r0.xy = float2(2000.0, 2000.0) + v0.xz;
+        r0.z = 1.0 / CBLatticeDeform__packed3.y;
+        r2.xy = r0.zz * r0.xy;
+        r2.zw = frac(r2.xy);
+        r2.xy = -r2.zw + r2.xy;
+        r0.xy = CBLatticeDeform__packed3.yy * -r2.xy + r0.xy;
+        r0.xy = r0.xy + float2(0.25, 0.25);
+        r3.xy = r0.zz * r0.xy;
+        r0.xy = r2.xy + float2(0.25, 0.25);
+        r0.w = 1.0 / CBLatticeDeform__packed3.z;
+        r2.xy = r0.ww * r0.xy;
+        r3.zw = r2.xx * float2(1.0, 0.0);
+        r4 = tex2Dlod(SSPoint__tWcVtfPos, r3.xzww);
+        r2.zw = r3.yw;
+        r2 = tex2Dlod(SSPoint__tWcVtfPos, r2.zyww);
+        r0.x = 2000.0 + v1.x;
+        r0.y = r0.z * r0.x;
+        r1.w = frac(r0.y);
+        r0.y = r0.y + -r1.w;
+        r0.x = CBLatticeDeform__packed3.y * -r0.y + r0.x;
+        r0.x = r0.x + 0.25;
+        r3.x = r0.z * r0.x;
+        r0.x = r0.y + 0.25;
+        r3.y = r0.w * r0.x;
+        r3.zw = float2(0.0, 0.0);
+        r0 = tex2Dlod(SSPoint__tWcVtfPos, r3);
+        r3.xyz = -r4.zxy + r0.zxy;
+        r5.xyz = -r4.yzx + r2.yzx;
+        r6.xyz = r3.xyz * r5.xyz;
+        r3.xyz = r3.zxy * r5.yzx + -r6.xyz;
+        r5.xyz = normalize(r3.xyz).xyz;
+        r3.xyz = r2.xyz + r4.xyz;
+        r3.xyz = r0.xyz + r3.xyz;
+        r5.xyz = r5.xyz * float3(5.0, 5.0, 5.0);
+        r3.xyz = r3.xyz * float3(0.33333334, 0.33333334, 0.33333334) + r5.xyz;
+        r0.w = v0.w + v0.y;
+        r0.w = r0.w + v1.y;
+        r0.w = -r0.w + 1.0;
+        r2.xyz = r2.xyz * v0.www;
+        r2.xyz = r4.xyz * v0.yyy + r2.xyz;
+        r0.xyz = r0.xyz * v1.yyy + r2.xyz;
+        r0.xyz = r3.xyz * r0.www + r0.xyz;
+        r0.w = 1.0;
+        r1.x = dot(fSbNullWorldMatrix[0], r0);
+        r1.y = dot(fSbNullWorldMatrix[1], r0);
+        r1.z = dot(fSbNullWorldMatrix[2], r0);
+    }
+    r0 = r1.yyyy * fViewProj[1];
+    r0 = r1.xxxx * fViewProj[0] + r0;
+    r0 = r1.zzzz * fViewProj[2] + r0;
+    r0 = r0 + fViewProj[3];
+    o0.x = fScreenHalfPixelOffset.x * -r0.w + r0.x;
+    o0.y = fScreenHalfPixelOffset.y * r0.w + r0.y;
+    o0.zw = r0.zw;
+    o1 = r0.zw;
+    o2.xyz = r1.xyz;
+    o2.w = 0.0;
+}

@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8fb0ca9939870c27ec4d88e8bea2463aab2fe33bc2c1474a928052b5d1c8f18c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1589154029,
+       "hash_b": 1774010925,
+       "name": "AREA_RANK_REWARD_97",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2996370781,
+       "hash_b": 2928167944,
+       "name": "AREA_RANK_REWARD_98",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2700670605,
+       "hash_b": 4066462833,
+       "name": "AREA_RANK_REWARD_99",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3678721171,
+       "hash_b": 1707068374,
+       "name": "AREA_RANK_REWARD_100",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 865691547,
+       "hash_b": 1702226047,
+       "name": "AREA_RANK_REWARD_101",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3515790530,
+       "hash_b": 1680575620,
+       "name": "AREA_RANK_REWARD_102",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 961742794,
+       "hash_b": 1692512045,
+       "name": "AREA_RANK_REWARD_103",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3469743153,
+       "hash_b": 1721189746,
+       "name": "AREA_RANK_REWARD_104",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 638428985,
+       "hash_b": 1717397211,
+       "name": "AREA_RANK_REWARD_105",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3290068064,
+       "hash_b": 1728250400,
+       "name": "AREA_RANK_REWARD_106",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1225373054,
+       "hash_b": 2011735417,
+       "name": "AREA_RANK_REWARD_211",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2870896167,
+       "hash_b": 1991688578,
+       "name": "AREA_RANK_REWARD_212",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1136907567,
+       "hash_b": 1987895851,
+       "name": "AREA_RANK_REWARD_213",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3024144084,
+       "hash_b": 1946814580,
+       "name": "AREA_RANK_REWARD_214",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 654519703,
+       "hash_b": 803492951,
+       "name": "AREA_RANK_REWARD_330",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "Unblock area \"Forest People's Tunnel\"",
+      "New powerful enemy at \"Groan Nos\"",
+      "Unblock area \"Divine Blossom Terrace\"",
+      "Introduction to \"Element Archer\" Job Master",
+      "Support goods rank up",
+      "New powerful enemy at \"Sazu Deenan\"",
+      "New powerful enemy at \"Elnea Spring\"",
+      "Unblock area \"Le Karvas Arma\"",
+      "Support goods rank up",
+      "Release \"Deenan Woods\" Portcrystals",
+      "New powerful enemy at \"Big Tree Dell\"",
+      "Unblock area \"Heavenly Terrace\"",
+      "New powerful enemy at \"Heavenly Terrace\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

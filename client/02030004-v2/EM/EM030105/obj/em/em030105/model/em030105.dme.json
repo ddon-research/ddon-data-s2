@@ -1,0 +1,39 @@
+{
+ "class": "rDDOModelMontageEm",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model_montage_em": {
+    "V2": {
+     "color_num": 1,
+     "material_num": 1,
+     "parts": [
+      {
+       "no": 0,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      }
+     ],
+     "mindex": [0],
+     "montages": [
+      {
+       "kind": [255, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 0,
+       "model_color": 0
+      }
+     ],
+     "cindex": [
+      {
+       "specular": [2.683, 1.928903, 1.702673],
+       "albedo": [1.0, 1.0, 1.0],
+       "index": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

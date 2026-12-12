@@ -1,0 +1,86 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "pw\\pw_act_sw_10",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_05",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_04",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_03",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_06",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_09",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_07",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_08",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_02",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\sensor",
+   "type_id": 2045723134,
+   "quality": 2
+  },
+  {
+   "path": "pw\\priothk",
+   "type_id": 522809033,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pwact_tbl",
+   "type_id": 1110474063,
+   "quality": 2
+  },
+  {
+   "path": "pw\\sensor_hm",
+   "type_id": 2045723134,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_01",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "pw\\pw_act_sw_00",
+   "type_id": 2082815638,
+   "quality": 2
+  },
+  {
+   "path": "obj\\npc\\npcthink",
+   "type_id": 1496732627,
+   "quality": 2
+  }
+ ]
+}

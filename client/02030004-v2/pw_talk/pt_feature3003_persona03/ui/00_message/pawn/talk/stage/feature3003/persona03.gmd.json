@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "地下水脈の跡でしょうか\r\nマスター、頭上と足元にご注意を",
+      "おお、鉱脈があるかもしれませんね！\r\nピッケルがあれば掘れそうです",
+      "洞窟の中には、発破用の火薬樽が\r\n置かれているところもあるとか\r\n爆破できそうな所があれば覚えておきましょう！",
+      "鬼が出るか、蛇が出るか――！",
+      "洞窟探検、望むところです！！"
+     ]
+    }
+   }
+  }
+ }
+}

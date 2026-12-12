@@ -1,0 +1,39 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 539,
+     "stage_no_name": "Lakeside Cellar",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [1470.5416, 500.0, -955.73236],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [1154.7999, 500.0, -947.7583],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [236.26068, 1250.0, -11346.57],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-216.50377, 1250.0, -11409.834],
+       "group_no": 3,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

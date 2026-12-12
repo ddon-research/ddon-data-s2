@@ -1,0 +1,39 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 128,
+     "title_gmd_idx_text": "Resurrecting Pawns",
+     "category_gmd_idx": 453,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 68
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 69
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 70
+      },
+      {
+       "text_gmd_idx": 3,
+       "image_id": 71
+      },
+      {
+       "text_gmd_idx": 4,
+       "image_id": 42
+      }
+     ]
+    }
+   }
+  }
+ }
+}

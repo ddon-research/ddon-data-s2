@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "崩れたり色褪せたりはしてるが\r\n手入れさえすりゃあ\r\nまだまだ使えそうな神殿じゃねぇですか",
+      "ここの柱や扉、床なんかも\r\nえらく手の込んだもんですぜ",
+      "あの“魔族”ってぇのは一体何なんでしょうね？\r\nどう言えばいいのかわからねぇが\r\n他の魔物とは違う何かを感じるんでさ",
+      "覚者さま、気ぃ付けてくださいよ\r\n他所見して、出会いがしらに攻撃されちゃ\r\nたまりません",
+      "使えそうなものは持って行きましょう\r\n上等なアイテムや宝なんかもありそうですぜ"
+     ]
+    }
+   }
+  }
+ }
+}

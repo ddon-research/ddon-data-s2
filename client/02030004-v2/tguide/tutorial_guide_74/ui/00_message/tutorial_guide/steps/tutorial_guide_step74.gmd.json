@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "df2ccb13bef4c14fae29295968aa17fc7e90a57998d751a4cfdba470d0d807ea"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 723651158,
+       "hash_b": 3361328138,
+       "name": "TUTORIAL_STEP_124",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "プリーストは味方支援の専門家です\r\n回復、能力上昇や敵の弱点探知といった\r\nサポートに秀でます\r\n\r\n＜基本操作＞\r\n　【<KC ATTACK1>】ヒールオーラ（自身に回復陣）\r\n　【<KC ATTACK2>】ブラストビット（魔法球攻撃）\r\n　【<KC SKILL_NORMAL1>】セイントオーラ（自身に攻撃用の聖撃陣）"
+     ]
+    }
+   }
+  }
+ }
+}

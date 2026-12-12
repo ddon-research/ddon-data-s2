@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d50e40f872bd296536941859244f0b58254efc9826b3a8cd59633fefd68f72e5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 251444887,
+       "hash_b": 1582531981,
+       "name": "q60200031_00_223",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 251444887,
+       "hash_b": 1582531981,
+       "name": "q60200031_00_223",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 638507208,
+       "hash_b": 3640128696,
+       "name": "q60200031_00_2933",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1497646863,
+       "hash_b": 2767455940,
+       "name": "q60200031_00_2934",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3239166328,
+       "hash_b": 4081031035,
+       "name": "q60200031_00_2935",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2996719008,
+       "hash_b": 191047098,
+       "name": "q60200031_00_2936",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "White Day Gift Return: Klaus",
+      "Receive a gift in return from Klaus",
+      "Check the location Klaus specified",
+      "Defeat the enemy encountered",
+      "Approach Klaus in Tavern",
+      "Speak to Angelo"
+     ]
+    }
+   }
+  }
+ }
+}

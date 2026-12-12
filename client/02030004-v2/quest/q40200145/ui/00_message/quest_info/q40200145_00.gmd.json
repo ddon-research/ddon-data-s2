@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a055509e7d00ed4ba656e3b2119c925d983594011bab77d183c743cb98750790"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2234271853,
+       "hash_b": 4186705094,
+       "name": "q40200145_00_483",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2234271853,
+       "hash_b": 4186705094,
+       "name": "q40200145_00_483",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "若者の身を案じて",
+      "若い子たちは時々物資を集めに外へ出るでしょう？\r\nもしもそこを魔物に襲われたらと思うと不憫です\r\n<LQEM>がいたら<LQVA>体討伐して\r\n彼らの道を少しでも安全なものにしていただけませんか"
+     ]
+    }
+   }
+  }
+ }
+}

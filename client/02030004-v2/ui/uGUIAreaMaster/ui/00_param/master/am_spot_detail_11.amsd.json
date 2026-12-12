@@ -1,0 +1,1267 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 468,
+       "spot_id_name": "Eastern Zandora",
+       "item_array": [
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7851,
+         "item_id_name": "White Shining Sand•7851",
+         "item_id_description": "砂系のクラフト用素材\r\n白く輝く非常にきめの細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9059,
+         "item_id_name": "Gold-Striped Hardwood•9059",
+         "item_id_description": "木材系のクラフト用素材\r\n錬成金属を取り込み成長した金模様の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7964,
+         "item_id_name": "White Wood•7964",
+         "item_id_description": "木材系のクラフト用素材\r\n白く非常に硬質で折れにくい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9065,
+         "item_id_name": "Zandoratalis•9065",
+         "item_id_description": "草花系のクラフト用素材\r\n大陸北部のザンドラ地方でのみ育つ\r\n特殊なハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8018,
+         "item_id_name": "Large Scallop Shell•8018",
+         "item_id_description": "雑多なクラフト用素材\r\n大きな波型の美しい二枚貝",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 180,
+         "enemy_group_id_name": "Damned Wolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 38,
+         "enemy_group_id_name": "Skeleton Warrior",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 43,
+         "enemy_group_id_name": "Giant Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 51,
+         "enemy_group_id_name": "Warrior Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 49,
+         "enemy_group_id_name": "Sludgeman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 48,
+         "enemy_group_id_name": "Frost Corpse Punisher",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 66,
+         "enemy_group_id_name": "Banded Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 142,
+         "enemy_group_id_name": "Banded Seeker",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 143,
+         "enemy_group_id_name": "Banded Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 145,
+         "enemy_group_id_name": "Banded Defender",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 146,
+         "enemy_group_id_name": "Banded Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 147,
+         "enemy_group_id_name": "Banded Warrior",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 168,
+         "enemy_group_id_name": "Damned Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 167,
+         "enemy_group_id_name": "Damned Sling Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 166,
+         "enemy_group_id_name": "Damned Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 100,
+         "enemy_group_id_name": "Witch",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 111,
+         "enemy_group_id_name": "Ox",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 109,
+         "enemy_group_id_name": "Boar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 484,
+       "spot_id_name": "Temple of Purification South Chamber",
+       "item_array": [
+        {
+         "item_id": 7910,
+         "item_id_name": "Pigeon Blood•7910",
+         "item_id_description": "宝石系のクラフト用素材\r\nルビーの中でも血のように鮮やかなもの",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 83,
+         "enemy_group_id_name": "Golem",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 500,
+       "spot_id_name": "Dead Lord's Labyrinth",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 9796,
+         "item_id_name": "Pearl Shell•9796",
+         "item_id_description": "雑多なクラフト用素材\r\n真珠のように輝く乳白色の希少な貝",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7859,
+         "item_id_name": "Gold Ore•7859",
+         "item_id_description": "鉱石系のクラフト用素材\r\n金（ゴールド）を含んだ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7914,
+         "item_id_name": "Star Sphene•7914",
+         "item_id_description": "宝石系のクラフト用素材\r\n見る角度によりさまざまな色を放つ\r\n星のような煌めきを宿す宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9159,
+         "item_id_name": "Alchemic Wood•9159",
+         "item_id_description": "木材系のクラフト用素材\r\n錬金術により人工的に作られた超硬度木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8033,
+         "item_id_name": "Aliment Extractant•8033",
+         "item_id_description": "雑多なクラフト用素材\r\n錬金術師が薬の調合に使用する媒体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 154,
+         "enemy_group_id_name": "Living Armor",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 33,
+         "enemy_group_id_name": "Alchemized Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 115,
+         "enemy_group_id_name": "Skull Lord",
+         "enemy_named_id": 379,
+         "enemy_named_id_name": "Accursed Guard",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 54,
+         "enemy_group_id_name": "Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 51,
+         "enemy_group_id_name": "Warrior Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 49,
+         "enemy_group_id_name": "Sludgeman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 48,
+         "enemy_group_id_name": "Frost Corpse Punisher",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 47,
+         "enemy_group_id_name": "Frost Corpse Torturer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 55,
+         "enemy_group_id_name": "Shadow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 80,
+         "enemy_group_id_name": "Geo Golem",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 58,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 94,
+         "enemy_group_id_name": "Crystal Eye",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 93,
+         "enemy_group_id_name": "Ruby Eye",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 92,
+         "enemy_group_id_name": "Lapis Eye",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 91,
+         "enemy_group_id_name": "Emerald Eye",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 90,
+         "enemy_group_id_name": "Alchemy Eye",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 100,
+         "enemy_group_id_name": "Witch",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 99,
+         "enemy_group_id_name": "Empress Ghost",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 58,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 526,
+       "spot_id_name": "East Zandora Ruins",
+       "item_array": [
+        {
+         "item_id": 7726,
+         "item_id_name": "Marbled Beast-Steak•7726",
+         "item_id_description": "肉系のクラフト用素材\r\nグルメ垂涎の高級食材。生食できない",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 142,
+         "enemy_group_id_name": "Banded Seeker",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 144,
+         "enemy_group_id_name": "Banded Healer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 70,
+         "enemy_group_id_name": "Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 76,
+         "enemy_group_id_name": "Armored Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 543,
+       "spot_id_name": "Shrine of Resentment",
+       "item_array": [
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7859,
+         "item_id_name": "Gold Ore•7859",
+         "item_id_description": "鉱石系のクラフト用素材\r\n金（ゴールド）を含んだ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7869,
+         "item_id_name": "Lava Rock•7869",
+         "item_id_description": "鉱石系のクラフト用素材\r\n溶熱でさまざまな金属が混ざった鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7999,
+         "item_id_name": "Pearl Mushroom•7999",
+         "item_id_description": "キノコ系のクラフト用素材\r\n真珠のような白い光沢を持つ小キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 38,
+         "enemy_group_id_name": "Skeleton Warrior",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 47,
+         "enemy_group_id_name": "Frost Corpse Torturer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 76,
+         "enemy_group_id_name": "Armored Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 92,
+         "enemy_group_id_name": "Lapis Eye",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 91,
+         "enemy_group_id_name": "Emerald Eye",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 100,
+         "enemy_group_id_name": "Witch",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 544,
+       "spot_id_name": "Empty Chapel",
+       "item_array": [
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9065,
+         "item_id_name": "Zandoratalis•9065",
+         "item_id_description": "草花系のクラフト用素材\r\n大陸北部のザンドラ地方でのみ育つ\r\n特殊なハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7978,
+         "item_id_name": "Red Sage•7978",
+         "item_id_description": "草花系のクラフト用素材\r\n鮮やかな赤い葉と薬効をもつハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7999,
+         "item_id_name": "Pearl Mushroom•7999",
+         "item_id_description": "キノコ系のクラフト用素材\r\n真珠のような白い光沢を持つ小キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7997,
+         "item_id_name": "Fiend's Perch•7997",
+         "item_id_description": "キノコ系のクラフト用素材\r\n深い森の奥地にのみ生育する大キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 170,
+         "enemy_group_id_name": "Silver Roar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 605,
+       "spot_id_name": "Lighthouse Underground Stores",
+       "item_array": [
+        {
+         "item_id": 7726,
+         "item_id_name": "Marbled Beast-Steak•7726",
+         "item_id_description": "肉系のクラフト用素材\r\nグルメ垂涎の高級食材。生食できない",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7848,
+         "item_id_name": "Blue Alluvial Gold•7848",
+         "item_id_description": "砂系のクラフト用素材\r\n青みがかった金属を含んだ細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 47,
+         "enemy_group_id_name": "Frost Corpse Torturer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 608,
+       "spot_id_name": "Lakebottom Connecting Passage",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7726,
+         "item_id_name": "Marbled Beast-Steak•7726",
+         "item_id_description": "肉系のクラフト用素材\r\nグルメ垂涎の高級食材。生食できない",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7999,
+         "item_id_name": "Pearl Mushroom•7999",
+         "item_id_description": "キノコ系のクラフト用素材\r\n真珠のような白い光沢を持つ小キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7996,
+         "item_id_name": "Stagnant Shroom•7996",
+         "item_id_description": "キノコ系のクラフト用素材\r\nじめっとした暗い場所に育つ毒キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 49,
+         "enemy_group_id_name": "Sludgeman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 20,
+         "enemy_group_id_name": "Ooze",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 19,
+         "enemy_group_id_name": "Glutton Ooze",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 383,
+         "enemy_named_id_name": "Cellar Cave ",
+         "level": 52,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 669,
+       "spot_id_name": "Keening Well",
+       "item_array": [
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 51,
+         "enemy_group_id_name": "Warrior Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 66,
+         "enemy_group_id_name": "Banded Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 701,
+       "spot_id_name": "Mysterious Mausoleum",
+       "item_array": [
+        {
+         "item_id": 11794,
+         "item_id_name": "Bristly Felt•11794",
+         "item_id_description": "布系のクラフト用素材\r\n様々な魔物の毛が絡み合ってできた厚い布",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11793,
+         "item_id_name": "Ancient Beast Pelt•11793",
+         "item_id_description": "皮革系のクラフト用素材\r\n何年も潜み大きく成長した獣の皮",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 839,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 839,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 35,
+         "enemy_group_id_name": "Death Knight",
+         "enemy_named_id": 840,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 1071,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 194,
+         "enemy_group_id_name": "Dark Skeleton",
+         "enemy_named_id": 839,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 199,
+         "enemy_group_id_name": "Dark Skeleton Brute",
+         "enemy_named_id": 839,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 210,
+         "enemy_group_id_name": "Dark Corpse Torturer",
+         "enemy_named_id": 839,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 299,
+         "enemy_group_id_name": "Acid Blob",
+         "enemy_named_id": 839,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 99,
+         "enemy_group_id_name": "Empress Ghost",
+         "enemy_named_id": 1071,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 252,
+         "enemy_group_id_name": "Ghost",
+         "enemy_named_id": 839,
+         "level": 65,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 527,
+       "spot_id_name": "Zandora Lighthouse",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 143,
+         "enemy_group_id_name": "Banded Hunter",
+         "enemy_named_id": 273,
+         "enemy_named_id_name": "Tamer Barbarian",
+         "level": 55,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 146,
+         "enemy_group_id_name": "Banded Mage",
+         "enemy_named_id": 273,
+         "enemy_named_id_name": "Tamer Barbarian",
+         "level": 55,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 147,
+         "enemy_group_id_name": "Banded Warrior",
+         "enemy_named_id": 273,
+         "enemy_named_id_name": "Tamer Barbarian",
+         "level": 55,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 85,
+         "enemy_group_id_name": "Cockatrice",
+         "enemy_named_id": 272,
+         "enemy_named_id_name": "Tamed ",
+         "level": 56,
+         "rank": 7
+        }
+       ]
+      },
+      {
+       "spot_id": 649,
+       "spot_id_name": "Odd Rock Valley",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 49,
+         "enemy_group_id_name": "Sludgeman",
+         "enemy_named_id": 269,
+         "enemy_named_id_name": "Foul Earth Figure",
+         "level": 46,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 270,
+         "enemy_named_id_name": "Foul Meat Lump",
+         "level": 46,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 650,
+       "spot_id_name": "East Zandora Ruins",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 80,
+         "enemy_group_id_name": "Geo Golem",
+         "enemy_named_id": 271,
+         "enemy_named_id_name": "Torrid Geo Golem",
+         "level": 47,
+         "rank": 4
+        }
+       ]
+      },
+      {
+       "spot_id": 651,
+       "spot_id_name": "Garden of Curses",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 276,
+         "enemy_named_id_name": "Shrine Guard",
+         "level": 57,
+         "rank": 8
+        },
+        {
+         "enemy_group_id": 115,
+         "enemy_group_id_name": "Skull Lord",
+         "enemy_named_id": 274,
+         "enemy_named_id_name": "虚ろの処刑人",
+         "level": 57,
+         "rank": 8
+        }
+       ]
+      },
+      {
+       "spot_id": 734,
+       "spot_id_name": "Weeping Corpse Ground",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 900,
+         "enemy_named_id_name": "Hollow Knight",
+         "level": 65,
+         "rank": 12
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

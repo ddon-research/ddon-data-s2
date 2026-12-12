@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2abccca91194c621d7d4010b99a9c0c6ace49bce283855b4d8232ab2e0d5bee7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2230331275,
+       "hash_b": 2661491473,
+       "name": "q21000053_00_372",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2230331275,
+       "hash_b": 2661491473,
+       "name": "q21000053_00_372",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2230331275,
+       "hash_b": 2661491473,
+       "name": "q21000053_00_372",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2230331275,
+       "hash_b": 2661491473,
+       "name": "q21000053_00_372",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2335390441,
+       "hash_b": 1663184336,
+       "name": "q21000053_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4173116977,
+       "hash_b": 2608766737,
+       "name": "q21000053_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1625894982,
+       "hash_b": 3434417838,
+       "name": "q21000053_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2821433688,
+       "hash_b": 2700957269,
+       "name": "q21000053_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Menace of the Ruins",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "軽い冒険の気持ちだったんだよ！\r\nもう誰も使ってない、いい場所があったからさ――\r\nそしたら道に迷って、恐ろしい魔物に出くわして――\r\nごめんなさい、もう二度とあんな所近寄らないよ――",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

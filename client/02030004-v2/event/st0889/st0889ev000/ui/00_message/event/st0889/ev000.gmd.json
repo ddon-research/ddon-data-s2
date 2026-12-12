@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "やはり来たか――",
+      "芯なる樹を侵せし毒素",
+      "それは闇の力そのものだ",
+      "今まさに、芯なる樹に放てし我が力を\r\n全てここへ呼び戻した",
+      "我の真の力を持って\r\n貴様を闇の果てに葬り去るとしよう"
+     ]
+    }
+   }
+  }
+ }
+}

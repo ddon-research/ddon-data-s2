@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ad8bcba5a411cf588a178f506a0827dcc15b24768de7661fdbd62c511a5df3f7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1681773073,
+       "hash_b": 3064251083,
+       "name": "q20050002_00_45",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1681773073,
+       "hash_b": 3064251083,
+       "name": "q20050002_00_45",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1681773073,
+       "hash_b": 3064251083,
+       "name": "q20050002_00_45",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1681773073,
+       "hash_b": 3064251083,
+       "name": "q20050002_00_45",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2153543510,
+       "hash_b": 2909756794,
+       "name": "q20050002_00_1003",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 245790375,
+       "hash_b": 1313232489,
+       "name": "q20050002_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2783599580,
+       "hash_b": 455154539,
+       "name": "q20050002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Crisis within a Cave",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>には今\r\n覚者の助けを欲する者がいるらしい",
+      "私はミスリウ周辺の\r\n魔物の出現状況を調査している者だ\r\n最近、地下水路や鍾乳洞に\r\n魔物の痕跡が多く見つかっている\r\nできれば覚者には、無用な立ち入りを\r\n控えてもらいたい",
+      "Defeat the enemies in \"Mysree Limestone Cave\"",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

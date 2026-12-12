@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "いよいよ生ける伝説、黄金竜との決戦だ",
+      "この戦いは奴が倒れるまで戦いは引き継がれる\r\n最後まであきらるな",
+      "挑める準備ができてるなら\r\nさっそくミッションエントリーしてみてくれ",
+      "また自分の成果がどの程度なのかは\r\n神殿内の各所にあるランキングボードを\r\n確認するといい",
+      "黄金の竜の討伐遠征が\r\n始まっています",
+      "詳しい情報はレスタニアニュースを確認の上\r\n《商店区》の海辺の見える竜の礎前にいる\r\nハンコックさんをお訪ねください"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9d67dc8864e977d9c973742206940e0b08b64a081b80b7a2c6de93b5bcdd7cdb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 942458669,
+       "hash_b": 3852916419,
+       "name": "q40000082_00_82",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 942458669,
+       "hash_b": 3852916419,
+       "name": "q40000082_00_82",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "For Kinoza's Peace!",
+      "キノザの安全のため、<LQEM>を討伐してくれないか！\r\n<LQVA>体も倒せば十分だろう、うん\r\n俺はその間、連中が入らないようにしっかりここを守ってるから安心していいぞ！\r\nよし、ここが安全になれば俺もまた神殿勤めに――"
+     ]
+    }
+   }
+  }
+ }
+}

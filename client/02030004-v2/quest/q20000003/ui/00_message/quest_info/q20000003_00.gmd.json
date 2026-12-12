@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bb6a2acf5e3d2d75967ebe6fdb91ea07d64bed26caae2cf5dd1d0d85ea129631"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 910601731,
+       "hash_b": 2674623890,
+       "name": "q20000003_00_29",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 910601731,
+       "hash_b": 2674623890,
+       "name": "q20000003_00_29",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 910601731,
+       "hash_b": 2674623890,
+       "name": "q20000003_00_29",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 910601731,
+       "hash_b": 2674623890,
+       "name": "q20000003_00_29",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 86630335,
+       "hash_b": 1603557036,
+       "name": "q20000003_00_811",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2569050557,
+       "hash_b": 2737052402,
+       "name": "q20000003_00_1069",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3590752493,
+       "hash_b": 2091477498,
+       "name": "q20000003_00_1070",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1314066074,
+       "hash_b": 727906373,
+       "name": "q20000003_00_1071",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1037861442,
+       "hash_b": 3544074884,
+       "name": "q20000003_00_1072",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2777220149,
+       "hash_b": 2230704955,
+       "name": "q20000003_00_1073",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3670252530,
+       "hash_b": 4176881991,
+       "name": "q20000003_00_1074",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1117134213,
+       "hash_b": 2940057848,
+       "name": "q20000003_00_1075",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1683427923,
+       "hash_b": 1096083048,
+       "name": "q20000003_00_896",
+       "link": 14
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2817693453,
+       "hash_b": 2053320282,
+       "name": "q20000003_00_1131",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1683427923,
+       "hash_b": 1096083048,
+       "name": "q20000003_00_896",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "An Assistant's Assistant",
+      "クラウスの依頼を聞き\r\n神殿各所に営業許可証を届ける",
+      "<NAME AREA>には今\r\n覚者の助けを欲する者がいるらしい",
+      "いつも何か上の空な印象のあるクラウス殿だが\r\nさきほどお見かけしたときは少々真剣な表情を\r\nしておられた\r\nご自身の研究のことで考え事でもされていたのか\r\nあるいは急ぎの用事でも思い出されたのか――\r\nふむ、お声をかけておくべきだったかな",
+      "Deliver the licenses to the merchants (8 left)",
+      "Deliver the licenses to the merchants (7 left)",
+      "Deliver the licenses to the merchants (6 left)",
+      "Deliver the licenses to the merchants (5 left)",
+      "Deliver the licenses to the merchants (4 left)",
+      "Deliver the licenses to the merchants (3 left)",
+      "Deliver the licenses to the merchants (2 left)",
+      "Deliver the licenses to the merchants (1 left)",
+      "Report to Klaus",
+      "Give the Permit to Talcotte of Gritten Fort",
+      "Report to Klaus"
+     ]
+    }
+   }
+  }
+ }
+}

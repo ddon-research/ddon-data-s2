@@ -1,0 +1,217 @@
+{
+ "class": "rAIPawnActNoSwitch",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "a_i_pawn_act_no_switch": {
+    "V5": {
+     "head": {
+      "magic": 706054705
+     },
+     "records": [
+      {
+       "em_act_no": 53,
+       "pw_act_no": 2736479065,
+       "type_flag": [0]
+      },
+      {
+       "em_act_no": 56,
+       "pw_act_no": 1950224573,
+       "type_flag": [0]
+      },
+      {
+       "em_act_no": 57,
+       "pw_act_no": 2385587678,
+       "type_flag": [0]
+      },
+      {
+       "em_act_no": 58,
+       "pw_act_no": 532185805,
+       "type_flag": [48],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION",
+         "PW_ACT_SW_TYPE_NO_WAIT"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4096,
+       "pw_act_no": 4019569422,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4097,
+       "pw_act_no": 3735493937,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4098,
+       "pw_act_no": 2581067431,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4099,
+       "pw_act_no": 3612094055,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4100,
+       "pw_act_no": 1763328266,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4104,
+       "pw_act_no": 778782285,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4108,
+       "pw_act_no": 932824953,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4109,
+       "pw_act_no": 1084159983,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4110,
+       "pw_act_no": 2851951322,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4111,
+       "pw_act_no": 2552346534,
+       "type_flag": [48],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION",
+         "PW_ACT_SW_TYPE_NO_WAIT"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4138,
+       "pw_act_no": 3079382914,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4139,
+       "pw_act_no": 3612094055,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4140,
+       "pw_act_no": 3065369931,
+       "type_flag": [48],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION",
+         "PW_ACT_SW_TYPE_NO_WAIT"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4144,
+       "pw_act_no": 3650594389,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4145,
+       "pw_act_no": 821298016,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4146,
+       "pw_act_no": 3740951116,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4151,
+       "pw_act_no": 780334648,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

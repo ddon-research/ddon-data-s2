@@ -1,0 +1,150 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 17,
+       "mess_id": 474,
+       "id": 18,
+       "stage_no": 403,
+       "stage_no_name": "Dreed Castle",
+       "stage_no_area_name": "Dowe Valley",
+       "point": [30.345253, 46.547306],
+       "world_pos": [3452.5186, 10076.357, -34526.93],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 12,
+       "mess_id": 565,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [31.840626, 44.452927],
+       "world_pos": [18406.25, 7494.995, -55470.72],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 10,
+       "mess_id": 492,
+       "id": 511001,
+       "stage_no": -1,
+       "point": [31.422865, 45.998966],
+       "world_pos": [14228.65, 10541.551, -40010.355],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 11,
+       "mess_id": 545,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [33.74638, 46.217392],
+       "world_pos": [37463.797, 17208.076, -37826.06],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 12,
+       "mess_id": -1,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [31.60896, 47.83638],
+       "world_pos": [16089.594, 9822.055, -21636.197],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 16,
+       "mess_id": 454,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [33.60929, 45.562504],
+       "world_pos": [36092.914, 17257.965, -44374.98],
+       "disp_wide_map": true,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 9,
+       "mess_id": -1,
+       "id": 511010,
+       "stage_no": -1,
+       "point": [33.16681, 45.20718],
+       "world_pos": [31668.088, 16526.121, -47928.176],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 9,
+       "mess_id": 590,
+       "id": 511010,
+       "stage_no": -1,
+       "point": [31.29519, 44.713463],
+       "world_pos": [12951.912, 11315.344, -52865.38],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 9,
+       "mess_id": 698,
+       "id": 511010,
+       "stage_no": -1,
+       "point": [31.873503, 46.426083],
+       "world_pos": [18735.023, 8971.345, -35739.176],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 18,
+       "mess_id": -1,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [31.858688, 46.478962],
+       "world_pos": [18586.875, 11087.002, -35210.36],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 7,
+       "mess_id": 628,
+       "id": 0,
+       "stage_no": -1,
+       "point": [32.1685, 44.9752],
+       "world_pos": [21685.0, 8076.0, -50248.0],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 7,
+       "mess_id": 813,
+       "id": 0,
+       "stage_no": -1,
+       "point": [32.046062, 45.81386],
+       "world_pos": [20460.61, 10510.0, -41861.38],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

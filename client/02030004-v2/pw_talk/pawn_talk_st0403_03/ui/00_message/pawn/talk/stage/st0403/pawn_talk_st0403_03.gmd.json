@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "さすがは噂のドリード城――！\r\n地下牢から広間から、行くべきところに\r\n事欠きませんね！",
+      "マスター、城には秘密の抜け道が\r\nあると相場が決まっています！\r\nここもかなりの数の抜け道があるのでは！？",
+      "宝物庫や城主の間は特別な鍵が\r\n掛っていそうです\r\n探し出して、ぜひ踏み入りたいもの！",
+      "周りを探せばアイテムや使えるものが\r\n落ちてるかもしれませんよ！",
+      "どこから何が来ようが\r\nねじ伏せるのみっ！",
+      "こういう場所は魔物が巣くうと\r\n相場が決まっています！\r\nご注意を"
+     ]
+    }
+   }
+  }
+ }
+}

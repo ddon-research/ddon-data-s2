@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9cfb3763b1cd05ad3a94c65f8c74983a384185e8740d03e6813d1ad45ccb68c9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3209622190,
+       "hash_b": 3017894144,
+       "name": "q21000070_00_389",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3209622190,
+       "hash_b": 3017894144,
+       "name": "q21000070_00_389",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3209622190,
+       "hash_b": 3017894144,
+       "name": "q21000070_00_389",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3209622190,
+       "hash_b": 3017894144,
+       "name": "q21000070_00_389",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2567179627,
+       "hash_b": 3966857627,
+       "name": "q21000070_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3935011251,
+       "hash_b": 338543450,
+       "name": "q21000070_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1927153604,
+       "hash_b": 1139167973,
+       "name": "q21000070_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3122437850,
+       "hash_b": 799935006,
+       "name": "q21000070_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "この世の地獄",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "この世に地獄があるって信じるかい――？\r\nそれが、あるんだよ、俺はこの身で体感してきた\r\n任務だろうが、いくら金を積まれようが\r\nもう二度とあんなところに行くのは御免だね\r\n正直死んだ方がマシさ――うう――",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

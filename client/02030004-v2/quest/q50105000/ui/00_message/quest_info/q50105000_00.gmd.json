@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5284c7911ed57990362d8b46002e861b78d1459a9263c1e7355b30754088151f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4132438477,
+       "hash_b": 3264396665,
+       "name": "q50105000_00_51",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4132438477,
+       "hash_b": 3264396665,
+       "name": "q50105000_00_51",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4130769421,
+       "hash_b": 1964560137,
+       "name": "q50105000_00_2126",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1851985018,
+       "hash_b": 584277686,
+       "name": "q50105000_00_2127",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 144946563,
+       "hash_b": 2367630321,
+       "name": "q50105000_00_2128",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2432054260,
+       "hash_b": 3671374414,
+       "name": "q50105000_00_2129",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3754959524,
+       "hash_b": 89770310,
+       "name": "q50105000_00_2130",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1199940819,
+       "hash_b": 1385322745,
+       "name": "q50105000_00_2131",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 873080843,
+       "hash_b": 2865687096,
+       "name": "q50105000_00_2132",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "レスタニア追懐戦記",
+      "竜の翼たる歴戦の覚者たちよ\r\nレスタニアを襲った数々の脅威に\r\n今再び立ち向かえ",
+      "グリッテン砦へ向かう",
+      "砦前を守る脅威を排除する",
+      "グリッテン砦内の魔物を排除する",
+      "錬金術師の配下を排除する",
+      "オークの大将と軍勢を排除する",
+      "ディアマンテスを倒す",
+      "レオに打ち勝つ"
+     ]
+    }
+   }
+  }
+ }
+}

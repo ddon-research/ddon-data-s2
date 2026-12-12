@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "36c0a2003b3e40499d244bf0d722aecd16bc0bda1bf0a86b339ef877034cdd88"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1054355131,
+       "hash_b": 1277667648,
+       "name": "q20015002_00_75",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1054355131,
+       "hash_b": 1277667648,
+       "name": "q20015002_00_75",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1054355131,
+       "hash_b": 1277667648,
+       "name": "q20015002_00_75",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1054355131,
+       "hash_b": 1277667648,
+       "name": "q20015002_00_75",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3834886522,
+       "hash_b": 523244277,
+       "name": "q20015002_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Phantoms in the Moonlight",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\n夜の浜辺を歩いていたら、ぼおっと光って\r\n形のあやふやな、幽霊みたいなのが見えたんです\r\nもう怖くって怖くって！\r\nそれ以来、夜の一人歩きはできなくなりましたよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

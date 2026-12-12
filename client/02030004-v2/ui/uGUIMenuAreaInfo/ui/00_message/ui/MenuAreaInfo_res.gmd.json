@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6075c990ed9ff26796c19c0d09956010de63665212955f57f55f5c6e0c1744dd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1394542201,
+       "hash_b": 246849575,
+       "name": "mai_msg_title_e",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2476108093,
+       "hash_b": 2684656923,
+       "name": "mai_msg_nodeta",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1296727250,
+       "hash_b": 1332414003,
+       "name": "mai_msg_title_j",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2788181275,
+       "hash_b": 4190511938,
+       "name": "mai_msg_category_area",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1377649189,
+       "hash_b": 898115644,
+       "name": "mai_msg_category_rank",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2237243192,
+       "hash_b": 2315321325,
+       "name": "mai_msg_next",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 191662436,
+       "hash_b": 127025529,
+       "name": "mai_msg_weekly",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3480349665,
+       "hash_b": 2660164485,
+       "name": "mai_msg_rank",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1721364714,
+       "hash_b": 1370570603,
+       "name": "mai_msg_clan_point_total",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 23965711,
+       "hash_b": 1927081517,
+       "name": "mai_msg_clan_point_max",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area List",
+      "There is no data",
+      "Area List",
+      "Area",
+      "Rank",
+      "Next rank up",
+      "AP gained this week",
+      "Rank",
+      "Clan gained AP",
+      "Clan maximum AP"
+     ]
+    }
+   }
+  }
+ }
+}

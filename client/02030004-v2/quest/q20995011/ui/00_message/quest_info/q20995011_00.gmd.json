@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cd6454336875ce74339a7e4bb13701f0fe4b5f91fb8f657728c6fcc5e35962a7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 443564788,
+       "hash_b": 3164156161,
+       "name": "q20995011_00_282",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 443564788,
+       "hash_b": 3164156161,
+       "name": "q20995011_00_282",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 443564788,
+       "hash_b": 3164156161,
+       "name": "q20995011_00_282",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 443564788,
+       "hash_b": 3164156161,
+       "name": "q20995011_00_282",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 128445114,
+       "hash_b": 719125583,
+       "name": "q20995011_00_1147",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1348585236,
+       "hash_b": 3488067991,
+       "name": "q20995011_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4214090351,
+       "hash_b": 2592144533,
+       "name": "q20995011_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Shadow That Roams the Dead City",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>から緊急報告\r\n至急、魔物らしき脅威を排除されたし、とのこと",
+      "最近、王宮層でのっしのっし歩く大きな影を\r\n見たっていう噂が立ってましてね――\r\nそれが実はかなり危ない状況らしくて、\r\n対処できるような腕の立つ人を\r\n探しているらしいんですよ――",
+      "＜メルゴダ王宮層＞へ向かい敵を探す",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "75dd97924f73b413a90dfba935559994f975b7c0b9d26aa3230d7906a6d624c7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3787517916,
+       "hash_b": 2972846186,
+       "name": "q40000182_00_182",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3787517916,
+       "hash_b": 2972846186,
+       "name": "q40000182_00_182",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "No One-on-Ones",
+      "まぁったく、もうちょっと魔物が少なけりゃ昼間から酒場行っても文句言われねェのに。面倒くせェ\r\nどうせこんな辺境、団長だって見てねェのによォ\r\nおい、誰か俺の代わりに<LQEM>を<LQVA>匹掃除しといてくれ"
+     ]
+    }
+   }
+  }
+ }
+}

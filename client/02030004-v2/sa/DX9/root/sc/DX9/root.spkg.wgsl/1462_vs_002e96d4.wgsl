@@ -1,0 +1,132 @@
+struct Output {
+    @builtin(position) out_6_0_: vec4<f32>,
+    @location(0) out_6_1_: vec4<f32>,
+    @location(2) out_6_2_: vec4<f32>,
+    @location(3) out_6_3_: vec4<f32>,
+}
+
+var<private> v0_: vec4<f32>;
+var<private> v1_: vec4<f32>;
+var<private> v2_: vec4<f32>;
+var<private> v3_: vec4<f32>;
+var<private> v4_: vec4<f32>;
+var<private> v5_: vec4<f32>;
+var<private> o2_: vec4<f32>;
+@group(0) @binding(0) 
+var<uniform> c: array<vec4<f32>, 256>;
+var<private> r0_: vec4<f32>;
+var<private> r1_: vec4<f32>;
+var<private> r2_: vec4<f32>;
+var<private> r3_: vec4<f32>;
+var<private> o0_: vec4<f32>;
+var<private> o1_: vec4<f32>;
+var<private> o3_: vec4<f32>;
+
+@vertex 
+fn main(@location(0) in_v0_: vec4<f32>, @location(1) in_v1_: vec4<f32>, @location(2) in_v2_: vec4<f32>, @location(3) in_v3_: vec4<f32>, @location(4) in_v4_: vec4<f32>, @location(5) in_v5_: vec4<f32>) -> Output {
+    v0_ = in_v0_;
+    v1_ = in_v1_;
+    v2_ = in_v2_;
+    v3_ = in_v3_;
+    v4_ = in_v4_;
+    v5_ = in_v5_;
+    let _e19 = v5_;
+    o2_ = (vec4<f32>(0f, 1f, 0f, 0f).xxxy * _e19);
+    let _e24 = c[6];
+    let _e27 = v3_;
+    r0_ = (_e24.yyyy * _e27);
+    let _e32 = c[6];
+    let _e35 = v2_;
+    let _e37 = r0_;
+    r0_ = ((_e32.xxxx * _e35) + _e37);
+    let _e43 = c[6];
+    let _e46 = v4_;
+    let _e48 = r0_;
+    r0_ = ((_e43.zzzz * _e46) + _e48);
+    let _e56 = vec4<f32>(0f, 1f, 0f, 0f);
+    r1_.x = _e56.x;
+    r1_.y = _e56.y;
+    let _e64 = c[6];
+    let _e67 = r1_;
+    let _e70 = r0_;
+    r0_ = ((_e64.wwww * _e67.xxxy) + _e70);
+    let _e75 = v0_;
+    r2_ = ((_e75.xyzx * vec4<f32>(0f, 1f, 0f, 0f).yyyx) + vec4<f32>(0f, 1f, 0f, 0f).xxxy);
+    let _e93 = r0_;
+    let _e95 = r2_;
+    r0_.x = vec4(dot(_e93, _e95)).x;
+    let _e102 = r0_;
+    let _e106 = c[2];
+    r0_ = (_e102.xxxx * _e106);
+    let _e111 = c[5];
+    let _e114 = v3_;
+    r3_ = (_e111.yyyy * _e114);
+    let _e119 = c[5];
+    let _e122 = v2_;
+    let _e124 = r3_;
+    r3_ = ((_e119.xxxx * _e122) + _e124);
+    let _e130 = c[5];
+    let _e133 = v4_;
+    let _e135 = r3_;
+    r3_ = ((_e130.zzzz * _e133) + _e135);
+    let _e141 = c[5];
+    let _e144 = r1_;
+    let _e147 = r3_;
+    r3_ = ((_e141.wwww * _e144.xxxy) + _e147);
+    let _e152 = r3_;
+    let _e154 = r2_;
+    r1_.z = vec4(dot(_e152, _e154)).z;
+    let _e161 = r1_;
+    let _e165 = c[1];
+    let _e167 = r0_;
+    r0_ = ((_e161.zzzz * _e165) + _e167);
+    let _e173 = c[7];
+    let _e176 = v3_;
+    r3_ = (_e173.yyyy * _e176);
+    let _e181 = c[7];
+    let _e184 = v2_;
+    let _e186 = r3_;
+    r3_ = ((_e181.xxxx * _e184) + _e186);
+    let _e192 = c[7];
+    let _e195 = v4_;
+    let _e197 = r3_;
+    r3_ = ((_e192.zzzz * _e195) + _e197);
+    let _e203 = c[7];
+    let _e206 = r1_;
+    let _e209 = r3_;
+    r1_ = ((_e203.wwww * _e206.xxxy) + _e209);
+    let _e214 = r1_;
+    let _e216 = r2_;
+    r1_.x = vec4(dot(_e214, _e216)).x;
+    let _e223 = r1_;
+    let _e227 = c[3];
+    let _e229 = r0_;
+    r0_ = ((_e223.xxxx * _e227) + _e229);
+    let _e234 = r0_;
+    let _e237 = c[4];
+    r0_ = (_e234 + _e237);
+    let _e242 = c[9];
+    let _e245 = r0_;
+    let _e249 = r0_;
+    o0_.x = ((_e242.xxxx * -(_e245.wwww)) + _e249.xxxx).x;
+    let _e258 = c[9];
+    let _e261 = r0_;
+    let _e264 = r0_;
+    o0_.y = ((_e258.yyyy * _e261.wwww) + _e264.yyyy).y;
+    let _e272 = r0_;
+    let _e276 = c[8];
+    o0_.z = (_e272.zzzz + _e276.zzzz).z;
+    let _e283 = r0_;
+    o0_.w = _e283.wwww.w;
+    let _e289 = r0_;
+    let _e290 = _e289.zwzw;
+    o1_.x = _e290.x;
+    o1_.y = _e290.y;
+    let _e297 = v1_;
+    o3_ = _e297.xyxy;
+    let _e301 = o0_;
+    let _e303 = o1_;
+    let _e305 = o2_;
+    let _e307 = o3_;
+    return Output(_e301, _e303, _e305, _e307);
+}

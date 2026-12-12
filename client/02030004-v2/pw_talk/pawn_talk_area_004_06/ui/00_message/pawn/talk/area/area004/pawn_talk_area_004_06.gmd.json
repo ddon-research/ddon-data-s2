@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さま！　ぼく後で温泉に行きたいな！\r\nキノザ鉱泉ってポーンの間でも評判いいんです",
+      "毒や油まみれに\r\nならないようにしなくっちゃ\r\nボルドはそういうのが、あちこちから\r\n湧いてるそうですから",
+      "ボルドは魔物のせいで\r\n入れなくなった坑道が多いそうです\r\nぼく達で退治して、ぼく達で採掘しましょうよ！",
+      "グリフィンに掴まって空を飛んでみたいなぁ！\r\n山頂からなら、もっとすごい景色ですよきっと！",
+      "この辺りの魔物って\r\n泥っぽいのとかゴツゴツしたのとか\r\nそういうのが多いですね\r\n地形のせいかなぁ"
+     ]
+    }
+   }
+  }
+ }
+}

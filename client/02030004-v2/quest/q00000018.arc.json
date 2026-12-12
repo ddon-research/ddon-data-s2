@@ -1,0 +1,70 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q00000018",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\quest\\di\\jp\\q00000018\\q00000018_n0004",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q00000018_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "5e609112fb5dc91ec249551d0b6aeb4a03097dd9b7005035b209fe7c1c5917db",
+    "zlib": "eJxz93VhYGJmZEAGnFA8D4iNgFLsQDoktaIkPDUJLB/mIpU6ccKFEBCbEYphYgJQM5iA+N5FRoOzdgfEFKBizEC8MjxkRdF6bkcjqBgLEOedkLvOF8th6wIVYwViST9v/41nDmeFQcXYgPjgoSM2BXXzJ2VAxUDu2uYyccn59yFHq6BiHEB8KkT3W1HWvqk9DNQBLFjEOCg0k4mBdoCNBLX/gYBhhAJWhsEF2IlQw8wwCkgFhQZgYGgRb2AQb2hBgG9gZIQhYowhYoIhYoohYoYhYo4mYmZgxBCSkargWJSto+Cfl5yq4JtflMrwuHnC4+Y9j5s7HjevfNy8+XFz59Odm5/2zX/cuPp5/77HTT2PG+c/X7PmyS4gY93jpkUgxU3rHzdNerFq/7P5ux83znzc1M0QXJCamK1QnlmSoeCVX5xakMHgmleSWqQAsjA4NTk/LwVkr0JiiUIJUMQptSQnESgUkJOYmVfM4JWfmafgk5qvABKDaNdRKM/IV8hILEtVSM/PS1VIzEhNTGFwSS0uKcqvBJuRm1qSmKOQnpmYV8LgWpycX1QC1apQkq9QnJiWWlLJEJRaUlqUBxJwLE3JTAX52TkjMTcJ6DCQVcUYjnbJLE4uLS4GW5BZXFyaygAA3D3R9AA="
+   }
+  },
+  {
+   "path": "ui\\00_message\\quest\\q00000018",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q00000018",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q00000018",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "quest\\00000018\\st0201_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\00000018\\st0571_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\00000018\\st0571_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q00000018_00",
+   "type_id": 323398500,
+   "quality": 2
+  },
+  {
+   "path": "quest\\00000018\\q00000018_st0201",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\00000018\\q00000018_st0571",
+   "type_id": 1921309429,
+   "quality": 2
+  }
+ ]
+}

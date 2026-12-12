@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さま、あの\r\nここはオークの占領地帯です\r\nどこから狙われても、おかしくは――！",
+      "バートランド平原って、高地と低地に\r\n分かれているそうです\r\n連絡路があるようですが――",
+      "グリッテン砦から\r\nあまり離れすぎないほうが――",
+      "川沿いにある禊の神殿、すごい迫力です――！",
+      "なんだか荒涼とした感じですね、ここ――"
+     ]
+    }
+   }
+  }
+ }
+}

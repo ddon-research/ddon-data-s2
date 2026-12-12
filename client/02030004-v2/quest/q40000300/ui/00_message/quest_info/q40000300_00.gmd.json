@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7567352bb9d6af3ffb17fe914298bbdc67c798a1126393e286f4c1e5b7d07c78"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1849198883,
+       "hash_b": 3649263629,
+       "name": "q40000300_00_300",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1849198883,
+       "hash_b": 3649263629,
+       "name": "q40000300_00_300",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Zandora Resupply",
+      "禁域の祠守りとして、覚者様への依頼でございます\r\n禁域にて入手可能な<LQIM>を、<LQVA>個納品いただけませぬでしょうか\r\n祠の管理・維持に何かと要り用となりますゆえ――"
+     ]
+    }
+   }
+  }
+ }
+}

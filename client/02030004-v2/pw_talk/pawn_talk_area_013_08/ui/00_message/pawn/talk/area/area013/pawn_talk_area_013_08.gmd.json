@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "マスターと共に青い海を臨む孤島へ――\r\nもう、侵食魔さえ居なければ素敵な旅だったのに！",
+      "この島では何が起こるかわからないから、\r\nいつも以上に注意してほしいの――お願いよ",
+      "マスター、足元にはお気をつけて\r\n崖が多くて危ないわ",
+      "ううん、海が近いと潮風でお肌が荒れちゃうのよね",
+      "持ち帰れるものは持ち帰りましょう\r\n意外と有用な新素材になるかもしれないわ"
+     ]
+    }
+   }
+  }
+ }
+}

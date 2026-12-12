@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fc37b605a3bc92d8bd25fa7d614ef57ceecf0c4370369936bbdc3b3c344b6649"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2729834812,
+       "hash_b": 3823577149,
+       "name": "CF_LOBBY",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3250951188,
+       "hash_b": 2885664971,
+       "name": "CF_LOBBYALL",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2752387952,
+       "hash_b": 3017164192,
+       "name": "CF_PARTY",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2973933065,
+       "hash_b": 842011861,
+       "name": "CF_TELL",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1895187373,
+       "hash_b": 3950164175,
+       "name": "CF_SYSTEM",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3763326825,
+       "hash_b": 1825203420,
+       "name": "CF_CLAN",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3567966834,
+       "hash_b": 76771312,
+       "name": "CF_GROUP",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1071629270,
+       "hash_b": 1032161197,
+       "name": "CF_INFOMATION",
+       "link": 9
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3066309560,
+       "hash_b": 2261601633,
+       "name": "CF_ALERT",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 677023719,
+       "hash_b": 2761886690,
+       "name": "CF_QUEST",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2878538525,
+       "hash_b": 1144774074,
+       "name": "CF_PAWN",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 105661615,
+       "hash_b": 2874563750,
+       "name": "CF_ENTRYBOARD",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Say",
+      "Shout",
+      "Party",
+      "Tell",
+      "System",
+      "Clan",
+      "Group",
+      "Information",
+      "Alert",
+      "Event",
+      "Pawn",
+      "Entry Board"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "class": "rSoundDirectionalSet",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "sound_directional_set": {
+    "V2": {
+     "lists": [
+      {
+       "id": 0,
+       "padding": 0,
+       "curve": 0
+      },
+      {
+       "id": 1,
+       "padding": 0,
+       "curve": 1
+      },
+      {
+       "id": 2,
+       "padding": 0,
+       "curve": 2
+      },
+      {
+       "id": 3,
+       "padding": 0,
+       "curve": 3
+      },
+      {
+       "id": 4,
+       "padding": 0,
+       "curve": 4
+      },
+      {
+       "id": 5,
+       "padding": 0,
+       "curve": 5
+      },
+      {
+       "id": 6,
+       "padding": 0,
+       "curve": 6
+      },
+      {
+       "id": 7,
+       "padding": 0,
+       "curve": 7
+      }
+     ],
+     "curves": [
+      {
+       "element_num": 1,
+       "zero_radian_value": 1.0,
+       "pi_radian_value": 0.7943282,
+       "padding": 0,
+       "element_data": 0
+      },
+      {
+       "element_num": 1,
+       "zero_radian_value": 1.0,
+       "pi_radian_value": 0.5011872,
+       "padding": 0,
+       "element_data": 8
+      },
+      {
+       "element_num": 1,
+       "zero_radian_value": 1.0,
+       "pi_radian_value": 0.63095737,
+       "padding": 0,
+       "element_data": 16
+      },
+      {
+       "element_num": 1,
+       "zero_radian_value": 1.0,
+       "pi_radian_value": 0.70794576,
+       "padding": 0,
+       "element_data": 24
+      },
+      {
+       "element_num": 1,
+       "zero_radian_value": 1.0,
+       "pi_radian_value": 0.7943282,
+       "padding": 0,
+       "element_data": 32
+      },
+      {
+       "element_num": 2,
+       "zero_radian_value": 1.0,
+       "pi_radian_value": 0.25118864,
+       "padding": 0,
+       "element_data": 40
+      },
+      {
+       "element_num": 1,
+       "zero_radian_value": 1.0,
+       "pi_radian_value": 0.70794576,
+       "padding": 0,
+       "element_data": 56
+      },
+      {
+       "element_num": 1,
+       "zero_radian_value": 1.0,
+       "pi_radian_value": 0.70794576,
+       "padding": 0,
+       "element_data": 64
+      }
+     ],
+     "elements": [
+      {
+       "angle": 0.166667,
+       "value": 1.0
+      },
+      {
+       "angle": 0.166667,
+       "value": 1.0
+      },
+      {
+       "angle": 0.452381,
+       "value": 0.8042555
+      },
+      {
+       "angle": 0.166667,
+       "value": 1.0
+      },
+      {
+       "angle": 0.385715,
+       "value": 1.0
+      },
+      {
+       "angle": 0.271429,
+       "value": 1.0
+      },
+      {
+       "angle": 0.5,
+       "value": 0.5011872
+      },
+      {
+       "angle": 0.166667,
+       "value": 1.0
+      },
+      {
+       "angle": 0.166667,
+       "value": 1.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

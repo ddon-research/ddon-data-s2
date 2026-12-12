@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9ab2d238fadeaa9025a420077652a1b37216bf22026f4412e1d149774681c892"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2533181572,
+       "hash_b": 3822899482,
+       "name": "q50205000_00_58",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2533181572,
+       "hash_b": 3822899482,
+       "name": "q50205000_00_58",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1637836465,
+       "hash_b": 3015000218,
+       "name": "q50205000_00_2613",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 517339510,
+       "hash_b": 3484857062,
+       "name": "q50205000_00_2614",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2256568065,
+       "hash_b": 2558337881,
+       "name": "q50205000_00_2615",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4111463385,
+       "hash_b": 1612812696,
+       "name": "q50205000_00_2616",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Foreigner's Remains",
+      "集いし勇敢なる冒険者たちよ\r\n手がかりの導く遺跡に眠る\r\n黄金の秘宝を探し出せ",
+      "Defeat the enemy encountered",
+      "次なる敵を探し出す",
+      "パーティー集合マーカーに集まる",
+      "最奥に潜む魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d7d880555d6a8f63acf4038cc97a4e1120457620911fb3e2a6712a2116ad3b51"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4126533714,
+       "hash_b": 679515821,
+       "name": "TUTORIAL_STEP_105",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1839230501,
+       "hash_b": 2135623442,
+       "name": "TUTORIAL_STEP_104",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1277456334,
+       "hash_b": 955651323,
+       "name": "TUTORIAL_STEP_400",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《バザー》</COL>は、プレイヤー同士でアイテムの\r\n取引を行う場です\r\n\r\n他の覚者が出品したアイテムを購入したり\r\n不要なアイテムを出品することができます",
+      "バザーの出品情報はこまめに\r\nチェックするのがおすすめです\r\n\r\n思わぬ掘り出しものやレアアイテムが\r\n入手できるかも知れません\r\n\r\nなおバザーで扱えるアイテム個数、種類、\r\n値段には制限があります",
+      "さらに特定の<OPCS>の発動中は\r\n<COL ffdc78>バザーの出品可能枠が大幅に増加し、\r\nよりバザーの利用が便利になります</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

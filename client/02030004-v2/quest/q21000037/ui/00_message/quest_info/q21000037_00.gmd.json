@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ec8064f3c8d44ad43cf3225f313e43b078f34c14ce0a23d53aa6629910e06926"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2458837297,
+       "hash_b": 533335271,
+       "name": "q21000037_00_349",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2458837297,
+       "hash_b": 533335271,
+       "name": "q21000037_00_349",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2458837297,
+       "hash_b": 533335271,
+       "name": "q21000037_00_349",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2458837297,
+       "hash_b": 533335271,
+       "name": "q21000037_00_349",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1292685499,
+       "hash_b": 2664663907,
+       "name": "q21000037_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1048796259,
+       "hash_b": 1720662434,
+       "name": "q21000037_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2799098388,
+       "hash_b": 826583069,
+       "name": "q21000037_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1846821642,
+       "hash_b": 1561129190,
+       "name": "q21000037_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Within This Beautiful Scenery",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "この島はとても自然が美しいというのに\r\n危険な魔物がその辺を我が物顔で\r\n闊歩しているじゃないですか――\r\nおかしな島ですよ、本当に\r\n狐の嫁入りっていうんですか？\r\nそんなのを見てる気分です――",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

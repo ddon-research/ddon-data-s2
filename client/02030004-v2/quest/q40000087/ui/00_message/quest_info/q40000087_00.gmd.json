@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fdd8371e40856703fce3f4c60fb386ece2ec35463ba9f6adc03e914501ab7962"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 732837587,
+       "hash_b": 771697928,
+       "name": "q40000087_00_87",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 732837587,
+       "hash_b": 771697928,
+       "name": "q40000087_00_87",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "どっから湧いてきたんだい",
+      "ねぇねぇ誰か！　ちょっと手を貸しておくれよ\r\nどっからか<LQEM>が湧いてきて、家の裏手に入ろうとしてきたんだよ！\r\nまったく、危ないったらないよ\r\n近くにいるのを<LQVA>体くらいやっつけておくれ！"
+     ]
+    }
+   }
+  }
+ }
+}

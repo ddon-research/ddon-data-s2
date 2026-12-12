@@ -1,0 +1,76 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q20070003",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20070003_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33376,
+   "stream": {
+    "sha256": "c20e52efbccc655b6e0e101beca1470e4aca0ab8216d0208dac197fbd25398ec",
+    "zlib": "eJztUc9PE1EQfvwoGGIP+he8kJjobQEFTIwJBuSEJkAw8UIqblMiUtgukehB5m0hxRYFBQUrBBVBqaE0qNVWQf8Tk+m2WxO9aII3nbduE5V4QOOB6CSTfe+bme/75m1zSyMrLili38cuJ8OUyWLGyunbrg7qp9Qzdj3+fm/j5sruoDwXOVnA9tC52MkCVknnEicLWI2jVUr59M3bSs9mPTY6mItyn+vZx/yH1XyHg5VRthp4ruPypXWfg0lfr08fKv/0+d2xi2znh+svcn+hYDsoStn/+FWUsX8ryrfR21+tKHWKotR0KkpnVW3dnwNK9RbkcO0W5KeeeuUga/fzNl319HCv5j/PT2pdAYbGPTRiaIygsYawkr87jRBEcd2COYQxc/gBioi7InsnimIoN/rIvAFUzEdHUNAhzI6caGhp4g2tTQ1HEcIoRonDnBEISwhxd4U1PIUQsxZvI4SogiBoyBoaJg4cgmxCfKPJpFLEjRCxtcMIswgjCPMs92Q+OzuOYg2NxyjiKDbQeCmJfnBNBlEsy4qI56LPs6PEECN+c2Epk57KpMJyn4eh3GQa4RbCoqMizdI1SNPkC1Zyk0kakkVYQCEKE3GisQxpx1ayxKy5Ycg1xxL5mRTCsvnqhRmdQ3GFejPpm7QMyWcjcXuTawhRezFhX4km5K4wVydQPkICDbBbpmzV+7Y3eqVI7ip5i5kiSarS3joCkDcrFDIn1gpc1LhMS2TS0/JPjYcKBBtOVQibNSidizHSZm2qR+vyca9f44GBvr6ebjXAL3Trvu5e3uzRzvb6B/lxv6ZraiDA99fwHtWrH9jeUPXvDFU5Q61qH2Fc93Pdp3JN7R9QA7qqsa80s9HkAAAAAAA="
+   }
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20070003",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 34032
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20070003",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34096
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20070003",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 34184
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20070003_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34392
+  },
+  {
+   "path": "quest\\20070003\\st0402_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34432
+  },
+  {
+   "path": "quest\\20070003\\st0372_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34456
+  },
+  {
+   "path": "quest\\20070003\\q20070003_st0402",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 34496
+  },
+  {
+   "path": "quest\\20070003\\q20070003_st0372",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 35584
+  },
+  {
+   "path": "quest\\20070003\\st0402_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 36256
+  }
+ ]
+}

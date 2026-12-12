@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "baf9036bac18ce7685073c77784eafa2625748705179a415f892a0ea20b8bc0b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2143773665,
+       "hash_b": 1572097862,
+       "name": "q40000002_00_2",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2143773665,
+       "hash_b": 1572097862,
+       "name": "q40000002_00_2",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dangerous Beasts",
+      "近隣から<LQEM>による家畜や作物の被害がたびたび寄せられている。緊急性はそれほど高くないが放置できぬため、手の空いた者は対応にあたれ\r\n覚者、ならびに白騎団は少なくとも<LQVA>匹は駆除すること"
+     ]
+    }
+   }
+  }
+ }
+}

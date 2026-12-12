@@ -1,0 +1,38 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 16,
+       "mess_id": 879,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [26.888098, 14.21923],
+       "world_pos": [18880.955, 1432.574, -57807.7],
+       "disp_wide_map": true,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 884,
+       "id": 0,
+       "stage_no": -1,
+       "point": [25.5773, 11.9338],
+       "world_pos": [5773.0, 1156.0, -80662.0],
+       "disp_wide_map": true,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

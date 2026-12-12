@@ -1,0 +1,577 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5681ef6893c978534bdd0a151931b58aeed2065f05baf00325b2fec9712c0c42"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2794527553,
+       "hash_b": 2057525842,
+       "name": "areamaster_msg_rank",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3168408768,
+       "hash_b": 1203701133,
+       "name": "areamaster_msg_questhint_e",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1009949021,
+       "hash_b": 604639516,
+       "name": "areamaster_msg_questhint_j",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1917755964,
+       "hash_b": 3465656553,
+       "name": "areamaster_msg_abstraction",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1798652370,
+       "hash_b": 3006342308,
+       "name": "areamaster_msg_reward",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1521213479,
+       "hash_b": 4226255935,
+       "name": "areamaster_msg_bought",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 963940606,
+       "hash_b": 3774638704,
+       "name": "areamaster_msg_recommend",
+       "link": 42
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4030881223,
+       "hash_b": 3956001245,
+       "name": "areamaster_msg_masking",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2930547263,
+       "hash_b": 3171693426,
+       "name": "areamaster_msg_mainreward",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2542724705,
+       "hash_b": 3420367307,
+       "name": "areamaster_msg_clearbonus",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 338590357,
+       "hash_b": 2109922690,
+       "name": "areamaster_msg_price",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2743215263,
+       "hash_b": 3024680594,
+       "name": "areamaster_msg_button_buy",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3283203562,
+       "hash_b": 397311236,
+       "name": "areamaster_msg_dialog_buy",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2533087210,
+       "hash_b": 3986159756,
+       "name": "areamaster_msg_title_e",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4117873696,
+       "hash_b": 2730103612,
+       "name": "areamaster_msg_spot_info",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 46860389,
+       "hash_b": 2926442408,
+       "name": "areamaster_msg_populator",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1883509235,
+       "hash_b": 3419322964,
+       "name": "areamaster_msg_title_j",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3228215105,
+       "hash_b": 3043237978,
+       "name": "areamaster_msg_areacontribution_e",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1345946275,
+       "hash_b": 2151252980,
+       "name": "areamaster_msg_areacontribution_j",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1047745973,
+       "hash_b": 2778271382,
+       "name": "areamaster_msg_rankbonus",
+       "link": 21
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3284383573,
+       "hash_b": 3144817286,
+       "name": "areamaster_msg_contribution",
+       "link": 8
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1450301519,
+       "hash_b": 3592043925,
+       "name": "areamaster_msg_next",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1336300492,
+       "hash_b": 1621777630,
+       "name": "areamaster_msg_ap_thisweek",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 9319602,
+       "hash_b": 996256385,
+       "name": "areamaster_msg_weekly",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 380292617,
+       "hash_b": 2537939528,
+       "name": "areamaster_msg_last_week",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1444595428,
+       "hash_b": 1962494923,
+       "name": "areamaster_msg_this_week",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 956138862,
+       "hash_b": 2530081220,
+       "name": "areamaster_msg_bonus_point",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1808841810,
+       "hash_b": 3521894843,
+       "name": "areamaster_msg_limited_bonus",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3312520034,
+       "hash_b": 2040364614,
+       "name": "areamaster_msg_target",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 183653153,
+       "hash_b": 1468491253,
+       "name": "areamaster_msg_point",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1195415077,
+       "hash_b": 894409344,
+       "name": "areamaster_msg_clear",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2897053271,
+       "hash_b": 3262641568,
+       "name": "areamaster_msg_total",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3693871547,
+       "hash_b": 4255198038,
+       "name": "areamaster_msg_bonus",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3282763730,
+       "hash_b": 4153980988,
+       "name": "areamaster_msg_map_title",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1000160921,
+       "hash_b": 836692073,
+       "name": "areamaster_msg_equal",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 4284624359,
+       "hash_b": 804605741,
+       "name": "areamaster_msg_mul",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2029019572,
+       "hash_b": 1278536608,
+       "name": "areamaster_msg_area_point_title",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3187720424,
+       "hash_b": 1868862157,
+       "name": "areamaster_msg_checkmap",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 4166366276,
+       "hash_b": 2245111431,
+       "name": "areamaster_msg_mergodahint",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 347972446,
+       "hash_b": 342049899,
+       "name": "areamaster_msg_spotmask",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3538807893,
+       "hash_b": 2767873722,
+       "name": "areamaster_msg_detectedquest",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3255423765,
+       "hash_b": 2484945785,
+       "name": "areamaster_msg_undetectedquest",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1708740305,
+       "hash_b": 4218857484,
+       "name": "areamaster_msg_no_watch",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 4185612637,
+       "hash_b": 1970248282,
+       "name": "areamaster_msg_close",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2700422690,
+       "hash_b": 3117035417,
+       "name": "areamaster_msg_gold",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2592812853,
+       "hash_b": 2334941907,
+       "name": "areamaster_msg_rim",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2049195595,
+       "hash_b": 4242902500,
+       "name": "areamaster_msg_xp",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1333860531,
+       "hash_b": 2233337886,
+       "name": "areamaster_msg_disable_koukendo",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 375067295,
+       "hash_b": 1203206609,
+       "name": "areamaster_msg_blank",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3829355162,
+       "hash_b": 2311736108,
+       "name": "areamaster_msg_tab_rewardlist",
+       "link": 19
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 2400865328,
+       "hash_b": 739615666,
+       "name": "areamaster_msg_tab_bonus",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 976008153,
+       "hash_b": 2437577815,
+       "name": "areamaster_msg_point_first",
+       "link": 33
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1535154382,
+       "hash_b": 4189558195,
+       "name": "areamaster_msg_point_end",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2368792136,
+       "hash_b": 18813230,
+       "name": "areamaster_msg_point_bet",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1584950168,
+       "hash_b": 818140771,
+       "name": "areamaster_msg_area_trial",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1287098203,
+       "hash_b": 1358583716,
+       "name": "areamaster_msg_item_num",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1442649584,
+       "hash_b": 2480127651,
+       "name": "areamaster_msg_header_recommend_level",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 2629861253,
+       "hash_b": 2923428244,
+       "name": "areamaster_msg_header_spot",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 3339517534,
+       "hash_b": 1673160638,
+       "name": "areamaster_msg_header_item_rank",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 492990635,
+       "hash_b": 91254301,
+       "name": "areamaster_msg_header_hot_spot",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 3530627080,
+       "hash_b": 1747514552,
+       "name": "areamaster_msg_header_expedition_num",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Rank",
+      "Quest Hint",
+      "Quest Hint",
+      "Summary",
+      "Rewards",
+      "Bought",
+      "Recommended",
+      "???",
+      "Main Reward",
+      "Clear Bonus",
+      "Information Fee",
+      "Purchase Information",
+      "Are you sure you want to spend\r\n<VAL GOLD> to purchase quest information for\r\n<NAME QUEST>?",
+      "Area Status",
+      "Spot Information",
+      "Available Items",
+      "Area Status",
+      "Area Reputation",
+      "Area Reputation",
+      "Rank Bonus",
+      "Reputation",
+      "Next Rank",
+      "Points This Week",
+      "Weekly",
+      "Last Week",
+      "This Week",
+      "Bonus Point",
+      "Limited Time Bonus",
+      "Target",
+      "Point",
+      "Clear",
+      "Total",
+      "Bonus",
+      "Area Map",
+      "＝",
+      "×",
+      "Area Reputation: <NAME AREA_NAME>",
+      "Check Map",
+      "From the \"Map\" option,\r\nyou can now view area and world quest information that you have available\r\nfor the following areas:\r\n\"Mergoda Ruins: Lower Level\" \"Mergoda Ruins: Royal Palace Level\".\r\nLet's use it to confirm spot information.",
+      "?????",
+      "Discovered Quests",
+      "Undiscovered Quests",
+      "There is no warning information so far",
+      "Currently blocked",
+      "<VAL GOLD>",
+      "<VAL RIM>",
+      "<VAL XP>",
+      "Only viewable by the Party Leader",
+      "-",
+      "Support Goods List",
+      "Reputation",
+      "<VAL> <UNIT AP> ～",
+      "～ <VAL> <UNIT AP>",
+      "<VAL> <UNIT AP> ～ <VAL> <UNIT AP>",
+      "Trial",
+      " × <VAL>",
+      "Recommended Level",
+      "Spot",
+      "Obtain IR",
+      "Hotspot",
+      "Dispatch Num"
+     ]
+    }
+   }
+  }
+ }
+}

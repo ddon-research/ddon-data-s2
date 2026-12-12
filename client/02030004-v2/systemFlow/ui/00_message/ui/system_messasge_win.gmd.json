@@ -1,0 +1,244 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c6f110d3cedd45a0c98850a372f0e01f722b178100f17a7adaa6b737df1231ac"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 572173418,
+       "hash_b": 540789770,
+       "name": "sys_announce_controllernotconnect",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4046474340,
+       "hash_b": 4180078042,
+       "name": "sys_announce_check_strage",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1096688409,
+       "hash_b": 3136535655,
+       "name": "sys_announce_notenoughstorage",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3568823121,
+       "hash_b": 2673054856,
+       "name": "sys_announce_trophy",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 957226026,
+       "hash_b": 1648263106,
+       "name": "sys_announce_newsave",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3346088484,
+       "hash_b": 2856292038,
+       "name": "sys_announce_savedata_broken",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1600779709,
+       "hash_b": 202023680,
+       "name": "sys_announce_ps3_loadfail",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2276189875,
+       "hash_b": 2701055662,
+       "name": "sys_announce_notuse_anothersave",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2162169549,
+       "hash_b": 3875924142,
+       "name": "sys_announce_goto_launcher",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2666805033,
+       "hash_b": 2170222968,
+       "name": "sys_announce_failedsave",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3972083789,
+       "hash_b": 2847637879,
+       "name": "sys_announce_checkingsave",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4047416808,
+       "hash_b": 3718196471,
+       "name": "sys_announce_check_strage_fail",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3476561084,
+       "hash_b": 1680205932,
+       "name": "sys_announce_trophy_fail",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3323103180,
+       "hash_b": 2595858493,
+       "name": "sys_announce_firstoption",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4009931162,
+       "hash_b": 874913075,
+       "name": "sys_announce_choice_pad",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2399163445,
+       "hash_b": 3865319210,
+       "name": "sys_announce_choice_mouse",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 509297527,
+       "hash_b": 334641087,
+       "name": "sys_announce_calibration",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 121881778,
+       "hash_b": 3725277382,
+       "name": "sys_announce_saving",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3389920561,
+       "hash_b": 777854907,
+       "name": "sys_announce_exit",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1500725095,
+       "hash_b": 3405377220,
+       "name": "sys_announce_connecting",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 548048037,
+       "hash_b": 2777295709,
+       "name": "sys_announce_firstoption_uisize",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 798654917,
+       "hash_b": 583942953,
+       "name": "sys_announce_choice_uilarge",
+       "link": 17
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1218887766,
+       "hash_b": 229553633,
+       "name": "sys_announce_choice_uinormal",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2669947943,
+       "hash_b": 3551203310,
+       "name": "sys_announce_firstoption_uisize_check",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<PFWD 0> is not currently connected.",
+      "Checking HDD capacity.",
+      "Insufficient free space on the HDD.\r\nIn order to start the game,\r\nmore than <VAL 0> is required.\r\nPlease exit the game and free the space necessary.",
+      "",
+      "Creating new save data.\r\nDo not turn off the PC.",
+      "Save data is corrupted\r\nand will be discarded.\r\nDo you want to create a new save?",
+      "Save data could not be loaded,\r\nand will be discarded.\r\nDo you want to create a new save?",
+      "Other user's save data\r\ncannot be used and will be discarded.\r\nPlease create a new save.",
+      "Could not create save data.\r\nExiting to the launcher.",
+      "Failed to save.",
+      "Checking save data.\r\nPlease do not turn off your PC.",
+      "Checking HDD capacity failed.\r\nExiting to the launcher.",
+      "Failed to create trophy data.\r\nExiting to the launcher.",
+      "Please select the input device.\r\n※ This selection can be changed at any time from the settings menu.",
+      "<PFWD 0>",
+      "Mouse/Keyboard",
+      "Initialized inputs from <PFWD 0>.\r\nAfter checking the button layout, you may change the\r\nbutton placement if necessary.",
+      "Save settings",
+      "Are you sure you want to exit Dragon's Dogma Online?",
+      "Connecting to server.",
+      "Please select the UI display setting.\r\n(Available when resolution is 1920x1080 or greater)",
+      "Enlarge UI",
+      "Do not enlarge UI",
+      "Are you sure you want this UI display size?\r\n※ This selection can be changed at any time from the settings menu."
+     ]
+    }
+   }
+  }
+ }
+}

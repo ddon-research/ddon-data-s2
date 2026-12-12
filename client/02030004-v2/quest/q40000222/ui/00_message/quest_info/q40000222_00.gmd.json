@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "08533b6566d6b4b6fc47a62858425452e6b3fcb9b518330e76231a003289781b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2560201638,
+       "hash_b": 3955382248,
+       "name": "q40000222_00_222",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2560201638,
+       "hash_b": 3955382248,
+       "name": "q40000222_00_222",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Outtaken",
+      "ミスリウには多くの<LQEM>が住んでおり、郷に入り込もうとすることもしばしば\r\n定期的に駆除しているものの、追いつきません。覚者様がお立ち寄りの際は、<LQVA>体ほど駆除に協力頂けると幸いです"
+     ]
+    }
+   }
+  }
+ }
+}

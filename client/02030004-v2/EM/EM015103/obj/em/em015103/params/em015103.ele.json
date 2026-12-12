@@ -1,0 +1,82 @@
+{
+ "class": "rEnemyLocalEst",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_local_est": {
+    "V259": {
+     "records": [
+      {
+       "idx": 1,
+       "bit_no": 26,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 2,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 1,
+       "bit_no": 27,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 1,
+       "control_index": 1,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 1,
+       "bit_no": 24,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 1,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 1,
+       "bit_no": 24,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 6,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 1,
+       "bit_no": 25,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 2,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 1,
+       "bit_no": 25,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 9,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

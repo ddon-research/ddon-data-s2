@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "94dc8fad1ddd4453476e7b766c246bc23d9799ed7589e60a647c9fdb66b95568"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 834299985,
+       "hash_b": 3339150167,
+       "name": "q50000004_00_35",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 834299985,
+       "hash_b": 3339150167,
+       "name": "q50000004_00_35",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4146896613,
+       "hash_b": 4207574686,
+       "name": "q50000004_00_1266",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1419439155,
+       "hash_b": 226073276,
+       "name": "q50000004_00_1490",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3436145220,
+       "hash_b": 1521617667,
+       "name": "q50000004_00_1491",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3208701596,
+       "hash_b": 2733554114,
+       "name": "q50000004_00_1492",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2907028116,
+       "hash_b": 1926744592,
+       "name": "q50000004_00_1273",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3524207955,
+       "hash_b": 248789100,
+       "name": "q50000004_00_1274",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 655712491,
+       "hash_b": 4112853117,
+       "name": "q50000004_00_1493",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1247453988,
+       "hash_b": 1495247315,
+       "name": "q50000004_00_1275",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 970272764,
+       "hash_b": 2705529618,
+       "name": "q50000004_00_1276",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Shining Gate",
+      "竜の翼たる歴戦の覚者たちよ\r\n指輪を求め、空に浮かぶ王宮に向かい\r\n真なる黄金郷への道を探し出せ",
+      "制限時間内に討伐対象の敵を全て倒す",
+      "幻影牙竜を討伐する",
+      "幻影魔竜を討伐する",
+      "扉の守護者を討伐する",
+      "王宮への扉に集う",
+      "制限時間内に最奥の強敵を倒す",
+      "Defeat Zuhl",
+      "黄金郷へ向かう",
+      "黄金竜ゴルゴランを討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\Calibration_res_win",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "d10415b248541a12731fffd4278069039eb47e6237a7a38d9da2fe9bce8f2798",
+    "zlib": "eJzdkF9IU1Ecx4+bmWZlav6BqE6Qywr6K/Wixdy9W1ev29ruNCVZcx7dze3e23aWJkhhYRQRkRVFUD0URWEPhqRYBkH1UtA/8q2IgqQie+ghMrKz7cjurvZnBT30gy/nnM/5/b6/c36WKgbo9ClAHYVU9wk+TTSd7AXUhmtQQ/R+bK+jY9El19hEfqTaMNg5uLZ3dH82ZTqiQwP1b7z9wyVFlOmJpO3tUlFgXXA9ZalEI6MfdMcrh/p5yqYRFY0+ND//UnZ0G9mPk0gj64HieVev3MjN30HzIu/quXb5bYHZXNZJWToRW7dVMNQH9N2UZRC1nFl4YefYMuU8ZTOI7tU+rdLfTP3UR1km0avbKOOWZfOLu5TNjPDl3dcPb21/OUzZLKKuZ4b2ikfKxxHKZhO9mO8/e4zJf/CVsiyiGnRn6FRPY08WHfEcog5reucD3al3iymLzKxPWbI6r+zcglLKcojCr9IXuQ8eqXNQlkvkxWnLHja87xIpm0s03Huy2tA9/m0PZXlEJbs/ZIYLX7adSIn1zCdSNj+pX82+vn2R5hUQ7dv0WPg8UFHanxLLSTYyfnKXPgWb+5u+s8DfRdYv7vWa8wy65v4gPzXJ/jng7yKPrrokajL/sFc2+H9i+j/uN/Mnd9P+0DNtCpYCko+CJHJn09Vk5Dl3ldPiNhntAmezxoHFxTFu0ybWVKlhrJWJk3KXINisbpbhhMlQnRgtdfBaMCnDoQUuDeC1HrzWg9d68FoPzmp3CRrmFFi7BlW6LJyD0/7rh0NwsIKjNk4ZzsjbLO4tmmYUW21OYzWrwqzAmgSWcduNKmeBE3jWXaEF7CS7yHtK7eYaBq7aAE0ev9gQ9GBRloDJh7wtsDyMsSyFgEmWmsRgALJtIgYTaQhEjw6x2YehE4skn0dNiYCRW6UEEN0nEJcCImVqB9U5aqA6x+pVgJRDTlLCGBYrQRQKwYbom5cCJ0YKBCvXlNBnohD2BDGolcPQ65EkGUOvzyM1I4h9CPo9u2RiITdBsgbhxEiAMYgiBIbCdNPqkTDEMkTEE7aK2BcpC3l2ilLzRsAgjLwYNcbrYwNMmOwUSLWHYgh65YDiJ1YrwHf/y4VjAAAAAAAA"
+   }
+  },
+  {
+   "path": "ui\\01_option\\controller_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33680
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 57112
+  },
+  {
+   "path": "ui\\01_option\\pop_btn_calibration",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 82504
+  }
+ ]
+}

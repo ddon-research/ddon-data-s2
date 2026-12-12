@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "119efcf57e404dcea61c0bce5658fa82e95dc3b452d8b49e16b774b88d0199c2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4150296962,
+       "hash_b": 1691931565,
+       "name": "q60010002_00_54",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4150296962,
+       "hash_b": 1691931565,
+       "name": "q60010002_00_54",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3738167722,
+       "hash_b": 1382373560,
+       "name": "q60010002_00_1387",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1184526301,
+       "hash_b": 95340807,
+       "name": "q60010002_00_1386",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 890626821,
+       "hash_b": 4260527046,
+       "name": "q60010002_00_1385",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hidell Plains Trial: The Cause of Calamity",
+      "ハイデル平原の問題解決のため\r\nハイデル地下霊廟　深部を調査し\r\n疫病の原因と脅威に対処する",
+      "ハイデル地下霊廟深部で災いの源を探す",
+      "災いの源たる敵を討伐する",
+      "Report to Alfred in Tel village"
+     ]
+    }
+   }
+  }
+ }
+}

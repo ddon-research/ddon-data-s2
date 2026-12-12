@@ -1,0 +1,386 @@
+{
+ "class": "rOcdImmuneParamRes",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "ocd_immune_param_res": {
+    "V23": {
+     "records": [
+      {
+       "ocd_uid": 1,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 2,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 3,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 4,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 5,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 6,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 7,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 8,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 9,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 10,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 11,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 13,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 14,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 15,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 16,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 17,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 18,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 19,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 20,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 21,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 22,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 23,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 24,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 25,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 26,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 27,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4097,
+       "immune_rate": 2.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4098,
+       "immune_rate": 2.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4099,
+       "immune_rate": 2.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4100,
+       "immune_rate": 3.0,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4101,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4102,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4103,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4104,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4105,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4106,
+       "immune_rate": 3.0,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4107,
+       "immune_rate": 3.0,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4108,
+       "immune_rate": 2.0,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4109,
+       "immune_rate": 2.0,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4110,
+       "immune_rate": 2.0,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4111,
+       "immune_rate": 2.0,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4112,
+       "immune_rate": 2.0,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4113,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4114,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4115,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4116,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4117,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4118,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4119,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4120,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4121,
+       "immune_rate": 1.5,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4122,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4123,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4124,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4125,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 4126,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 8193,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 8194,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 8195,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 8196,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 8197,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12289,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12290,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12291,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12292,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12293,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12294,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12295,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12296,
+       "immune_rate": 1.0,
+       "immune_num": 0
+      },
+      {
+       "ocd_uid": 12297,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 16385,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 16386,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      },
+      {
+       "ocd_uid": 16387,
+       "immune_rate": 1.1,
+       "immune_num": 5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

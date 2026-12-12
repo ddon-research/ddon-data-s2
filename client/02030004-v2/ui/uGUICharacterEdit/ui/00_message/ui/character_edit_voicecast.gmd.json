@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ed0283efe3332d83aeb37dc15e2c7d1bd43e3e34c33cb34194e34053b2e5ac64"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1185081143,
+       "hash_b": 1132130083,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3374175739,
+       "hash_b": 2583403412,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_M_SP4",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2189035109,
+       "hash_b": 3150990843,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_M_SP5",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1607627463,
+       "hash_b": 3719051082,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_M_SP6",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 347447641,
+       "hash_b": 4287095077,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_M_SP7",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 740857921,
+       "hash_b": 1695757673,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_F_SP4",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1733250015,
+       "hash_b": 1194910470,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_F_SP5",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3135717245,
+       "hash_b": 558143927,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_F_SP6",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4051758307,
+       "hash_b": 57626584,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_F_SP7",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 157158385,
+       "hash_b": 3682301713,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_M_SP8",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1111087215,
+       "hash_b": 4182811006,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_M_SP9",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3966453323,
+       "hash_b": 664001004,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_F_SP8",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2802619861,
+       "hash_b": 95948675,
+       "name": "EDIT_MSG_TYPE_VOICE_VAL_F_SP9",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Voice <VAL>",
+      "Voice <VAL> Hiroshi Kamiya (神谷浩史)",
+      "Voice <VAL> Yuichi Nakamura (中村悠一)",
+      "Voice <VAL> Hiroki Yasumoto (安元洋貴)",
+      "Voice <VAL> Tetsuya Kakihara (柿原徹也)",
+      "Voice <VAL> Nana Mizuki (水樹奈々)",
+      "Voice <VAL> Maaya Sakamoto (坂本真綾)",
+      "Voice <VAL> Rie Tanaka (田中理恵)",
+      "Voice <VAL> Chiwa Saito (斎藤千和)",
+      "Voice <VAL> Takahiro Sakurai (櫻井孝宏)",
+      "Voice <VAL> Toshiyuki Morikawa (森川智之)",
+      "Voice <VAL> Yui Horie (堀江由衣)",
+      "Voice <VAL> Emiri Kato (加藤英美里)"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0d9cb43adf0f53ac28a11361d1e8df9364c8188e663fd8016cfa3d1341e3b3e0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4258839889,
+       "hash_b": 4219565373,
+       "name": "CUSTOM_SKILL_COMMAND_09_105",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2339008730,
+       "hash_b": 2939161510,
+       "name": "CUSTOM_SKILL_COMMAND_09_104",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2309234797,
+       "hash_b": 4003203472,
+       "name": "CUSTOM_SKILL_COMMAND_09_108",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4279692774,
+       "hash_b": 3123541771,
+       "name": "CUSTOM_SKILL_COMMAND_09_109",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 280831559,
+       "hash_b": 1390643211,
+       "name": "CUSTOM_SKILL_COMMAND_09_107",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1712319436,
+       "hash_b": 106100368,
+       "name": "CUSTOM_SKILL_COMMAND_09_106",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4039944402,
+       "hash_b": 1091374137,
+       "name": "CUSTOM_SKILL_COMMAND_09_110",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2256430425,
+       "hash_b": 364671650,
+       "name": "CUSTOM_SKILL_COMMAND_09_111",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 497628100,
+       "hash_b": 3899650319,
+       "name": "CUSTOM_SKILL_COMMAND_09_112",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1796996687,
+       "hash_b": 3168702356,
+       "name": "CUSTOM_SKILL_COMMAND_09_113",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "<PADM>Press the set button and select from 5 elemental attributes\r\nusing the left stick.\r\n<KEYM>Press the set button and select from 5 elemental attributes\r\nusing the mouse.</KEYM>\r\nConfirm the element choice by pressing <KC ATTACK1> or <KC ATTACK2>",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button."
+     ]
+    }
+   }
+  }
+ }
+}

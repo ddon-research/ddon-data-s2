@@ -1,0 +1,58 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000205",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000205",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32984
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000205",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33088
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000205",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33376
+  },
+  {
+   "path": "quest\\90000205\\q90000205_st0407",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 33464
+  },
+  {
+   "path": "quest\\90000205\\st0407_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34160
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q90000205_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34792
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q90000205_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34832,
+   "stream": {
+    "sha256": "342aac4441e320160f83d1d5b12ae5cb4286a86b5125393fdeef87059a09b7c0",
+    "zlib": "eJztUs9rE1EQ3iRVQRQ8e3r0pHhJYwrqRdBgRfBSAkUvZWNebKBJND+seNq3m7T5pSEhsTQtrWJaE5cmSqOkNIl/iLdM8jY5+R+os+sWCgULil7sx87uvJn3zcz73k7ddQlWm0U4iJOmedGyVkE4hV83fRqdoR4jX7ZMtaWJ+zndt5i2HzuH/hga0oTA7pnepS/0GzHr2tDOX7/3rHinXnOYsbEDXBf6J0zbj7mF/xtW4Rj/Et8Rv8OzCcf4m3h81Y5w2Cdn7fZZ55VfrycmnY5DkctH1nDPUXIzHHvg98xTEvIRFw2EgpFr5DYVo2RGfEIF3szwgjJM7gKr9/dK/VYaWBZkfDf6rSVNbXxts7OnQUqPtotaqoa7QM4AqwBrg4ROS+d1P/LiXr+zxpNbyOPxHH+/zHNlkBLAqoMPpdHLTL+1DeyVUUxLLmryC+QNKm81dQ0kBnIVFBUUCZQ2KClQaiA3QdkBuYAzaaUVkHFPCuSs0RyfBs7EcMgusCSwDWCvsd4wUcJ+Iz2/jM2AxY1+A6kyeK6MlvLYqd+SeFE1l6xuDBwHpvIsA7aF1THC05I+XKJqRArAPhnnzYOcxHqCi/p09bxh8SFqScSgl4j+APGFwiQQClMSnRODxInX8Cgq3PLrWTTvT9K42x+g5EYoGIuMExqkAT+NGEyRRPWMR88cfWvkwjSNxOajZJouiGHvRWGQ72gbm7pErAwM1ZNxUm2lg/Jqm+u8/pm3Gry5jgcdrS7qqsnZP7qKjK65jAV6qXeHf4xeSsUfY/RmFdjOsNvGjbpuPwDezauPAAA="
+   }
+  }
+ ]
+}

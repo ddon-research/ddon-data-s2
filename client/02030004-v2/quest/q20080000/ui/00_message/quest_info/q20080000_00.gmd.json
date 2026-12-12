@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "efcb093c0f952ecc7b82df20aff03cbe79e7346a33518535861da0e09b21cc5c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 541649556,
+       "hash_b": 71532116,
+       "name": "q20080000_00_181",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 541649556,
+       "hash_b": 71532116,
+       "name": "q20080000_00_181",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 541649556,
+       "hash_b": 71532116,
+       "name": "q20080000_00_181",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 541649556,
+       "hash_b": 71532116,
+       "name": "q20080000_00_181",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2166542466,
+       "hash_b": 2886736828,
+       "name": "q20080000_00_1033",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2861985985,
+       "hash_b": 2568818178,
+       "name": "q20080000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lovely Vintage",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "詳細ははっきりしないが、何らかの助けを欲する者が\r\n<NAME AREA>にいるらしい",
+      "あたしの旦那の事なんだけれどさ\r\n最近、妙にそわそわしてるんだよねぇ\r\nあいつに、女ができるわけもなさそうだし\r\nいったい何が落ち着かないんだか\r\nほんと、まったく気になるのよねぇ",
+      "＜灯台の地下倉庫＞で伝説の古酒を全て探す",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

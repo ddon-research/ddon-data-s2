@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "非常に古い時代からの遺跡が\r\n多く残る地域のようです\r\nザンドラ東部の遺跡よりも古いのではないでしょうか",
+      "少し空気が乾燥していますね\r\n谷あいを抜けてくる風のせいかもしれません",
+      "草が枯れていますし\r\n葉を落とした木も目立ちます\r\nこの辺りの気候のせい――なのでしょうか？",
+      "地質のせいか、足元に岩が目立ちます\r\n覚者さまも足をとられぬよう\r\nお気をつけください",
+      "何だか荒涼とした印象の場所ですね\r\nもう少し人の手を入れることで\r\n変わりそうなものですが――"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 345,
+     "stage_no_name": "Lighthouse Underground Stores",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": []
+    }
+   }
+  }
+ }
+}

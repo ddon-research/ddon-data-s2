@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9313237168ab5b3a92997abfed37f4abef7801ba748246e9b7e2a81e51a93781"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2214297413,
+       "hash_b": 1224390749,
+       "name": "q21017016_00_612",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2214297413,
+       "hash_b": 1224390749,
+       "name": "q21017016_00_612",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2214297413,
+       "hash_b": 1224390749,
+       "name": "q21017016_00_612",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2214297413,
+       "hash_b": 1224390749,
+       "name": "q21017016_00_612",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2087869671,
+       "hash_b": 2641337020,
+       "name": "q21017016_00_1254",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3827817104,
+       "hash_b": 3399748355,
+       "name": "q21017016_00_1255",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2544391752,
+       "hash_b": 855161282,
+       "name": "q21017016_00_1256",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 268292159,
+       "hash_b": 1697851517,
+       "name": "q21017016_00_1257",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "スクラップ・メイカー",
+      "【偶発討伐クエスト】\r\n出現した危険な魔物を追い詰め\r\n討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "遺跡の周りで、彷徨う古代戦士の魂を見かけたら\r\n絶対に近付くんじゃない\r\nやつらの戦争は、未だに終わっちゃいないんだ\r\n近付いただけで、あんたは憎き敵になる\r\n八つ裂きになってから後悔しても、遅いからな",
+      "出現した魔物を討伐する",
+      "逃亡した魔物が残した痕跡を調べる",
+      "魔物の行方を追う",
+      "危険な魔物を追い詰め、止めを刺す"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3241b06b51c5c2b2fa27535fdde62e44ed68ff32ba566ed7af0e07febc0ac8f8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2493709854,
+       "hash_b": 2933324915,
+       "name": "q20065002_00_141",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2493709854,
+       "hash_b": 2933324915,
+       "name": "q20065002_00_141",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2493709854,
+       "hash_b": 2933324915,
+       "name": "q20065002_00_141",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2493709854,
+       "hash_b": 2933324915,
+       "name": "q20065002_00_141",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2483200934,
+       "hash_b": 3111756039,
+       "name": "q20065002_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Unbidden Guest",
+      "Defeat the enemy encountered",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "その昔、ここらの森は多くの民から愛される\r\n立派な領主が治めていたと聞きました\r\nところがある日、部下の裏切りにあい\r\n森で命を落としたそうです\r\nその無念が今では呼び水となり\r\nあの場所に魔物を呼び寄せているそうです",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

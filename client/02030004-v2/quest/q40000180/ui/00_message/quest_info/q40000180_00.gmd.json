@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "97d39df3db22383228ade3fba1db6f35d59f7ca0d428ed14edbba9b1364f8ba0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1089262917,
+       "hash_b": 4160958938,
+       "name": "q40000180_00_180",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1089262917,
+       "hash_b": 4160958938,
+       "name": "q40000180_00_180",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Northern Betland Resupply",
+      "エリアマスターやってるサニ―だよ\r\nちょっと依頼なんだけどさ、<LQIM>を<LQVA>個集めて持ってきてほしいんだよ\r\n薬にするにも、建材にするにも、ある程度在庫がないと心配でさ。後生だよ！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "385fb956f8720d9ccaa50a5e4c5020f44f46d2728a256e2fa1e39568c49340b6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2170867725,
+       "hash_b": 1299335140,
+       "name": "q20080002_00_183",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2170867725,
+       "hash_b": 1299335140,
+       "name": "q20080002_00_183",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2170867725,
+       "hash_b": 1299335140,
+       "name": "q20080002_00_183",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2170867725,
+       "hash_b": 1299335140,
+       "name": "q20080002_00_183",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3059458164,
+       "hash_b": 2647971102,
+       "name": "q20080002_00_1037",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2596574920,
+       "hash_b": 3533482685,
+       "name": "q20080002_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 831044531,
+       "hash_b": 2281433023,
+       "name": "q20080002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Sole Sign",
+      "ダイアンの願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>には\r\n誰かの救援を待っている者がいるようだ",
+      "この前さ、東の小堂を見回っていた\r\n白衛騎士のダイアンが\r\nなんだか助けて欲しそうな顔をしていたよ\r\nもともと仕事に身の入らない奴だから\r\nヘマやらかさなきゃ、いいけどね",
+      "Defeat the enemies in \"Empty Chapel\"",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

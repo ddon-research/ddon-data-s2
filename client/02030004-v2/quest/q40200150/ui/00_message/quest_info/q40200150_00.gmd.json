@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4dd6fb426306fb9a67e8a2764ebefd3ccee32cb4beead8147b7938ff213aa759"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3041391790,
+       "hash_b": 1774698992,
+       "name": "q40200150_00_488",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3041391790,
+       "hash_b": 1774698992,
+       "name": "q40200150_00_488",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: イヴァノスの塔近郊 Demon Extermination",
+      "次期族長としてあえて言いましょう\r\nみな承知の通り、塔を守るのは我々にとって最も重要なこと\r\n不穏な動きを見せる魔物には我々の存在を思い知らせてやらなければ――\r\n<LQEM>を<LQVA>匹始末するのです"
+     ]
+    }
+   }
+  }
+ }
+}

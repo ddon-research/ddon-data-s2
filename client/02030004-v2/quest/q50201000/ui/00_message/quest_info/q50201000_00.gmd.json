@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2198e789dbfe69246d5d77d74d8b38e94f93ce5b61f839193f9161e81fafe120"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4195768327,
+       "hash_b": 2926348268,
+       "name": "q50201000_00_48",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4195768327,
+       "hash_b": 2926348268,
+       "name": "q50201000_00_48",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 306816266,
+       "hash_b": 109072578,
+       "name": "q50201000_00_1979",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 605946778,
+       "hash_b": 2463100097,
+       "name": "q50201000_00_1983",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Agent of Corruption",
+      "竜の翼たる歴戦の覚者たちよ\r\n侵食された島に現れた\r\n新たな脅威を討ち果たせ",
+      "制限時間内に強力な侵食魔を討伐する",
+      "敵集団を殲滅し仲間の元に戻る"
+     ]
+    }
+   }
+  }
+ }
+}

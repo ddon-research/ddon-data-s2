@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7ead1ef6bbc4c1c8fba819f393e9ed0efe7c18761e70d702ef1fdcc0e30ded49"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1705203757,
+       "hash_b": 618817179,
+       "name": "q20050003_00_46",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1705203757,
+       "hash_b": 618817179,
+       "name": "q20050003_00_46",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1705203757,
+       "hash_b": 618817179,
+       "name": "q20050003_00_46",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1705203757,
+       "hash_b": 618817179,
+       "name": "q20050003_00_46",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 259021381,
+       "hash_b": 1712974633,
+       "name": "q20050003_00_1004",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2381041543,
+       "hash_b": 2350120511,
+       "name": "q20050003_00_1099",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3898949221,
+       "hash_b": 4192922773,
+       "name": "q20050003_00_804",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1126765342,
+       "hash_b": 2894963095,
+       "name": "q20050003_00_828",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Defending Lynwood",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>の何処かに\r\n覚者の探索能力を見込み、相談したい者がいるという",
+      "ふう、やっと着いた――\r\nいえね、いまリンウッドのあたりで白衛騎士団が\r\n展開してて、ものものしい状況なんですよ\r\n私ら商売人も、安全のため離れるように言われたもん\r\nで、こうして帰ってきたんです\r\nいったい、何が起こるってんです？",
+      "Defeat the enemies in the 2 locations",
+      "Defeat the remaining enemies",
+      "Report to the requester",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

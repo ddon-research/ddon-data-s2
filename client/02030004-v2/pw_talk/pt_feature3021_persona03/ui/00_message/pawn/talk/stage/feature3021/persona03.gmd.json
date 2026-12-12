@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "竜が棲まう聖域だというのに魔物が――\r\nマスター、我々が打ち払ってやりましょう！",
+      "“芯なる樹”がこれほどまでに成長したのも\r\n竜力の恩恵を受けてのことでしょうね！",
+      "マスター、波動のようなものを感じます！\r\nこれは――精霊竜の竜力なのでしょうか\r\nしかし、とても混乱した印象です"
+     ]
+    }
+   }
+  }
+ }
+}

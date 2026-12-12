@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "おお、鉱脈があるかもしれませんね！\r\nピッケルがあれば掘れそうです",
+      "まさに自然洞窟！　という雰囲気ですね\r\n植物で隠れた脇路なども多く、\r\n探索意欲が湧こうというものです！",
+      "マスター、せっかくですから燐光虫を\r\n何匹か捕まえていきましょう！\r\n使い道があるかもしれませんよ",
+      "ううむ、意外に複雑な構造ですね\r\n迂闊に穴に飛びこむと痛い目を見そうです",
+      "どこから何が来ようが\r\nねじ伏せるのみっ！",
+      "洞窟探検、望むところです！！"
+     ]
+    }
+   }
+  }
+ }
+}

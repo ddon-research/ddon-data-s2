@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 391,
+     "polygon_num": 368,
+     "texture_num": 0,
+     "bounding_sphere": [0.099617004, -43.827698, 0.000061035156, 55.353863],
+     "bounding_box": [-18.958221, -99.172424, -19.057251, 0.0, 19.157455, 11.517029, 19.057373, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.099617004, -43.827698, 0.000061035156, 61.558273]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 391,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 1104,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 390,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.099617004, -43.827698, 0.000061035156, 55.353863],
+         "aabb": [-18.958221, -99.172424, -19.057251, 0.0, 19.157455, 11.517029, 19.057373, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.099617004, -43.827698, 0.000061035156, 1.0, 19.057838, 55.344727, 19.057312, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:9384-bytes:sha256-of-text:04a5599ebd6824ee",
+     "indices": "omitted:base64:2208-bytes:sha256-of-text:c2871a4795e79331"
+    }
+   }
+  }
+ }
+}

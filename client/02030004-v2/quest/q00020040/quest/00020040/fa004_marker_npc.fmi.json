@@ -1,0 +1,50 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 4,
+     "field_area_id_name": "Bloodbane Isle",
+     "marker_info_list": [
+      {
+       "pos": [5574.835, 150.98987, 8207.213],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [5394.8223, 123.94649, 8564.819],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [5351.554, 155.52779, 7945.1304],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [5126.0947, 135.45389, 8036.0493],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "十分周囲に警戒を――",
+      "この禊の神殿は、レーゼの前身たる竜の座\r\nしかし、今や朽ちゆく遺構の一つ",
+      "神殿内部に流れるは\r\nレスタニア最大の湖、セラー湖の水\r\n水量は豊かにして尽きることがない",
+      "神殿内部の水流は、制御する術があるはず\r\n水が通行の妨げとなる場合はその検討を",
+      "一般的な錠には《盗賊の小鍵》を\r\n閉ざされた部屋には、良きアイテムも",
+      "有用なものがあれば、入手を"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "42aba72d1157de5ba698cf45c437537ebfdf3eef9649c61f99350b94d1a72048"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2518100517,
+       "hash_b": 752012979,
+       "name": "q21014011_00_551",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2518100517,
+       "hash_b": 752012979,
+       "name": "q21014011_00_551",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2518100517,
+       "hash_b": 752012979,
+       "name": "q21014011_00_551",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2518100517,
+       "hash_b": 752012979,
+       "name": "q21014011_00_551",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4029085608,
+       "hash_b": 252445436,
+       "name": "q21014011_00_1222",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2406246511,
+       "hash_b": 1930424448,
+       "name": "q21014011_00_1225",
+       "link": 7
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1752396255,
+       "hash_b": 1489474371,
+       "name": "q21014011_00_1223",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2406246511,
+       "hash_b": 1930424448,
+       "name": "q21014011_00_1225",
+       "link": 9
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 389672472,
+       "hash_b": 616849727,
+       "name": "q21014011_00_1224",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2406246511,
+       "hash_b": 1930424448,
+       "name": "q21014011_00_1225",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3133695547,
+       "hash_b": 1715825540,
+       "name": "q21014011_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Warm Night Outlaw",
+      "【敵群討伐クエスト】\r\n依頼者から話を聞き\r\n敵の群れを討伐する",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "以前は平和な森だったのに\r\nいつからこんなに多種多様な魔物が\r\n我が物顔で闊歩するようになってしまったのか\r\nあんなところにまで出没するようになるなんて",
+      "指定された場所で魔物の群れを探す(残り３)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り２)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り１)",
+      "遭遇した魔物群を討伐する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

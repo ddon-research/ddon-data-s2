@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "グリッテン砦は嫌いじゃありません\r\n前線って感じがピリピリ来ますからね",
+      "オークが束になって掛ってこようが\r\n蹴散らしてやりましょう！",
+      "ああ、俺もできることなら覚者さまと\r\n砦の攻防戦に参加したいんですがね\r\n――ま、攻め込まれねぇのが一番ですが"
+     ]
+    }
+   }
+  }
+ }
+}

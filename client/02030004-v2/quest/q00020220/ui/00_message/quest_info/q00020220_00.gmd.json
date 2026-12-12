@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c023749b663501ca762b7f39d74663555661b64aedff885f89a9d29883d62461"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 348617184,
+       "hash_b": 522571657,
+       "name": "q00020220_00_54",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 348617184,
+       "hash_b": 522571657,
+       "name": "q00020220_00_54",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4044424290,
+       "hash_b": 953890447,
+       "name": "q00020220_00_2148",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 643994437,
+       "hash_b": 2963133496,
+       "name": "q00020220_00_2150",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3191280946,
+       "hash_b": 3881190791,
+       "name": "q00020220_00_2151",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3451427306,
+       "hash_b": 520812358,
+       "name": "q00020220_00_2152",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1441603485,
+       "hash_b": 1220634361,
+       "name": "q00020220_00_2153",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 715620442,
+       "hash_b": 885167237,
+       "name": "q00020220_00_2154",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3643895978,
+       "hash_b": 402234742,
+       "name": "q00020220_00_2475",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2864643186,
+       "hash_b": 4020580279,
+       "name": "q00020220_00_2476",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 854292997,
+       "hash_b": 3094265352,
+       "name": "q00020220_00_2477",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1412154364,
+       "hash_b": 396544847,
+       "name": "q00020220_00_2478",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3002205741,
+       "hash_b": 1661535546,
+       "name": "q00020220_00_2155",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3246230261,
+       "hash_b": 2606086139,
+       "name": "q00020220_00_2156",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1766097429,
+       "hash_b": 1863362352,
+       "name": "q00020220_00_2149",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Within the Infected Tree",
+      "芯なる樹の治療のため\r\n樹内の侵食魔を掃討する",
+      "Head to 始まりの洞 and speak with Garada",
+      "樹内に蔓延る魔物を探しだす",
+      "Defeat the enemy encountered",
+      "引き続き魔物を探す",
+      "Defeat the enemy encountered",
+      "残りの魔物を探す",
+      "Defeat the enemy encountered",
+      "残りの魔物を探す",
+      "Defeat the enemy encountered",
+      "残りの魔物を探す",
+      "魔物を討伐する",
+      "Return to 始まりの洞 and speak with Cecily",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 16,
+       "mess_id": 879,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [26.888098, 14.21923],
+       "world_pos": [18880.955, 1432.574, -57807.7],
+       "disp_wide_map": true,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 17,
+       "mess_id": 960,
+       "id": 511261,
+       "stage_no": -1,
+       "point": [25.672281, 10.322185],
+       "world_pos": [6722.816, 797.0932, -96778.16],
+       "disp_wide_map": false,
+       "quest_id": 20220,
+       "quest_id_name": "Within the Infected Tree"
+      },
+      {
+       "kind": 17,
+       "mess_id": 959,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [26.7252, 11.0534],
+       "world_pos": [17252.0, 8206.0, -89466.0],
+       "disp_wide_map": false,
+       "quest_id": 20190,
+       "quest_id_name": "Gallant Footsteps"
+      },
+      {
+       "kind": 11,
+       "mess_id": 914,
+       "id": 511206,
+       "stage_no": -1,
+       "point": [28.7683, 12.0812],
+       "world_pos": [37683.0, 7602.0, -79188.0],
+       "disp_wide_map": false,
+       "quest_id": 20190,
+       "quest_id_name": "Gallant Footsteps"
+      },
+      {
+       "kind": 11,
+       "mess_id": 916,
+       "id": 511206,
+       "stage_no": -1,
+       "point": [25.053587, 15.067547],
+       "world_pos": [535.87915, 4175.0, -49324.53],
+       "disp_wide_map": false,
+       "quest_id": 20190,
+       "quest_id_name": "Gallant Footsteps"
+      },
+      {
+       "kind": 12,
+       "mess_id": 915,
+       "id": 0,
+       "stage_no": -1,
+       "point": [27.0097, 12.076],
+       "world_pos": [20097.0, 1363.0, -79240.0],
+       "disp_wide_map": false,
+       "quest_id": 20190,
+       "quest_id_name": "Gallant Footsteps"
+      },
+      {
+       "kind": 7,
+       "mess_id": 884,
+       "id": 0,
+       "stage_no": -1,
+       "point": [25.5773, 11.9338],
+       "world_pos": [5773.0, 1156.0, -80662.0],
+       "disp_wide_map": true,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 945,
+       "id": 0,
+       "stage_no": -1,
+       "point": [24.735, 14.511],
+       "world_pos": [-2650.0, 1055.0, -54890.0],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 947,
+       "id": 0,
+       "stage_no": -1,
+       "point": [27.777, 13.3761],
+       "world_pos": [27770.0, 324.0, -66239.0],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 948,
+       "id": 0,
+       "stage_no": -1,
+       "point": [29.6022, 12.6254],
+       "world_pos": [46022.0, 2277.0, -73746.0],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 949,
+       "id": 0,
+       "stage_no": -1,
+       "point": [28.2735, 14.6817],
+       "world_pos": [32735.0, 331.0, -53183.0],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 950,
+       "id": 0,
+       "stage_no": -1,
+       "point": [24.2691, 10.7075],
+       "world_pos": [-7309.0, 5600.0, -92925.0],
+       "disp_wide_map": false,
+       "quest_id": 20190,
+       "quest_id_name": "Gallant Footsteps"
+      },
+      {
+       "kind": 7,
+       "mess_id": 953,
+       "id": 0,
+       "stage_no": -1,
+       "point": [27.963, 10.1838],
+       "world_pos": [29630.0, 8714.0, -98162.0],
+       "disp_wide_map": false,
+       "quest_id": 20190,
+       "quest_id_name": "Gallant Footsteps"
+      },
+      {
+       "kind": 18,
+       "mess_id": 965,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [28.492931, 13.096984],
+       "world_pos": [34929.297, 4212.2744, -69030.164],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

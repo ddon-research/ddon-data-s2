@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e18c56e3687decc2d29f795e5b5112ba2ca6bcaa7e64c99213ba2f00d7f44d83"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1768804692,
+       "hash_b": 656188097,
+       "name": "NORMAL_SKILL_NAME_04_61",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2826578374,
+       "hash_b": 1568688124,
+       "name": "NORMAL_SKILL_NAME_04_62",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1582857335,
+       "hash_b": 3269138728,
+       "name": "NORMAL_SKILL_NAME_04_63",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4045725347,
+       "hash_b": 2830732678,
+       "name": "NORMAL_SKILL_NAME_04_64",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 117869330,
+       "hash_b": 937612114,
+       "name": "NORMAL_SKILL_NAME_04_65",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3323032448,
+       "hash_b": 1300117103,
+       "name": "NORMAL_SKILL_NAME_04_66",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1134112873,
+       "hash_b": 2579177267,
+       "name": "NORMAL_SKILL_NAME_04_68",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3048957400,
+       "hash_b": 115360231,
+       "name": "NORMAL_SKILL_NAME_04_69",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 840509712,
+       "hash_b": 1325572952,
+       "name": "NORMAL_SKILL_NAME_04_146",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Blast Bit",
+      "Heal Aura",
+      "Great Heal Aura",
+      "Holy Aura",
+      "Great Holy Aura",
+      "Field Shift",
+      "Floating",
+      "Ride Heal Aura",
+      "Ride Saint Aura"
+     ]
+    }
+   }
+  }
+ }
+}

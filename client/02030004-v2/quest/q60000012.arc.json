@@ -1,0 +1,50 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60000012",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60000012",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60000012",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60000012",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60000012\\q60000012_st0200",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60000012\\st0200_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60000012_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "0db122cb4f5559410da3d2b4d2bcc7f9e66a797e570d11c881c1e2dabdac316e",
+    "zlib": "eJzdkV1IFFEUx8ePdP2KfCkKqqtRPUX7oaUPReta1kMfumYllMyOV3fYcWeduWsaPTgzWoJLSWKhWbphfiRKYCilIIU99BJE0VNQcJl1gx6CIHqrO9sta1aKUCk68Ofe+Z1z/ucMt+RwMZOYlMD8GKupPhHlJzJMKjnLYSM6AT2xvLs05+Bcr++hcU+g+sbWUA/SxnjXP+7YdNznAJQlEZ1/u9Xr/HD6lZ2yZKICC369dlvkXTFlq4iOXposGZnaMV1BWQrRdIO4bk/CmX4vZcZetrwmVDR8KvMcZRaizX0dlvBcf3WIsjSiky+nm8eez228SVk60WDJvjc3rj9pvUtZBtHHUUfG3srKwCPKMoly7m/I7nGJUy8oyyLKfn9ky7GnY88izM/xmQTzj0TKCnobb5S6TF6JzP8bSSvsn/GH9cnM342sJfRalmmHzCX0ptEz3cTrd1mNsNmrrNYqW/7vvh02E7Fb88w19oI4UhjX5TARm80RN8tq7iq0m8nuwjifuH0cpn1IUx5T7oXAKfEy9G+XgdPDCzziocxEB3uiza1Y68JqGGudWL2DlfFIV/f8wAOsjOqzvVhpw2o7VvqwqmSl6+Ozev89PWQksdJiZNRbWJvBmoK1XqyNYq2NpCKh4Uj7JLlEwyGsXGbKIApKfoBEcID18CJzyI8ksTrIQdAkBiUZCjVGzilxXt7DCtWARQCRfcugwDYBN2IRL/pBMS8jiecQs78+yAcAC9w+XhBAA8/Gil1e1l8LQYXIxcp3xrIyqIP+oOH33ZwpZwWfaVwty/vJkgFRQsDDcr6FTZ0cBwOIDKsPQhmBGkmsi00rjX0WiaxUzbjEuoAAEfx1FbU38NcqToCstDDJ5YXGYJLOLYNnSYecC8SaGHAjUWLJvxWJjYtvaTybNoG1EawOGBd1CmtDWNOwdg0rQ5HQRX28h7yr3nVB71SwemW+JRy52h2dmNFbb2Olmzzj4r5fAFmpdN4A"
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60000012_00",
+   "type_id": 323398500,
+   "quality": 2
+  }
+ ]
+}

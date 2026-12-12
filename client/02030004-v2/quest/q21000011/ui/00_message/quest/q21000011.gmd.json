@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "最近島内で凶悪な魔物が\r\n暴れまわっているという報告が\r\n多々上がってきていてな――\r\nそこでだ、一つ頼みがある",
+      "これらの魔物を、見つけ次第\r\n懲らしめて欲しいのだ\r\nなに、お前の腕なら容易いだろう",
+      "なんでも暴れまわっているのは\r\n一箇所だけではないらしい",
+      "少し厄介だが、よろしく頼むぞ！",
+      "おお、もう討伐してきたのか\r\n助かった、礼を言おう――\r\nそれにしても、流石はジョゼフ様のお墨付きだな！\r\nこれからも何かあった時には手を貸してくれ！"
+     ]
+    }
+   }
+  }
+ }
+}

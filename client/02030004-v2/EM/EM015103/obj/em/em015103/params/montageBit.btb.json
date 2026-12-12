@@ -1,0 +1,76 @@
+{
+ "class": "rBitTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "bit_table": {
+    "V2": {
+     "records": [
+      {
+       "bit_data": 267386881,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 71303168,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 0,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 0,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 134217728,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 16777216,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 33554432,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 0,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 0,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 0,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 0,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      },
+      {
+       "bit_data": 0,
+       "command_type": 2,
+       "command_type_name": "COMMAND_CUT"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

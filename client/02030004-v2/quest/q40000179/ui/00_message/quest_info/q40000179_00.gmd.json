@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "447d9e8ebc859a0539da21ef8c3c53221e22df5a4fd5a99bda8f399bc7c324a4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1491383271,
+       "hash_b": 3075082289,
+       "name": "q40000179_00_179",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1491383271,
+       "hash_b": 3075082289,
+       "name": "q40000179_00_179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "White Wings: Delivery (Northern Betland)",
+      "ドラワン滞在中の覚者様に、神殿より通達です\r\n任地にて入手可能な<LQIM>、<LQVA>個を神殿まで納品願います\r\n現在神殿でも備蓄が少なくなっているため、よろしくお願いします"
+     ]
+    }
+   }
+  }
+ }
+}

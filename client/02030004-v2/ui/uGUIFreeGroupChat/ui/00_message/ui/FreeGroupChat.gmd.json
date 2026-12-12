@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1354053d7fb579cd4762bab217a5abb4a888bf9d91043a4111a3a6683bbced6f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3003067509,
+       "hash_b": 3185332666,
+       "name": "fgc_title_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3609006917,
+       "hash_b": 1242816623,
+       "name": "fgc_title_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3201897788,
+       "hash_b": 1647673569,
+       "name": "fgc_cate_name",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3861602371,
+       "hash_b": 3491994158,
+       "name": "fgc_cate_joblv",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2390858713,
+       "hash_b": 3811089328,
+       "name": "fgc_cate_lobby",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 538299140,
+       "hash_b": 3667285557,
+       "name": "fgc_cate_union",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 313786926,
+       "hash_b": 3038681030,
+       "name": "fgc_cate_comment",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 429962687,
+       "hash_b": 50879819,
+       "name": "fgc_cate_number_of_participants",
+       "link": 5
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1521679332,
+       "hash_b": 352394989,
+       "name": "fgc_button_invitation",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3098823353,
+       "hash_b": 2206622930,
+       "name": "fgc_button_roomout",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1939427489,
+       "hash_b": 3696310868,
+       "name": "fgc_ana_nonfgc",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Group Chat",
+      "グループチャット",
+      "Name",
+      "Job Level",
+      "World",
+      "Clan",
+      "Comment",
+      "参加人数",
+      "Invite Members",
+      "グループから退室",
+      "グループチャットが組まれていません"
+     ]
+    }
+   }
+  }
+ }
+}

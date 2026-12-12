@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ed853751bd6251bb99cd747cef06f1f97e4d849137eb8275e6b78a2e24889065"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1268459676,
+       "hash_b": 3108989235,
+       "name": "sb_tub_sbonus_cumulative_total",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3284938118,
+       "hash_b": 1671725940,
+       "name": "sb_tub_sbonus_continuity",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 874110837,
+       "hash_b": 3180522459,
+       "name": "sb_title_sbonus_en",
+       "link": 8
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2989400932,
+       "hash_b": 2428772211,
+       "name": "sb_title_sbonus_jp",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4279514195,
+       "hash_b": 3424923869,
+       "name": "sb_ana_sbonus_continuity",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2802655639,
+       "hash_b": 2258237847,
+       "name": "sb_ana_sbonus_cumulative_total",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 613154110,
+       "hash_b": 3260722657,
+       "name": "sb_ana_get_item",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1266633716,
+       "hash_b": 4282027158,
+       "name": "sb_ana_get_rim",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2636635923,
+       "hash_b": 3695584505,
+       "name": "sb_ana_day_count",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Cumulative Stamp Bonus",
+      "Consecutive Stamp Bonus",
+      "Stamp Bonus",
+      "Stamp Bonus",
+      "(<VAL> consecutive days stamp bonus)",
+      "(<VAL> cumulative days stamp bonus)",
+      " acquired",
+      "",
+      "days"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ae337fff2126e8550ac3439f425d23e7470eb0cacb4ff3c88dd7ee543d56ea1d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 741320534,
+       "hash_b": 4209077302,
+       "name": "TUTORIAL_STEP_58",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3700317315,
+       "hash_b": 1018300176,
+       "name": "TUTORIAL_STEP_59",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3849070080,
+       "hash_b": 2094763283,
+       "name": "TUTORIAL_STEP_216",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "冒険中、あなたの体力が尽きるとその場に倒れ\r\n<COL ffdc78>《死亡状態》</COL>になってしまいます\r\n\r\n<COL ffdc78>パーティーに他のプレイヤーがいる場合、\r\n《行動不能》扱いとなり一定時間内に助け起こして\r\nもらうことでその場復帰が可能です</COL>\r\n\r\n同様に、あなたも体力の尽きた仲間がいる時は\r\n接近して【<KC TOUCH>】を押せば\r\n覚者やポーンを助けることができます",
+      "しかし、<COL ffdc78>他のプレイヤーがいない時や一定時間を\r\n超えてしまった場合は、３つの復活手段から\r\nどれかを選び復活</COL>することになります\r\n\r\n　《復活力》を使う　…体力全快でその場復活\r\n　《黄金石》を使う　…体力全快、【強化】状態で\r\n　　　　　　　　　　　その場復活\r\n　　拠点に戻る　　　…【弱化】状態となり\r\n　　　　　　　　　　　直前の拠点で復活",
+      "《復活力》、《黄金石》が無くなってしまうと\r\nその場復帰ができません\r\n\r\n「拠点に戻る」で復活できますが、\r\n<COL ffdc78>状態異常【弱化】により、基本能力が\r\n一定時間通常より低くなってしまいます</COL>\r\n\r\n《復活力》や《黄金石》の残量には\r\n常に気を配りましょう"
+     ]
+    }
+   }
+  }
+ }
+}

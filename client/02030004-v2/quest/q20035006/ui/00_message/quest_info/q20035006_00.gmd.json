@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cfddc02c420be0f131fcaa338e34318b61f79ca25d016b1f90cd001e4671a4d2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 924707624,
+       "hash_b": 1303692657,
+       "name": "q20035006_00_106",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 924707624,
+       "hash_b": 1303692657,
+       "name": "q20035006_00_106",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 924707624,
+       "hash_b": 1303692657,
+       "name": "q20035006_00_106",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 924707624,
+       "hash_b": 1303692657,
+       "name": "q20035006_00_106",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3868151162,
+       "hash_b": 2583549422,
+       "name": "q20035006_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Misty Spectres",
+      "Defeat the enemy encountered",
+      "先日から<NAME AREA>で\r\n怪しい影がうごめくのを見たと言う噂が広まっている",
+      "なんかこう、シュッて感じの、影みたいな\r\n塊みたいなもんがさ、こうガサガサっと動いてさ\r\nそんでこう、へんな匂いっていうか\r\n気配みたいなものが、ブワーっときて――\r\nんあ？　よっぱらってねえよ、おいら\r\nそれがしょうこに、ほら、この目をみなよ、へへへ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

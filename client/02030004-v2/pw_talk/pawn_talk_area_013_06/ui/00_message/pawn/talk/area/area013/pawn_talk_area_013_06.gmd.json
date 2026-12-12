@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うーん、なんでしょう？\r\nこの島に立った時から、変な気分です――\r\n何だかざわざわします",
+      "あのキノコが生えたみたいな魔物、\r\n変な粉を飛ばしたりして気持ち悪いですよね\r\n死角から襲われないように気を付けなきゃ",
+      "海を覗いたら、吸い込まれちゃいそうでした――！\r\nあ、落ちちゃうと大変ですから、\r\n覚者さまも足元には注意してくださいね",
+      "ブリアの浜辺から見る海と\r\nこの島から見下ろす海は全然違いますね！",
+      "ここ、珍しいものがありそうですね！\r\n色々探してみましょうよ、覚者さま！"
+     ]
+    }
+   }
+  }
+ }
+}

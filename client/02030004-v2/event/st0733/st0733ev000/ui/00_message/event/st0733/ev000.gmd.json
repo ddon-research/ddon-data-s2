@@ -1,0 +1,30 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あんたもジョゼフに言われたのか？\r\n《竜王の指輪》を探しに来たんだろ？",
+      "指輪の気配かどうかは分からないが\r\nほら――感じないか？",
+      "瘴気にまみれているが、相当強い竜力だ",
+      "結晶が手に入ったら儲けものだぜ\r\nなにせ、竜力をたっぷり吸収した物質だ",
+      "武具のクラフトに使えれば\r\nすごい逸品になるかもな",
+      "まあ、それはさておき――",
+      "何にせよ、ここを突破できなきゃ\r\n始まらないらしい",
+      "さ、お目当て求めて向かうとするか"
+     ]
+    }
+   }
+  }
+ }
+}

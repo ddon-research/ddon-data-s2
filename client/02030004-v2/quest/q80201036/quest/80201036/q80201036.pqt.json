@@ -1,0 +1,80 @@
+{
+ "class": "rPawnQuestTalk",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "pawn_quest_talk": {
+    "V1": {
+     "talk_data_list": [
+      {
+       "group_serial": 20489,
+       "msg_type": 9,
+       "msg_type_name": "MSGTYPE_PHOTO_ORDER_UI",
+       "res_type": 1,
+       "res_type_name": "RESTYPE_QUEST",
+       "parsonality": 1
+      },
+      {
+       "group_serial": 20490,
+       "msg_type": 9,
+       "msg_type_name": "MSGTYPE_PHOTO_ORDER_UI",
+       "res_type": 1,
+       "res_type_name": "RESTYPE_QUEST",
+       "parsonality": 2
+      },
+      {
+       "group_serial": 20491,
+       "msg_type": 9,
+       "msg_type_name": "MSGTYPE_PHOTO_ORDER_UI",
+       "res_type": 1,
+       "res_type_name": "RESTYPE_QUEST",
+       "parsonality": 3
+      },
+      {
+       "group_serial": 20492,
+       "msg_type": 9,
+       "msg_type_name": "MSGTYPE_PHOTO_ORDER_UI",
+       "res_type": 1,
+       "res_type_name": "RESTYPE_QUEST",
+       "parsonality": 4
+      },
+      {
+       "group_serial": 20493,
+       "msg_type": 9,
+       "msg_type_name": "MSGTYPE_PHOTO_ORDER_UI",
+       "res_type": 1,
+       "res_type_name": "RESTYPE_QUEST",
+       "parsonality": 5
+      },
+      {
+       "group_serial": 20494,
+       "msg_type": 9,
+       "msg_type_name": "MSGTYPE_PHOTO_ORDER_UI",
+       "res_type": 1,
+       "res_type_name": "RESTYPE_QUEST",
+       "parsonality": 6
+      },
+      {
+       "group_serial": 20495,
+       "msg_type": 9,
+       "msg_type_name": "MSGTYPE_PHOTO_ORDER_UI",
+       "res_type": 1,
+       "res_type_name": "RESTYPE_QUEST",
+       "parsonality": 7
+      },
+      {
+       "group_serial": 20496,
+       "msg_type": 9,
+       "msg_type_name": "MSGTYPE_PHOTO_ORDER_UI",
+       "res_type": 1,
+       "res_type_name": "RESTYPE_QUEST",
+       "parsonality": 8
+      }
+     ]
+    }
+   }
+  }
+ }
+}

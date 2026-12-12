@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "51b275535ca2121f42161eb8ef5d8415fcca7d27c58a6689d7aa7cdb9a93dc3a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 341680121,
+       "hash_b": 1697418297,
+       "name": "q20040004_00_54",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 341680121,
+       "hash_b": 1697418297,
+       "name": "q20040004_00_54",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 341680121,
+       "hash_b": 1697418297,
+       "name": "q20040004_00_54",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 341680121,
+       "hash_b": 1697418297,
+       "name": "q20040004_00_54",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2050133753,
+       "hash_b": 3870306019,
+       "name": "q20040004_00_986",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1939488914,
+       "hash_b": 3756357809,
+       "name": "q20040004_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1235792249,
+       "hash_b": 2285021372,
+       "name": "q20040004_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Cause of the Hot Springs Blockage",
+      "依頼者の願いを聞き入れ\r\n温泉の水路不良の原因を探る",
+      "<NAME AREA>の何処かに\r\n覚者の探索能力を見込み、相談したい者がいるという",
+      "私、昔キノザで働いてたことがあるんです\r\n毎年少しずつ泉質が変化するらしくて\r\n常連客はその違いを楽しんでいるみたいですよ\r\nそのへんを語るディープなお客が必ずいるそうです\r\n面白いですよね",
+      "Investigate the Kinoza Flood Control Channel",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

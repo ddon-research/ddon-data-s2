@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3610f4ae571a93cf06c183b772c689e4c9d5f390a1c0ae39d18708e983760441"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2867057071,
+       "hash_b": 4182908102,
+       "name": "TUTORIAL_STEP_160",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3486432034,
+       "hash_b": 1653901518,
+       "name": "TUTORIAL_STEP_294",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "敵の攻撃や高所落下など、旅に危険はつきものです\r\n体力の回復手段は常に用意しておきましょう\r\n\r\nプリーストなどの回復魔法が主な回復手段に\r\nなりますが、<COL ffdc78>回復魔法では減少した体力のうち\r\n《治癒上限値》（白いゲージ）分までしか\r\n回復できません</COL>\r\n\r\n体力回復用アイテム、宿も活用し\r\nより万全の状態に整えてください",
+      "また、敵の特殊攻撃や地形の影響で\r\n<COL ffdc78>《状態異常》</COL>と呼ばれるペナルティーを\r\n受ける場合があります\r\n\r\nその場合も、治療魔法や異常治療効果のある\r\nアイテム、宿を利用して状態異常の解消を\r\n行ってください"
+     ]
+    }
+   }
+  }
+ }
+}

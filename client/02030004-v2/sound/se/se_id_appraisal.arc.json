@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\id\\id_appraisal\\wave\\id_appraisal",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_appraisal\\id_appraisal",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_appraisal\\id_appraisal",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "class": "rMotionList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "motion_list": {
+    "V67": {
+     "blocks": [
+      {
+       "Motion": {
+        "param": 3,
+        "frame_num": 801,
+        "loop_frame": -1,
+        "base_trans": [0.0, 0.0, 0.0, 0.0],
+        "base_quat": [0.0, 0.0, 0.0, 1.0],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 4
+       }
+      },
+      {
+       "Motion": {
+        "param": 9,
+        "frame_num": 801,
+        "loop_frame": -1,
+        "base_trans": [0.0, 0.0, 0.0, 0.0],
+        "base_quat": [0.0, 0.0, 0.0, 1.0],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 14
+       }
+      },
+      {
+       "Motion": {
+        "param": 3,
+        "frame_num": 801,
+        "loop_frame": -1,
+        "base_trans": [0.0, 0.0, 0.0, 0.0],
+        "base_quat": [0.0, 0.0, 0.0, 1.0],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 1,
+        "reserved": 0,
+        "seq_info": 19
+       }
+      },
+      {
+       "Params": [
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 5
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 6
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 7
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 8
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Params": [
+        {
+         "kind": 11,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "keys": 12,
+         "value": [0.0, 0.0, 0.0, 1.0],
+         "ex": 10
+        },
+        {
+         "kind": 4,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "keys": 13,
+         "value": [0.0, 0.0, 0.0, 1.0],
+         "ex": 11
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [0.058880378, 1.0, 1.0, 0.001734972],
+        "bottom": [0.0, 0.0, 0.0, 0.998265]
+       }
+      },
+      {
+       "ParamEx": {
+        "range": [0.00001, 10104.642, 0.00001, 0.00001],
+        "bottom": [0.0, -10000.0, 0.0, 0.0]
+       }
+      },
+      {
+       "Keys": "CAD+/wgA/v8IAP7/CAD+/wgA/v8IAP7/CAD+/wgA/v8IAP7/CAD+/wgA/v8IAP7/CAD+/wgA/v8IAP7/CAD+/wgA/v8IAP7/CAD+/wgA/v8IAP7/CAD+/wgA/v8IAP7/CAD+XwgA/p/4PwLw+D8C8Pg/AkD4PwIQwz6bEHw7LBKo9lMUy/CyJgbk7RonXnIcUhl+HQpWGR7VFE0eO9RlHh3TkR6DUqgu4lUgHlsVNy4Kk5Qeg1KoHsFSnz6XFFce1RRNvtUUTR4pVT8exhUlHhuWFi4+VGUuG5YWLtUUTf7VFE3+1RRN/tUUTf7VFE3+1RRN/tUUTf7VFE3+1RRN/tUUTf7VFE3+1RRN/tUUTf7VFE3+1RRN/tUUTf7VFE3+1RRN/tUUTf7VFE3+1RRN/tUUTf7VFE3+1RRNPtUUTQ4="
+      },
+      {
+       "Keys": "CABR/QgAbQEIAFH9CAABAAgAsv0IAAEACABF/ggAAQAIAKP+CAABAAgA9/4IAAEACABB/wgAAQAIAH3/CAACAAgA3f8IAAEACAD4/wgAIgAIAPj/CAABAAgA8/8IAAEACADk/wgAAQAIAMj/CAABAAgAmv8IAAEACABZ/wgAAQAIABD/CAABAAgArP4IAAIACADF/QgAAQAIAHz9CAAFAAgAfP0IAAEACAB2/QgAAQAIAGf9CAABAAgAQf0IAAEACAAL/QgAAQAIAMb8CAABAAgAafwIAAEACAD0+wgAAQAIAG37CAABAAgAZvsIAAwACABj+wgAAQAIAFj7CAABAAgARvsIAAEACAAn+wgAAQAIAPb6CAACAAgAfvoIAAEACAAx+ggAAgAIAIr5CAABAAgAP/kIAAUACAA7+QgAAQAIACb5CAABAAgA/PgIAAEACADG+AgAAQAIAH34CAABAAgAHPgIAAEACACc9wgAAgAIAHL2CAABAAgA1PUIAAEACAAv9QgAAQAIAIH0CAABAAgAyvMIAAEACAAH8wgAAQAIAC3yCAABAAgAM/EIAAEACAAf8AgAAQAIAPTuCAABAAgAuO0IAAEACABw7AgAAwAIAHnoCAABAAgALecIAAEACADt5QgAAQAIAFLkCAABAAgArOIIAA4ACAAVywgAEgAIAKasCAAWAAgAWYcIACMACADeSwgAJAAIAK8OCAAIAAgAGwEIAAEACAAIAAgAtQAIAAgACAAAAA=="
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 15
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 16
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 17
+        },
+        {
+         "work": [100, 101, 102, 105, 120, 121, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 18
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 225],
+        [32, 1],
+        [0, 139],
+        [1, 1],
+        [0, 1],
+        [16, 1],
+        [0, 40],
+        [2, 1],
+        [0, 17],
+        [1, 1],
+        [0, 19],
+        [8, 1],
+        [0, 13],
+        [4, 1],
+        [0, 340]
+       ]
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 20
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 21
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 22
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 23
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 801]
+       ]
+      }
+     ],
+     "motions": [0, 1, 2]
+    }
+   }
+  }
+ }
+}

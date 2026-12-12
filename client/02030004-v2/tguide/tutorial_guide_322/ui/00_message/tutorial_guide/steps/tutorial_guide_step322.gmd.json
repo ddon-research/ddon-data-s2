@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5fe79718e81c2ecdcf159daaa0992d16d6da84460596877e578760a64c67baee"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2116880849,
+       "hash_b": 3504449190,
+       "name": "TUTORIAL_STEP_511",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 951020962,
+       "hash_b": 1744006590,
+       "name": "TUTORIAL_STEP_531",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《大地の怒り》</COL>は最大４人のパーティーで\r\n《<AREA 15>》に現れた巨大な甲竜と戦う\r\nエクストリームミッションです",
+      "また、他の魔物が《<SPOT 877>村》を襲わないように\r\n<NPC 501>たちが各地で奮闘しています\r\n彼らに助勢して魔物を殲滅できれば\r\n制限時間を延長することができます\r\n\r\nどの敵に挑むかはあなたの判断次第です\r\n限られた時間を有効に使いましょう"
+     ]
+    }
+   }
+  }
+ }
+}

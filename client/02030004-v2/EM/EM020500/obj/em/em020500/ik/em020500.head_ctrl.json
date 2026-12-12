@@ -1,0 +1,52 @@
+{
+ "class": "rHeadCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "head_ctrl": {
+    "V1": {
+     "head": {
+      "base_jnt_no": 4,
+      "base_angle_speed": 5.0,
+      "base_angle_limit_x": 30.0,
+      "base_angle_limit_y": 30.0,
+      "pitch_speed": 2.0,
+      "base_pitch_limit_x": 30.0,
+      "base_pitch_limit_y": 30.0,
+      "safe_range_x": 300.0,
+      "safe_range_y": 100.0,
+      "motion_sync": 0,
+      "seq_page": 2,
+      "seq_no": 18
+     },
+     "records": [
+      {
+       "jnt_no": 4,
+       "angle_blend": 0.5,
+       "angle_limit_x": 180.0,
+       "angle_limit_y": 180.0,
+       "local": true,
+       "local_axis": 1,
+       "pitch_blend": 0.5,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 0.0
+      },
+      {
+       "jnt_no": 2,
+       "angle_blend": 0.5,
+       "angle_limit_x": 180.0,
+       "angle_limit_y": 180.0,
+       "local": true,
+       "local_axis": 1,
+       "pitch_blend": 0.5,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 20.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

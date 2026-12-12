@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f3f06c9b013d66cf2b48de79b933852d9ef95264b08afd6cedeca68e8f28721f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 88262558,
+       "hash_b": 3090423607,
+       "name": "q40200038_00_339",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 88262558,
+       "hash_b": 3090423607,
+       "name": "q40200038_00_339",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クセになる味",
+      "以前、とあるルートで送ってもらった<LQIM>の味が忘れられんのだ――\r\nもう一度、あの複雑な風味を味わいたい！\r\n今度は<LQVA>つほど手に入れて、別の調理法も試してみたい！\r\nさて、私の言いたいことはわかったな？　なるべく急いで頼むぞ"
+     ]
+    }
+   }
+  }
+ }
+}

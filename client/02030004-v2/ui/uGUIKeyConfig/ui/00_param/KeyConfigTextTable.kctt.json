@@ -1,0 +1,490 @@
+{
+ "class": "rKeyConfigTextTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "key_config_text_table": {
+    "V1": {
+     "records": [
+      {
+       "key_custom": 28,
+       "detail_msg_id": 0,
+       "sort_no": 1000,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 29,
+       "detail_msg_id": 1,
+       "sort_no": 1001,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 30,
+       "detail_msg_id": 2,
+       "sort_no": 1002,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 31,
+       "detail_msg_id": 3,
+       "sort_no": 1003,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 32,
+       "detail_msg_id": 4,
+       "sort_no": 1040,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 34,
+       "detail_msg_id": 5,
+       "sort_no": 4000,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 35,
+       "detail_msg_id": 6,
+       "sort_no": 4001,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 36,
+       "detail_msg_id": 7,
+       "sort_no": 4002,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 37,
+       "detail_msg_id": 8,
+       "sort_no": 4003,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 57,
+       "detail_msg_id": 9,
+       "sort_no": 3010,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 58,
+       "detail_msg_id": 10,
+       "sort_no": 3020,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 68,
+       "detail_msg_id": 11,
+       "sort_no": 3201,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 69,
+       "detail_msg_id": 12,
+       "sort_no": 3202,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 70,
+       "detail_msg_id": 13,
+       "sort_no": 3203,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 71,
+       "detail_msg_id": 14,
+       "sort_no": 3204,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 72,
+       "detail_msg_id": 15,
+       "sort_no": 3205,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 73,
+       "detail_msg_id": 16,
+       "sort_no": 3206,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 74,
+       "detail_msg_id": 17,
+       "sort_no": 3207,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 75,
+       "detail_msg_id": 18,
+       "sort_no": 3208,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 76,
+       "detail_msg_id": 19,
+       "sort_no": 3209,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 77,
+       "detail_msg_id": 20,
+       "sort_no": 3210,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 78,
+       "detail_msg_id": 21,
+       "sort_no": 3211,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 79,
+       "detail_msg_id": 22,
+       "sort_no": 3212,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 1,
+       "detail_msg_id": 23,
+       "sort_no": 1020,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 2,
+       "detail_msg_id": 24,
+       "sort_no": 1010,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 12,
+       "detail_msg_id": 25,
+       "sort_no": 1060,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 13,
+       "detail_msg_id": 26,
+       "sort_no": 1061,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 9,
+       "detail_msg_id": 27,
+       "sort_no": 2010,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 3,
+       "detail_msg_id": 28,
+       "sort_no": 1050,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 8,
+       "detail_msg_id": 29,
+       "sort_no": 1110,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 14,
+       "detail_msg_id": 32,
+       "sort_no": 1102,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 15,
+       "detail_msg_id": 33,
+       "sort_no": 1103,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 16,
+       "detail_msg_id": 30,
+       "sort_no": 1100,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 17,
+       "detail_msg_id": 31,
+       "sort_no": 1101,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 11,
+       "detail_msg_id": 34,
+       "sort_no": 3000,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 46,
+       "detail_msg_id": 35,
+       "sort_no": 3400,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 47,
+       "detail_msg_id": 36,
+       "sort_no": 3402,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 48,
+       "detail_msg_id": 37,
+       "sort_no": 3401,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 50,
+       "detail_msg_id": 39,
+       "sort_no": 3406,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 49,
+       "detail_msg_id": 38,
+       "sort_no": 3408,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 51,
+       "detail_msg_id": 40,
+       "sort_no": 3405,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 52,
+       "detail_msg_id": 41,
+       "sort_no": 3403,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 53,
+       "detail_msg_id": 42,
+       "sort_no": 3407,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 54,
+       "detail_msg_id": 43,
+       "sort_no": 3404,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 56,
+       "detail_msg_id": 44,
+       "sort_no": 3200,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 105,
+       "detail_msg_id": 45,
+       "sort_no": 3100,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 60,
+       "detail_msg_id": 46,
+       "sort_no": 4200,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 59,
+       "detail_msg_id": 47,
+       "sort_no": 4201,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 61,
+       "detail_msg_id": 48,
+       "sort_no": 4300,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 62,
+       "detail_msg_id": 49,
+       "sort_no": 4202,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 63,
+       "detail_msg_id": 50,
+       "sort_no": 4203,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 64,
+       "detail_msg_id": 51,
+       "sort_no": 4400,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 65,
+       "detail_msg_id": 52,
+       "sort_no": 4401,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 66,
+       "detail_msg_id": 53,
+       "sort_no": 4402,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 67,
+       "detail_msg_id": 54,
+       "sort_no": 4403,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 84,
+       "detail_msg_id": 55,
+       "sort_no": 4100,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 83,
+       "detail_msg_id": 56,
+       "sort_no": 4101,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 85,
+       "detail_msg_id": 57,
+       "sort_no": 4102,
+       "group_msg_id": 3
+      },
+      {
+       "key_custom": 106,
+       "detail_msg_id": 58,
+       "sort_no": 3101,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 107,
+       "detail_msg_id": 59,
+       "sort_no": 3102,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 108,
+       "detail_msg_id": 60,
+       "sort_no": 3103,
+       "group_msg_id": 2
+      },
+      {
+       "key_custom": 4,
+       "detail_msg_id": 61,
+       "sort_no": 2040,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 18,
+       "detail_msg_id": 62,
+       "sort_no": 2250,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 23,
+       "detail_msg_id": 64,
+       "sort_no": 1070,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 24,
+       "detail_msg_id": 65,
+       "sort_no": 2060,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 33,
+       "detail_msg_id": 66,
+       "sort_no": 1030,
+       "group_msg_id": 0
+      },
+      {
+       "key_custom": 25,
+       "detail_msg_id": 67,
+       "sort_no": 2030,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 22,
+       "detail_msg_id": 68,
+       "sort_no": 2200,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 20,
+       "detail_msg_id": 69,
+       "sort_no": 2210,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 86,
+       "detail_msg_id": 71,
+       "sort_no": 2240,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 27,
+       "detail_msg_id": 72,
+       "sort_no": 2100,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 10,
+       "detail_msg_id": 73,
+       "sort_no": 2000,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 5,
+       "detail_msg_id": 74,
+       "sort_no": 2050,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 88,
+       "detail_msg_id": 75,
+       "sort_no": 2070,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 90,
+       "detail_msg_id": 76,
+       "sort_no": 2020,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 87,
+       "detail_msg_id": 77,
+       "sort_no": 2230,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 89,
+       "detail_msg_id": 78,
+       "sort_no": 2090,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 92,
+       "detail_msg_id": 79,
+       "sort_no": 2220,
+       "group_msg_id": 1
+      },
+      {
+       "key_custom": 129,
+       "detail_msg_id": 80,
+       "sort_no": 1105,
+       "group_msg_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

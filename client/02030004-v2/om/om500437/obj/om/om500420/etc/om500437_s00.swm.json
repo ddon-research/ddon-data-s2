@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [293.80463, 111.43631, 300.6374, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-142.82632, -17.22623, -137.8728, 0.0],
+       "low": 210,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [272.75104, 65.94762, 269.14337, 0.0],
+       "vertex_base": 840,
+       "quant_offset": [-126.265305, 7.522157, -121.12769, 0.0],
+       "low": 112,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [293.80463, 111.43631, 300.6374, 0.0],
+       "vertex_base": 1288,
+       "quant_offset": [-142.82632, -17.22623, -137.8728, 0.0],
+       "low": 210,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [305.08746, 111.43631, 182.38412, 0.0],
+       "vertex_base": 2128,
+       "quant_offset": [-142.82632, -17.22623, -80.764046, 0.0],
+       "low": 77,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": true,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 609,
+       "item_shape": "object origin,weight",
+       "sha256": "599a60168cfd6c12ca17d349ac33fb648606bff20cd609d701bb8b9f97f68cd8"
+      }
+     }
+    }
+   }
+  }
+ }
+}

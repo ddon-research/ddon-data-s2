@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 386,
+     "polygon_num": 360,
+     "texture_num": 0,
+     "bounding_sphere": [-11.869591, -0.9341631, 0.9564028, 87.91334],
+     "bounding_box": [-97.991066, -32.02827, -27.681402, 0.0, 74.251884, 30.159945, 29.594208, 0.0],
+     "model_info": {
+      "middist": 3000,
+      "lowdist": 5000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-11.869591, -0.9341631, 0.9564028, 95.93684]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_m00_139"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 386,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 1080,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 385,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-11.869591, -0.9341631, 0.9564028, 87.91334],
+         "aabb": [-97.991066, -32.02827, -27.681402, 0.0, 74.251884, 30.159945, 29.594208, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -11.869591, -0.9341631, 0.9564028, 1.0, 86.121475, 31.094109, 28.637806, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:9264-bytes:sha256-of-text:cbe825d9194ceed3",
+     "indices": "omitted:base64:2160-bytes:sha256-of-text:ec892487aa2c441b"
+    }
+   }
+  }
+ }
+}

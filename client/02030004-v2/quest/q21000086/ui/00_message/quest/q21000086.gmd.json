@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "そろそろこの島にも慣れてきた頃か？\r\nだが、そういう時期が一番恐ろしいのだ！\r\nお前は腕は確かだが――慢心がないか心配だ",
+      "腕試しと言うのも妙だが――\r\n今、島内にいる魔物を討伐してきて欲しい\r\n初心忘れるべからず！　大切なことだぞ",
+      "真の強者とは常に生まれ変わり続ける\r\n昨日より今日、今日より明日とな",
+      "よくやったな！　さすがだ\r\nより高みを目指すなら常に初心を忘れず\r\n鍛錬を続けることだ\r\nお前なら、大丈夫そうだな！"
+     ]
+    }
+   }
+  }
+ }
+}

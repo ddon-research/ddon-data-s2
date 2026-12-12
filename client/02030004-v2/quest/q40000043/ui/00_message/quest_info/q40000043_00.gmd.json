@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "46e6c2c5d4ae11117ed75357b8aabd53e637ec2cb9113bc9ffd44a1d9f740840"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1056692729,
+       "hash_b": 321461882,
+       "name": "q40000043_00_43",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1056692729,
+       "hash_b": 321461882,
+       "name": "q40000043_00_43",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Out of Water",
+      "井戸から嫌な臭いがしたんで、川へ水汲みにいったんだよ\r\nそしたら<LQEM>に追っかけられちまって！　<LQVA>体いたかねぇ\r\nおっかないったらありゃしない\r\nもうあんな思いはしたくないよ、誰か退治しておくれ"
+     ]
+    }
+   }
+  }
+ }
+}

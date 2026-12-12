@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4835e26ae2663cf008926bac01940cca3d24e81495b8716f5b9303f91eff5383"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2356352454,
+       "hash_b": 2839281725,
+       "name": "q60207001_00_138",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2356352454,
+       "hash_b": 2839281725,
+       "name": "q60207001_00_138",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1184198560,
+       "hash_b": 3319072705,
+       "name": "q60207001_00_1966",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3737184727,
+       "hash_b": 2451478142,
+       "name": "q60207001_00_1967",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 890954616,
+       "hash_b": 1032434944,
+       "name": "q60207001_00_1965",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Deenan Woods Trial: A Roar of Absolute Zero",
+      "ディナン深層林の問題解決のため\r\n飛天のテラスを調査し\r\nウィルムを討伐する",
+      "飛天のテラスへ向かいウィルムを発見する",
+      "ウィルムを討伐する",
+      "Report to Rondejeel in Secret Bowmaker's Home"
+     ]
+    }
+   }
+  }
+ }
+}

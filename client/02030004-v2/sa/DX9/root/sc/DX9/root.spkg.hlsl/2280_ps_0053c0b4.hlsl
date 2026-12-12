@@ -1,0 +1,103 @@
+float4 CBScreen__packed1 : register(c28);
+float4 CBViewProjection__packed4 : register(c29);
+sampler2D SSPoint__tDepthMap : register(s0);
+sampler2D SSShadowVariance__tShadowMapCombine : register(s1);
+row_major float4x4 fProj : register(c24);
+struct sShadowReceiveParam_t
+{
+    float4 __packed0;
+    float4 __packed1;
+    float4 fShadowRange;
+    row_major float4x4 fShadowProjectNear;
+    row_major float4x4 fShadowProjectMiddle;
+    row_major float4x4 fShadowProjectFar;
+    float4 __packed15;
+    float4 __packed16;
+    float4 fShadowMapSize;
+    row_major float3x4 fShadowRangeMat;
+    float4 __packed21;
+    float4 __packed22;
+};
+sShadowReceiveParam_t sShadowReceiveParam : register(c1);
+
+void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    float4 r3;
+    float4 r4;
+    float4 r5;
+    r0.xy = float2(0.5, 0.5) + vPos;
+    r0.xy = r0.xy * CBScreen__packed1.zw;
+    r0 = tex2D(SSPoint__tDepthMap, r0.xy);
+    r0.x = dot(r0.xyz, float3(1.0, 0.003921569, 1.53787e-5));
+    r0.x = r0.x + fProj[2].z;
+    r0.x = 1.0 / r0.x;
+    r0.y = r0.x * fProj[3].z;
+    [branch] if (r0.y < sShadowReceiveParam.fShadowRange.z) {
+        r1.xyz = r0.yyy * v0 + CBViewProjection__packed4.xyz;
+        r2.xy = sShadowReceiveParam.fShadowRange.xy;
+        r0.zw = fProj[3].zz * r0.xx + -r2.xy;
+        r3.xyz = r1.yyy * sShadowReceiveParam.fShadowProjectNear[1].xyz;
+        r3.xyz = r1.xxx * sShadowReceiveParam.fShadowProjectNear[0].xyz + r3.xyz;
+        r3.xyz = r1.zzz * sShadowReceiveParam.fShadowProjectNear[2].xyz + r3.xyz;
+        r3.xyz = r3.xyz + sShadowReceiveParam.fShadowProjectNear[3].xyz;
+        r4.xyz = r1.yyy * sShadowReceiveParam.fShadowProjectMiddle[1].xyz;
+        r4.xyz = r1.xxx * sShadowReceiveParam.fShadowProjectMiddle[0].xyz + r4.xyz;
+        r4.xyz = r1.zzz * sShadowReceiveParam.fShadowProjectMiddle[2].xyz + r4.xyz;
+        r4.xyz = r4.xyz + sShadowReceiveParam.fShadowProjectMiddle[3].xyz;
+        r5.xyz = r1.yyy * sShadowReceiveParam.fShadowProjectFar[1].xyz;
+        r1.xyw = r1.xxx * sShadowReceiveParam.fShadowProjectFar[0].xyz + r5.xyz;
+        r1.xyz = r1.zzz * sShadowReceiveParam.fShadowProjectFar[2].xyz + r1.xyw;
+        r1.xyz = r1.xyz + sShadowReceiveParam.fShadowProjectFar[3].xyz;
+        r5.xyz = (r0.www >= 0 ? r1.xyz : r4.xyz);
+        r3.xyz = (r0.zzz >= 0 ? r5.xyz : r3.xyz);
+        r1.xyz = (r0.zzz >= 0 ? r1.xzy : r4.xzy);
+        r2 = r2.xyxy * float4(0.9, 0.9, 0.1, 0.1);
+        r0.xw = fProj[3].zz * r0.xx + -r2.xy;
+        r2.x = 1.0 / r2.z;
+        r2.y = 1.0 / r2.w;
+        r0.xw = saturate(r0.xw * r2.xy);
+        r2.xy = r0.xw * float2(-2.0, -2.0) + float2(3.0, 3.0);
+        r0.xw = r0.xw * r0.xw;
+        r0.xw = r0.xw * r2.xy;
+        r0.x = (r0.z >= 0 ? r0.w : r0.x);
+        r3.w = 0.0;
+        r2 = tex2Dlod(SSShadowVariance__tShadowMapCombine, r3.xyww);
+        r1.w = 0.0;
+        r4 = tex2Dlod(SSShadowVariance__tShadowMapCombine, r1.xzww);
+        r2.xz = r2.xy;
+        r2.yw = r4.xy;
+        r0.zw = r2.xy * -r2.xy + r2.zw;
+        r1.zw = max(r0.zw, sShadowReceiveParam.__packed21.ww);
+        r0.zw = min(r1.zw, float2(1.0, 1.0));
+        r1.x = r3.z;
+        r1.xy = -r2.xy + r1.xy;
+        r1.zw = r1.xy * r1.xy + r0.zw;
+        r2.x = 1.0 / r1.z;
+        r2.y = 1.0 / r1.w;
+        r0.zw = r0.zw * r2.xy;
+        r1.xy = (r1.xy >= 0 ? float2(1.0, 1.0) : float2(0.0, 0.0));
+        r2.x = log2(r0.z);
+        r2.y = log2(r0.w);
+        r0.zw = r2.xy * sShadowReceiveParam.__packed22.xx;
+        r2.x = exp2(r0.z);
+        r2.y = exp2(r0.w);
+        r0.zw = -r2.xy + float2(1.0, 1.0);
+        r0.z = r0.z * r1.x;
+        r0.w = r1.y * r0.w + -r0.z;
+        r0.x = r0.x * r0.w + r0.z;
+    } else {
+        r0.x = 0.0;
+    }
+    r0.w = sShadowReceiveParam.fShadowRange.w;
+    r0.z = r0.y * r0.w + -sShadowReceiveParam.__packed22.y;
+    r0.y = r0.y * r0.w + -1.0;
+    r0.y = saturate(r0.y * -5.0);
+    r0.w = r0.y * -2.0 + 3.0;
+    r0.y = r0.y * r0.y;
+    r0.y = r0.y * r0.w;
+    r0.y = (r0.z >= 0 ? r0.y : 0.0);
+    oC0 = r0.yyyy * r0.xxxx;
+}

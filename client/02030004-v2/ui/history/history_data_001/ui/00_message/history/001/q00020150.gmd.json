@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ca3939f99696912ab5e51106fa05f8ae662b8388e6a7b397dd2662dc8a70fe0d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3366203443,
+       "hash_b": 934898882,
+       "name": "HISTORY_STEP_102",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　フィンダムに到着した覚者たちは、早速拠点を定め\r\n活動を開始した\r\n\r\n　かの大地と命を育んでいるのは“芯なる樹”を中心\r\nとする竜力の浄化と循環の構造だ。その機能が失われ\r\n大陸全体に汚れた竜力が巡るようになってしまったら\r\nしい\r\n\r\n　原因がわかっているのであれば、解法も自ずと見え\r\nてくるはずだ\r\n\r\n　フィンダムにはわたしが最も信頼する覚者とその盟\r\n友たちを派遣した。あの者たちなら、期待以上の成果\r\nを持ち帰ってくれるだろう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,505 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3c7f6cbde26053d031a64b6a2bc1728e4a4d008bb5b0fc3ea05392be9467a9b2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 522794606,
+       "hash_b": 2641157641,
+       "name": "msg_ShopTitle_Charges00",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3909837791,
+       "hash_b": 37191901,
+       "name": "msg_ShopTitle_Charges01",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 672963405,
+       "hash_b": 2024498656,
+       "name": "msg_ShopTitle_Charges02",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3728658172,
+       "hash_b": 3891280692,
+       "name": "msg_ShopTitle_Charges03",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1900178472,
+       "hash_b": 2375200666,
+       "name": "msg_ShopTitle_Charges04",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2271230361,
+       "hash_b": 315224398,
+       "name": "msg_ShopTitle_Charges05",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1182253323,
+       "hash_b": 1750406259,
+       "name": "msg_ShopTitle_Charges06",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2958398650,
+       "hash_b": 4144908967,
+       "name": "msg_ShopTitle_Charges07",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3288302306,
+       "hash_b": 3163569455,
+       "name": "msg_ShopTitle_Charges08",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 903731027,
+       "hash_b": 600531963,
+       "name": "msg_ShopTitle_Charges09",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2746849057,
+       "hash_b": 474846106,
+       "name": "msg_ShopTitle_Charges10",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1436271248,
+       "hash_b": 2199309646,
+       "name": "msg_ShopTitle_Charges11",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2492217858,
+       "hash_b": 4186581107,
+       "name": "msg_ShopTitle_Charges12",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1655599027,
+       "hash_b": 1725003431,
+       "name": "msg_ShopTitle_Charges13",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3453144423,
+       "hash_b": 213115401,
+       "name": "msg_ShopTitle_Charges14",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1005623510,
+       "hash_b": 2481503453,
+       "name": "msg_ShopTitle_Charges15",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 4209467460,
+       "hash_b": 3916716512,
+       "name": "msg_ShopTitle_Charges16",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 214250997,
+       "hash_b": 1982793524,
+       "name": "msg_ShopTitle_Charges17",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2137990061,
+       "hash_b": 1035038908,
+       "name": "msg_ShopTitle_Charges18",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2303555100,
+       "hash_b": 2733256296,
+       "name": "msg_ShopTitle_Charges19",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3178853041,
+       "hash_b": 1147093870,
+       "name": "msg_ShopTitle_Charges20",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1264264960,
+       "hash_b": 3674480058,
+       "name": "msg_ShopTitle_Charges21",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2320293778,
+       "hash_b": 2711156871,
+       "name": "msg_ShopTitle_Charges22",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2087619107,
+       "hash_b": 1053009491,
+       "name": "msg_ShopTitle_Charges23",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3541182711,
+       "hash_b": 1419850493,
+       "name": "msg_ShopTitle_Charges24",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 623934790,
+       "hash_b": 3422186537,
+       "name": "msg_ShopTitle_Charges25",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3237882732,
+       "hash_b": 3219319744,
+       "name": "msg_ShopTitle_Charges33",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3827795412,
+       "hash_b": 2976286996,
+       "name": "msg_ShopTitle_Charges26",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 302370917,
+       "hash_b": 775804864,
+       "name": "msg_ShopTitle_Charges27",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1638909501,
+       "hash_b": 1705222216,
+       "name": "msg_ShopTitle_Charges28",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2542637964,
+       "hash_b": 4210622108,
+       "name": "msg_ShopTitle_Charges29",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 32101374,
+       "hash_b": 3313372925,
+       "name": "msg_ShopTitle_Charges30",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 4157310543,
+       "hash_b": 1512394793,
+       "name": "msg_ShopTitle_Charges31",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 920420061,
+       "hash_b": 549041428,
+       "name": "msg_ShopTitle_Charges32",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1870825912,
+       "hash_b": 3581968238,
+       "name": "msg_ShopTitle_Charges34",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2577456137,
+       "hash_b": 1255875002,
+       "name": "msg_ShopTitle_Charges35",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1488397467,
+       "hash_b": 810009735,
+       "name": "msg_ShopTitle_Charges36",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2929029418,
+       "hash_b": 2937887315,
+       "name": "msg_ShopTitle_Charges37",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3711919986,
+       "hash_b": 3833785819,
+       "name": "msg_ShopTitle_Charges38",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 723333827,
+       "hash_b": 2077864719,
+       "name": "msg_ShopTitle_Charges39",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2163784081,
+       "hash_b": 4101694086,
+       "name": "msg_ShopTitle_Charges40",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1994058784,
+       "hash_b": 1797373010,
+       "name": "msg_ShopTitle_Charges41",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3083670706,
+       "hash_b": 297621871,
+       "name": "msg_ShopTitle_Charges42",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1106198787,
+       "hash_b": 2397439931,
+       "name": "msg_ShopTitle_Charges43",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 4002669527,
+       "hash_b": 3833893653,
+       "name": "msg_ShopTitle_Charges44",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 414299750,
+       "hash_b": 2078264769,
+       "name": "msg_ShopTitle_Charges45",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 3651555060,
+       "hash_b": 21178620,
+       "name": "msg_ShopTitle_Charges46",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 797186885,
+       "hash_b": 2652403240,
+       "name": "msg_ShopTitle_Charges47",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 1546521885,
+       "hash_b": 3582329248,
+       "name": "msg_ShopTitle_Charges48",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 2852935852,
+       "hash_b": 1256021876,
+       "name": "msg_ShopTitle_Charges49",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1013455070,
+       "hash_b": 1968942869,
+       "name": "msg_ShopTitle_Charges50",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3393867119,
+       "hash_b": 3925930433,
+       "name": "msg_ShopTitle_Charges51",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 190690813,
+       "hash_b": 2426148092,
+       "name": "msg_ShopTitle_Charges52",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Available for free!",
+      "Expanded Storage Box is usable!",
+      "Camp Storage Box is usable!",
+      "Quest limit is increased!",
+      "商品%s！",
+      "Total possible exhibitions increased by %s!",
+      "Support goods increased by %sx!",
+      "Rare item reward chance increased!",
+      "Rift Crystal reward increased by %sx!",
+      "Reward items increased!",
+      "XP reward increased by %sx!",
+      "AP reward increased by %sx!",
+      "JP reward increased by %sx!",
+      "Main pawn XP increased by %sx!",
+      "Crafting XP increased by %sx!",
+      "Teleport is free to your saved bases!",
+      "Unlimited refills available!",
+      "Bazaar exhibition time limit removed!",
+      "%s",
+      "Adventure Passport",
+      "Reward Support Course",
+      "Growth Support Course",
+      "Action Support Course",
+      "Double Benefit Course",
+      "Triple Benefit Course",
+      "アイテム取得数%d倍！",
+      "メインポーン<UNIT JP>報酬%sUP！",
+      "リム報酬%sUP！",
+      "Rare item reward chance increased!",
+      "Reward items have been increased!",
+      "<UNIT XP>報酬%sUP！",
+      "メインポーン<UNIT XP>報酬%sUP！",
+      "<UNIT AP>報酬%sUP！",
+      "<UNIT JP>報酬%sUP！",
+      "You can teleport to any unlocked Portcrystal!",
+      "Cost %d%% off!",
+      "防御力%dUP！",
+      "スタミナ上限%dUP！",
+      "体力上限%dUP！",
+      "Assist time decreased",
+      " (Pawn)",
+      "Stamina %d UP!",
+      "Health %dUP!",
+      "You can rescue your Lost Pawns!",
+      "Winning score increased by %sx!",
+      "発動中",
+      "格納チェストの拡張枠が使用可能！",
+      "自動復活中！",
+      "自動入力アシスト！",
+      "被ダメージ軽減！",
+      "耐久力UP！",
+      "状態異常の蓄積軽減！",
+      "必要素材が格納チェストからも参照可能！"
+     ]
+    }
+   }
+  }
+ }
+}

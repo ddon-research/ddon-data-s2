@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [609.93976, 654.47327, 513.11383, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-274.31342, -121.4249, -209.2213, 0.0],
+       "low": 1044,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [609.93976, 654.47327, 513.11383, 0.0],
+       "vertex_base": 4176,
+       "quant_offset": [-274.31342, -121.4249, -209.2213, 0.0],
+       "low": 148,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [536.2518, 480.3891, 427.36194, 0.0],
+       "vertex_base": 4768,
+       "quant_offset": [-274.31342, 49.52397, -192.0499, 0.0],
+       "low": 274,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [477.16547, 435.0367, 254.6719, 0.0],
+       "vertex_base": 5864,
+       "quant_offset": [-251.6266, 98.01169, -106.367836, 0.0],
+       "low": 21,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 1487,
+       "item_shape": "object origin,weight",
+       "sha256": "12e7f0395a669e44293a875cd4ce7908367b22e0188b3036cf97c5596c2372ab"
+      }
+     }
+    }
+   }
+  }
+ }
+}

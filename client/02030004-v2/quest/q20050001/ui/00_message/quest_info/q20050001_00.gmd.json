@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "482a46cf43a2e9280a9b2ede2a433c34c49a8c0e0e1b19c66d699a37c8e10cfc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3049440459,
+       "hash_b": 870122400,
+       "name": "q20050001_00_44",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3049440459,
+       "hash_b": 870122400,
+       "name": "q20050001_00_44",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3049440459,
+       "hash_b": 870122400,
+       "name": "q20050001_00_44",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3049440459,
+       "hash_b": 870122400,
+       "name": "q20050001_00_44",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3767886707,
+       "hash_b": 3779070117,
+       "name": "q20050001_00_999",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 167791788,
+       "hash_b": 3217725398,
+       "name": "q20050001_00_1111",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2039464052,
+       "hash_b": 1201022231,
+       "name": "q20050001_00_1112",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1937503511,
+       "hash_b": 3876324648,
+       "name": "q20050001_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "In the Darkness",
+      "依頼者の願いを聞き入れ\r\n水路に先行している仲間の行方を追う",
+      "先日から<NAME AREA>で\r\n世もなく嘆きの節をもらす者がいると伝わっている",
+      "行商人？\r\nああ、うん確かにそんな感じの人、見かけたね\r\n悩みがある感じ？　うんそう見えたね\r\nでもさ、人を見たら泥棒と思えって\r\n親に言われてきたからね\r\n同情心をあおられても、そう簡単に助けられないよ",
+      "Confirm the safety of the adventurers in the Lynwood Sewers (3 left)",
+      "Confirm the safety of the adventurers (2 left)",
+      "Confirm the safety of the adventurers (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うっ――失礼\r\nあまりにも侵食が進んでいるもので\r\n息を止めてしまいました",
+      "遠くから見ていた時は\r\n木々が侵食されているのかと思っていましたが\r\nこの辺りの森はすでに枯れているのですね",
+      "侵食が進んで色形が変わった魔物\r\nもう視界に入れたくないほどですよ\r\nいえ、主殿をお守りするために\r\nしっかり目視して戦いますが――",
+      "こういった探索は、冒険譚には必要な一幕\r\nさぁ行く手の魔物を倒し、進みましょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7ec48707fbd7f869defc2536fe9121a145cf6320b672099b6b82018e2d12c38d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 360460954,
+       "hash_b": 1778096398,
+       "name": "q40200074_00_412",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 360460954,
+       "hash_b": 1778096398,
+       "name": "q40200074_00_412",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "美味し酒を求めて",
+      "<LQIM>を酒に漬けると風味が増すって\r\n聞いたんだけど本当かな――\r\n一度試してみたいから、<LQVA>個手に入れたいんだ\r\n誰か持ってないか？"
+     ]
+    }
+   }
+  }
+ }
+}

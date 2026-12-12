@@ -1,0 +1,149 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 59,
+     "polygon_num": 61,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, 50.655167, 0.0, 76.32817],
+     "bounding_box": [-72.50879, -3.122787, -66.14931, 0.0, 72.50879, 104.43312, 66.14931, 0.0],
+     "model_info": {
+      "middist": 3000,
+      "lowdist": 10000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, 50.655167, 0.0, 111.916595]
+      }
+     ],
+     "materials": [
+      "SCR003_Albed_NUKI__5"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 26,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2815938614,
+       "index_ofs": 0,
+       "index_num": 84,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 25,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [2.4415207, 50.655167, 0.0, 74.224396],
+         "aabb": [-63.707787, -3.122787, -66.14931, 0.0, 68.59083, 104.43312, 66.14931, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.4415207, 50.655167, 0.0, 1.0, 66.14931, 53.777954, 66.14931, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 65535,
+       "vertex_num": 26,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 520,
+       "inputlayout": 2815938614,
+       "index_ofs": 84,
+       "index_num": 84,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 2,
+       "min_index": 0,
+       "max_index": 25,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [2.4415207, 50.655167, 0.0, 74.224396],
+         "aabb": [-63.707787, -3.122787, -66.14931, 0.0, 68.59083, 104.43312, 66.14931, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 2.4415207, 50.655167, 0.0, 1.0, 66.14931, 53.777954, 66.14931, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 65015,
+       "vertex_num": 7,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 2,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 1040,
+       "inputlayout": 2815938614,
+       "index_ofs": 168,
+       "index_num": 15,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 3,
+       "min_index": 0,
+       "max_index": 6,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 47.60127, 0.0, 72.50879],
+         "aabb": [-72.50879, -3.122787, 0.0, 0.0, 72.50879, 98.325325, 0.0, 0.0],
+         "obb": [0.98830533, -0.15248807, 0.0, 0.0, 0.15248807, 0.98830533, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.1452384, 48.54261, 0.0, 1.0, 71.66082, 55.539684, 0.0, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:1180-bytes:sha256-of-text:1443c39266b28d62",
+     "indices": "CwAMAAEAAQAMAAMAAQADAAAAAAADAAIAAgADAAgAAgAIAAQABAAIAAUABAAFAAYABgAFAAcABwAFAAoACgAFAAgACgAIAAkACQAIAAMACQADAAwAGQAVABgAGAAVAA8AGAAPAA0ADQAPAA4ADgAPABcADgAXABAAEAAXABEAEAARABIAEgARABMAEwARABQAFAARABcAFAAXABYAFgAXAA8AFgAPABUADAABAAsACwABAAoACgABAAAACgAAAAIACgACAAQABAACAAMABAADAAcABwADAAUABwAFAAYABwAGAAgABwAIAAQABAAIAAkABAAJAAoACgAJAAsAGQAOABgAGAAOABcAFwAOAA0AFwANAA8AFwAPABEAEQAPABAAEQAQABUAFQAQABIAFQASABMAFQATABQAFQAUABEAEQAUABYAEQAWABcAFwAWABgAAQAEAAYABgAEAAUABQAEAAAAAAAEAAIAAAACAAMA"
+    }
+   }
+  }
+ }
+}

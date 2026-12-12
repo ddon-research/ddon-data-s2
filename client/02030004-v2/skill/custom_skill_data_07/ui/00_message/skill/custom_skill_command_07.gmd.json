@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1b615571dde94ca90c8e25c8ceb40958ff33b67224fbae074f79461a04425fb0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2660177187,
+       "hash_b": 3092848935,
+       "name": "CUSTOM_SKILL_COMMAND_07_80",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2912502413,
+       "hash_b": 1996363275,
+       "name": "CUSTOM_SKILL_COMMAND_07_82",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2265202420,
+       "hash_b": 3742022321,
+       "name": "CUSTOM_SKILL_COMMAND_07_81",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3021105498,
+       "hash_b": 296586653,
+       "name": "CUSTOM_SKILL_COMMAND_07_83",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4171479679,
+       "hash_b": 4268116286,
+       "name": "CUSTOM_SKILL_COMMAND_07_84",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3777532328,
+       "hash_b": 2570441384,
+       "name": "CUSTOM_SKILL_COMMAND_07_85",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3527329286,
+       "hash_b": 1469244804,
+       "name": "CUSTOM_SKILL_COMMAND_07_87",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3417697745,
+       "hash_b": 817987090,
+       "name": "CUSTOM_SKILL_COMMAND_07_86",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2250365311,
+       "hash_b": 2706523341,
+       "name": "CUSTOM_SKILL_COMMAND_07_90",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1264410700,
+       "hash_b": 1400138371,
+       "name": "CUSTOM_SKILL_COMMAND_07_89",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2678780584,
+       "hash_b": 3322011483,
+       "name": "CUSTOM_SKILL_COMMAND_07_91",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1389775771,
+       "hash_b": 875032853,
+       "name": "CUSTOM_SKILL_COMMAND_07_88",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1683507267,
+       "hash_b": 1468522426,
+       "name": "CUSTOM_SKILL_COMMAND_07_139",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2897836648,
+       "hash_b": 652393317,
+       "name": "CUSTOM_SKILL_COMMAND_07_140",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Hold the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button just as enemy attacks.",
+      "Press the assigned button just as enemy attacks.",
+      "Continously press the assigned button.",
+      "Press the assigned button.",
+      "セットボタン押しっぱなし",
+      "しがみつき中にセットボタンを押す",
+      "セットボタン押しっぱなし\r\n空中ではセットボタンを押す"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5acd72296818934524aa0d8cc20fa5d441a2ee34aa7ed90632cd79d1401fc4f6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 493606774,
+       "hash_b": 3910776385,
+       "name": "TUTORIAL_STEP_193",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1476681841,
+       "hash_b": 1778490390,
+       "name": "TUTORIAL_STEP_248",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《クラフトルーム》が利用可能になりました！</COL>\r\n\r\n<COL ffdc78>《クラフトルーム》</COL>は、素材アイテムを加工して\r\nさまざまなアイテムや装備品を\r\n生産・カスタマイズする場所です\r\n\r\n契約したポーンたちはここでクラフト作業を行います",
+      "ゲームをより有利に進めるためには、\r\n戦闘に役立つ武器・防具の作成や強化\r\nが欠かせません\r\n\r\n積極的に利用しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

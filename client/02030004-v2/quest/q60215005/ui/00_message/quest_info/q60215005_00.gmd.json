@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8eeecb418d49e90561f56623808a0aae33cd4b69555fae37ccb0eb692791d8cc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2430200354,
+       "hash_b": 1695516106,
+       "name": "q60215005_00_189",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2430200354,
+       "hash_b": 1695516106,
+       "name": "q60215005_00_189",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2724996789,
+       "hash_b": 2126102709,
+       "name": "q60215005_00_2529",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3981064165,
+       "hash_b": 2704585661,
+       "name": "q60215005_00_2530",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1965011346,
+       "hash_b": 4143915522,
+       "name": "q60215005_00_2531",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 110116170,
+       "hash_b": 245600451,
+       "name": "q60215005_00_2532",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2663758653,
+       "hash_b": 1499988348,
+       "name": "q60215005_00_2533",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Farana Plains Trial: 対岸に揺らぐ影",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "調査隊の元に向かい詳細を聞く",
+      "<SPOT 923>へ救援に向かう",
+      "未知なる魔物を討伐する",
+      "対岸に戻り<NPC 917>と相談する",
+      "Report to <NPC 2501> in <SPOT 877>"
+     ]
+    }
+   }
+  }
+ }
+}

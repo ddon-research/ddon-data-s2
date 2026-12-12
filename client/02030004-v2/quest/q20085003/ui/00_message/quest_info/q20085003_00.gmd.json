@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c0295aacac76051c84c9979a03bdbd460c89bb8df2a1c3174e7dd0de2c1a7790"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1144581714,
+       "hash_b": 2210763164,
+       "name": "q20085003_00_193",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1144581714,
+       "hash_b": 2210763164,
+       "name": "q20085003_00_193",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1144581714,
+       "hash_b": 2210763164,
+       "name": "q20085003_00_193",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1144581714,
+       "hash_b": 2210763164,
+       "name": "q20085003_00_193",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 951055271,
+       "hash_b": 3427809116,
+       "name": "q20085003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Eliminate the Orc Expedition!",
+      "Defeat the enemy encountered",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "この土地はね\r\n多くの危険で溢れているんだ\r\n街道にだって、今は魔物がはびこる始末さ\r\nだからといって、負けてられやしやしないよ\r\nさぁ、手を貸して頂戴\r\nまずは街道の掃除からはじめるわよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

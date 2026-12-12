@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0aceb8a67d3d58f3134580816bafad426fdf2b2123134d39ee1e0d56dc1aae53"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2769699053,
+       "hash_b": 3420167575,
+       "name": "q90020101_00_81",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2769699053,
+       "hash_b": 3420167575,
+       "name": "q90020101_00_81",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2769699053,
+       "hash_b": 3420167575,
+       "name": "q90020101_00_81",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2769699053,
+       "hash_b": 3420167575,
+       "name": "q90020101_00_81",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Demon of Darkness Awakens",
+      "ボルド大坑道にて召喚士の名を持つワイトの軍勢が\r\n魔物を呼び寄せている\r\n白衛騎士団が部隊を投じて調査にあたっていたが\r\n早期の対処が必須とゲルト団長が判断\r\n覚者への協力要請が伝えられた\r\n召喚士群を至急全滅させ、封印せし魔壁内部へ急げ",
+      "The Demon of Darkness Awakens (Final Reward)",
+      "ボルド大坑道にて召喚士の名を持つワイトの軍勢が\r\n魔物を呼び寄せている\r\n魔壁を打ち破り、封印された最奥の地へ急げ"
+     ]
+    }
+   }
+  }
+ }
+}

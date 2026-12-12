@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "035d992c8a627410569abe9090e15a9582d4f0dd64a4e296b5dd7fbec929dd92"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3774334450,
+       "hash_b": 1744632071,
+       "name": "q60000010_00_27",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3774334450,
+       "hash_b": 1744632071,
+       "name": "q60000010_00_27",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1011538688,
+       "hash_b": 1100911772,
+       "name": "q60000010_00_1110",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2753518967,
+       "hash_b": 374670627,
+       "name": "q60000010_00_1111",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1872359906,
+       "hash_b": 336813642,
+       "name": "q60000010_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 471235898,
+       "hash_b": 3964660875,
+       "name": "q60000010_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 86754891,
+       "hash_b": 3498790693,
+       "name": "q60000010_00_1258",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2642296892,
+       "hash_b": 2269175450,
+       "name": "q60000010_00_1259",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2497328415,
+       "hash_b": 4024395402,
+       "name": "q60000010_00_1260",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4211696778,
+       "hash_b": 3347550024,
+       "name": "q60000010_00_1174",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1667031805,
+       "hash_b": 2420907767,
+       "name": "q60000010_00_1175",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 282291749,
+       "hash_b": 1745923126,
+       "name": "q60000010_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Warrior Tactics Trial: A Strong Sword",
+      "In order to learn the basic tactics of Warrior,\r\nchallenge the trial of the Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "Attack the enemy with Hack",
+      "Attack the enemy with Aerial Hack",
+      "Attack the enemy with Savage Lash",
+      "耐魔の身構えでリベンジゲージを貯めろ",
+      "Attack the enemy with Savage Lash with a full Revenge Gauge",
+      "最奥のサイクロプスにしがみつき魔倒斬りせよ",
+      "Defeat the Cyclops",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

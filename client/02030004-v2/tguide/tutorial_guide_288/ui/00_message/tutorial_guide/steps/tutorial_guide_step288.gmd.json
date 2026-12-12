@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "87164337b02c885b0346f01e5ca6820173e233aa5943029b06f126bf4d745038"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 52167982,
+       "hash_b": 1383375291,
+       "name": "TUTORIAL_STEP_454",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 352943668,
+       "hash_b": 3739591655,
+       "name": "TUTORIAL_STEP_481",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《歪みの執行人》</COL>は最大４人のパーティーで\r\n魔赤島に現れた新たな敵と戦う\r\nエクストリームミッションです\r\n\r\n<COL ffdc78>異界の礎の力によりパーティーメンバーの誰かが\r\n離れた地へ飛ばされてしまう事があります</COL>\r\n飛ばされたメンバーは、現れた敵を全滅させ\r\nパーティーへの合流を目指しましょう",
+      "白竜神殿のアイザックに話しかけ、\r\n《エクストリームミッション》から参加してください"
+     ]
+    }
+   }
+  }
+ }
+}

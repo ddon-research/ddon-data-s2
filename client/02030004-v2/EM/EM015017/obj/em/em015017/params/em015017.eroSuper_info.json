@@ -1,0 +1,40 @@
+{
+ "class": "rErosionSuperInfoRes",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "erosion_super_info_res": {
+    "V4": {
+     "records": [
+      {
+       "corepoint_type": 6,
+       "adjust_damage_rate": 0.05,
+       "apear_time": 30.0,
+       "region_category": 1
+      },
+      {
+       "corepoint_type": 7,
+       "adjust_damage_rate": 0.05,
+       "apear_time": 50.0,
+       "region_category": 2
+      },
+      {
+       "corepoint_type": 8,
+       "adjust_damage_rate": 0.05,
+       "apear_time": 70.0,
+       "region_category": 3
+      },
+      {
+       "corepoint_type": 9,
+       "adjust_damage_rate": 0.05,
+       "apear_time": 90.0,
+       "region_category": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

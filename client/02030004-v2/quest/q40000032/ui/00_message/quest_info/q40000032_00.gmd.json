@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b1841c94082194b5322b5790dd2caac8f9ff377f9e1dd7de9cd0a094be53bad8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1164209329,
+       "hash_b": 1215085381,
+       "name": "q40000032_00_32",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1164209329,
+       "hash_b": 1215085381,
+       "name": "q40000032_00_32",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Resupplying Help",
+      "物資の在庫管理をしてるんだが、不足がちの<LQIM>を<LQVA>個調達してくれないか？\r\n隊長にも報告はしたんだが、スケルツォから伝達がまだ来てないみたいでな。よろしく頼む"
+     ]
+    }
+   }
+  }
+ }
+}

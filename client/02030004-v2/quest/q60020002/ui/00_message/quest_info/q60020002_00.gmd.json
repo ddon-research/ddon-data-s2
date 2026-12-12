@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "23b7c329cab5bcd04278b75fa2121b331513f97786064d6f4ff15ee44f8ff422"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4118498868,
+       "hash_b": 2554690075,
+       "name": "q60020002_00_56",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4118498868,
+       "hash_b": 2554690075,
+       "name": "q60020002_00_56",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 239208661,
+       "hash_b": 1623460494,
+       "name": "q60020002_00_1391",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2110620685,
+       "hash_b": 2560145487,
+       "name": "q60020002_00_1392",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3851944570,
+       "hash_b": 3478333936,
+       "name": "q60020002_00_1393",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Breya Coast Trial: Seeking Treasure",
+      "ブリア海岸に伝わる財宝をさがすため\r\n潮騒洞窟を調査する",
+      "潮騒洞窟へ向かい財宝を探す",
+      "財宝守りの海竜を討伐する",
+      "Report to O'Neill in Rotes village"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あの、お願いがあります！\r\n居住区から出て資源の採取にゆきたいのですが\r\n通り道にグリフィンの錬魔が居座ってしまったのです",
+      "あの場所を避けて向かうのも難しく――\r\nお願いです、地上の方\r\nあの改造魔獣を撃退してください",
+      "あの場所を避けて資源の採取にも向かえず――\r\nお願いです、地上の方\r\nあの改造魔獣を撃退してください",
+      "ああ、ああ！\r\n本当に助かりました\r\n何とお礼を言えばいいか――",
+      "貴方へのお礼は後ほど\r\n納めさせていただきますね"
+     ]
+    }
+   }
+  }
+ }
+}

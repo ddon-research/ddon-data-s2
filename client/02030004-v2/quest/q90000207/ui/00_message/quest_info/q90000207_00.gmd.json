@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ffdc2e0e71314608b44519ac90552658256d4efb11737fdf45c80a7d419ed3e6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2101334388,
+       "hash_b": 1571602862,
+       "name": "q90000207_00_78",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2101334388,
+       "hash_b": 1571602862,
+       "name": "q90000207_00_78",
+       "link": 5
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 241871708,
+       "hash_b": 2579256670,
+       "name": "q90000207_00_1635",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2112169860,
+       "hash_b": 1642129311,
+       "name": "q90000207_00_1636",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2676302776,
+       "hash_b": 333953721,
+       "name": "q90000207_00_1640",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2101334388,
+       "hash_b": 1571602862,
+       "name": "q90000207_00_78",
+       "link": 6
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2101334388,
+       "hash_b": 1571602862,
+       "name": "q90000207_00_78",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Crucible of Demons: Inferno",
+      "竜族の数があまり見られないという報告はあるが\r\n油断は禁物、一方で狂暴化しているという噂がある\r\nさらに、3種の宝石を集めると、より強大な\r\nエルダードラゴンが出現するという噂も耳にした\r\n腕に自信があるなら真偽を確かめてきてくれ！",
+      "竜族を討伐し、30000pt以上獲得を目指せ",
+      "Find and defeat \"Time Bonus\" enemies for a time bonus",
+      "3種の宝石を探し出し、討伐せよ",
+      "The Crucible of Demons: Inferno (Result Reward)",
+      "狂暴化した竜族に手がつけられない！\r\nしかも条件によっては、より強大な\r\nエルダードラゴンも出るって噂だ！\r\n皆、今すぐ手を貸してくれ！"
+     ]
+    }
+   }
+  }
+ }
+}

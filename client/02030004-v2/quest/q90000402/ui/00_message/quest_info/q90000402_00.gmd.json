@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9d51ee60860edbbbeb6b9b0dab7ecb326ef2659a9276864419841e1886cf3345"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1610000935,
+       "hash_b": 2328630592,
+       "name": "q90000402_00_57",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1610000935,
+       "hash_b": 2328630592,
+       "name": "q90000402_00_57",
+       "link": 3
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 662247802,
+       "hash_b": 758553745,
+       "name": "q90000402_00_1298",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1610000935,
+       "hash_b": 2328630592,
+       "name": "q90000402_00_57",
+       "link": 4
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1610000935,
+       "hash_b": 2328630592,
+       "name": "q90000402_00_57",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ancient Warrior",
+      "古の祭祀場にて魔物出現への対処を開始している\r\n騎士団討伐隊も死力を尽くしてこれに当たっているが\r\n強力な魔物らを制するには覚者の協力が不可欠だ\r\nまた深部からは強力な個体のものと思われる波動が\r\n検知されている\r\n今は少しでも多くの応援が欲しい",
+      "敵討伐しながら《リムストーンの原石》を探せ",
+      "Ancient Warrior (Final Reward)",
+      "古の祭祀場で魔物出現に対処中である\r\n強力な敵個体も検知した、騎士団員は\r\n総力を尽くしているが覚者の協力が必須だ"
+     ]
+    }
+   }
+  }
+ }
+}

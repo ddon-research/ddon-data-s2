@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c75e22abf967e6ea28e218d043445b2a67e28dbab083eace84013c34b4cabb40"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 654212613,
+       "hash_b": 3770250752,
+       "name": "q60200001_00_86",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 654212613,
+       "hash_b": 3770250752,
+       "name": "q60200001_00_86",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 661952034,
+       "hash_b": 3438166152,
+       "name": "q60200001_00_1960",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3206615125,
+       "hash_b": 2602946871,
+       "name": "q60200001_00_1961",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Guidance of a Renewed White Dragon",
+      "白竜より新たな戦技の継承を\r\n教示してもらう",
+      "Clear a Skill Augmentation trial from a Job Master",
+      "Report to The White Dragon in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

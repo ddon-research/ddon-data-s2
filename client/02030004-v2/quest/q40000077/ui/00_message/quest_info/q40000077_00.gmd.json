@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0aceb8a67d3d58f3134580816bafad426fdf2b2123134d39ee1e0d56dc1aae53"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3314864365,
+       "hash_b": 964553293,
+       "name": "q40000077_00_77",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3314864365,
+       "hash_b": 964553293,
+       "name": "q40000077_00_77",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Breya Materials Request",
+      "行商をやってる者だが、ブリア海岸ではなかなか良質の<LQIM>が採れるのだ\r\n他方からも問い合わせが多くて品薄になっている\r\n<LQVA>個ほど納品してくれれば、相応の対価を支払おう"
+     ]
+    }
+   }
+  }
+ }
+}

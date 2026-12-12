@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fbf5df0c71813d0ddd9a9566e598012f0f2e01b2b4381b8d1136cf7fd199f242"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3882734110,
+       "hash_b": 3509845176,
+       "name": "q40200048_00_386",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3882734110,
+       "hash_b": 3509845176,
+       "name": "q40200048_00_386",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "書物荒らしを懲らしめて",
+      "書物を虫干ししていたら<LQEM>に踏み荒らされてしまいました\r\n足跡から見て<LQVA>体いたようですね\r\nずっと見張っている訳にも行きませんから、困ったものです"
+     ]
+    }
+   }
+  }
+ }
+}

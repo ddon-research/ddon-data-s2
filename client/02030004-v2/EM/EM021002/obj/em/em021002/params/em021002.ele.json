@@ -1,0 +1,511 @@
+{
+ "class": "rEnemyLocalEst",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_local_est": {
+    "V259": {
+     "records": [
+      {
+       "idx": 1,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": true,
+       "control_type": 4,
+       "control_index": 1,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 1,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 1,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 2,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 2,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 3,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 3,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 4,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 4,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 5,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 5,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 6,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 15,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 7,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 16,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 8,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 17,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 9,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 18,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 10,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 19,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 11,
+       "bit_no": 1,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 1,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 12,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": true,
+       "control_type": 4,
+       "control_index": 2,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 12,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 6,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 13,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 7,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 14,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 8,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 15,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 9,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 16,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 10,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 17,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 19,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 18,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 20,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 19,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 21,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 20,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 22,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 21,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 23,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 22,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 24,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 23,
+       "bit_no": 2,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 2,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 24,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": true,
+       "control_type": 4,
+       "control_index": 3,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 24,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 11,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 25,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 12,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 26,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 13,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 27,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 14,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 28,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 25,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 29,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 26,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 30,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 27,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 31,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 28,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 32,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 29,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 33,
+       "bit_no": 3,
+       "status": 9,
+       "check_bit": true,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 3,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 34,
+       "bit_no": 22,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 30,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 35,
+       "bit_no": 22,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 4,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 36,
+       "bit_no": 25,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 31,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 37,
+       "bit_no": 25,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 5,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 38,
+       "bit_no": 28,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 2,
+       "control_index": 32,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 39,
+       "bit_no": 28,
+       "status": 8,
+       "check_bit": false,
+       "play_always": false,
+       "control_type": 3,
+       "control_index": 6,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 40,
+       "bit_no": 22,
+       "status": 8,
+       "check_bit": true,
+       "play_always": true,
+       "control_type": 2,
+       "control_index": 33,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 40,
+       "bit_no": 25,
+       "status": 8,
+       "check_bit": true,
+       "play_always": true,
+       "control_type": 2,
+       "control_index": 34,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      },
+      {
+       "idx": 40,
+       "bit_no": 28,
+       "status": 8,
+       "check_bit": true,
+       "play_always": true,
+       "control_type": 2,
+       "control_index": 35,
+       "bit_contrl_command": 4,
+       "set_up_off": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "class": "rShotReqInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "shot_req_info": {
+    "V9": {
+     "records": []
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7a894684e9fd2be27a82011154a81849e5c9763d82e7b3420f58bdab8ac5bd14"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3447396679,
+       "hash_b": 461398042,
+       "name": "q40000167_00_167",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3447396679,
+       "hash_b": 461398042,
+       "name": "q40000167_00_167",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Call for Extermination",
+      "戦える者がいれば、<LQEM>を<LQVA>体討伐してくれないか。わしの方でも見つけ次第、討伐はしてるのだが、さすがに村周囲の守りに近頃は手いっぱいだ\r\n危険は承知だが、どうか頼む"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rEnemyLocalEst",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_local_est": {
+    "V259": {
+     "records": [
+      {
+       "idx": 1,
+       "bit_no": 0,
+       "status": 9,
+       "check_bit": true,
+       "play_always": true,
+       "control_type": 2,
+       "control_index": 1,
+       "bit_contrl_command": 0,
+       "set_up_off": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

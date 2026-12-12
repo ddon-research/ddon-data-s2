@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 193,
+     "polygon_num": 260,
+     "texture_num": 0,
+     "bounding_sphere": [-0.8300276, 25.875734, 1.4540615, 34.76628],
+     "bounding_box": [-25.313482, -0.17981, -22.286716, 0.0, 23.653427, 51.93128, 25.19484, 0.0],
+     "model_info": {
+      "middist": 3000,
+      "lowdist": 5000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.8300276, 25.875734, 1.4540615, 42.918007]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_0_m00_sack00"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 193,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 780,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 192,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.8300276, 25.875734, 1.4540615, 34.76628],
+         "aabb": [-25.313482, -0.17981, -22.286716, 0.0, 23.653427, 51.93128, 25.19484, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.8300276, 25.875734, 1.4540615, 1.0, 24.483456, 26.055544, 23.740778, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:4632-bytes:sha256-of-text:8ec3c29e63221352",
+     "indices": "omitted:base64:1560-bytes:sha256-of-text:2c8395eddb9f8308"
+    }
+   }
+  }
+ }
+}

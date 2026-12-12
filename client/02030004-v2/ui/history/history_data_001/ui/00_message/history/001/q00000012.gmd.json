@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "346f464c242539ae8af11d67b2af9c16700a6c3b4b34e77612cca5fb75871b84"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2549479834,
+       "hash_b": 762897306,
+       "name": "HISTORY_STEP_41",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　メイリーフがまた行方不明になり、前回と同じ覚者\r\nに捜索を依頼した。あの子の正体を知る者を増やすわ\r\nけにはいかなかったのだ\r\n\r\n　クラウスも行かせたのは禁じられた古文書から引き\r\n離すためだった。同時に、メイリーフと覚者、覚者と\r\nクラウス。彼らは意気投合しているように見えてい\r\nた\r\n\r\n　わたしが退場した後の神殿はあの三人が中心にある\r\nのだろうという予感が漠然とあったのだ。三人の組み\r\n合わせは、わたしの中では自然なことだった\r\n\r\n　さて、捜索から戻った覚者は、メイリーフをエルフ\r\nの青年に託してきたという\r\n\r\n　怒りと困惑があった。怒りは、わたしの危機感がま\r\nったく伝わっていなかったことが原因で、困惑したの\r\nはメイリーフがわたしに黙って、自分の意志で神殿を\r\n出たことを知ったから\r\n\r\n　いや、困惑にあらず。悲しみだったかもしれない。\r\nともあれ、今はただ、メイリーフの無事を祈るのみで\r\nある"
+     ]
+    }
+   }
+  }
+ }
+}

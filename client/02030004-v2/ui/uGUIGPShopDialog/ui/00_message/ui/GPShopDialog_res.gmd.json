@@ -1,0 +1,343 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ea37babaa728ec51083cdb1a6a83d6aa3cf447f8c80a8fb55c6d60be60840da3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1935391249,
+       "hash_b": 2518922488,
+       "name": "OSD_index_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 381256993,
+       "hash_b": 1642857773,
+       "name": "OSD_index_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1688027071,
+       "hash_b": 2860262578,
+       "name": "OSD_tab_goldstone",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2787095166,
+       "hash_b": 501121300,
+       "name": "OSD_tab_effectivedate",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3976970493,
+       "hash_b": 346365517,
+       "name": "OSD_tab_gethistory",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4135754821,
+       "hash_b": 3897651372,
+       "name": "OSD_title_goldstone",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1167391307,
+       "hash_b": 218764610,
+       "name": "OSD_title_goldstone_items",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2935172105,
+       "hash_b": 1489332858,
+       "name": "OSD_title_goldstone_pay",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3923735150,
+       "hash_b": 4036489562,
+       "name": "OSD_title_goldstone_free",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2278189299,
+       "hash_b": 1674534983,
+       "name": "OSD_warning",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4083228435,
+       "hash_b": 2765543710,
+       "name": "OSD_effectivedate_text1",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 846653313,
+       "hash_b": 3729407011,
+       "name": "OSD_effectivedate_text2",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1314067812,
+       "hash_b": 1263426100,
+       "name": "OSD_date",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1557054643,
+       "hash_b": 1267763877,
+       "name": "OSD_pay",
+       "link": 5
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3131061589,
+       "hash_b": 76962771,
+       "name": "OSD_free",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2926747705,
+       "hash_b": 1376932042,
+       "name": "OSD_eventcode_index_en",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3706797388,
+       "hash_b": 2525943518,
+       "name": "OSD_eventcode_index_jp",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 4120543164,
+       "hash_b": 3577815111,
+       "name": "OSD_eventcode_title",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2468823246,
+       "hash_b": 2167094360,
+       "name": "OSD_eventcode_ok",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1048360713,
+       "hash_b": 2013820396,
+       "name": "OSD_eventcode_warning",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3540294377,
+       "hash_b": 3240396825,
+       "name": "OSD_eventcode_warning_text",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2343005474,
+       "hash_b": 3684811798,
+       "name": "OSD_histry_information",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 4109442086,
+       "hash_b": 1917707934,
+       "name": "OSD_announce_disbuyable",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1974849211,
+       "hash_b": 3842914822,
+       "name": "OSD_msg_stampbornus",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2887001310,
+       "hash_b": 3143600188,
+       "name": "OSD_msg_presents",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1870134780,
+       "hash_b": 3004960302,
+       "name": "ODS_msg_buy_option",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2089361436,
+       "hash_b": 1220470797,
+       "name": "OSD_notion_incomplete_input",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3216320080,
+       "hash_b": 1502614501,
+       "name": "OSD_buy",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3260579144,
+       "hash_b": 616479940,
+       "name": "OSD_buy_by_bonus",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2390163680,
+       "hash_b": 3412272973,
+       "name": "OSD_recieve_by_mail",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2209903300,
+       "hash_b": 4285348023,
+       "name": "OSD_msg_loginbornus",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2933805441,
+       "hash_b": 2534407074,
+       "name": "OSD_msg_no_history",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 148739773,
+       "hash_b": 3002190548,
+       "name": "OSD_msg_no_list",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3720913740,
+       "hash_b": 1881194648,
+       "name": "OSD_ps_buy",
+       "link": 19
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3802083886,
+       "hash_b": 1209413438,
+       "name": "OSD_ps_buy_by_bonus",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Status",
+      "Check Stones",
+      "Golden Gemstones",
+      "Expiration Date",
+      "Purchase History",
+      "Golden Gemstone Total",
+      "Breakdown of Gemstones",
+      "Purchased",
+      "Free",
+      "今月末で期限が切れる黄金石があります",
+      "Gemstones expire at the end of the month, 4 months after purchase.",
+      "Gemstones expire",
+      "<DATE>",
+      "Purchased",
+      "Free",
+      "Event Code",
+      "Input event code",
+      "Please enter your 16-digit event code",
+      "OK",
+      "Note about the event codes",
+      "When you fail to input an event code 5 times,\r\nyou will not be able to enter event codes for 3 hours.\r\n\r\nThe code benefits are only applied to the\r\ncurrently logged in character.",
+      "The last 50 entries are shown (Older entries are deleted)",
+      "現在黄金石の購入を利用することができません",
+      "Stamp Bonus",
+      "運営からの配布",
+      "購入特典",
+      "Please finish entering the entire code.",
+      "Online Shop Purchase",
+      "Online Shop Purchase (Bonus)",
+      "メールで受取",
+      "Login Bonus",
+      "There is no history.",
+      "リストはありません",
+      "PlayStation®Storeで購入",
+      "PlayStation®Storeで購入（ボーナス）"
+     ]
+    }
+   }
+  }
+ }
+}

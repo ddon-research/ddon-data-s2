@@ -1,0 +1,298 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "092632825e62d8207eb3a28a7f81d541416059c23c520ac635e0e5bccfd960a0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1097063423,
+       "hash_b": 1779192046,
+       "name": "ItemJudge_000",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2875918879,
+       "hash_b": 4001929807,
+       "name": "ItemJudge_001",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1308851838,
+       "hash_b": 3094660077,
+       "name": "ItemJudge_002",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2752229278,
+       "hash_b": 1022363980,
+       "name": "ItemJudge_003",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2815297621,
+       "hash_b": 3567699832,
+       "name": "confirm_judge_random",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 570422937,
+       "hash_b": 2403074295,
+       "name": "ItemJudge_title",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2859108053,
+       "hash_b": 445947197,
+       "name": "ItemJudge_title_sub",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4091786255,
+       "hash_b": 1375950947,
+       "name": "ItemJudge_cost",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3915027773,
+       "hash_b": 3130096777,
+       "name": "ItemJudge_need_item",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 57971172,
+       "hash_b": 3196097324,
+       "name": "ItemJudge_need_num",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3276081321,
+       "hash_b": 29693081,
+       "name": "ItemJudge_appraise_list",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1333034934,
+       "hash_b": 1754008645,
+       "name": "ItemJudge_limit_num",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1638915986,
+       "hash_b": 1164436716,
+       "name": "ItemJudge_get_num",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1850090852,
+       "hash_b": 1577645682,
+       "name": "ItemJudge_lot_item",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2300812078,
+       "hash_b": 3105296793,
+       "name": "ItemJudge_lot_crest",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1277548073,
+       "hash_b": 3329394121,
+       "name": "ItemJudge_select_storage_notice",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2396350574,
+       "hash_b": 1550118105,
+       "name": "ItemJudge_period",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2329544784,
+       "hash_b": 486876495,
+       "name": "ItemJudge_infinit",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3610822918,
+       "hash_b": 2162644558,
+       "name": "ItemJudge_need_list",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3883168479,
+       "hash_b": 1282449965,
+       "name": "ItemJudge_trade_list",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 4188309775,
+       "hash_b": 207503834,
+       "name": "ItemJudge_appraise_confirm",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 469812680,
+       "hash_b": 320404005,
+       "name": "ItemJudge_appraise_notice",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3319366853,
+       "hash_b": 1361236811,
+       "name": "ItemJudge_limit_num_error",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 527411167,
+       "hash_b": 1304673242,
+       "name": "ItemJudge_shortage_error",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3310606204,
+       "hash_b": 1190460328,
+       "name": "ItemJudge_storage_error",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2056895521,
+       "hash_b": 4059181161,
+       "name": "ItemJudge_nothing_error",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3345024628,
+       "hash_b": 4253635274,
+       "name": "ItemJudge_and_more",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3803048652,
+       "hash_b": 575810312,
+       "name": "ItemJudge_category",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2457991899,
+       "hash_b": 4281836086,
+       "name": "ItemJudge_woman_only",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2172200037,
+       "hash_b": 3492123580,
+       "name": "ItemJudge_man_only",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "What would you like to appraise?",
+      "(Have: %d)",
+      "Item appraised. Is this OK?\r\n\r\nAppraised Item: <VAL> × <VAL>\r\n　<COL ffdc78>Results: <VAL> × <VAL></COL>",
+      "You have obtained:\r\n\r\n　<COL ffdc78><VAL> × <VAL></COL>",
+      "Item appraised. Is this OK?\r\n\r\nAppraised Item: <VAL> × <VAL>\r\nCost: <VAL GOLD>\r\nIt seems to be one of the following items.",
+      "Trade",
+      "Appraisal Exchange",
+      "Cost",
+      "Required items",
+      "Num",
+      "Appraisal List",
+      "回数制限",
+      "Num",
+      "Following items will be drawn",
+      "Following crests will be drawn",
+      "Please select destination",
+      "Time Limit",
+      "Indefinite",
+      "Cost/Required Item List",
+      "Exchange Item List",
+      "以下を鑑定します。よろしいですか？\r\n鑑定名：<VAL>\r\n保存先：<VAL>",
+      "以下のアイテムを獲得しました",
+      "回数制限があります。これ以上は交換できません",
+      "費用または必要アイテムが足りません",
+      "アイテムが受け取れない可能性があります\r\nアイテム枠を十分に空けてください",
+      "Currently there are no exchanges.",
+      "and more...",
+      "Category",
+      "[Female Only]",
+      "[Male Only]"
+     ]
+    }
+   }
+  }
+ }
+}

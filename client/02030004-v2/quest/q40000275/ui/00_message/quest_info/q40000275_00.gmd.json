@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0851e3241bad83e1ed92159e59befac36b8e1d1dfee0bc3299d9659e701b9d98"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2426293816,
+       "hash_b": 3506782385,
+       "name": "q40000275_00_275",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2426293816,
+       "hash_b": 3506782385,
+       "name": "q40000275_00_275",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "To Be Self-Sufficient",
+      "当面問題ないとは思うけど、念には念をだよ\r\n<LQIM>をあと<LQVA>つだけ追加しておこう\r\n多すぎてもいたずらに古くなる\r\n外に出るついでに、頼むよ"
+     ]
+    }
+   }
+  }
+ }
+}

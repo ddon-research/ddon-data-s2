@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "267f6d738dcf488c0fb7d7657e67d0326c1cf7b6bd13328926664d73bc1cee35"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3337354648,
+       "hash_b": 683191913,
+       "name": "pop_detail_item_rank",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3225667511,
+       "hash_b": 1399771726,
+       "name": "pop_detail_bazaar",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2215833817,
+       "hash_b": 3720318754,
+       "name": "pop_detail_ok",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3822909060,
+       "hash_b": 599986837,
+       "name": "pop_detail_powerup_point",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3621186542,
+       "hash_b": 1444534902,
+       "name": "pop_detail_status",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2083122505,
+       "hash_b": 3220332099,
+       "name": "pop_detail_craft",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3689139082,
+       "hash_b": 2235575212,
+       "name": "pop_detail_caption",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1982166665,
+       "hash_b": 518586937,
+       "name": "pop_detail_sale",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 365483013,
+       "hash_b": 2104004155,
+       "name": "pop_detail_G",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3880233889,
+       "hash_b": 2774084524,
+       "name": "pop_detail_LV",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4085760943,
+       "hash_b": 907022858,
+       "name": "pop_detail_target",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Item Rank",
+      "Bazaar",
+      "OK",
+      "Enhancement",
+      "Status",
+      "Craft",
+      "Details",
+      "Sell",
+      "G",
+      "LV.",
+      "目玉報酬"
+     ]
+    }
+   }
+  }
+ }
+}

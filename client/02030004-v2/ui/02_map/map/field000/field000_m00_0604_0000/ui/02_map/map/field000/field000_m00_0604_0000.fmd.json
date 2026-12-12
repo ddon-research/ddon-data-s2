@@ -1,0 +1,38 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 10,
+       "mess_id": 486,
+       "id": 511000,
+       "stage_no": -1,
+       "point": [21.533916, 44.44546],
+       "world_pos": [-84660.85, 4581.1045, -55545.375],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 7,
+       "mess_id": 503,
+       "id": 0,
+       "stage_no": -1,
+       "point": [19.5305, 46.1258],
+       "world_pos": [-104695.0, 3467.0, -38742.0],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 24,
+     "title_gmd_idx_text": "Using the Area Map",
+     "category_gmd_idx": 54,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 73
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 74
+      }
+     ]
+    }
+   }
+  }
+ }
+}

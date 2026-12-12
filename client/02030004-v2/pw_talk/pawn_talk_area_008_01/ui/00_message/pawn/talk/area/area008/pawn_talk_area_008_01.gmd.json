@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "グリッテン砦から北は、神殿の力も\r\n直接及ばぬ危険地帯\r\n十分気を引き締めましょう",
+      "オークに滅ぼされた村が、この地には\r\n複数あったのだとか――\r\nこれ以上人の暮らしが失われるのは、避けねば",
+      "バートランドはセラー湖という広大な湖に\r\n面した高地と、グリッテンのある低地平原に\r\n分かれているようです",
+      "巨大な二本の滝が流れる、禊の神殿――\r\n白竜さまが旧時代、過ごされていた場所だそうです",
+      "オーク達の臭いでしょうか\r\n――なにか空気が異質です"
+     ]
+    }
+   }
+  }
+ }
+}

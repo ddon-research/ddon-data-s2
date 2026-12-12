@@ -1,0 +1,64 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q00020160",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q00020160_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34352
+  },
+  {
+   "path": "ui\\00_message\\quest\\q00020160",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 34944
+  },
+  {
+   "path": "quest\\00020160\\q00020160_st0121",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 35288
+  },
+  {
+   "path": "quest\\00020160\\st0201_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 36312
+  },
+  {
+   "path": "quest\\00020160\\st0121_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 36384
+  },
+  {
+   "path": "quest\\00020160\\q00020160_st0201",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 36528
+  },
+  {
+   "path": "quest\\00020160\\fa005_marker_npc",
+   "type_id": 447335827,
+   "quality": 2,
+   "offset": 37304
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q00020160_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 37448,
+   "stream": {
+    "sha256": "88975c3376fbf9c50e98347c8563752b3e919a48f1347db47ac90cd0f4ebfdca",
+    "zlib": "eJztUE1oE0EYnSZNUwVF6UG8zUmvm582QRArRixSoUpQwUPdNJPs0mYnbiZN68nN2jYmtTSWWos12lipPxjUtDQmuXjx5t2jMNnEINijIkKdjStIA/4cLAo+eDO77w3f977v2AkPMJlbwPfYZjDDOM0sK7u9aIScQb6GP7Zv8MWB9OsN/bvF4Ddtl1HDxDix/Vz3q5dDc9DQzIzds7sPPXXid3ZDa2Xc4zjb+T70ac1jaBbGD/mPVulg3XLa0NoYz6/ueHzys+2NYGh6LleHZ3nnvaXyRUNrZ7yxN9MbHnd0TIJfgxVsLdq3oIfpN99bwN+NNvDvwQz+42do/YO1Nxj0+wLHcXbO1sX1c1y/0/3jfzvndjQpzk2Kw9m1SbE53E1vXE11OpsUF/AKCPbiCIE9OIQIjkmAqrM0fpeqeapeouodquS0peX6fIHGr1WnsrWVLFXmaTwFvDI/jOQIgn2CKPlHQ5CX/DASRvwgjIlEYFVREMZ4kYhSEIoSDMhYIhAHYJ+MCRogWI7shz1RAmj8PlUfsIbVJyvVzJzeJ7lAlXQjyCJVyw03qT3Pa1O3mVu7matOTrAUoK7MaGMJqjyiSpxF0kpq9VaaKgVtmp0pqowDDwognkDCpkQSCo2ycwBHJYJk5AdHR/iQKKGGy/tYfCwhPxwWh4b4IAKV0rP69Rk2fu3yYqWY0htni28fXv06PlVYFGW9vKDlEjSerBSL+qKKq+vljHaFvSlUEyV9S6cQicoSJBgejvpF1h3BIwIf8iG5sS8ZhbFMdPs4jqCwAL4A+FQgUAAAAAAAAAA="
+   }
+  }
+ ]
+}

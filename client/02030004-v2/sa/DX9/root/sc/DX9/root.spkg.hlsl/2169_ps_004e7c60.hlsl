@@ -1,0 +1,26 @@
+float4 CBROPTest__packed0 : register(c1);
+sampler2D SSGUI__tGUIBaseMap : register(s0);
+float4 fGUISaturationParam : register(c3);
+float4 fGUIUVClamp : register(c2);
+
+void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    r0.xy = -fGUIUVClamp.xy + fGUIUVClamp.zw;
+    r1.x = 1.0 / r0.x;
+    r1.y = 1.0 / r0.y;
+    r0.xy = r1.xy * v1;
+    r0.zw = frac(abs(r0.xy));
+    r0.xy = (r0.xy >= 0 ? r0.zw : -r0.zw);
+    r1.xy = lerp(fGUIUVClamp.xy, fGUIUVClamp.zw, r0.xy);
+    r0 = tex2D(SSGUI__tGUIBaseMap, r1.xy);
+    r1 = r0 * v0;
+    r0.x = dot(r1.xyz, float3(0.2989, 0.5866, 0.1145));
+    r0.x = r0.w * -v0.w + r0.x;
+    r0 = fGUISaturationParam.wwww * r0.xxxx + r1.wwww;
+    r1.x = -r0.w + CBROPTest__packed0.x;
+    r1 = (r1.xxxx >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
+    clip(r1.xyzw);
+    oC0 = r0;
+}

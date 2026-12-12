@@ -1,0 +1,33 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "なんだ！？",
+      "隊長、みなさん、",
+      "ありがとうございました",
+      "“芯なる樹”が元に戻っても、竜がいなくては――\r\nフィンダムは――癒やされません――",
+      "セシリー！？",
+      "新たな竜が――必要――です――",
+      "待って！",
+      "それが――覚者である――わたしの――",
+      "竜になる前に――出会えて――良かった――",
+      "わぁー（驚き）",
+      "わぁー（驚き）"
+     ]
+    }
+   }
+  }
+ }
+}

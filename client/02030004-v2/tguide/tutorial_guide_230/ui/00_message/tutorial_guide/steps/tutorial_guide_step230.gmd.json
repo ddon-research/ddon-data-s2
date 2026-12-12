@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "20bdaad41d0f69875360626eaca4a48b11455ff87744fca35545b201e24d1ea7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4147766821,
+       "hash_b": 958220121,
+       "name": "TUTORIAL_STEP_365",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2226547453,
+       "hash_b": 3242325400,
+       "name": "TUTORIAL_STEP_366",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "マップを使う上でなにかと便利なのが\r\n自由に目印を置ける<COL ffdc78>《フリーマーカー》</COL>機能です\r\n\r\n＜フリーマーカー＞　\r\n　【<KC UI_MAP_FREEMARKER>】設置／消去（長押し）\r\n\r\nフリーマーカーは拡大時のミニマップのほか、\r\n《詳細マップ》と《フィールドマップ》で\r\n使用できます",
+      "エリアマスターのスポット情報を見た時に\r\n向かいたい《魔物警戒スポット》場所に\r\n目印として打ったり\r\nワールドクエストを発見した時に\r\n場所を忘れないため打っておくなど\r\n使い道はさまざまです\r\n\r\n目的に合わせて活用しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

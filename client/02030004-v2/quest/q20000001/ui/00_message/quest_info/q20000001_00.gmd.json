@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2bf3719bb6530261d2afa9e86b508537fc01bea20250944edcd4e867ec796ab5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2447117313,
+       "hash_b": 3186152272,
+       "name": "q20000001_00_26",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2447117313,
+       "hash_b": 3186152272,
+       "name": "q20000001_00_26",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2447117313,
+       "hash_b": 3186152272,
+       "name": "q20000001_00_26",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2447117313,
+       "hash_b": 3186152272,
+       "name": "q20000001_00_26",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3324498069,
+       "hash_b": 1206195403,
+       "name": "q20000001_00_1124",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Woes of a Merchant",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "<NAME AREA>の何処かに\r\n覚者の探索能力を見込み、相談したい者がいるという",
+      "商売人として成功したいなら\r\n人の弱みにこそ商機があるって思えなくちゃね\r\n私？　残念ながら、あまりその素質はないかも\r\nこないだも道端で困っている風なご同業がいたけど\r\nなんて言えばいいかわからなくて、通り過ぎたんだ\r\n自分の思い切りのなさに、ほんと呆れるよ",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

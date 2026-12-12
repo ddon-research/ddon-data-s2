@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "74d0e8a0f2ea215de4932772dd0c140260fad3962ed96a4a0cd500a92c44cd97"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2922682459,
+       "hash_b": 3755390481,
+       "name": "q20035002_00_102",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2922682459,
+       "hash_b": 3755390481,
+       "name": "q20035002_00_102",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2922682459,
+       "hash_b": 3755390481,
+       "name": "q20035002_00_102",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2922682459,
+       "hash_b": 3755390481,
+       "name": "q20035002_00_102",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 197385695,
+       "hash_b": 2754610836,
+       "name": "q20035002_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Footsteps in the Halls",
+      "Defeat the enemy encountered",
+      "<NAME AREA>方面から\r\n原因不明の怪音や震動が続いているとの報せがあった",
+      "古い城に、怪談話はつきものさ\r\nドリード城を定例巡回している同僚も、\r\n行くたびに新しいネタを聞かされるらしい\r\nこないだは――あれ？　何だったかな\r\n空飛ぶヨロイ、動くガイコツ、響く悪魔の歌声――\r\nまあそんな感じの、珍しくもないネタだったと思う",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

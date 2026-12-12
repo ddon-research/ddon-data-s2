@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b8c5bf80af21536173f2a046131bf33efbd6a3f361d54412000ebc97092b543"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3766211683,
+       "hash_b": 3063520422,
+       "name": "q40000244_00_244",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3766211683,
+       "hash_b": 3063520422,
+       "name": "q40000244_00_244",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Source of the Noise",
+      "精神を研ぎ澄まし、資源の検知を続けているがノイズに邪魔されることが多い\r\nおそらく今回のは<LQEM>の発する、微弱な魔力干渉のせいだろう\r\n<LQVA>体ほど倒してもらえぬだろうか"
+     ]
+    }
+   }
+  }
+ }
+}

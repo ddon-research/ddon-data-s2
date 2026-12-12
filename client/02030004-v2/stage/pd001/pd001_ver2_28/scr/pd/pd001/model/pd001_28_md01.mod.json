@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 61,
+     "polygon_num": 108,
+     "texture_num": 0,
+     "bounding_sphere": [-215.2168, 6042.29, -4148.369, 5949.802],
+     "bounding_box": [-5512.9106, 3334.034, -9446.056, 0.0, 5082.477, 8750.546, 1149.3177, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-215.2168, 6042.29, -4148.369, 7966.5356]
+      }
+     ],
+     "materials": [
+      "SCR008_constant__77"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 61,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2815938614,
+       "index_ofs": 0,
+       "index_num": 324,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 60,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-215.2168, 6042.29, -4148.369, 5949.802],
+         "aabb": [-5512.9106, 3334.034, -9446.056, 0.0, 5082.477, 8750.546, 1149.3177, 0.0],
+         "obb": [-3.4046689e-6, -0.060308546, 0.9981798, 0.0, 1.0, 1.74771e-7, 3.4214368e-6, 0.0, -3.8079475e-7, 0.9981798, 0.060308546, 0.0, -215.21736, 6193.462, -4001.597, 1.0, 5313.986, 5297.694, 2543.5786, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:1220-bytes:sha256-of-text:6a46be164656a769",
+     "indices": "NgA8ADcANwA8ACwALAA8ADgAOAA8AC8ALwA8ADkAOQA8ADAAMAA8ADoAOgA8ADsAOwA8ADIAMgA8ADMAMwA8ADQANAA8ADYAIwAkABoAGgAkACUAGgAlACYAJgAlADUAJgA1ACcAJwA1ACkAJwApACgAKAApACoAKgApADcAKgA3ACwAKgAsACsAKwAsADgAKwA4AC0ALQA4AC8ALQAvAC4ALgAvADkALgA5AB8AHwA5ADAAHwAwACAAIAAwADoAIAA6ACEAIQA6ADsAIQA7ADEAMQA7ADIAMQAyACQAJAAyADMAJAAzACUAJQAzADQAJQA0ADUANQA0ADYANQA2ACkAKQA2ADcAJAAjADEAMQAjACIAMQAiACEAIQAiABYAIQAWACAAIAAWABUAIAAVAB8AHwAVABQAHwAUAC4ALgAUAB4ALgAeAC0ALQAeABIALQASACsAKwASAB0AKwAdACoAKgAdACgAKAAdABAAKAAQABwAKAAcACcAJwAcABsAJwAbACYAJgAbABkAJgAZABoAGgAZAAsAGgALACMAIwALABgAIwAYACIAIgAYABcAIgAXABYAFgAXAAgAFgAIABUAFQAIABMAAAARAAEAAQARAAMAAQADAAIAAgADAAQAAgAEAAUABQAEABMABQATAAYABgATAAgABgAIAAcABwAIABcABwAXAAkACQAXABgACQAYAAoACgAYAAsACgALAAwADAALABkADAAZAA0ADQAZABsADQAbAA4ADgAbABwADgAcAA8ADwAcABAADwAQAAAAAAAQABEAEQAQAB0AEQAdABIAEQASAAMAAwASAB4AAwAeAAQABAAeABQABAAUABMAEwAUABUA"
+    }
+   }
+  }
+ }
+}

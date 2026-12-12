@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6ce7797bfdfa8064f34c41df0318808bbdd4c6c2adc15266c1e1bc13ac5b429e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1960780756,
+       "hash_b": 2193828336,
+       "name": "q20075003_00_161",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1960780756,
+       "hash_b": 2193828336,
+       "name": "q20075003_00_161",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1960780756,
+       "hash_b": 2193828336,
+       "name": "q20075003_00_161",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1960780756,
+       "hash_b": 2193828336,
+       "name": "q20075003_00_161",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1134393197,
+       "hash_b": 3951747049,
+       "name": "q20075003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Eliminate the Orc Platoon!",
+      "Defeat the enemy encountered",
+      "<NAME AREA>から緊急報告\r\n至急、魔物らしき脅威を排除されたし、とのこと",
+      "我が隊の掴んだ情報によると、奴らはここより\r\n更に奥地の、このあたりまで移動したとの報告だ\r\nこの機会を逃さず、一気に奴らを殲滅してしまいたい\r\n腕の立つ者は、ぜひ討伐に協力願いたい",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,4715 @@
+{
+ "class": "rAIFSM",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "ai_fsm": {
+    "V15": {
+     "minor_version": 2,
+     "objects": [
+      {
+       "dti": 1723094544,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mOwnerObjectName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpRootCluster",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpConditionTree",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mFSMAttribute",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mLastEditType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 411468038,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mOwnerNodeUniqueId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mInitialStateId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpNodeList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1345706237,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mUniqueId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mOwnerId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpSubCluster",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpLinkList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpProcessList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mUIPos",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "mColorType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSetting",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mUserAttribute",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mExistConditionTrainsitionFromAll",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mConditionTrainsitionFromAllId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1676061001,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mDestinationNodeId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mExistCondition",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mConditionId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1620948288,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mContainerName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mCategoryName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpParameter",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 18915018,
+       "init": false,
+       "properties": [],
+       "reserved": 0
+      },
+      {
+       "dti": 1650967130,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mActType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mStageNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mFlagNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 839719714,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "Camera:ActType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "Camera:CamRes",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mCamId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mCamId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "CameraEnemy:ActType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mCantActPl",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mCamId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 2086275353,
+       "init": false,
+       "properties": [],
+       "reserved": 0
+      },
+      {
+       "dti": 1874526888,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mMsgType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQstNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mMsgNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mMsgDispTime",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mMsgWaitTime",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsUseSerial",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsHideMessage",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 22874735,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mFlagNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1154182801,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mAct",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mTarget",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mGroupNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSetId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQstId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsStopMove",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1377701536,
+       "init": false,
+       "properties": [
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "BgmRequestEditType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mBgmRequestType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mBgmRequestNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 2019452450,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpTreeList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1455101785,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpRootNode",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 740917853,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 473071737,
+       "init": false,
+       "properties": [
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpChildList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mOperator",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1033179304,
+       "init": false,
+       "properties": [
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpChildList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mVariable",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsBitNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsDynamicIndex",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mIndex",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mIndexVariable",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mUseEnumIndex",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mIndexEnum",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1042257449,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mPropertyName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mOwnerName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsSingletonOwner",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1748142764,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mEnumName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 124158962,
+       "init": false,
+       "properties": [
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpChildList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mValue",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rAIFSM",
+      "mFSMAttribute": 3,
+      "mLastEditType": 0,
+      "mOwnerObjectName": "cFSMEvent",
+      "mQuality": 2,
+      "mpConditionTree": {
+       "$class": "rAIConditionTree",
+       "mQuality": 2,
+       "mpTreeList": [
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 0
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsStartEvent"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 1
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 0,
+          "mpChildList": []
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 2
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "IsEndMessage"
+            },
+            "mpChildList": []
+           },
+           null
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 3
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 4
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 5
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 0,
+          "mpChildList": []
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 6
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 7
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 8
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 9
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 10
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 11
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 12
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 13
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 14
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 15
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 16
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 17
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 18
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 19
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 20
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 21
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 22
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndCamAnm"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 23
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 24
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 25
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.8,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 26
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 27
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 28
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 1.0,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 29
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 1.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 30
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 1.0,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 31
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 32
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 33
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 34
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 35
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 36
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 37
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 1.0,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 38
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 1.0,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 39
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 40
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 1.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 41
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 42
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.2,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 43
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 1.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 44
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndMessage"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 45
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.2,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 46
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 47
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsCancelEvent"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 48
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 1,
+          "mpChildList": {
+           "$class": "rAIConditionTree::VariableNode",
+           "mIndex": 0,
+           "mIndexEnum": {
+            "$class": "nAI::EnumProp",
+            "mEnumName": "",
+            "mName": ""
+           },
+           "mIndexVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "",
+            "mPropertyName": ""
+           },
+           "mIsArray": false,
+           "mIsBitNo": false,
+           "mIsDynamicIndex": false,
+           "mUseEnumIndex": false,
+           "mVariable": {
+            "$class": "rAIConditionTree::VariableNode::VariableInfo",
+            "mIsSingletonOwner": false,
+            "mOwnerName": "cFSMEvent",
+            "mPropertyName": "IsEndEvent"
+           },
+           "mpChildList": []
+          }
+         }
+        },
+        {
+         "$class": "rAIConditionTree::TreeInfo",
+         "mName": {
+          "$class": "cAIDEnum",
+          "mId": 49
+         },
+         "mpRootNode": {
+          "$class": "rAIConditionTree::OperationNode",
+          "mOperator": 8,
+          "mpChildList": [
+           {
+            "$class": "rAIConditionTree::VariableNode",
+            "mIndex": 0,
+            "mIndexEnum": {
+             "$class": "nAI::EnumProp",
+             "mEnumName": "",
+             "mName": ""
+            },
+            "mIndexVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "",
+             "mPropertyName": ""
+            },
+            "mIsArray": false,
+            "mIsBitNo": false,
+            "mIsDynamicIndex": false,
+            "mUseEnumIndex": false,
+            "mVariable": {
+             "$class": "rAIConditionTree::VariableNode::VariableInfo",
+             "mIsSingletonOwner": false,
+             "mOwnerName": "cFSMEvent",
+             "mPropertyName": "CountState"
+            },
+            "mpChildList": []
+           },
+           {
+            "$class": "rAIConditionTree::ConstF32Node",
+            "mValue": 0.5,
+            "mpChildList": []
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "mpRootCluster": {
+       "$class": "cAIFSMCluster",
+       "mId": 0,
+       "mInitialStateId": 0,
+       "mOwnerNodeUniqueId": 0,
+       "mpNodeList": [
+        {
+         "$class": "cAIFSMNode",
+         "mColorType": 0,
+         "mConditionTrainsitionFromAllId": 0,
+         "mExistConditionTrainsitionFromAll": false,
+         "mId": 0,
+         "mName": "s0000",
+         "mOwnerId": 0,
+         "mSetting": 1,
+         "mUIPos": 267458237,
+         "mUniqueId": 620002714,
+         "mUserAttribute": 0,
+         "mpLinkList": {
+          "$class": "cAIFSMLink",
+          "mConditionId": 0,
+          "mDestinationNodeId": 4,
+          "mExistCondition": true,
+          "mName": "s0000_t0000"
+         },
+         "mpProcessList": [
+          {
+           "$class": "cAIFSMNodeProcess",
+           "mCategoryName": "cAIFSMProcessContainer",
+           "mContainerName": "StartEvt",
+           "mpParameter": {
+            "$class": "cAICopiableParameter"
+           }
+          },
+          {
+           "$class": "cAIFSMNodeProcess",
+           "mCategoryName": "cAIFSMProcessContainer",
+           "mContainerName": "SetLayout",
+           "mpParameter": {
+            "$class": "cFSMOrderParamSetLayout",
+            "mActType": 0,
+            "mFlagNo": 40,
+            "mStageNo": 201
+           }
+          }
+         ]
+        },
+        {
+         "$class": "cAIFSMNode",
+         "mColorType": 0,
+         "mConditionTrainsitionFromAllId": 0,
+         "mExistConditionTrainsitionFromAll": false,
+         "mId": 1,
+         "mName": "s0004",
+         "mOwnerId": 0,
+         "mSetting": 1,
+         "mUIPos": 279386123,
+         "mUniqueId": 3106096419,
+         "mUserAttribute": 0,
+         "mpLinkList": {
+          "$class": "cAIFSMLink",
+          "mConditionId": 1,
+          "mDestinationNodeId": 2,
+          "mExistCondition": true,
+          "mName": "s0004_t0000"
+         },
+         "mpProcessList": [
+          {
+           "$class": "cAIFSMNodeProcess",
+           "mCategoryName": "cAIFSMProcessContainer",
+           "mContainerName": "Camera",
+           "mpParameter": {
+            "$class": "cFSMOrderParamCamera",
+            "Camera:ActType": 1,
+            "Camera:CamRes": 0,
+            "CameraEnemy:ActType": 1,
+            "mCamId": [2, 2, 2],
+            "mCantActPl": false
+           }
+          },
+          {
+           "$class": "cAIFSMNodeProcess",
+           "mCategoryName": "cAIFSMProcessContainer",
+           "mContainerName": "SetLayout",
+           "mpParameter": {
+            "$class": "cFSMOrderParamSetLayout",
+            "mActType": 1,
+            "mFlagNo": 40,
+            "mStageNo": 201
+           }
+          },
+          {
+           "$class": "cAIFSMNodeProcess",
+           "mCategoryName": "cAIFSMProcessContainer",
+           "mContainerName": "BGMStop",
+           "mpParameter": {
+            "$class": "cFSMOrderParamBGMStop"
+           }
+          }
+         ]
+        },
+        {
+         "$class": "cAIFSMNode",
+         "mColorType": 0,
+         "mConditionTrainsitionFromAllId": 0,
+         "mExistConditionTrainsitionFromAll": false,
+         "mId": 2,
+         "mName": "s0005",
+         "mOwnerId": 0,
+         "mSetting": 1,
+         "mUIPos": 279713906,
+         "mUniqueId": 3779089781,
+         "mUserAttribute": 0,
+         "mpLinkList": [],
+         "mpProcessList": {
+          "$class": "cAIFSMNodeProcess",
+          "mCategoryName": "cAIFSMProcessContainer",
+          "mContainerName": "Finish",
+          "mpParameter": {
+           "$class": "cAICopiableParameter"
+          }
+         }
+        },
+        {
+         "$class": "cAIFSMNode",
+         "mColorType": 0,
+         "mConditionTrainsitionFromAllId": 0,
+         "mExistConditionTrainsitionFromAll": false,
+         "mId": 3,
+         "mName": "s0002",
+         "mOwnerId": 0,
+         "mSetting": 1,
+         "mUIPos": 267458452,
+         "mUniqueId": 502506327,
+         "mUserAttribute": 0,
+         "mpLinkList": {
+          "$class": "cAIFSMLink",
+          "mConditionId": 22,
+          "mDestinationNodeId": 5,
+          "mExistCondition": true,
+          "mName": "s0002_t0000"
+         },
+         "mpProcessList": [],
+         "mpSubCluster": {
+          "$class": "cAIFSMCluster",
+          "mId": 0,
+          "mInitialStateId": 41,
+          "mOwnerNodeUniqueId": 502506327,
+          "mpNodeList": [
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 0,
+            "mName": "s0008",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 669133134,
+            "mUniqueId": 2773468210,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 2,
+             "mDestinationNodeId": 23,
+             "mExistCondition": true,
+             "mName": "s0008_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 3.0,
+              "mMsgNo": 0,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 1,
+            "mName": "s0009",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 682830088,
+            "mUniqueId": 3086642140,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 3,
+             "mDestinationNodeId": 25,
+             "mExistCondition": true,
+             "mName": "s0009_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 2,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 2,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 682305937,
+            "mUniqueId": 256249017,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 4,
+             "mDestinationNodeId": 22,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 3,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 3,
+            "mName": "s000e",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 682437170,
+            "mUniqueId": 3508069726,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 12,
+             "mDestinationNodeId": 43,
+             "mExistCondition": true,
+             "mName": "s000e_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 4,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 4,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 681126598,
+            "mUniqueId": 4264408087,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 6,
+             "mDestinationNodeId": 26,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 5,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 5,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 694429927,
+            "mUniqueId": 1824037622,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 7,
+             "mDestinationNodeId": 40,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 3.0,
+              "mMsgNo": 6,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 6,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 694102389,
+            "mUniqueId": 2419880611,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 8,
+             "mDestinationNodeId": 42,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 3.0,
+              "mMsgNo": 7,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 7,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 703342671,
+            "mUniqueId": 3209891364,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 9,
+             "mDestinationNodeId": 27,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 8,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 8,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 702949589,
+            "mUniqueId": 254916314,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 10,
+             "mDestinationNodeId": 28,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 9,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 9,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 704260494,
+            "mUniqueId": 3607231785,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 11,
+             "mDestinationNodeId": 29,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 3.0,
+              "mMsgNo": 10,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 10,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 704064056,
+            "mUniqueId": 1881242418,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 21,
+             "mDestinationNodeId": 30,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 11,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 11,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 703736487,
+            "mUniqueId": 3671619881,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 13,
+             "mDestinationNodeId": 31,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 3.0,
+              "mMsgNo": 12,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 12,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 712779794,
+            "mUniqueId": 1752738769,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 14,
+             "mDestinationNodeId": 32,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 13,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 13,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 714287323,
+            "mUniqueId": 724312722,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 15,
+             "mDestinationNodeId": 39,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 3.0,
+              "mMsgNo": 14,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 14,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 714156417,
+            "mUniqueId": 4192815072,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 16,
+             "mDestinationNodeId": 33,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 3.0,
+              "mMsgNo": 15,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 15,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 723200021,
+            "mUniqueId": 2651417861,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 44,
+             "mDestinationNodeId": 34,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 3.0,
+              "mMsgNo": 16,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 16,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 725035221,
+            "mUniqueId": 732127847,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 17,
+             "mDestinationNodeId": 38,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 17,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 6,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 17,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 725494157,
+            "mUniqueId": 9791586,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 18,
+             "mDestinationNodeId": 35,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": [
+             {
+              "$class": "cAIFSMNodeProcess",
+              "mCategoryName": "cAIFSMProcessContainer",
+              "mContainerName": "CallMessage",
+              "mpParameter": {
+               "$class": "cFSMBase::cParamCallMessage",
+               "mIsHideMessage": false,
+               "mIsUseSerial": false,
+               "mMsgDispTime": 4.0,
+               "mMsgNo": 18,
+               "mMsgType": 0,
+               "mMsgWaitTime": 0.0,
+               "mQstNo": 0
+              }
+             },
+             {
+              "$class": "cAIFSMNodeProcess",
+              "mCategoryName": "cAIFSMProcessContainer",
+              "mContainerName": "EventFlagOn",
+              "mpParameter": {
+               "$class": "cFSMOrderParamFlagCommon",
+               "mFlagNo": 7
+              }
+             }
+            ]
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 18,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 724183625,
+            "mUniqueId": 2496410575,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 19,
+             "mDestinationNodeId": 36,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 19,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 7,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 19,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 735389877,
+            "mUniqueId": 13813784,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 20,
+             "mDestinationNodeId": 44,
+             "mExistCondition": true,
+             "mName": "s000a_t0000"
+            },
+            "mpProcessList": [
+             {
+              "$class": "cAIFSMNodeProcess",
+              "mCategoryName": "cAIFSMProcessContainer",
+              "mContainerName": "CallMessage",
+              "mpParameter": {
+               "$class": "cFSMBase::cParamCallMessage",
+               "mIsHideMessage": false,
+               "mIsUseSerial": false,
+               "mMsgDispTime": 3.0,
+               "mMsgNo": 20,
+               "mMsgType": 0,
+               "mMsgWaitTime": 0.0,
+               "mQstNo": 0
+              }
+             },
+             {
+              "$class": "cAIFSMNodeProcess",
+              "mCategoryName": "cAIFSMProcessContainer",
+              "mContainerName": "EventFlagOn",
+              "mpParameter": {
+               "$class": "cFSMOrderParamFlagCommon",
+               "mFlagNo": 8
+              }
+             }
+            ]
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 20,
+            "mName": "s000a",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 735390092,
+            "mUniqueId": 135124457,
+            "mUserAttribute": 0,
+            "mpLinkList": [],
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 21,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 21,
+            "mName": "s0000",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 669329865,
+            "mUniqueId": 2081626833,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 23,
+             "mDestinationNodeId": 24,
+             "mExistCondition": true,
+             "mName": "s0000_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "CallMessage",
+             "mpParameter": {
+              "$class": "cFSMBase::cParamCallMessage",
+              "mIsHideMessage": false,
+              "mIsUseSerial": false,
+              "mMsgDispTime": 4.0,
+              "mMsgNo": 1,
+              "mMsgType": 0,
+              "mMsgWaitTime": 0.0,
+              "mQstNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 5,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 22,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 688138715,
+            "mUniqueId": 919976848,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 24,
+             "mDestinationNodeId": 3,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "EventFlagOn",
+             "mpParameter": {
+              "$class": "cFSMOrderParamFlagCommon",
+              "mFlagNo": 10
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 1,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 23,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 676866468,
+            "mUniqueId": 1222813304,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 25,
+             "mDestinationNodeId": 21,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "EventFlagOn",
+             "mpParameter": {
+              "$class": "cFSMOrderParamFlagCommon",
+              "mFlagNo": 1
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 24,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 676669977,
+            "mUniqueId": 1291612288,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 26,
+             "mDestinationNodeId": 1,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 25,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 688531795,
+            "mUniqueId": 1010953687,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 27,
+             "mDestinationNodeId": 2,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 26,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 688204503,
+            "mUniqueId": 795456138,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 28,
+             "mDestinationNodeId": 5,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 27,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 709109906,
+            "mUniqueId": 3291798719,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 29,
+             "mDestinationNodeId": 8,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 7,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 28,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 709306669,
+            "mUniqueId": 951071978,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 30,
+             "mDestinationNodeId": 9,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "EventFlagOn",
+             "mpParameter": {
+              "$class": "cFSMOrderParamFlagCommon",
+              "mFlagNo": 3
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 29,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 709503462,
+            "mUniqueId": 2707336376,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 31,
+             "mDestinationNodeId": 10,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 6,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 30,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 710552185,
+            "mUniqueId": 1567122481,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 32,
+             "mDestinationNodeId": 11,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "EventFlagOn",
+             "mpParameter": {
+              "$class": "cFSMOrderParamFlagCommon",
+              "mFlagNo": 4
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 31,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 709503707,
+            "mUniqueId": 3109800723,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 33,
+             "mDestinationNodeId": 12,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 32,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 717498468,
+            "mUniqueId": 2289231238,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 34,
+             "mDestinationNodeId": 13,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 33,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 719268327,
+            "mUniqueId": 3861152584,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 35,
+             "mDestinationNodeId": 15,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 34,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 728377451,
+            "mUniqueId": 3072676699,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 36,
+             "mDestinationNodeId": 16,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 35,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 730081808,
+            "mUniqueId": 2080587949,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 37,
+             "mDestinationNodeId": 18,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 36,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 729688708,
+            "mUniqueId": 2352067520,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 38,
+             "mDestinationNodeId": 19,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 5,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 37,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 742140231,
+            "mUniqueId": 3630023733,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 39,
+             "mDestinationNodeId": 20,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": [
+             {
+              "$class": "cAIFSMNodeProcess",
+              "mCategoryName": "cAIFSMProcessContainer",
+              "mContainerName": "SetDispUnit",
+              "mpParameter": {
+               "$class": "0x44cb6e91",
+               "mAct": 0,
+               "mGroupNo": 20,
+               "mIsStopMove": false,
+               "mQstId": 0,
+               "mSetId": 3,
+               "mTarget": 0
+              }
+             },
+             {
+              "$class": "cAIFSMNodeProcess",
+              "mCategoryName": "cAIFSMProcessContainer",
+              "mContainerName": "EventFlagOn",
+              "mpParameter": {
+               "$class": "cFSMOrderParamFlagCommon",
+               "mFlagNo": 6
+              }
+             }
+            ]
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 38,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 729295162,
+            "mUniqueId": 2462823965,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 40,
+             "mDestinationNodeId": 17,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 1,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 39,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 719923488,
+            "mUniqueId": 3650851991,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 41,
+             "mDestinationNodeId": 14,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "EventFlagOn",
+             "mpParameter": {
+              "$class": "cFSMOrderParamFlagCommon",
+              "mFlagNo": 5
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 1,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 40,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 698100016,
+            "mUniqueId": 96921711,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 42,
+             "mDestinationNodeId": 6,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "EventFlagOn",
+             "mpParameter": {
+              "$class": "cFSMOrderParamFlagCommon",
+              "mFlagNo": 2
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 4,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 41,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 676342014,
+            "mUniqueId": 1892739813,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 43,
+             "mDestinationNodeId": 0,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "EventFlagOn",
+             "mpParameter": {
+              "$class": "cFSMOrderParamFlagCommon",
+              "mFlagNo": 0
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 42,
+            "mName": "s0002",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 700000703,
+            "mUniqueId": 2184047382,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 45,
+             "mDestinationNodeId": 7,
+             "mExistCondition": true,
+             "mName": "s0002_t0000"
+            },
+            "mpProcessList": []
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 2,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 43,
+            "mName": "s0001",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 688269928,
+            "mUniqueId": 1729398332,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 46,
+             "mDestinationNodeId": 4,
+             "mExistCondition": true,
+             "mName": "s0001_t0000"
+            },
+            "mpProcessList": {
+             "$class": "cAIFSMNodeProcess",
+             "mCategoryName": "cAIFSMProcessContainer",
+             "mContainerName": "EventFlagOn",
+             "mpParameter": {
+              "$class": "cFSMOrderParamFlagCommon",
+              "mFlagNo": 9
+             }
+            }
+           },
+           {
+            "$class": "cAIFSMNode",
+            "mColorType": 0,
+            "mConditionTrainsitionFromAllId": 0,
+            "mExistConditionTrainsitionFromAll": false,
+            "mId": 44,
+            "mName": "s0003",
+            "mOwnerId": 0,
+            "mSetting": 1,
+            "mUIPos": 742074578,
+            "mUniqueId": 4009226703,
+            "mUserAttribute": 0,
+            "mpLinkList": {
+             "$class": "cAIFSMLink",
+             "mConditionId": 49,
+             "mDestinationNodeId": 37,
+             "mExistCondition": true,
+             "mName": "s0003_t0000"
+            },
+            "mpProcessList": []
+           }
+          ]
+         }
+        },
+        {
+         "$class": "cAIFSMNode",
+         "mColorType": 0,
+         "mConditionTrainsitionFromAllId": 0,
+         "mExistConditionTrainsitionFromAll": false,
+         "mId": 4,
+         "mName": "s000b",
+         "mOwnerId": 0,
+         "mSetting": 1,
+         "mUIPos": 267851577,
+         "mUniqueId": 3563272756,
+         "mUserAttribute": 0,
+         "mpLinkList": {
+          "$class": "cAIFSMLink",
+          "mConditionId": 5,
+          "mDestinationNodeId": 3,
+          "mExistCondition": true,
+          "mName": "s000b_t0000"
+         },
+         "mpProcessList": [
+          {
+           "$class": "cAIFSMNodeProcess",
+           "mCategoryName": "cAIFSMProcessContainer",
+           "mContainerName": "Camera",
+           "mpParameter": {
+            "$class": "cFSMOrderParamCamera",
+            "Camera:ActType": 0,
+            "Camera:CamRes": 1,
+            "CameraEnemy:ActType": 0,
+            "mCamId": [5, 5, 5],
+            "mCantActPl": false
+           }
+          },
+          {
+           "$class": "cAIFSMNodeProcess",
+           "mCategoryName": "cAIFSMProcessContainer",
+           "mContainerName": "BGMRequest",
+           "mpParameter": {
+            "$class": "cFSMOrderParamBGMRequest",
+            "BgmRequestEditType": 3,
+            "mBgmRequestNo": 20,
+            "mBgmRequestType": 2
+           }
+          }
+         ]
+        },
+        {
+         "$class": "cAIFSMNode",
+         "mColorType": 0,
+         "mConditionTrainsitionFromAllId": 47,
+         "mExistConditionTrainsitionFromAll": true,
+         "mId": 5,
+         "mName": "s0002",
+         "mOwnerId": 0,
+         "mSetting": 9,
+         "mUIPos": 286922659,
+         "mUniqueId": 106372263,
+         "mUserAttribute": 0,
+         "mpLinkList": {
+          "$class": "cAIFSMLink",
+          "mConditionId": 48,
+          "mDestinationNodeId": 1,
+          "mExistCondition": true,
+          "mName": "s0002_t0000"
+         },
+         "mpProcessList": {
+          "$class": "cAIFSMNodeProcess",
+          "mCategoryName": "cAIFSMProcessContainer",
+          "mContainerName": "EndEvt",
+          "mpParameter": {
+           "$class": "cAICopiableParameter"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

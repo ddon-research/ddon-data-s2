@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "718222014f19fc60375d92cef95121f72c831bfde3158e83fe60e6dbaf22269e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1888717302,
+       "hash_b": 2854753146,
+       "name": "TUTORIAL_STEP_457",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2826912757,
+       "hash_b": 2100327594,
+       "name": "TUTORIAL_STEP_492",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《淀みし大竜力》</COL>は最大４人のパーティーで\r\n禊の神殿奥にある《淀みの渦》に再び現れた\r\n竜力の化身と戦うエクストリームミッションです",
+      "集う竜力は以前と比べ物にならないほど強大で\r\n数多くの戦徒が生み出されては\r\nあなたの前に立ち塞がります\r\n\r\n敵の中に孤立しないよう立ち回りましょう"
+     ]
+    }
+   }
+  }
+ }
+}

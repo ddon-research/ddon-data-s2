@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9aaa8bc383a25cfa002279d6960f3ffa20324a9a8c137c97ba93c210fa0cc559"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1946795093,
+       "hash_b": 2043318657,
+       "name": "TUTORIAL_STEP_38",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 731223833,
+       "hash_b": 659744927,
+       "name": "TUTORIAL_STEP_206",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《グリッテン砦攻防戦》</COL>は\r\n最大８人のパーティーを結成し、強敵に攻められた\r\nグリッテン砦を防衛するグランドミッションです\r\n\r\n戦況は時により変化し、何が起こるか\r\n予断を許しません\r\nジョブの役割を活かしてパーティーを組み\r\n死角を補いあって戦いましょう",
+      "なお、本ミッションでは\r\n強大な敵を数多く倒すことで\r\nより多くの戦功を得ることができます\r\n敵精鋭の増援は見逃さないようにしましょう\r\n\r\n<COL ffdc78>また、護衛対象を守れなかった場合は\r\nミッション失敗となります</COL>\r\n注意しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

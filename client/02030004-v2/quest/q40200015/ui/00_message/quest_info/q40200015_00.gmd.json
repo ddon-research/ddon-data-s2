@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "40147bab4b32f8b8f0241ce4edfdea299f0222b807e6f112687a60e9f9c82300"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2981443113,
+       "hash_b": 4227922333,
+       "name": "q40200015_00_315",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2981443113,
+       "hash_b": 4227922333,
+       "name": "q40200015_00_315",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "裏マーケット需要",
+      "魔赤島で採れたものとなれば、その珍しさから裏のマーケットで値段が吊り上がるのは必然――\r\n率直に申し上げます、我らの商会へ<LQIM>を<LQVA>個送っていただけませんか\r\nええ、お礼はいたしますとも――"
+     ]
+    }
+   }
+  }
+ }
+}

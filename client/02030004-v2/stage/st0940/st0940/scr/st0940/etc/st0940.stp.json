@@ -1,0 +1,292 @@
+{
+ "class": "rStartPos",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "start_pos": {
+    "V15": {
+     "minor_version": 2,
+     "max_object_id": 6,
+     "reserved": 0,
+     "objects": [
+      {
+       "dti": 1730093530,
+       "init": false,
+       "reserved": 0,
+       "properties": [
+        {
+         "name": "mQuality",
+         "kind": 6,
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "disable": false,
+         "offset": 0,
+         "count": 0,
+         "setter": 0,
+         "setcount": 0
+        },
+        {
+         "name": "InfoList",
+         "kind": 1,
+         "attr": 0,
+         "bytes": "pointer",
+         "disable": false,
+         "offset": 0,
+         "count": 0,
+         "setter": 0,
+         "setcount": 0
+        }
+       ]
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "reserved": 0,
+       "properties": [
+        {
+         "name": "mAutoDelete",
+         "kind": 3,
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "disable": false,
+         "offset": 0,
+         "count": 0,
+         "setter": 0,
+         "setcount": 0
+        },
+        {
+         "name": "mpArray",
+         "kind": 2,
+         "attr": 160,
+         "bytes": "pointer",
+         "disable": false,
+         "offset": 0,
+         "count": 0,
+         "setter": 0,
+         "setcount": 0
+        }
+       ]
+      },
+      {
+       "dti": 1868332424,
+       "init": false,
+       "reserved": 0,
+       "properties": [
+        {
+         "name": "Pos",
+         "kind": 20,
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "disable": false,
+         "offset": 0,
+         "count": 0,
+         "setter": 0,
+         "setcount": 0
+        },
+        {
+         "name": "Ang",
+         "kind": 12,
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "disable": false,
+         "offset": 0,
+         "count": 0,
+         "setter": 0,
+         "setcount": 0
+        },
+        {
+         "name": "OfsPos",
+         "kind": 20,
+         "attr": 160,
+         "bytes": {
+          "fixed": 16
+         },
+         "disable": false,
+         "offset": 0,
+         "count": 0,
+         "setter": 0,
+         "setcount": 0
+        },
+        {
+         "name": "OfsAng",
+         "kind": 12,
+         "attr": 160,
+         "bytes": {
+          "fixed": 4
+         },
+         "disable": false,
+         "offset": 0,
+         "count": 0,
+         "setter": 0,
+         "setcount": 0
+        }
+       ]
+      }
+     ],
+     "root": {
+      "instance": {
+       "object": 0,
+       "id": 0,
+       "properties": [
+        {
+         "unsigned": [2]
+        },
+        {
+         "classes": [
+          {
+           "instance": {
+            "object": 1,
+            "id": 1,
+            "properties": [
+             {
+              "bool": [
+               false
+              ]
+             },
+             {
+              "classes": [
+               {
+                "instance": {
+                 "object": 2,
+                 "id": 2,
+                 "properties": [
+                  {
+                   "floats": [
+                    [199.94696, 0.0, 823.76044, 0.0]
+                   ]
+                  },
+                  {
+                   "f32": [3.141592]
+                  },
+                  {
+                   "floats": [
+                    [-150.0, 0.0, 0.0, 0.0],
+                    [150.0, 0.0, 0.0, 0.0],
+                    [-75.0, 0.0, -150.0, 0.0],
+                    [75.0, 0.0, -150.0, 0.0],
+                    [225.0, 0.0, -150.0, 0.0],
+                    [-300.0, 0.0, 0.0, 0.0],
+                    [-225.0, 0.0, -150.0, 0.0]
+                   ]
+                  },
+                  {
+                   "f32": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+                  }
+                 ]
+                }
+               },
+               {
+                "instance": {
+                 "object": 2,
+                 "id": 3,
+                 "properties": [
+                  {
+                   "floats": [
+                    [2559.3013, 0.0, -806.94214, 0.0]
+                   ]
+                  },
+                  {
+                   "f32": [3.141592]
+                  },
+                  {
+                   "floats": [
+                    [132.0, 0.0, 4.000427, 0.0],
+                    [281.0, 0.0, 3.002014, 0.0],
+                    [-122.0, 0.0, 2.001709, 0.0],
+                    [-229.0, 0.0, 1.001465, 0.0],
+                    [-0.999756, 0.0, -195.99872, 0.0],
+                    [114.0, 0.0, -151.99976, 0.0],
+                    [-160.0, 0.0, -160.99945, 0.0]
+                   ]
+                  },
+                  {
+                   "f32": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+                  }
+                 ]
+                }
+               },
+               {
+                "instance": {
+                 "object": 2,
+                 "id": 4,
+                 "properties": [
+                  {
+                   "floats": [
+                    [-2630.3994, -99.89048, -1608.319, 0.0]
+                   ]
+                  },
+                  {
+                   "f32": [-1.722025]
+                  },
+                  {
+                   "floats": [
+                    [-150.0, 0.0, 0.0, 0.0],
+                    [150.0, 0.0, 0.0, 0.0],
+                    [-75.0, 0.0, -150.0, 0.0],
+                    [75.0, 0.0, -150.0, 0.0],
+                    [225.0, 0.0, -150.0, 0.0],
+                    [-300.0, 0.0, 0.0, 0.0],
+                    [-225.0, 0.0, -150.0, 0.0]
+                   ]
+                  },
+                  {
+                   "f32": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+                  }
+                 ]
+                }
+               },
+               {
+                "instance": {
+                 "object": 2,
+                 "id": 5,
+                 "properties": [
+                  {
+                   "floats": [
+                    [239.34256, 0.107046, -1600.2135, 0.0]
+                   ]
+                  },
+                  {
+                   "f32": [2.983826]
+                  },
+                  {
+                   "floats": [
+                    [-150.0, 0.0, 0.0, 0.0],
+                    [150.0, 0.0, 0.0, 0.0],
+                    [-75.0, 0.0, -150.0, 0.0],
+                    [75.0, 0.0, -150.0, 0.0],
+                    [225.0, 0.0, -150.0, 0.0],
+                    [-300.0, 0.0, 0.0, 0.0],
+                    [-225.0, 0.0, -150.0, 0.0]
+                   ]
+                  },
+                  {
+                   "f32": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            ]
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "59c6f7d9a3785251744d71b02426efddc3f8faff14e21489a4297b5ba87cb5f0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3495942707,
+       "hash_b": 2699928717,
+       "name": "q40201017_00_357",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3495942707,
+       "hash_b": 2699928717,
+       "name": "q40201017_00_357",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】バートランド平原北部：治安維持討伐",
+      "エリアマスターのサニーだけど、ちょっと長期で依頼したいことがあってさ\r\n<LQEM>が最近やたらと村の近くにやってくるんだよ\r\n<LQVA>匹くらい退治してくれれば皆も安心できると思うんだ\r\nゆっくりでいいからさ、頼まれてくれると嬉しいよ"
+     ]
+    }
+   }
+  }
+ }
+}

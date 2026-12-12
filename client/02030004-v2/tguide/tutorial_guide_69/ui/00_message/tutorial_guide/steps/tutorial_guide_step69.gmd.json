@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6a5ce6e8c4800db8bba7b7f0f0c78147b5db0516a43dc8c62bf17365439893bc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2522101655,
+       "hash_b": 1804344135,
+       "name": "TUTORIAL_STEP_137",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 234992096,
+       "hash_b": 1011321592,
+       "name": "TUTORIAL_STEP_136",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "シールドセージにとって大盾は\r\n自身の身を守るものではなく、仲間を守り\r\n味方の攻撃チャンスを得るための武器です\r\n\r\n敵の数が多い時や、仲間が敵に狙われた時には\r\n率先して踏み込み、挑発スキル《アトラクト》で\r\n敵の注目を奪いましょう\r\n\r\n挑発スキルを使用すると、敵からの注目度が高いほど\r\n《注目度アイコン》が強く表示されます",
+      "大盾で受けたダメージは、攻力に変換し\r\n《フォースゲージ》にストックすることができます\r\n\r\nフォースを魔法属性に変化させることで\r\n味方にエンチャントを施したり、敵の弱点を\r\nついた魔法攻撃を行うこともできます\r\n\r\nシールドセージにとって、防御こそ攻撃なのです"
+     ]
+    }
+   }
+  }
+ }
+}

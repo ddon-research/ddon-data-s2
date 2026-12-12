@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\01_hud\\place_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\07_localize\\jpn\\word01_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_event_00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_event",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_hud\\anounce_pawn",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

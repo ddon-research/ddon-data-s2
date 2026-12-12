@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ce5f5d44161df23b8ffe89a7cfb9bec2fddb7c9bbd0c0bfb28121dd4c214de8b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 216314761,
+       "hash_b": 3159630110,
+       "name": "q20030000_00_37",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 216314761,
+       "hash_b": 3159630110,
+       "name": "q20030000_00_37",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 216314761,
+       "hash_b": 3159630110,
+       "name": "q20030000_00_37",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 216314761,
+       "hash_b": 3159630110,
+       "name": "q20030000_00_37",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3475647383,
+       "hash_b": 2993685661,
+       "name": "q20030000_00_1124",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3475647383,
+       "hash_b": 2993685661,
+       "name": "q20030000_00_1124",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2305855963,
+       "hash_b": 2484753312,
+       "name": "q20030000_00_838",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2134447739,
+       "hash_b": 1188136246,
+       "name": "q20030000_00_828",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3564452608,
+       "hash_b": 330745908,
+       "name": "q20030000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Nest of Labor and Love",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "この世界に住まうすべての命は、等しく神による\r\n授かりものです\r\n白竜も、覚者も、人間も、もちろん魔の者も――\r\nさあ、耳を傾けてみましょう\r\n私には聞こえますよ\r\n山間の風をわたる、切なくも美しい愛の叫びが",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)",
+      "Search for the specified enemy",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

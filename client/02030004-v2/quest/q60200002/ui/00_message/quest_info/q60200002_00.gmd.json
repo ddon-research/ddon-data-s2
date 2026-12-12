@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "84fe362ec2ff2240a79c7727f7c9ee87bb0fe60ea18f69a6c31551bbd514d682"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4144064735,
+       "hash_b": 1707128683,
+       "name": "q60200002_00_87",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4144064735,
+       "hash_b": 1707128683,
+       "name": "q60200002_00_87",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3120722033,
+       "hash_b": 3259137675,
+       "name": "q60200002_00_1971",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3935661848,
+       "hash_b": 4190222287,
+       "name": "q60200002_00_1984",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dangerous Footsteps",
+      "新たな任務を受けるため、\r\n白竜神殿にいるアイザックを訪ねる",
+      "伝令兵士から詳細を確認する",
+      "Talk to Isaac in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

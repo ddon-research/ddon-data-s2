@@ -1,0 +1,2442 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "befa995d90e2f684a93a65c00ba6f8e8bd2ea3a352795a4c79da282cce2fb6d6"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 121,
+         "group": 0,
+         "split_x": 16,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 0,
+         "split_x": 13,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 0,
+         "split_x": 13,
+         "split_z": 26
+        },
+        {
+         "area": 121,
+         "group": 0,
+         "split_x": 17,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 121,
+         "group": 10,
+         "split_x": 16,
+         "split_z": 20
+        },
+        {
+         "area": 121,
+         "group": 10,
+         "split_x": 15,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 10,
+         "split_x": 16,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 10,
+         "split_x": 14,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 10,
+         "split_x": 19,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 10,
+         "split_x": 16,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 10,
+         "split_x": 19,
+         "split_z": 25
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 121,
+         "group": 11,
+         "split_x": 19,
+         "split_z": 23
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217749,
+       "ids": [
+        {
+         "area": 121,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 22,
+       "ids": [
+        {
+         "area": 121,
+         "group": 22,
+         "split_x": 14,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217751,
+       "ids": [
+        {
+         "area": 121,
+         "group": 23,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 24,
+       "ids": [
+        {
+         "area": 121,
+         "group": 24,
+         "split_x": 13,
+         "split_z": 22
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 25,
+       "ids": [
+        {
+         "area": 121,
+         "group": 25,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 70022001,
+       "layout_flag_no": 4033,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 26,
+       "ids": [
+        {
+         "area": 121,
+         "group": 26,
+         "split_x": 13,
+         "split_z": 22
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 27,
+       "ids": [
+        {
+         "area": 121,
+         "group": 27,
+         "split_x": 16,
+         "split_z": 21
+        },
+        {
+         "area": 121,
+         "group": 27,
+         "split_x": 15,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 30,
+       "ids": [
+        {
+         "area": 121,
+         "group": 30,
+         "split_x": 16,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 30,
+         "split_x": 15,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 30,
+         "split_x": 16,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 31,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 35,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 36,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 37,
+       "ids": [
+        {
+         "area": 121,
+         "group": 37,
+         "split_x": 14,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 37,
+         "split_x": 14,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 38,
+       "ids": [
+        {
+         "area": 121,
+         "group": 38,
+         "split_x": 14,
+         "split_z": 25
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 39,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 40,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 41,
+       "ids": [
+        {
+         "area": 121,
+         "group": 41,
+         "split_x": 16,
+         "split_z": 27
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 42,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 43,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 44,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 45,
+       "ids": [
+        {
+         "area": 121,
+         "group": 45,
+         "split_x": 17,
+         "split_z": 21
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 50,
+       "ids": [
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 16,
+         "split_z": 20
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 17,
+         "split_z": 20
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 15,
+         "split_z": 21
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 14,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 15,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 18,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 14,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 16,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 15,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 16,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 18,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 14,
+         "split_z": 26
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 15,
+         "split_z": 27
+        },
+        {
+         "area": 121,
+         "group": 50,
+         "split_x": 16,
+         "split_z": 27
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 15795.371,
+            "bottom": 1777.5117,
+            "vertex": [-135082.67, 1777.5117, 86870.16, 0.0, -37408.926, 1777.5117, 86870.16, 0.0, -37408.926, 1777.5117, -10802.047, 0.0, -135082.67, 1777.5117, -10802.047, 0.0],
+            "concave_cross_pos": [-86295.8, 8675.197, 38084.055, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 51,
+       "ids": [
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 16,
+         "split_z": 21
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 14,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 16,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 17,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 14,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 16,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 17,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 19,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 15,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 19,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 15,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 51,
+         "split_x": 16,
+         "split_z": 28
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 15795.371,
+            "bottom": 1777.5117,
+            "vertex": [-135082.67, 1777.5117, 86870.16, 0.0, -37408.926, 1777.5117, 86870.16, 0.0, -37408.926, 1777.5117, -10802.047, 0.0, -135082.67, 1777.5117, -10802.047, 0.0],
+            "concave_cross_pos": [-86295.78, 1777.5117, 38084.074, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 200,
+       "ids": [
+        {
+         "area": 121,
+         "group": 200,
+         "split_x": 19,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 200,
+         "split_x": 19,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 202,
+       "ids": [
+        {
+         "area": 121,
+         "group": 202,
+         "split_x": 16,
+         "split_z": 20
+        },
+        {
+         "area": 121,
+         "group": 202,
+         "split_x": 15,
+         "split_z": 21
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 70022001,
+       "layout_flag_no": 3954,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 205,
+       "ids": [
+        {
+         "area": 121,
+         "group": 205,
+         "split_x": 15,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 205,
+         "split_x": 15,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 205,
+         "split_x": 16,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 205,
+         "split_x": 15,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 205,
+         "split_x": 16,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 205,
+         "split_x": 17,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6987.962,
+            "bottom": 3193.9902,
+            "vertex": [-60777.535, 3193.9902, 67866.81, 0.0, -50666.746, 3193.9902, 66441.77, 0.0, -67341.25, 3193.9902, 42939.234, 0.0, -86781.62, 3193.9902, 45436.71, 0.0],
+            "concave_cross_pos": [-66736.55, 3193.9902, 50771.594, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7615.076,
+            "bottom": 2920.088,
+            "vertex": [-97099.305, 2920.088, 50325.35, 0.0, -75554.164, 2920.088, 53053.203, 0.0, -83743.31, 2920.088, 25785.266, 0.0, -97591.305, 2920.088, 25925.574, 0.0],
+            "concave_cross_pos": [-90031.84, 2920.088, 49815.418, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 206,
+       "ids": [
+        {
+         "area": 121,
+         "group": 206,
+         "split_x": 16,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 206,
+         "split_x": 15,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 206,
+         "split_x": 16,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 206,
+         "split_x": 17,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 206,
+         "split_x": 16,
+         "split_z": 26
+        },
+        {
+         "area": 121,
+         "group": 206,
+         "split_x": 17,
+         "split_z": 26
+        },
+        {
+         "area": 121,
+         "group": 206,
+         "split_x": 16,
+         "split_z": 27
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 9958.318,
+            "bottom": 2279.6484,
+            "vertex": [-89064.82, 2279.6484, 77606.336, 0.0, -58328.566, 2279.6484, 71158.59, 0.0, -88252.3, 2279.6484, 44257.19, 0.0, -97325.21, 2279.6484, 48081.215, 0.0],
+            "concave_cross_pos": [-82669.56, 2279.6484, 48351.656, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 207,
+       "ids": [
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 16,
+         "split_z": 21
+        },
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 17,
+         "split_z": 21
+        },
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 16,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 17,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 17,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 18,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 19,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 16,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 207,
+         "split_x": 20,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 16028.225,
+            "bottom": 879.9531,
+            "vertex": [-80231.44, 879.9531, 43975.28, 0.0, -45646.85, 879.9531, 45358.918, 0.0, -55975.754, 879.9531, -30239.902, 0.0, -94896.336, 879.9531, 19107.467, 0.0],
+            "concave_cross_pos": [-87433.21, 879.9531, 20653.113, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 208,
+       "ids": [
+        {
+         "area": 121,
+         "group": 208,
+         "split_x": 14,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 208,
+         "split_x": 14,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 208,
+         "split_x": 13,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 208,
+         "split_x": 14,
+         "split_z": 25
+        },
+        {
+         "area": 121,
+         "group": 208,
+         "split_x": 15,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10013.795,
+            "bottom": 2354.9355,
+            "vertex": [-129751.2, 2354.9355, 79176.34, 0.0, -92700.55, 2354.9355, 75332.55, 0.0, -98085.04, 2354.9355, 29638.355, 0.0, -131717.2, 2354.9355, 28676.648, 0.0],
+            "concave_cross_pos": [-103064.77, 2354.9355, 41434.547, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5998.783,
+            "bottom": 3468.4512,
+            "vertex": [-95309.48, 3468.4512, 72948.11, 0.0, -86434.305, 3468.4512, 66515.72, 0.0, -90045.52, 3468.4512, 58087.418, 0.0, -100399.35, 3468.4512, 60741.91, 0.0],
+            "concave_cross_pos": [-94967.734, 3468.4512, 68250.39, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 209,
+       "ids": [
+        {
+         "area": 121,
+         "group": 209,
+         "split_x": 13,
+         "split_z": 21
+        },
+        {
+         "area": 121,
+         "group": 209,
+         "split_x": 13,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 209,
+         "split_x": 14,
+         "split_z": 22
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 13984.023,
+            "bottom": 4328.4375,
+            "vertex": [-117231.08, 4328.4375, 30241.527, 0.0, -97663.76, 4328.4375, 27179.416, 0.0, -99139.99, 4328.4375, 17854.102, 0.0, -118592.13, 4328.4375, 11336.133, 0.0],
+            "concave_cross_pos": [-102657.18, 4328.4375, 21338.736, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536871132,
+       "ids": [
+        {
+         "area": 121,
+         "group": 220,
+         "split_x": 14,
+         "split_z": 24
+        },
+        {
+         "area": 121,
+         "group": 220,
+         "split_x": 14,
+         "split_z": 25
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014005,
+       "quest_no_name": "Time Restriction: Late Night Harvest",
+       "layout_flag_no": 4316,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10013.795,
+            "bottom": 2354.9355,
+            "vertex": [-129751.2, 2354.9355, 79176.34, 0.0, -92700.55, 2354.9355, 75332.55, 0.0, -98085.04, 2354.9355, 29638.355, 0.0, -131717.2, 2354.9355, 28676.648, 0.0],
+            "concave_cross_pos": [-113113.5, 6361.833, 53255.977, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536871133,
+       "ids": [
+        {
+         "area": 121,
+         "group": 221,
+         "split_x": 14,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 221,
+         "split_x": 14,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014005,
+       "quest_no_name": "Time Restriction: Late Night Harvest",
+       "layout_flag_no": 4316,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10013.795,
+            "bottom": 2354.9355,
+            "vertex": [-121542.875, 2354.9355, 36136.137, 0.0, -97659.96, 2354.9355, 52096.59, 0.0, -98085.04, 2354.9355, 29638.355, 0.0, -131717.2, 2354.9355, 28676.648, 0.0],
+            "concave_cross_pos": [-113113.5, 6361.833, 53255.977, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536871134,
+       "ids": [
+        {
+         "area": 121,
+         "group": 222,
+         "split_x": 15,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014005,
+       "quest_no_name": "Time Restriction: Late Night Harvest",
+       "layout_flag_no": 4316,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7615.076,
+            "bottom": 2920.088,
+            "vertex": [-97099.305, 2920.088, 50325.35, 0.0, -75554.164, 2920.088, 53053.203, 0.0, -85452.01, 2920.088, 29412.43, 0.0, -96786.03, 2920.088, 27405.37, 0.0],
+            "concave_cross_pos": [-88772.875, 5727.626, 40099.09, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 223,
+       "ids": [
+        {
+         "area": 121,
+         "group": 223,
+         "split_x": 15,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014006,
+       "quest_no_name": "Time Restriction: Rainy Collection",
+       "layout_flag_no": 4317,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10869.52,
+            "bottom": -78.51172,
+            "vertex": [-97699.84, -78.51172, 51513.67, 0.0, -88889.79, -78.51172, 53050.926, 0.0, -91948.516, -78.51172, 40980.395, 0.0, -97210.06, -78.51172, 42191.273, 0.0],
+            "concave_cross_pos": [-97493.67, -78.51172, 48075.47, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 224,
+       "ids": [
+        {
+         "area": 121,
+         "group": 224,
+         "split_x": 15,
+         "split_z": 26
+        },
+        {
+         "area": 121,
+         "group": 224,
+         "split_x": 16,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014006,
+       "quest_no_name": "Time Restriction: Rainy Collection",
+       "layout_flag_no": 4317,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7615.076,
+            "bottom": 5138.2227,
+            "vertex": [-96073.05, 5138.2227, 75583.805, 0.0, -85017.59, 5138.2227, 68725.76, 0.0, -91180.42, 5138.2227, 54209.285, 0.0, -97931.555, 5138.2227, 61270.47, 0.0],
+            "concave_cross_pos": [-89333.74, 7945.7617, 64665.1, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 225,
+       "ids": [
+        {
+         "area": 121,
+         "group": 225,
+         "split_x": 19,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 225,
+         "split_x": 20,
+         "split_z": 23
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014023,
+       "quest_no_name": "Time Restriction: 暁の採泥道",
+       "layout_flag_no": 4684,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 12037.056,
+            "bottom": 6536.626,
+            "vertex": [-61337.914, 6536.626, 45434.613, 0.0, -41448.805, 6536.626, 49115.43, 0.0, -41625.78, 6536.626, 30179.232, 0.0, -64050.684, 6536.626, 30994.02, 0.0],
+            "concave_cross_pos": [-52165.797, 11555.154, 38980.824, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 226,
+       "ids": [
+        {
+         "area": 121,
+         "group": 226,
+         "split_x": 18,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 226,
+         "split_x": 19,
+         "split_z": 23
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014023,
+       "quest_no_name": "Time Restriction: 暁の採泥道",
+       "layout_flag_no": 4684,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 12037.056,
+            "bottom": 3319.042,
+            "vertex": [-70910.805, 3319.042, 42035.383, 0.0, -57438.45, 3319.042, 40775.156, 0.0, -53748.875, 3319.042, 27998.25, 0.0, -67278.93, 3319.042, 28731.23, 0.0],
+            "concave_cross_pos": [-61411.254, 8337.57, 36072.68, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 227,
+       "ids": [
+        {
+         "area": 121,
+         "group": 227,
+         "split_x": 16,
+         "split_z": 21
+        },
+        {
+         "area": 121,
+         "group": 227,
+         "split_x": 17,
+         "split_z": 21
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014023,
+       "quest_no_name": "Time Restriction: 暁の採泥道",
+       "layout_flag_no": 4684,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8365.369,
+            "bottom": 1181.4277,
+            "vertex": [-83456.08, 1181.4277, 22886.812, 0.0, -71226.445, 1181.4277, 19595.125, 0.0, -74000.39, 1181.4277, 10075.682, 0.0, -87259.055, 1181.4277, 14187.157, 0.0],
+            "concave_cross_pos": [-77899.94, 4364.1123, 17732.994, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 231,
+       "ids": [
+        {
+         "area": 121,
+         "group": 231,
+         "split_x": 17,
+         "split_z": 23
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014016,
+       "quest_no_name": "類猿の血族",
+       "layout_flag_no": 4573,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 232,
+       "ids": [
+        {
+         "area": 121,
+         "group": 232,
+         "split_x": 16,
+         "split_z": 27
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014018,
+       "quest_no_name": "エラニック・コントラスト",
+       "layout_flag_no": 4597,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 233,
+       "ids": [
+        {
+         "area": 121,
+         "group": 233,
+         "split_x": 16,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014019,
+       "quest_no_name": "毒秘めし同胞",
+       "layout_flag_no": 4585,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 234,
+       "ids": [
+        {
+         "area": 121,
+         "group": 234,
+         "split_x": 15,
+         "split_z": 22
+        },
+        {
+         "area": 121,
+         "group": 234,
+         "split_x": 15,
+         "split_z": 23
+        },
+        {
+         "area": 121,
+         "group": 234,
+         "split_x": 16,
+         "split_z": 23
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove",
+        "Elan Water Grove",
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014006,
+       "quest_no_name": "Time Restriction: Rainy Collection",
+       "layout_flag_no": 4317,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8109.0986,
+            "bottom": 1993.5508,
+            "vertex": [-99623.94, 1993.5508, 41005.74, 0.0, -87087.92, 1993.5508, 37421.42, 0.0, -87598.8, 1993.5508, 22028.512, 0.0, -95082.62, 1993.5508, 24592.775, 0.0],
+            "concave_cross_pos": [-88990.1, 5048.1, 33283.402, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 235,
+       "ids": [
+        {
+         "area": 121,
+         "group": 235,
+         "split_x": 18,
+         "split_z": 22
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014016,
+       "quest_no_name": "類猿の血族",
+       "layout_flag_no": 4574,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 236,
+       "ids": [
+        {
+         "area": 121,
+         "group": 236,
+         "split_x": 17,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014018,
+       "quest_no_name": "エラニック・コントラスト",
+       "layout_flag_no": 4598,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 237,
+       "ids": [
+        {
+         "area": 121,
+         "group": 237,
+         "split_x": 16,
+         "split_z": 22
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21014019,
+       "quest_no_name": "毒秘めし同胞",
+       "layout_flag_no": 4586,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

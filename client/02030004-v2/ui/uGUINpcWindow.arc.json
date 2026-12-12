@@ -1,0 +1,30 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\01_npcwindow\\npcwindow_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\pop_tooltip",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_npcwindow\\npcwindow04",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\NpcWindow_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "94f64cbb46daef6d9368c88071aaa7c7f2fb60aa4ce64fea99609de6535f72ce",
+    "zlib": "eJxz93VhYGJmZEAGjFAsAcS8QMwOxCGpFSXhqUlg+caAf+9u7/CayzAKRsEooBr4DwQMQxD4BTiHe/q5+IfH+wa7xwe5Ovv7+rr6uTAEpSbn5+am5qWkpigwAAB3ixh+"
+   }
+  }
+ ]
+}

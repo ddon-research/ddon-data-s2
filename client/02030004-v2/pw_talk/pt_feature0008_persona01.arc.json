@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\pawn\\talk\\stage\\feature0008\\persona01",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\pawn\\talk\\stage\\feature0008\\persona01",
+   "type_id": 322508730,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "315dc3462ede5c28bee2c636f13804ee11a9d100c66c47ff77329e4fc6aeb564"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1025575099,
+       "hash_b": 2838703756,
+       "name": "q30200028_00_526",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1025575099,
+       "hash_b": 2838703756,
+       "name": "q30200028_00_526",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "High Difficulty: 覚者への挑戦状",
+      "<LQEM>を<LQVA>体討伐せよとの命令が下りたわ\r\n相手は強敵、傲りは禁物よ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGrassWind",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "grass_wind": {
+    "V3396": {
+     "dummy": 0,
+     "dti": 190832681,
+     "max_frame": 50,
+     "priority": 80,
+     "looped": 1,
+     "auto_death": 1,
+     "param_sets": [
+      {
+       "name": "mAmplification",
+       "max": 730.0,
+       "min": 0.0,
+       "keys": [32436, 1179647, 2437472, 3838876, 5131012, 6422528]
+      },
+      {
+       "name": "mFrequency",
+       "max": -0.043,
+       "min": 0.0,
+       "keys": [124979, 6266260]
+      },
+      {
+       "name": "mElapsedPhase",
+       "max": 30.0,
+       "min": 0.0,
+       "keys": [0, 1343770, 2273763, 3461176, 5042474, 6488482]
+      },
+      {
+       "name": "mAttenuation",
+       "max": 3000.0,
+       "min": 0.0,
+       "keys": [0, 1131481, 1927704, 3116966, 4433748, 6536180]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

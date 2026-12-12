@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "055410d07af1bd46aac0ad4c825857c47fe9113bfedc0a9ffc171bda446b89e3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 859793331,
+       "hash_b": 810921970,
+       "name": "q21000026_00_338",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 859793331,
+       "hash_b": 810921970,
+       "name": "q21000026_00_338",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 859793331,
+       "hash_b": 810921970,
+       "name": "q21000026_00_338",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 859793331,
+       "hash_b": 810921970,
+       "name": "q21000026_00_338",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2758906983,
+       "hash_b": 3574273774,
+       "name": "q21000026_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Jewelry: Emerged Colossus",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "あんな物騒な場所に行った僕も悪いんだけど――\r\n目の前の光景、全てが凶気に満ちている\r\nそんな風に感じたんだ――\r\nもう二度とあんな場所には近づかないと誓うよ\r\n好奇心？　そんなものは命の重さに比べれば\r\nいつだって粉々にできるさ――",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

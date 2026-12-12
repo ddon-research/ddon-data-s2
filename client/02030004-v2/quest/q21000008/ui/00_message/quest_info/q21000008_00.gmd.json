@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cc1bcdaa36be16e99e2340c687fe8ec101121a399c13350b0f181e65b585630e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3835123128,
+       "hash_b": 2345569018,
+       "name": "q21000008_00_320",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3835123128,
+       "hash_b": 2345569018,
+       "name": "q21000008_00_320",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3835123128,
+       "hash_b": 2345569018,
+       "name": "q21000008_00_320",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3835123128,
+       "hash_b": 2345569018,
+       "name": "q21000008_00_320",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3547089496,
+       "hash_b": 1657366263,
+       "name": "q21000008_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1262079023,
+       "hash_b": 889386824,
+       "name": "q21000008_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 951468279,
+       "hash_b": 3445507465,
+       "name": "q21000008_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Tyrant of the Cave",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "島の駐屯地の宿で行列ができてるって知ってるか？\r\nいや、笑い事じゃねえんだよ\r\nはびこる魔物のせいで、負傷する奴が後を絶たない\r\n傷を負っても、治療まで順番待ちだなんてな――\r\nそれはともかく、俺はあの人に会えなくなる方が\r\nよっぽど一大事なんだけどな？",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

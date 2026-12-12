@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "禁域のさる処にて、呪われし魔の姿あり",
+      "かの魔、各所へ徘徊したらば\r\n必ずやおそるべき災いとならん",
+      "我、早急なる対策を願う",
+      "かの魔、各所へ徘徊したらば\r\n必ずやおそるべき災いとならん",
+      "我、早急なる対策を願う",
+      "かの魔、見事討ち払いたるか。さすがなり！\r\n我、できうるかぎりの礼にて応えん"
+     ]
+    }
+   }
+  }
+ }
+}

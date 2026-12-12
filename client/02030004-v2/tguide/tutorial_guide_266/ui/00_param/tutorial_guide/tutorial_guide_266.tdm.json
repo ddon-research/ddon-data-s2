@@ -1,0 +1,35 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 266,
+     "title_gmd_idx_text": "侵食魔について：小型敵",
+     "category_gmd_idx": 269,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 218
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 218
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 222
+      },
+      {
+       "text_gmd_idx": 3,
+       "image_id": 222
+      }
+     ]
+    }
+   }
+  }
+ }
+}

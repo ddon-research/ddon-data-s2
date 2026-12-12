@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "546c41bba4ec9cdc4cfd0795c1e009942980e776501de3bb49ba7f7f7a67433c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1431476113,
+       "hash_b": 2831554343,
+       "name": "q40000212_00_212",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1431476113,
+       "hash_b": 2831554343,
+       "name": "q40000212_00_212",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Note on Goods",
+      "<LQIM>、<LQVA>こ手に入れる\r\n忘れんようにしておく"
+     ]
+    }
+   }
+  }
+ }
+}

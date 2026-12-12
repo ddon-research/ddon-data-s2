@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 584,
+     "stage_no_name": "Lynwood Underground Waterway",
+     "stage_no_area_name": "Mysree Forest",
+     "info_list": [
+      {
+       "pos": [5413.1235, -500.00153, -5799.839],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [4675.916, 261.58173, -8101.378],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1840.2917, -0.000107, -11602.193],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [1978.5123, -0.000015, -13360.644],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [-352.2316, -0.011536, -15042.182],
+       "group_no": 5,
+       "unique_id": 1
+      },
+      {
+       "pos": [2717.4834, 311.96173, -16872.74],
+       "group_no": 6,
+       "unique_id": 1
+      },
+      {
+       "pos": [4748.051, -984.5541, -20618.598],
+       "group_no": 7,
+       "unique_id": 1
+      },
+      {
+       "pos": [405.07275, -1042.0796, -20118.416],
+       "group_no": 8,
+       "unique_id": 1
+      },
+      {
+       "pos": [886.3873, -442.87885, -27430.396],
+       "group_no": 9,
+       "unique_id": 1
+      },
+      {
+       "pos": [3558.2952, 288.41327, -25247.686],
+       "group_no": 10,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

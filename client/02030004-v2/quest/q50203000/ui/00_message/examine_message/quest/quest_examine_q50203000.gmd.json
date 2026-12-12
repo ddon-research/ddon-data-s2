@@ -1,0 +1,30 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "凶暴な魔物を討伐した――",
+      "魔物が<SPOT 877>村に向かって走り去った――",
+      "村人避難の支援に成功――タイムボーナス獲得！",
+      "<NPC 501>が苦戦している――",
+      "<NPC 13>が苦戦している――",
+      "<NPC 21>が苦戦している――",
+      "加勢して撃退するとタイムボーナス",
+      "タイムボーナス獲得に失敗"
+     ]
+    }
+   }
+  }
+ }
+}

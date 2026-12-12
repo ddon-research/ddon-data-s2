@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "時のひずみを歩む、古の民――\r\nこのような、限られた場所で長い時を\r\n送ってきた彼らを思うと、胸が痛みます",
+      "ボードクエストに目は通されましたか？\r\n物資集めや魔物退治は、多少なりとも\r\n彼らの助けになるかもしれませんね",
+      "せっかくです覚者殿\r\n周辺状況は、一通りメルゴダの民から\r\n確認しておきましょう"
+     ]
+    }
+   }
+  }
+ }
+}

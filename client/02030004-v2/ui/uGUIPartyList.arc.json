@@ -1,0 +1,76 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\PartyList_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "b91bfec9b5b9ad83bbf74ad491fdb0844239b92d25b0a75cbb0abec5824738cd",
+    "zlib": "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"
+   }
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 34328
+  },
+  {
+   "path": "ui\\01_hud\\hud01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 59720
+  },
+  {
+   "path": "ui\\02_character\\char02_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 69640
+  },
+  {
+   "path": "ui\\00_common\\topsel_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 104848
+  },
+  {
+   "path": "ui\\00_common\\icon_craftlv_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 120424
+  },
+  {
+   "path": "ui\\00_common\\icon_craftlv",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 121152
+  },
+  {
+   "path": "ui\\00_common\\numpager",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 122152
+  },
+  {
+   "path": "ui\\00_common\\icon_onlinest_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 123472
+  },
+  {
+   "path": "ui\\00_common\\icon_onlinest",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 126408
+  },
+  {
+   "path": "ui\\02_partymake\\partylist",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 127032
+  }
+ ]
+}

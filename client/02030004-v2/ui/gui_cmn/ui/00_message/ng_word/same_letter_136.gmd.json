@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "53890cd4312b5a40da78c76675cb4a542e7db21ebacb2a2f6c4c31cfc1e6e814"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3434972601,
+       "hash_b": 970066250,
+       "name": "SAME_LETTER_136_187",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 547219465,
+       "hash_b": 4276553583,
+       "name": "SAME_LETTER_136_188",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 855499737,
+       "hash_b": 2718828310,
+       "name": "SAME_LETTER_136_189",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 895222870,
+       "hash_b": 1572417276,
+       "name": "SAME_LETTER_136_190",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 658247558,
+       "hash_b": 22032005,
+       "name": "SAME_LETTER_136_191",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 295441398,
+       "hash_b": 3832229390,
+       "name": "SAME_LETTER_136_192",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 66852902,
+       "hash_b": 3095539319,
+       "name": "SAME_LETTER_136_193",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2094803734,
+       "hash_b": 4117506393,
+       "name": "SAME_LETTER_136_194",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ﾋﾞ",
+      "ﾋ゛",
+      "ひﾞ",
+      "ひ゛",
+      "び",
+      "ヒﾞ",
+      "ヒ゛",
+      "ビ"
+     ]
+    }
+   }
+  }
+ }
+}

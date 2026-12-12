@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "伝説で語り継がれた黄金に輝く竜が\r\n空で待っているそうだ",
+      "相手は想像を絶する化け物だ\r\n今から準備をはじめておくといい――",
+      "討伐が開始されたなら\r\n再度、私の元に訪れてエントリー\r\nしにきてくれ",
+      "黄金の竜の討伐準備が進んでいます",
+      "一匹の魔物の討伐とは思えない\r\n大部隊による長期戦になるそうです",
+      "それでも――\r\n伝説の竜を打ち倒すことなんて\r\nできるのでしょうか",
+      "詳しい情報は《商店区》の\r\n海辺の見える竜の礎前にいる\r\nハンコックさんをお訪ねください"
+     ]
+    }
+   }
+  }
+ }
+}

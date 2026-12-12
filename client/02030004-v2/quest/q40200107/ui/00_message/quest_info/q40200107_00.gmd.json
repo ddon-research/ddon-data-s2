@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cff139c427c0aa8d65bb9ccdca3acde425671e585be2272f446c93e8fb56bb53"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1182317779,
+       "hash_b": 1926839730,
+       "name": "q40200107_00_445",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1182317779,
+       "hash_b": 1926839730,
+       "name": "q40200107_00_445",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "軽い片付け事",
+      "村の近くに<LQEM>が<LQVA>匹出現したそうだな\r\nこの程度なら、誰か手の空いた者が片付ければいいだろう"
+     ]
+    }
+   }
+  }
+ }
+}

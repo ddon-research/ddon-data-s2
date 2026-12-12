@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a160842708db98f9b1d723713aa6e26f8293cd0342ad5ea60af67b93915fe9d2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3539561553,
+       "hash_b": 1389597516,
+       "name": "SAME_LETTER_137_195",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3831066657,
+       "hash_b": 3085472711,
+       "name": "SAME_LETTER_137_196",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4130962417,
+       "hash_b": 3942749118,
+       "name": "SAME_LETTER_137_197",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 437851713,
+       "hash_b": 741645723,
+       "name": "SAME_LETTER_137_198",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 142155153,
+       "hash_b": 1893572066,
+       "name": "SAME_LETTER_137_199",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3654118009,
+       "hash_b": 3225752114,
+       "name": "SAME_LETTER_137_200",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3417137577,
+       "hash_b": 2628522571,
+       "name": "SAME_LETTER_137_201",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4245519833,
+       "hash_b": 2039943872,
+       "name": "SAME_LETTER_137_202",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ﾋﾟ",
+      "ﾋ°",
+      "ひﾟ",
+      "ひ°",
+      "ぴ",
+      "ヒﾟ",
+      "ヒ°",
+      "ピ"
+     ]
+    }
+   }
+  }
+ }
+}

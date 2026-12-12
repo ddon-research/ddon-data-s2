@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a901b0907a118033744702ee25c81cdef11c74a1cb68a8b8c70f6be6827861b9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1190199262,
+       "hash_b": 2693735192,
+       "name": "g_myr_title_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 480001650,
+       "hash_b": 3468873139,
+       "name": "g_myr_title_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4170146968,
+       "hash_b": 2165283041,
+       "name": "g_myr_msg_common_choice_0",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1754657433,
+       "hash_b": 3677093235,
+       "name": "g_myr_msg_common_choice_1",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 159149130,
+       "hash_b": 17747532,
+       "name": "g_myr_msg_decision",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2421507902,
+       "hash_b": 2165736688,
+       "name": "g_myr_msg_no_furniture",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "My Room",
+      "My Room",
+      "Not set",
+      "Default",
+      "Apply",
+      "There is no furniture that can be changed"
+     ]
+    }
+   }
+  }
+ }
+}

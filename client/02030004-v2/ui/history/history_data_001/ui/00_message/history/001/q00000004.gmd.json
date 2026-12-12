@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ee3372efaf4ef1b352b1e72a1c3586f69e0a45b996dd5dcd5be9c50f3b1f1a81"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3049742730,
+       "hash_b": 2107297777,
+       "name": "HISTORY_STEP_25",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　飛来した巨大な石と思われる物体を我々は大石塊\r\n（アーク）と呼ぶことにした\r\n\r\n　およその落下地点も判明しており、正確な場所の把\r\n握まであと一歩というところだ\r\n\r\n　すでに調査隊の編成も始まっている。アークの正体\r\nについては悲観的な思いがある。だがそれを口に出し\r\nてどうなるものではない。ほどなく派遣される調査隊\r\nが持ち帰るであろう報告を待って対応すべきだろう\r\n\r\n　さて、覚者のひとりがポーンとの契約に挑むよう\r\nだ。ポーンを連れ歩かない覚者も多いが、一度は契約\r\nを交わすことが、一人前の覚者の条件だと言われてい\r\nる。首尾良くやり遂げることを願ってやまない\r\n\r\n　そういえば新人覚者たちはアルフレドと会ったのだ\r\nろうか。アルフレドは礼節を知る、素晴らしいエリア\r\nマスターだ。もしまだなら、強制してでもテル村へ行\r\nかせる必要がある"
+     ]
+    }
+   }
+  }
+ }
+}

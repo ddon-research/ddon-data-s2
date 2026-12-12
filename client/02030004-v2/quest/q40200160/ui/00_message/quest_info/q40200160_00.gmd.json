@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d56b534c6d521846a5ae56cad8f745f06f64e6199ff0b879ff312489e2aca3d5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1332672920,
+       "hash_b": 1411721810,
+       "name": "q40200160_00_498",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1332672920,
+       "hash_b": 1411721810,
+       "name": "q40200160_00_498",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: イヴァノスの塔 Resupply",
+      "この塔、そして我々の存続のために資材の備蓄には注意しておきたいところ\r\n最近は<LQIM>が残り少なくなっているとギルロイから聞いています\r\n手が空いている者で協力し、一気に<LQVA>つ集めてしまいましょう"
+     ]
+    }
+   }
+  }
+ }
+}

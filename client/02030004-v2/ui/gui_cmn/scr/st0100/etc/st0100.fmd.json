@@ -1,0 +1,1048 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 7,
+       "mess_id": 460,
+       "id": 0,
+       "stage_no": -1,
+       "point": [18.461735, 41.01143],
+       "world_pos": [-115382.65, 3853.8281, -89885.73],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 461,
+       "id": 0,
+       "stage_no": -1,
+       "point": [7.540992, 41.49171],
+       "world_pos": [-224590.08, 0.007813, -85082.86],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 462,
+       "id": 0,
+       "stage_no": -1,
+       "point": [22.052216, 33.436985],
+       "world_pos": [-79477.84, 5835.2417, -165630.16],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 530,
+       "id": 0,
+       "stage_no": -1,
+       "point": [26.831675, 26.469963],
+       "world_pos": [-31683.238, 14600.824, -235300.36],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 463,
+       "id": 0,
+       "stage_no": -1,
+       "point": [30.912075, 44.134235],
+       "world_pos": [9120.762, 11805.445, -58657.668],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 464,
+       "id": 0,
+       "stage_no": -1,
+       "point": [31.715338, 53.4148],
+       "world_pos": [17153.379, 27295.344, 34148.027],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 465,
+       "id": 0,
+       "stage_no": -1,
+       "point": [18.951422, 51.477192],
+       "world_pos": [-110485.78, 1972.8047, 14771.946],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 466,
+       "id": 0,
+       "stage_no": -1,
+       "point": [22.303766, 59.96842],
+       "world_pos": [-76962.35, 2173.75, 99684.2],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 532,
+       "id": 0,
+       "stage_no": -1,
+       "point": [22.801641, 63.330994],
+       "world_pos": [-71983.6, 1600.0156, 133309.92],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 467,
+       "id": 0,
+       "stage_no": -1,
+       "point": [12.252306, 28.113708],
+       "world_pos": [-177476.94, 10724.234, -218862.9],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 508,
+       "id": 0,
+       "stage_no": -1,
+       "point": [15.275337, 19.400234],
+       "world_pos": [-147246.62, 13235.094, -305997.66],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 529,
+       "id": 0,
+       "stage_no": -1,
+       "point": [15.960742, 21.413666],
+       "world_pos": [-140392.58, 2198.8594, -285863.34],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 468,
+       "id": 0,
+       "stage_no": -1,
+       "point": [34.637367, 25.323193],
+       "world_pos": [46373.664, 17933.414, -246768.08],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 469,
+       "id": 0,
+       "stage_no": -1,
+       "point": [28.739437, 18.653446],
+       "world_pos": [-12605.623, 16909.375, -313465.53],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 533,
+       "id": 0,
+       "stage_no": -1,
+       "point": [30.934738, 14.248928],
+       "world_pos": [9347.364, 14331.188, -357510.72],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 450,
+       "id": 0,
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "point": [14.753745, 38.698524],
+       "world_pos": [-152462.55, 5302.734, -113014.76],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 456,
+       "id": 2,
+       "stage_no": 510,
+       "stage_no_name": "Hobolic Cave",
+       "stage_no_area_name": "Volden Mines",
+       "point": [29.201963, 55.391567],
+       "world_pos": [-7980.383, 15838.537, 53915.71],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 476,
+       "id": 6,
+       "stage_no": 406,
+       "stage_no_name": "Volden Large Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "point": [38.74034, 50.697803],
+       "world_pos": [87403.4, 38081.086, 6978.0303],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": -1,
+       "id": 7,
+       "stage_no": 406,
+       "stage_no_name": "Volden Large Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "point": [38.461025, 51.700207],
+       "world_pos": [84610.234, 31660.53, 17002.047],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 472,
+       "id": 15,
+       "stage_no": 401,
+       "stage_no_name": "Glowworm Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "point": [17.282715, 56.547913],
+       "world_pos": [-127172.86, 1885.1725, 65479.1],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 474,
+       "id": 18,
+       "stage_no": 403,
+       "stage_no_name": "Dreed Castle",
+       "stage_no_area_name": "Dowe Valley",
+       "point": [30.345253, 46.547306],
+       "world_pos": [3452.5186, 10076.357, -34526.93],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 527,
+       "id": 511090,
+       "stage_no": -1,
+       "point": [41.161877, 24.172466],
+       "world_pos": [111618.75, 25634.502, -258275.34],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 519,
+       "id": 511000,
+       "stage_no": -1,
+       "point": [21.533916, 44.44546],
+       "world_pos": [-84660.85, 4581.1045, -55545.375],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 14,
+       "mess_id": 569,
+       "id": 511040,
+       "stage_no": -1,
+       "point": [16.727116, 38.577293],
+       "world_pos": [-132728.84, 4839.9414, -114227.07],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 541,
+       "id": 511001,
+       "stage_no": -1,
+       "point": [18.887129, 38.588505],
+       "world_pos": [-111128.7, 3683.19, -114114.95],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 555,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [17.291916, 43.688316],
+       "world_pos": [-127080.836, 3221.061, -63116.85],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 547,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [8.802194, 46.627487],
+       "world_pos": [-211978.06, 5088.754, -33725.133],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 497,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [23.219099, 27.496006],
+       "world_pos": [-67809.016, 15412.719, -225039.95],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 564,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [24.97941, 27.818878],
+       "world_pos": [-50205.906, 15911.762, -221811.22],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 598,
+       "id": 511001,
+       "stage_no": -1,
+       "point": [21.651611, 31.74456],
+       "world_pos": [-83483.89, 7840.931, -182554.4],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 562,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [21.898228, 34.683056],
+       "world_pos": [-81017.71, 4772.1226, -153169.45],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 521,
+       "id": 511052,
+       "stage_no": -1,
+       "point": [30.560707, 34.126915],
+       "world_pos": [5607.0654, 18152.531, -158730.84],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 565,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [31.8215, 44.452927],
+       "world_pos": [18214.988, 7494.995, -55470.72],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 492,
+       "id": 511001,
+       "stage_no": -1,
+       "point": [31.422865, 45.998966],
+       "world_pos": [14228.65, 10541.551, -40010.355],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 542,
+       "id": 511001,
+       "stage_no": -1,
+       "point": [29.122004, 44.2937],
+       "world_pos": [-8779.983, 12048.105, -57063.004],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 549,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [35.095493, 43.369026],
+       "world_pos": [50954.938, 18268.773, -66309.76],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 548,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [33.184105, 42.395775],
+       "world_pos": [31841.047, 12609.523, -76042.266],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 545,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [33.74638, 46.217392],
+       "world_pos": [37463.797, 17208.076, -37826.06],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": -1,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [31.60896, 47.83638],
+       "world_pos": [16089.594, 9822.055, -21636.197],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 14,
+       "mess_id": 570,
+       "id": 511040,
+       "stage_no": -1,
+       "point": [34.441807, 41.491978],
+       "world_pos": [44418.074, 14799.222, -85080.23],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 591,
+       "id": 511052,
+       "stage_no": -1,
+       "point": [29.650473, 42.34829],
+       "world_pos": [-3495.2954, 16347.163, -76517.086],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 551,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [30.793253, 54.454575],
+       "world_pos": [7932.536, 22818.484, 44545.773],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 552,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [34.649754, 55.26877],
+       "world_pos": [46497.54, 24108.316, 52687.66],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 550,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [36.785152, 52.058598],
+       "world_pos": [67851.54, 24246.08, 20585.957],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 545,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [36.572437, 51.186974],
+       "world_pos": [65724.36, 33039.71, 11869.756],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 14,
+       "mess_id": 572,
+       "id": 511040,
+       "stage_no": -1,
+       "point": [36.731064, 50.191753],
+       "world_pos": [67310.61, 41601.96, 1917.5428],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 566,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [38.94702, 54.32103],
+       "world_pos": [89470.22, 23006.06, 43210.336],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 553,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [21.185675, 50.20865],
+       "world_pos": [-88143.25, 3153.8696, 2086.496],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 555,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [15.398726, 52.060318],
+       "world_pos": [-146012.73, 917.78125, 20603.191],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 489,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [20.920544, 52.801376],
+       "world_pos": [-90794.555, 916.0819, 28013.72],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 554,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [21.672129, 55.0005],
+       "world_pos": [-83278.73, 2202.9417, 50005.03],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 13,
+       "mess_id": 557,
+       "id": 511080,
+       "stage_no": -1,
+       "point": [20.955196, 63.579174],
+       "world_pos": [-90448.03, 1600.0, 135791.72],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 13,
+       "mess_id": 558,
+       "id": 511080,
+       "stage_no": -1,
+       "point": [20.3396, 66.77762],
+       "world_pos": [-96604.0, 3278.819, 167776.2],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 14,
+       "mess_id": 571,
+       "id": 511040,
+       "stage_no": -1,
+       "point": [23.188324, 61.75001],
+       "world_pos": [-68116.766, 1600.0, 117500.16],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 546,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [24.695757, 62.39635],
+       "world_pos": [-53042.418, 4365.787, 123963.51],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 13,
+       "mess_id": 493,
+       "id": 511080,
+       "stage_no": -1,
+       "point": [24.600357, 63.72804],
+       "world_pos": [-53996.44, 3819.23, 137280.34],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 567,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [14.336491, 20.708937],
+       "world_pos": [-156635.1, 11093.074, -292910.62],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 497,
+       "id": 511051,
+       "stage_no": -1,
+       "point": [17.997845, 25.612741],
+       "world_pos": [-120021.55, 11864.3545, -243872.58],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 525,
+       "id": 511000,
+       "stage_no": -1,
+       "point": [8.325954, 28.825226],
+       "world_pos": [-216740.45, 5333.715, -211747.77],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 563,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [13.404531, 25.96574],
+       "world_pos": [-165954.69, 3801.481, -240342.6],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 540,
+       "id": 511000,
+       "stage_no": -1,
+       "point": [38.495846, 27.285835],
+       "world_pos": [84958.47, 25405.674, -227141.66],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 544,
+       "id": 511001,
+       "stage_no": -1,
+       "point": [39.057735, 28.304512],
+       "world_pos": [90577.34, 25512.855, -216954.88],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 10,
+       "mess_id": 543,
+       "id": 511002,
+       "stage_no": -1,
+       "point": [40.84939, 27.552275],
+       "world_pos": [108493.875, 25192.504, -224477.27],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 499,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [26.671034, 18.867296],
+       "world_pos": [-33289.66, 17742.65, -311327.03],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 14,
+       "mess_id": 573,
+       "id": 511040,
+       "stage_no": -1,
+       "point": [28.098022, 19.572624],
+       "world_pos": [-19019.777, 22367.113, -304273.75],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 568,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [31.27449, 20.501156],
+       "world_pos": [12744.913, 20549.209, -294988.44],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 12,
+       "mess_id": 499,
+       "id": 511051,
+       "stage_no": -1,
+       "point": [35.571583, 21.291265],
+       "world_pos": [55715.83, 15002.164, -287087.34],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 13,
+       "mess_id": 559,
+       "id": 511080,
+       "stage_no": -1,
+       "point": [21.794353, 69.35735],
+       "world_pos": [-82056.47, 478.3601, 193573.56],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 13,
+       "mess_id": 560,
+       "id": 511080,
+       "stage_no": -1,
+       "point": [25.682808, 69.52742],
+       "world_pos": [-43171.92, 3753.745, 195274.17],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 13,
+       "mess_id": 556,
+       "id": 511081,
+       "stage_no": -1,
+       "point": [22.83681, 67.95852],
+       "world_pos": [-71631.914, 5557.3794, 179585.17],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 13,
+       "mess_id": 494,
+       "id": 511080,
+       "stage_no": -1,
+       "point": [24.65521, 66.642975],
+       "world_pos": [-53447.89, 5598.215, 166429.78],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 13,
+       "mess_id": 561,
+       "id": 511080,
+       "stage_no": -1,
+       "point": [26.049543, 67.186485],
+       "world_pos": [-39504.566, 3801.9788, 171864.88],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 546,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [27.420376, 67.28696],
+       "world_pos": [-25796.24, 5300.0, 172869.58],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 11,
+       "mess_id": 491,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [30.774055, 52.508705],
+       "world_pos": [7740.553, 18942.852, 25087.092],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 520,
+       "id": 511100,
+       "stage_no": -1,
+       "point": [1.9917, 45.00095],
+       "world_pos": [-280083.0, 0.0, -49990.496],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 576,
+       "id": 511101,
+       "stage_no": -1,
+       "point": [34.979458, 43.786564],
+       "world_pos": [49794.605, 19936.205, -62134.35],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 574,
+       "id": 511020,
+       "stage_no": -1,
+       "point": [20.096813, 54.568413],
+       "world_pos": [-99031.86, 2528.9368, 45684.13],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 575,
+       "id": 511020,
+       "stage_no": -1,
+       "point": [22.304888, 62.906525],
+       "world_pos": [-76951.125, 1600.0, 129065.26],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 7,
+       "mess_id": 577,
+       "id": 511120,
+       "stage_no": -1,
+       "point": [25.620909, 20.810406],
+       "world_pos": [-43790.9, 20328.158, -291895.94],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 451,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [18.529968, 43.863823],
+       "world_pos": [-114700.32, 4105.2754, -61361.773],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 452,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [9.554206, 42.40865],
+       "world_pos": [-204457.94, 3335.249, -75913.516],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 471,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [21.747593, 35.32841],
+       "world_pos": [-82524.07, 5672.5625, -146715.9],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 454,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [33.60929, 45.562504],
+       "world_pos": [36092.914, 17257.965, -44374.98],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 455,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [37.811214, 55.05092],
+       "world_pos": [78112.15, 23901.37, 50509.215],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 453,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [17.910734, 53.495956],
+       "world_pos": [-120892.65, 1917.2789, 34959.59],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 457,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [11.025205, 29.3102],
+       "world_pos": [-189747.95, 8147.6523, -206898.02],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 458,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [35.84204, 27.162819],
+       "world_pos": [58420.395, 18028.145, -228371.81],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 16,
+       "mess_id": 470,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [22.764624, 67.51474],
+       "world_pos": [-72353.766, 4764.619, 175147.44],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [20.887583, 37.05263],
+       "world_pos": [-91124.17, 5917.3604, -129473.695],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [25.303232, 31.646],
+       "world_pos": [-46967.668, 13820.434, -183539.98],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [26.710173, 31.82365],
+       "world_pos": [-32898.28, 13386.676, -181763.48],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 478,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [25.545927, 32.495136],
+       "world_pos": [-44540.734, 7188.187, -175048.64],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [26.154942, 33.12347],
+       "world_pos": [-38450.582, 13674.598, -168765.33],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [21.291416, 35.767124],
+       "world_pos": [-87085.85, 5911.801, -142328.75],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 483,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [38.268555, 55.190575],
+       "world_pos": [82685.52, 24813.195, 51905.73],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 482,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [15.33883, 50.39684],
+       "world_pos": [-146611.7, 3829.8193, 3968.3916],
+       "disp_wide_map": true,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 485,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [22.263294, 52.275997],
+       "world_pos": [-77367.06, 4776.229, 22759.97],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 473,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [7.898816, 23.560322],
+       "world_pos": [-221011.84, 10210.6045, -264396.78],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 484,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [33.105225, 25.645449],
+       "world_pos": [31052.242, 14545.164, -243545.52],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 481,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [28.868334, 13.833978],
+       "world_pos": [-11316.654, 15070.497, -361660.22],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [28.06108, 13.591765],
+       "world_pos": [-19389.172, 14823.832, -364082.34],
+       "disp_wide_map": false,
+       "quest_id": 0
+      },
+      {
+       "kind": 17,
+       "mess_id": 475,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [30.89525, 68.18918],
+       "world_pos": [8952.506, 7122.335, 181891.72],
+       "disp_wide_map": false,
+       "quest_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

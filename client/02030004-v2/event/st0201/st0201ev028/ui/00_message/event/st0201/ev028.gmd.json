@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "さっきイリスを見かけたよ\r\n連れ帰ってくれてありがとう",
+      "キノザは遠かっただろう？",
+      "君が出発してから気軽に\r\n頼みすぎたと反省したんだ",
+      "それなのに君は嫌な顔ひとつせず――\r\n本当にありがとう",
+      "イリスは冴えない顔をしていたけど\r\nあとは僕が話してみるよ",
+      "あの、弾けるような笑顔を\r\n取り戻してもらわなくちゃね！"
+     ]
+    }
+   }
+  }
+ }
+}

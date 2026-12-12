@@ -1,0 +1,33 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "Ahoy! ... Did you forget?\r\nFabio, ser! It's Fabio!",
+      "What do you think of the audience chambers?\r\n'Tis quite an atmosphere, is it not?",
+      "If you want to feel more at ease,\r\nyou'll have to temper your wits as an Arisen.",
+      "As such, I'll impart you with some wisdom!\r\nFirstly, be sure to keep in touch with the locals.",
+      "Specifically, the inns to the northeast.",
+      "'Tis where Archibald and Renton reside.\r\n'Twould be wise to acquaint yourself with those two!",
+      "They can train you in skills, abilities,\r\nvocations, you name it.",
+      "They may even have aught in the way of gossip.\r\nArchibald and Renton--don't forget!",
+      "Oh, actually,\r\nwhy not go meet those two right now, ser?",
+      "Just introduce yourself, aye?\r\nAfterwards, we'll talk again.",
+      "I'll be waiting here."
+     ]
+    }
+   }
+  }
+ }
+}

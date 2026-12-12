@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "さっそく始めよう",
+      "これは古文書によれば導（しるべ）のオーブ\r\nおまえたちが集めた竜の泪を精製したものだ",
+      "向かう先には、竜が待っているはずだ",
+      "おそらく、慈悲も憐憫の情もない",
+      "力を欲する覚者のためにのみ生きる\r\n白竜の姿をした怪物"
+     ]
+    }
+   }
+  }
+ }
+}

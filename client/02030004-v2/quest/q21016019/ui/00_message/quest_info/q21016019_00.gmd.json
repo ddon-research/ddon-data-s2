@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1d1e505184a0e40265ba54a6c0421fede75de10855a70b7dd3101b38d362b76a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1771161064,
+       "hash_b": 2291566368,
+       "name": "q21016019_00_625",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1771161064,
+       "hash_b": 2291566368,
+       "name": "q21016019_00_625",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1771161064,
+       "hash_b": 2291566368,
+       "name": "q21016019_00_625",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1771161064,
+       "hash_b": 2291566368,
+       "name": "q21016019_00_625",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2843628143,
+       "hash_b": 2153357437,
+       "name": "q21016019_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3673284279,
+       "hash_b": 2013598396,
+       "name": "q21016019_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1118066880,
+       "hash_b": 802063107,
+       "name": "q21016019_00_1173",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "跋扈する狂獣たち",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "先日、狂侵魔というものに初めて遭遇した\r\nむせ返るような濃い侵食胞子に\r\n吐き気がしたよ――\r\n奴らの存在は、遠く離れていても\r\n感知できる自信があるね",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8d575df07f0d65675be6ae1b39dfbc014f46163722d59f54449fe3fe45c27bd2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3100689013,
+       "hash_b": 1906737451,
+       "name": "q60200124_00_101",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3100689013,
+       "hash_b": 1906737451,
+       "name": "q60200124_00_101",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 973500295,
+       "hash_b": 3931154335,
+       "name": "q60200124_00_1866",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2263327219,
+       "hash_b": 913271705,
+       "name": "q60200124_00_2046",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 514992004,
+       "hash_b": 1638201894,
+       "name": "q60200124_00_2047",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2020777597,
+       "hash_b": 3462958945,
+       "name": "q60200124_00_2048",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3760658442,
+       "hash_b": 2577604318,
+       "name": "q60200124_00_2049",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2723408368,
+       "hash_b": 3181065760,
+       "name": "q60200124_00_1867",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3297988617,
+       "hash_b": 307708775,
+       "name": "q60200124_00_1868",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1556534910,
+       "hash_b": 1167905496,
+       "name": "q60200124_00_1869",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Element Archer Trial 1",
+      "To learn new Element Archer tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"Greenleaf Terrace\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

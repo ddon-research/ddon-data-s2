@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "34f29c122a773c67d53d47c596eeeaf8693ab3d64e04b99c84f6d14d3118e630"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2443096989,
+       "hash_b": 4028712172,
+       "name": "q40000104_00_104",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2443096989,
+       "hash_b": 4028712172,
+       "name": "q40000104_00_104",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Threat in Jingen",
+      "しょっちゅう現れる<LQEM>はジンゲンにとって結構な脅威だ\r\n戦いの心得がある者は<LQVA>体の討伐に協力してほしい\r\n白騎団としてではなく、ジンゲンを守る者の一人として"
+     ]
+    }
+   }
+  }
+ }
+}

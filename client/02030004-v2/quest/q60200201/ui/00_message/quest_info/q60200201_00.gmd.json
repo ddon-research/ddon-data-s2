@@ -1,0 +1,172 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "49bb95998054b85e072dda7fdbce4b2b01c7f1aad314ef3da2ab112b7b0ef3d1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3796315963,
+       "hash_b": 1740278918,
+       "name": "q60200201_00_195",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3796315963,
+       "hash_b": 1740278918,
+       "name": "q60200201_00_195",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1090739321,
+       "hash_b": 1937764600,
+       "name": "q60200201_00_2696",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3646347790,
+       "hash_b": 615801159,
+       "name": "q60200201_00_2697",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3214304247,
+       "hash_b": 2339902464,
+       "name": "q60200201_00_2698",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 667149696,
+       "hash_b": 3702752703,
+       "name": "q60200201_00_2699",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3443012140,
+       "hash_b": 1454610042,
+       "name": "q60200201_00_2700",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1433252955,
+       "hash_b": 24643525,
+       "name": "q60200201_00_2701",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 652359811,
+       "hash_b": 4179932420,
+       "name": "q60200201_00_2702",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3199713012,
+       "hash_b": 2934908091,
+       "name": "q60200201_00_2703",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3254591795,
+       "hash_b": 3538736839,
+       "name": "q60200201_00_2704",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1504225092,
+       "hash_b": 2233943928,
+       "name": "q60200201_00_2705",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2666207438,
+       "hash_b": 54418604,
+       "name": "q60200201_00_2761",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3982791702,
+       "hash_b": 4217564781,
+       "name": "q60200201_00_2762",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 707210140,
+       "hash_b": 2105275833,
+       "name": "q60200201_00_2706",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2993860075,
+       "hash_b": 716203014,
+       "name": "q60200201_00_2707",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "メイリーフと小鳥の報せ",
+      "メイリーフと会い相談ごとを聞く",
+      "メイリーフと会い話を聞く",
+      "南方のディナン深層林＜聖樹のテラス＞へ向かう",
+      "聖域のテラス内を調査する",
+      "Defeat the enemy encountered",
+      "＜秘弓士の住居＞でリズと合流する",
+      "Speak with Rondejeel",
+      "＜エルテ・ディナン＞へ向かう",
+      "エルテ・ディナン内を調査する",
+      "Defeat the enemy encountered",
+      "更に調査を進める",
+      "Defeat the enemy encountered",
+      "更に調査を進める",
+      "モゴックとその部下たちを倒す",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

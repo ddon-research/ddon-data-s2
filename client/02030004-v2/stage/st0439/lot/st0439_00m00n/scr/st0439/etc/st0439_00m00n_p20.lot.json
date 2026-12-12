@@ -1,0 +1,1042 @@
+{
+ "class": "rLayout",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_layout": {
+    "V117": {
+     "need_nums": [0, 0, 0, 1, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+     "records": [
+      {
+       "id": 0,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510450",
+           "unit_id": 510450,
+           "position": [-2696.4705, 1042.2386, 40.178284],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 1,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510450",
+           "unit_id": 510450,
+           "position": [-881.9125, -1500.0, 18566.93],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 2,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [-2508.3372, 2513.0432, 133.78711],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 3,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [-959.32446, 509.01532, 10798.663],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 4,
+       "info": {
+        "Om": {
+         "disable_effect": false,
+         "disable_only_effect": false,
+         "open_flag": false,
+         "enable_sync_light": false,
+         "enable_zone": true,
+         "init_mtn_no": 0,
+         "area_master_no": 0,
+         "area_release_no": 0,
+         "area_release_on": false,
+         "area_release_off": false,
+         "warp_point_id": 0,
+         "key_no": 0,
+         "is_break_link": false,
+         "is_break_quest": false,
+         "break_kind": 3,
+         "break_group": 0,
+         "break_id": 0,
+         "quest_flag": 0,
+         "is_no_sbc": false,
+         "is_my_quest": false,
+         "coord": {
+          "name": "om510423",
+          "unit_id": 510423,
+          "position": [0.0, 1113.4637, -4728.1123],
+          "angle": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "area_hit_no": -1
+         }
+        }
+       }
+      },
+      {
+       "id": 5,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510452",
+           "unit_id": 510452,
+           "position": [-8292.19, -1500.0001, 14004.995],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 6,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510452",
+           "unit_id": 510452,
+           "position": [8292.189, -1500.0001, 14004.995],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 7,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [-7275.925, -1500.0004, 11900.509],
+           "angle": [0.0, 0.0, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 8,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [-7115.0225, -1500.0004, 10501.133],
+           "angle": [0.0, 3.141592, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 9,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [-2508.3362, 2513.0432, -3286.7085],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 10,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [2508.3362, 2513.0432, -3286.7085],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 11,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [2508.3372, 2513.0432, 133.78711],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 12,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [-6333.526, -1488.2568, 16122.674],
+           "angle": [0.0, 3.141592, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 13,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [-1023.1139, 2510.5356, -5512.0347],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 14,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [1023.11383, 2510.5356, -5670.453],
+           "angle": [0.0, -1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 15,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [7273.6274, -1500.0004, 11900.509],
+           "angle": [0.0, -3.141593, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 16,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [7115.0225, -1500.0004, 10501.133],
+           "angle": [0.0, 0.0, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 17,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [6490.7476, -1488.2568, 16125.31],
+           "angle": [0.0, 3.141592, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 18,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510451",
+           "unit_id": 510451,
+           "position": [959.3245, 509.01532, 10640.707],
+           "angle": [0.0, -1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 19,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510450",
+           "unit_id": 510450,
+           "position": [881.91254, -1500.0, 18566.93],
+           "angle": [0.0, -1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 20,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510450",
+           "unit_id": 510450,
+           "position": [2696.4705, 1042.2386, 40.178284],
+           "angle": [0.0, -1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 21,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510450",
+           "unit_id": 510450,
+           "position": [2578.884, 2504.0322, -1649.682],
+           "angle": [0.0, -1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": 22,
+       "info": {
+        "OmDoor": {
+         "prt": false,
+         "prt_pos": [0.0, 0.0, 0.0],
+         "prt_scale": 1.0,
+         "text_type": 0,
+         "text_quest_no": 0,
+         "text_no": 0,
+         "quest_id": 0,
+         "quest_flag": 0,
+         "om": {
+          "disable_effect": false,
+          "disable_only_effect": false,
+          "open_flag": false,
+          "enable_sync_light": false,
+          "enable_zone": true,
+          "init_mtn_no": 0,
+          "area_master_no": 0,
+          "area_release_no": 0,
+          "area_release_on": false,
+          "area_release_off": false,
+          "warp_point_id": 0,
+          "key_no": 0,
+          "is_break_link": false,
+          "is_break_quest": false,
+          "break_kind": 3,
+          "break_group": 0,
+          "break_id": 0,
+          "quest_flag": 0,
+          "is_no_sbc": false,
+          "is_my_quest": false,
+          "coord": {
+           "name": "om510450",
+           "unit_id": 510450,
+           "position": [-2578.884, 2504.0322, -1649.682],
+           "angle": [0.0, 1.570796, 0.0],
+           "scale": [1.0, 1.0, 1.0],
+           "area_hit_no": -1
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ef3bf0d5697b6c368e9fc25ffc3c792a9de193851c048f5d3738a0ad0efd609a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1198352457,
+       "hash_b": 3892112117,
+       "name": "q40000007_00_7",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1198352457,
+       "hash_b": 3892112117,
+       "name": "q40000007_00_7",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "White Knights: Emergency Elimination",
+      "緊急連絡！\r\n<LQEM>・<LQVA>体の目撃情報あり\r\n神殿付近出現した場合甚大な被害に繋がる恐れがあるため、急ぎ討伐にあたれ"
+     ]
+    }
+   }
+  }
+ }
+}

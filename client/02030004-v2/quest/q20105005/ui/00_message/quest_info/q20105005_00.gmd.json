@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "77bae447d575e1df9fe61eacbab2d9eb3b96e64a2ea5248d2d4d1b26b30370fb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1131544290,
+       "hash_b": 1324582340,
+       "name": "q20105005_00_157",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1131544290,
+       "hash_b": 1324582340,
+       "name": "q20105005_00_157",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1131544290,
+       "hash_b": 1324582340,
+       "name": "q20105005_00_157",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1131544290,
+       "hash_b": 1324582340,
+       "name": "q20105005_00_157",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4224661191,
+       "hash_b": 1945075249,
+       "name": "q20105005_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Greenery Falls, Dancing",
+      "Defeat the enemy encountered",
+      "先日<NAME AREA>から戻った人物が\r\n当該地域の魔物の台頭を危惧していたようだ",
+      "俺の祖父さんの、そのまた祖父さんから\r\nずっと聞かされている話だがね\r\nその昔、あそこはそれは美しいところだったんだよ\r\nなんでも妖精なんかもいたそうだ\r\n今じゃ、恐ろしい魔物としか出くわさないがね",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

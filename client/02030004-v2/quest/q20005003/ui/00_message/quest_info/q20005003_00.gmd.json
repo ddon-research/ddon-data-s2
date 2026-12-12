@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7372a7e9ed30a44ea0799822115287bead7e6af454b67257d99651d08bbd3995"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2737246465,
+       "hash_b": 2353486545,
+       "name": "q20005003_00_70",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2737246465,
+       "hash_b": 2353486545,
+       "name": "q20005003_00_70",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2737246465,
+       "hash_b": 2353486545,
+       "name": "q20005003_00_70",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2737246465,
+       "hash_b": 2353486545,
+       "name": "q20005003_00_70",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 856452529,
+       "hash_b": 1304652827,
+       "name": "q20005003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dweller in the Darkness",
+      "Defeat the enemy encountered",
+      "先日から<NAME AREA>で\r\n怪しい影がうごめくのを見たと言う噂が広まっている",
+      "あれは旅の資金が尽きたうえ雨に降られて\r\nやむなく地下に潜ったときの話だ\r\n深く立ち入らなければ安全だろうと思っていたら\r\n奥の方から唸り声みたいなものが聞こえて――\r\nだんだん近づいて来たんだ\r\n驚いて、思わず外へ飛び出しちまったよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

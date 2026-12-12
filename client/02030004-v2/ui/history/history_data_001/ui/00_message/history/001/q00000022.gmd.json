@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4dd6fb426306fb9a67e8a2764ebefd3ccee32cb4beead8147b7938ff213aa759"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1912540127,
+       "hash_b": 4088863946,
+       "name": "HISTORY_STEP_61",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　かつての首都、錬金術師が治めたメルゴダが復活し\r\nた。送り込まれたアーク内の装置と捧げられた命はす\r\nべて都市の復活に使われたのだ\r\n\r\n　そのメルゴダへクラウスが旅立っていった。到着\r\n後、向こうで暮らす錬金術師とも相まみえたらしい\r\n\r\n　名はテオドール。ディアマンテスと敵対する錬金術\r\n師がいたとは想定外だった。彼らは戦力を必要として\r\nおり、その相談をわたしに持ちかけてきた。異存があ\r\nろうはずはない\r\n\r\n　これでレオが正気のままに協力してくれれば申し分\r\nないのだが"
+     ]
+    }
+   }
+  }
+ }
+}

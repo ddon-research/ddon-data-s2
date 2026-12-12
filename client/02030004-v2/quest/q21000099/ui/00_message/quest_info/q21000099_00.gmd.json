@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6a0406e5094608e89c7e0a9f1ef6d1e2b1f5e464f4a49950823e8054bbef17ec"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3928641824,
+       "hash_b": 3983675312,
+       "name": "q21000099_00_418",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3928641824,
+       "hash_b": 3983675312,
+       "name": "q21000099_00_418",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3928641824,
+       "hash_b": 3983675312,
+       "name": "q21000099_00_418",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3928641824,
+       "hash_b": 3983675312,
+       "name": "q21000099_00_418",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2144603538,
+       "hash_b": 2715842903,
+       "name": "q21000099_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Dragon Force: Raging Horned Demon",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "晩飯の足しにでもなればいいと思ってよ\r\nうさぎでも狩りにいこうと思ったわけ――\r\nそしたらなんだあの化け物は？\r\nあいつ、とって焼いたら美味いんだろうか\r\nちょっと臭みがありそうだな",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

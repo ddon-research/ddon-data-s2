@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e58d72a966b3ee890d4be98d9c99732a4410fe649925fce5e76869cc065ffd45"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 534633449,
+       "hash_b": 266808347,
+       "name": "q60200108_00_93",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 534633449,
+       "hash_b": 266808347,
+       "name": "q60200108_00_93",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3527782942,
+       "hash_b": 756862887,
+       "name": "q60200108_00_1834",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1856273514,
+       "hash_b": 4045603745,
+       "name": "q60200108_00_2014",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4143053341,
+       "hash_b": 2800259614,
+       "name": "q60200108_00_2015",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2239657669,
+       "hash_b": 1588863199,
+       "name": "q60200108_00_2016",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 489418930,
+       "hash_b": 159363424,
+       "name": "q60200108_00_2017",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1242575977,
+       "hash_b": 2060934680,
+       "name": "q60200108_00_1835",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 966768817,
+       "hash_b": 2190208217,
+       "name": "q60200108_00_1836",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2714386118,
+       "hash_b": 3577773414,
+       "name": "q60200108_00_1837",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Hunter Trial 1",
+      "To learn new Hunter tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"Southern Wall Fissure\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

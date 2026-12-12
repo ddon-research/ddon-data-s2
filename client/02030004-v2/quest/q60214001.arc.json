@@ -1,0 +1,50 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest_info\\q60214001_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "2119224bd6c1b68a84ad7837e52e6ec90b7e824641ed57e084f191beae553849",
+    "zlib": "eJxz93VhYGJmZEAGrFAcAcRHgJgdiENSK0rCU5PA8vyX61U2frHeAWIzQjFMTBBqBhMQqx7YKsMrVfteCSrGDMSHOsqNJV60rDCBirEAsRTLD4ebUTcC3JDc8B8IGEYBzQALw8gETAyjgBTAPAB2FpoZGBmaGBgYxhsYxBsaGxIQMDI2N0ZTYmlihiFiyuCak5inEJ5Yklqk4F6UX5aqEFKUmZhjpfC0v/tx47oX2zY/7Z/2uKmL4XHTisfNqx43LXrcPO9x087HTfsfN+953Nj9uKnzya7uJ7u3gVSv3Px8y4bHTZNeNM573NjLy/V0av/LhT0vli9+tnHX48bVz3omPm5qYECoX7X/2fzdIPULex43tjG8XDvleedKEH9F35M9Ex43znzc1M0QlFqQX1SiUJKvYOMX4KxgYmpgaaeQmadgExzirmBpaGDHAADenp2AAAAAAAA="
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60214001_00",
+   "type_id": 323398500,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60214001",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60214001",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214001\\st0121_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214001\\fa005_marker_npc",
+   "type_id": 447335827,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214001\\npc\\battle_npc",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214001\\q60214001_st0121",
+   "type_id": 1921309429,
+   "quality": 2
+  }
+ ]
+}

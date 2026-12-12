@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0f7cd8c75eb7bd6b1dd254e09628c0d7f21543859ed25683072cc3def3f23272"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2378000098,
+       "hash_b": 2147634330,
+       "name": "q40200078_00_416",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2378000098,
+       "hash_b": 2147634330,
+       "name": "q40200078_00_416",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "すぐに棚が空になってね",
+      "育ち盛りの子が多いと何かと消費が早くてね\r\n<LQIM>を持ってたら<LQVA>個ほど分けてくれないかい？\r\nお礼はするからさ！"
+     ]
+    }
+   }
+  }
+ }
+}

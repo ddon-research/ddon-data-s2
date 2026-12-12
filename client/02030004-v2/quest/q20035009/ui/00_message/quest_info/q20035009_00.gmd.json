@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "51894c88e4dded393874fa5630121660b52a2ac331dfe7cabb0594b9a5ceb22c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1528159241,
+       "hash_b": 1305146360,
+       "name": "q20035009_00_109",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1528159241,
+       "hash_b": 1305146360,
+       "name": "q20035009_00_109",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1528159241,
+       "hash_b": 1305146360,
+       "name": "q20035009_00_109",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1528159241,
+       "hash_b": 1305146360,
+       "name": "q20035009_00_109",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3703198751,
+       "hash_b": 596033059,
+       "name": "q20035009_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "After That Dragon!",
+      "Defeat the enemy encountered",
+      "<NAME AREA>あたりで\r\n正体不明の襲撃者を警戒する民が増えている",
+      "さて困ったな\r\n予定より早く商品のストックが尽きそうだ\r\n仕入れに戻るにはあの道しかないが、先日から\r\n魔物がうろついてるって話を聞いてるし――\r\nあそこは来た時も不気味な雰囲気だったよな",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

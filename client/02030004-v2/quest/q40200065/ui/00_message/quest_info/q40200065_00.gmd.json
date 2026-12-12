@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9277fc53efb5544eb0b49d189789727464c8aa33d9d3de19d674b84a62612f4e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3974868763,
+       "hash_b": 3310340012,
+       "name": "q40200065_00_403",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3974868763,
+       "hash_b": 3310340012,
+       "name": "q40200065_00_403",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "食材調達の邪魔者",
+      "いつも食材を調達しに行くのに使っている道に\r\n<LQEM>が出るようになって困ってるんだ\r\nよかったら<LQVA>体討伐してくれないかなぁ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "しっかし、ここいらの樹は立派なもんです\r\n樹齢うん百年なんでしょうね",
+      "森民の遺跡はこの辺りが一番多いんでしょうね\r\nさって、どっか回っていきますか？",
+      "この森の薬草は、きっとエルフ連中も\r\n治療や調合に使ってたはずです\r\n効果は期待できそうですぜ",
+      "さっきかなりでかい足跡がありましたよ\r\n近くに大物がうろついてるかもしれませんね",
+      "エルテ・ディナンへ向かうなら\r\nそれなりに人数を揃えねぇといけません\r\nでなきゃ、きっと例の妙な扉に阻まれますぜ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5e288ce1dd5d12abfb091ecb7ccb75819e0ef86e3bb29421db4fdb70ca896163"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3922461889,
+       "hash_b": 643026443,
+       "name": "q00000014_00_14",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3922461889,
+       "hash_b": 643026443,
+       "name": "q00000014_00_14",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2002746284,
+       "hash_b": 4255272106,
+       "name": "q00000014_00_1003",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 135652459,
+       "hash_b": 2174861014,
+       "name": "q00000014_00_1004",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2420138524,
+       "hash_b": 3597283177,
+       "name": "q00000014_00_1005",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3822055108,
+       "hash_b": 775331240,
+       "name": "q00000014_00_1006",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2073716915,
+       "hash_b": 2046626839,
+       "name": "q00000014_00_1007",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 492491082,
+       "hash_b": 3593566544,
+       "name": "q00000014_00_1008",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Roars of a Thousand",
+      "オーク軍の侵攻を退け神殿を守る",
+      "Head out to Hidell Plains and fight the Orc forces",
+      "Eliminate the Orc advance party",
+      "Eliminate the Orc support troops",
+      "Head to where the Orc main force is located",
+      "Eliminate the Orc main force",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

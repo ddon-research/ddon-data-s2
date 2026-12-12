@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "メルゴダの民の暮らす場所――\r\nレスタニアから離れてなお、この狭い\r\n大地の欠片で長い時を過ごすなど――\r\n想像できません",
+      "メルゴダの民も抱える問題は多そうです\r\n少しでも、彼らの力になってあげたいですね",
+      "彼らの協力を得て、この地の情報は\r\nしっかり把握してから参りましょう"
+     ]
+    }
+   }
+  }
+ }
+}

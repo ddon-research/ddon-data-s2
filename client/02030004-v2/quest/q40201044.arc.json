@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest_info\\q40201044_00",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q40201044_00",
+   "type_id": 323398500,
+   "quality": 2
+  }
+ ]
+}

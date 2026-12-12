@@ -1,0 +1,1099 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4ed099def18d7f451697c096264bb6452888fbb601a2d5ae54eb7d58a2235ba8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3635491925,
+       "hash_b": 3735486306,
+       "name": "QUEST_MSG_LB_REC",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1015928967,
+       "hash_b": 1205244864,
+       "name": "QUEST_MSG_LB_PROV",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2865703449,
+       "hash_b": 3274795430,
+       "name": "QUEST_MSG_LB_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3898952871,
+       "hash_b": 1516021188,
+       "name": "QUEST_MSG_LB_REQ",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 652850908,
+       "hash_b": 1345235585,
+       "name": "QUEST_MSG_LB_REWARD",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2058702121,
+       "hash_b": 3734216437,
+       "name": "QUEST_MSG_LB_EXP",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4008300064,
+       "hash_b": 265249166,
+       "name": "QUEST_MSG_LB_G",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3462518722,
+       "hash_b": 2144744495,
+       "name": "QUEST_MSG_LB_RIM",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3062970493,
+       "hash_b": 1728880173,
+       "name": "QUEST_MSG_PRIOD",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3478085695,
+       "hash_b": 1981367749,
+       "name": "QUEST_MSG_LB_NOREWARD",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2937029490,
+       "hash_b": 2627478871,
+       "name": "QUEST_MSG_MASK",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 379867759,
+       "hash_b": 284443577,
+       "name": "QUEST_MSG_TITLE01",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1697373879,
+       "hash_b": 3903385976,
+       "name": "QUEST_MSG_TITLE02",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2227055324,
+       "hash_b": 3361818080,
+       "name": "QUEST_MSG_MENU_ENPRI",
+       "link": 37
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3138296473,
+       "hash_b": 3458633040,
+       "name": "QUEST_MSG_ACCEPTED",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2551293667,
+       "hash_b": 2886825623,
+       "name": "QUEST_MSG_MENU",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3528229221,
+       "hash_b": 909542448,
+       "name": "QUEST_MSG_LB_ABS",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2546733708,
+       "hash_b": 1827867208,
+       "name": "QUEST_MSG_LB_PROG",
+       "link": 98
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2231333044,
+       "hash_b": 662278915,
+       "name": "QUEST_MSG_TAB_MYQ",
+       "link": 111
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1142096749,
+       "hash_b": 1781296533,
+       "name": "QUEST_MSG_TAB_PTQ",
+       "link": 106
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 325277631,
+       "hash_b": 1874448629,
+       "name": "QUEST_MSG_CG_MAIN",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1296339004,
+       "hash_b": 2963217753,
+       "name": "QUEST_MSG_CG_GRAND",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 4081119402,
+       "hash_b": 474166945,
+       "name": "QUEST_MSG_CG_SOLO",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3247619338,
+       "hash_b": 3760952581,
+       "name": "QUEST_MSG_LB_NSTEP",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 439180372,
+       "hash_b": 3351602739,
+       "name": "QUEST_MSG_LB_CLEARED",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2839735218,
+       "hash_b": 158416965,
+       "name": "QUEST_MSG_LB_ADDINFO",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2030929054,
+       "hash_b": 166855306,
+       "name": "QUEST_MSG_LB_AREAP",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3303671829,
+       "hash_b": 1443985249,
+       "name": "QUEST_MSG_NAME_AREA",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 1939925115,
+       "hash_b": 3183195244,
+       "name": "QUEST_MSG_UN_AP",
+       "link": 84
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1499854846,
+       "hash_b": 1168240615,
+       "name": "QUEST_MSG_LB_BONUS",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2459808989,
+       "hash_b": 2640915326,
+       "name": "QUEST_MSG_LB_CHARGINFO",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1519641931,
+       "hash_b": 2861144675,
+       "name": "QUEST_MSG_LB_GOAL",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 1841871075,
+       "hash_b": 3503838113,
+       "name": "QUEST_MSG_OPERATION",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2709666509,
+       "hash_b": 318500168,
+       "name": "QUEST_MSG_MENU_CANCELLATION",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3154079898,
+       "hash_b": 629911443,
+       "name": "QUEST_MSG_MENU_PROORITY",
+       "link": 43
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3599020122,
+       "hash_b": 1270062702,
+       "name": "QUEST_MSG_MENU_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3498470619,
+       "hash_b": 1718913151,
+       "name": "QUEST_MSG_MENU_MAP",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2306181035,
+       "hash_b": 3379382473,
+       "name": "QUEST_MSG_QUESTMENU",
+       "link": 12
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1216068877,
+       "hash_b": 759594171,
+       "name": "QUEST_MSG_QUESTLIST",
+       "link": 4
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1256277027,
+       "hash_b": 2160015623,
+       "name": "QUEST_MSG_BOARD_TITLE01",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2348203185,
+       "hash_b": 4196654138,
+       "name": "QUEST_MSG_BOARD_TITLE02",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 2674458982,
+       "hash_b": 3649792529,
+       "name": "QUEST_MSG_LB_REQ2",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3098875983,
+       "hash_b": 4163495354,
+       "name": "QUEST_MSG_BUTTON_ACCEPT",
+       "link": 114
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 3241262428,
+       "hash_b": 4047993237,
+       "name": "QUEST_MSG_BUTTON_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 715982814,
+       "hash_b": 85835686,
+       "name": "QUEST_MSG_LB_SPBONUS",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2146120280,
+       "hash_b": 2447497579,
+       "name": "QUEST_MSG_SUBMENU",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1158978943,
+       "hash_b": 806733828,
+       "name": "QUEST_MSG_AREAPOINT",
+       "link": 58
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 4204796853,
+       "hash_b": 1695108281,
+       "name": "QUEST_MSG_TAB_ALL",
+       "link": 17
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2809218548,
+       "hash_b": 2493563615,
+       "name": "QUEST_MSG_TAB_HUNT",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3673252595,
+       "hash_b": 359008409,
+       "name": "QUEST_MSG_TAB_COLLECT",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1302859383,
+       "hash_b": 331858293,
+       "name": "QUEST_MSG_CAUTION_FULL",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2103320636,
+       "hash_b": 3452181048,
+       "name": "QUEST_MSG_CAUTION_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 627452184,
+       "hash_b": 1751631087,
+       "name": "QUEST_MSG_BN_UNDETECTED",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1739378976,
+       "hash_b": 1973987291,
+       "name": "QUEST_MSG_BN_REPLAY",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 374099970,
+       "hash_b": 1551610164,
+       "name": "QUEST_MSG_ACCIDENTAL",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 2254302128,
+       "hash_b": 2051949317,
+       "name": "QUEST_MSG_PROGRESS_CONDITION",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 679405033,
+       "hash_b": 2736660846,
+       "name": "QUEST_MSG_HOLDING_PERIOD",
+       "link": 51
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3752350812,
+       "hash_b": 4085164519,
+       "name": "QUEST_MSG_WAIT_ORDER_QUEST",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1973488063,
+       "hash_b": 1694142292,
+       "name": "QUEST_MSG_LIST_UPDATE_ERROR",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 859578488,
+       "hash_b": 2337986870,
+       "name": "QUEST_MSG_SELECT_REWARD",
+       "link": 24
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 4262381435,
+       "hash_b": 2999054438,
+       "name": "QUEST_MSG_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1859202035,
+       "hash_b": 1320825374,
+       "name": "QUEST_MSG_NUMBER",
+       "link": 68
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 3781342991,
+       "hash_b": 3433430265,
+       "name": "QUEST_MSG_REPLAY_XP_UP",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 2129142882,
+       "hash_b": 3845124580,
+       "name": "QUEST_MSG_REPLAY_AP_UP",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 367057173,
+       "hash_b": 2966040886,
+       "name": "QUEST_MSG_REPLAY_RIM_UP",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 4008559308,
+       "hash_b": 186039946,
+       "name": "QUEST_MSG_REPLAY_GOLD_UP",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 3276182528,
+       "hash_b": 1223092809,
+       "name": "QUEST_MSG_REPLAY_SLOT_UP",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3843106190,
+       "hash_b": 2065857892,
+       "name": "QUEST_MSG_CONFIRM_QUEST_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 3794973746,
+       "hash_b": 2672202224,
+       "name": "QUEST_MSG_CONFIRM_QUEST_ORDER",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 3758964253,
+       "hash_b": 4202082606,
+       "name": "QUEST_MSG_MENU_ORDER",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 230423744,
+       "hash_b": 3468809528,
+       "name": "QUEST_MSG_SUPPORT_REWARD",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 2614052097,
+       "hash_b": 1979217460,
+       "name": "QUEST_MSG_BONUS_REWARD_XP",
+       "link": 59
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 4071983751,
+       "hash_b": 2813425344,
+       "name": "QUEST_MSG_BONUS_REWARD_AP",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 1865307622,
+       "hash_b": 1059506792,
+       "name": "QUEST_MSG_BONUS_REWARD_RIM",
+       "link": 70
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 4291461612,
+       "hash_b": 783484615,
+       "name": "QUEST_MSG_BONUS_REWARD_GOLD",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 1899021894,
+       "hash_b": 2549169589,
+       "name": "QUEST_MSG_BONUS_REWARD_RANDOM",
+       "link": 67
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2867566771,
+       "hash_b": 693633954,
+       "name": "QUEST_MSG_BONUS_CHANCE_NUMBER",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 2272645101,
+       "hash_b": 4085778351,
+       "name": "QUEST_MSG_BONUS_TIME",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 1143897015,
+       "hash_b": 1982834370,
+       "name": "QUEST_MSG_OPTION_COURSE",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 2683159901,
+       "hash_b": 1544406928,
+       "name": "QUEST_MSG_NOTION_WAITING",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 1521654300,
+       "hash_b": 251442247,
+       "name": "QUEST_MSG_NOTION_DISABLE_PT",
+       "link": 40
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 4284688807,
+       "hash_b": 2470373617,
+       "name": "QUEST_MSG_NOTE_COLLISION_PROC",
+       "link": 75
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 3450387882,
+       "hash_b": 4089036251,
+       "name": "QUEST_MSG_ORDERED_OVER",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 810156659,
+       "hash_b": 1474008949,
+       "name": "QUEST_MSG_PARTYB_ON1",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 3863563117,
+       "hash_b": 3716891644,
+       "name": "QUEST_MSG_PARTYB_OFF1",
+       "link": 0
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 3529363754,
+       "hash_b": 1451619214,
+       "name": "QUEST_MSG_PARTYB_ON2",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 1178122135,
+       "hash_b": 3033441291,
+       "name": "QUEST_MSG_PARTYB_OFF2",
+       "link": 0
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 3548041651,
+       "hash_b": 1846690294,
+       "name": "QUEST_MSG_RAIDB_TITLE",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 2437769693,
+       "hash_b": 2737880673,
+       "name": "QUEST_MSG_RAIDb_BODY",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 3145266041,
+       "hash_b": 3317850901,
+       "name": "QUEST_MSG_OUT_LEADER",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 3102110198,
+       "hash_b": 3771805628,
+       "name": "QUEST_MSG_RANDOM_REWARD",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 655231032,
+       "hash_b": 279298529,
+       "name": "QUEST_MSG_TIME_LIMIT",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 3395705819,
+       "hash_b": 93880808,
+       "name": "QUEST_MSG_NOTHING_0",
+       "link": 5
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 219094418,
+       "hash_b": 1551266007,
+       "name": "QUEST_MSG_LEADER_CONDITION",
+       "link": 117
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 4156500141,
+       "hash_b": 2087530870,
+       "name": "QUEST_MSG_AREA_BONUS",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 1632467008,
+       "hash_b": 574329880,
+       "name": "QUEST_MSG_LEADER_PROGRESS",
+       "link": 0
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 1197767534,
+       "hash_b": 919363060,
+       "name": "QUEST_MSG_BN_UNDETECTED1",
+       "link": 80
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 2908130002,
+       "hash_b": 4060369905,
+       "name": "QUEST_MSG_BN_TIMEBONUS",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 4227000134,
+       "hash_b": 4192615119,
+       "name": "QUEST_MSG_BONUS_REWARD_TIMEBONUS",
+       "link": 0
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 2109040696,
+       "hash_b": 142221855,
+       "name": "QUEST_MSG_PARTY_LARGE",
+       "link": 0
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 2899359726,
+       "hash_b": 1676613384,
+       "name": "QUEST_MSG_SELECT_REWARD_ONLY_ONE",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 2028650611,
+       "hash_b": 2524168528,
+       "name": "QUEST_MSG_BONUS_REWARD_DAILY",
+       "link": 26
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 234596334,
+       "hash_b": 2089240496,
+       "name": "QUEST_MSG_BN_DAILY",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 722294666,
+       "hash_b": 3954562277,
+       "name": "QUEST_MSG_ENEMYINFO",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 3517116306,
+       "hash_b": 914479134,
+       "name": "QUEST_MSG_DELIVERYINFO",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 2665197832,
+       "hash_b": 2885462353,
+       "name": "QUEST_MSG_BN_ROOT",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 1502402091,
+       "hash_b": 3011254362,
+       "name": "QUEST_MSG_BONUS_ROOT",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 3837577751,
+       "hash_b": 3252852503,
+       "name": "QUEST_MSG_CLAN_QUEST_TITLE_EN",
+       "link": 0
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 125525815,
+       "hash_b": 2844504924,
+       "name": "QUEST_MSG_CLAN_QUEST_TITLE_JP",
+       "link": 0
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 802696451,
+       "hash_b": 3395913522,
+       "name": "QUEST_MSG_CLAN_QUEST_CAP_ENABLE_CLEAR",
+       "link": 71
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 3615603284,
+       "hash_b": 1557960028,
+       "name": "QUEST_MSG_CLAN_QUEST_NUM_ENABLE_CLEAR",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 2711248495,
+       "hash_b": 3132160518,
+       "name": "QUEST_MSG_WQ_UNRELEASED_AREA",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 2952500407,
+       "hash_b": 2069301944,
+       "name": "QUEST_MSG_SP_ALLCLEAR_BTN",
+       "link": 6
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 2657908399,
+       "hash_b": 2200781566,
+       "name": "QUEST_MSG_SP_ALLCLEAR_ERR_01",
+       "link": 23
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 3987110711,
+       "hash_b": 4188717639,
+       "name": "QUEST_MSG_SP_ALLCLEAR_DIALOG_CONF",
+       "link": 0
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 3776559512,
+       "hash_b": 1521410697,
+       "name": "QUEST_MSG_SP_ALLCLEAR_DIALOG_LACK",
+       "link": 0
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 4216985454,
+       "hash_b": 3523532133,
+       "name": "QUEST_MSG_SP_ALLCLEAR_DIALOG_GOTO_ONLINESHOP",
+       "link": 0
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 3771397906,
+       "hash_b": 3962898294,
+       "name": "QUEST_MSG_SP_ALLCLEAR_LOG",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 2990665674,
+       "hash_b": 4160819655,
+       "name": "QUEST_MSG_ASSIST_ACCEPT",
+       "link": 72
+      }
+     ],
+     "messages": [
+      "Recommend",
+      "Accept Condition",
+      "None",
+      "Request Details",
+      "Reward",
+      "Experience points",
+      "Gold",
+      "Rift",
+      "Until <VAL>",
+      "No rewards",
+      "?????",
+      "Quest Log",
+      "Quest Log",
+      "Set Priority Quest",
+      "Accepted: ",
+      "Menu",
+      "Overview",
+      "Progress",
+      "My Quests",
+      "Party Quests",
+      "Main Quest",
+      "World Quest",
+      "Personal Quest",
+      "Next Step",
+      "Times Cleared",
+      "クリア回数による追加情報",
+      "Area Reputation: <NAME AREA_NAME>",
+      "Area Name",
+      "AP",
+      "Bonus",
+      "課金情報",
+      "Goal",
+      "クエスト操作",
+      "Cancel Priority",
+      "Priority Quest",
+      "Cancel Quest",
+      "Check Map",
+      "Quest Menu",
+      "受注クエスト一覧",
+      "Quest Board",
+      "Quest Board",
+      "依頼",
+      "Accept",
+      "Cancel",
+      "Special Bonus",
+      "Sub-Menu",
+      "Area Reputation <VAL AREA_POINT>",
+      "All",
+      "Hunt",
+      "Deliver",
+      "クエスト受注数が上限に達しているため\r\nクエストを受注できません",
+      "There are no quests currently available.",
+      "Hidden Bonus",
+      "Repeat Bonus",
+      "Board bonus is active!",
+      "Progress Condition",
+      "開催期間",
+      "受注待ちクエスト",
+      "Failed to update the quest list.",
+      "Select Reward (1)",
+      "There are currently no quests available.",
+      "No.<VAL>",
+      "Experience Point Up",
+      "Area Point Up",
+      "Rift Crystal Up",
+      "Gold Up",
+      "Random Reward Up",
+      "Are you sure you want to cancel this quest?\r\n\r\n※破棄したクエストは白竜神殿などの\r\n　拠点に入りなおすと再受注可能になります",
+      "クエストを受注します\r\nよろしいですか？",
+      "Quest Order",
+      "Assist Reward",
+      "x%2.1f Experience Point reward （%s）",
+      "x%2.1f Area Point reward （%s）",
+      "x%2.1f Rift reward (%s)",
+      "x%2.1f Gold reward (%s）",
+      "Random rewards increased by %d (%s)",
+      "bonus after %d clears",
+      "bonus active",
+      "<OPCS>",
+      "リーダーが受注時に受注待ちは解除できます",
+      "「パーティークエスト情報」では使用できません",
+      "You cannot continue because your progress is different than the party leader",
+      "You have reached your limit on quests (you must clear/cancel quests).",
+      "Party clear bonus target",
+      "Party clear bonus target (already acquired)",
+      "Clear rewards (other than items) increased by x<VAL>!",
+      "Clear rewards (other than items) increased by x<VAL>!\r\nブラッドオーブが<VAL>個獲得！",
+      "Score Multiplier Bonus",
+      "<VAL>倍からスタート",
+      "リーダーが不在のため進行／受注不可",
+      "Random Reward",
+      "Time Limit ",
+      "---",
+      "Leader does not meet the conditions",
+      "Clear reward increased by x<VAL> with board bonus!",
+      "リーダーが進行条件を満たしていません",
+      "Hidden Bonus (Acquired)",
+      "Time Bonus",
+      "スコア倍率が最大<VAL>倍！",
+      "特定のコンテンツ中は進行できません",
+      "Select Reward",
+      "Once daily \"Basic Reward\"\r\nRare material available!",
+      "Daily Bonus",
+      "Enemies",
+      "Delivery Required",
+      "Bonus Reward",
+      "Additional reward granted upon success",
+      "Clan Quest",
+      "Clan Quest",
+      "CP reward clear count",
+      "%d / %d times",
+      "対象エリアのワールドクエストが未解放のため受注不可",
+      "All Clear",
+      "All quests have already been cleared",
+      "All quests delivered from this Quest Board\r\ncan be cleared.\r\nAre you sure you want to use\r\n<COL ffdc78><VAL> Golden Gemstone</COL> to clear all quests?\r\n(Have: <VAL>)\r\n",
+      "黄金石が不足しています\r\n一括クリアするには<COL ffdc78>黄金石<VAL>個</COL>が必要です\r\n(所持数：<VAL>)",
+      "Open Online Shop",
+      "このクエストボードから配信されている\r\nすべてのクエストを一括してクリア状態にしました",
+      "Because you do not meet the conditions, the quest will be accepted in assist mode."
+     ]
+    }
+   }
+  }
+ }
+}

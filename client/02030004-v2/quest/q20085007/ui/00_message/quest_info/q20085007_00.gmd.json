@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c82b045eb678ad9530f881fbb7ccd5bffd39cb68403ee15a009e90cc315a8bd8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3708919073,
+       "hash_b": 296215292,
+       "name": "q20085007_00_197",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3708919073,
+       "hash_b": 296215292,
+       "name": "q20085007_00_197",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3708919073,
+       "hash_b": 296215292,
+       "name": "q20085007_00_197",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3708919073,
+       "hash_b": 296215292,
+       "name": "q20085007_00_197",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3588449026,
+       "hash_b": 4053656614,
+       "name": "q20085007_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "空っぽの名誉",
+      "Defeat the enemy encountered",
+      "先日から<NAME AREA>で\r\n怪しい影がうごめくのを見たと言う噂が広まっている",
+      "ここじゃぁ物珍しくもないね\r\nお化けなんて話はさ\r\nこの前もまだ、駆け出しのひよっこがさ\r\n例の場所で見たって言うんだよ\r\nま、誰も確かめに行く気はないけどね",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

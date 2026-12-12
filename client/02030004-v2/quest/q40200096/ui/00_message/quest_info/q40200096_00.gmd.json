@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d21feb61edbb51012aa3f6706f01e9f83ee3cd7bbb82887c96367e1d9ce037b0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2026227287,
+       "hash_b": 1309375043,
+       "name": "q40200096_00_434",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2026227287,
+       "hash_b": 1309375043,
+       "name": "q40200096_00_434",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "秘密のペット",
+      "<LQIM>が<LQVA>個欲しいんです\r\n何に使うかは、えっと、その、飼ってる動物に\r\nエサとしてあげてみようかと思って――"
+     ]
+    }
+   }
+  }
+ }
+}

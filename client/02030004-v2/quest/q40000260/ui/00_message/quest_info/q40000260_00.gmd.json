@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "db518a920fe6ab7d1a8a2d97250425844037bc55180b707c39e88cc6314b7a87"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4028670154,
+       "hash_b": 4023610739,
+       "name": "q40000260_00_260",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4028670154,
+       "hash_b": 4023610739,
+       "name": "q40000260_00_260",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Mergoda Resupply",
+      "居住区管理者、ベアトリクスからの連絡です\r\nただいま、当面必要な資源<LQIM>が枯渇の危機にあります\r\n可能でしたら<LQVA>個、何とか入手いただきたいのです\r\n資源収集に行かれる方は、どうかご留意ください"
+     ]
+    }
+   }
+  }
+ }
+}

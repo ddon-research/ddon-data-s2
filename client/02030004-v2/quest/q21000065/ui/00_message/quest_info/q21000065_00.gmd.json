@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ffcdc9ee880c8ed63c07d8543984c8d4cf1e49c12acff62fe5855b1136b4185e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3245497424,
+       "hash_b": 3688027169,
+       "name": "q21000065_00_384",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3245497424,
+       "hash_b": 3688027169,
+       "name": "q21000065_00_384",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3245497424,
+       "hash_b": 3688027169,
+       "name": "q21000065_00_384",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3245497424,
+       "hash_b": 3688027169,
+       "name": "q21000065_00_384",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2673084434,
+       "hash_b": 1076127702,
+       "name": "q21000065_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3973809354,
+       "hash_b": 3094926615,
+       "name": "q21000065_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1955463869,
+       "hash_b": 4021503144,
+       "name": "q21000065_00_1173",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Jewelry: 無鉄砲もいいところ",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "無茶な人っているもんだねぇ――\r\n枯れ井戸の中に魔物がいるって言ったら\r\n何の準備もしないで飛び込んでいってねえ\r\n今頃、魔物のエサにでもなってんじゃないかねえ",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

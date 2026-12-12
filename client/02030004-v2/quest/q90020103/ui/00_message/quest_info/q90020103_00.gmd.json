@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "974b185439e51a0eb2ed2b36da1c627d7f9a1df0d83c54597e0295e46f89dfa2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1970789387,
+       "hash_b": 3705993388,
+       "name": "q90020103_00_83",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1970789387,
+       "hash_b": 3705993388,
+       "name": "q90020103_00_83",
+       "link": 7
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 805991637,
+       "hash_b": 3585906841,
+       "name": "q90020103_00_1783",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1329654546,
+       "hash_b": 2847894245,
+       "name": "q90020103_00_1784",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2761613757,
+       "hash_b": 103303579,
+       "name": "q90020103_00_1786",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1020225482,
+       "hash_b": 1373886500,
+       "name": "q90020103_00_1787",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1510989363,
+       "hash_b": 4264537443,
+       "name": "q90020103_00_1788",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1970789387,
+       "hash_b": 3705993388,
+       "name": "q90020103_00_83",
+       "link": 8
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1970789387,
+       "hash_b": 3705993388,
+       "name": "q90020103_00_83",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Demon of Darkness Awakens",
+      "ボルド大坑道にて召喚士の名を持つワイトの軍勢が\r\n魔物を呼び寄せている\r\n白衛騎士団が部隊を投じて調査にあたっていたが\r\n早期の対処が必須とゲルト団長が判断\r\n覚者への協力要請が伝えられた\r\n召喚士群を至急全滅させ、封印せし魔壁内部へ急げ",
+      "召喚士の軍勢を全滅させ、勢力拡大を阻止せよ（残り４箇所）",
+      "召喚士の軍勢を全滅させ、勢力拡大を阻止せよ（残り３箇所）",
+      "召喚士の軍勢を全滅させ、勢力拡大を阻止せよ（残り２箇所）",
+      "召喚士の軍勢を全滅させ、勢力拡大を阻止せよ（残り１箇所）",
+      "カースドラゴンを討伐せよ",
+      "The Demon of Darkness Awakens (Result Reward)",
+      "ボルド大坑道での召喚士ワイトとの戦闘は続いている\r\n覚者一人一人の戦力の配分が勝利への鍵である\r\nその場に合わせた対応が不可欠だ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 2182,
+     "polygon_num": 3279,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, -243.7738, 0.0, 2616.4915],
+     "bounding_box": [-1704.7954, -2860.137, -1847.7191, 0.0, 1704.7954, 2372.5894, 1847.7191, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, -243.7738, 0.0, 3628.4639]
+      }
+     ],
+     "materials": [
+      "SCR040_sinshoku__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 64755,
+       "vertex_num": 2182,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 9837,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 2181,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, -243.7738, 0.0, 2616.4915],
+         "aabb": [-1704.7954, -2860.137, -1847.7191, 0.0, 1704.7954, 2372.5894, 1847.7191, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, -243.7738, 0.0, 1.0, 1704.7954, 2616.3633, 1847.7191, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:52368-bytes:sha256-of-text:bfbe3c0ca9512a6a",
+     "indices": "omitted:base64:19674-bytes:sha256-of-text:35ab8b108696f651"
+    }
+   }
+  }
+ }
+}

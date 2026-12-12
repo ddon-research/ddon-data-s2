@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ed1a096e3b2fdfe6930ee6b408106136979879afc3c5ca05a11d9ef04f458b18"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3177579769,
+       "hash_b": 3732277663,
+       "name": "q20030009_00_246",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3177579769,
+       "hash_b": 3732277663,
+       "name": "q20030009_00_246",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3177579769,
+       "hash_b": 3732277663,
+       "name": "q20030009_00_246",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3177579769,
+       "hash_b": 3732277663,
+       "name": "q20030009_00_246",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3007549666,
+       "hash_b": 2084205791,
+       "name": "q20030009_00_927",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2720041049,
+       "hash_b": 3710994739,
+       "name": "q20030009_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2551347634,
+       "hash_b": 2330368318,
+       "name": "q20030009_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "風鳴りと共に",
+      "依頼者の願いを聞き入れ\r\n洞窟内の敵を討伐する",
+      "先日<NAME AREA>から戻った人物が\r\n当該地域の魔物の台頭を危惧していたようだ",
+      "覚者のみんな\r\n地域住民の話はよく聞いてやって欲しい\r\n小さな悩みでも、耳を傾けてやることで\r\n安心をもたらすことができる\r\n時には覚者どうし協力もすべきだろう\r\n皆、よろしく頼む",
+      "洞窟奥の魔物の正体を確かめる",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

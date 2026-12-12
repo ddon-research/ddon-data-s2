@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 357,
+     "polygon_num": 442,
+     "texture_num": 0,
+     "bounding_sphere": [-0.00010681152, 9.247367, 0.00019836426, 437.41214],
+     "bounding_box": [-437.41034, 8.251682, -437.41006, 0.0, 437.41013, 10.243052, 437.41046, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.00010681152, 9.247367, 0.00019836426, 618.5923]
+      }
+     ],
+     "materials": [
+      "VFX004M_AlTp_D__7"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 357,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 28,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2706243644,
+       "index_ofs": 0,
+       "index_num": 1326,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 356,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.00010681152, 9.247367, 0.00019836426, 437.41214],
+         "aabb": [-437.41034, 8.251682, -437.41006, 0.0, 437.41013, 10.243052, 437.41046, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.00010681152, 9.247367, 0.00019836426, 1.0, 437.41022, 0.9956846, 437.41028, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:9996-bytes:sha256-of-text:48ad6f2020f95385",
+     "indices": "omitted:base64:2652-bytes:sha256-of-text:46a15b9ecb11b66b"
+    }
+   }
+  }
+ }
+}

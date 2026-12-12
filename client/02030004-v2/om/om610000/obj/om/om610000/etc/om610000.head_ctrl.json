@@ -1,0 +1,85 @@
+{
+ "class": "rHeadCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "head_ctrl": {
+    "V1": {
+     "head": {
+      "base_jnt_no": 4,
+      "base_angle_speed": 1.0,
+      "base_angle_limit_x": 180.0,
+      "base_angle_limit_y": 180.0,
+      "pitch_speed": 0.2,
+      "base_pitch_limit_x": 10.0,
+      "base_pitch_limit_y": 10.0,
+      "safe_range_x": 600.0,
+      "safe_range_y": 100.0,
+      "motion_sync": 0,
+      "seq_page": 2,
+      "seq_no": 18
+     },
+     "records": [
+      {
+       "jnt_no": 83,
+       "angle_blend": 0.1,
+       "angle_limit_x": 5.0,
+       "angle_limit_y": 5.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 1.0,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 0.0
+      },
+      {
+       "jnt_no": 84,
+       "angle_blend": 0.2,
+       "angle_limit_x": 10.0,
+       "angle_limit_y": 10.0,
+       "local": true,
+       "local_axis": 1,
+       "pitch_blend": 1.0,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 0.0
+      },
+      {
+       "jnt_no": 4,
+       "angle_blend": 0.5,
+       "angle_limit_x": 40.0,
+       "angle_limit_y": 40.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 1.0,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 60.0
+      },
+      {
+       "jnt_no": 82,
+       "angle_blend": 0.1,
+       "angle_limit_x": 5.0,
+       "angle_limit_y": 5.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 1.0,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 0.0
+      },
+      {
+       "jnt_no": 81,
+       "angle_blend": 0.1,
+       "angle_limit_x": 5.0,
+       "angle_limit_y": 5.0,
+       "local": false,
+       "local_axis": 1,
+       "pitch_blend": 1.0,
+       "pitch_limit_x": 60.0,
+       "pitch_limit_y": 0.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

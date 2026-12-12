@@ -1,0 +1,26 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_hud\\number00",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

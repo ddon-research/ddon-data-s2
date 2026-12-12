@@ -1,0 +1,26 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 4,
+     "field_area_id_name": "Bloodbane Isle",
+     "marker_info_list": [
+      {
+       "pos": [4860.5728, 60.44577, 8869.394],
+       "stage_no": 110,
+       "stage_no_name": "Bloodbane Isle",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

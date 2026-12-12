@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ff260094d3f7ceaff366028a51ea58446eb4662dfa68b2e09604f560eaf9cd06"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4121543086,
+       "hash_b": 3479596359,
+       "name": "q21015020_00_635",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4121543086,
+       "hash_b": 3479596359,
+       "name": "q21015020_00_635",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4121543086,
+       "hash_b": 3479596359,
+       "name": "q21015020_00_635",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4121543086,
+       "hash_b": 3479596359,
+       "name": "q21015020_00_635",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2894353896,
+       "hash_b": 2643908304,
+       "name": "q21015020_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 886166431,
+       "hash_b": 3395110767,
+       "name": "q21015020_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1376873062,
+       "hash_b": 1704014376,
+       "name": "q21015020_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3937392484,
+       "hash_b": 1887502101,
+       "name": "q21015020_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "無縫の墓荒らし",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "マヌンって洞窟を財宝発掘の拠点に\r\nしてやろうと思ってたのによ\r\n「寝所の空きがございません」だとよ！\r\n知ってるんだぜ、色んな覚者が出入りしてること\r\n何で俺はダメなんだ！？",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

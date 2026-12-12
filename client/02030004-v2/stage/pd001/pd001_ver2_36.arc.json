@@ -1,0 +1,211 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\pd\\pd001\\sdl\\pd001_l36",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_36_nav",
+   "type_id": 1324456003,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_02",
+   "type_id": 1312388119,
+   "quality": 2
+  },
+  {
+   "path": "effect\\tex\\cm\\t_cm01_02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\efl\\st\\pd\\pd001\\l_pd001_m36_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\st\\pd\\pd001\\p_pd001_m36",
+   "type_id": 303635361,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_ground02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_ground02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_rock08_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_rock08_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_wall06_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_wall06_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_ground04_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_ground04_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_wood00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_bridge01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_wall02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_wall02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_wood01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_2wood04_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_2ceiling00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_2obj04_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_2wall00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_rock03_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_rock03_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_rock06_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_rock06_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_2objset01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_36_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_36_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_36_shadow00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\model\\pd001_36_shadow00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\sdl\\pd001_m36",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\collision\\pd001_36_h00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\collision\\pd001_36_e00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_scr36",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_36m00n_s04",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_36m00n_p02",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "effect\\zon\\pd\\c_pd001_m36",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_om36",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_light36",
+   "type_id": 458361704,
+   "quality": 2
+  }
+ ]
+}

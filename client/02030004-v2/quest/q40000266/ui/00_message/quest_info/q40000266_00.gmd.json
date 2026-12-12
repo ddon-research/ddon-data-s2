@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "424246fb45ccbf4b6b15f42ad06d6e3592699fca478ecac9ef6fb7f06ff96073"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3357927712,
+       "hash_b": 880813987,
+       "name": "q40000266_00_266",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3357927712,
+       "hash_b": 880813987,
+       "name": "q40000266_00_266",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Clean Sweep",
+      "リングディール、この間<LQEM>が<LQVA>匹、また外の樹に登ってたぞ\r\nいつもいつも花が散らされて掃除が大変だ\r\n何とかしといてくれ"
+     ]
+    }
+   }
+  }
+ }
+}

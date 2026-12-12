@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "44c7956cae3bb10abeeb96a113aa87a9fe8c3ab40fe75873ef154e69b350bdc8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 659841776,
+       "hash_b": 193399191,
+       "name": "q00020150_00_47",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 659841776,
+       "hash_b": 193399191,
+       "name": "q00020150_00_47",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1004539894,
+       "hash_b": 1919443758,
+       "name": "q00020150_00_2075",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1215267630,
+       "hash_b": 2318717423,
+       "name": "q00020150_00_2076",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3493463385,
+       "hash_b": 3724492880,
+       "name": "q00020150_00_2077",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3069885600,
+       "hash_b": 1915958551,
+       "name": "q00020150_00_2078",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 783235799,
+       "hash_b": 637052072,
+       "name": "q00020150_00_2079",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1802965151,
+       "hash_b": 1240181354,
+       "name": "q00020150_00_2080",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4079130344,
+       "hash_b": 505428949,
+       "name": "q00020150_00_2081",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2158828080,
+       "hash_b": 3866921236,
+       "name": "q00020150_00_2082",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A New Continent",
+      "魔赤島のゲートから新大陸へ渡る",
+      "魔赤島のゲートの前へ向かう",
+      "Speak with Loeg",
+      "Explore the surroundings",
+      "Defeat the enemy encountered",
+      "Find a portcrystal on the new continent",
+      "Activate the portcrystal",
+      "Speak with Gurdolin",
+      "Report back to Joseph in the Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

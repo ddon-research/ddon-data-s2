@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "拠点を訪れ、人の暮らしを感じること――\r\n人ならざる我々ポーンにとってもまた\r\nそれは意味のあることなのです",
+      "覚者さま、どうぞ旅の準備は入念に\r\n出先で所持品がいっぱいだったり、依頼書を\r\n見忘れていれば、舞い戻る羽目になりかねません",
+      "村やエリアによって出現する魔物も違えば\r\n問題も異なります\r\nエリアマスターから情報を得るのがよいかと",
+      "非常に――自分から言うに心苦しいのですが\r\n必要でしたらパーティーメンバーの再検討を"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "0c83c9d2db5c62df35977ea6e5b6ddd895d82800f0e53ae9da43ed1e99735007"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 546,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Eastern Zandora"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 5408.941,
+              "bottom": -1771.2117,
+              "vertex": [5510.1113, -1771.2117, 445.66553, 0.0, 5156.52, -1771.2117, -8704.808, 0.0, -4845.892, -1771.2117, -8715.327, 0.0, -4795.2246, -1771.2117, 413.09082, 0.0],
+              "concave_cross_pos": [-166.48279, -1771.2117, -8417.805, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6299.1187,
+            "bottom": -2245.212,
+            "vertex": [5985.3223, -2245.212, 669.89844, 0.0, 5539.8906, -2245.212, -9932.962, 0.0, -5420.158, -2245.212, -9841.675, 0.0, -5559.3604, -2245.212, 623.9033, 0.0],
+            "concave_cross_pos": [90.11247, -2245.212, -9133.421, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 546,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Eastern Zandora"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2827.347,
+              "bottom": -997.5117,
+              "vertex": [1433.6929, -997.5117, -12402.41, 0.0, 823.0303, -997.5117, -15109.799, 0.0, -3549.604, -997.5117, -15160.326, 0.0, -3896.2256, -997.5117, -11653.09, 0.0],
+              "concave_cross_pos": [-1617.2627, -997.5117, -11632.408, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -183.76514,
+              "vertex": [-4052.0774, -183.76514, -10008.727, 0.0, -783.86707, -183.76514, -10016.704, 0.0, -788.1421, -183.76514, -12224.725, 0.0, -4056.353, -183.76514, -12216.747, 0.0],
+              "concave_cross_pos": [-1836.3035, -183.76514, -10962.712, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3900.295,
+            "bottom": -997.5117,
+            "vertex": [5319.9204, -997.5117, -9349.794, 0.0, 5320.1875, -997.5117, -11105.188, 0.0, -4684.5815, -997.5117, -15579.336, 0.0, -4690.314, -997.5117, -9226.297, 0.0],
+            "concave_cross_pos": [-192.47247, -997.5117, -11091.416, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2827.347,
+            "bottom": -997.5117,
+            "vertex": [1433.6929, -997.5117, -12402.41, 0.0, 823.0303, -997.5117, -15109.799, 0.0, -3549.604, -997.5117, -15160.326, 0.0, -3896.2256, -997.5117, -11653.09, 0.0],
+            "concave_cross_pos": [-297.27686, -583.83826, -13413.348, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 546,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Eastern Zandora"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1009.4346,
+              "vertex": [1673.2412, -1009.4346, -13842.031, 0.0, 4070.5256, -1009.4346, -13724.749, 0.0, 4070.5256, -1009.4346, -16077.046, 0.0, 1673.2412, -1009.4346, -16077.046, 0.0],
+              "concave_cross_pos": [2821.8833, -1009.4346, -14046.021, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -1009.4346,
+            "vertex": [1673.2412, -1009.4346, -12729.569, 0.0, 4070.5256, -1009.4346, -12020.008, 0.0, 4070.5256, -1009.4346, -16187.184, 0.0, 1673.2412, -1009.4346, -16187.184, 0.0],
+            "concave_cross_pos": [3020.5256, -1009.4346, -14767.254, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

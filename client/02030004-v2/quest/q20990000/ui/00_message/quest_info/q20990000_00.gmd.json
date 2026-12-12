@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7e46465668e4a0991ee20a2ff08b27f7f5b1d4a4b677d84275b0424ce874bfb3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2566871106,
+       "hash_b": 809416829,
+       "name": "q20990000_00_267",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2566871106,
+       "hash_b": 809416829,
+       "name": "q20990000_00_267",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2566871106,
+       "hash_b": 809416829,
+       "name": "q20990000_00_267",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2566871106,
+       "hash_b": 809416829,
+       "name": "q20990000_00_267",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2391554834,
+       "hash_b": 2252343324,
+       "name": "q20990000_00_1059",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3515153062,
+       "hash_b": 2306647445,
+       "name": "q20990000_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2059982813,
+       "hash_b": 3692816535,
+       "name": "q20990000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "おそるべき被造物",
+      "テオドールの願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>には今\r\n覚者の助けを欲する者がいるらしい",
+      "先日の話だ\r\n錬金術師のテオドール殿と\r\n面会する機会を持てたのだが、現在メルゴダで\r\nひっ迫する事態が生まれようとしている\r\n混乱を避けるためにも、この情報を目にした覚者は\r\n内密に、テオドール殿の元へ向かって欲しい",
+      "＜メルゴダ＞の強力な魔物を討伐する",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,424 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0327ce0b9b9923121054bb74baf2dd75b87847ad4219ba3c6365fe0cbab63ca9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2949517587,
+       "hash_b": 3320169235,
+       "name": "caplink_err_blocked_user",
+       "link": 42
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 924155756,
+       "hash_b": 2491291628,
+       "name": "caplink_err_unipue_id",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 235856434,
+       "hash_b": 3160329555,
+       "name": "caplink_err_invalid_name",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2235256805,
+       "hash_b": 1756978410,
+       "name": "caplink_err_invalid_text",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 138732791,
+       "hash_b": 2549708666,
+       "name": "caplink_err_private",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3936752948,
+       "hash_b": 4029138765,
+       "name": "caplink_err_invalid_target",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 110209047,
+       "hash_b": 4167122847,
+       "name": "caplink_err_no_activity",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 978170404,
+       "hash_b": 97174674,
+       "name": "caplink_err_unique_pass",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 616640257,
+       "hash_b": 1618957229,
+       "name": "caplink_err_no_captalk",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2132588621,
+       "hash_b": 1543866315,
+       "name": "caplink_err_invalid_game",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3818656783,
+       "hash_b": 657752915,
+       "name": "caplink_err_ready_in_game",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1047613250,
+       "hash_b": 287399060,
+       "name": "caplink_err_no_recorded_pass",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3279667154,
+       "hash_b": 1707091475,
+       "name": "caplink_err_invalid_request",
+       "link": 22
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3476046531,
+       "hash_b": 135941611,
+       "name": "caplink_err_invalid_stamp",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2593239493,
+       "hash_b": 2124596324,
+       "name": "caplink_err_no_jus",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1717039830,
+       "hash_b": 3419180427,
+       "name": "caplink_err_invalid_comment",
+       "link": 25
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1913347817,
+       "hash_b": 2811349088,
+       "name": "caplink_err_limit_num_of_member",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3087490078,
+       "hash_b": 3358085030,
+       "name": "caplink_err_ready_in",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1934975692,
+       "hash_b": 998143457,
+       "name": "caplink_err_invalid_group",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3172389339,
+       "hash_b": 2766144478,
+       "name": "caplink_err_invalid_platform",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1832802246,
+       "hash_b": 1868074162,
+       "name": "caplink_err_invalid_games",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2795588473,
+       "hash_b": 3179472768,
+       "name": "caplink_err_invalid_character",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1794355848,
+       "hash_b": 740284357,
+       "name": "caplink_err_over_text",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2211413289,
+       "hash_b": 1316715854,
+       "name": "caplink_err_deleted_comment",
+       "link": 34
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 347152804,
+       "hash_b": 1919186766,
+       "name": "caplink_err_ready_used",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2423012273,
+       "hash_b": 1788848728,
+       "name": "caplink_err_open_disable",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2281123683,
+       "hash_b": 3349632399,
+       "name": "caplink_err_disable_invite_gm",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3155139503,
+       "hash_b": 3311172694,
+       "name": "caplink_err_fail_serch_captomo",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3735630331,
+       "hash_b": 3238571688,
+       "name": "caplink_err_ready_captomo",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1787733690,
+       "hash_b": 2362174842,
+       "name": "caplink_err_limit_num_of_captomo",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 831218445,
+       "hash_b": 2551127761,
+       "name": "caplink_err_ready_invite_captomo",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1768055016,
+       "hash_b": 1205131820,
+       "name": "caplink_err_limit_num_of_invite",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3680143255,
+       "hash_b": 1247307710,
+       "name": "caplink_err_ready_invite",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 902740213,
+       "hash_b": 943680652,
+       "name": "caplink_err_delete_invite",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 998817538,
+       "hash_b": 1046278808,
+       "name": "caplink_err_limit_num_of_target",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2788527719,
+       "hash_b": 452168003,
+       "name": "caplink_err_blocked_by_target",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2769355019,
+       "hash_b": 2156580115,
+       "name": "caplink_maintenance_notice",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2073512413,
+       "hash_b": 2552888715,
+       "name": "caplink_err_any",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2915741149,
+       "hash_b": 213683812,
+       "name": "caplink_err_code",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 4127236227,
+       "hash_b": 4167355596,
+       "name": "caplink_err_http_client",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3266772757,
+       "hash_b": 2600601249,
+       "name": "caplink_err_code_x",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3199499195,
+       "hash_b": 3595728354,
+       "name": "caplink_err_ignore_friend",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2689372656,
+       "hash_b": 3755550966,
+       "name": "caplink_err_maintenance",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 919652280,
+       "hash_b": 1035652900,
+       "name": "caplink_not_connect_notice",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "エラー：ブロックしているプレイヤーです",
+      "ユニークIDは設定済みです",
+      "エラー：使用できない名前です",
+      "エラー：使用できない文字列が入っています",
+      "エラー：非公開設定になっています",
+      "エラー：相手プレイヤーが見つかりません",
+      "エラー：アクティビティが存在しません",
+      "エラー：すでに使用されているカプトモパスです",
+      "エラー：カプトークが見つかりません",
+      "エラー：対象のゲームがありません",
+      "エラー：すでにこのゲームに参加しています",
+      "エラー：カプトモパスが登録されていません",
+      "エラー：このリクエストは無効です",
+      "エラー：対象のスタンプは利用できません",
+      "エラー：これを実行する権限がありません",
+      "エラー：対象のコメントがありません",
+      "エラー：メンバー数が上限に達しています",
+      "エラー：すでに参加済みになっています",
+      "エラー：不適切なグループ参加状況です",
+      "エラー：対応していないプラットフォームです",
+      "エラー：プレイしていないゲームです",
+      "エラー：使用できない文字が入っています",
+      "エラー：文字数オーバーです",
+      "エラー：コメントはすでに削除されています",
+      "エラー：すでに使用されているIDです",
+      "エラー：相手プレイヤーの設定によりカプトークを開けませんでした",
+      "エラー：公式アカウントは招待できません",
+      "エラー：相手カプトモが見つかりませんでした",
+      "エラー：すでにカプトモになっています",
+      "エラー：カプトモの上限に達しています",
+      "エラー：すでにカプトモ申請済みです",
+      "エラー：申請数が上限に達しています",
+      "エラー：すでに招待しています",
+      "エラー：招待がなくなっています",
+      "エラー：相手プレイヤーのフレンド数が上限に達しています",
+      "エラー：相手プレイヤーにブロックされています",
+      "カプリンクがメンテナンス中です\r\n申し訳ありませんが、しばらくしてから再度実行してください",
+      "エラー：%s",
+      "（エラーコード：%d）",
+      "エラー：通信に失敗しました",
+      "（エラーコード：%x）",
+      "エラー：無視設定のプレイヤーにはカプトモ申請できません",
+      "カプリンクは現在メンテナンス中です",
+      "現在カプリンクは使用できません\r\n申し訳ありませんが、しばらくしてから再度実行してください"
+     ]
+    }
+   }
+  }
+ }
+}

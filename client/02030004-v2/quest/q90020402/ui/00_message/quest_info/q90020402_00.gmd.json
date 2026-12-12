@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "08f713b02e44a3f87694bdf4ee2db1c7cf887e6c5f1d79afb48baa0882def7da"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4061322963,
+       "hash_b": 2953805848,
+       "name": "q90020402_00_96",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4061322963,
+       "hash_b": 2953805848,
+       "name": "q90020402_00_96",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4061322963,
+       "hash_b": 2953805848,
+       "name": "q90020402_00_96",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4061322963,
+       "hash_b": 2953805848,
+       "name": "q90020402_00_96",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "呼び覚まされし竜",
+      "",
+      "",
+      "一部の覚者に向けた芯なる樹が記憶する\r\n戦いへの挑戦は、一先ず終わったようだ\r\n試練を経た覚者へ、モードレットより\r\n後程報酬が送られる"
+     ]
+    }
+   }
+  }
+ }
+}

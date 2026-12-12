@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c68924e8a47de6ede397bd150e4849a1e0fa90d19dc3950c053c63e56a935fb2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1411387229,
+       "hash_b": 1025311319,
+       "name": "q40200007_00_307",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1411387229,
+       "hash_b": 1025311319,
+       "name": "q40200007_00_307",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "群れの半数",
+      "<LQEM>の大きな群れと遭遇したが、半数しか倒せないまま\r\n逃げられてしまった\r\n残りは<LQVA>匹だったはずだ\r\n見かけたら掃討を頼みたい"
+     ]
+    }
+   }
+  }
+ }
+}

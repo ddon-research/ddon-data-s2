@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8c9432e344e3140eefa5bba0a212d96eb0f6c443ae5434cead4303eff609a69d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3661678508,
+       "hash_b": 472486071,
+       "name": "q20095000_00_199",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3661678508,
+       "hash_b": 472486071,
+       "name": "q20095000_00_199",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3661678508,
+       "hash_b": 472486071,
+       "name": "q20095000_00_199",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3661678508,
+       "hash_b": 472486071,
+       "name": "q20095000_00_199",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3729516239,
+       "hash_b": 2517491557,
+       "name": "q20095000_00_1140",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1949232158,
+       "hash_b": 2152046607,
+       "name": "q20095000_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1310465525,
+       "hash_b": 3616698370,
+       "name": "q20095000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Fiery Titan",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "いま<NAME AREA>では\r\n不安をあおる物音が断続的に響いているらしい",
+      "遠い昔にかの都は、目も眩まんばかりの\r\n繁栄を築き上げ、人々の生活は潤い\r\nその絶頂は、世界を塗り替えんばかりでした\r\nしかし今は廃墟と化し\r\n護るもの無い、物悲しい番人が\r\nただただ彷徨い歩くと聞いています",
+      "Search for the enemy near the Mergoda Security District",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

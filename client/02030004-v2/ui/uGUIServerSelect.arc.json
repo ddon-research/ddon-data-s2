@@ -1,0 +1,82 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_cursor",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_decide",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 39888
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_cansel",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 73080
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_new_create",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 78304
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_decide_server",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 115288
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\wave\\id_title_decide_lobby",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 133504
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\id_title",
+   "type_id": 366445307,
+   "quality": 2,
+   "offset": 168464
+  },
+  {
+   "path": "sound\\se\\id\\id_title\\id_title",
+   "type_id": 466372966,
+   "quality": 2,
+   "offset": 168656
+  },
+  {
+   "path": "ui\\00_message\\ui\\server_select_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 168800,
+   "stream": {
+    "sha256": "da7166f57c9634511f4152cd62157c20412505d81f02492aeaba7f0c3691ba64",
+    "zlib": "eJxz93VhYGJmZEAGXFB8BIhrgJgdiENSK0rCU5PA8t8/mE7r6nizDaYepFvgxowbL2Tq94lDxZiA+OzfF1WRt3+1aELFmIG49tY5Z/fpSfx2UDEWIO7T2Lv35YEjXsFQMVYg9ktjLF1tLROSDhVjA+Is7inhRpELRauhYiB39bK/VPP56jKrDyrGAcRPzktNU3SPrFwMFeME4q5sB7GYXZPNN0HdSy3ARKQ6VgbaAE4C8ux45P4DAcMIBWwMQxuwkKmPmUT1HAzDExSnFpWlFsUXp+bEFySmp8YnZyTmpaeiCOdk5qXlI4tAmal5WASzCpAFc/KTkirRFELEUNUlF+WXp6SmIAvlFqdDlCILAmlUpyVWAkWcwW5WCAC6nyEALKTgCXRyUW5iSWZ+HkN4flFOikJwak5qcgkqxwdkPlYZZ6iDwCoYQNa6p5YoYDEcAGpUrg0AAAA="
+   }
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 169208
+  },
+  {
+   "path": "ui\\00_common\\numpager",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 194600
+  },
+  {
+   "path": "ui\\05_server\\server_select",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 195920
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6339ad45f28ec3a23684d8272874f2d7d6085234f990a1d87d6468fcee4da168"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 362753251,
+       "hash_b": 191822945,
+       "name": "q20070001_00_164",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 362753251,
+       "hash_b": 191822945,
+       "name": "q20070001_00_164",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 362753251,
+       "hash_b": 191822945,
+       "name": "q20070001_00_164",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 362753251,
+       "hash_b": 191822945,
+       "name": "q20070001_00_164",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1792224900,
+       "hash_b": 2935999423,
+       "name": "q20070001_00_1024",
+       "link": 6
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2786680921,
+       "hash_b": 198951236,
+       "name": "q20070001_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1792224900,
+       "hash_b": 2935999423,
+       "name": "q20070001_00_1024",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2620101042,
+       "hash_b": 1544294729,
+       "name": "q20070001_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Dubious Remedy",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "<NAME AREA>の何処かに\r\n覚者の探索能力を見込み、相談したい者がいるという",
+      "このあたりの墓地にはよ\r\n昔の時代に作られた、隠された秘宝が眠っている\r\nという、まことしやかな噂だが\r\nま、大体はガラクタなんだよな\r\nそういや、さっきもそんな噂を当てにしてきた\r\n胡散臭い男を見かけたな",
+      "Search for the treasure hidden within the Underground Crypt",
+      "Defeat the enemy encountered",
+      "Search for the treasure hidden within the Underground Crypt",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

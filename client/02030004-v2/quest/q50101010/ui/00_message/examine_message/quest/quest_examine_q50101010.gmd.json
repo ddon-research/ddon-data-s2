@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "閉ざされていた道が開けた",
+      "《輸送番》の気配がする― 護衛隊を討伐して誘い出せ",
+      "《輸送番》が出現！討伐でアイテムドロップ",
+      "シークレットボーナス！　残り時間《3分》追加！",
+      "目標達成！　アイテムを回収しよう"
+     ]
+    }
+   }
+  }
+ }
+}

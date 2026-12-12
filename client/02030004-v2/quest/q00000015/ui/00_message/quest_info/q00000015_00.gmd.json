@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "33c272da2df4684585399c121cabf8f203cd2b70ba01ae8dee706c8cfa90fda2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2180827826,
+       "hash_b": 3228893110,
+       "name": "q00000015_00_15",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2180827826,
+       "hash_b": 3228893110,
+       "name": "q00000015_00_15",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1969874409,
+       "hash_b": 915385536,
+       "name": "q00000015_00_1009",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1909466116,
+       "hash_b": 807616403,
+       "name": "q00000015_00_1552",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 978318521,
+       "hash_b": 3909279688,
+       "name": "q00000015_00_1010",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2719642318,
+       "hash_b": 3200863863,
+       "name": "q00000015_00_1011",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2584358571,
+       "hash_b": 2679381229,
+       "name": "q00000015_00_1550",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 39823580,
+       "hash_b": 3363802450,
+       "name": "q00000015_00_1551",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3516268054,
+       "hash_b": 1184234678,
+       "name": "q00000015_00_1012",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1237350497,
+       "hash_b": 291400969,
+       "name": "q00000015_00_1013",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Return to Yore",
+      "エルフの古都エルテ・ディナンに向かい\r\nキースヒルトを救出する",
+      "Obtain information from Rondejeel at the Secret Bowmaker's Home",
+      "Find the Orcs pursuing Kieshildt",
+      "Eliminate the Orcs encountered",
+      "Head into the heart of Erte Deenan",
+      "Obtain the 'Ancient Key of Deenan'",
+      "Proceed with the key obtained",
+      "Finish off the Orc forces",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

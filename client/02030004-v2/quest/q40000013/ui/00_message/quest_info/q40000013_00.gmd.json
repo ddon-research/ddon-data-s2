@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "786faee93ccc1b35f4ebd9b6c65546de9e300162f4e3031eab8e47cf1732f0bd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1693287443,
+       "hash_b": 525819065,
+       "name": "q40000013_00_13",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1693287443,
+       "hash_b": 525819065,
+       "name": "q40000013_00_13",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dents in Armor",
+      "ちょっとばかり商品の手入れに<LQIM>が要り用でね\r\n素材屋でも入荷がなかったんで、こっちで頼むことにしたんだよ。<LQVA>個ほど手に入れちゃくれないか？"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_p13",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_p12",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_p206",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_p14",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_p20",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_t17",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_t16",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_p204",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_e03",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_e08",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_p205",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_t03",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_t04",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_e04",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_s04",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_t05",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_s02",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_s07",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0583\\etc\\st0583_04m00n_s06",
+   "type_id": 355479284,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8ba6e54a704ec3d9c854c367549be4a8b7a9444fb41d4c25aa9725593d55f34d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 629837564,
+       "hash_b": 1416057540,
+       "name": "emote_text_category_356",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3551058765,
+       "hash_b": 3409710096,
+       "name": "emote_text_category_357",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2684538133,
+       "hash_b": 2158132120,
+       "name": "emote_text_category_358",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1444976804,
+       "hash_b": 536421708,
+       "name": "emote_text_category_359",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1645517833,
+       "hash_b": 4182526026,
+       "name": "emote_text_category_360",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2486618552,
+       "hash_b": 1712789150,
+       "name": "emote_text_category_361",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Greetings & Replies",
+      "Emotions",
+      "Actions 1",
+      "Actions 2",
+      "Poses",
+      "Special"
+     ]
+    }
+   }
+  }
+ }
+}

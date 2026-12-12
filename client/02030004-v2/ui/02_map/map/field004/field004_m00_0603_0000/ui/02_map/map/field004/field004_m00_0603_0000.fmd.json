@@ -1,0 +1,93 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 11,
+       "mess_id": 886,
+       "id": 511181,
+       "stage_no": -1,
+       "point": [15.126513, 20.563257],
+       "world_pos": [-98734.875, 3166.559, 5632.582],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 11,
+       "mess_id": 906,
+       "id": 511182,
+       "stage_no": -1,
+       "point": [14.773613, 16.605156],
+       "world_pos": [-102263.875, 6054.647, -33948.445],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 11,
+       "mess_id": 886,
+       "id": 511181,
+       "stage_no": -1,
+       "point": [15.817781, 17.918953],
+       "world_pos": [-91822.19, 408.1286, -20810.47],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 11,
+       "mess_id": 907,
+       "id": 511181,
+       "stage_no": -1,
+       "point": [16.125721, 17.119905],
+       "world_pos": [-88742.8, 1659.0165, -28800.957],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 936,
+       "id": 0,
+       "stage_no": -1,
+       "point": [17.2298, 16.3822],
+       "world_pos": [-77702.0, 54.0, -36178.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 938,
+       "id": 0,
+       "stage_no": -1,
+       "point": [16.2302, 16.5567],
+       "world_pos": [-87698.0, 3251.0, -34433.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 939,
+       "id": 0,
+       "stage_no": -1,
+       "point": [15.2406, 16.797],
+       "world_pos": [-97594.0, 5456.0, -32030.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "class": "rJointInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "joint_info": {
+    "V259": {
+     "records": [
+      {
+       "jnt_no": 145,
+       "attr": 3,
+       "radius": 30.0,
+       "ofs_pos": [0.0, 20.0, 0.0],
+       "joint_info_id": 0
+      },
+      {
+       "jnt_no": 13,
+       "attr": 1,
+       "radius": 50.0,
+       "ofs_pos": [0.0, 0.0, 0.0],
+       "joint_info_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

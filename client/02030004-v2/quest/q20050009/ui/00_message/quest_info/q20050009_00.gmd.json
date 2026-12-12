@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e2f3eb3f46b4763530ce3be3cdb61f4a166d888287543a555b991bc44613bd56"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2610747676,
+       "hash_b": 1293628902,
+       "name": "q20050009_00_254",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2610747676,
+       "hash_b": 1293628902,
+       "name": "q20050009_00_254",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2610747676,
+       "hash_b": 1293628902,
+       "name": "q20050009_00_254",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2610747676,
+       "hash_b": 1293628902,
+       "name": "q20050009_00_254",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2358346086,
+       "hash_b": 1681761210,
+       "name": "q20050009_00_1015",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3655335783,
+       "hash_b": 3388010206,
+       "name": "q20050009_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1922290204,
+       "hash_b": 2627183580,
+       "name": "q20050009_00_804",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2992501862,
+       "hash_b": 141906266,
+       "name": "q20050009_00_1100",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 705196561,
+       "hash_b": 1606336741,
+       "name": "q20050009_00_1101",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Bridges of Our Livelihood",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "切迫した事情を抱えた人物がいると連絡があった\r\n速やかに<NAME AREA>に向かって欲しい",
+      "リンウッドの橋の痛みを修繕するため\r\n村の様子を見に行ったんだが、なんだか魔物が\r\n増えてるなあ\r\n橋の近くにもウジャウジャわいて、あれじゃ\r\n住民たちも不便だろうな",
+      "Defeat the enemies near the bridges",
+      "Defeat the enemy encountered",
+      "Report to the requester",
+      "Defeat the enemies in the other locations (2 left)",
+      "Defeat the enemies in the other locations (1 left)"
+     ]
+    }
+   }
+  }
+ }
+}

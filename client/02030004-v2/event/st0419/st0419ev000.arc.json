@@ -1,0 +1,56 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0419\\ev000\\fsm\\n6102",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0419\\ev000\\fsm\\n6103",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0419\\ev000\\fsm\\n6000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0419\\ev000\\fsm\\n6101",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0419\\ev000",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0419\\ev000\\fsm\\n0003",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0419\\ev000\\sdl\\st0419ev000_night",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0419\\ev000",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0419\\ev000\\fsm\\st0419ev000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0419\\ev000\\sdl\\st0419ev000_day",
+   "type_id": 1275967545,
+   "quality": 2
+  }
+ ]
+}

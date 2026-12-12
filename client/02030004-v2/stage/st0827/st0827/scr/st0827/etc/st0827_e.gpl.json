@@ -1,0 +1,1153 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "523b380f629f2520bd0dbb00be1018e40c8c1df60128b42a2e53680d151be319"
+     },
+     "groups": [
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 827,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 827,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3682.8123,
+              "bottom": -572.2661,
+              "vertex": [-2323.5767, -572.2661, 28.288177, 0.0, 4310.5454, -572.2661, 28.288177, 0.0, 4310.5454, -572.2661, -10964.5625, 0.0, -2323.5767, -572.2661, -10637.937, 0.0],
+              "concave_cross_pos": [-1373.5785, -572.2661, -921.71173, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -627.6432,
+              "vertex": [3234.9775, -627.6432, -5673.52, 0.0, 5234.9775, -627.6432, -5673.52, 0.0, 5234.9775, -627.6432, -7673.5215, 0.0, 3234.9775, -627.6432, -7673.5215, 0.0],
+              "concave_cross_pos": [4184.9775, -627.6432, -6623.52, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -627.6432,
+              "vertex": [3234.9775, -627.6432, -7932.164, 0.0, 5234.9775, -627.6432, -7932.164, 0.0, 5234.9775, -627.6432, -11206.499, 0.0, 3234.9775, -627.6432, -11206.499, 0.0],
+              "concave_cross_pos": [4184.9775, -627.6432, -8882.165, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5309.9736,
+            "bottom": -572.2661,
+            "vertex": [-6213.566, -572.2661, 28.288177, 0.0, 4933.8755, -572.2661, 28.288177, 0.0, 4933.8755, -572.2661, -14685.15, 0.0, -6254.0996, -572.2661, -10757.001, 0.0],
+            "concave_cross_pos": [1255.1494, 269.14, -5336.4805, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -384.22998,
+            "vertex": [-853.49927, -384.22998, -12635.01, 0.0, 2019.2786, -384.22998, -12635.01, 0.0, 2019.2786, -384.22998, -14635.01, 0.0, -853.49927, -384.22998, -14635.01, 0.0],
+            "concave_cross_pos": [96.50069, -384.22998, -13585.01, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 827,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -385.02283,
+              "vertex": [-6143.118, -385.02283, -12747.826, 0.0, -2530.6858, -385.02283, -13627.599, 0.0, -2530.6858, -385.02283, -15175.744, 0.0, -6143.118, -385.02283, -15175.744, 0.0],
+              "concave_cross_pos": [-5193.118, -385.02283, -14125.744, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -404.30273,
+              "vertex": [-2622.8005, -404.30273, -14188.523, 0.0, -395.22034, -404.30273, -14188.523, 0.0, -395.22034, -404.30273, -16198.208, 0.0, -2622.8005, -404.30273, -16198.208, 0.0],
+              "concave_cross_pos": [-1445.2205, -404.30273, -15343.141, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2431.1714,
+            "bottom": -385.02283,
+            "vertex": [-6143.118, -385.02283, -12747.826, 0.0, -2530.6858, -385.02283, -13627.599, 0.0, -2530.6858, -385.02283, -15175.744, 0.0, -6143.118, -385.02283, -15175.744, 0.0],
+            "concave_cross_pos": [-4386.902, -385.02283, -14131.729, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2432.849,
+            "bottom": -404.30273,
+            "vertex": [-2622.8005, -404.30273, -14188.523, 0.0, -395.22034, -404.30273, -14188.523, 0.0, -395.22034, -404.30273, -16198.208, 0.0, -2622.8005, -404.30273, -16198.208, 0.0],
+            "concave_cross_pos": [-1559.0105, -404.30273, -15143.365, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -322.40698,
+            "vertex": [-3662.05, -322.40698, -11832.32, 0.0, -1675.5293, -322.40698, -12508.818, 0.0, -1703.5657, -322.40698, -13872.99, 0.0, -3691.172, -322.40698, -13383.083, 0.0],
+            "concave_cross_pos": [-2732.9072, -322.40698, -12802.655, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2336.582,
+            "bottom": -279.24353,
+            "vertex": [-839.3066, -279.24353, -14715.141, 0.0, 1160.6935, -279.24353, -14715.141, 0.0, 1160.6935, -279.24353, -18664.598, 0.0, -839.3066, -279.24353, -18664.598, 0.0],
+            "concave_cross_pos": [110.693375, -279.24353, -15665.141, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 827,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -747.3247,
+              "vertex": [-4461.294, -747.3247, -20044.252, 0.0, 4294.5684, -747.3247, -20044.252, 0.0, 4294.5684, -747.3247, -24032.422, 0.0, -4461.294, -747.3247, -23832.79, 0.0],
+              "concave_cross_pos": [-3511.2947, -747.3247, -21373.496, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -728.011,
+              "vertex": [-5301.149, -728.011, -22598.732, 0.0, -3301.1477, -728.011, -22598.732, 0.0, -3301.1477, -728.011, -24598.732, 0.0, -5301.149, -728.011, -24598.732, 0.0],
+              "concave_cross_pos": [-4351.147, -728.011, -23548.732, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -647.55927,
+              "vertex": [-2685.6108, -647.55927, -22627.61, 0.0, 4921.5376, -647.55927, -22627.61, 0.0, 4921.5376, -647.55927, -24627.61, 0.0, -2685.6108, -647.55927, -24627.61, 0.0],
+              "concave_cross_pos": [-1735.6106, -647.55927, -23577.61, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2993.587,
+            "bottom": -747.3247,
+            "vertex": [-4461.294, -747.3247, -20044.252, 0.0, 4294.5684, -747.3247, -20044.252, 0.0, 4294.5684, -747.3247, -24111.186, 0.0, -4461.294, -747.3247, -23832.79, 0.0],
+            "concave_cross_pos": [-133.36285, -747.3247, -21888.52, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2840.3647,
+            "bottom": -728.011,
+            "vertex": [-5301.149, -728.011, -22598.732, 0.0, -3301.1477, -728.011, -22598.732, 0.0, -3301.1477, -728.011, -24598.732, 0.0, -5301.149, -728.011, -24598.732, 0.0],
+            "concave_cross_pos": [-4351.1484, -728.011, -23548.732, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2794.395,
+            "bottom": -647.55927,
+            "vertex": [-2685.6108, -647.55927, -22627.61, 0.0, 4917.3545, -647.55927, -22627.61, 0.0, 4917.3545, -647.55927, -24627.61, 0.0, -2685.6108, -647.55927, -24627.61, 0.0],
+            "concave_cross_pos": [-1735.6106, -647.55927, -23577.61, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3122.0498,
+            "bottom": -917.78625,
+            "vertex": [-337.96143, -917.78625, -18675.236, 0.0, 1662.0386, -917.78625, -18675.236, 0.0, 1662.0386, -917.78625, -20675.236, 0.0, -337.96143, -917.78625, -20675.236, 0.0],
+            "concave_cross_pos": [612.0385, -917.78625, -19625.236, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3118.0032,
+            "bottom": -919.5449,
+            "vertex": [-4628.8467, -919.5449, -22993.666, 0.0, -2628.845, -919.5449, -22993.666, 0.0, -2628.845, -919.5449, -26370.014, 0.0, -4628.8467, -919.5449, -26370.014, 0.0],
+            "concave_cross_pos": [-3678.845, -919.5449, -25320.014, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 827,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -25.313019,
+              "vertex": [1184.6289, -25.313019, -29146.45, 0.0, 3184.6284, -25.313019, -29146.45, 0.0, 3184.6284, -25.313019, -33510.203, 0.0, 1184.6289, -25.313019, -33510.203, 0.0],
+              "concave_cross_pos": [2134.6287, -25.313019, -32460.23, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -25.313019,
+              "vertex": [-811.04553, -25.313019, -27743.738, 0.0, 1313.2339, -25.313019, -27743.738, 0.0, 1313.2339, -25.313019, -30080.797, 0.0, -811.04553, -25.313019, -30080.797, 0.0],
+              "concave_cross_pos": [263.23413, -25.312988, -27848.924, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2374.988,
+            "bottom": -25.313019,
+            "vertex": [-1300.3813, -25.313019, -29146.45, 0.0, 3184.6284, -25.313019, -29146.45, 0.0, 3184.6284, -25.313019, -34807.848, 0.0, -1300.3813, -25.313019, -34807.848, 0.0],
+            "concave_cross_pos": [2134.6287, -25.312988, -31278.326, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2472.0012,
+            "bottom": -25.313019,
+            "vertex": [-1279.6978, -25.313019, -25950.213, 0.0, 1313.2339, -25.313019, -25950.213, 0.0, 1313.2339, -25.313019, -30080.797, 0.0, -1279.6978, -25.313019, -30080.797, 0.0],
+            "concave_cross_pos": [263.23407, -25.312988, -28862.268, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 827,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 7885.369,
+              "bottom": -3013.2344,
+              "vertex": [-6558.8174, -3013.2344, -39792.867, 0.0, 5956.1284, -3013.2344, -39792.867, 0.0, 5956.1284, -3013.2344, -63886.258, 0.0, -6558.8174, -3013.2344, -63886.258, 0.0],
+              "concave_cross_pos": [1459.771, -3013.2344, -42411.125, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2019.9875,
+              "bottom": -1865.6205,
+              "vertex": [-2270.867, -1865.6205, -37722.055, 0.0, 2601.7742, -1865.6205, -37722.055, 0.0, 2601.7742, -1865.6205, -39862.18, 0.0, -2270.867, -1865.6205, -39862.18, 0.0],
+              "concave_cross_pos": [1551.7731, -1865.6205, -38672.055, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10475.8955,
+            "bottom": -3013.2344,
+            "vertex": [-6558.8174, -3013.2344, -39792.867, 0.0, 5956.1284, -3013.2344, -39792.867, 0.0, 5956.1284, -3013.2344, -63886.258, 0.0, -6558.8174, -3013.2344, -63886.258, 0.0],
+            "concave_cross_pos": [-351.34454, -70.549805, -51789.562, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4503.3623,
+            "bottom": -1865.6205,
+            "vertex": [-2270.867, -1865.6205, -37722.055, 0.0, 2601.7742, -1865.6205, -37722.055, 0.0, 2601.7742, -1865.6205, -39862.18, 0.0, -2270.867, -1865.6205, -39862.18, 0.0],
+            "concave_cross_pos": [115.45355, -1855.6267, -38742.117, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7331.7485,
+            "bottom": -2377.3804,
+            "vertex": [-6459.847, -2377.3804, -35120.547, 0.0, 3939.7976, -2377.3804, -35120.547, 0.0, 3939.7976, -2377.3804, -40793.152, 0.0, -6459.847, -2377.3804, -40793.152, 0.0],
+            "concave_cross_pos": [-87.36987, -2377.3804, -36070.547, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 827,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 7
+        },
+        {
+         "area": 827,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2598.9526,
+              "bottom": -992.6481,
+              "vertex": [-3546.353, -992.6481, -63865.664, 0.0, 5160.395, -992.6481, -63873.43, 0.0, 5160.395, -992.6481, -76432.625, 0.0, -3546.353, -992.6481, -76424.86, 0.0],
+              "concave_cross_pos": [951.4418, -992.6481, -75374.86, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3157.8462,
+            "bottom": -992.6481,
+            "vertex": [-3546.353, -992.6481, -63865.664, 0.0, 5543.9727, -992.6481, -63865.664, 0.0, 5543.9727, -992.6481, -76424.86, 0.0, -3546.353, -992.6481, -76424.86, 0.0],
+            "concave_cross_pos": [-822.456, -728.47, -70095.266, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 827,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -725.96155,
+              "vertex": [-1721.1296, -725.96155, -87944.695, 0.0, 1434.6711, -725.96155, -87944.695, 0.0, 1434.6711, -725.96155, -90341.6, 0.0, -1721.1296, -725.96155, -90341.6, 0.0],
+              "concave_cross_pos": [-771.12964, -725.96155, -89291.6, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -547.40137,
+              "vertex": [1402.4844, -547.40137, -89111.19, 0.0, 2147.7717, -547.40137, -89111.19, 0.0, 2147.7717, -547.40137, -91111.19, 0.0, 1402.4844, -547.40137, -91111.19, 0.0],
+              "concave_cross_pos": [1097.7717, -547.40137, -90061.19, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3777.1199,
+            "bottom": -830.43726,
+            "vertex": [-1721.1296, -830.43726, -85513.31, 0.0, 4921.792, -830.43726, -85513.31, 0.0, 4921.792, -830.43726, -91982.11, 0.0, -1721.1296, -830.43726, -91982.11, 0.0],
+            "concave_cross_pos": [-193.22931, -830.43726, -89093.15, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 827,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1937.5837,
+              "bottom": -1707.487,
+              "vertex": [-537.9603, -1707.487, -74375.266, 0.0, 1462.0398, -1707.487, -74375.266, 0.0, 1462.0398, -1707.487, -76375.266, 0.0, -537.9603, -1707.487, -76375.266, 0.0],
+              "concave_cross_pos": [412.0394, -1707.487, -75325.266, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2508.2217,
+            "bottom": -1475.6628,
+            "vertex": [-1304.4012, -1475.6628, -73856.78, 0.0, 1973.5303, -1475.6628, -73665.086, 0.0, 1777.965, -1475.6628, -77365.11, 0.0, -969.6216, -1475.6628, -77289.3, 0.0],
+            "concave_cross_pos": [478.80643, -1475.6628, -75457.79, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

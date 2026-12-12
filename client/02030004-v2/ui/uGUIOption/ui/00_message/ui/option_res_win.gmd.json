@@ -1,0 +1,3322 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "53097d14543dbfdbdb2a7a60e97c38223101ba40515f429ab17d5f4743aa472d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2131304001,
+       "hash_b": 4072804613,
+       "name": "OPTION_MSG_CATEGORY_DISPLAY",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 876212552,
+       "hash_b": 151138001,
+       "name": "OPTION_MSG_TAB_GAMMA",
+       "link": 198
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1622870932,
+       "hash_b": 629360504,
+       "name": "OPTION_MSG_CATEGORY_SOUND",
+       "link": 341
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1369390046,
+       "hash_b": 113501613,
+       "name": "OPTION_MSG_TAB_SE_SYSTEM",
+       "link": 52
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2842909124,
+       "hash_b": 670853135,
+       "name": "OPTION_MSG_CATEGORY_GAMEPAD",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2692482853,
+       "hash_b": 2380902044,
+       "name": "OPTION_MSG_OTHERS",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1362786596,
+       "hash_b": 687196248,
+       "name": "OPTION_MSG_TAB_VOICE",
+       "link": 170
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3841130472,
+       "hash_b": 1671077313,
+       "name": "OPTION_MSG_TAB_BGM",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3861286238,
+       "hash_b": 4138118710,
+       "name": "OPTION_MSG_TAB_SE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1934098647,
+       "hash_b": 2500759390,
+       "name": "OPTION_MSG_TAB_GENERAL_GAMEPAD",
+       "link": 177
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1442271864,
+       "hash_b": 2763685310,
+       "name": "OPTION_MSG_SE_TELL",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2819848899,
+       "hash_b": 905694576,
+       "name": "OPTION_MSG_SE_OTHERSYSTEMS",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2393917105,
+       "hash_b": 3272862565,
+       "name": "OPTION_MSG_VOICE_NPC",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3208792567,
+       "hash_b": 1533854045,
+       "name": "OPTION_MSG_VOICE_PAWN",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2666474572,
+       "hash_b": 915971491,
+       "name": "OPTION_MSG_AVOICE_PLAYER",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3853647891,
+       "hash_b": 601079863,
+       "name": "OPTION_MSG_AVOICE_PARTY",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 953440358,
+       "hash_b": 2346410758,
+       "name": "OPTION_MSG_AVOICE_ENEMY",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1899412657,
+       "hash_b": 3597965623,
+       "name": "OPTION_MSG_VOICE_COMMUNICATION",
+       "link": 218
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1142621226,
+       "hash_b": 1063839260,
+       "name": "OPTION_MSG_BGM_BATTLE",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2183961755,
+       "hash_b": 537451575,
+       "name": "OPTION_MSG_NOISE_SURROUND",
+       "link": 40
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1959972647,
+       "hash_b": 3042403445,
+       "name": "OPTION_MSG_NOISE_ENEMY",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 573538784,
+       "hash_b": 1693970571,
+       "name": "OPTION_MSG_NOISE_PLAYER",
+       "link": 38
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1620028359,
+       "hash_b": 586471187,
+       "name": "OPTION_MSG_NOISE_PARTY",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 4286578646,
+       "hash_b": 672609516,
+       "name": "OPTION_MSG_VIBRATION_GAMEPAD",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2842066930,
+       "hash_b": 3556675579,
+       "name": "OPTION_MSG_TUTORIAL_POP",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1759799279,
+       "hash_b": 2238727104,
+       "name": "OPTION_MSG_ENPRIORITYQUEST",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 4204160814,
+       "hash_b": 3916645625,
+       "name": "OPTION_MSG_DFORMAT_JPEG",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 530995413,
+       "hash_b": 1298688954,
+       "name": "OPTION_MSG_CATEGORY_GENERAL",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3638821383,
+       "hash_b": 296498277,
+       "name": "OPTION_MSG_CATEGORY_HUD",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3349503154,
+       "hash_b": 1146847024,
+       "name": "OPTION_MSG_CATEGORY_OVERHEAD",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2512284292,
+       "hash_b": 1441570817,
+       "name": "OPTION_MSG_CATEGORY_CHAT",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2301999070,
+       "hash_b": 3142822967,
+       "name": "OPTION_MSG_CATEGORY_NOTICE",
+       "link": 5
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3394396051,
+       "hash_b": 109513294,
+       "name": "OPTION_MSG_TAB_CHARACAR",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1493303186,
+       "hash_b": 2239430436,
+       "name": "OPTION_MSG_TAB_ANYONE",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2905061872,
+       "hash_b": 424638792,
+       "name": "OPTION_MSG_TAB_NPC",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2023922493,
+       "hash_b": 794145870,
+       "name": "OPTION_MSG_TAB_NOTICE",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 289147534,
+       "hash_b": 1492246244,
+       "name": "OPTION_MSG_TAB_PRIVACY",
+       "link": 195
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2997581327,
+       "hash_b": 4246287217,
+       "name": "OPTION_MSG_TITLE_M_TITLE00",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2871025112,
+       "hash_b": 2588584167,
+       "name": "OPTION_MSG_TITLE_M_TITLE01",
+       "link": 56
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2176655777,
+       "hash_b": 868090973,
+       "name": "OPTION_MSG_TITLE_M_TITLE02",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2553678454,
+       "hash_b": 1424859083,
+       "name": "OPTION_MSG_TITLE_M_TITLE03",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 4112969942,
+       "hash_b": 1680586703,
+       "name": "OPTION_MSG_CAPTION_ONLINESTATES",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3394690263,
+       "hash_b": 3825850872,
+       "name": "OPTION_MSG_CAPTION_PCAMERA",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1102456733,
+       "hash_b": 181030910,
+       "name": "OPTION_MSG_CAPTION_KCAMERA",
+       "link": 190
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3809667048,
+       "hash_b": 1601063931,
+       "name": "OPTION_MSG_CAPTION_COFFSET",
+       "link": 41
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 1913434479,
+       "hash_b": 2054410774,
+       "name": "OPTION_MSG_CAPTION_CCONTROLL",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1700637005,
+       "hash_b": 3902519006,
+       "name": "OPTION_MSG_CAPTION_WHINDOWS",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 2973393557,
+       "hash_b": 3959880547,
+       "name": "OPTION_MSG_CAPTION_DCHAT",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 1263437662,
+       "hash_b": 216953713,
+       "name": "OPTION_MSG_CAPTION_DEMO",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3076083113,
+       "hash_b": 3483495996,
+       "name": "OPTION_MSG_CAPTION_CSOUND",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 312777362,
+       "hash_b": 596025036,
+       "name": "OPTION_MSG_CAPTION_CSET",
+       "link": 346
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1646521967,
+       "hash_b": 1238915872,
+       "name": "OPTION_MSG_CAPTION_SHOP_SET",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2278783383,
+       "hash_b": 3296970398,
+       "name": "OPTION_MSG_CAPTION_MAP_SET",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1959215740,
+       "hash_b": 691829783,
+       "name": "OPTION_MSG_CAPTION_CINFO",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1642906253,
+       "hash_b": 1643952465,
+       "name": "OPTION_MSG_CAPTION_PHOTO",
+       "link": 17
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 3332669339,
+       "hash_b": 3190620931,
+       "name": "OPTION_MSG_CAPTION_DISPSET",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 4034767091,
+       "hash_b": 3980698437,
+       "name": "OPTION_MSG_CAPTION_PARTY_DISP",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 2958243600,
+       "hash_b": 2506172793,
+       "name": "OPTION_MSG_CAPTION_OTHERS_DISP",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 4142834898,
+       "hash_b": 2284486853,
+       "name": "OPTION_MSG_CAPTION_NPC_DISP",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 338806094,
+       "hash_b": 3164517393,
+       "name": "OPTION_MSG_CAPTION_OBJ_DISP",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 2119532195,
+       "hash_b": 4208834258,
+       "name": "OPTION_MSG_CAPTION_CHATLOG",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 800046270,
+       "hash_b": 755877989,
+       "name": "OPTION_MSG_CAPTION_LOGCOLLER",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2399858373,
+       "hash_b": 1817575347,
+       "name": "OPTION_MSG_CAPTION_CHATSE",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 2954842929,
+       "hash_b": 851340764,
+       "name": "OPTION_MSG_CAPTION_NOTION_AREA",
+       "link": 47
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 3933770143,
+       "hash_b": 36945553,
+       "name": "OPTION_MSG_CAPTION_ACHIEVE",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 2993532165,
+       "hash_b": 2447493169,
+       "name": "OPTION_MSG_CAPTION_NOTICE",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 767886837,
+       "hash_b": 2158713524,
+       "name": "OPTION_MSG_CAPTION_ARISENCARD",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 2923540509,
+       "hash_b": 2117779080,
+       "name": "OPTION_MSG_ONLINESTATES",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2307313496,
+       "hash_b": 355177735,
+       "name": "OPTION_MSG_VERTICAL_INV",
+       "link": 2
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 155795400,
+       "hash_b": 732286834,
+       "name": "OPTION_MSG_FLAT_INV",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 257338803,
+       "hash_b": 767498000,
+       "name": "OPTION_MSG_CAMERA_OFFSET",
+       "link": 132
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 86839786,
+       "hash_b": 348370788,
+       "name": "OPTION_MSG_CAMERA_POSITION",
+       "link": 9
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 3704458411,
+       "hash_b": 1469005756,
+       "name": "OPTION_MSG_CSPEED_PAD",
+       "link": 7
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 1343874257,
+       "hash_b": 1696213725,
+       "name": "OPTION_MSG_CSPEED_KAYBOARD",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 1330331702,
+       "hash_b": 258175679,
+       "name": "OPTION_MSG_ISCHATDISPLAY",
+       "link": 84
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 326433420,
+       "hash_b": 1461563126,
+       "name": "OPTION_MSG_MATCHING_POP",
+       "link": 27
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 3078653069,
+       "hash_b": 88751455,
+       "name": "OPTION_MSG_ISENLARGE",
+       "link": 179
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 2742900045,
+       "hash_b": 3013456892,
+       "name": "OPTION_MSG_ISDCHAT",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 67640091,
+       "hash_b": 94561326,
+       "name": "OPTION_MSG_ISDISCRIPTION",
+       "link": 59
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 4185254139,
+       "hash_b": 1223534128,
+       "name": "OPTION_MSG_ISCSOUND",
+       "link": 25
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 158640981,
+       "hash_b": 1674283598,
+       "name": "OPTION_MSG_ISAHEAD",
+       "link": 33
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 3472194047,
+       "hash_b": 380432477,
+       "name": "OPTION_MSG_ISPHEAD",
+       "link": 69
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 9055697,
+       "hash_b": 3817145299,
+       "name": "OPTION_MSG_ISATORCH",
+       "link": 75
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 899435407,
+       "hash_b": 866898188,
+       "name": "OPTION_MSG_ISPTORCH",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 3567276455,
+       "hash_b": 1159287302,
+       "name": "OPTION_MSG_IDLEEMOT_CTGR",
+       "link": 211
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 2395548722,
+       "hash_b": 1261048306,
+       "name": "OPTION_MSG_WAITTIMER",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 2582332876,
+       "hash_b": 1673834779,
+       "name": "OPTION_MSG_ISSELLDIALOG",
+       "link": 34
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 228033997,
+       "hash_b": 2432910779,
+       "name": "OPTION_MSG_ISSELLNOTION",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 4208417639,
+       "hash_b": 166034526,
+       "name": "OPTION_MSG_AC_DISCLOSETYPE",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 3350507056,
+       "hash_b": 3168659181,
+       "name": "OPTION_MSG_ISMAPROUND",
+       "link": 55
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 1501368195,
+       "hash_b": 1458228817,
+       "name": "OPTION_MSG_MAPTRANCERATE",
+       "link": 53
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 761783299,
+       "hash_b": 4141604706,
+       "name": "OPTION_MSG_ISMAPVERTINVERCE",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 2257331480,
+       "hash_b": 3919988876,
+       "name": "OPTION_MSG_ISMAPFLATINVERCE",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 2289310062,
+       "hash_b": 2102932569,
+       "name": "OPTION_MSG_ISMAPTEXT",
+       "link": 23
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 2779886040,
+       "hash_b": 555006173,
+       "name": "OPTION_MSG_HUDTRANCERATE",
+       "link": 13
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 3106239865,
+       "hash_b": 2069201733,
+       "name": "OPTION_MSG_QUESTGUID",
+       "link": 182
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 2206929427,
+       "hash_b": 415156733,
+       "name": "OPTION_MSG_ISAUTOQUESTGUID",
+       "link": 230
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 4088397452,
+       "hash_b": 146757274,
+       "name": "OPTION_MSG_GUIDPRIORITY",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 893886970,
+       "hash_b": 723929626,
+       "name": "OPTION_MSG_ISDYINGEFFECT",
+       "link": 356
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 644560301,
+       "hash_b": 1191594354,
+       "name": "OPTION_MSG_ISPHOTOHUD",
+       "link": 226
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 3882461895,
+       "hash_b": 3025412732,
+       "name": "OPTION_MSG_DISPTARGET",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 2548321850,
+       "hash_b": 3978309680,
+       "name": "OPTION_MSG_NAMETIPE1",
+       "link": 0
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 596046278,
+       "hash_b": 473635508,
+       "name": "OPTION_MSG_ISCLANNAME",
+       "link": 266
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 3802047907,
+       "hash_b": 2071514078,
+       "name": "OPTION_MSG_ISNPCNAME",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 326939371,
+       "hash_b": 2269405910,
+       "name": "OPTION_MSG_ISHAT",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 1323672116,
+       "hash_b": 1060617200,
+       "name": "OPTION_MSG_ISCHATCLANNAME",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 2947047932,
+       "hash_b": 47794932,
+       "name": "OPTION_MSG_ISTIMESTAMP",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 2300763128,
+       "hash_b": 2274163213,
+       "name": "OPTION_MSG_CHATTRANCERATE",
+       "link": 0
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 1643309596,
+       "hash_b": 3622680310,
+       "name": "OPTION_MSG_LOGCOLLER",
+       "link": 72
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 403069980,
+       "hash_b": 3386368337,
+       "name": "OPTION_MSG_RECIEVESE",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 448862779,
+       "hash_b": 933114301,
+       "name": "OPTION_MSG_RATENCY",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 809291258,
+       "hash_b": 374949578,
+       "name": "OPTION_MSG_TIME",
+       "link": 154
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 3146228769,
+       "hash_b": 687030018,
+       "name": "OPTION_MSG_TIMETYPE",
+       "link": 42
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 2831208864,
+       "hash_b": 3850095554,
+       "name": "OPTION_MSG_SERVERCHANNEL",
+       "link": 0
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 3552886344,
+       "hash_b": 1224703127,
+       "name": "OPTION_MSG_BATTLETIME",
+       "link": 233
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 2881869073,
+       "hash_b": 4055775588,
+       "name": "OPTION_MSG_ACHIEVEGET",
+       "link": 0
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 3849815142,
+       "hash_b": 1151479267,
+       "name": "OPTION_MSG_REWARDNOTION",
+       "link": 46
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 877762282,
+       "hash_b": 700509425,
+       "name": "OPTION_MSG_CHOICE_NEAR",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 2659805503,
+       "hash_b": 3838713225,
+       "name": "OPTION_MSG_CHOICE_MIDDLE",
+       "link": 0
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 83895723,
+       "hash_b": 3080880477,
+       "name": "OPTION_MSG_CHOICE_FAR",
+       "link": 90
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 113378420,
+       "hash_b": 3698714943,
+       "name": "OPTION_MSG_CHOICE_MQUEST",
+       "link": 215
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 4274393004,
+       "hash_b": 920371587,
+       "name": "OPTION_MSG_CHOICE_SQUEST",
+       "link": 0
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 4059968729,
+       "hash_b": 720138276,
+       "name": "OPTION_MSG_CHOICE_LQUEST",
+       "link": 104
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 1299729900,
+       "hash_b": 4194376504,
+       "name": "OPTION_MSG_CHOICE_ALL1",
+       "link": 0
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 3321640440,
+       "hash_b": 608115712,
+       "name": "OPTION_MSG_CHOICE_NONE1",
+       "link": 0
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 1742597285,
+       "hash_b": 376798842,
+       "name": "OPTION_MSG_CHOICE_FRIEND1",
+       "link": 305
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 3928260461,
+       "hash_b": 604057959,
+       "name": "OPTION_MSG_CHOICE_CLAN1",
+       "link": 67
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 408424083,
+       "hash_b": 4176923720,
+       "name": "OPTION_MSG_CHOICE_NOBADY1",
+       "link": 60
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 1839453288,
+       "hash_b": 2322317934,
+       "name": "OPTION_MSG_CHOICE_FAMILY_FIRST1",
+       "link": 0
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 1851879664,
+       "hash_b": 3413007278,
+       "name": "OPTION_MSG_CHOICE_FAMILY_F1",
+       "link": 0
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 2633404926,
+       "hash_b": 1221256743,
+       "name": "OPTION_MSG_CHOICE_F_FIRST1",
+       "link": 0
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 3289797963,
+       "hash_b": 676640369,
+       "name": "OPTION_MSG_CHOICE_FAMILY1",
+       "link": 20
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 4100050454,
+       "hash_b": 4080519900,
+       "name": "OPTION_MSG_CHOICE_FIRST1",
+       "link": 121
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 4001742325,
+       "hash_b": 2148489529,
+       "name": "OPTION_MSG_CHOICE_COLLER1",
+       "link": 0
+      },
+      {
+       "index": 134,
+       "same_hash_different_name": false,
+       "hash_a": 2245722551,
+       "hash_b": 1852045199,
+       "name": "OPTION_MSG_CHOICE_COLLER2",
+       "link": 0
+      },
+      {
+       "index": 135,
+       "same_hash_different_name": false,
+       "hash_a": 365008822,
+       "hash_b": 877105693,
+       "name": "OPTION_MSG_CHOICE_COLLER3",
+       "link": 164
+      },
+      {
+       "index": 136,
+       "same_hash_different_name": false,
+       "hash_a": 1399224627,
+       "hash_b": 1774955682,
+       "name": "OPTION_MSG_CHOICE_COLLER4",
+       "link": 0
+      },
+      {
+       "index": 137,
+       "same_hash_different_name": false,
+       "hash_a": 3279744818,
+       "hash_b": 871352624,
+       "name": "OPTION_MSG_CHOICE_COLLER5",
+       "link": 0
+      },
+      {
+       "index": 138,
+       "same_hash_different_name": false,
+       "hash_a": 2820821872,
+       "hash_b": 3716376454,
+       "name": "OPTION_MSG_CHOICE_COLLER6",
+       "link": 112
+      },
+      {
+       "index": 139,
+       "same_hash_different_name": false,
+       "hash_a": 943244657,
+       "hash_b": 2275869204,
+       "name": "OPTION_MSG_CHOICE_COLLER7",
+       "link": 116
+      },
+      {
+       "index": 140,
+       "same_hash_different_name": false,
+       "hash_a": 627936890,
+       "hash_b": 1721441016,
+       "name": "OPTION_MSG_CHOICE_COLLER8",
+       "link": 214
+      },
+      {
+       "index": 141,
+       "same_hash_different_name": false,
+       "hash_a": 3044481147,
+       "hash_b": 1019182954,
+       "name": "OPTION_MSG_CHOICE_COLLER9",
+       "link": 0
+      },
+      {
+       "index": 142,
+       "same_hash_different_name": false,
+       "hash_a": 1815927673,
+       "hash_b": 1305653542,
+       "name": "OPTION_MSG_CHOICE_COLLER10",
+       "link": 0
+      },
+      {
+       "index": 143,
+       "same_hash_different_name": false,
+       "hash_a": 1974988974,
+       "hash_b": 713108144,
+       "name": "OPTION_MSG_CHOICE_COLLER11",
+       "link": 0
+      },
+      {
+       "index": 144,
+       "same_hash_different_name": false,
+       "hash_a": 1596624087,
+       "hash_b": 2205517322,
+       "name": "OPTION_MSG_CHOICE_COLLER12",
+       "link": 0
+      },
+      {
+       "index": 145,
+       "same_hash_different_name": false,
+       "hash_a": 3840015404,
+       "hash_b": 488031136,
+       "name": "OPTION_MSG_CHOICE_CHATSE1",
+       "link": 0
+      },
+      {
+       "index": 146,
+       "same_hash_different_name": false,
+       "hash_a": 2411675758,
+       "hash_b": 4084886806,
+       "name": "OPTION_MSG_CHOICE_CHATSE2",
+       "link": 0
+      },
+      {
+       "index": 147,
+       "same_hash_different_name": false,
+       "hash_a": 530962031,
+       "hash_b": 2841512068,
+       "name": "OPTION_MSG_CHOICE_CHATSE3",
+       "link": 191
+      },
+      {
+       "index": 148,
+       "same_hash_different_name": false,
+       "hash_a": 1493317866,
+       "hash_b": 4107417147,
+       "name": "OPTION_MSG_CHOICE_CHATSE4",
+       "link": 26
+      },
+      {
+       "index": 149,
+       "same_hash_different_name": false,
+       "hash_a": 3373838059,
+       "hash_b": 2935378857,
+       "name": "OPTION_MSG_CHOICE_CHATSE5",
+       "link": 0
+      },
+      {
+       "index": 150,
+       "same_hash_different_name": false,
+       "hash_a": 2722501289,
+       "hash_b": 1083899167,
+       "name": "OPTION_MSG_CHOICE_CHATSE6",
+       "link": 265
+      },
+      {
+       "index": 151,
+       "same_hash_different_name": false,
+       "hash_a": 844924072,
+       "hash_b": 448698509,
+       "name": "OPTION_MSG_CHOICE_CHATSE7",
+       "link": 241
+      },
+      {
+       "index": 152,
+       "same_hash_different_name": false,
+       "hash_a": 789172131,
+       "hash_b": 4219633761,
+       "name": "OPTION_MSG_CHOICE_CHATSE8",
+       "link": 48
+      },
+      {
+       "index": 153,
+       "same_hash_different_name": false,
+       "hash_a": 2988571559,
+       "hash_b": 3768034033,
+       "name": "OPTION_MSG_CHOICE_RESTANIA",
+       "link": 0
+      },
+      {
+       "index": 154,
+       "same_hash_different_name": false,
+       "hash_a": 3690101730,
+       "hash_b": 4030237408,
+       "name": "OPTION_MSG_CHOICE_SERVER",
+       "link": 0
+      },
+      {
+       "index": 155,
+       "same_hash_different_name": false,
+       "hash_a": 339022,
+       "hash_b": 729779026,
+       "name": "OPTION_MSG_CHOICE_LOCAL",
+       "link": 339
+      },
+      {
+       "index": 156,
+       "same_hash_different_name": false,
+       "hash_a": 2727617899,
+       "hash_b": 707136810,
+       "name": "OPTION_MSG_CHOICE_ALL2",
+       "link": 0
+      },
+      {
+       "index": 157,
+       "same_hash_different_name": false,
+       "hash_a": 3249527837,
+       "hash_b": 3759894938,
+       "name": "OPTION_MSG_CHOICE_CLAN_FRIEND2",
+       "link": 0
+      },
+      {
+       "index": 158,
+       "same_hash_different_name": false,
+       "hash_a": 209932519,
+       "hash_b": 4162441420,
+       "name": "OPTION_MSG_CHOICE_FRIEND2",
+       "link": 0
+      },
+      {
+       "index": 159,
+       "same_hash_different_name": false,
+       "hash_a": 724797439,
+       "hash_b": 1587401818,
+       "name": "OPTION_MSG_CHOICE_CLAN2",
+       "link": 0
+      },
+      {
+       "index": 160,
+       "same_hash_different_name": false,
+       "hash_a": 1929818833,
+       "hash_b": 379216638,
+       "name": "OPTION_MSG_CHOICE_NOBADY2",
+       "link": 0
+      },
+      {
+       "index": 161,
+       "same_hash_different_name": false,
+       "hash_a": 25927046,
+       "hash_b": 2136207515,
+       "name": "OPTION_MSG_EXIT_NOTION",
+       "link": 151
+      },
+      {
+       "index": 162,
+       "same_hash_different_name": false,
+       "hash_a": 1627948950,
+       "hash_b": 184208536,
+       "name": "OPTION_MSG_EXIT_APLLY",
+       "link": 145
+      },
+      {
+       "index": 163,
+       "same_hash_different_name": false,
+       "hash_a": 1189687822,
+       "hash_b": 1117625408,
+       "name": "OPTION_MSG_EXIT_NOAPPRY",
+       "link": 0
+      },
+      {
+       "index": 164,
+       "same_hash_different_name": false,
+       "hash_a": 3760015975,
+       "hash_b": 2365686442,
+       "name": "OPTION_MSG_EXIT_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 165,
+       "same_hash_different_name": false,
+       "hash_a": 1833467880,
+       "hash_b": 2300448009,
+       "name": "OPTION_MSG_BGM_OTHER",
+       "link": 16
+      },
+      {
+       "index": 166,
+       "same_hash_different_name": false,
+       "hash_a": 1976726250,
+       "hash_b": 1901403304,
+       "name": "OPTION_MSG_NOISE_OTHER",
+       "link": 0
+      },
+      {
+       "index": 167,
+       "same_hash_different_name": false,
+       "hash_a": 2661214284,
+       "hash_b": 102785559,
+       "name": "OPTION_MSG_VERTICAL_INV2",
+       "link": 129
+      },
+      {
+       "index": 168,
+       "same_hash_different_name": false,
+       "hash_a": 1970700015,
+       "hash_b": 1670617301,
+       "name": "OPTION_MSG_FLAT_INV2",
+       "link": 0
+      },
+      {
+       "index": 169,
+       "same_hash_different_name": false,
+       "hash_a": 487756889,
+       "hash_b": 1833578484,
+       "name": "OPTION_MSG_ISACTIONDISP",
+       "link": 306
+      },
+      {
+       "index": 170,
+       "same_hash_different_name": false,
+       "hash_a": 3092547888,
+       "hash_b": 1379737246,
+       "name": "OPTION_MSG_CAPTION_HUDEHELP",
+       "link": 0
+      },
+      {
+       "index": 171,
+       "same_hash_different_name": false,
+       "hash_a": 1978899811,
+       "hash_b": 3967702219,
+       "name": "OPTION_MSG_NAMETIPE2",
+       "link": 0
+      },
+      {
+       "index": 172,
+       "same_hash_different_name": false,
+       "hash_a": 2637049451,
+       "hash_b": 3971250018,
+       "name": "OPTION_MSG_NAMETIPE3",
+       "link": 106
+      },
+      {
+       "index": 173,
+       "same_hash_different_name": false,
+       "hash_a": 4182583547,
+       "hash_b": 902706015,
+       "name": "OPTION_MSG_ISCLANNAME2",
+       "link": 0
+      },
+      {
+       "index": 174,
+       "same_hash_different_name": false,
+       "hash_a": 2187917895,
+       "hash_b": 3687704222,
+       "name": "OPTION_MSG_ISNPCNAME2",
+       "link": 131
+      },
+      {
+       "index": 175,
+       "same_hash_different_name": false,
+       "hash_a": 3067161693,
+       "hash_b": 3918441645,
+       "name": "OPTION_MSG_APPLY_NOTION",
+       "link": 0
+      },
+      {
+       "index": 176,
+       "same_hash_different_name": false,
+       "hash_a": 3256370477,
+       "hash_b": 3760526437,
+       "name": "OPTION_MSG_INIT_NOTION",
+       "link": 0
+      },
+      {
+       "index": 177,
+       "same_hash_different_name": false,
+       "hash_a": 3516557579,
+       "hash_b": 2891592888,
+       "name": "OPTION_MSG_INIT_YES",
+       "link": 0
+      },
+      {
+       "index": 178,
+       "same_hash_different_name": false,
+       "hash_a": 3358265185,
+       "hash_b": 328845711,
+       "name": "OPTION_MSG_INIT_NO",
+       "link": 0
+      },
+      {
+       "index": 179,
+       "same_hash_different_name": false,
+       "hash_a": 3848269355,
+       "hash_b": 311891669,
+       "name": "OPTION_MSG_BUTTON_APPLY",
+       "link": 0
+      },
+      {
+       "index": 180,
+       "same_hash_different_name": false,
+       "hash_a": 3156601666,
+       "hash_b": 47765443,
+       "name": "OPTION_MSG_BUTTON_INIT",
+       "link": 343
+      },
+      {
+       "index": 181,
+       "same_hash_different_name": false,
+       "hash_a": 916183131,
+       "hash_b": 2302734947,
+       "name": "OPTION_MSG_GAMMA_TIPS",
+       "link": 288
+      },
+      {
+       "index": 182,
+       "same_hash_different_name": false,
+       "hash_a": 3850232456,
+       "hash_b": 2742950978,
+       "name": "OPTION_MSG_CHATFILTER_COL",
+       "link": 0
+      },
+      {
+       "index": 183,
+       "same_hash_different_name": false,
+       "hash_a": 3949982857,
+       "hash_b": 2743815917,
+       "name": "OPTION_MSG_COLOR_CF",
+       "link": 0
+      },
+      {
+       "index": 184,
+       "same_hash_different_name": false,
+       "hash_a": 1872666588,
+       "hash_b": 45122832,
+       "name": "OPTION_MSG_CHATFILTER_SE",
+       "link": 148
+      },
+      {
+       "index": 185,
+       "same_hash_different_name": false,
+       "hash_a": 3846860251,
+       "hash_b": 2355189810,
+       "name": "OPTION_MSG_SE_CF",
+       "link": 49
+      },
+      {
+       "index": 186,
+       "same_hash_different_name": false,
+       "hash_a": 3787792348,
+       "hash_b": 1906025282,
+       "name": "OPTION_MSG_IDLEEMOT",
+       "link": 0
+      },
+      {
+       "index": 187,
+       "same_hash_different_name": false,
+       "hash_a": 3861332997,
+       "hash_b": 2170647010,
+       "name": "OPTION_MSG_IDLEEMOT_TIME04",
+       "link": 0
+      },
+      {
+       "index": 188,
+       "same_hash_different_name": false,
+       "hash_a": 2861995808,
+       "hash_b": 1856681281,
+       "name": "OPTION_MSG_IDLEEMOT_TIME03",
+       "link": 0
+      },
+      {
+       "index": 189,
+       "same_hash_different_name": false,
+       "hash_a": 3005070583,
+       "hash_b": 167325399,
+       "name": "OPTION_MSG_IDLEEMOT_TIME02",
+       "link": 162
+      },
+      {
+       "index": 190,
+       "same_hash_different_name": false,
+       "hash_a": 2575351950,
+       "hash_b": 2685239917,
+       "name": "OPTION_MSG_IDLEEMOT_TIME01",
+       "link": 146
+      },
+      {
+       "index": 191,
+       "same_hash_different_name": false,
+       "hash_a": 2148264793,
+       "hash_b": 3344833019,
+       "name": "OPTION_MSG_IDLEEMOT_TIME00",
+       "link": 311
+      },
+      {
+       "index": 192,
+       "same_hash_different_name": false,
+       "hash_a": 3047733113,
+       "hash_b": 1928862933,
+       "name": "OPTION_MSG_PC_DISCLOSETYPE",
+       "link": 0
+      },
+      {
+       "index": 193,
+       "same_hash_different_name": false,
+       "hash_a": 3273975312,
+       "hash_b": 2258223627,
+       "name": "OPTION_MSG_CAPTION_PAWNCARD",
+       "link": 44
+      },
+      {
+       "index": 194,
+       "same_hash_different_name": false,
+       "hash_a": 703531211,
+       "hash_b": 1794025146,
+       "name": "OPTION_MSG_WHINDOW_SIZE_60",
+       "link": 0
+      },
+      {
+       "index": 195,
+       "same_hash_different_name": false,
+       "hash_a": 3212821475,
+       "hash_b": 4103001494,
+       "name": "OPTION_MSG_WHINDOW_SIZE_80",
+       "link": 0
+      },
+      {
+       "index": 196,
+       "same_hash_different_name": false,
+       "hash_a": 2971285762,
+       "hash_b": 446580242,
+       "name": "OPTION_MSG_WHINDOW_SIZE_100",
+       "link": 153
+      },
+      {
+       "index": 197,
+       "same_hash_different_name": false,
+       "hash_a": 1159981512,
+       "hash_b": 3582833014,
+       "name": "OPTION_MSG_WHINDOW_SIZE_120",
+       "link": 0
+      },
+      {
+       "index": 198,
+       "same_hash_different_name": false,
+       "hash_a": 2182651607,
+       "hash_b": 1606987419,
+       "name": "OPTION_MSG_WHINDOW_SIZE_140",
+       "link": 0
+      },
+      {
+       "index": 199,
+       "same_hash_different_name": false,
+       "hash_a": 3297087360,
+       "hash_b": 680231943,
+       "name": "OPTION_MSG_CHOICE_CHATSENONE",
+       "link": 0
+      },
+      {
+       "index": 200,
+       "same_hash_different_name": false,
+       "hash_a": 1035388338,
+       "hash_b": 2229575569,
+       "name": "OPTION_MSG_CTGR",
+       "link": 82
+      },
+      {
+       "index": 201,
+       "same_hash_different_name": false,
+       "hash_a": 3416302124,
+       "hash_b": 1976066278,
+       "name": "OPTION_MSG_CAPTION_ACTPLTTYPE",
+       "link": 0
+      },
+      {
+       "index": 202,
+       "same_hash_different_name": false,
+       "hash_a": 2276214577,
+       "hash_b": 1702691872,
+       "name": "OPTION_MSG_ACTPLTTYPE_PAD",
+       "link": 0
+      },
+      {
+       "index": 203,
+       "same_hash_different_name": false,
+       "hash_a": 2426877101,
+       "hash_b": 2797330855,
+       "name": "OPTION_MSG_ACTPLTTYPE_KB",
+       "link": -1
+      },
+      {
+       "index": 204,
+       "same_hash_different_name": false,
+       "hash_a": 868917701,
+       "hash_b": 1444235006,
+       "name": "OPTION_MSG_COURSE_DISP",
+       "link": 115
+      },
+      {
+       "index": 205,
+       "same_hash_different_name": false,
+       "hash_a": 1202568537,
+       "hash_b": 3672851095,
+       "name": "OPTION_MSG_VIDEOQUARITY",
+       "link": 0
+      },
+      {
+       "index": 206,
+       "same_hash_different_name": false,
+       "hash_a": 2433992189,
+       "hash_b": 886612498,
+       "name": "OPTION_MSG_CATEGORY_INPUT",
+       "link": 0
+      },
+      {
+       "index": 207,
+       "same_hash_different_name": false,
+       "hash_a": 1496852567,
+       "hash_b": 3076981927,
+       "name": "OPTION_MSG_SCREEN_MODE",
+       "link": 176
+      },
+      {
+       "index": 208,
+       "same_hash_different_name": false,
+       "hash_a": 1037350474,
+       "hash_b": 2725613899,
+       "name": "OPTION_MSG_RESOLUTION",
+       "link": 0
+      },
+      {
+       "index": 209,
+       "same_hash_different_name": false,
+       "hash_a": 2128723677,
+       "hash_b": 2728306758,
+       "name": "OPTION_MSG_FPS",
+       "link": 86
+      },
+      {
+       "index": 210,
+       "same_hash_different_name": false,
+       "hash_a": 3881465320,
+       "hash_b": 1276579745,
+       "name": "OPTION_MSG_CAPTION_MOUSE",
+       "link": 95
+      },
+      {
+       "index": 211,
+       "same_hash_different_name": false,
+       "hash_a": 3574349380,
+       "hash_b": 3602684256,
+       "name": "OPTION_MSG_CAPTION_PAD",
+       "link": 0
+      },
+      {
+       "index": 212,
+       "same_hash_different_name": false,
+       "hash_a": 638791714,
+       "hash_b": 444868590,
+       "name": "OPTION_MSG_CAMERA_SPEED",
+       "link": 342
+      },
+      {
+       "index": 213,
+       "same_hash_different_name": false,
+       "hash_a": 2459470971,
+       "hash_b": 1999407082,
+       "name": "OPTION_MSG_POINTER_SPEED",
+       "link": 107
+      },
+      {
+       "index": 214,
+       "same_hash_different_name": false,
+       "hash_a": 2026744525,
+       "hash_b": 2522096596,
+       "name": "OPTION_MSG_BUTTONCALIBRATION",
+       "link": 0
+      },
+      {
+       "index": 215,
+       "same_hash_different_name": false,
+       "hash_a": 2678098812,
+       "hash_b": 4150596653,
+       "name": "OPTION_MSG_CAPTION_CHARGE",
+       "link": 0
+      },
+      {
+       "index": 216,
+       "same_hash_different_name": false,
+       "hash_a": 3672715663,
+       "hash_b": 3537153587,
+       "name": "OPTION_MSG_CAPTION_DISPLAY",
+       "link": 0
+      },
+      {
+       "index": 217,
+       "same_hash_different_name": false,
+       "hash_a": 3958280570,
+       "hash_b": 43292794,
+       "name": "OPTION_MSG_RESOLUTION2",
+       "link": 296
+      },
+      {
+       "index": 218,
+       "same_hash_different_name": false,
+       "hash_a": 3214489506,
+       "hash_b": 3840385765,
+       "name": "OPTION_MSG_RESOLUTION_1280_720",
+       "link": 0
+      },
+      {
+       "index": 219,
+       "same_hash_different_name": false,
+       "hash_a": 2436866815,
+       "hash_b": 1577787357,
+       "name": "OPTION_MSG_RESOLUTION_1280_1024",
+       "link": 0
+      },
+      {
+       "index": 220,
+       "same_hash_different_name": false,
+       "hash_a": 2367616244,
+       "hash_b": 4137354988,
+       "name": "OPTION_MSG_RESOLUTION_1440_900",
+       "link": 0
+      },
+      {
+       "index": 221,
+       "same_hash_different_name": false,
+       "hash_a": 3386214972,
+       "hash_b": 608390414,
+       "name": "OPTION_MSG_RESOLUTION_1600_1050",
+       "link": 133
+      },
+      {
+       "index": 222,
+       "same_hash_different_name": false,
+       "hash_a": 1483488002,
+       "hash_b": 1268616302,
+       "name": "OPTION_MSG_RESOLUTION_1920_1080",
+       "link": 11
+      },
+      {
+       "index": 223,
+       "same_hash_different_name": false,
+       "hash_a": 3067102929,
+       "hash_b": 3708496670,
+       "name": "OPTION_MSG_RESOLUTION_1920_1200",
+       "link": 0
+      },
+      {
+       "index": 224,
+       "same_hash_different_name": false,
+       "hash_a": 1636819367,
+       "hash_b": 3985547684,
+       "name": "OPTION_MSG_FRAMERATE",
+       "link": 0
+      },
+      {
+       "index": 225,
+       "same_hash_different_name": false,
+       "hash_a": 2186865810,
+       "hash_b": 3007333249,
+       "name": "OPTION_MSG_FRAMERATE_30",
+       "link": 0
+      },
+      {
+       "index": 226,
+       "same_hash_different_name": false,
+       "hash_a": 2702819874,
+       "hash_b": 1534538397,
+       "name": "OPTION_MSG_FRAMERATE_60",
+       "link": 0
+      },
+      {
+       "index": 227,
+       "same_hash_different_name": false,
+       "hash_a": 3725302799,
+       "hash_b": 352453283,
+       "name": "OPTION_MSG_CATEGORY_IMAGEQUARITY",
+       "link": 345
+      },
+      {
+       "index": 228,
+       "same_hash_different_name": false,
+       "hash_a": 1629992619,
+       "hash_b": 2850789804,
+       "name": "OPTION_MSG_TAB_TEXTURE",
+       "link": 0
+      },
+      {
+       "index": 229,
+       "same_hash_different_name": false,
+       "hash_a": 632996263,
+       "hash_b": 46258619,
+       "name": "OPTION_MSG_CAPTION_TEXTURE",
+       "link": 57
+      },
+      {
+       "index": 230,
+       "same_hash_different_name": false,
+       "hash_a": 2613268635,
+       "hash_b": 1053749896,
+       "name": "OPTION_MSG_TEXTURE_RESOLUTION",
+       "link": 92
+      },
+      {
+       "index": 231,
+       "same_hash_different_name": false,
+       "hash_a": 1064976895,
+       "hash_b": 2639739234,
+       "name": "OPTION_MSG_TEXTURE_HIGH",
+       "link": 309
+      },
+      {
+       "index": 232,
+       "same_hash_different_name": false,
+       "hash_a": 2231484890,
+       "hash_b": 473036091,
+       "name": "OPTION_MSG_TEXTURE_HIGHEST",
+       "link": 83
+      },
+      {
+       "index": 233,
+       "same_hash_different_name": false,
+       "hash_a": 4203462628,
+       "hash_b": 1671290667,
+       "name": "OPTION_MSG_ANTI_ALIASE",
+       "link": 0
+      },
+      {
+       "index": 234,
+       "same_hash_different_name": false,
+       "hash_a": 1090534710,
+       "hash_b": 3501153923,
+       "name": "OPTION_MSG_AA_DISABLE",
+       "link": 58
+      },
+      {
+       "index": 235,
+       "same_hash_different_name": false,
+       "hash_a": 4025525087,
+       "hash_b": 2525652983,
+       "name": "OPTION_MSG_AA_REGULAR",
+       "link": 205
+      },
+      {
+       "index": 236,
+       "same_hash_different_name": false,
+       "hash_a": 3357043298,
+       "hash_b": 3328170465,
+       "name": "OPTION_MSG_AA_HIGH",
+       "link": 0
+      },
+      {
+       "index": 237,
+       "same_hash_different_name": false,
+       "hash_a": 1261002923,
+       "hash_b": 3020811492,
+       "name": "OPTION_MSG_CAPTION_SHADE",
+       "link": 118
+      },
+      {
+       "index": 238,
+       "same_hash_different_name": false,
+       "hash_a": 2161969881,
+       "hash_b": 2730070296,
+       "name": "OPTION_MSG_SHADE_PRESET",
+       "link": 270
+      },
+      {
+       "index": 239,
+       "same_hash_different_name": false,
+       "hash_a": 4077694311,
+       "hash_b": 2592004464,
+       "name": "OPTION_MSG_S_P_LOWEST",
+       "link": 0
+      },
+      {
+       "index": 240,
+       "same_hash_different_name": false,
+       "hash_a": 572553909,
+       "hash_b": 650232078,
+       "name": "OPTION_MSG_S_P_LOW",
+       "link": 19
+      },
+      {
+       "index": 241,
+       "same_hash_different_name": false,
+       "hash_a": 1178743996,
+       "hash_b": 2180738215,
+       "name": "OPTION_MSG_S_P_REGULAR",
+       "link": 187
+      },
+      {
+       "index": 242,
+       "same_hash_different_name": false,
+       "hash_a": 2022945944,
+       "hash_b": 2933847856,
+       "name": "OPTION_MSG_S_P_HIGH",
+       "link": 91
+      },
+      {
+       "index": 243,
+       "same_hash_different_name": false,
+       "hash_a": 2974604500,
+       "hash_b": 331581080,
+       "name": "OPTION_MSG_S_P_HIGEST",
+       "link": 0
+      },
+      {
+       "index": 244,
+       "same_hash_different_name": false,
+       "hash_a": 3238963746,
+       "hash_b": 3420563990,
+       "name": "OPTION_MSG_S_P_CUSTOM",
+       "link": 0
+      },
+      {
+       "index": 245,
+       "same_hash_different_name": false,
+       "hash_a": 3964727235,
+       "hash_b": 1546164432,
+       "name": "OPTION_MSG_SHADE_RESOLUTION",
+       "link": 0
+      },
+      {
+       "index": 246,
+       "same_hash_different_name": false,
+       "hash_a": 1998985298,
+       "hash_b": 3444005350,
+       "name": "OPTION_MSG_S_R_LOWEST",
+       "link": 0
+      },
+      {
+       "index": 247,
+       "same_hash_different_name": false,
+       "hash_a": 3044473404,
+       "hash_b": 3133761156,
+       "name": "OPTION_MSG_S_R_LOW",
+       "link": 0
+      },
+      {
+       "index": 248,
+       "same_hash_different_name": false,
+       "hash_a": 1971047832,
+       "hash_b": 1332999425,
+       "name": "OPTION_MSG_S_R_REGULAR",
+       "link": 0
+      },
+      {
+       "index": 249,
+       "same_hash_different_name": false,
+       "hash_a": 2772251598,
+       "hash_b": 656408738,
+       "name": "OPTION_MSG_S_R_HIGH",
+       "link": 0
+      },
+      {
+       "index": 250,
+       "same_hash_different_name": false,
+       "hash_a": 3903442247,
+       "hash_b": 4254984494,
+       "name": "OPTION_MSG_S_R_HIGHEST",
+       "link": 0
+      },
+      {
+       "index": 251,
+       "same_hash_different_name": false,
+       "hash_a": 4002532251,
+       "hash_b": 969758948,
+       "name": "OPTION_MSG_SHADE_EFFECTIVERENGTH",
+       "link": 0
+      },
+      {
+       "index": 252,
+       "same_hash_different_name": false,
+       "hash_a": 1154139200,
+       "hash_b": 1762752756,
+       "name": "OPTION_MSG_S_E_CLOSE",
+       "link": 171
+      },
+      {
+       "index": 253,
+       "same_hash_different_name": false,
+       "hash_a": 2064905479,
+       "hash_b": 1647232780,
+       "name": "OPTION_MSG_S_E_REGULAR",
+       "link": 101
+      },
+      {
+       "index": 254,
+       "same_hash_different_name": false,
+       "hash_a": 356990285,
+       "hash_b": 4079459176,
+       "name": "OPTION_MSG_S_E_FAR",
+       "link": 0
+      },
+      {
+       "index": 255,
+       "same_hash_different_name": false,
+       "hash_a": 3797865589,
+       "hash_b": 1314046771,
+       "name": "OPTION_MSG_SHADE_SET1",
+       "link": 234
+      },
+      {
+       "index": 256,
+       "same_hash_different_name": false,
+       "hash_a": 2518285782,
+       "hash_b": 3849796760,
+       "name": "OPTION_MSG_S_S1_CLOSE",
+       "link": 193
+      },
+      {
+       "index": 257,
+       "same_hash_different_name": false,
+       "hash_a": 3502747120,
+       "hash_b": 3600886681,
+       "name": "OPTION_MSG_S_S1_FAR",
+       "link": 224
+      },
+      {
+       "index": 258,
+       "same_hash_different_name": false,
+       "hash_a": 3376083941,
+       "hash_b": 797351622,
+       "name": "OPTION_MSG_SHDE_EDGEPOLISH",
+       "link": 36
+      },
+      {
+       "index": 259,
+       "same_hash_different_name": false,
+       "hash_a": 1748541387,
+       "hash_b": 1872969603,
+       "name": "OPTION_MSG_S_EDGE_2W",
+       "link": 0
+      },
+      {
+       "index": 260,
+       "same_hash_different_name": false,
+       "hash_a": 1712048714,
+       "hash_b": 3232362220,
+       "name": "OPTION_MSG_S_EDGE_3W",
+       "link": 174
+      },
+      {
+       "index": 261,
+       "same_hash_different_name": false,
+       "hash_a": 1705827593,
+       "hash_b": 1437416846,
+       "name": "OPTION_MSG_SHADE_ATLOBBY",
+       "link": 0
+      },
+      {
+       "index": 262,
+       "same_hash_different_name": false,
+       "hash_a": 643681201,
+       "hash_b": 1057343546,
+       "name": "OPTION_MSG_S_A_ON",
+       "link": 0
+      },
+      {
+       "index": 263,
+       "same_hash_different_name": false,
+       "hash_a": 462903736,
+       "hash_b": 2788039319,
+       "name": "OPTION_MSG_S_A_OFF",
+       "link": 0
+      },
+      {
+       "index": 264,
+       "same_hash_different_name": false,
+       "hash_a": 1110386831,
+       "hash_b": 655828164,
+       "name": "OPTION_MSG_SHADE_SET2",
+       "link": 310
+      },
+      {
+       "index": 265,
+       "same_hash_different_name": false,
+       "hash_a": 3988977011,
+       "hash_b": 2254110459,
+       "name": "OPTION_MSG_S_S2_ON",
+       "link": 0
+      },
+      {
+       "index": 266,
+       "same_hash_different_name": false,
+       "hash_a": 4237591513,
+       "hash_b": 3732367028,
+       "name": "OPTION_MSG_S_S2_OFF",
+       "link": 0
+      },
+      {
+       "index": 267,
+       "same_hash_different_name": false,
+       "hash_a": 570457305,
+       "hash_b": 2852457,
+       "name": "OPTION_MSG_SHADE_SET3",
+       "link": 30
+      },
+      {
+       "index": 268,
+       "same_hash_different_name": false,
+       "hash_a": 1112995542,
+       "hash_b": 2257219353,
+       "name": "OPTION_MSG_S_S3_ON",
+       "link": 295
+      },
+      {
+       "index": 269,
+       "same_hash_different_name": false,
+       "hash_a": 1087491918,
+       "hash_b": 622976216,
+       "name": "OPTION_MSG_S_S3_OFF",
+       "link": 0
+      },
+      {
+       "index": 270,
+       "same_hash_different_name": false,
+       "hash_a": 2514129045,
+       "hash_b": 3255880819,
+       "name": "OPTION_MSG_CAPTION_GRASS",
+       "link": 0
+      },
+      {
+       "index": 271,
+       "same_hash_different_name": false,
+       "hash_a": 3839288635,
+       "hash_b": 1056691403,
+       "name": "OPTION_MSG_GRASS_AMOUNT",
+       "link": 0
+      },
+      {
+       "index": 272,
+       "same_hash_different_name": false,
+       "hash_a": 1868107552,
+       "hash_b": 1510512588,
+       "name": "OPTION_MSG_GRASS_QUARITY",
+       "link": 348
+      },
+      {
+       "index": 273,
+       "same_hash_different_name": false,
+       "hash_a": 1139818265,
+       "hash_b": 1060577472,
+       "name": "OPTION_MSG_G_Q_REGULAR",
+       "link": 0
+      },
+      {
+       "index": 274,
+       "same_hash_different_name": false,
+       "hash_a": 3514829042,
+       "hash_b": 2565847809,
+       "name": "OPTION_MSG_G_Q_HIGH",
+       "link": 0
+      },
+      {
+       "index": 275,
+       "same_hash_different_name": false,
+       "hash_a": 3612966519,
+       "hash_b": 3507757203,
+       "name": "OPTION_MSG_GRASS_EFFECTIVERENGTH",
+       "link": 0
+      },
+      {
+       "index": 276,
+       "same_hash_different_name": false,
+       "hash_a": 1732051504,
+       "hash_b": 3148269496,
+       "name": "OPTION_MSG_G_E_REGULAR",
+       "link": 0
+      },
+      {
+       "index": 277,
+       "same_hash_different_name": false,
+       "hash_a": 4067613581,
+       "hash_b": 1598295374,
+       "name": "OPTION_MSG_G_E_X2",
+       "link": 202
+      },
+      {
+       "index": 278,
+       "same_hash_different_name": false,
+       "hash_a": 2369274954,
+       "hash_b": 591920946,
+       "name": "OPTION_MSG_G_E_X5",
+       "link": 100
+      },
+      {
+       "index": 279,
+       "same_hash_different_name": false,
+       "hash_a": 1950164920,
+       "hash_b": 3836594833,
+       "name": "OPTION_MSG_TAB_OBJECT",
+       "link": 0
+      },
+      {
+       "index": 280,
+       "same_hash_different_name": false,
+       "hash_a": 1459463070,
+       "hash_b": 2765204527,
+       "name": "OPTION_MSG_CAPTION_OBJECT",
+       "link": 244
+      },
+      {
+       "index": 281,
+       "same_hash_different_name": false,
+       "hash_a": 3092314304,
+       "hash_b": 2255773353,
+       "name": "OPTION_MSG_OBJECT_PRESET",
+       "link": 28
+      },
+      {
+       "index": 282,
+       "same_hash_different_name": false,
+       "hash_a": 4215006058,
+       "hash_b": 2522766666,
+       "name": "OPTION_MSG_O_B_LOW",
+       "link": 257
+      },
+      {
+       "index": 283,
+       "same_hash_different_name": false,
+       "hash_a": 4258108754,
+       "hash_b": 1228986781,
+       "name": "OPTION_MSG_O_B_REGULAR",
+       "link": 0
+      },
+      {
+       "index": 284,
+       "same_hash_different_name": false,
+       "hash_a": 677323973,
+       "hash_b": 2566292329,
+       "name": "OPTION_MSG_O_B_HIGH",
+       "link": 0
+      },
+      {
+       "index": 285,
+       "same_hash_different_name": false,
+       "hash_a": 1612682637,
+       "hash_b": 4222535090,
+       "name": "OPTION_MSG_O_B_HIGHEST",
+       "link": 0
+      },
+      {
+       "index": 286,
+       "same_hash_different_name": false,
+       "hash_a": 538684035,
+       "hash_b": 2037835843,
+       "name": "OPTION_MSG_O_B_CUSTOM",
+       "link": 188
+      },
+      {
+       "index": 287,
+       "same_hash_different_name": false,
+       "hash_a": 4084831916,
+       "hash_b": 433905452,
+       "name": "OPTION_MSG_OBJECT_EFFECTIVERENGTH",
+       "link": 0
+      },
+      {
+       "index": 288,
+       "same_hash_different_name": false,
+       "hash_a": 2971361964,
+       "hash_b": 2800499173,
+       "name": "OPTION_MSG_O_E_REGULAR",
+       "link": 0
+      },
+      {
+       "index": 289,
+       "same_hash_different_name": false,
+       "hash_a": 513284806,
+       "hash_b": 3386723834,
+       "name": "OPTION_MSG_O_E_X2",
+       "link": 0
+      },
+      {
+       "index": 290,
+       "same_hash_different_name": false,
+       "hash_a": 1641186561,
+       "hash_b": 3051274118,
+       "name": "OPTION_MSG_O_E_X5",
+       "link": 96
+      },
+      {
+       "index": 291,
+       "same_hash_different_name": false,
+       "hash_a": 3095242490,
+       "hash_b": 2279876808,
+       "name": "OPTION_MSG_LOD",
+       "link": 0
+      },
+      {
+       "index": 292,
+       "same_hash_different_name": false,
+       "hash_a": 1350936107,
+       "hash_b": 1173619571,
+       "name": "OPTION_MSG_LOD_REGULAR",
+       "link": 127
+      },
+      {
+       "index": 293,
+       "same_hash_different_name": false,
+       "hash_a": 9988205,
+       "hash_b": 1130356013,
+       "name": "OPTION_MSG_LOD_X2",
+       "link": 0
+      },
+      {
+       "index": 294,
+       "same_hash_different_name": false,
+       "hash_a": 2144532394,
+       "hash_b": 1063006033,
+       "name": "OPTION_MSG_LOD_X5",
+       "link": 0
+      },
+      {
+       "index": 295,
+       "same_hash_different_name": false,
+       "hash_a": 2138712466,
+       "hash_b": 3155432024,
+       "name": "OPTION_MSG_CAPTION_CHARACTOR",
+       "link": 258
+      },
+      {
+       "index": 296,
+       "same_hash_different_name": false,
+       "hash_a": 4197290554,
+       "hash_b": 1422925511,
+       "name": "OPTION_MSG_HEADCOUNT_LIMIT",
+       "link": 140
+      },
+      {
+       "index": 297,
+       "same_hash_different_name": false,
+       "hash_a": 1479453202,
+       "hash_b": 3291873900,
+       "name": "OPTION_MSG_H_L_10",
+       "link": 14
+      },
+      {
+       "index": 298,
+       "same_hash_different_name": false,
+       "hash_a": 3495264120,
+       "hash_b": 682470648,
+       "name": "OPTION_MSG_H_L_20",
+       "link": 0
+      },
+      {
+       "index": 299,
+       "same_hash_different_name": false,
+       "hash_a": 466867181,
+       "hash_b": 720107409,
+       "name": "OPTION_MSG_H_L_40",
+       "link": 119
+      },
+      {
+       "index": 300,
+       "same_hash_different_name": false,
+       "hash_a": 1471122566,
+       "hash_b": 778518851,
+       "name": "OPTION_MSG_H_L_80",
+       "link": 213
+      },
+      {
+       "index": 301,
+       "same_hash_different_name": false,
+       "hash_a": 2686055723,
+       "hash_b": 2917373070,
+       "name": "OPTION_MSG_HEADCOUNT_EFFECTIVERENGTH",
+       "link": 0
+      },
+      {
+       "index": 302,
+       "same_hash_different_name": false,
+       "hash_a": 2280597584,
+       "hash_b": 3685584132,
+       "name": "OPTION_MSG_H_E_30M",
+       "link": 0
+      },
+      {
+       "index": 303,
+       "same_hash_different_name": false,
+       "hash_a": 201813406,
+       "hash_b": 4288277382,
+       "name": "OPTION_MSG_H_E_60M",
+       "link": 0
+      },
+      {
+       "index": 304,
+       "same_hash_different_name": false,
+       "hash_a": 33472971,
+       "hash_b": 124718689,
+       "name": "OPTION_MSG_H_E_100",
+       "link": 0
+      },
+      {
+       "index": 305,
+       "same_hash_different_name": false,
+       "hash_a": 2286465596,
+       "hash_b": 1193899470,
+       "name": "OPTION_MSG_TAB_EFFECT",
+       "link": 94
+      },
+      {
+       "index": 306,
+       "same_hash_different_name": false,
+       "hash_a": 720446969,
+       "hash_b": 2364191862,
+       "name": "OPTION_MSG_CAPTION_EFFECT",
+       "link": 98
+      },
+      {
+       "index": 307,
+       "same_hash_different_name": false,
+       "hash_a": 3538679443,
+       "hash_b": 828084182,
+       "name": "OPTION_MSG_ENVIRONMENT_EFFECTQUARITY",
+       "link": 0
+      },
+      {
+       "index": 308,
+       "same_hash_different_name": false,
+       "hash_a": 1387567639,
+       "hash_b": 3391633855,
+       "name": "OPTION_MSG_E_E_REGULAR",
+       "link": 223
+      },
+      {
+       "index": 309,
+       "same_hash_different_name": false,
+       "hash_a": 1968182293,
+       "hash_b": 2753363371,
+       "name": "OPTION_MSG_E_E_HIGH",
+       "link": 68
+      },
+      {
+       "index": 310,
+       "same_hash_different_name": false,
+       "hash_a": 3479608008,
+       "hash_b": 2026251664,
+       "name": "OPTION_MSG_E_E_HIGHEST",
+       "link": 0
+      },
+      {
+       "index": 311,
+       "same_hash_different_name": false,
+       "hash_a": 2727200289,
+       "hash_b": 3618022950,
+       "name": "OPTION_MSG_BATTLE_EFFECTTARGET",
+       "link": 0
+      },
+      {
+       "index": 312,
+       "same_hash_different_name": false,
+       "hash_a": 940997567,
+       "hash_b": 3875179804,
+       "name": "OPTION_MSG_B_E_MYSELF",
+       "link": 276
+      },
+      {
+       "index": 313,
+       "same_hash_different_name": false,
+       "hash_a": 991290773,
+       "hash_b": 1773178463,
+       "name": "OPTION_MSG_B_E_ALL",
+       "link": 0
+      },
+      {
+       "index": 314,
+       "same_hash_different_name": false,
+       "hash_a": 1372437883,
+       "hash_b": 2321652800,
+       "name": "OPTION_MSG_EFFECT_LOAD",
+       "link": 0
+      },
+      {
+       "index": 315,
+       "same_hash_different_name": false,
+       "hash_a": 1776030226,
+       "hash_b": 1971681865,
+       "name": "OPTION_MSG_LOW",
+       "link": 141
+      },
+      {
+       "index": 316,
+       "same_hash_different_name": false,
+       "hash_a": 1566710270,
+       "hash_b": 3348316973,
+       "name": "OPTION_MSG_MIDDLE",
+       "link": 0
+      },
+      {
+       "index": 317,
+       "same_hash_different_name": false,
+       "hash_a": 1715472263,
+       "hash_b": 2439998049,
+       "name": "OPTION_MSG_HIGH",
+       "link": 166
+      },
+      {
+       "index": 318,
+       "same_hash_different_name": false,
+       "hash_a": 2517569307,
+       "hash_b": 3150524544,
+       "name": "OPTION_MSG_MAILNOTION",
+       "link": 29
+      },
+      {
+       "index": 319,
+       "same_hash_different_name": false,
+       "hash_a": 3195640074,
+       "hash_b": 1782235157,
+       "name": "OPTION_MSG_VERYICALSYNC",
+       "link": 217
+      },
+      {
+       "index": 320,
+       "same_hash_different_name": false,
+       "hash_a": 1068818657,
+       "hash_b": 871499603,
+       "name": "OPTION_MSG_VERYICALSYNC_ON",
+       "link": 173
+      },
+      {
+       "index": 321,
+       "same_hash_different_name": false,
+       "hash_a": 4157218703,
+       "hash_b": 1450755674,
+       "name": "OPTION_MSG_VERYICALSYNC_OFF",
+       "link": 77
+      },
+      {
+       "index": 322,
+       "same_hash_different_name": false,
+       "hash_a": 21984159,
+       "hash_b": 1867107056,
+       "name": "OPTION_MSG_WINDOW_WINDOW",
+       "link": 297
+      },
+      {
+       "index": 323,
+       "same_hash_different_name": false,
+       "hash_a": 3880508681,
+       "hash_b": 510391045,
+       "name": "OPTION_MSG_WINDOW_VIRTUALFULL",
+       "link": 320
+      },
+      {
+       "index": 324,
+       "same_hash_different_name": false,
+       "hash_a": 1685151979,
+       "hash_b": 4093849864,
+       "name": "OPTION_MSG_WINDOW_FULL",
+       "link": 0
+      },
+      {
+       "index": 325,
+       "same_hash_different_name": false,
+       "hash_a": 951377828,
+       "hash_b": 1772646804,
+       "name": "OPTION_MSG_BUTTON_EDIT",
+       "link": 8
+      },
+      {
+       "index": 326,
+       "same_hash_different_name": false,
+       "hash_a": 247983304,
+       "hash_b": 2593385703,
+       "name": "OPTION_MSG_UI_BIGSIZE",
+       "link": 325
+      },
+      {
+       "index": 327,
+       "same_hash_different_name": false,
+       "hash_a": 881363508,
+       "hash_b": 3735201271,
+       "name": "OPTION_MSG_CAPTION_CLAN",
+       "link": 256
+      },
+      {
+       "index": 328,
+       "same_hash_different_name": false,
+       "hash_a": 378398888,
+       "hash_b": 3902863675,
+       "name": "OPTION_MSG_CLAN_PRIVACY_NOTICE",
+       "link": 253
+      },
+      {
+       "index": 329,
+       "same_hash_different_name": false,
+       "hash_a": 233159473,
+       "hash_b": 1238333619,
+       "name": "OPTION_MSG_OTHER_PL_VFX_TRANSPARENCY",
+       "link": 0
+      },
+      {
+       "index": 330,
+       "same_hash_different_name": false,
+       "hash_a": 711553923,
+       "hash_b": 2698752693,
+       "name": "OPTION_MSG_OTHER_PL_VFX_TRANSPARENCY_NORMAL",
+       "link": 0
+      },
+      {
+       "index": 331,
+       "same_hash_different_name": false,
+       "hash_a": 70773073,
+       "hash_b": 2142999049,
+       "name": "OPTION_MSG_OTHER_PL_VFX_TRANSPARENCY_THIN",
+       "link": 283
+      },
+      {
+       "index": 332,
+       "same_hash_different_name": false,
+       "hash_a": 3058332442,
+       "hash_b": 1725384948,
+       "name": "OPTION_MSG_OTHER_PL_VFX_TRANSPARENCY_NONE",
+       "link": 307
+      },
+      {
+       "index": 333,
+       "same_hash_different_name": false,
+       "hash_a": 4012144708,
+       "hash_b": 881700085,
+       "name": "OPTION_MSG_LIGHT_SOURCE_NUM",
+       "link": 0
+      },
+      {
+       "index": 334,
+       "same_hash_different_name": false,
+       "hash_a": 3981132954,
+       "hash_b": 876267661,
+       "name": "OPTION_MSG_LIGHT_SOURCE_NUM_MANY",
+       "link": 0
+      },
+      {
+       "index": 335,
+       "same_hash_different_name": false,
+       "hash_a": 149545590,
+       "hash_b": 2659469656,
+       "name": "OPTION_MSG_LIGHT_SOURCE_NUM_NORMAL",
+       "link": 0
+      },
+      {
+       "index": 336,
+       "same_hash_different_name": false,
+       "hash_a": 3187211639,
+       "hash_b": 3328438190,
+       "name": "OPTION_MSG_LIGHT_SOURCE_NUM_FEW",
+       "link": 97
+      },
+      {
+       "index": 337,
+       "same_hash_different_name": false,
+       "hash_a": 2362617869,
+       "hash_b": 3102224247,
+       "name": "OPTION_MSG_OTHER_PL_VFX_TRANSPARENCY_MORETHIN",
+       "link": 0
+      },
+      {
+       "index": 338,
+       "same_hash_different_name": false,
+       "hash_a": 907213075,
+       "hash_b": 2195942023,
+       "name": "OPTION_MSG_CAPTION_LIGHT",
+       "link": 51
+      },
+      {
+       "index": 339,
+       "same_hash_different_name": false,
+       "hash_a": 1604817804,
+       "hash_b": 2473489735,
+       "name": "OPTION_MSG_KEY_SETTING",
+       "link": 284
+      },
+      {
+       "index": 340,
+       "same_hash_different_name": false,
+       "hash_a": 4221875289,
+       "hash_b": 95089127,
+       "name": "OPTION_MSG_KEY_SETTING_DEFAULT",
+       "link": 302
+      },
+      {
+       "index": 341,
+       "same_hash_different_name": false,
+       "hash_a": 3456572994,
+       "hash_b": 3522639348,
+       "name": "OPTION_MSG_KEY_SETTING_CUSTOMIZE",
+       "link": 0
+      },
+      {
+       "index": 342,
+       "same_hash_different_name": false,
+       "hash_a": 2324418399,
+       "hash_b": 2674131801,
+       "name": "OPTION_MSG_KEY_CONFIG",
+       "link": 62
+      },
+      {
+       "index": 343,
+       "same_hash_different_name": false,
+       "hash_a": 4104910666,
+       "hash_b": 1612002580,
+       "name": "OPTION_MSG_KEY_CONFIG_CUSTOMIZE",
+       "link": 0
+      },
+      {
+       "index": 344,
+       "same_hash_different_name": false,
+       "hash_a": 1005653393,
+       "hash_b": 2029470601,
+       "name": "OPTION_MSG_JOB_CHANGE_AUTO_KEY_CHANGE",
+       "link": 317
+      },
+      {
+       "index": 345,
+       "same_hash_different_name": false,
+       "hash_a": 3885074307,
+       "hash_b": 2383333660,
+       "name": "OPTION_MSG_JOB_CHANGE_AUTO_KEY_CHANGE_CUSTOMI",
+       "link": 0
+      },
+      {
+       "index": 346,
+       "same_hash_different_name": false,
+       "hash_a": 1634344071,
+       "hash_b": 3203608984,
+       "name": "OPTION_MSG_LINK_JOB_KEY",
+       "link": 124
+      },
+      {
+       "index": 347,
+       "same_hash_different_name": false,
+       "hash_a": 1404813110,
+       "hash_b": 1427891170,
+       "name": "OPTION_MSG_LINK_JOB_KEY_NOT_AUTO_CHANGE",
+       "link": 196
+      },
+      {
+       "index": 348,
+       "same_hash_different_name": false,
+       "hash_a": 3548557475,
+       "hash_b": 2573599802,
+       "name": "OPTION_MSG_CAMERARANGE_MAGIC",
+       "link": 209
+      },
+      {
+       "index": 349,
+       "same_hash_different_name": false,
+       "hash_a": 715514901,
+       "hash_b": 2801225631,
+       "name": "OPTION_MSG_CAMERARANGE_MAGIC_NEAR",
+       "link": 332
+      },
+      {
+       "index": 350,
+       "same_hash_different_name": false,
+       "hash_a": 2162779502,
+       "hash_b": 1341059795,
+       "name": "OPTION_MSG_CAMERARANGE_MAGIC_FAR",
+       "link": 260
+      },
+      {
+       "index": 351,
+       "same_hash_different_name": false,
+       "hash_a": 520224351,
+       "hash_b": 1180423560,
+       "name": "OPTION_MSG_CAMERARANGE_BOW",
+       "link": 103
+      },
+      {
+       "index": 352,
+       "same_hash_different_name": false,
+       "hash_a": 3224414754,
+       "hash_b": 643581069,
+       "name": "OPTION_MSG_CAMERARANGE_BOW_NEAR",
+       "link": 338
+      },
+      {
+       "index": 353,
+       "same_hash_different_name": false,
+       "hash_a": 1960988349,
+       "hash_b": 260868785,
+       "name": "OPTION_MSG_CAMERARANGE_BOW_FAR",
+       "link": 252
+      },
+      {
+       "index": 354,
+       "same_hash_different_name": false,
+       "hash_a": 1110048767,
+       "hash_b": 4020897267,
+       "name": "OPTION_MSG_MINIMAP_OPE_TYPECHANGE",
+       "link": 6
+      },
+      {
+       "index": 355,
+       "same_hash_different_name": false,
+       "hash_a": 3618810125,
+       "hash_b": 1297531611,
+       "name": "OPTION_MSG_RIM_TRANSPORT_DEFAULT_TAB",
+       "link": 15
+      },
+      {
+       "index": 356,
+       "same_hash_different_name": false,
+       "hash_a": 1588432515,
+       "hash_b": 3501531873,
+       "name": "OPTION_MSG_RIM_TRANSPORT_DEFAULT_TAB_MAIN",
+       "link": 0
+      },
+      {
+       "index": 357,
+       "same_hash_different_name": false,
+       "hash_a": 2247026610,
+       "hash_b": 197274674,
+       "name": "OPTION_MSG_RIM_TRANSPORT_DEFAULT_TAB_SUB",
+       "link": 246
+      },
+      {
+       "index": 358,
+       "same_hash_different_name": false,
+       "hash_a": 116787804,
+       "hash_b": 3606121586,
+       "name": "OPTION_MSG_RIM_TRANSPORT_DEFAULT_TAB_FAVORITE",
+       "link": 43
+      },
+      {
+       "index": 359,
+       "same_hash_different_name": false,
+       "hash_a": 1237626701,
+       "hash_b": 3610099731,
+       "name": "OPTION_MSG_RIM_TRANSPORT_DEFAULT_TAB_ALL",
+       "link": 278
+      },
+      {
+       "index": 360,
+       "same_hash_different_name": false,
+       "hash_a": 3816963971,
+       "hash_b": 331541089,
+       "name": "OPTION_MSG_RIM_TRANSPORT_DEFAULT_TAB_LOBBY",
+       "link": 0
+      },
+      {
+       "index": 361,
+       "same_hash_different_name": false,
+       "hash_a": 1552558541,
+       "hash_b": 4279867347,
+       "name": "OPTION_MSG_LINK_JOB_KEY_TEXT",
+       "link": 203
+      },
+      {
+       "index": 362,
+       "same_hash_different_name": false,
+       "hash_a": 2963715973,
+       "hash_b": 210530796,
+       "name": "OPTION_MSG_LINK_JOB_KEY_BT_BACK_SAVE_STATE",
+       "link": 37
+      },
+      {
+       "index": 363,
+       "same_hash_different_name": false,
+       "hash_a": 2395876048,
+       "hash_b": 2773442293,
+       "name": "OPTION_MSG_MINIMAP_OPE_TYPE2_L3_TYPECHANGE",
+       "link": 89
+      },
+      {
+       "index": 364,
+       "same_hash_different_name": false,
+       "hash_a": 397573784,
+       "hash_b": 3439639622,
+       "name": "OPTION_MSG_MINIMAP_OPE_TYPE2_L3_TYPE1",
+       "link": 236
+      },
+      {
+       "index": 365,
+       "same_hash_different_name": false,
+       "hash_a": 3277008709,
+       "hash_b": 3329729405,
+       "name": "OPTION_MSG_MINIMAP_OPE_TYPE2_L3_TYPE2",
+       "link": 245
+      }
+     ],
+     "messages": [
+      "Display",
+      "Gamma Correction",
+      "Sound",
+      "System",
+      "<PFWD 0> Setting",
+      "Other",
+      "Voices",
+      "BGM",
+      "Sound Effects",
+      "<PFWD 0> General Settings",
+      "Tell Sound",
+      "Other",
+      "NPC Voices",
+      "Pawn Voices",
+      "Player Action Voices",
+      "Party Action Voices",
+      "Enemy Action Voices",
+      "Communication Voices",
+      "Combat BGM",
+      "Ambient",
+      "Enemy",
+      "Player",
+      "Party",
+      "Enable Vibration",
+      "Display Tutorial Pop-ups",
+      "Automatically Set Quests as Priority",
+      "JPEG",
+      "General",
+      "HUD",
+      "Overhead",
+      "Chat",
+      "Notice & Privacy",
+      "Character",
+      "Players",
+      "NPC",
+      "Notice",
+      "Privacy",
+      "System Config",
+      "System Config",
+      "Game Config",
+      "Game Config",
+      "Online Status",
+      "Camera: <PFWD 0>",
+      "Camera: Keyboard",
+      "Camera Correction",
+      "Camera Control",
+      "Windows",
+      "Direct Chat",
+      "Demo",
+      "Extra Sounds",
+      "Character Settings",
+      "Shop Settings",
+      "Minimap Settings",
+      "Character Information",
+      "Photo",
+      "Display Settings",
+      "Party",
+      "Other",
+      "NPC",
+      "Objects",
+      "Settings",
+      "Colors",
+      "Ringtone",
+      "Notification Area",
+      "Achievement",
+      "Notice",
+      "Arisen Profile",
+      "Your Status",
+      "Invert Vertical Camera",
+      "Invert Horizontal Camera",
+      "Enable Camera Correction",
+      "Initial Camera Position",
+      "Camera Speed",
+      "Camera Speed",
+      "アクション時にウィンドウを自動透過する",
+      "Display Matchmaking Pop-ups",
+      "",
+      "Enable Chat Without Pressing Enter",
+      "Display Subtitles",
+      "Accept Others' Sound",
+      "Display Arisen Helmet",
+      "Display Pawn Helmets",
+      "Display Arisen Lantern",
+      "Display Pawn Lanterns",
+      "Idle Emote",
+      "Idle Time",
+      "",
+      "",
+      "Visibility",
+      "Enable Rotation",
+      "Opacity",
+      "Invert Vertical Map",
+      "Invert Horizontal Map",
+      "Display Text",
+      "Opacity",
+      "Display Quest Guide",
+      "Enable Automatic Quest Guide",
+      "Automatic Quest Guide Priority",
+      "Enable Dying Effect",
+      "Display HUD in screenshots",
+      "Overhead Name Display",
+      "Name Display Type",
+      "Display Clan Name",
+      "Display Name",
+      "Display Title",
+      "Display Clan Name",
+      "Display Timestamp",
+      "Inactive Opacity",
+      "Color",
+      "Ringtone",
+      "Display Ping",
+      "Display Time",
+      "Time Zone",
+      "Display World",
+      "Display Combat Warning",
+      "Display Achievement Notifications",
+      "Display Reward Overflow Warning",
+      "",
+      "Near",
+      "Far",
+      "Main Quest",
+      "World Quest",
+      "Personal Quest",
+      "Anyone",
+      "None",
+      "",
+      "",
+      "",
+      "Full",
+      "First Initial and Last Name",
+      "First Name and Last Initial",
+      "Last Name",
+      "First Name",
+      "■ Color １",
+      "■ Color ２",
+      "■ Color ３",
+      "■ Color ４",
+      "■ Color ５",
+      "■ Color ６",
+      "■ Color ７",
+      "■ Color ８",
+      "■ Color ９",
+      "■ Color １０",
+      "■ Color １１",
+      "■ Color １２",
+      "Ringtone １",
+      "Ringtone ２",
+      "Ringtone ３",
+      "Ringtone ４",
+      "Ringtone ５",
+      "Ringtone ６",
+      "Ringtone ７",
+      "Ringtone ８",
+      "Lestania (GT)",
+      "Server (ST)",
+      "Local (LT)",
+      "Anyone",
+      "Friends and Clan",
+      "Friends",
+      "Clan",
+      "Nobody",
+      "There are settings that have been changed.\r\nAre you sure you want to exit configuration?",
+      "Apply and Exit",
+      "Exit",
+      "Cancel",
+      "Other",
+      "Other",
+      "Invert Vertical Camera",
+      "Invert Horizontal Camera",
+      "You want to display the action palette",
+      "Help information",
+      "Name Display Type",
+      "Name Display Type",
+      "Display Clan Name",
+      "Display Name",
+      "Configuration applied",
+      "Are you sure you want to reset to defaults?",
+      "Yes",
+      "No",
+      "Apply",
+      "Reset",
+      "",
+      "Filter",
+      "Color",
+      "Filter",
+      "Ringtone",
+      " ",
+      "120 Seconds",
+      "60 Seconds",
+      "30 Seconds",
+      "15 Seconds",
+      "Do Not Idle",
+      "Publishing settings of pawn profile",
+      "Pawn profile",
+      "60%",
+      "80%",
+      "100%",
+      "120%",
+      "140％",
+      "None",
+      "Category",
+      "Input Device",
+      "<PFWD 0>",
+      "Mouse & Keyboard",
+      "Display Current <OPCS> Plate",
+      "Video Quality",
+      "Input",
+      "Display Mode",
+      "Resolution",
+      "Drawing set(FPS)",
+      "Mouse & Keyboard Settings",
+      "<PFWD 0> Settings",
+      "Camera Speed",
+      "Cursor Speed",
+      "Calibration",
+      "Other",
+      "Display",
+      "Resolution",
+      "1280×720",
+      "1280×1024",
+      "1440×900",
+      "1600×1050",
+      "1920×1080",
+      "1920×1200",
+      "Frame Rate",
+      "30fps",
+      "60fps",
+      "Quality Settings",
+      "Textures",
+      "General",
+      "Texture Resolution",
+      "High",
+      "Highest",
+      "Anti-Aliasing",
+      "Disabled",
+      "Normal Quality (FXAA)",
+      "High Quality (FXAA3HQ)",
+      "Shadows",
+      "Quality",
+      "Lowest",
+      "Low",
+      "Normal",
+      "High",
+      "Highest",
+      "Custom",
+      "Resolution",
+      "Lowest",
+      "Low",
+      "Normal",
+      "High",
+      "Highest",
+      "Enable Camera Effects",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "The shadow by lantern in the lobby",
+      "There",
+      "None",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "Grass",
+      "Amount",
+      "Quality",
+      "Normal",
+      "High",
+      "Distance",
+      "Normal",
+      "×2",
+      "×5",
+      "Objects",
+      "General",
+      "Preset of object quality",
+      "Low",
+      "Normal",
+      "High",
+      "Highest",
+      "Custom",
+      "Distance",
+      "Normal",
+      "×2",
+      "×5",
+      "LOD Ratio",
+      "Normal",
+      "×2",
+      "×5",
+      "Characters",
+      "Limit",
+      "10",
+      "20",
+      "40",
+      "80",
+      "Range",
+      "30m",
+      "60m",
+      "100m",
+      "Effects",
+      "General",
+      "Quality",
+      "Normal",
+      "High",
+      "Highest",
+      "Display Combat Effects",
+      "My Character",
+      "All Characters",
+      "Limit",
+      "Low",
+      "Middle",
+      "High",
+      "Display Mail Overflow Warning",
+      "Enable V-Sync",
+      "ON",
+      "OFF",
+      "Window mode",
+      "Borderless mode",
+      "Full-screen mode",
+      "Edit",
+      "Enlarge UI (Resolution 1920×1080 or higher)",
+      "Clan",
+      "Provide Status to Your Clan",
+      "Visibility of Other Player's Effects",
+      "Normal",
+      "Medium",
+      "None",
+      "Maximum Light Sources",
+      "High",
+      "Normal",
+      "Low",
+      "Low",
+      "Lighting Options",
+      "キー設定",
+      "デフォルト",
+      "カスタマイズ<VAL>",
+      "Key Config",
+      "Customize",
+      "Automatic Key Config Switch on Vocation Change",
+      "Customize",
+      "Associate Vocation with Key Config",
+      "自動変更しない",
+      "Camera Distance when Casting",
+      "Near",
+      "Far",
+      "Camera Distance when Aiming Bow",
+      "Near",
+      "Far",
+      "During Mini-map Operation, automatically enlarge the window",
+      "Rift Teleport Default Tab",
+      "Portcrystals",
+      "Sub Portcrystals",
+      "Favorites",
+      "All",
+      "Temple",
+      "Key Config used by %s",
+      "Revert",
+      "自動拡大の操作で、<KCTP DASH>の優先行動",
+      "ダッシュ",
+      "オートラン"
+     ]
+    }
+   }
+  }
+ }
+}

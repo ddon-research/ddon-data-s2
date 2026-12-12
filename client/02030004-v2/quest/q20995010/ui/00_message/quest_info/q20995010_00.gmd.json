@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "87cc81bb229151f2d4fe28de23e91ee6e3bde856690fe1e11e55374d5ecaf6b1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2641112435,
+       "hash_b": 3486940628,
+       "name": "q20995010_00_281",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2641112435,
+       "hash_b": 3486940628,
+       "name": "q20995010_00_281",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2641112435,
+       "hash_b": 3486940628,
+       "name": "q20995010_00_281",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2641112435,
+       "hash_b": 3486940628,
+       "name": "q20995010_00_281",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2358279741,
+       "hash_b": 798808934,
+       "name": "q20995010_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Misguided Soldiers",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\n夜にね、遠くにね\r\nぼんやりと灯りが見えたの\r\nあたしね、こっそりと灯りの場所を覗きにいったんだ\r\nおかしいの\r\n暗闇の中でまるでお祭りしているみたいなの",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

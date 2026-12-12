@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "少し不思議な広場よね\r\n公園でもなさそうだし、祭壇もないし――\r\n大勢人が集まっていたか、竜が座っていたか――？",
+      "たしかに、ここはちょっと\r\n魔物が集まりそうな雰囲気があるわね\r\nなんていうか、ブラッドオーブの気配と似てるの",
+      "いつの時代のものなのかしら\r\nあまり見ない作りの遺跡だわ"
+     ]
+    }
+   }
+  }
+ }
+}

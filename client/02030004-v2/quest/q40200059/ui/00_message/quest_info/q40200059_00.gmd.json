@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "08951760f03ee7331349f1e3ab320aabb7177abb5faac24b26fbb197b3bd0623"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 519720863,
+       "hash_b": 2106040858,
+       "name": "q40200059_00_397",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 519720863,
+       "hash_b": 2106040858,
+       "name": "q40200059_00_397",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "安請け合いしたみたい",
+      "ごめん、頼まれてた<LQIM><LQVA>個だけど\r\nこのままじゃ集まりそうにないよ\r\n報酬は返すから別の人に頼んでみて"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "class": "rErosionRegion",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "erosion_region": {
+    "V6": {
+     "records": [
+      {
+       "region_category": 1,
+       "joint_no": 149,
+       "break_shl_index": 0,
+       "generate_shl_index": 0,
+       "joint_no2": -1,
+       "break_shl_index2": 0,
+       "generate_shl_index2": 0,
+       "joint_no3": -1,
+       "break_shl_index3": 0,
+       "generate_shl_index3": 0,
+       "scale_joint_no": 68,
+       "scale_joint_no2": 69,
+       "scale_change_type": 1
+      },
+      {
+       "region_category": 2,
+       "joint_no": 101,
+       "break_shl_index": 0,
+       "generate_shl_index": 0,
+       "joint_no2": 106,
+       "break_shl_index2": 0,
+       "generate_shl_index2": 0,
+       "joint_no3": -1,
+       "break_shl_index3": 0,
+       "generate_shl_index3": 0,
+       "scale_joint_no": 159,
+       "scale_joint_no2": -1,
+       "scale_change_type": 2
+      },
+      {
+       "region_category": 3,
+       "joint_no": 156,
+       "break_shl_index": 0,
+       "generate_shl_index": 0,
+       "joint_no2": -1,
+       "break_shl_index2": 0,
+       "generate_shl_index2": 0,
+       "joint_no3": -1,
+       "break_shl_index3": 0,
+       "generate_shl_index3": 0,
+       "scale_joint_no": 156,
+       "scale_joint_no2": -1,
+       "scale_change_type": 2
+      },
+      {
+       "region_category": 4,
+       "joint_no": 75,
+       "break_shl_index": 0,
+       "generate_shl_index": 0,
+       "joint_no2": -1,
+       "break_shl_index2": 0,
+       "generate_shl_index2": 0,
+       "joint_no3": -1,
+       "break_shl_index3": 0,
+       "generate_shl_index3": 0,
+       "scale_joint_no": 74,
+       "scale_joint_no2": 75,
+       "scale_change_type": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

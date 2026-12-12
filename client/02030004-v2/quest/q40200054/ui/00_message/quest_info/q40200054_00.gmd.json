@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "704f787ccca737822d09556230c0eb9984997ec0eefbb09135dc8c7871bac25d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 991266187,
+       "hash_b": 2967923542,
+       "name": "q40200054_00_392",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 991266187,
+       "hash_b": 2967923542,
+       "name": "q40200054_00_392",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "庵の修理品",
+      "庵の修理に使う<LQIM>を<LQVA>個探しているの\r\n譲ってくださる方はディリスまでご連絡を"
+     ]
+    }
+   }
+  }
+ }
+}

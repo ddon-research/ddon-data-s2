@@ -1,0 +1,23 @@
+{
+ "class": "rErosionSmallInfoRes",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "erosion_small_info_res": {
+    "V4": {
+     "records": [
+      {
+       "cancel_timer": 600.0,
+       "cancel_wait_timer": 600.0,
+       "scale_active_rate": 1.2,
+       "scale_in_active_max": 0.9,
+       "scale_in_active_min": 0.8
+      }
+     ]
+    }
+   }
+  }
+ }
+}

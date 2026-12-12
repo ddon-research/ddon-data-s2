@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "424246fb45ccbf4b6b15f42ad06d6e3592699fca478ecac9ef6fb7f06ff96073"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 762914823,
+       "hash_b": 3681609137,
+       "name": "q40000046_00_46",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 762914823,
+       "hash_b": 3681609137,
+       "name": "q40000046_00_46",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Cause of Illness",
+      "疫病の原因をあれこれ考えてみたんだが、村付近にちょくちょく姿を現す<LQEM>が原因じゃないかって気がするんだ。いや、きっとそうだ！\r\n奴らを倒せば病人も減るに違いない\r\nどうか誰でもいい、<LQVA>体倒してそれを証明してくれ！"
+     ]
+    }
+   }
+  }
+ }
+}

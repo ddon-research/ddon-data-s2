@@ -1,0 +1,45 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\02_quest\\quest_paper_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\01_hud\\questlog00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\07_localize\\jpn\\word01_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\btn_emphasis",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\numpager",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_entryboard\\mission_result",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\MissionResult_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "d5b36d83108de8446ce77dc7c755ab2b17246ec9561f694d78ed1f120578df76",
+    "zlib": "eJzNlmtIFFEUx29amqllmW1F1PSAigiCIgt6odUWPbS0QijW2d2brs7ObDN3M6OwnSlXNiR6EabYmkFv3bIytQwq6YNFX3pBUdBtV5eoiAjpQ9md7c7uKlvYQ+jAn73nd+4995xz98Po1ywFUdEDQLiNpqonuIoolqyz4Q60CRoD8cXzTS2rqjdu0Parp7cUXG2fubB4UiJlUUQTX18evfv8vKyxlEUTfW5bVjHrsW31dLIeQTSQKC8uafyhtzklqXTfIKLr0ntntcuamUZZDBGjl/dMeIi7MihT63rut9XM/7phcy5lg4lu7dB1eyratomUxRGdMu0vbUdPW0soG0K0yzfb6Vx8d4mLsniiwrlbpnpyug5WU5ZAtOJ+mT2n9faCesrUHt32RyU3mwtq2ygbSlSnT+mKzm189ZSyYUTthduf5GYf3NtJWRLRA7S8OHX5nJJvlA0nalmpW3Ene9rucfQp1Nn4x6R2H6mq/zSXsmSimtIvayd9TEjKoGykOgcXqJmx8d3LPMpSiFZlel48S36gL6JsFNE63c7MKWmNt52U6Ygm39v7aq2z6cnxsL9AQmgJuoklg8g2APy9RfVxnzrfkaD/bFQEFt3Hs7H/qIbhfdgTD/4fS4nAhvxif9Jv5B4E+t8Swd9b3B+cGQz6x4bR34E/icf8hOvC1lbRYJXyDJJJEKHmIAGxnOZADlohjzR3q4W3SPmalweDAU4wGos1hxcMIixiRXMY6JUIWaxQCl5vt2pLM2RRvg3yLIeC6RA09apQAwYjlEIpWWOva1XS42A+ZM2Bq40Cb5ciU4NNKIIiNPeI/shL+hCtodmER2ysiKRIAcFmkkJNIw4aIN/TL7BpfiCJwShCtlBDIpTsHNL6ylafhskKtKQXWd7MhBO/e19HZR1IF6w2DiIIsHyoo/yyt/XYhxsOwEjQJPBmieHgVsTYeWThmGLBzogQ2UUeeN2X/PsuYEc9dshYdmFHK3ZUYvkwTRoh4K2s9h31AK/nQOeZMuC72PKmuQYrx7Hiwsp5rJRiuZZ8RpjyeYspWGEaeS6mN/xxNam2CcsNWD7Zebah44oH+Or2Y/kWlk9hxR2MgRBSqrByQ71NbgLeE82+qgs0kV858+ZmeYf7irfWRdGCjMz0rEXUWWORJIvAM+sDowVYOYEVBcuNWDmNlQasnMPytUALZT1SgfAIHVf4gL8D2I4FbwAA"
+   }
+  }
+ ]
+}

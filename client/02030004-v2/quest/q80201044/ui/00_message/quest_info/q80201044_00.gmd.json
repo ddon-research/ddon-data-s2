@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "eea7e1455d73334df1291fc099469af4182dc4fd3eab69f5d95ed6a2df8411ce"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3250258441,
+       "hash_b": 546881886,
+       "name": "q80201044_00_51",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3250258441,
+       "hash_b": 546881886,
+       "name": "q80201044_00_51",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3182087051,
+       "hash_b": 2257823527,
+       "name": "q80201044_00_2590",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 377360415,
+       "hash_b": 1188845219,
+       "name": "q80201044_00_2674",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "とある錬金実験室",
+      "",
+      "Take a picture with your pawn at the specified location using Photo Mode",
+      "Return to your room and reminiscence with your pawn"
+     ]
+    }
+   }
+  }
+ }
+}

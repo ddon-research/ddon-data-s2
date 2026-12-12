@@ -1,0 +1,28 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\skill\\normal_skill_command_02",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33688
+  },
+  {
+   "path": "ui\\00_param\\skill_ability\\normal_skill_data_02",
+   "type_id": 2013227902,
+   "quality": 2,
+   "offset": 34296
+  },
+  {
+   "path": "ui\\00_message\\skill\\normal_skill_info_02",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34416,
+   "stream": {
+    "sha256": "a839a5485b541b597b615413cb1c5ae00179cff2f902a499afe100ed387c30ca",
+    "zlib": "eJzVU0lMFFEQ/Q6gODIm3tSD6YOaGDcEF1wiMaJoHBziGhMN4jCD4wLIYjiR/t0gMIOKozODouwKCsgisgzLuFw8mHgzGg8G//QyMRFNPLgctH53o7g0esAEK6nOz+uqV6+q/k9MSkCGsClorM3UPBng6AiEpsF5jy0/d7/tiPI/oifhseEWZxyNp9ldr+zrnr5/7pmtYQbwhXNPfX49a8tItIaFgfssu03xlnlZ2zQsHHz5sHPR66VXCg5rGJREVV1NL+Nz7g/na9hU8CcHPhb0xLHryzWM6iqIelFitb9oaNKwSPAoc2CewXuo8p6GTQcfnHNNfvpoavgzDaPiHf3DifkH0zLeatgM8GdvHna0GOLfRWojiQJnPzgezM+r9TMaZgJf0bpj5dvFnxbE/Tg6JX7UjOjfWfgE80VOIBfdlQFNLvsChiaBRfxFDL2HpgmqNx39XxY25jwNTX4bff47LbuSNplTdu/YbjanbN+51ZISHZMSs1IHX6WDr9bB1/wej43RwWN1eOJ08LU6PNE6+AodXEd/rJ5+HT2xa1GyLduemX2SsWZm5NisebmO0zYmITU93ZbNpObmplqP5yxD4qV+0c1LbYVCZSfBtwU/TzCcqwj2yX1dhHMSzh1i66XuK4AQfEPqawdQKPYTfBkRniVcC+EHCG4mXAnhXFJXjei7CRRqjuhtUSnGppmMhL9KuADh70BFCBRLLxLcqCqB0qKnneAyoc4nOGsgHFhNxg2bLWbGbk+zronbaN7H7E2GBKWic9y0kYGroYpAMHBbGipStYwMQGvNIbZTKPNuWA6sG3/TBcEewpXSuOaKEFutqpy4dpB00x/sbaUt/FKa5rv5n0qMlwAV5P46tdovykC/WMoS7IJ25Noygs8QDOKagElowoKzEpQFe51iRTFsV2z3SXe7ae+4knCFVCs+T/AtqphwPbQo10y/fKvy9UE5sRGGVULvhQuiCwEhuIHgC8r0v6vmOOmyX3B5hPNtMj+IRrOq9WgVtnoIENqG5I5aaFa8NATM43DKfhiIW+6BJdwJsUrP0AaLRc9dWMu3+YRwQJWH5KJ2mlA+qMzDR4s1BgRXHd2dqo/FJqMcuCCeu67efYLPQlSwvzPkvQipdHDePk0bXAvMEez+Yb1CPf72iJTxFwKnem1DuEZNJlwv4evp5YHO1eux/6jjhI05lncyy5GRvoTJ0p5xKpOWmXdE+7MMKZqAM6BMHNZVLTm7xSKXum0oNPneotDQGOzr0H+If+oI1Cp1/k1n6Csdo/FVAAAAAAA="
+   }
+  }
+ ]
+}

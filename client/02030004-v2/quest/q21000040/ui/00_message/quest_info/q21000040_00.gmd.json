@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5ab9dfdf97b1a713fcbdaf6261efd5ce69a41e2f2d816ff3774b24409627f945"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3614639116,
+       "hash_b": 1183810259,
+       "name": "q21000040_00_352",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3614639116,
+       "hash_b": 1183810259,
+       "name": "q21000040_00_352",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3614639116,
+       "hash_b": 1183810259,
+       "name": "q21000040_00_352",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3614639116,
+       "hash_b": 1183810259,
+       "name": "q21000040_00_352",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3248987051,
+       "hash_b": 3400183805,
+       "name": "q21000040_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2988971891,
+       "hash_b": 854990140,
+       "name": "q21000040_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 712872196,
+       "hash_b": 1698532483,
+       "name": "q21000040_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3804170266,
+       "hash_b": 158717048,
+       "name": "q21000040_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Cursed Sanctuary",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "あの遺跡には近づかないことだ\r\nとても美しい場所ゆえ、惹かれるのも理解する\r\nだが、いまや魔物が常に居つく呪われし\r\n場所となってしまったのだ\r\n旧くからこの地にいる純粋な人々は\r\nその現実を受け入れるのが辛かろうな――",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

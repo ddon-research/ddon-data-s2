@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9be1f711b5b64634c7dc264848215235948e6234a961b566de8666112a8e6939"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2089892753,
+       "hash_b": 3041916580,
+       "name": "q40200018_00_318",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2089892753,
+       "hash_b": 3041916580,
+       "name": "q40200018_00_318",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "礼はするって話だぜ",
+      "<LQIM>を<LQVA>個都合してくれって依頼されたが、\r\nあいにく俺はレスタニアからの物資を管理するので手一杯だ\r\n誰か持ってる奴がいたら分けてやってくれねぇか"
+     ]
+    }
+   }
+  }
+ }
+}

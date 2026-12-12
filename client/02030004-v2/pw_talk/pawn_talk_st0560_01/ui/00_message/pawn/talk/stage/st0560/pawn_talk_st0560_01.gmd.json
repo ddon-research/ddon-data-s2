@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ここは我々が生まれ、そして還る場所――\r\n覚者さまの声が届かぬまま\r\n永く留まるには、あまりに冷たく静かです",
+      "さぁ、早く奥へ向かい救出してあげましょう",
+      "――私も、ここへ送られることにならぬよう\r\n日頃から注意せねば",
+      "気をつけてください、ここをさまようポーン達は\r\nすでに言葉の通じぬ敵です",
+      "主と目的を失い、さまようポーン――\r\nああはなりたくないものです"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "59709fd669a4579d8091b240071692bf0d3d1a39b544279e4609ee3eba75b9a6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2720977669,
+       "hash_b": 1998978336,
+       "name": "q60020003_00_76",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2720977669,
+       "hash_b": 1998978336,
+       "name": "q60020003_00_76",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2913406158,
+       "hash_b": 398671343,
+       "name": "q60020003_00_1462",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 905087673,
+       "hash_b": 1074310224,
+       "name": "q60020003_00_1463",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3445398832,
+       "hash_b": 2412672479,
+       "name": "q60020003_00_1489",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Breya Coast Request: Troubled Shores 2",
+      "ブリア海岸の問題解決のため\r\n海辺の地下室へ向かい、\r\nローテスを悩ます敵を討伐する",
+      "海辺の地下室へ向かいブリア宝奪団を探す",
+      "ブリア宝奪団を討伐する",
+      "Report to O'Neill in Rotes village"
+     ]
+    }
+   }
+  }
+ }
+}

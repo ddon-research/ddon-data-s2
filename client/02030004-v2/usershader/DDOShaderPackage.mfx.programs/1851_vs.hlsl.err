@@ -1,0 +1,4 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1851_vs.hlsl(1259,22-36): error X4502: invalid vs_3_0 output semantic 'WorldPosition'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1851_vs.hlsl(1261,21-31): error X4502: invalid vs_3_0 output semantic 'Direction'
+
+compilation failed; no code produced

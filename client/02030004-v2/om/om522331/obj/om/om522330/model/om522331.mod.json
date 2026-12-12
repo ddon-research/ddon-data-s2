@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 2604,
+     "polygon_num": 3344,
+     "texture_num": 0,
+     "bounding_sphere": [0.000091552734, 255.41473, 0.00010681152, 392.75748],
+     "bounding_box": [-298.22903, -136.60527, -298.22894, 0.0, 298.22922, 647.43475, 298.22916, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.000091552734, 255.41473, 0.00010681152, 575.81323]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__3"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 2604,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 10032,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 2603,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.000091552734, 255.41473, 0.00010681152, 392.75748],
+         "aabb": [-298.22903, -136.60527, -298.22894, 0.0, 298.22922, 647.43475, 298.22916, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.000091552734, 255.41473, 0.00010681152, 1.0, 298.22913, 392.02002, 298.22906, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:62496-bytes:sha256-of-text:0f86007e3f3ce7b1",
+     "indices": "omitted:base64:20064-bytes:sha256-of-text:3694e611ba19c387"
+    }
+   }
+  }
+ }
+}

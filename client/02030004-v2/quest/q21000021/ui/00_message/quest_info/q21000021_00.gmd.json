@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "87d3a40db0d4070377eae9d5967ef5af0c2a604895e30e686f4575d4b7c2e0ba"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 716870735,
+       "hash_b": 3827277717,
+       "name": "q21000021_00_333",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 716870735,
+       "hash_b": 3827277717,
+       "name": "q21000021_00_333",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 716870735,
+       "hash_b": 3827277717,
+       "name": "q21000021_00_333",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 716870735,
+       "hash_b": 3827277717,
+       "name": "q21000021_00_333",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2567709377,
+       "hash_b": 3819425829,
+       "name": "q21000021_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lonesome Hunter",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "森のなかに、凄腕の弓の名手がいるんだってね\r\nあんな中で一人で住んで狩猟を続けてるとか\r\n驚いたね――俺？　俺にはムリムリ\r\nカミさんにすら勝てない俺が\r\n猛獣相手に生き残れるかっての――",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "19f77a7be28860e15f02c7a9140dfb5029d4cc9ac115802d303fdc8d0deb4da1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 369646703,
+       "hash_b": 3571826216,
+       "name": "q40000285_00_286",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 369646703,
+       "hash_b": 3571826216,
+       "name": "q40000285_00_286",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Zandora Enemy Investigation",
+      "ザンドラ禁域――オーク共よりさらに強力な魔物がごろごろといると聞く。駆けつけられないのが残念だ\r\nそこで、中でも脅威と聞く<LQEM>がどれほどのものか、<LQVA>体と戦い検分してほしいのだ\r\n当然、特別手当も出す。やってくれるな？"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0820\\ev000\\fsm\\n6000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0820\\ev000\\fsm\\st0820ev000",
+   "type_id": 1723094544,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 176,
+     "title_gmd_idx_text": "着飾り装備",
+     "category_gmd_idx": 530,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 208
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 208
+      }
+     ]
+    }
+   }
+  }
+ }
+}

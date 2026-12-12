@@ -1,0 +1,181 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "518b5d1a7bc107f5fc031554463e7ffae6682cf0dcd1c514850c658b1c6a6379"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1600762199,
+       "hash_b": 1126305886,
+       "name": "q60200200_00_194",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1600762199,
+       "hash_b": 1126305886,
+       "name": "q60200200_00_194",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 32073408,
+       "hash_b": 1931007444,
+       "name": "q60200200_00_2757",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2140954548,
+       "hash_b": 2676216155,
+       "name": "q60200200_00_2686",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1730797369,
+       "hash_b": 3704922259,
+       "name": "q60200200_00_2758",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3888765379,
+       "hash_b": 3360178404,
+       "name": "q60200200_00_2687",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2164875322,
+       "hash_b": 1736717731,
+       "name": "q60200200_00_2688",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 425518669,
+       "hash_b": 810525724,
+       "name": "q60200200_00_2689",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4286339406,
+       "hash_b": 2334077228,
+       "name": "q60200200_00_2759",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1450899229,
+       "hash_b": 4022523668,
+       "name": "q60200200_00_2690",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3459215722,
+       "hash_b": 3087615659,
+       "name": "q60200200_00_2691",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3181444530,
+       "hash_b": 1079374954,
+       "name": "q60200200_00_2692",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 636844997,
+       "hash_b": 396256725,
+       "name": "q60200200_00_2693",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2691963651,
+       "hash_b": 4022500623,
+       "name": "q60200200_00_2771",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1522525186,
+       "hash_b": 1805490089,
+       "name": "q60200200_00_2694",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3270140533,
+       "hash_b": 1012270614,
+       "name": "q60200200_00_2695",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 202625900,
+       "hash_b": 1742693274,
+       "name": "q60200200_00_2685",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "誰が一番？",
+      "各地の村々を荒せし盗賊を見つけ出し\r\n村人の財産を取り戻す",
+      "ジョゼフから詳細を聞く",
+      "ブリア海岸の＜海辺の地下室＞へ向かう",
+      "リズと合流する",
+      "海辺の地下室内を調査する",
+      "Speak with Lise",
+      "ボルド鉱山の＜盗賊の隠れ家＞へ向かう",
+      "ガルドリンと合流する",
+      "盗賊の隠れ家内を調査する",
+      "遭遇した盗賊団を殲滅する",
+      "ジンゲンの＜採掘師の隠れ道＞へ向かう",
+      "エリオットと合流する",
+      "採掘師の隠れ道内を調査する",
+      "遭遇した魔物を殲滅する",
+      "Speak with Elliot",
+      "謁見の間に帰還する"
+     ]
+    }
+   }
+  }
+ }
+}

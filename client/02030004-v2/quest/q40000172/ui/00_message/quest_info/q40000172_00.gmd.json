@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "de5f1f733f243cefd7e6c974af004d25ebcf7d7946204dda1ec4c1d79f85650a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2915432373,
+       "hash_b": 626413016,
+       "name": "q40000172_00_172",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2915432373,
+       "hash_b": 626413016,
+       "name": "q40000172_00_172",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Wife's Endeavour",
+      "ちょっとでもあの人の助けになりたくてね\r\n難しいとは思うんだけど<LQIM>、どっかで<LQVA>つ確保してきてくれない？\r\n無理はしなくていいんだよ、できればでいいからね"
+     ]
+    }
+   }
+  }
+ }
+}

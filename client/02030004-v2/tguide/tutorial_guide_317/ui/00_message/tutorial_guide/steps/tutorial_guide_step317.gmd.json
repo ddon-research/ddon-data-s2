@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5a3789b455dbe6c8a9713903dad7f5ebcd818cf4bea2c0da460bec399b8d297f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1513058148,
+       "hash_b": 23646447,
+       "name": "TUTORIAL_STEP_498",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3262834963,
+       "hash_b": 1453539664,
+       "name": "TUTORIAL_STEP_499",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 679558847,
+       "hash_b": 3701691029,
+       "name": "TUTORIAL_STEP_500",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《クラン》に成長要素が追加されました</COL>\r\n\r\n<COL ffdc78>《クランレベル》</COL>を一定以上に上げることで\r\n<COL ffdc78>《クラン拠点》</COL>を利用できるようになります\r\n\r\n\r\n＜クランレベルの上げ方＞\r\nクランレベルは\r\n<COL ffdc78>≪クランクエスト≫をクリアし得られる\r\n≪クランポイント≫をためることで\r\n上げることができます<COL ffdc78>",
+      "<COL ffdc78>≪クランクエスト≫</COL>について\r\n\r\nクランポイントの獲得には制限があります\r\n様々なクエストをクリアしてクランポイントを\r\n獲得しましょう",
+      "<COL ffdc78>≪クランポイント≫</COL>について\r\n\r\nクランポイントを集めていくことで\r\nクランレベルをあげることができます\r\n\r\nまた、クラン拠点解放後はクラン拠点内で\r\n<COL ffdc78>≪クラン執務官≫</COL>に相談することで\r\nクラン拠点の施設やコンテンツを\r\n利用することができるようになります"
+     ]
+    }
+   }
+  }
+ }
+}

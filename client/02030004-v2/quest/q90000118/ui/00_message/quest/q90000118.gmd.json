@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ほら、よそ見しない！",
+      "はやくやっちゃって！",
+      "こっちにまわさないで！",
+      "さぁ、大掃除の開始よ！",
+      "その調子その調子！",
+      "良い感じ良い感じ！"
+     ]
+    }
+   }
+  }
+ }
+}

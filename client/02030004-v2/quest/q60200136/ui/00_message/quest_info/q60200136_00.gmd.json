@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "52dd8f063c4a2a2d3323fd0eff125ef69dac57c000f48bbe1015bccddbb2ffdf"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 968453532,
+       "hash_b": 1893722859,
+       "name": "q60200136_00_160",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 968453532,
+       "hash_b": 1893722859,
+       "name": "q60200136_00_160",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1640990191,
+       "hash_b": 3906860548,
+       "name": "q60200136_00_2243",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 512039464,
+       "hash_b": 2497578104,
+       "name": "q60200136_00_2244",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2261818463,
+       "hash_b": 3272971719,
+       "name": "q60200136_00_2245",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4116648071,
+       "hash_b": 994649862,
+       "name": "q60200136_00_2246",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1829410544,
+       "hash_b": 1820505785,
+       "name": "q60200136_00_2247",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 197799689,
+       "hash_b": 3276719102,
+       "name": "q60200136_00_2248",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2476714366,
+       "hash_b": 2491765313,
+       "name": "q60200136_00_2249",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4187620248,
+       "hash_b": 3205916603,
+       "name": "q60200136_00_2242",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Spirit Lancer Trial 1",
+      "To learn new Spirit Lancer tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"<STG 840>\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

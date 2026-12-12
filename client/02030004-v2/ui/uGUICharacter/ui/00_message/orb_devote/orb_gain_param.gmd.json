@@ -1,0 +1,298 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "12b63ebfd0f2f3cc3ae953219c5487f6165139f17178ba1c8269819896c61b50"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 675464124,
+       "hash_b": 3877332389,
+       "name": "ORB_GAIN_PARAM_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3805399426,
+       "hash_b": 1990188686,
+       "name": "ORB_GAIN_PARAM_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 309342807,
+       "hash_b": 2966205864,
+       "name": "ORB_GAIN_PARAM_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2894519231,
+       "hash_b": 2397548185,
+       "name": "ORB_GAIN_PARAM_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1546068074,
+       "hash_b": 1219806655,
+       "name": "ORB_GAIN_PARAM_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2528389716,
+       "hash_b": 3643834004,
+       "name": "ORB_GAIN_PARAM_6",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1712705921,
+       "hash_b": 526587314,
+       "name": "ORB_GAIN_PARAM_7",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 807993285,
+       "hash_b": 2774943990,
+       "name": "ORB_GAIN_PARAM_8",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3230204944,
+       "hash_b": 1664426960,
+       "name": "ORB_GAIN_PARAM_9",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 487218273,
+       "hash_b": 2089861550,
+       "name": "ORB_GAIN_PARAM_10",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2237651478,
+       "hash_b": 727404561,
+       "name": "ORB_GAIN_PARAM_11",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4140848846,
+       "hash_b": 3540509392,
+       "name": "ORB_GAIN_PARAM_12",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1854263481,
+       "hash_b": 2227991407,
+       "name": "ORB_GAIN_PARAM_13",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 298798974,
+       "hash_b": 4174348563,
+       "name": "ORB_GAIN_PARAM_14",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2308622601,
+       "hash_b": 2936279212,
+       "name": "ORB_GAIN_PARAM_15",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 4195698129,
+       "hash_b": 1465426541,
+       "name": "ORB_GAIN_PARAM_16",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1648411558,
+       "hash_b": 9647058,
+       "name": "ORB_GAIN_PARAM_17",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 75528799,
+       "hash_b": 2942256789,
+       "name": "ORB_GAIN_PARAM_18",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2631269416,
+       "hash_b": 4170503978,
+       "name": "ORB_GAIN_PARAM_19",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2507245835,
+       "hash_b": 2416668474,
+       "name": "ORB_GAIN_PARAM_20",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 220467068,
+       "hash_b": 3351314053,
+       "name": "ORB_GAIN_PARAM_21",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2125169572,
+       "hash_b": 1067207748,
+       "name": "ORB_GAIN_PARAM_22",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3875407315,
+       "hash_b": 1750588923,
+       "name": "ORB_GAIN_PARAM_23",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2578749972,
+       "hash_b": 341061511,
+       "name": "ORB_GAIN_PARAM_24",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 31530083,
+       "hash_b": 1134542392,
+       "name": "ORB_GAIN_PARAM_25",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1919848635,
+       "hash_b": 3150122233,
+       "name": "ORB_GAIN_PARAM_26",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3929741004,
+       "hash_b": 3959987526,
+       "name": "ORB_GAIN_PARAM_27",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2365304629,
+       "hash_b": 1136977921,
+       "name": "ORB_GAIN_PARAM_28",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 346958146,
+       "hash_b": 336558526,
+       "name": "ORB_GAIN_PARAM_29",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1535653906,
+       "hash_b": 3414297270,
+       "name": "ORB_GAIN_PARAM_30",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Awakening of Health Points",
+      "Awakening of Stamina",
+      "Awakening of Strength",
+      "Awakening of Defense",
+      "Awakening of Magick",
+      "Awakening of Magick Defense",
+      "Blessing of Rift Crystals",
+      "Blessing of Gold",
+      "Blessing of Skill",
+      "Blessing of Increased Looks",
+      "",
+      "",
+      "Blessing of Rift Return",
+      "Vessel of the Arisen",
+      "Vessel of Leadership",
+      "Blessing of Usable Possession",
+      "Blessing of Material Possession",
+      "Blessing of Equipment Possession",
+      "Secret Augment",
+      "Awakening of Health Points",
+      "Awakening of Stamina",
+      "Awakening of Strength",
+      "Awakening of Defense",
+      "Awakening of Magick",
+      "Awakening of Magick Defense",
+      "Augment",
+      "Custom Skill",
+      "Blessing of Skill",
+      "Blessing of the White Dragon",
+      "Blessing of Job Item Posession"
+     ]
+    }
+   }
+  }
+ }
+}

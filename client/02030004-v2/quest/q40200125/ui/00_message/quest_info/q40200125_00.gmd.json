@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3dd81c6697a2ba758210e77aff9c494458f32f11ba88f0bd4fdd1bd50c3606df"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 440623686,
+       "hash_b": 1601119917,
+       "name": "q40200125_00_463",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 440623686,
+       "hash_b": 1601119917,
+       "name": "q40200125_00_463",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "怖くて眠れナイ",
+      "外、怖い<LQEM>いるデショ？\r\nココが襲われたら――すごく怖い――\r\nダカラ、<LQVA>匹やっつけてきてほしい――"
+     ]
+    }
+   }
+  }
+ }
+}

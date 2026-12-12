@@ -1,0 +1,15 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\loading\\loading_message_000",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "f3ef6e76d2710f9fc70adb1d2511fdced08c5f3549b6c456575a5ad492e4ab07",
+    "zlib": "eJxdksFu2zAMhr32MMCA34H1ZZcgKLAn2FZgl6zosAzBjozMWEIk0ZXopH7dPckoJUGB+WIJIPn//H59//HU3N1/aP7/7q//v3dN81H/W3qTHe2bZxbg6BcQS2A5EPChnr8klymuurZcdtYJwVPCkSNkJxlQapWhKJRKz4ayYHS47tqdEwsIQmHyBPvZeQFMPMeh9IQV8El7Pj8+du1CmHSYFmXxLo5gnCwwJjqv4HwZk8jjAjpcHBc/FtOeE6BOy5anqXQNLktyRtbNzQY80znDPA0oNACp4DLg8tC1XdtvWY+fMrxgUrGvHOfcd+0W00gCr7NOyCruvUobcicq/kqRgjLlot2KhSsAdYppKBJvEyVHtUKtYSKEiV2U3LVnSxEWnsF43bdCuG03FQ9rUPm0gLHoPcWxrPRe9Do7c6yFjrICOBSZIa+qjvEYIVDYU8oPze/o+Vq7wFS4iVXwo4UpsVLNGVy8RBrQxcuyCuVP8aaDDpzCzRTM+eoD+kqqV+3+RYdqeL90D2P7FfQ/q7tLQXXUf+MQ5lhy3GgsSnZEfVaBlODFs6YRNTKlK/rwDokDGI4aUa4ZKzC1piyKsw2JJiV4VKzDCaPgWJ9oQDE24LFY3C+XRbq2kh90vMyJYGT06+YfNPkD3gAAAAAAAA=="
+   }
+  }
+ ]
+}

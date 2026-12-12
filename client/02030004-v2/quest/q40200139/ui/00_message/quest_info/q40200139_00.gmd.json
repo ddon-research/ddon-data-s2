@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e0f2112d6ad33128eb44e5a40606acf7989a6a04c149f5fdb9f048322d71cbb0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3325769171,
+       "hash_b": 1052389699,
+       "name": "q40200139_00_477",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3325769171,
+       "hash_b": 1052389699,
+       "name": "q40200139_00_477",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ここにあった袋は？",
+      "エェーッ、<LQIM>が足りない！　ナンデ？\r\n入れてた袋ごと、無い\r\n誰が持っていった知らないケド、とにかく<LQVA>個足りない"
+     ]
+    }
+   }
+  }
+ }
+}

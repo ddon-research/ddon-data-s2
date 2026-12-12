@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 635,
+     "polygon_num": 693,
+     "texture_num": 0,
+     "bounding_sphere": [-0.86047935, 44.811764, 27.41069, 72.98899],
+     "bounding_box": [-58.000267, -2.14123, -1.4147, 0.0, 56.27931, 91.764755, 56.23608, 0.0],
+     "model_info": {
+      "middist": 3000,
+      "lowdist": 5000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.86047935, 44.811764, 27.41069, 79.37532]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_m00_85"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 635,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 2079,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 634,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.86047935, 44.811764, 27.41069, 72.98899],
+         "aabb": [-58.000267, -2.14123, -1.4147, 0.0, 56.27931, 91.764755, 56.23608, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.86047935, 44.811764, 27.41069, 1.0, 57.139786, 46.95299, 28.82539, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:15240-bytes:sha256-of-text:cd7ba5b38c9d97a9",
+     "indices": "omitted:base64:4158-bytes:sha256-of-text:e4b3980f15e9eab8"
+    }
+   }
+  }
+ }
+}

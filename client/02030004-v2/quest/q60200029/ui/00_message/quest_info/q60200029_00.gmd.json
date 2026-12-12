@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e92fef8a72303094356262f7a0212017857c78ffc39743cd20d18a6829a94bd2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2279009338,
+       "hash_b": 687400856,
+       "name": "q60200029_00_221",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2279009338,
+       "hash_b": 687400856,
+       "name": "q60200029_00_221",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 332923746,
+       "hash_b": 1081162388,
+       "name": "q60200029_00_2926",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2341307669,
+       "hash_b": 398109483,
+       "name": "q60200029_00_2927",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3981262060,
+       "hash_b": 3094797932,
+       "name": "q60200029_00_2928",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1964554907,
+       "hash_b": 4022161363,
+       "name": "q60200029_00_2929",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 332661657,
+       "hash_b": 3995972606,
+       "name": "q60200029_00_2783",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "White Day Gift Return: Lise and Mayleaf",
+      "Receive a gift in return from Lise and Mayleaf",
+      "Listen to details from Mayleaf",
+      "Say \"森の妖精マカロン\" (\"Forest Fairy Macaron\") to Miranda in Lynwood",
+      "Speak to Miranda",
+      "Report to Lise in Tavern",
+      "森(ﾉ|ノ|の)妖精(ﾏ|マ|ま)(ｶ|カ|か)(ﾛ|ロ|ろ)(ﾝ|ン|ん)"
+     ]
+    }
+   }
+  }
+ }
+}

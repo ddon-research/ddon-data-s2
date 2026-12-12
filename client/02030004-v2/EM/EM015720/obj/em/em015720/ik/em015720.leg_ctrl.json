@@ -1,0 +1,38 @@
+{
+ "class": "rLegCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "leg_ctrl": {
+    "V12": {
+     "head": {
+      "disable_ps3": false,
+      "diff_max": 100.0,
+      "diff_min": -100.0,
+      "cog_min": -140.0,
+      "diff_speed": 2.0,
+      "pitch_speed": 2.0,
+      "foot_diff_speed": 100.0,
+      "reset_diff_speed": 5.0,
+      "reset_foot_diff_speed": 5.0,
+      "hand_blend": 1.0,
+      "hand_height": 90.0,
+      "hand_toe": 110.0,
+      "hand_heel": 80.0,
+      "foot_blend": 1.0,
+      "foot_height": 150.0,
+      "foot_toe": 100.0,
+      "foot_heel": 0.0,
+      "check_height": 400.0,
+      "check_height_hand": 800.0,
+      "leg_type": 2,
+      "flag": 0
+     },
+     "records": []
+    }
+   }
+  }
+ }
+}

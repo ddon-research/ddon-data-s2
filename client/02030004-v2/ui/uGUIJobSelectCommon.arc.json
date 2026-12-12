@@ -1,0 +1,30 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_font\\ddo_font_event_a_00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_event_a",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\jobsel_all",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\job_select",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "38b8e74bb580d1a06f009c0bcca97fcbbfe4fcf53683df1fc3605f80b154c485",
+    "zlib": "eJztjbFKQ0EURG9eCiGQIn9wG8FYpLAWQRREMRhQnmCz7K6Debruht1rMIW/4Af5EZIfsNDKzt5GN88IYi0EIQemmTszd6+/S0WzQT9pznWUdZa1knWCWzmFqe8v7+um/fr49J2ftaed7tva9P6hM/eKmXdH5bOb7GzQkiWLo0F/S0H/k4/MIv9fBqMSHKwoqcShNkI0SiKgbLgeOQjUCNHCi774FUCMygdRMU/oBCqD1VIFz8f1Jm2W24dbvEr7wkOdOEfZAJ5vvAv2Cuc8gfTarUHd5nGVKmEZgr96B8FwXydB7NEnoepSGwAAAAAA"
+   }
+  }
+ ]
+}

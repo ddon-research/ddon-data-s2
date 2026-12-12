@@ -1,0 +1,1153 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "35fd6b5ea1ba3967cef15d0547bb65904fa176d9cc92bc595110f736463248a8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 483341792,
+       "hash_b": 984988519,
+       "name": "common_next",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1886083475,
+       "hash_b": 1265190564,
+       "name": "common_yes",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1596882675,
+       "hash_b": 3353184520,
+       "name": "common_no",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 700812063,
+       "hash_b": 3028239066,
+       "name": "common_decide",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3998001234,
+       "hash_b": 3221349971,
+       "name": "common_cancel",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 70625760,
+       "hash_b": 608526737,
+       "name": "common_back",
+       "link": 13
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3717346796,
+       "hash_b": 1161777622,
+       "name": "common_end",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3027542812,
+       "hash_b": 1504588513,
+       "name": "common_serch",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3948497424,
+       "hash_b": 315719414,
+       "name": "common_entry",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2302538769,
+       "hash_b": 2646685006,
+       "name": "common_ok",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 678141251,
+       "hash_b": 2651242560,
+       "name": "common_unit_g",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2812750761,
+       "hash_b": 1081323003,
+       "name": "common_unit_r",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4053578100,
+       "hash_b": 1977614851,
+       "name": "common_unit_bo",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1800456448,
+       "hash_b": 4173157445,
+       "name": "common_unit_gp",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3469188666,
+       "hash_b": 2693957700,
+       "name": "common_unit_xp",
+       "link": 93
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3618960660,
+       "hash_b": 2982943096,
+       "name": "common_unit_jp",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1174087971,
+       "hash_b": 2437947184,
+       "name": "common_unit_cap",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1855653730,
+       "hash_b": 1949618199,
+       "name": "common_unit_ap",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 4162595335,
+       "hash_b": 4182851753,
+       "name": "common_unit_pt",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3675078787,
+       "hash_b": 3110293990,
+       "name": "common_unit_cp",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2642776126,
+       "hash_b": 971256595,
+       "name": "common_unit_cr",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 434522801,
+       "hash_b": 1740455028,
+       "name": "common_unit_lv",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1575513035,
+       "hash_b": 3744829936,
+       "name": "common_unitname_g",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 4201427679,
+       "hash_b": 1884244165,
+       "name": "common_unitname_r",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3181733821,
+       "hash_b": 1687752294,
+       "name": "common_unitname_bo",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 896703286,
+       "hash_b": 3515322471,
+       "name": "common_unitname_jp",
+       "link": 89
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3015688977,
+       "hash_b": 1769867206,
+       "name": "common_edit",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2327848834,
+       "hash_b": 1426201668,
+       "name": "common_clan_s_begin",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 430798965,
+       "hash_b": 3079948717,
+       "name": "common_clan_s_end",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 215102661,
+       "hash_b": 3542088395,
+       "name": "common_unitname_gs",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1643798683,
+       "hash_b": 2977188922,
+       "name": "common_name",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1663993575,
+       "hash_b": 4054100495,
+       "name": "common_level",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 4197757027,
+       "hash_b": 3096869842,
+       "name": "common_mymsg",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1304222526,
+       "hash_b": 1651878261,
+       "name": "common_above",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2671103026,
+       "hash_b": 282758737,
+       "name": "common_open_bracket",
+       "link": 104
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1229223062,
+       "hash_b": 2704802152,
+       "name": "common_close_bracket",
+       "link": 19
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3409137146,
+       "hash_b": 2936513954,
+       "name": "common_grade",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 543302006,
+       "hash_b": 989350676,
+       "name": "common_up",
+       "link": 103
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1886962370,
+       "hash_b": 2772730422,
+       "name": "common_down",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2465067527,
+       "hash_b": 3135775119,
+       "name": "common_off",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3429056196,
+       "hash_b": 4093779641,
+       "name": "common_max",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 4165193072,
+       "hash_b": 1917879421,
+       "name": "common_hyphen",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3168875686,
+       "hash_b": 2670284165,
+       "name": "common_plus",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 3420146096,
+       "hash_b": 4065631315,
+       "name": "common_complete",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3837537571,
+       "hash_b": 3392845462,
+       "name": "common_select_clan_motto",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3003995549,
+       "hash_b": 3058201870,
+       "name": "common_select_clan_day",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1810976117,
+       "hash_b": 2804930421,
+       "name": "common_select_clan_hour",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 177795771,
+       "hash_b": 1208491069,
+       "name": "common_select_clan_feature",
+       "link": 41
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 1204746962,
+       "hash_b": 2507013423,
+       "name": "common_guide_blank",
+       "link": 33
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1754573124,
+       "hash_b": 2893879562,
+       "name": "common_guide_change_info",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3803374089,
+       "hash_b": 18204549,
+       "name": "common_guide_close",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2860656323,
+       "hash_b": 1818912206,
+       "name": "common_guide_submenu",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2307788034,
+       "hash_b": 674920784,
+       "name": "common_guide_decide",
+       "link": 101
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1406023237,
+       "hash_b": 3537064919,
+       "name": "common_guide_execute",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1018835403,
+       "hash_b": 839990465,
+       "name": "common_guide_end",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 3950340455,
+       "hash_b": 2295425332,
+       "name": "common_guide_change_page",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 2281739216,
+       "hash_b": 3536306887,
+       "name": "common_guide_return",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 2903226185,
+       "hash_b": 2262744697,
+       "name": "common_date_format",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1565184154,
+       "hash_b": 2032759418,
+       "name": "common_guide_open",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 398200622,
+       "hash_b": 3854501745,
+       "name": "common_delete",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 723646594,
+       "hash_b": 3281122698,
+       "name": "common_rest_time",
+       "link": 17
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 3554866863,
+       "hash_b": 245534487,
+       "name": "common_rest_day",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 3810849475,
+       "hash_b": 3586196714,
+       "name": "common_unit_gs",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3547958312,
+       "hash_b": 868640606,
+       "name": "common_indicator_lestania",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 757239851,
+       "hash_b": 3560499318,
+       "name": "common_indicator_local",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 96345749,
+       "hash_b": 936630980,
+       "name": "common_indicator_server",
+       "link": 59
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 232306969,
+       "hash_b": 1685079653,
+       "name": "common_indicator_lobby",
+       "link": 105
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 1513282586,
+       "hash_b": 1208269973,
+       "name": "common_key_alt",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 680510749,
+       "hash_b": 2625307261,
+       "name": "common_indicator_saving",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 2124385363,
+       "hash_b": 3131901523,
+       "name": "common_guide_replacement",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 3192585644,
+       "hash_b": 2028122503,
+       "name": "common_guide_set",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 288757315,
+       "hash_b": 684099703,
+       "name": "common_guide_drag",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 448797635,
+       "hash_b": 3398793480,
+       "name": "common_guide_goto_itembag",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 1115245939,
+       "hash_b": 553487943,
+       "name": "common_rest_minute",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 306341497,
+       "hash_b": 1115179711,
+       "name": "common_time_limit",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 2894099589,
+       "hash_b": 1372151336,
+       "name": "common_time_after",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 1906401359,
+       "hash_b": 3656550266,
+       "name": "common_time_before",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 2834530085,
+       "hash_b": 1301017281,
+       "name": "common_unit_turn",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 1322611445,
+       "hash_b": 3849562194,
+       "name": "common_unit_body",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 896501114,
+       "hash_b": 1726132806,
+       "name": "common_switch_expand",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 2204932221,
+       "hash_b": 1907423798,
+       "name": "common_switch_strage",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 3274927285,
+       "hash_b": 1301023178,
+       "name": "common_numbox",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 6745011,
+       "hash_b": 4018536844,
+       "name": "common_switch_storagebox",
+       "link": 36
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 865873186,
+       "hash_b": 1392648508,
+       "name": "common_switch_itembag",
+       "link": 75
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 3461065321,
+       "hash_b": 3198188770,
+       "name": "common_guide_shortcut_set",
+       "link": 40
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 3762784097,
+       "hash_b": 188114792,
+       "name": "common_system_savedata",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 72911915,
+       "hash_b": 1485175363,
+       "name": "common_edit_savedata",
+       "link": 0
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 497876725,
+       "hash_b": 3024420318,
+       "name": "common_new_edit_savedata",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 3611901634,
+       "hash_b": 2421410581,
+       "name": "common_edit_savedata_author",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 1223365342,
+       "hash_b": 3762462637,
+       "name": "common_edit_savedata_sex",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 2274840051,
+       "hash_b": 3561399065,
+       "name": "common_edit_savedata_comment",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 1421220496,
+       "hash_b": 3408084182,
+       "name": "common_chat_ch_general",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 1855667678,
+       "hash_b": 1423890730,
+       "name": "common_chat_ch_party",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 3729121828,
+       "hash_b": 3533514764,
+       "name": "common_unitname_silverticket",
+       "link": 0
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 452631120,
+       "hash_b": 3373542421,
+       "name": "common_titlename_jp",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 2045099374,
+       "hash_b": 3034609159,
+       "name": "common_clan_search_on",
+       "link": 7
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 3920788368,
+       "hash_b": 283600596,
+       "name": "common_clan_search_off",
+       "link": 24
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 1426019322,
+       "hash_b": 4172143435,
+       "name": "common_select_clan_motto_search",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 3379694970,
+       "hash_b": 3194487443,
+       "name": "common_select_clan_day_search",
+       "link": 60
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 2327849984,
+       "hash_b": 3071063567,
+       "name": "common_select_clan_hour_search",
+       "link": 0
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 3113988468,
+       "hash_b": 226536000,
+       "name": "common_select_clan_feature_search",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 3396632312,
+       "hash_b": 743603282,
+       "name": "common_unitname_rp",
+       "link": 3
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 3231435932,
+       "hash_b": 4000908019,
+       "name": "common_unit_rp",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 1626196675,
+       "hash_b": 3879382837,
+       "name": "common_guide_drag_mousedrag",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 3820107171,
+       "hash_b": 1043416742,
+       "name": "common_percent",
+       "link": 44
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 4186958169,
+       "hash_b": 2096823193,
+       "name": "common_enemy_transform_erosion_01",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 218123193,
+       "hash_b": 3301340112,
+       "name": "common_enemy_transform_erosion_02",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 1585785369,
+       "hash_b": 436401704,
+       "name": "common_enemy_transform_erosion_03",
+       "link": 0
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 1790701040,
+       "hash_b": 2654578969,
+       "name": "common_switch_deposit",
+       "link": 96
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 1772208787,
+       "hash_b": 2320141055,
+       "name": "common_unit_multiplication",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 922313504,
+       "hash_b": 2954367685,
+       "name": "common_quest_unpublished",
+       "link": 102
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 1627948326,
+       "hash_b": 2159380567,
+       "name": "common_custom_skill_pallet_sub",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 4179921228,
+       "hash_b": 1599464035,
+       "name": "common_custom_skill_pallet_main",
+       "link": 0
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 2190826661,
+       "hash_b": 2977301831,
+       "name": "common_equip_ir",
+       "link": 0
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 1821224175,
+       "hash_b": 3660284703,
+       "name": "common_unitname_craftskillreset",
+       "link": 0
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 2096686821,
+       "hash_b": 393044867,
+       "name": "common_switch_deposit_ex01",
+       "link": 0
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 681859618,
+       "hash_b": 2042340308,
+       "name": "common_colon",
+       "link": 55
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 2082203427,
+       "hash_b": 3015046265,
+       "name": "common_nakaten",
+       "link": 70
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 1963821949,
+       "hash_b": 590250754,
+       "name": "common_unit_pp",
+       "link": 109
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 1016859438,
+       "hash_b": 494271736,
+       "name": "common_next_en",
+       "link": 0
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 3252353219,
+       "hash_b": 2104792085,
+       "name": "common_date",
+       "link": 15
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 470601099,
+       "hash_b": 3255878062,
+       "name": "common_unitname_cp",
+       "link": 34
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 4132979188,
+       "hash_b": 412141796,
+       "name": "common_enemy",
+       "link": 0
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 1064175672,
+       "hash_b": 1875797251,
+       "name": "common_enemy_transform_erosion_04",
+       "link": 0
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 2567609690,
+       "hash_b": 1955621220,
+       "name": "common_question",
+       "link": 31
+      }
+     ],
+     "messages": [
+      "Next",
+      "Yes",
+      "No",
+      "OK",
+      "Cancel",
+      "Back",
+      "End",
+      "Search",
+      "Register",
+      "OK",
+      "G",
+      "R",
+      "BO",
+      "GP",
+      "XP",
+      "JP",
+      "CAP",
+      "AP",
+      "pt",
+      "CP",
+      "CR",
+      "LV.",
+      "Gold",
+      "Rift Crystal",
+      "Blood Orb",
+      "Job Point",
+      "Edit",
+      "≪",
+      "≫",
+      "Golden Gemstone",
+      "Name",
+      "Level",
+      "My Phrase ",
+      "～",
+      "(",
+      ")",
+      "★",
+      "UP",
+      "DOWN",
+      "OFF",
+      "/MAX",
+      "-",
+      "+",
+      "Complete",
+      "Please select one or more mottos",
+      "活動時間帯を選択してください",
+      "活動時間帯を選択してください",
+      "特徴を１つ以上選択してください",
+      "",
+      "Change Info",
+      "Close",
+      "Sub-Menu",
+      "OK",
+      "Execute",
+      "Exit",
+      "Change Page",
+      "Back",
+      "%Y/%m/%d",
+      "Open",
+      "Delete",
+      "h",
+      "d",
+      "Number",
+      "GT",
+      "LT",
+      "ST",
+      "World",
+      "Alt",
+      "Saving",
+      "Replace",
+      "Set",
+      "Drag",
+      "Go to Item Bag",
+      "m",
+      "Left: ",
+      "After",
+      " ago",
+      "Time",
+      " body",
+      "Expansion",
+      "Normal",
+      "Direct Input",
+      "Storage Box",
+      "Item Bag",
+      "Register Shortcut",
+      "System Save Data",
+      "Edit Data",
+      "新しいエディットデータ",
+      "Author: ",
+      "Gender: ",
+      "Comment: ",
+      "General",
+      "Party",
+      "Silver Ticket",
+      "Dragon's Dogma Online",
+      "Clan info public",
+      "Clan info private",
+      "モットーを２つまで選択してください",
+      "活動時間帯を選択してください",
+      "活動時間帯を選択してください",
+      "特徴を４つまで選択してください",
+      "Rental Point",
+      "RP",
+      "Drag",
+      "%",
+      " (Slight)",
+      " (Severe)",
+      " (Critical)",
+      "Normal",
+      "×",
+      "??????",
+      "Sub Palette",
+      "Main Palette",
+      "IR.",
+      "Reset Craft Skills",
+      "Expansion",
+      "：",
+      "・",
+      "PP",
+      "Next",
+      "Date",
+      "Clan Point",
+      "Enemy",
+      "・崩化",
+      "?"
+     ]
+    }
+   }
+  }
+ }
+}

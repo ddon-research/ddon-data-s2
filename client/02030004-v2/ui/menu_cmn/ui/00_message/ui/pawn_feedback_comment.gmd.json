@@ -1,0 +1,487 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fd284575701ba3a2bee89b13333a45403c3164fa067392b982a8fde44fca44b0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 143325955,
+       "hash_b": 1913377295,
+       "name": "pawn_fb_01_comment",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2190731781,
+       "hash_b": 3352935836,
+       "name": "pawn_fb_02_comment",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4217693447,
+       "hash_b": 498637522,
+       "name": "pawn_fb_03_comment",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3630025151,
+       "hash_b": 434296694,
+       "name": "pawn_fb_01_001",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1344926332,
+       "hash_b": 882804697,
+       "name": "pawn_fb_01_002",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2664765698,
+       "hash_b": 2573579651,
+       "name": "pawn_fb_01_003",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2612036539,
+       "hash_b": 1852188295,
+       "name": "pawn_fb_01_004",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1431070917,
+       "hash_b": 3281851613,
+       "name": "pawn_fb_01_005",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3711456006,
+       "hash_b": 4007740530,
+       "name": "pawn_fb_01_006",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 331659384,
+       "hash_b": 1125807656,
+       "name": "pawn_fb_01_007",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3623052916,
+       "hash_b": 3684131899,
+       "name": "pawn_fb_01_008",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 420449546,
+       "hash_b": 1986811489,
+       "name": "pawn_fb_01_009",
+       "link": 34
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2714927633,
+       "hash_b": 1057662708,
+       "name": "pawn_fb_01_010",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1865312623,
+       "hash_b": 2465305774,
+       "name": "pawn_fb_01_011",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3881456300,
+       "hash_b": 3213739009,
+       "name": "pawn_fb_01_012",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 698792402,
+       "hash_b": 309786203,
+       "name": "pawn_fb_01_013",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 750986091,
+       "hash_b": 3849676127,
+       "name": "pawn_fb_01_014",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3795830805,
+       "hash_b": 1217287941,
+       "name": "pawn_fb_01_015",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1783362518,
+       "hash_b": 1710360490,
+       "name": "pawn_fb_01_016",
+       "link": 27
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1017853382,
+       "hash_b": 2785253914,
+       "name": "pawn_fb_02_001",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3034516997,
+       "hash_b": 2340407989,
+       "name": "pawn_fb_02_002",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2049172859,
+       "hash_b": 646248687,
+       "name": "pawn_fb_02_003",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2135326658,
+       "hash_b": 3515313131,
+       "name": "pawn_fb_02_004",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2981795004,
+       "hash_b": 2088524209,
+       "name": "pawn_fb_02_005",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 969846655,
+       "hash_b": 1358956830,
+       "name": "pawn_fb_02_006",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 4147266561,
+       "hash_b": 4244323140,
+       "name": "pawn_fb_02_007",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 856005133,
+       "hash_b": 1685465431,
+       "name": "pawn_fb_02_008",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 4260983155,
+       "hash_b": 3381467917,
+       "name": "pawn_fb_02_009",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 1160019560,
+       "hash_b": 2162944920,
+       "name": "pawn_fb_02_010",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2346226966,
+       "hash_b": 756079042,
+       "name": "pawn_fb_02_011",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 61648597,
+       "hash_b": 7113069,
+       "name": "pawn_fb_02_012",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3444589995,
+       "hash_b": 2912402231,
+       "name": "pawn_fb_02_013",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3358973714,
+       "hash_b": 1519659059,
+       "name": "pawn_fb_02_014",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 113849452,
+       "hash_b": 4151253609,
+       "name": "pawn_fb_02_015",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2394754991,
+       "hash_b": 3658697414,
+       "name": "pawn_fb_02_016",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3593051182,
+       "hash_b": 2054398721,
+       "name": "pawn_fb_03_001",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1583196141,
+       "hash_b": 1460663214,
+       "name": "pawn_fb_03_002",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2426490003,
+       "hash_b": 4210344436,
+       "name": "pawn_fb_03_003",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2512705066,
+       "hash_b": 234312432,
+       "name": "pawn_fb_03_004",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1530412372,
+       "hash_b": 2685165738,
+       "name": "pawn_fb_03_005",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3544974999,
+       "hash_b": 2372939781,
+       "name": "pawn_fb_03_006",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 498134505,
+       "hash_b": 545981023,
+       "name": "pawn_fb_03_007",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3649516517,
+       "hash_b": 3087405132,
+       "name": "pawn_fb_03_008",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 393992347,
+       "hash_b": 368910870,
+       "name": "pawn_fb_03_009",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2946946944,
+       "hash_b": 1553715843,
+       "name": "pawn_fb_03_010",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 1633303806,
+       "hash_b": 4049658073,
+       "name": "pawn_fb_03_011",
+       "link": 2
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 3912107837,
+       "hash_b": 3692867702,
+       "name": "pawn_fb_03_012",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 668134467,
+       "hash_b": 1910997548,
+       "name": "pawn_fb_03_013",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 582448890,
+       "hash_b": 2263093544,
+       "name": "pawn_fb_03_014",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3964378500,
+       "hash_b": 723460978,
+       "name": "pawn_fb_03_015",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1681892935,
+       "hash_b": 107181021,
+       "name": "pawn_fb_03_016",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<VAL> rented the pawn.",
+      "<VAL> went on an adventure with the pawn.",
+      "<VAL> crafted with the pawn.",
+      "Lovely coordination!",
+      "Avant-garde!",
+      "Cool!",
+      "Nice color scheme!",
+      "Yearns for the equipment!",
+      "Better than one's pawn!",
+      "Cute!",
+      "Cool huh!",
+      "About the same appearance as one's pawn",
+      "Quite nice set of clothes",
+      "Good coordination isn't it?",
+      "Appearance is somewhat lacking I wonder...",
+      "To be fashionable, use care!",
+      "So passé...",
+      "That sense is impossible to understand",
+      "Terrible color..",
+      "Without you, it would be hopeless",
+      "Too strong!",
+      "How long does it take to become that strong?",
+      "It was good work!",
+      "Was helped many times",
+      "It was a good assist!",
+      "Met my expectations",
+      "Thank you for giving me protection",
+      "Helped me out",
+      "It was a so-so kind of work",
+      "The next in line are expecting a bit better work",
+      "Not enough, I want you to become stronger",
+      "Nothing but devotion",
+      "Was so weak...",
+      "Something to rescue many times...",
+      "Was useless...",
+      "Something good came out!",
+      "Thanks to you, a nice item was made!",
+      "It turned out solid!",
+      "Good crafting ability!",
+      "Nice work was done!",
+      "It was a good assist!",
+      "Sufficiently worked for me",
+      "Met my expectations",
+      "Not bad ability",
+      "Give my regards to the next in line also",
+      "Crafting performance still needs work...",
+      "The next in line are expecting a bit better work",
+      "Nothing but devotion",
+      "The ability has a long way to go from being low...",
+      "Not enough experience",
+      "Do your best, OK?"
+     ]
+    }
+   }
+  }
+ }
+}

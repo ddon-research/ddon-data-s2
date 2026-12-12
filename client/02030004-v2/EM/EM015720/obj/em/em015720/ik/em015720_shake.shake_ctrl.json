@@ -1,0 +1,120 @@
+{
+ "class": "rShakeCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "shake_ctrl": {
+    "V15": {
+     "head": {
+      "frame": 30.0,
+      "cycle": 60.0,
+      "rate": 0.5
+     },
+     "records": [
+      {
+       "jnt_no": 0,
+       "shake_rot": 2.5,
+       "shake_axis": 0.5,
+       "shake_trans": 20.0,
+       "jnt_no_child": -1,
+       "child_rate": 1.0,
+       "axis": 1,
+       "flag": 0,
+       "ik": 15
+      },
+      {
+       "jnt_no": 81,
+       "shake_rot": 2.0,
+       "shake_axis": 3.0,
+       "shake_trans": 0.0,
+       "jnt_no_child": 0,
+       "child_rate": 0.5,
+       "axis": 2,
+       "flag": 0,
+       "ik": 15
+      },
+      {
+       "jnt_no": 6,
+       "shake_rot": 4.0,
+       "shake_axis": 3.0,
+       "shake_trans": 2.0,
+       "jnt_no_child": 0,
+       "child_rate": 0.8,
+       "axis": 4,
+       "flag": 0,
+       "ik": 15
+      },
+      {
+       "jnt_no": 10,
+       "shake_rot": 4.0,
+       "shake_axis": 3.0,
+       "shake_trans": 2.0,
+       "jnt_no_child": 0,
+       "child_rate": 0.8,
+       "axis": 4,
+       "flag": 0,
+       "ik": 15
+      },
+      {
+       "jnt_no": 14,
+       "shake_rot": 4.0,
+       "shake_axis": 3.0,
+       "shake_trans": 1.5,
+       "jnt_no_child": 0,
+       "child_rate": 0.8,
+       "axis": 4,
+       "flag": 0,
+       "ik": 15
+      },
+      {
+       "jnt_no": 18,
+       "shake_rot": 4.0,
+       "shake_axis": 3.0,
+       "shake_trans": 1.5,
+       "jnt_no_child": 0,
+       "child_rate": 0.8,
+       "axis": 4,
+       "flag": 0,
+       "ik": 15
+      },
+      {
+       "jnt_no": 100,
+       "shake_rot": 4.0,
+       "shake_axis": 0.0,
+       "shake_trans": 0.0,
+       "jnt_no_child": 0,
+       "child_rate": 0.8,
+       "axis": 3,
+       "flag": 0,
+       "ik": 15
+      },
+      {
+       "jnt_no": 105,
+       "shake_rot": 4.0,
+       "shake_axis": 0.0,
+       "shake_trans": 0.0,
+       "jnt_no_child": 0,
+       "child_rate": 0.8,
+       "axis": 0,
+       "flag": 0,
+       "ik": 15
+      },
+      {
+       "jnt_no": 92,
+       "shake_rot": 1.0,
+       "shake_axis": 1.0,
+       "shake_trans": 0.0,
+       "jnt_no_child": 0,
+       "child_rate": 0.2,
+       "axis": 1,
+       "flag": 0,
+       "ik": 15
+      }
+     ]
+    }
+   }
+  }
+ }
+}

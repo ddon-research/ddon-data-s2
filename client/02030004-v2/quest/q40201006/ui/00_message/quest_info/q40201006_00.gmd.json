@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e45c9fc6f31c264033164abd99b8a0d0068e4c0140317956db49c22005904836"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 700991410,
+       "hash_b": 207223343,
+       "name": "q40201006_00_346",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 700991410,
+       "hash_b": 207223343,
+       "name": "q40201006_00_346",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ミスリウ森林：物資供給",
+      "リンウッドに長期滞在、もしくは何度も来る予定の人はいるかしら？\r\n<LQIM>が<LQVA>つほど不足しているの\r\n急ぎではないから、考えてみてくれないかしら"
+     ]
+    }
+   }
+  }
+ }
+}

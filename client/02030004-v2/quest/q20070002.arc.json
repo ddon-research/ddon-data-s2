@@ -1,0 +1,58 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20070002",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20070002",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32800
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20070002",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32816
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20070002",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33536
+  },
+  {
+   "path": "quest\\20070002\\q20070002_st0100",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 33728
+  },
+  {
+   "path": "quest\\20070002\\st0100_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 33896
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20070002_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34520
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20070002_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34560,
+   "stream": {
+    "sha256": "8805fc3c631dfedf53065abe2160a6e7cf059caa22aeb4bcd0343dba2c988003",
+    "zlib": "eJztUl1PE1EQvXyaNGnUmPi89hdsQVETo2kompCgCRJ5JBVuaZO6C+2S2Lfe2wJSirUE5MMHC0asVFpIUQhU+iP8CdNtt48++Gh07nYbq2/EJyOTTDo9c86cuZO9N+AmrW0tpDnOWRnGVFvr9RB9qg3Tx2b/ezjf3T53wSnqFisb2EWsW61sYA6s26xsYN2WVzvm7IcHM0Pay0tuC+vAvPztS/9Xx0zbIwvrFPvcOeq3nb+S9pGzENFO/p3oJP9XdJCzOG38wDgNf7JLlq/Lstw1Issjzp5rfw84u2/+gchdPb8jN+SrxCW5Pco4DapTIWnYgwUBfgjRdxAtQjQC0QKwnFHYAZYCvqgnV7Cw2yq7+8ZBHjuV5Y8Cns4A2zIyz8vFF8DWgM+TW/ddA32Sa7DPdRvYPPA5JOvpPT0VB5YF/gw5wDJ2W21nqTr3XjTnN/X4K2CJ8mGkssar6zEk6pvotwIRpi/s1daOgG1X458qBSZmMF6fAQyZM6R8jJPzSG3sljU2EsCSOFrgPAYcZa+BHSMbbUxZzG7Tiwf421gjoU+/BR43TorASk2+CWsTtiV0wrf+prTdZk5E6Taa1U9QW8dVEpX9kxp7A2wZeMJUpIEv1L3tNqOUqq1jM1f+nKzspsz3iOWrsY3qEj5p29jM6rmCMJ49MmfHxNGEOvvr/EKEk8rHq2KfZhZuXkqLY/NFYPHaxqr53BXzADHykHqCoz7JqwYlzUclqtAnYcmjmX9CE3TU7/XTMSmgjno0v6oQN/VSqyuofhqS/IrkGKLjOOBuQFXHpF5V0YJqQOr1eRSFBhxkkE6oQdSopixIJ6doSMOP6ycq46eaAAAAAA=="
+   }
+  }
+ ]
+}

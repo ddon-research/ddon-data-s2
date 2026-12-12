@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "76c450991bc0ceee780d3b39d33b7399df19bd6f9c3a5e31fd10176e3f4093b4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 749861531,
+       "hash_b": 3914003888,
+       "name": "CUSTOM_SKILL_COMMAND_08_95",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1610623422,
+       "hash_b": 109130003,
+       "name": "CUSTOM_SKILL_COMMAND_08_92",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2039153257,
+       "hash_b": 1641196165,
+       "name": "CUSTOM_SKILL_COMMAND_08_93",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 893047116,
+       "hash_b": 2384031270,
+       "name": "CUSTOM_SKILL_COMMAND_08_94",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 531082549,
+       "hash_b": 669893276,
+       "name": "CUSTOM_SKILL_COMMAND_08_97",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2672763048,
+       "hash_b": 1146672653,
+       "name": "CUSTOM_SKILL_COMMAND_08_98",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2260994943,
+       "hash_b": 587943323,
+       "name": "CUSTOM_SKILL_COMMAND_08_99",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 103581410,
+       "hash_b": 1086216458,
+       "name": "CUSTOM_SKILL_COMMAND_08_96",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1181379757,
+       "hash_b": 2205343328,
+       "name": "CUSTOM_SKILL_COMMAND_08_100",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 819503398,
+       "hash_b": 3619922171,
+       "name": "CUSTOM_SKILL_COMMAND_08_101",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2869950395,
+       "hash_b": 705700694,
+       "name": "CUSTOM_SKILL_COMMAND_08_102",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3720165936,
+       "hash_b": 2124504525,
+       "name": "CUSTOM_SKILL_COMMAND_08_103",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 64620275,
+       "hash_b": 2459256946,
+       "name": "CUSTOM_SKILL_COMMAND_08_141",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2551009390,
+       "hash_b": 1866910687,
+       "name": "CUSTOM_SKILL_COMMAND_08_142",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ",
+      "セットボタンを押して詠唱後、<KC SHOOT>で放つ"
+     ]
+    }
+   }
+  }
+ }
+}

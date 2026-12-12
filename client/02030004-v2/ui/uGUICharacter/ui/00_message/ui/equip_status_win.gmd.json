@@ -1,0 +1,550 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bc331bf078d9d68fae99c8c8cb7c579baa1511cda8e0388c7d026d362e6a206a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 63014119,
+       "hash_b": 2650742976,
+       "name": "status_title_equip_status",
+       "link": 52
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2024325331,
+       "hash_b": 1109393988,
+       "name": "status_tab_equip",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4085108603,
+       "hash_b": 2011379994,
+       "name": "status_tab_anomaly_resist",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2779396749,
+       "hash_b": 2586498956,
+       "name": "status_tab_job_arisenpower",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1699420648,
+       "hash_b": 2310505141,
+       "name": "status_tab_skill_ability",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3825869836,
+       "hash_b": 2625529292,
+       "name": "status_tab_currency",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1339933866,
+       "hash_b": 3722321984,
+       "name": "status_heading_base_status",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4197843570,
+       "hash_b": 3809826426,
+       "name": "status_heading_attack_status",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2690936475,
+       "hash_b": 1448453627,
+       "name": "status_heading_difence_status",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 372218807,
+       "hash_b": 3397582279,
+       "name": "status_option_change_equipment",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3143115675,
+       "hash_b": 2161222450,
+       "name": "status_option_remove",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3590044936,
+       "hash_b": 1895752518,
+       "name": "status_tab_craft_review",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1090899436,
+       "hash_b": 3165564592,
+       "name": "status_heading_job_status",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2641885714,
+       "hash_b": 1690497624,
+       "name": "status_pawn_owner",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3197116998,
+       "hash_b": 407910876,
+       "name": "status_player_id",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 723360689,
+       "hash_b": 2500910703,
+       "name": "status_heading_debilitation_resist",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3528524569,
+       "hash_b": 2472290242,
+       "name": "status_heading_money",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 629635557,
+       "hash_b": 3280846004,
+       "name": "status_none",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 4265590778,
+       "hash_b": 613282975,
+       "name": "status_pawn_review_title",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1693501506,
+       "hash_b": 2297574300,
+       "name": "status_pawn_review_rental",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 4025338737,
+       "hash_b": 1569379518,
+       "name": "status_pawn_review_battle",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2912107856,
+       "hash_b": 1127704490,
+       "name": "status_pawn_review_craft",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 4118018754,
+       "hash_b": 313333249,
+       "name": "status_pawn_review_looks_ave",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 137233829,
+       "hash_b": 2259828044,
+       "name": "status_pawn_review_battle_ave",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2282196251,
+       "hash_b": 2900686093,
+       "name": "status_pawn_review_craft_ave",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3190462962,
+       "hash_b": 5872275,
+       "name": "status_gain_orb",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2227071069,
+       "hash_b": 1784204118,
+       "name": "status_gain_kakin",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2180178919,
+       "hash_b": 3846403796,
+       "name": "status_gain_total",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 1206900145,
+       "hash_b": 1513736028,
+       "name": "status_money_title",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1183495783,
+       "hash_b": 348122756,
+       "name": "status_ticket_title",
+       "link": 20
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 3901323442,
+       "hash_b": 524265879,
+       "name": "status_orb_class",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2670207321,
+       "hash_b": 3992034015,
+       "name": "status_heading_resist_status",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 1650987847,
+       "hash_b": 1868592323,
+       "name": "status_preset_title",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2779852011,
+       "hash_b": 3529534110,
+       "name": "status_preset_dialog_rename",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2032028930,
+       "hash_b": 1814049702,
+       "name": "status_preset_not_regist",
+       "link": 53
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 239082859,
+       "hash_b": 152725349,
+       "name": "status_preset_dialog_title",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1255860846,
+       "hash_b": 298455522,
+       "name": "status_preset_dialog_equip",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2322213215,
+       "hash_b": 2245836906,
+       "name": "status_preset_dialog_regist",
+       "link": 30
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 266162267,
+       "hash_b": 3316411681,
+       "name": "status_preset_default_name",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3098055370,
+       "hash_b": 4207224226,
+       "name": "status_select_equip_title",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3392109210,
+       "hash_b": 1385337038,
+       "name": "status_title_equip_status_eng",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1644969304,
+       "hash_b": 752096628,
+       "name": "status_orb_title",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1843882837,
+       "hash_b": 1720249500,
+       "name": "status_gain_param_ability_cost",
+       "link": 40
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 2626636864,
+       "hash_b": 4102309821,
+       "name": "status_gain_jewerly_slot",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 1649570827,
+       "hash_b": 222695751,
+       "name": "status_gain_main_pawn",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 4181302487,
+       "hash_b": 764755009,
+       "name": "status_gain_sub_pawn",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 4266912042,
+       "hash_b": 165800622,
+       "name": "status_select_performance_equip",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3738076100,
+       "hash_b": 1825118199,
+       "name": "status_select_mirage_equip",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 4000587433,
+       "hash_b": 3597301551,
+       "name": "status_sub_menu",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3294229731,
+       "hash_b": 2548042518,
+       "name": "status_error_storage_box_full",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3834499169,
+       "hash_b": 729407819,
+       "name": "status_buttonguide_equip",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1500574167,
+       "hash_b": 1168846616,
+       "name": "status_error_storage_bag_full",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 3694194568,
+       "hash_b": 2861856560,
+       "name": "status_total_job_level",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 3327053675,
+       "hash_b": 3010284779,
+       "name": "status_other_title",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1228557505,
+       "hash_b": 3967020291,
+       "name": "status_craft_title",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 52854745,
+       "hash_b": 416891373,
+       "name": "status_equip_jewelry_slot_num",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 2339849222,
+       "hash_b": 179335079,
+       "name": "status_equip_jewelry_category_num",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3387723648,
+       "hash_b": 2597318239,
+       "name": "status_heading_resist_details",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Status / Equipment",
+      "Status / Equipment",
+      "Debilitations / Resists",
+      "Jobs / Dragon Force",
+      "Skills / Augments",
+      "Currency",
+      "General",
+      "Attack",
+      "Defense",
+      "Change Equipment",
+      "Remove",
+      "Craft / Evaluation",
+      "Special",
+      "Arisen:",
+      "",
+      "Debilitation / Debilitation Resist",
+      "Money",
+      "None",
+      "Comprehensive Evaluation",
+      "Rental Total",
+      "Enemies Defeated",
+      "Craft Total",
+      "Average Appearance Rating",
+      "Average Battle Rating",
+      "Average Craft Rating",
+      "Orb",
+      "<CRS>",
+      "Total",
+      "Money",
+      "Ticket",
+      "Class",
+      "Other Status",
+      "Preset",
+      "Rename Preset",
+      "Unregistered",
+      "Preset Setting",
+      "Apply Preset",
+      "Register Preset",
+      "Preset",
+      "Please select equipment",
+      "Status",
+      "- Orb Tree -",
+      "Augment Points",
+      "Jewelry Slots",
+      "Main Pawn Contract Limit",
+      "Support Pawn Contract Limit",
+      "Select Performance Equipment",
+      "Select Dress Equipment",
+      "Sub-Menu",
+      "Storage box is full.",
+      "Equip",
+      "Item bag is full.",
+      "Total <VAL LV>",
+      "Other",
+      "Craft",
+      "Max jewelry that can be equipped: %d",
+      "%s (%d/%d)",
+      "Details"
+     ]
+    }
+   }
+  }
+ }
+}

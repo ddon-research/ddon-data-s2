@@ -1,0 +1,34 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "さあ、どうぞ",
+      "誇り高き者の命――\r\nどうか白竜様へ",
+      "やはり――そうか――",
+      "理を乱す者の手が――\r\n鈍色の手がすでに伸びている――",
+      "その手の主を――\r\n我は知っている――",
+      "よく覚えている――",
+      "その者は――",
+      "ディアマンテス――か",
+      "類い希な知力を持つが――\r\nその執念の他、学ぶことなし",
+      "レオ――\r\nその名を、どこで？",
+      "イリスからだ\r\nあなたは知っていたのか？",
+      "ああ――\r\n書物の中の住人としてな"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b321d6d3298436c0f402ab9d9afcaa72bcc96aee90d30df013740097e34fdefb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2787558064,
+       "hash_b": 2098027643,
+       "name": "TUTORIAL_STEP_164",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4064738217,
+       "hash_b": 1624406460,
+       "name": "TUTORIAL_STEP_315",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《トレジャーズロット》</COL>に挑戦すれば\r\n特別な装備やレアアイテム入手の\r\nチャンスがあります\r\n\r\n神殿のキャメロンか【<KC UI_GAME_MENU>】ゲームメニュー\r\n《オンラインショップ》の<COL ffdc78>《トレジャーズロット》</COL>\r\nから、《黄金石》や《シルバーチケット》と\r\n引き換えに抽選できます",
+      "当たるアイテムは期間限定のものや\r\n冒険に役立つもの、ファッションに関係\r\nするものなどさまざまです\r\n\r\n好きなシリーズカテゴリーを選択し\r\n黄金石やチケットを集めて\r\n目当てのアイテムをゲットしましょう"
+     ]
+    }
+   }
+  }
+ }
+}

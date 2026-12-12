@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3f874567a6343abb591c29201c3e20186e7789151fa012bb3f00eb8085d7db86"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3149465523,
+       "hash_b": 3972615305,
+       "name": "TUTORIAL_STEP_67",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1259928678,
+       "hash_b": 714745775,
+       "name": "TUTORIAL_STEP_66",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3684717312,
+       "hash_b": 278102003,
+       "name": "TUTORIAL_STEP_303",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2766851271,
+       "hash_b": 1821412751,
+       "name": "TUTORIAL_STEP_304",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 178654141,
+       "hash_b": 2414141411,
+       "name": "TUTORIAL_STEP_420",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ポーンはダメージを受け、体力が尽きると\r\n《行動不能》となり、さらに一定時間経過すると\r\nあなた同様《死亡状態》になってしまいます\r\n\r\n<COL ffdc78>行動不能になったポーンは\r\n一定時間内に覚者が接近して【<KC TOUCH>】で\r\n助け起こすことでその場復活します</COL>",
+      "<COL ffdc78>一定時間内に助け起こせなかった場合も、\r\n雇い主の覚者が倒れたポーンに触れ《復活力》か\r\n《黄金石》を与えることで、復活させられます</COL>\r\n\r\n　自身の《復活力》を与える\r\n　　　　　…体力全快でその場復活\r\n\r\n　自身の《黄金石》を与える\r\n　　　　　…体力全快、【強化】状態でその場復活",
+      "メインポーンが復活できず死亡状態のまま\r\n消えてしまった場合、<COL ffdc78>《ロスト状態》</COL>となり\r\n再呼び出しできなくなります\r\n\r\n<COL ffdc78>ロストしたポーンは、《ポーン郷》にある\r\n《異界の狭間》に再び囚われます</COL>\r\n\r\n《異界の狭間》を訪れ、救出してあげましょう\r\nそうすることで再び呼び出せるようになります",
+      "サポートポーンが復活できず倒れたまま\r\n消えてしまった場合、<COL ffdc78>《冒険回数》</COL>が１回分\r\n減り、待機状態に戻されます\r\n冒険回数が残っていれば、再呼び出し可能です\r\n\r\nポーンの戦線離脱は大きな戦力ダウンに\r\nなるため、行動不能のポーンは急いで\r\n助け起こしてあげましょう",
+      "また、特定の<OPCS>発動中はロストした\r\nメインポーンをリムストーンから直接救出\r\nできるようになります\r\n\r\nリムストーンのメニューから<COL ffdc78>《ポーンの救出》</COL>を\r\n選ぶことで、対象ポーンのレベルに応じた\r\nリムと引き換えに、すぐに復活させられます"
+     ]
+    }
+   }
+  }
+ }
+}

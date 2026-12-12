@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e54cb0314feadb4b581fdde8fbefc8ae738e117a6d22b55bc458498f319cfa35"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2172518702,
+       "hash_b": 2414093736,
+       "name": "q40000197_00_197",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2172518702,
+       "hash_b": 2414093736,
+       "name": "q40000197_00_197",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Eastern Zandora Materials Request",
+      "行商をやってる者だが、ザンドラ東部ではなかなか良質の<LQIM>が採れるのだ\r\n他方からも問い合わせが多くて品薄になっている\r\n<LQVA>個ほど納品してくれれば、相応の対価を支払おう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "887010e38d9823e5ad0c739b982491353457ec0bc5ac07e98b56baa6d123c892"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 4
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 6
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 7
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 8
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 9
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 10
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 11
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 12
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 13
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2513294301,
+       "hash_b": 3947600196,
+       "name": "SPOT_NAME_",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Breya Coast",
+      "Rotes",
+      "Moltova Lighthouse",
+      "Hidden Beach",
+      "Birdcall Rock",
+      "Seaside Cellar",
+      "Goblin Camp",
+      "Deserted Village of Ruflow",
+      "Blue Claw Beach",
+      "Roaring Tide Cave",
+      "腐臭の溜まり場",
+      "Lighthouse Old Well",
+      "Beach Underground Stores",
+      "Moltova Ruins"
+     ]
+    }
+   }
+  }
+ }
+}

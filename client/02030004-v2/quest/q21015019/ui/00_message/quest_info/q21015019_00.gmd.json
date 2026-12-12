@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "039d48eb9a525aa01c9d4cf3cb356dca6cd2facce51063e397cc33205797f52e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1158672991,
+       "hash_b": 2135714399,
+       "name": "q21015019_00_634",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1158672991,
+       "hash_b": 2135714399,
+       "name": "q21015019_00_634",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1158672991,
+       "hash_b": 2135714399,
+       "name": "q21015019_00_634",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1158672991,
+       "hash_b": 2135714399,
+       "name": "q21015019_00_634",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 68544891,
+       "hash_b": 1100833725,
+       "name": "q21015019_00_1254",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2621468428,
+       "hash_b": 374796802,
+       "name": "q21015019_00_1255",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4023378900,
+       "hash_b": 3993649347,
+       "name": "q21015019_00_1256",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2006607267,
+       "hash_b": 3116487036,
+       "name": "q21015019_00_1257",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "猛き尾と芳しき翼",
+      "【偶発討伐クエスト】\r\n出現した危険な魔物を追い詰め\r\n討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "最近話題のほら、通り魔物！\r\n弱い魔物だと思って斬り捨てたら、\r\n突然強い魔物の群れが現れて襲われるってやつ\r\n決まった魔物がやっている訳でもないんでしょ？\r\nやっぱり魔物の中にも派閥みたいのがあるのかな？",
+      "出現した魔物を討伐する",
+      "逃亡した魔物が残した痕跡を調べる",
+      "魔物の行方を追う",
+      "危険な魔物を追い詰め、止めを刺す"
+     ]
+    }
+   }
+  }
+ }
+}

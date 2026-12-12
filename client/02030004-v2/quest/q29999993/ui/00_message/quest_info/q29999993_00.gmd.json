@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1aeaea265e49ef8bdd2c2b51995438857eccd21c9c6f990e62815599a3708994"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2718695479,
+       "hash_b": 2812108461,
+       "name": "q29999993_00_303",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2718695479,
+       "hash_b": 2812108461,
+       "name": "q29999993_00_303",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2718695479,
+       "hash_b": 2812108461,
+       "name": "q29999993_00_303",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2718695479,
+       "hash_b": 2812108461,
+       "name": "q29999993_00_303",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4113347219,
+       "hash_b": 1189026165,
+       "name": "q29999993_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クエスト検証用ID５",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

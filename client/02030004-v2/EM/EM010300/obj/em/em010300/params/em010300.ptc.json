@@ -1,0 +1,20 @@
+{
+ "class": "rPartsCtrlTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "parts_ctrl_table": {
+    "V256": {
+     "records": [
+      {
+       "parts_key_no": 0,
+       "parts_disp": [4095, 0, 64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

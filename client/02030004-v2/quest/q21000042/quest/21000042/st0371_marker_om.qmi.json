@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 371,
+     "stage_no_name": "Raul's Arms and Armor Workshop",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [-55.823456, -23.750885, -708.9763],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [349.18402, -292.42004, 646.1552],
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

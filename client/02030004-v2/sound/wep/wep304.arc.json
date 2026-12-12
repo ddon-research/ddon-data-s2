@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\wp\\wp304\\000\\wave\\wp304_000_mvmt_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp304\\000\\wave\\wp304_000_mvmt_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp304\\000\\wave\\wp304_000_swing_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp304\\000\\wp304_000",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp304\\000\\wp304_000",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

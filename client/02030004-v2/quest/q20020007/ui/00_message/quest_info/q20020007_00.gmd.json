@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e01f44470c34609f1912fcf597b60291d1a8180eb32e5b1d1d74871b7c78be55"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4272117236,
+       "hash_b": 1730033565,
+       "name": "q20020007_00_236",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4272117236,
+       "hash_b": 1730033565,
+       "name": "q20020007_00_236",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4272117236,
+       "hash_b": 1730033565,
+       "name": "q20020007_00_236",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4272117236,
+       "hash_b": 1730033565,
+       "name": "q20020007_00_236",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2544999135,
+       "hash_b": 355008836,
+       "name": "q20020007_00_969",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3740572007,
+       "hash_b": 923386143,
+       "name": "q20020007_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1975039004,
+       "hash_b": 1651411997,
+       "name": "q20020007_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Situation on the Mountain Road",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "詳細ははっきりしないが、何らかの助けを欲する者が\r\n<NAME AREA>にいるらしい",
+      "あの渓谷、いまは相当治安が悪いみたいだぞ\r\n普通だと人が立ち入らないような奥地にまで\r\n騎士団やら覚者やらが出張っている\r\nあいつらはいいよ、武装してるからな\r\n俺達のような戦わない一般人は、ほとぼりが冷める\r\nまで危険区域を避けるしかない",
+      "Seek out the enemy on the mountain road",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

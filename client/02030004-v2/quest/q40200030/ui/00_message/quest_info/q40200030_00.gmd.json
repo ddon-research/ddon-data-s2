@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c5f8ff245d48afb10d1bb93ed1462f84f1183e0a7f08907457eedfca949f7904"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3965790009,
+       "hash_b": 1199701942,
+       "name": "q40200030_00_331",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3965790009,
+       "hash_b": 1199701942,
+       "name": "q40200030_00_331",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Bloodbane Isle Demon Extermination",
+      "魔赤島調査隊隊長として<LQEM>討伐令を出す！\r\n特定の魔物を集中して討伐することで、島の生態系への影響を調査する計画だ\r\n手が空いた者は<LQVA>匹、討伐してきてくれ"
+     ]
+    }
+   }
+  }
+ }
+}

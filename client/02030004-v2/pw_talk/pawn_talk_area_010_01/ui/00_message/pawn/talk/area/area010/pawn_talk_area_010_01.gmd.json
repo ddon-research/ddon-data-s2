@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "長く閉ざされ、秘匿された地――\r\n禁域といわれるだけある、不気味さです",
+      "不気味に改造された魔物たちが\r\nいつ何時現れるかしれません\r\n覚者さま、ご注意ください",
+      "あれほどの大きさの石像――\r\n誰かの姿を模したものでしょうか？",
+      "地面も岩も、なにやら妙な色合いですね\r\nかつての災いが影響したのでしょうか",
+      "複雑な地形ですね\r\n地図をよく見て歩かなければ迷いそうです"
+     ]
+    }
+   }
+  }
+ }
+}

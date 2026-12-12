@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c35c4c83d9dd5012fc09902efee8939401050c1164ce7e27aff2c4ed9d683bf6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3158600583,
+       "hash_b": 4261605063,
+       "name": "q21000082_00_362",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3158600583,
+       "hash_b": 4261605063,
+       "name": "q21000082_00_362",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3158600583,
+       "hash_b": 4261605063,
+       "name": "q21000082_00_362",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3158600583,
+       "hash_b": 4261605063,
+       "name": "q21000082_00_362",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1139057923,
+       "hash_b": 3831388282,
+       "name": "q21000082_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 812329435,
+       "hash_b": 469953211,
+       "name": "q21000082_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2822680492,
+       "hash_b": 1271495428,
+       "name": "q21000082_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1627141810,
+       "hash_b": 662774783,
+       "name": "q21000082_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "呪われし巨影",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "魔物ごとの弱点は把握しているかしら\r\nもし知らないならあそこには近づかないことね\r\nきっと何もできずに、ただ死ぬのを待つだけになるわ\r\n勇敢と無謀は似て非なるものだわ\r\nいい？　無知は、身を滅ぼすのよ",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

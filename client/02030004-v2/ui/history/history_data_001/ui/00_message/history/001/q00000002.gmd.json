@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7a894684e9fd2be27a82011154a81849e5c9763d82e7b3420f58bdab8ac5bd14"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3129693993,
+       "hash_b": 4186897648,
+       "name": "HISTORY_STEP_18",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　覚者を束ねるレオは、時折新人覚者を連れてきて我\r\n々に紹介する\r\n\r\n　特段の便宜を計るようにそれとなく伝えてくるの\r\nだ。なんらかの輝きを持つとレオが認めた者らしい\r\n\r\n　今日もひとり、新人を連れてきた。わたしには覚者\r\nの資質は皆目わからない。これは率直に認めるしかな\r\nい\r\n\r\n　しかし、覚者とて人である。人の善し悪しの見極め\r\nは、この神殿では年長の部類に入るわたしの使命だと\r\n密かに自認している\r\n\r\n　さて、あの覚者はどうだろう。レオの人使いの荒さ\r\nについてゆくことができるだろうか\r\n\r\n　ともあれ神殿に集う顔ぶれの変化は好ましいこと\r\nだ。新人が竜力の流れを活性化するような気がする\r\n\r\n　老いて、肉体ばかりか精神も鈍重になったが、わた\r\nしはまだここを去りたくはない。空気が淀み、その原\r\n因がたとえ自分だとしても退場はまだ先にしたい\r\n\r\n　故に、わたしは新しい顔を歓迎するのだ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "81fb73e2adf74e375ef40b83d743f6cb75c68081f4e57eec02d3fcfef539c8bc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 749518529,
+       "hash_b": 3739906250,
+       "name": "q60010001_00_50",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 749518529,
+       "hash_b": 3739906250,
+       "name": "q60010001_00_50",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 433073032,
+       "hash_b": 3570717237,
+       "name": "q60010001_00_1383",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1721414735,
+       "hash_b": 2832670793,
+       "name": "q60010001_00_1384",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2173021695,
+       "hash_b": 2199864202,
+       "name": "q60010001_00_1382",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hidell Plains Trial: What Lurks in the Catacombs",
+      "ハイデル平原の問題解決のため\r\nハイデル地下霊廟を調査し\r\n脅威となる敵に対処する",
+      "ハイデル地下霊廟を調査し脅威を探す",
+      "脅威となる敵を討伐する",
+      "Report to Alfred in Tel village"
+     ]
+    }
+   }
+  }
+ }
+}

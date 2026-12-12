@@ -1,0 +1,21 @@
+{
+ "class": "rQuestTextData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_text": {
+    "V2": {
+     "texts": [
+      {
+       "kind": 0,
+       "kind_name": "QUEST_TEXT_TYPE_NAME",
+       "msg_gmd_idx": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

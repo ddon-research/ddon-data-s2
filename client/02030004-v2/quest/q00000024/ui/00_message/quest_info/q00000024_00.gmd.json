@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ce4258a14077284f56432fa2213b95d943ea29673d4a224224d0ad1c72a10c72"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1762734680,
+       "hash_b": 578416714,
+       "name": "q00000024_00_24",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1762734680,
+       "hash_b": 578416714,
+       "name": "q00000024_00_24",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1812042899,
+       "hash_b": 899966769,
+       "name": "q00000024_00_1053",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 323685204,
+       "hash_b": 1235719501,
+       "name": "q00000024_00_1054",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2334035235,
+       "hash_b": 510395634,
+       "name": "q00000024_00_1055",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4170252795,
+       "hash_b": 3861952051,
+       "name": "q00000024_00_1056",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1623492492,
+       "hash_b": 2986026892,
+       "name": "q00000024_00_1057",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Great Alchemist",
+      "Fight Diamantes in a final battle in Mergoda",
+      "Head to the Burial Chamber in Mergoda",
+      "Face Diamantes",
+      "Defeat Diamantes",
+      "Defeat Diamantes in his transcended form",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

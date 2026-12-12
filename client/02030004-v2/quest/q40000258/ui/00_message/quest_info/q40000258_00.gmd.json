@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "14d26067df20018e1c22adc64691a03c6565c302c25bea7589bfa8b4f9687fb0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3569894490,
+       "hash_b": 1398983997,
+       "name": "q40000258_00_258",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3569894490,
+       "hash_b": 1398983997,
+       "name": "q40000258_00_258",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "資源の増補",
+      "またも資源の底が見え始めているな\r\n比較的手に入りやすい物――<LQIM>を、<LQVA>個程度確保しておこうではないか\r\nあまり危険は冒さぬ範囲でね"
+     ]
+    }
+   }
+  }
+ }
+}

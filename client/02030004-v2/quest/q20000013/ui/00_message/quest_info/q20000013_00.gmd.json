@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1efa8bb8ecb517a18234ee5606d1a1bf0a006c497b2f8fdae051779689fd2390"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3429056975,
+       "hash_b": 3327169254,
+       "name": "q20000013_00_222",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3429056975,
+       "hash_b": 3327169254,
+       "name": "q20000013_00_222",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3429056975,
+       "hash_b": 3327169254,
+       "name": "q20000013_00_222",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3429056975,
+       "hash_b": 3327169254,
+       "name": "q20000013_00_222",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2966112887,
+       "hash_b": 3744199180,
+       "name": "q20000013_00_956",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1847126314,
+       "hash_b": 3944944360,
+       "name": "q20000013_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1080734114,
+       "hash_b": 427333930,
+       "name": "q20000013_00_957",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Beloved Forest",
+      "メイリーフの願いを聞き入れ\r\n対象の敵を討伐する",
+      "いま<NAME AREA>にいる何者かが\r\n心配事に胸を曇らせ、覚者の助力を求めているようだ",
+      "あたしぃ、神殿には初めて来たんですよぉ\r\nもうほんとご立派で神々しくて、圧巻ですぅ\r\n働いてる方々もぉ、お美しいヒトばかりなんですねぇ\r\n中でもあたし、あの小さな女の子が気になったのぉ\r\n長くキレイな髪と、ちょっと影のあるヒトミ――\r\nかわいい悩み事でもあるのかなぁって",
+      "Seek out the creature threatening the forest",
+      "Defeat the enemy encountered",
+      "Report to Mayleaf"
+     ]
+    }
+   }
+  }
+ }
+}

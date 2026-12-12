@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "823ca48372d33c724f085b81e65d05bc3aa30f1cd7dcdd05150142f5bac2adae"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1109370794,
+       "hash_b": 521298246,
+       "name": "q00000012_00_12",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1109370794,
+       "hash_b": 521298246,
+       "name": "q00000012_00_12",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2089116152,
+       "hash_b": 4001449240,
+       "name": "q00000012_00_993",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3262351376,
+       "hash_b": 3500826153,
+       "name": "q00000012_00_994",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2093030453,
+       "hash_b": 2768336940,
+       "name": "q00000012_00_1545",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 256807149,
+       "hash_b": 1566427885,
+       "name": "q00000012_00_1546",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2535134874,
+       "hash_b": 177625938,
+       "name": "q00000012_00_1547",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 852652997,
+       "hash_b": 385430799,
+       "name": "q00000012_00_995",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4165040635,
+       "hash_b": 2273152548,
+       "name": "q00000012_00_996",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 148931118,
+       "hash_b": 1093592322,
+       "name": "q00000012_00_997",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Girl Clad in Darkness",
+      "再び姿を消したメイリーフを捜索し保護する",
+      "Talk to Pamela",
+      "Go to Lynwood Village to find more information",
+      "Talk to the Area Master of Mysree Grove, Christine",
+      "Complete one Mysree Grove World Quest",
+      "Report to Christine",
+      "Go to Lake Inias",
+      "Defeat the encountered enemy",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

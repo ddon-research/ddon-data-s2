@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ca566f52978e44984ae92fb9c19f2bc5cc9a015b47f3db908ce6fcc53c305438"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4135425624,
+       "hash_b": 3990430930,
+       "name": "q21016015_00_587",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4135425624,
+       "hash_b": 3990430930,
+       "name": "q21016015_00_587",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4135425624,
+       "hash_b": 3990430930,
+       "name": "q21016015_00_587",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4135425624,
+       "hash_b": 3990430930,
+       "name": "q21016015_00_587",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2758250353,
+       "hash_b": 1484151231,
+       "name": "q21016015_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1009912070,
+       "hash_b": 264095744,
+       "name": "q21016015_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1337820638,
+       "hash_b": 4158749377,
+       "name": "q21016015_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "賢者の眠る地",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "私の思い出の場所――\r\n侵食魔がよく現れて汚染されそうになってるみたい\r\nかなりの数が出没してるようなので\r\nもういけなくならないかが心配です",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

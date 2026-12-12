@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9be17e7d83207bf9fbd3192dc5ec7d7c47bd3722a55305797b10a926a91de9b7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2475595909,
+       "hash_b": 2049827801,
+       "name": "q60200050_00_172",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2475595909,
+       "hash_b": 2049827801,
+       "name": "q60200050_00_172",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2211444243,
+       "hash_b": 648331765,
+       "name": "q60200050_00_2426",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 463106148,
+       "hash_b": 1903120458,
+       "name": "q60200050_00_2427",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2103101853,
+       "hash_b": 3735233805,
+       "name": "q60200050_00_2428",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3842985962,
+       "hash_b": 2305340594,
+       "name": "q60200050_00_2429",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2854837946,
+       "hash_b": 1457899450,
+       "name": "q60200050_00_2430",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1106465813,
+       "hash_b": 4185056452,
+       "name": "q60200050_00_2432",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3651588706,
+       "hash_b": 2931389819,
+       "name": "q60200050_00_2433",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2800504229,
+       "hash_b": 3535439623,
+       "name": "q60200050_00_2434",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1052363730,
+       "hash_b": 2238781112,
+       "name": "q60200050_00_2435",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1295402762,
+       "hash_b": 2100143225,
+       "name": "q60200050_00_2436",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Spirit Lancer Tactics Trial: A Spirit Lance",
+      "In order to learn the basic tactics of Spirit Lancer,\r\nchallenge the trial of the Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "Attack the enemy with Thrust",
+      "Activate Aid",
+      "Avoid an enemy attack with Scar Move",
+      "Activate boost with Spirit Gauge",
+      "Cling to the enemy in the inner sanctum and attack using Irah Thrust",
+      "Reveal the Secret Core with Aid",
+      "Defeat the Cyclops",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

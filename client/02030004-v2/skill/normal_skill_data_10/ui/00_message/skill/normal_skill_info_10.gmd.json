@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2d00def804d2a9906058c6c8024c09399c424052f61bddbba3a0f346f690baa3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 822886268,
+       "hash_b": 1008560845,
+       "name": "NORMAL_SKILL_INFO_10_149",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1062605751,
+       "hash_b": 2563317242,
+       "name": "NORMAL_SKILL_INFO_10_150",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 495323186,
+       "hash_b": 469658465,
+       "name": "NORMAL_SKILL_INFO_10_158",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3473582250,
+       "hash_b": 1177216234,
+       "name": "NORMAL_SKILL_INFO_10_159",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3990532911,
+       "hash_b": 3307049585,
+       "name": "NORMAL_SKILL_INFO_10_151",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1094603974,
+       "hash_b": 593494764,
+       "name": "NORMAL_SKILL_INFO_10_152",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 882904340,
+       "hash_b": 1262813208,
+       "name": "NORMAL_SKILL_INFO_10_161",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2477978718,
+       "hash_b": 2125761895,
+       "name": "NORMAL_SKILL_INFO_10_153",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 285883853,
+       "hash_b": 1765714460,
+       "name": "NORMAL_SKILL_INFO_10_155",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3186547236,
+       "hash_b": 2403547777,
+       "name": "NORMAL_SKILL_INFO_10_156",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2554653437,
+       "hash_b": 2906165381,
+       "name": "NORMAL_SKILL_INFO_10_162",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3861687692,
+       "hash_b": 378638227,
+       "name": "NORMAL_SKILL_INFO_10_160",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1254640229,
+       "hash_b": 4042006286,
+       "name": "NORMAL_SKILL_INFO_10_163",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Stab continuously with the lance.",
+      "Swing the lance continuously over a wide range.",
+      "Stab the lance into the ground from above.\r\nThe power of the attack increases when performed from higher altitudes.",
+      "Swing the lance in mid-air.",
+      "Deploy a spiritual sphere that recovers health.\r\nThe sphere will stick to enemies when cast nearby them.\r\nCan be used mid-air.\r\n<COL ffdc78>LV UP: Becomes Aid More and sphere duration is\r\nextended.</COL>",
+      "Deploy a spiritual sphere that recovers health.\r\nThe sphere will stick to enemies when cast nearby them.\r\nThe duration of the sphere is extended.\r\nCan be used mid-air.",
+      "Avoid falls when knocked away by enemies.",
+      "Duck and avoid enemy attacks.\r\nIt is possible to increase the Spirit Gauge by\r\navoiding attacks with decent timing.\r\nEvasive distance is increased while in\r\nAttack Boost/Heal Boost.",
+      "Temporarily enhance attack skills.",
+      "Temporarily enhance support skills.\r\nAlso, when activated, it will restore the health of allies\r\nand significantly strengthen their resistance toward all\r\nstatus abnormalities.",
+      "Consume a portion of the Spirit Gauge,\r\nand cancel the active boost.",
+      "While climbing an enemy, pierce them with\r\nthe lance. Pressing the button repeatedly increases the \r\nnumber of attacks.",
+      "Consume a portion of the Spirit Gauge,\r\nand cancel the active boost."
+     ]
+    }
+   }
+  }
+ }
+}

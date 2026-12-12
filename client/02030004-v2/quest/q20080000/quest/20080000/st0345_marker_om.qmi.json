@@ -1,0 +1,89 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 345,
+     "stage_no_name": "Lighthouse Underground Stores",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [982.3512, -7.067169, 90.6817],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [2341.5947, -7.067169, 159.74867],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [4551.1553, 228.97931, -1309.6055],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [2702.9153, -7.067184, -3306.6436],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [1977.2584, -7.067169, -2601.9875],
+       "group_no": 5,
+       "unique_id": 1
+      },
+      {
+       "pos": [982.3512, -7.067169, 90.6817],
+       "group_no": 6,
+       "unique_id": 1
+      },
+      {
+       "pos": [2341.5947, -7.067169, 159.74867],
+       "group_no": 7,
+       "unique_id": 1
+      },
+      {
+       "pos": [4551.1553, 228.97931, -1309.6055],
+       "group_no": 8,
+       "unique_id": 1
+      },
+      {
+       "pos": [2702.9153, -7.067184, -3306.6436],
+       "group_no": 9,
+       "unique_id": 1
+      },
+      {
+       "pos": [1977.2584, -7.067169, -2601.9875],
+       "group_no": 10,
+       "unique_id": 1
+      },
+      {
+       "pos": [-369.67285, -7.067169, -3070.9585],
+       "group_no": 11,
+       "unique_id": 1
+      },
+      {
+       "pos": [-968.7833, -107.258514, 1232.0829],
+       "group_no": 12,
+       "unique_id": 1
+      },
+      {
+       "pos": [-319.90964, -7.067169, -2561.223],
+       "group_no": 13,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1568.0474, -107.258484, 642.8439],
+       "group_no": 14,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

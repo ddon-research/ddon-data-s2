@@ -1,0 +1,262 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 6608,
+     "polygon_num": 4844,
+     "texture_num": 0,
+     "bounding_sphere": [62.408447, -49.128723, -98.96094, 1983.8778],
+     "bounding_box": [-1338.8672, -557.4524, -1478.2883, 0.0, 1463.6841, 459.19495, 1280.3665, 0.0],
+     "model_info": {
+      "middist": 5000,
+      "lowdist": 10000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [62.408447, -49.128723, -98.96094, 2030.889]
+      }
+     ],
+     "materials": [
+      "SCR002_Albd__41",
+      "SCR002_Albd__40",
+      "SCR002_Albd__39",
+      "SCR002_Albd__133",
+      "SCR001_AlbedoNormal__rock",
+      "SCR002_Albd__134"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 628,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 1278,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 627,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [94.488525, 16.802979, -47.625732, 1568.6875],
+         "aabb": [-1187.6831, -425.589, -1133.5312, 0.0, 1376.6602, 459.19495, 1038.2798, 0.0],
+         "obb": [0.74544257, 0.029349284, -0.6659234, 0.0, 0.66185635, 0.08600655, 0.74468046, 0.0, -0.07912961, 0.9958622, -0.044687934, 0.0, 154.81664, 41.644905, -129.53552, 1.0, 1408.4404, 623.80225, 507.16937, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 65535,
+       "vertex_num": 40,
+       "parts_no": 0,
+       "material_no": 1,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 628,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 1278,
+       "index_num": 96,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 2,
+       "min_index": 628,
+       "max_index": 667,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [156.0669, 290.3061, -97.94849, 1493.476],
+         "aabb": [-1120.0623, 207.76672, -1152.3545, 0.0, 1432.196, 372.84546, 956.4575, 0.0],
+         "obb": [0.8089736, 0.07338065, -0.58324707, 0.0, 0.5833353, 0.022455217, 0.81192106, 0.0, -0.07267624, 0.99705124, 0.024639849, 0.0, 253.57162, 313.9085, -107.67939, 1.0, 1401.9167, 611.7296, 56.351906, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 65535,
+       "vertex_num": 548,
+       "parts_no": 0,
+       "material_no": 2,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 668,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 1374,
+       "index_num": 1548,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 3,
+       "min_index": 668,
+       "max_index": 1215,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [142.48047, -31.170654, -81.40338, 1611.318],
+         "aabb": [-1178.7231, -516.745, -1193.7974, 0.0, 1463.6841, 454.4037, 1030.9906, 0.0],
+         "obb": [0.7699091, 0.13969912, -0.62267506, 0.0, 0.6296096, -0.0071514635, 0.77687883, 0.0, -0.10407623, 0.99016815, 0.09346188, 0.0, 224.23383, -23.159557, -124.347664, 1.0, 1496.1238, 617.59485, 433.34027, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 65535,
+       "vertex_num": 3950,
+       "parts_no": 0,
+       "material_no": 3,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 1216,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 2922,
+       "index_num": 8616,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 4,
+       "min_index": 1216,
+       "max_index": 5165,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-135.16235, -325.66223, 112.0697, 1215.1566],
+         "aabb": [-1304.5166, -509.8053, -300.72937, 0.0, 1034.1919, -141.51917, 524.8688, 0.0],
+         "obb": [0.96545935, 0.09120171, -0.24407056, 0.0, 0.25009078, -0.06158177, 0.96626204, 0.0, -0.07309446, 0.9939265, 0.0822634, 0.0, -125.37605, -331.77762, 141.54323, 1.0, 1212.0834, 184.4426, 85.1803, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 65535,
+       "vertex_num": 674,
+       "parts_no": 0,
+       "material_no": 4,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 5166,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 11538,
+       "index_num": 1584,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 5,
+       "min_index": 5166,
+       "max_index": 5839,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-142.93213, -317.03186, 113.996124, 1168.752],
+         "aabb": [-1270.7214, -471.9635, -258.00323, 0.0, 984.8572, -162.10022, 485.99548, 0.0],
+         "obb": [0.9665339, 0.08967547, -0.24035504, 0.0, 0.24409802, -0.033248905, 0.9691804, 0.0, -0.07892016, 0.9954159, 0.0540258, 0.0, -138.84517, -316.50253, 129.69267, 1.0, 1168.3643, 130.77768, 67.4189, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 65535,
+       "vertex_num": 768,
+       "parts_no": 0,
+       "material_no": 5,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 5840,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 13122,
+       "index_num": 1410,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 6,
+       "min_index": 5840,
+       "max_index": 6607,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-20.46814, -371.30737, -98.96094, 1905.2312],
+         "aabb": [-1338.8672, -557.4524, -1478.2883, 0.0, 1297.9309, -185.16235, 1280.3665, 0.0],
+         "obb": [0.7401398, 0.09972907, -0.6650167, 0.0, 0.66816694, 0.002411585, 0.7440075, 0.0, -0.07580293, 0.99501175, 0.06485076, 0.0, 54.974735, -378.0276, -40.743843, 1.0, 1883.96, 359.2073, 39.300964, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:158592-bytes:sha256-of-text:1247ca488fb42b86",
+     "indices": "omitted:base64:29064-bytes:sha256-of-text:f22e0c40c95da164"
+    }
+   }
+  }
+ }
+}

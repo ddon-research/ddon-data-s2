@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あの、お願いしているアイテムは\r\nいかがでしょうか？",
+      "どうしても、“あれ”の錬成に必要なのです――！",
+      "これはまさに、探していた品！\r\nありがとうございます\r\nこれでようやく“あれ”が――ウフフ――！",
+      "もし――、見慣れぬ方\r\nあるアイテムを私に譲ってはいただけないでしょうか",
+      "“あれ”の錬成にどうしても必要な\r\n欠かせぬものなのです",
+      "どうか――何卒お願いします\r\n相応の対価はお支払いしますので"
+     ]
+    }
+   }
+  }
+ }
+}

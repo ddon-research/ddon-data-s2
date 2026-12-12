@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "69dff4174692108c30d446d4dccb013a011dbb9625443793b45ce41a65570bd8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 135750623,
+       "hash_b": 817333895,
+       "name": "q90000414_00_65",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 135750623,
+       "hash_b": 817333895,
+       "name": "q90000414_00_65",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 135750623,
+       "hash_b": 817333895,
+       "name": "q90000414_00_65",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 135750623,
+       "hash_b": 817333895,
+       "name": "q90000414_00_65",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Dazzling Gold",
+      "",
+      "The Dazzling Gold (Final Reward)",
+      "健闘を讃え報酬を配分する\r\nこの経験を活かしさらなる精進に励んでくれ\r\n黄金竜は必ずまた来る、次回も協力よろしく頼む"
+     ]
+    }
+   }
+  }
+ }
+}

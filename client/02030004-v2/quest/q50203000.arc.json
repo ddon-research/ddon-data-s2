@@ -1,0 +1,66 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q50203000",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q50203000_00",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q50203000_00",
+   "type_id": 323398500,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q50203000",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q50203000",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q50203000",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "quest\\50203000\\q50203000_st0124",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\50203000\\st0124_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\50203000\\fa005_marker_npc",
+   "type_id": 447335827,
+   "quality": 2
+  },
+  {
+   "path": "quest\\50203000\\npc\\npc_eli",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\50203000\\npc\\npc_garu",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\50203000\\npc\\npc_liz",
+   "type_id": 1723094544,
+   "quality": 2
+  }
+ ]
+}

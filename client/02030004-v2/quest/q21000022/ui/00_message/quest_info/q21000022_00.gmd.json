@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6ab980ab0afb94080100634e31280bf3fe89c18160e0fa9817c3aa50f342310c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1121833836,
+       "hash_b": 639212263,
+       "name": "q21000022_00_334",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1121833836,
+       "hash_b": 639212263,
+       "name": "q21000022_00_334",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1121833836,
+       "hash_b": 639212263,
+       "name": "q21000022_00_334",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1121833836,
+       "hash_b": 639212263,
+       "name": "q21000022_00_334",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3754705066,
+       "hash_b": 3776072748,
+       "name": "q21000022_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1201260253,
+       "hash_b": 3067731347,
+       "name": "q21000022_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 873875973,
+       "hash_b": 1317367634,
+       "name": "q21000022_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "騎士の誇りに懸けて",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "騎士団の中にも、努力を欠かさない\r\nストイックな人がいるんだって\r\nまあ、その気持ちはけっこうなことだけどね――\r\n努力したって、どうせ覚者様にはかなわないのにね\r\nだって、「もと」が違うんだからさ――",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

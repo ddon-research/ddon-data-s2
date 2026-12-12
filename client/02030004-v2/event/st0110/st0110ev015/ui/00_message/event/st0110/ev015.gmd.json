@@ -1,0 +1,34 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "セシリー――",
+      "セシリーはどこだ",
+      "今一度訊こう",
+      "セシリーはどこだ――",
+      "そんな奴、知らねえよ！",
+      "逃げ――",
+      "逃げろ！",
+      "黒き鎧をまといし者よ",
+      "ここは我が大地、レスタニア",
+      "ゆめゆめ忘れるな！",
+      "ん！？",
+      "うっ――"
+     ]
+    }
+   }
+  }
+ }
+}

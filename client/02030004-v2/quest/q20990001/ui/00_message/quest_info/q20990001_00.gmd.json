@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "52d7b88ddddab8cfca1b2a409f6d8aa0b89f435bf68da80bfdef11ad3fbbe9db"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2202866623,
+       "hash_b": 1760563911,
+       "name": "q20990001_00_268",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2202866623,
+       "hash_b": 1760563911,
+       "name": "q20990001_00_268",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2202866623,
+       "hash_b": 1760563911,
+       "name": "q20990001_00_268",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2202866623,
+       "hash_b": 1760563911,
+       "name": "q20990001_00_268",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2001665253,
+       "hash_b": 1504375843,
+       "name": "q20990001_00_1060",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2001665253,
+       "hash_b": 1504375843,
+       "name": "q20990001_00_1060",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Separation and Completion",
+      "テオドールの願いを聞き入れ\r\n望む物品を集める",
+      "<NAME AREA>の何処かに\r\n覚者の探索能力を見込み、相談したい者がいるという",
+      "この前に、テオドールさんとお話しした際\r\n急ぎの用向きではなさそうでしたが\r\n何か頼みごとを、依頼できそうな方を\r\nお探しのようでした\r\nなんとなくですが、どんな用向きかは\r\n想像できちゃいますけどね",
+      "Deliver <SQDI NAME> x<SQDI NUM> to Theodor (need: <SQDI DNUM>)",
+      "Deliver <SQDI NAME> x<SQDI NUM> to Theodor (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

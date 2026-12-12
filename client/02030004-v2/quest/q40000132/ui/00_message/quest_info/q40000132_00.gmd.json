@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "346f464c242539ae8af11d67b2af9c16700a6c3b4b34e77612cca5fb75871b84"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1683029568,
+       "hash_b": 1752583923,
+       "name": "q40000132_00_132",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1683029568,
+       "hash_b": 1752583923,
+       "name": "q40000132_00_132",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Resupply",
+      "よぉ。今ちょっと手が離せなくてな、誰か仕入れ仕事を頼まれてくれないか？\r\n<LQIM>を<LQVA>つばかりよろしく頼むよ\r\nなあに、そこら辺ですぐ手に入るさ\r\n小遣い稼ぎのつもりでよろしく"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2321da10aa81e78413d725b7fe115d5ee83130e85a9c27fc9d2c140bd4d3c627"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 4
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 6
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 7
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 8
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 9
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 10
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 11
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 12
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 13
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 14
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 15
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 16
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 17
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 18
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 19
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 20
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 21
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "平原と山岳地帯の中ほどに位置する大渓谷\r\n渓流と針葉樹林の茂る美しい景観が最大の魅力\r\n自然だけではなく、旧白騎団の古城、見張り塔\r\nなど遺構も数多く存在し、かつてここが繁栄の地で\r\nあった事を偲ばせる",
+      "険しい渓谷にしがみつくように残された小村\r\nかつて、ドリード城主が健在だった時代は賑わって\r\nいたが、北部オーク軍の動きが活発化した頃から\r\n強力な魔物の襲撃もあり、徐々に人が離れた\r\nしかし、景観や古城に魅せられる探訪者は多い",
+      "ひょうきんな軽業師、チェスターが住む家\r\n登ることと身ごなしにかけては卓越した\r\n技能を誇る彼に師事すれば、《シーカー》\r\nとしてより高みを目指すことができるだろう",
+      "旧時代、ドリード城と周辺の警戒のため建てられた\r\n監視塔。ダウが関所で封鎖される前は、騎士団詰め所\r\nとして前時代と同じく利用されていたが、侵入した\r\nオーク軍との一戦により壊滅、再び廃墟と化した\r\n現在は、死肉に集ったハーピーが占拠している",
+      "ダウ渓谷の滝近くにある浅瀬。ここはもともと\r\nサルファーリザードの棲息地帯だが、とりわけ\r\n大きく強力な個体が確認された。この個体\r\n《タイガーテール・サルファー》については\r\n特に注意する必要がある",
+      "崖上にある自然洞窟\r\n各種鉱石の採掘場として人の手が入った\r\n時期もあるものの、過去に恐ろしい魔物\r\nの住処となったことで封鎖されていた",
+      "ドリード城近くの地下墓地\r\n城が白衛騎士団の本拠地であった頃、処罰された\r\n罪人や獄死した者を葬っていた場所であり\r\n今なお重く冷たい空気が漂っている",
+      "ダウ渓谷東部、最も標高の高い崖上に、石象の並ぶ\r\n奇妙な空間がある。そこに、昔ジンゲンに甚大な\r\n被害を出したスフィンクスが再び姿を現した\r\n《妖歌のローレライ》と呼ばれるこのスフィンクスを\r\n確認した際は、急ぎ手を打つ必要がある",
+      "バートランド北部、カタコンベ付近の木立\r\n逃げ惑う姿勢のまま石と化した人影が木陰に\r\n多数紛れているのが発見され、ジンゲンの\r\n村人を恐怖に陥れた",
+      "廃墟の地下食糧庫。腐った食べ物を求めて\r\n不死者がぞろぞろ入り込んだという噂があり\r\nジンゲンの民は気味悪がっている",
+      "渓谷の一軒家の裏手にある井戸\r\nまだ掘削中らしく、水源には届いて\r\nいないようだ",
+      "ドリード城にほど近い廃墟の地下ワイン庫\r\nかつては城に献上するワインが集められて\r\nいたそうだが、現在は見る影もない",
+      "廃墟傍にある古井戸\r\nなぜ「閉ざされた」と呼ばれているかに\r\nついては詳しく知られていない",
+      "ドリード監視塔の地下、かつて白衛騎士団\r\nの詰め所だった跡地\r\nハイデルに神殿が築かれてからもダウを守る\r\n要所だったが、二十年以上前オークに攻められ\r\n無人になった。今も騎士の骸が彷徨っている",
+      "ダウ渓谷、一軒家に近い崖際にある坑道\r\n中には鉱員のなれの果てや野盗、小鬼\r\nなどが住みついている\r\nところどころ、爆薬があれば破壊できる\r\n岩壁が存在する",
+      "旧時代、各地に祭られた白竜の祭壇の一つ\r\n渓谷深くにひっそりとたたずんでいるが\r\n風景と相まって廃墟化した今も美しさが残る",
+      "ダウ渓谷にそびえ立つ古城廃墟\r\n３００年前は騎士団長が城主を務めレスタニアの\r\n守りを担っていたが、白竜が墜ちた後に捨てられ\r\n今に至る。内部には住みついた魔物だけでなく\r\n旧時代の遺物も多く残されているらしい",
+      "ダウ平原中央に存在する水路跡\r\n内部には川の水が流れ込んでおり、同時に周囲\r\nに生息するサルファーリザードも多数\r\n入りこんでいる",
+      "かつて、ドリード城主がドリード監視塔と城を\r\n繋ぐために作ったと言われる地下道\r\nそのため入口の一つは塔の近くに、もう一つは\r\n城のどこかと繋がっているらしい\r\n罪人の墓地としても利用されたようだ",
+      "かつてドリード城からハイデルへの物資搬入\r\nなどに使われていた地下通路\r\nドリード城が捨てられると同時に封鎖され\r\n現在は朽ちた物資もそのままになっている",
+      "ドリード城内、《地下通用口》から繋がる水路\r\nもとはドリード城と河川の運搬路を繋ぐ連絡路\r\nであったようだが、城の牢で獄死した者の骨や\r\n入りこんだ魔物、瘴気が溜まり本来の機能は\r\n失われて久しい",
+      "<COL ffdc78>【宝飾】の扉あり</COL>\r\nダウ渓谷の北にある関所のすぐ裏手にある井戸\r\n何年も前に井戸としての機能を失い、不便な場所に\r\nあったこともあって、修理もされずに放置されていた\r\nいつしかその存在すら忘れられていた"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "65c164a966353f34e8616c39b8475018270eed25eaf1db7850912eace1c5521e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1900752423,
+       "hash_b": 1078229124,
+       "name": "TUTORIAL_STEP_131",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3911100496,
+       "hash_b": 395307323,
+       "name": "TUTORIAL_STEP_130",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ファイターはあらゆる戦闘場面で\r\n汎用的に立ち回ることができますが\r\nとりわけ近接物理攻撃に優れています\r\n\r\n接近し、盾で敵の攻撃をいなしながら\r\n的確に攻撃することが基本になります",
+      "盾はカウンター攻撃の起点として使ったり、\r\n仲間を高所に跳ねあげることもできます\r\n\r\n魔法耐性は低いので、敵からの属性攻撃には\r\n仲間のサポートが必要です\r\n\r\n得手不得手を理解し、積極的に敵陣に\r\n斬り込みダメージを奪いましょう"
+     ]
+    }
+   }
+  }
+ }
+}

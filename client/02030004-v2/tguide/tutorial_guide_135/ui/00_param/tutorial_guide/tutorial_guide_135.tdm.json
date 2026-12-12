@@ -1,0 +1,31 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 135,
+     "title_gmd_idx_text": "Customizing Equipment",
+     "category_gmd_idx": 401,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 141
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 141
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 141
+      }
+     ]
+    }
+   }
+  }
+ }
+}

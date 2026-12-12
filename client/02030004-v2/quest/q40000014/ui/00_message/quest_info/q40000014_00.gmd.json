@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7ec48707fbd7f869defc2536fe9121a145cf6320b672099b6b82018e2d12c38d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2802772235,
+       "hash_b": 3224486473,
+       "name": "q40000014_00_14",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2802772235,
+       "hash_b": 3224486473,
+       "name": "q40000014_00_14",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Plea for Craft Materials",
+      "<LQIM>を<LQVA>個、融通してくれないか？\r\nクラフトに必要なんだが、仕入れに出る時間が無くってさ\r\n悪ぃ、頼むよ！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,334 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "79b8530dacd8a771132cde2407c3448ade292722a29c93d8ccce07d61d7aff1b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3408815115,
+       "hash_b": 2822378131,
+       "name": "CLAN_KYOTEN_MSG_EXT_SUB_TITLE",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1431547712,
+       "hash_b": 449503202,
+       "name": "CLAN_KYOTEN_MSG_EXT_TITLE",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3628298026,
+       "hash_b": 1823454505,
+       "name": "CLAN_KYOTEN_MSG_EXT_ITEM",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3388471876,
+       "hash_b": 3150483646,
+       "name": "CLAN_KYOTEN_MSG_EXT_PRICE",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1470917872,
+       "hash_b": 3378730982,
+       "name": "CLAN_KYOTEN_MSG_EXT_BOUGHT",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1862145738,
+       "hash_b": 1904262784,
+       "name": "CLAN_KYOTEN_MSG_EXT_DETAIL",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 78215212,
+       "hash_b": 3062215901,
+       "name": "CLAN_KYOTEN_MSG_EXT_CONDITION",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4126290300,
+       "hash_b": 1104659610,
+       "name": "CLAN_KYOTEN_MSG_EXT_NEED_LV",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1459714665,
+       "hash_b": 3448189642,
+       "name": "CLAN_KYOTEN_MSG_EXT_BOUGHT_FUNC_NOTICE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3614592671,
+       "hash_b": 3422170214,
+       "name": "CLAN_KYOTEN_MSG_EXT_BOUGHT_PAWN_EXPEDITION",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 490968334,
+       "hash_b": 4013712413,
+       "name": "CLAN_KYOTEN_MSG_EXT_BUY_FUNC_CONFIRM",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3643105176,
+       "hash_b": 2941035780,
+       "name": "CLAN_KYOTEN_MSG_EXT_NEED_ITEM",
+       "link": 12
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3917156778,
+       "hash_b": 3979759726,
+       "name": "CLAN_KYOTEN_MSG_EXT_BUFF_EFFECT",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3184343615,
+       "hash_b": 2910544491,
+       "name": "CLAN_KYOTEN_MSG_EXT_ACTIVE",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3107015455,
+       "hash_b": 71099106,
+       "name": "CLAN_KYOTEN_MSG_EXT_BUY_BUFF_CONFIRM",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3802642220,
+       "hash_b": 389334310,
+       "name": "CLAN_KYOTEN_MSG_EXT_BOUGHT_BUFF_NOTICE",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 111503375,
+       "hash_b": 140392226,
+       "name": "CLAN_KYOTEN_MSG_EXT_ERR_ALREADY_BOUGHT",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3538031927,
+       "hash_b": 956539902,
+       "name": "CLAN_KYOTEN_MSG_EXT_ERR_NO_AUTHORITY",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 976871192,
+       "hash_b": 1836315485,
+       "name": "CLAN_KYOTEN_MSG_EXT_ERR_NOT_ENOUGH_CONDITION",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1838483438,
+       "hash_b": 3566696687,
+       "name": "CLAN_KYOTEN_MSG_EXT_ERR_NOT_ENOUGH_CP",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2452208827,
+       "hash_b": 3067007279,
+       "name": "CLAN_KYOTEN_MSG_EXT_ERR_ALREADY_ACTIVE",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2651745494,
+       "hash_b": 2231981127,
+       "name": "CLAN_KYOTEN_MSG_EXT_BUFF_TITLE",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1821356010,
+       "hash_b": 1787562924,
+       "name": "CLAN_KYOTEN_MSG_EXT_BUFF_SUB_TITLE",
+       "link": 13
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3894734494,
+       "hash_b": 3026359418,
+       "name": "CLAN_KYOTEN_MSG_EXT_CONCIERGE_TITLE",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 606894700,
+       "hash_b": 3814607982,
+       "name": "CLAN_KYOTEN_MSG_EXT_CONCIERGE_SUB_TITLE",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1857795606,
+       "hash_b": 53759706,
+       "name": "CLAN_KYOTEN_MSG_EXT_CONCIERGE",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1881445017,
+       "hash_b": 2286552065,
+       "name": "CLAN_KYOTEN_MSG_EXT_ERR_NOT_CHANGE_AUTHORITY",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2711051096,
+       "hash_b": 737043276,
+       "name": "CLAN_KYOTEN_MSG_EXT_ERR_ALREADY_SET",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3429373787,
+       "hash_b": 2761191178,
+       "name": "CLAN_KYOTEN_MSG_EXT_CATEGORY_BUFF",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1848674121,
+       "hash_b": 2130175535,
+       "name": "CLAN_KYOTEN_MSG_EXT_CATEGORY_EXT",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 4273958048,
+       "hash_b": 3619757467,
+       "name": "CLAN_KYOTEN_MSG_EXT_CATEGORY_PAWN_EXP",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3866004979,
+       "hash_b": 339493129,
+       "name": "CLAN_KYOTEN_MSG_EXT_APPLY",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 4167180110,
+       "hash_b": 697043072,
+       "name": "CLAN_KYOTEN_MSG_EXT_BUY_CONCIERGE_CONFIRM",
+       "link": 29
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1432527302,
+       "hash_b": 204786591,
+       "name": "CLAN_KYOTEN_MSG_EXT_BOUGHT_CONCIERGE_NOTICE",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hall Expansion",
+      "Hall Expansion",
+      "Expansion Item",
+      "Price",
+      "Purchased",
+      "Details",
+      "Purchase Requirements",
+      "Clan <VAL LV> or more",
+      "<VAL>を購入しました\r\n次回、クラン拠点へ訪れた時に反映されます",
+      "Purchased Pawn Expedition Corps",
+      "以下を購入します。よろしいですか？\r\n　拡張項目：<VAL>\r\n　購入価格：<VAL CP>",
+      "Purchased <VAL>",
+      "Support Effect",
+      "Active",
+      "以下を購入します。よろしいですか？\r\n　支援効果：<VAL>\r\n　購入価格：<VAL CP>",
+      "<VAL>を発動しました\r\n本日のポーン遠征隊の派遣に反映されます",
+      "Already purchased",
+      "クランポイントを使用する権限が与えられていません",
+      "購入条件が満たされていません",
+      "クランポイントが足りません",
+      "すでに発動中の効果です",
+      "Pawn Expedition Support",
+      "Pawn Expedition Support",
+      "Clan Officer",
+      "Clan Officer",
+      "Staff",
+      "You do not have permission to change it.",
+      "すでに設定されています",
+      "ポーン遠征隊支援",
+      "クラン拠点拡張",
+      "ポーン遠征隊拡張",
+      "設定中",
+      "クラン執務官を変更します。よろしいですか？\r\n　スタッフ：<VAL>\r\n　購入価格：<VAL CP>",
+      "クラン執務官を<VAL>に変更しました"
+     ]
+    }
+   }
+  }
+ }
+}

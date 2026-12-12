@@ -1,0 +1,45 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\edit_btn",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_craftlv_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_craftlv",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\radio_btn",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_rimstone\\pawnvote",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\PawnReviewEdit_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "231be6e6216349878f85d87cc4b4b360fe2ab4d80ef259772dc8ab096f1121eb",
+    "zlib": "eJxz93VhYGJmZEAGrFDcD8RuQMwOxCGpFSXhqUlg+cVJn2atkL2lAVMP0r3bjDG+YErFHDmoGBMQrzGrFduwNyjJFirGDMRHYpv3LLjvfT4aKsYCxKu+Hoyye3CFqZRh+ABGBvIAM8PQA0wMAw/+AwE97WNhGAW0AgWJ5XlFqWWZqeWpKZkl8bnF6fE5+fnZxfEgLjbZpMSSkpxUnNLJRYlpJThlU1KTM1NSsepLzEtOzWFwBfIVHAsKUhOLQAIKQYklmXnpEGHn/Fyg5ahCINtgIv7eDM4QUwBx2G+eAAA="
+   }
+  }
+ ]
+}

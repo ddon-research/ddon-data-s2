@@ -1,0 +1,568 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4931d3031c253c538b67d0849cbb36cefac04195ec634ba42e2b4f45dbd2e844"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3060452708,
+       "hash_b": 187800900,
+       "name": "pop_prof_mokuteki_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2160775444,
+       "hash_b": 3993673167,
+       "name": "pop_prof_mokuteki_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3508783232,
+       "hash_b": 2284865931,
+       "name": "pop_prof_playstyle",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 63766578,
+       "hash_b": 3146293517,
+       "name": "pop_prof_comment",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4093446715,
+       "hash_b": 1670137100,
+       "name": "pop_prof_party",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2642398935,
+       "hash_b": 3220743538,
+       "name": "pop_prof_maching_profile_en",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2937984018,
+       "hash_b": 2065143112,
+       "name": "pop_prof_maching_profile_jp",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2140003952,
+       "hash_b": 740292403,
+       "name": "pop_prof_decide",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1347117514,
+       "hash_b": 387557777,
+       "name": "pop_prof_cancel",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1484543261,
+       "hash_b": 1546863209,
+       "name": "pop_prof_pt_ok",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2308526978,
+       "hash_b": 2890198329,
+       "name": "pop_prof_quick_party",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3361168588,
+       "hash_b": 2688025370,
+       "name": "pop_prof_party_info",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1349666936,
+       "hash_b": 3882647333,
+       "name": "pop_prof_name",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1354479872,
+       "hash_b": 868667493,
+       "name": "pop_prof_job",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4274906831,
+       "hash_b": 3184766998,
+       "name": "pop_prof_lobby",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 4251710424,
+       "hash_b": 4011889917,
+       "name": "pop_prof_pawn",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 608498605,
+       "hash_b": 3739708740,
+       "name": "pop_prof_job_balance",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3170723319,
+       "hash_b": 3345807882,
+       "name": "pop_prof_do",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3165388025,
+       "hash_b": 1299535617,
+       "name": "pop_prof_ok",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2938253200,
+       "hash_b": 1174013067,
+       "name": "pop_prof_mokuteki_now",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1187971346,
+       "hash_b": 4114868222,
+       "name": "pop_prof_search",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2546532326,
+       "hash_b": 2716781766,
+       "name": "pop_prof_job_jp",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3356010416,
+       "hash_b": 1877223285,
+       "name": "pop_prof_all",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1409539495,
+       "hash_b": 514720675,
+       "name": "pop_prof_level",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2568515454,
+       "hash_b": 1067996635,
+       "name": "pop_prof_profile",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3958094545,
+       "hash_b": 1314587695,
+       "name": "pop_prof_participate",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 670284096,
+       "hash_b": 2007409596,
+       "name": "pop_prof_participate_not",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1093748676,
+       "hash_b": 564567798,
+       "name": "pop_prof_quickparty_title00",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3180594968,
+       "hash_b": 2130858657,
+       "name": "pop_prof_quickparty_name",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2251980362,
+       "hash_b": 769175253,
+       "name": "pop_prof_main_purpose",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2723823884,
+       "hash_b": 3399262353,
+       "name": "pop_prof_sub_purpose",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3392547806,
+       "hash_b": 2573927661,
+       "name": "pop_prof_quickparty_pawn",
+       "link": 44
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2854164526,
+       "hash_b": 1840627491,
+       "name": "pop_prof_quickparty_pawn_allow",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1841548799,
+       "hash_b": 886042435,
+       "name": "pop_prof_quickparty_pawn_disallow",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 512019428,
+       "hash_b": 2672696735,
+       "name": "pop_prof_quickparty_continue",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2993948524,
+       "hash_b": 2974475903,
+       "name": "pop_prof_quickparty_end",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1972496074,
+       "hash_b": 3672074039,
+       "name": "pop_prof_quickparty",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2518075901,
+       "hash_b": 2879196753,
+       "name": "pop_prof_quickparty_retry",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3408605144,
+       "hash_b": 2731587969,
+       "name": "pop_prof_quickparty_fail",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1530590419,
+       "hash_b": 2139679186,
+       "name": "pop_prof_quickparty_time",
+       "link": 30
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 592306561,
+       "hash_b": 1340053530,
+       "name": "pop_prof_level_wavedash",
+       "link": 25
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 2733858747,
+       "hash_b": 911138992,
+       "name": "PopPartyList_PlayerSearch_Title",
+       "link": 24
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 4127785203,
+       "hash_b": 2063966214,
+       "name": "PopPartyList_PlayerSearch_MainPurpose",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 2024022550,
+       "hash_b": 1666020670,
+       "name": "PopPartyList_PlayerSearch_PlayStyle",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3892829271,
+       "hash_b": 4215281267,
+       "name": "PopPartyList_PlayerSearch_Job",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3251390638,
+       "hash_b": 3436624353,
+       "name": "PopPartyList_PlayerSearch_Level",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1973982927,
+       "hash_b": 905216422,
+       "name": "PopPartyList_PlayerSearch_LevelMin",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3123193472,
+       "hash_b": 4066837235,
+       "name": "PopPartyList_PlayerSearch_LevelMax",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2872011950,
+       "hash_b": 1658149986,
+       "name": "PopPartyList_QuickPartyEdit_Title",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1803860473,
+       "hash_b": 1477160479,
+       "name": "PopPartyList_QuickPartyEdit_JobBalance",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 159950513,
+       "hash_b": 2609904661,
+       "name": "PopPartyList_QuickPartyEdit_JobBalanceBrief",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1929690648,
+       "hash_b": 2173550153,
+       "name": "PopPartyList_QuickPartyEdit_LevelBalance",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2447690927,
+       "hash_b": 3703569333,
+       "name": "PopPartyList_QuickPartyEdit_LevelBalanceBrief",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 361803760,
+       "hash_b": 247192263,
+       "name": "PopPartyList_QuickPartyEdit_Warning",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 2952109531,
+       "hash_b": 514989171,
+       "name": "PopPartyList_QuickPartyEdit_MainPurpose_Main",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 834745962,
+       "hash_b": 1475218611,
+       "name": "PopPartyList_QuickPartyEdit_MainPurpose_Area",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1376356621,
+       "hash_b": 2427382583,
+       "name": "PopPartyList_QuickPartyEdit_MainPurpose_News",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3916057703,
+       "hash_b": 1338064266,
+       "name": "PopPartyList_Simple_Req_Title",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1764288454,
+       "hash_b": 1463069430,
+       "name": "PopPartyList_QuickPartyEdit_PTLeader",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 2973455249,
+       "hash_b": 479233894,
+       "name": "PopPartyList_QuickPartyEdit_PTLeaderBrief",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "冒険目的",
+      "活動場所",
+      "Play Style",
+      "Comment",
+      "パーティー参加要請",
+      "Matching Profile",
+      "Matching Profile",
+      "OK",
+      "Cancel",
+      "受ける",
+      "Matching",
+      "パーティー詳細",
+      "Name",
+      "Job",
+      "Lobby",
+      "ポーンの加入",
+      "Job Balance",
+      "行う",
+      "OK",
+      "現在の冒険目的",
+      "検索条件",
+      "Job",
+      "All",
+      "Level",
+      "Profile",
+      "パーティー参加を希望する",
+      "パーティー参加を希望しない",
+      "Edit Settings",
+      "Name",
+      "Main Purpose",
+      "Sub Purpose",
+      "Pawns:",
+      "Allow",
+      "Disallow",
+      "Continue",
+      "End",
+      "Quick Party",
+      "Retry",
+      "Match failed",
+      "Quick party will quit after <VAL> seconds",
+      "～",
+      "Party Search Criteria",
+      "Search by adventure objective",
+      "Search by play style",
+      "Search by job",
+      "Search by level",
+      "Minimum",
+      "Maximum",
+      "Edit Quick Party Conditions",
+      "Job Balance",
+      "(Party will be balanced with 1 Tank / 2 Attackers / 1 Healer)",
+      "Level Balance",
+      "(Search for levels within ±4)",
+      "※If quest progress changes, the registration will be canceled.\r\n※If there are pawns in party, they will be dismissed.\r\n※If your job is different, you will return to your original job.",
+      "Play Main Quest",
+      "Play in an Area Spot",
+      "Play Lestania News",
+      "Set Simple Party Conditions",
+      "Party Leader",
+      "(When the party forms, you will be a candidate to be leader)"
+     ]
+    }
+   }
+  }
+ }
+}

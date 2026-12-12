@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "845e32c87afdb41980017be0fb287d7f536fe9a1b3dbc0da754b088c9a91a445"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 955995130,
+       "hash_b": 3964776424,
+       "name": "q20015005_00_291",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 955995130,
+       "hash_b": 3964776424,
+       "name": "q20015005_00_291",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 955995130,
+       "hash_b": 3964776424,
+       "name": "q20015005_00_291",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 955995130,
+       "hash_b": 3964776424,
+       "name": "q20015005_00_291",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3746465556,
+       "hash_b": 3738230732,
+       "name": "q20015005_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dispatch a Clamor of Harpies!",
+      "Defeat the enemy encountered",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "浜辺の中央付近で、ハーピー達の\r\n新しい群ができつつあるというじゃないか\r\nただでさえ鳥寄せ岩なんかで困ってると\r\nいうのに、居付かれちゃ大変だ！\r\n誰かなんとかしてくれ！",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2530_vs.hlsl(2242,13-28): warning X3206: 'FViewProj': implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2530_vs.hlsl(1917,21-33): error X4502: invalid vs_3_0 output semantic 'VtxPosition'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2530_vs.hlsl(1918,18-30): error X4502: invalid vs_3_0 output semantic 'WrlPosition'
+
+compilation failed; no code produced

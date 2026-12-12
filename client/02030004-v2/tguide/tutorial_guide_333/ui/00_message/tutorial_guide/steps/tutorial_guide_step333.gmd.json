@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8d9fcad3f98d6609e56796dcdf8b05abc0a02f1d1b5edbfa2582867db5cebf98"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2245611619,
+       "hash_b": 3290872563,
+       "name": "TUTORIAL_STEP_522",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 495769108,
+       "hash_b": 2481793868,
+       "name": "TUTORIAL_STEP_523",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1657162195,
+       "hash_b": 4025407792,
+       "name": "TUTORIAL_STEP_524",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《エリア目視調査》が開放されました！</COL>\r\n\r\n<COL ffdc78>エリア目視調査</COL>は各エリアの\r\nフィールドに点在する<COL ffdc78>精霊の火種</COL>を\r\n探索して発見するコンテンツです",
+      "発見場所はミニマップにも表示されないため\r\n下記のヒントを参考にフィールドを探索しましょう\r\n\r\n<COL ffdc78>＜探索場所のヒント＞\r\n\r\n・地形をよく調べる（高低差や壁向こうなど）\r\n・カメラ操作を利用して上下左右を見回してみる</COL>",
+      "<COL ffdc78>精霊の火種</COL>を発見するたびに\r\n経験値かプレイポイントのいずれかが獲得できます\r\n\r\nまた発見数に応じて<COL ffdc78>アチーブメント</COL>で\r\n専用報酬が入るのでチャレンジしてみましょう\r\n\r\n<COL ffdc78>※プレイポイントは\r\n　コンテンツ解放をするまでは獲得できません</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

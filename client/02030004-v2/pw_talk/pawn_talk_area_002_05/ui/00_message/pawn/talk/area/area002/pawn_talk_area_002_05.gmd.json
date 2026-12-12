@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "青き海原、揺れるさざ波――\r\nふ――、アンダーウェア一枚で\r\n浜辺を駆けるも一興かと",
+      "ブリアと言えば、ハーピー達が有名ですが\r\nしかし彼女らの子守歌で\r\n居眠りしたくはありませんね",
+      "時おり流れ来る小竜の亡骸や\r\n船の残骸を調べれば、役に立つものが\r\n見つかるかもしれません",
+      "ローテスから灯台までを往復すれば\r\n結構な運動量になりそうですね",
+      "一般的な貝類や砂の調達に\r\nまさにこの辺りはうってつけかと"
+     ]
+    }
+   }
+  }
+ }
+}

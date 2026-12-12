@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "67abbe91bed227c5e43d5984053b522e354a87369afdc7a6a2c818820cb8cd73"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 817254658,
+       "hash_b": 3253909222,
+       "name": "q60200130_00_157",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 817254658,
+       "hash_b": 3253909222,
+       "name": "q60200130_00_157",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3930627678,
+       "hash_b": 1796831664,
+       "name": "q60200130_00_2227",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2357733287,
+       "hash_b": 3302296823,
+       "name": "q60200130_00_2228",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 350069200,
+       "hash_b": 2468257096,
+       "name": "q60200130_00_2229",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1543221376,
+       "hash_b": 1284763200,
+       "name": "q60200130_00_2230",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3282974455,
+       "hash_b": 458784767,
+       "name": "q60200130_00_2231",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2955000367,
+       "hash_b": 3808742718,
+       "name": "q60200130_00_2232",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 678706264,
+       "hash_b": 3033488513,
+       "name": "q60200130_00_2233",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1914509353,
+       "hash_b": 1020454927,
+       "name": "q60200130_00_2226",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Warrior Trial 3",
+      "To learn new Warrior tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"<STG 872>\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者様に折り入ってお願いがございます\r\n付近のダンジョンにて、忌まわしき魔物が\r\n徘徊しているとの情報が寄せられました",
+      "しかしここは最果ての地――\r\n問題解決を依頼できるほどの\r\nお方はなかなか現れません",
+      "貴方様ならば、かの魔物を\r\n討伐する力をお持ちでしょう\r\nどうかお力添えいただけないでしょうか",
+      "情報が曖昧な部分があり\r\nどのような魔物がいるかは分からないのです\r\nどうか――お気をつけください",
+      "覚者様、流石でございます\r\nどうか今後もこのような危機の際は\r\nそのお力を頼りとさせてください"
+     ]
+    }
+   }
+  }
+ }
+}

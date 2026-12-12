@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8f11a6c51bbfb4da2f1caa4c8430ead245be94f3650f97b4fca03903987d9e45"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4078718088,
+       "hash_b": 872500989,
+       "name": "q40201047_00_377",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4078718088,
+       "hash_b": 872500989,
+       "name": "q40201047_00_377",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "＜ウィークリー＞長期魔物討伐：テル村",
+      "神殿に長期滞在予定の覚者達への依頼だ\r\n神殿付近に増えつつある<LQEM>、<LQVA>体の討伐協力を頼みたい\r\n長い目で見て個体数を調整していく予定だ"
+     ]
+    }
+   }
+  }
+ }
+}

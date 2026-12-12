@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "美しい渓谷ですね\r\n古城とも相まって、まるで絵画のようです",
+      "坂道が多くて、思ったより膝にきました――",
+      "ダウ渓谷は、城に塔、地下水路など旧時代の\r\n遺構が多いようです\r\n昔はさぞ栄えていたのでしょう",
+      "針葉樹林が広がっています\r\nハイデルと比べるとかなり涼しいですね",
+      "西はハイデル、北はバートランド平原高地と\r\n接しています\r\n確か、どちらも関所があったかと"
+     ]
+    }
+   }
+  }
+ }
+}

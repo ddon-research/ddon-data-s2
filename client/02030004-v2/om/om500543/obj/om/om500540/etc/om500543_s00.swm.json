@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [347.22522, 127.733185, 256.6278, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-144.32463, -125.38512, -141.30284, 0.0],
+       "low": 66,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [484.3449, 3.3604531, 404.63, 0.0],
+       "vertex_base": 264,
+       "quant_offset": [-245.79239, 2.348065, -213.0401, 0.0],
+       "low": 47,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [271.227, 21.40692, 222.9491, 0.0],
+       "vertex_base": 452,
+       "quant_offset": [-157.15637, 6.368231, -148.52245, 0.0],
+       "low": 126,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [271.227, 21.40692, 222.9491, 0.0],
+       "vertex_base": 956,
+       "quant_offset": [-157.15637, 6.368231, -148.52245, 0.0],
+       "low": 126,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 365,
+       "item_shape": "object origin,weight",
+       "sha256": "eb3310ae2e8df74bce33e59e650b1cd281818b1c04070968d313a8748e525a05"
+      }
+     }
+    }
+   }
+  }
+ }
+}

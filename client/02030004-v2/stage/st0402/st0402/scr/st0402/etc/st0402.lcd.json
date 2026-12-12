@@ -1,0 +1,26 @@
+{
+ "class": "rLocationData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "location_data": {
+    "V16": {
+     "data": [
+      {
+       "pos": [-722.44525, -486.52795, -10720.013],
+       "radius": 1800.0,
+       "angle": 0.0,
+       "range": 360.0,
+       "message_no": 730,
+       "kind": 0,
+       "warp_point_id": 0,
+       "safe_zone": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a2472c8289511669a61a5a3b7c0aaaa605323eb9e000e7c207823e2a8919b1c5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4000548756,
+       "hash_b": 1726426880,
+       "name": "q21000078_00_397",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4000548756,
+       "hash_b": 1726426880,
+       "name": "q21000078_00_397",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4000548756,
+       "hash_b": 1726426880,
+       "name": "q21000078_00_397",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4000548756,
+       "hash_b": 1726426880,
+       "name": "q21000078_00_397",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4020241592,
+       "hash_b": 4706971,
+       "name": "q21000078_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Jewelry: 異物排除",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "いつものように散歩をしていたら、異臭がしたんだ\r\n恐らく《ガルドノック砦》の方、嫌な臭いだったねえ\r\n排水路が壊れでもしたんじゃないのかい？\r\nとっとと修理してほしいもんだね",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

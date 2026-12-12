@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "628d8569b5b03e59212fb376d98c0acc8bd90414e278955487d2c0e41b163c67"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 884397094,
+       "hash_b": 1909303606,
+       "name": "ex_hint_001",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3659618156,
+       "hash_b": 3921613633,
+       "name": "ex_hint_002",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 914566037,
+       "hash_b": 2658043244,
+       "name": "ex_hint_003",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3699333049,
+       "hash_b": 36397550,
+       "name": "ex_hint_004",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<KC TOUCH>長押しで耐えろ！",
+      "耐えるのに失敗した！",
+      "<KC JUMP>で敵から離れろ！",
+      "<KC CLIMB_JOLT>連打で揺さぶれ！"
+     ]
+    }
+   }
+  }
+ }
+}

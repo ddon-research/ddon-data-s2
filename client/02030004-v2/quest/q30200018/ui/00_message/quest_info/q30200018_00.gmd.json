@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6734fffa8df0b2b4da10e016412f7315045b4d372f0616fe5b6cf374a63bbd37"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4041870476,
+       "hash_b": 3929501251,
+       "name": "q30200018_00_516",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4041870476,
+       "hash_b": 3929501251,
+       "name": "q30200018_00_516",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "お友達からの相談",
+      "覚者様にしか頼めないお願いがあります\r\n<LQIM>を<LQVA>個集めていただきたいのです\r\nもちろん、お礼はさせていただきます"
+     ]
+    }
+   }
+  }
+ }
+}

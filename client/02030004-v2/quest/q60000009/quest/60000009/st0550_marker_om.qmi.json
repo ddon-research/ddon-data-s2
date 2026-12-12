@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 550,
+     "stage_no_name": "Training Chapel",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-1566.772, -198.4925, -2949.0522],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [2.659546, -389.9746, -11998.544],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [451.80634, 98.30017, -4635.0444],
+       "group_no": 5,
+       "unique_id": 1
+      },
+      {
+       "pos": [1607.2383, -187.96495, -2926.1025],
+       "group_no": 6,
+       "unique_id": 1
+      },
+      {
+       "pos": [1695.1704, -174.6831, -5270.458],
+       "group_no": 7,
+       "unique_id": 1
+      },
+      {
+       "pos": [-921.3711, -48.72342, -5218.9023],
+       "group_no": 8,
+       "unique_id": 1
+      },
+      {
+       "pos": [-575.25525, 98.30017, -3806.192],
+       "group_no": 9,
+       "unique_id": 1
+      },
+      {
+       "pos": [-652.34827, 98.30017, -4503.794],
+       "group_no": 10,
+       "unique_id": 1
+      },
+      {
+       "pos": [-456.76495, -400.0, -7406.721],
+       "group_no": 11,
+       "unique_id": 1
+      },
+      {
+       "pos": [471.97882, -400.00003, -7414.5645],
+       "group_no": 12,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

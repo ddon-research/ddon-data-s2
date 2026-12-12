@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "待っていたぞ",
+      "いましがた使いの者から連絡がきた",
+      "フィンダムの各族長の結託により\r\n“精霊の地”の封印が解かれたようだ",
+      "もちろん、芯なる樹の奥深くにある\r\n汚染原因を絶つのがその目的だ",
+      "さあ、行きなさい\r\nセシリーが待っているだろう",
+      "最後まで、強き意志を持って戦うんだ",
+      "ふむ――これでは「覚者に理を説く」だな"
+     ]
+    }
+   }
+  }
+ }
+}

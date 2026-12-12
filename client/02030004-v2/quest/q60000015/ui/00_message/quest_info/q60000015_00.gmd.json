@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dc07506b04ec3a8de6602d3c6514cf0021da93ecfa580903c5156f553be0f708"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 377321392,
+       "hash_b": 1762836837,
+       "name": "q60000015_00_48",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 377321392,
+       "hash_b": 1762836837,
+       "name": "q60000015_00_48",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 423262977,
+       "hash_b": 1534215440,
+       "name": "q60000015_00_1280",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4074795438,
+       "hash_b": 4108674670,
+       "name": "q60000015_00_1282",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2171600246,
+       "hash_b": 213505199,
+       "name": "q60000015_00_1281",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1790310361,
+       "hash_b": 2737764305,
+       "name": "q60000015_00_1283",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 369059870,
+       "hash_b": 3744269741,
+       "name": "q60000015_00_1284",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2376789609,
+       "hash_b": 2296812562,
+       "name": "q60000015_00_1285",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Lestania's Best Dressed",
+      "オフィリアの依頼を聞き入れ\r\n最近、街でよく見かけるようになった\r\nお洒落でハイセンスな着こなし上手の\r\n覚者が増えた理由を探る",
+      "宿場区にいるメルに話を聞く",
+      "クラフトルームにいるソニアに話を聞く",
+      "商店区にいるコーネリアに話を聞く",
+      "森林の一軒家のエメラダに話を聞く",
+      "Collect five Scroll of Sorcery",
+      "Hand over the five Scroll of Sorcery to Emerada"
+     ]
+    }
+   }
+  }
+ }
+}

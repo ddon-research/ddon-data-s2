@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "16f6d8d666c4b2bebf724fc441574c76628f54b011b9452100e3b7f74a6a2b1c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 360430218,
+       "hash_b": 1159666659,
+       "name": "q50202001_00_57",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 360430218,
+       "hash_b": 1159666659,
+       "name": "q50202001_00_57",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1163666761,
+       "hash_b": 204290191,
+       "name": "q50202001_00_2486",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3708396350,
+       "hash_b": 1541843248,
+       "name": "q50202001_00_2487",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3150518983,
+       "hash_b": 4096449655,
+       "name": "q50202001_00_2488",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "淀みし大竜力・限界域",
+      "竜の翼たる歴戦の覚者たちよ\r\n淀みの地に再び竜力が満ちた\r\n白き化身を打ち払い、己が力を示せ",
+      "制限時間内に竜力の化身を討伐する",
+      "現れた敵の妨害を排除する",
+      "真なる力に満ちた竜力の化身を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

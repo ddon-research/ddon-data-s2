@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "相変わらず静かな所ですよ、ここは\r\n長く居たいとこじゃありませんね",
+      "さ、奥を目指しましょう！\r\nあいつを助けてやらねぇと",
+      "異界送りだきゃあ避けねぇと\r\n俺もヒトの事言えませんが",
+      "早く用をすませて地上に戻るとしましょう",
+      "ここにいるポーンは狂っちまってます\r\n使命も目的も、何も覚えちゃいねぇでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

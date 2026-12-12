@@ -1,0 +1,181 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a60a3c20cef8e29bc2d71cf0edcf8c95dc6d76e4ea3efd81f510d5a0a55ea756"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1828375470,
+       "hash_b": 1499510356,
+       "name": "ACHIEVEMENT_MSG_TITLE_01",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3223202887,
+       "hash_b": 3206358729,
+       "name": "ACHIEVEMENT_MSG_TITLE_02",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2124993428,
+       "hash_b": 2871109199,
+       "name": "ACHIEVEMENT_MSG_LIST_01",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3216976646,
+       "hash_b": 3518841714,
+       "name": "ACHIEVEMENT_MSG_LIST_02",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2856717991,
+       "hash_b": 2846196902,
+       "name": "ACHIEVEMENT_MSG_ACCOMPLISHMENT",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 573726305,
+       "hash_b": 2505456759,
+       "name": "ACHIEVEMENT_MSG_PROGRESS",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3569001202,
+       "hash_b": 562290982,
+       "name": "ACHIEVEMENT_MSG_WALLPAPER",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1983766030,
+       "hash_b": 796205966,
+       "name": "ACHIEVEMENT_MSG_WALLPAPER_EXPLANATION",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4052007865,
+       "hash_b": 825629067,
+       "name": "ACHIEVEMENT_MSG_FURNITURE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1268036750,
+       "hash_b": 2648475949,
+       "name": "ACHIEVEMENT_MSG_NOT_COMPLETE",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2441391242,
+       "hash_b": 335372736,
+       "name": "ACHIEVEMENT_MSG_RECEIVE_ENABLE",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3266071101,
+       "hash_b": 3785061828,
+       "name": "ACHIEVEMENT_MSG_RECEIVED",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2745115578,
+       "hash_b": 3763315675,
+       "name": "ACHIEVEMENT_MSG_FURNITURE_EXPLANATION",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 247064098,
+       "hash_b": 2837960537,
+       "name": "ACHIEVEMENT_MSG_RECEIVE_NOTICE",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 33168213,
+       "hash_b": 321441546,
+       "name": "ACHIEVEMENT_MSG_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3954860401,
+       "hash_b": 3960844479,
+       "name": "ACHIEVEMENT_MSG_FILTER_UNCOMPLETE",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 472679201,
+       "hash_b": 1326817604,
+       "name": "ACHIEVEMENT_MSG_FILTER_COMPLETE",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Achievements",
+      "Achievements",
+      "Category",
+      "Reward",
+      "％",
+      "<VAL>/<VAL>",
+      "Backgrounds",
+      "Unlocked backgrounds can be used in the Arisen profile.",
+      "Craft Recipes",
+      "Not Achieved",
+      "Receivable",
+      "Received",
+      "Once you have a craft recipe you can craft the item",
+      "Achievement reward received.",
+      "There are no items to display",
+      "Show only unaccomplished achievements",
+      "Show only accomplished achievements"
+     ]
+    }
+   }
+  }
+ }
+}

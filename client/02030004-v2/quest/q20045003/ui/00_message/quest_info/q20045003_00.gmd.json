@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "026da90ec21736b69278783cc0dcc01f446dba10afeb409baf8a6e40aa83b62e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3684010358,
+       "hash_b": 2008301498,
+       "name": "q20045003_00_115",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3684010358,
+       "hash_b": 2008301498,
+       "name": "q20045003_00_115",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3684010358,
+       "hash_b": 2008301498,
+       "name": "q20045003_00_115",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3684010358,
+       "hash_b": 2008301498,
+       "name": "q20045003_00_115",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 920494778,
+       "hash_b": 3769778840,
+       "name": "q20045003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Tunnel Beast",
+      "Defeat the enemy encountered",
+      "<NAME AREA>で\r\n魔物のものと思われる徘徊痕跡が見つかった",
+      "商売柄、魔物の出没情報には常に注意を払っています\r\n基本は彼らとの接近を避け、安全なルートで\r\n物資を運ぶことを優先しますが、今回は参りました\r\nどうやら八方を彼らの気配に囲まれたようで\r\nここから身動きできません\r\nさてさて、どうしたものか――",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

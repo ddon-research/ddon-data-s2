@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d26b225ff176e4ebfac410ccf31a0a4be17f9c83da6bd7de49407bafd2412919"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 214810519,
+       "hash_b": 769284876,
+       "name": "TUTORIAL_STEP_356",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2493004256,
+       "hash_b": 2047986355,
+       "name": "TUTORIAL_STEP_357",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "他の覚者とパーティーを組んで\r\n冒険している場合\r\n<COL ffdc78>パーティーリーダーがリム転移を行うと\r\n他のメンバーも転移先へ同行できます</COL>\r\n\r\n転移勧誘のお知らせがきたら\r\n行き先が同じ場合、ゲームメニューの\r\n<COL ffdc78>《リム転移》から《パーティー同行リム転移》</COL>\r\nを選びましょう",
+      "さらに特定の<OPCS>発動中は\r\n<COL ffdc78>解放した礎すべてがゲームメニューの\r\n《リム転移》で選べるようになるほか、\r\n「マイ拠点」へのリムは無料となり\r\nその他の礎へ行く時も大幅に割り引きされます</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

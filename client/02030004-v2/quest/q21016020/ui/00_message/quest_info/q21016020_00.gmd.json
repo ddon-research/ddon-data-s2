@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "077f7e9b9f1340389108624696e98065871efc8034e3807ddd2f578f7ac32a10"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3808757746,
+       "hash_b": 1869303861,
+       "name": "q21016020_00_626",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3808757746,
+       "hash_b": 1869303861,
+       "name": "q21016020_00_626",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3808757746,
+       "hash_b": 1869303861,
+       "name": "q21016020_00_626",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3808757746,
+       "hash_b": 1869303861,
+       "name": "q21016020_00_626",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2115169396,
+       "hash_b": 3478832121,
+       "name": "q21016020_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3863439875,
+       "hash_b": 2559660614,
+       "name": "q21016020_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2156385274,
+       "hash_b": 928851713,
+       "name": "q21016020_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 943288056,
+       "hash_b": 575466044,
+       "name": "q21016020_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "彷徨う傀儡",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "レスタニアの覚者さまは軽装で森に行くけど\r\n恐ろしくないんですか？\r\nえ？　フィンダムの戦士の方が薄着だって？\r\n何を言っているんですか！\r\n彼らはみんな、分厚い筋肉を纏っているんです",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

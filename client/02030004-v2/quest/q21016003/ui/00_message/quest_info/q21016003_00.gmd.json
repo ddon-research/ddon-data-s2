@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d8ce4ec400ad99a5a290b2619546b77240dd01d1bbd0fa78662e4e708a62588a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2030698638,
+       "hash_b": 2999540256,
+       "name": "q21016003_00_575",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2030698638,
+       "hash_b": 2999540256,
+       "name": "q21016003_00_575",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2030698638,
+       "hash_b": 2999540256,
+       "name": "q21016003_00_575",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2030698638,
+       "hash_b": 2999540256,
+       "name": "q21016003_00_575",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3841452131,
+       "hash_b": 4137079803,
+       "name": "q21016003_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Kind Reward",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "同じフィンダムでも、地域によって価値観は異なる\r\n特に、ダナとモルフォールは真逆だね\r\n荒々しくて勇猛さを重んじるダナと\r\n穏やかで優しさを重んじるモルフォール――\r\nその二つが、交わることってあるのかな？",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0e0326db56f62073bfd3aac05e5e08fe5209bf07b4cf503294add708a2b14bb5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3646857270,
+       "hash_b": 2968710309,
+       "name": "q40200091_00_429",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3646857270,
+       "hash_b": 2968710309,
+       "name": "q40200091_00_429",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "在庫管理は万全に",
+      "<LQIM>が不足気味だな――\r\n今はまだ大丈夫だが、このまま不足状態が続けば\r\nいつか手元から一つも無くなってしまうかもしれん\r\n誰か<LQVA>個ほど分けてくれないか？"
+     ]
+    }
+   }
+  }
+ }
+}

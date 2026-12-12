@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0f7b89be7581af68da564c2694b67cf07ac688355366ed8126f054394a050a6b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3516468967,
+       "hash_b": 1649698586,
+       "name": "q20025009_00_94",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3516468967,
+       "hash_b": 1649698586,
+       "name": "q20025009_00_94",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3516468967,
+       "hash_b": 1649698586,
+       "name": "q20025009_00_94",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3516468967,
+       "hash_b": 1649698586,
+       "name": "q20025009_00_94",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1185604973,
+       "hash_b": 2478716723,
+       "name": "q20025009_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Whirling Hawk on a Dark Night",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\n夜中に家の近くに怪しい影が横切ったと言って\r\n兄が出て行ったきり、帰ってきません\r\nもうずいぶんになります――\r\n兄は騎士見習いをしていて腕に自信があるはず\r\nだったのですが――あぁ、止めるべきでした！",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

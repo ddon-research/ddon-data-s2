@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "湖の水、驚くほど隅々まで\r\n神殿の中を巡っています――すごい",
+      "白竜さまの、かつてのお住まい――\r\n今でもとても神秘的です",
+      "北の地と平原は、昔はここで行き来\r\nできたんですね\r\n今は魔物だらけですが――",
+      "き、気を付けていきましょう\r\n何が出るか――！",
+      "何か役に立ちそうなものがあれば――"
+     ]
+    }
+   }
+  }
+ }
+}

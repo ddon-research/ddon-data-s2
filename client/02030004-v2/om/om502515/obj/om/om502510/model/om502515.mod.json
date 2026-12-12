@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 588,
+     "polygon_num": 429,
+     "texture_num": 0,
+     "bounding_sphere": [10.369507, -33.92449, -46.74755, 398.52496],
+     "bounding_box": [-368.42175, -99.72356, -284.12384, 0.0, 389.16077, 31.874569, 190.62874, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [10.369507, -33.92449, -46.74755, 451.84048]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__3"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 588,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 1287,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 587,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [10.369507, -33.92449, -46.74755, 398.52496],
+         "aabb": [-368.42175, -99.72356, -284.12384, 0.0, 389.16077, 31.874569, 190.62874, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 10.369507, -33.92449, -46.74755, 1.0, 378.79126, 65.79906, 237.37628, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:14112-bytes:sha256-of-text:2b47ae44d74ab8fb",
+     "indices": "omitted:base64:2574-bytes:sha256-of-text:beb5ca7d67500fbb"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e301efd001e587d9f8e9a35ab9f4b792410e0d020a4b75e60ca85399adc51938"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 500782328,
+       "hash_b": 213995633,
+       "name": "q21000057_00_376",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 500782328,
+       "hash_b": 213995633,
+       "name": "q21000057_00_376",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 500782328,
+       "hash_b": 213995633,
+       "name": "q21000057_00_376",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 500782328,
+       "hash_b": 213995633,
+       "name": "q21000057_00_376",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3854686981,
+       "hash_b": 11251860,
+       "name": "q21000057_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "新天地へ向けて",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "魔赤島の調査に行った人たちって凄いですよね\r\n遥か遠方の地で、いつ帰ってこれるかも\r\nわからないのに――\r\nちょっと僕には真似できません\r\n犠牲にするものが大きすぎます\r\nだからこそ、尊敬の念を持つのですがね",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

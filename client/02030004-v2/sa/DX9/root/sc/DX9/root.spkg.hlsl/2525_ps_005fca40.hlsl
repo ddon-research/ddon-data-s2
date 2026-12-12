@@ -1,0 +1,15 @@
+float4 CBROPTest__packed0 : register(c1);
+float4 fGUIAmbientColor : register(c3);
+float4 fGUIColorScale : register(c2);
+
+void main(in float4 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    r0.w = fGUIColorScale.w;
+    r0 = v0.wwww * r0.wwww + fGUIAmbientColor.wwww;
+    r1.x = -r0.w + CBROPTest__packed0.x;
+    r1 = (r1.xxxx >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
+    clip(r1.xyzw);
+    oC0 = r0;
+}

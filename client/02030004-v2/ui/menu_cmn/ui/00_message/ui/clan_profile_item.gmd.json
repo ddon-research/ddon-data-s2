@@ -1,0 +1,406 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b1527da182fce39209c8a62d3bc5b23fa6eeeea2fe086b309362cd61ba91d8b8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 239570865,
+       "hash_b": 585200708,
+       "name": "CLAN_PROFILE_MOTTO_001",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3786139446,
+       "hash_b": 4073087574,
+       "name": "CLAN_PROFILE_MOTTO_002",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 232734068,
+       "hash_b": 3173290072,
+       "name": "CLAN_PROFILE_MOTTO_003",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3842125945,
+       "hash_b": 2314815539,
+       "name": "CLAN_PROFILE_MOTTO_004",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 158788155,
+       "hash_b": 3323705917,
+       "name": "CLAN_PROFILE_MOTTO_005",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3868885692,
+       "hash_b": 373074991,
+       "name": "CLAN_PROFILE_MOTTO_006",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 183392510,
+       "hash_b": 1507745313,
+       "name": "CLAN_PROFILE_MOTTO_007",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3964772071,
+       "hash_b": 2139561209,
+       "name": "CLAN_PROFILE_MOTTO_008",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2442405,
+       "hash_b": 811986679,
+       "name": "CLAN_PROFILE_MOTTO_009",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2047672725,
+       "hash_b": 2331265471,
+       "name": "CLAN_PROFILE_MOTTO_010",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2077422516,
+       "hash_b": 211747575,
+       "name": "CLAN_PROFILE_DAY_001",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2579833069,
+       "hash_b": 230778380,
+       "name": "CLAN_PROFILE_DAY_002",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1897436133,
+       "hash_b": 218842533,
+       "name": "CLAN_PROFILE_DAY_003",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2258337822,
+       "hash_b": 259895290,
+       "name": "CLAN_PROFILE_DAY_004",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2566954527,
+       "hash_b": 516869572,
+       "name": "CLAN_PROFILE_HOUR_001",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 963732197,
+       "hash_b": 2005609011,
+       "name": "CLAN_PROFILE_HOUR_002",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1499346611,
+       "hash_b": 1354205342,
+       "name": "CLAN_PROFILE_HOUR_003",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2732825936,
+       "hash_b": 2768299485,
+       "name": "CLAN_PROFILE_HOUR_004",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3973718454,
+       "hash_b": 3349159766,
+       "name": "CLAN_PROFILE_FEATURE_001",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1077855839,
+       "hash_b": 568168395,
+       "name": "CLAN_PROFILE_FEATURE_002",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2461165255,
+       "hash_b": 2080964672,
+       "name": "CLAN_PROFILE_FEATURE_003",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3263565772,
+       "hash_b": 911714480,
+       "name": "CLAN_PROFILE_FEATURE_004",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 269135700,
+       "hash_b": 1803757371,
+       "name": "CLAN_PROFILE_FEATURE_005",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3169732797,
+       "hash_b": 2382280614,
+       "name": "CLAN_PROFILE_FEATURE_006",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1851975717,
+       "hash_b": 3492427821,
+       "name": "CLAN_PROFILE_FEATURE_007",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 478583467,
+       "hash_b": 423880262,
+       "name": "CLAN_PROFILE_FEATURE_008",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3456776755,
+       "hash_b": 1150773709,
+       "name": "CLAN_PROFILE_FEATURE_009",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3226474232,
+       "hash_b": 3762495226,
+       "name": "CLAN_PROFILE_FEATURE_010",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 316454496,
+       "hash_b": 3180826993,
+       "name": "CLAN_PROFILE_FEATURE_011",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3191361929,
+       "hash_b": 1542062572,
+       "name": "CLAN_PROFILE_FEATURE_012",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1823797521,
+       "hash_b": 104762983,
+       "name": "CLAN_PROFILE_FEATURE_013",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1015060506,
+       "hash_b": 1281369751,
+       "name": "CLAN_PROFILE_FEATURE_014",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3993778306,
+       "hash_b": 297052444,
+       "name": "CLAN_PROFILE_FEATURE_015",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1122557803,
+       "hash_b": 4157159809,
+       "name": "CLAN_PROFILE_FEATURE_016",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2422505459,
+       "hash_b": 2854073866,
+       "name": "CLAN_PROFILE_FEATURE_017",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3800042877,
+       "hash_b": 1668573281,
+       "name": "CLAN_PROFILE_FEATURE_018",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 806137317,
+       "hash_b": 1050732522,
+       "name": "CLAN_PROFILE_FEATURE_019",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 422226115,
+       "hash_b": 1847299219,
+       "name": "CLAN_PROFILE_FEATURE_020",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3416655963,
+       "hash_b": 869204760,
+       "name": "CLAN_PROFILE_FEATURE_021",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1732439986,
+       "hash_b": 3585250181,
+       "name": "CLAN_PROFILE_FEATURE_022",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3050196778,
+       "hash_b": 2288393230,
+       "name": "CLAN_PROFILE_FEATURE_023",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3858376225,
+       "hash_b": 3258496254,
+       "name": "CLAN_PROFILE_FEATURE_024",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "自由がモットーです",
+      "初心者にやさしく教えます",
+      "メンバーを大切にします",
+      "エンドコンテンツで遊びます",
+      "経験者募集",
+      "クラフトを頑張ります",
+      "モットー予備",
+      "モットー予備",
+      "モットー予備",
+      "モットー予備",
+      "Daily",
+      "Weekdays",
+      "Weekend",
+      "Holidays",
+      "Any time",
+      "Morning",
+      "Noon",
+      "Evening",
+      "だれでも歓迎",
+      "Beginners welcome",
+      "熟練者歓迎",
+      "Laid-back play",
+      "クラン集会あります",
+      "なりきりプレイ",
+      "雑談大好き",
+      "チャット不要",
+      "バトル大好き",
+      "お金大好き",
+      "シナリオ大好き",
+      "クラフト大好き",
+      "ランキング大好き",
+      "クエスト攻略大好き",
+      "ミッション攻略大好き",
+      "ポーン育成大好き",
+      "アチーブ大好き",
+      "レベルあげ大好き",
+      "レア素材大好き",
+      "オーブエネミーを倒す",
+      "クラン拠点あります",
+      "ポーン遠征隊で遊ぼう",
+      "クランダンジョン大好き",
+      "特徴予備"
+     ]
+    }
+   }
+  }
+ }
+}

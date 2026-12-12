@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5f99105cf115ffbf4bc4f13caaab9134ec7809c36e08755710babde99faf7392"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3239262676,
+       "hash_b": 2081310612,
+       "name": "q20085004_00_194",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3239262676,
+       "hash_b": 2081310612,
+       "name": "q20085004_00_194",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3239262676,
+       "hash_b": 2081310612,
+       "name": "q20085004_00_194",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3239262676,
+       "hash_b": 2081310612,
+       "name": "q20085004_00_194",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 854628827,
+       "hash_b": 2332571755,
+       "name": "q20085004_00_1137",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 57855433,
+       "hash_b": 229702245,
+       "name": "q20085004_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 960511010,
+       "hash_b": 1516710504,
+       "name": "q20085004_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Obstructing Evil Statue",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "突然すっごい地響きがしたわけ！\r\nでさ、振り返ったら、何かでっかい魔物が\r\n両手をひろげてこっちに向かってきたの！\r\nもう私びっくりしちゃったわけ\r\n猛烈に走って逃げられはしたけど\r\n途中で転んで足を怪我したの、ひどいでしょ",
+      "魔像の正体を暴く",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

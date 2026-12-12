@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "09eebbeb9093f24f24a5eeda001699fcd5b4babc5bd13e0c9aa10e1b0af27677"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3733395729,
+       "hash_b": 232493034,
+       "name": "q21016022_00_628",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3733395729,
+       "hash_b": 232493034,
+       "name": "q21016022_00_628",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3733395729,
+       "hash_b": 232493034,
+       "name": "q21016022_00_628",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3733395729,
+       "hash_b": 232493034,
+       "name": "q21016022_00_628",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 437201711,
+       "hash_b": 1142481688,
+       "name": "q21016022_00_1161",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1770039287,
+       "hash_b": 3158594009,
+       "name": "q21016022_00_1162",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4057276800,
+       "hash_b": 3952066662,
+       "name": "q21016022_00_1163",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2392833607,
+       "hash_b": 2542547482,
+       "name": "q21016022_00_1164",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2220983647,
+       "hash_b": 605179856,
+       "name": "q21016022_00_1184",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 473170728,
+       "hash_b": 1943658095,
+       "name": "q21016022_00_1185",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 382351408,
+       "hash_b": 3225920421,
+       "name": "q21016022_00_1165",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "High Difficulty: 再来の緑魔",
+      "【連続討伐クエスト】\r\nエリアマスターの願いを聞き入れ\r\nダンジョン付近にて起きている問題を調査する",
+      "<NAME AREA>のエリアマスターが\r\nダンジョン付近の不穏な空気を警戒しているようだ",
+      "せっかく汚染源を退治しても\r\n聖域をまた汚染されれば意味の無いこと\r\n残っている侵食魔たちがあの地へ侵入しないよう\r\n護るのが、今この村にとって重要なことです",
+      "Investigate the specified location",
+      "Defeat the monster encountered",
+      "Search within the specified dungeon",
+      "Defeat the monsters at locations in the dungeon (3 left)",
+      "Defeat the monsters at locations in the dungeon (2 left)",
+      "Defeat the monsters at locations in the dungeon (1 left)",
+      "Report to the Area Master"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9850dad12c8d610a12e2c90edcf0ca2e2d291a7bcbb07659005179d6ac077e3c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3417298102,
+       "hash_b": 3979417682,
+       "name": "q21000002_00_314",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3417298102,
+       "hash_b": 3979417682,
+       "name": "q21000002_00_314",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3417298102,
+       "hash_b": 3979417682,
+       "name": "q21000002_00_314",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3417298102,
+       "hash_b": 3979417682,
+       "name": "q21000002_00_314",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 587341219,
+       "hash_b": 2561776805,
+       "name": "q21000002_00_1166",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3143080916,
+       "hash_b": 3480882458,
+       "name": "q21000002_00_1167",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3717669421,
+       "hash_b": 1622571101,
+       "name": "q21000002_00_1168",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1170383962,
+       "hash_b": 930998754,
+       "name": "q21000002_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hometown Concerns",
+      "【納品討伐クエスト】\r\n依頼者に高価なアイテムを渡し\r\n珍しい敵の居場所を聞き出す",
+      "<NAME AREA>にいる何者かが\r\nエリア内で取得できる珍しいアイテムを求めている",
+      "最近、ブリア海岸一帯に元気がないというかさぁ――\r\n物騒な連中がウロウロしてるし、住民に笑顔は少ない\r\nなんかこう、ブリアの皆を笑顔にしてくれる人\r\n現れないかねぇ――",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)",
+      "指定された場所へ魔物を探しに行く",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

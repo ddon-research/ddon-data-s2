@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f59431f1848ce114e65fbc2650d45b84b38f5f036f5fa12190aa891a5c2f7c43"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1550624565,
+       "hash_b": 1594175507,
+       "name": "q20075006_00_259",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1550624565,
+       "hash_b": 1594175507,
+       "name": "q20075006_00_259",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1550624565,
+       "hash_b": 1594175507,
+       "name": "q20075006_00_259",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1550624565,
+       "hash_b": 1594175507,
+       "name": "q20075006_00_259",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3814621809,
+       "hash_b": 881654637,
+       "name": "q20075006_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Evil in the Dark Night",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\nここらの土地はな\r\n長年に渡るオークどもとの戦争で\r\n命を落とした戦士達の亡骸が\r\nたくさん埋葬されているわけよ\r\nだから夜にはあんまり出歩かんほうが賢明だな\r\nどんな事が起きたって、何も不思議じゃねえからよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8c88d7876e4f87ba8ade1726abeeaaf29308f3c9f269db2d5f899eb30b6a30bb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1768998284,
+       "hash_b": 2687432882,
+       "name": "q29999994_00_302",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1768998284,
+       "hash_b": 2687432882,
+       "name": "q29999994_00_302",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1768998284,
+       "hash_b": 2687432882,
+       "name": "q29999994_00_302",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1768998284,
+       "hash_b": 2687432882,
+       "name": "q29999994_00_302",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3699378599,
+       "hash_b": 953088224,
+       "name": "q29999994_00_838",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 717852167,
+       "hash_b": 3926208118,
+       "name": "q29999994_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2173019004,
+       "hash_b": 3210896244,
+       "name": "q29999994_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "須田テスト用クエスト",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>には今\r\n覚者の助けを欲する者がいるらしい",
+      "テスト目撃情報です",
+      "Search for the specified enemy",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

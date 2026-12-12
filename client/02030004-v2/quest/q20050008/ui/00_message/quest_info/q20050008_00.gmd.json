@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2a3efeda3f368fd23df3919c28d8e33ffcdc2e933a03e772d7f7accc02db5c3a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1759860045,
+       "hash_b": 2449201449,
+       "name": "q20050008_00_253",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1759860045,
+       "hash_b": 2449201449,
+       "name": "q20050008_00_253",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1759860045,
+       "hash_b": 2449201449,
+       "name": "q20050008_00_253",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1759860045,
+       "hash_b": 2449201449,
+       "name": "q20050008_00_253",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3899107034,
+       "hash_b": 14431895,
+       "name": "q20050008_00_1010",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 62762101,
+       "hash_b": 2940933609,
+       "name": "q20050008_00_1012",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1882333357,
+       "hash_b": 1461167912,
+       "name": "q20050008_00_1011",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1058846629,
+       "hash_b": 2119980066,
+       "name": "q20050008_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Gourmand's Forest Protection",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "<NAME AREA>から\r\n悩みを解決したいという相談の声が届いている",
+      "我が主オーギュストの所在をご存じありませんか？\r\nおそらくレスタニア中を巡って\r\n珍しい食材集めに興じておられるのでしょうが\r\nここまで長い不在は初めてのことで――",
+      "Retrieve the items near the large trees (3 left)",
+      "Retrieve the items near the large trees (2 left)",
+      "Retrieve the items near the large trees (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

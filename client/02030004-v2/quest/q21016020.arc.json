@@ -1,0 +1,64 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q21016020",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q21016020_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34952
+  },
+  {
+   "path": "ui\\00_message\\quest\\q21016020",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 35600
+  },
+  {
+   "path": "quest\\21016020\\npc\\help",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 35880
+  },
+  {
+   "path": "quest\\21016020\\q21016020_st0952",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 36968
+  },
+  {
+   "path": "quest\\21016020\\npc\\help_dead",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 37784
+  },
+  {
+   "path": "quest\\21016020\\npc\\help_alive",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 38568
+  },
+  {
+   "path": "quest\\21016020\\st0952_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 39352
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q21016020_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 39408,
+   "stream": {
+    "sha256": "251f4af18edc1ece4c52c43614b35682260d166dfe88d1c046a124ee8a1cc67a",
+    "zlib": "eJzlUU9rE1EQf0mbRhZy0E8QevGaRExbKEKgtRcrEkRBkIKwUBSMjVsQD7LvJa1pkzRJNVWLpUkDMU1tYrAgjflz8AN48CNM3uZFBMGTetHZzUaiVi8ehHbY2Z39zW9mfu/N1PQEsQ5YSL8dMz2GPm8lxI7fi/Id5bJ8zch/stvg9IUbAT22mN7DjmNsNb2HDWM8YHoPO2XOGkRXPpy49+XNlbcTJmbTudentLP+1ONLJjaE/vXdfdVy8urIrInpuj7fHBsdf39u+C45PGYjR8Ps5PDZ0F9yg+Ro2De0/zV7zuN2ub0uj2vG5Zrxerz/DLg9ByAjvyGjvyBu7xjh9Ve8UQC6yJnKw1kCalI0FzrqppZO8eVtYGVgBWD7EIqAmnJIrcZGJ1MT6gLQmFZhwCiwaKtabS8hd1WLP23vbQF95JC6XYDumI3oEySSVj1t1Eb1hy0BLYFKe9QiUrXEnt6n15nnXuAghzR+3jc96fT5J31nupW8sgw0DDSvvxkiETwD0AyB0HNdLmtCCFHUUhL5dWNmGmgDaFm8rosc/j7TciWUJ7IxoAmgKaDbDkmjSWBxPICBFY3mD5Cry6fRj7VNhwQ0gl9QVQilgeUg9BJCGGdwkhbJ89yOHqzto2yxFm5vqCgKaA6VGtV4AXg+UVC7WE99/wzqkHi9ZtxOGWjTSBbxmnhkka+sY0V7Nyowy1bb1cSBbUjflkp/3pKxkc7uwy76Y2GisNKqJfEOujxebohKVi/rX+RPOVripSWezOuStqqiGDdJfvlWIKg4lYBTmZWdQXluXr6tyEHyHVHf2Y8AAAAAAA=="
+   }
+  }
+ ]
+}

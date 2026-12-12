@@ -1,0 +1,93 @@
+{
+ "class": "rSoundAreaInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "sound_area_info": {
+    "V15": {
+     "stage_no": 12,
+     "stage_no_name": "st0012 パーツ編集ステージ（skyなし）〈186〉",
+     "area_no": -1,
+     "is_amb": false,
+     "bgm_no": 4294967295,
+     "day_bgm_no": 4294967295,
+     "night_bgm_no": 4294967295,
+     "is_second": false,
+     "is_amb2": false,
+     "bgm_no2": 4294967295,
+     "day_bgm_no2": 4294967295,
+     "night_bgm_no2": 4294967295,
+     "is_cycle": false,
+     "cycle_bgm_no": 4294967295,
+     "btl_bgm_no": 4294967295,
+     "btl_bgm_outro_no": 4294967295,
+     "eq_length": [1200.0, 2000.0, 2800.0, 4000.0],
+     "mp_snd_zone_res": [
+      {
+       "class": "rZone",
+       "path": "sound\\se\\st\\pd001\\pd001_m32\\occ_pd001_m32"
+      },
+      {
+       "class": "rZone",
+       "path": "sound\\se\\st\\pd001\\pd001_m32\\seg_pd001_m32"
+      },
+      {
+       "class": "rZone",
+       "path": "sound\\se\\st\\pd001\\pd001_m32\\tri_pd001_m32"
+      }
+     ],
+     "is_attribute_0": true,
+     "mp_attribute_stq_res_0": {
+      "class": "rSoundRequest",
+      "path": "sound\\se\\mt\\mt_soil\\mt_soil"
+     },
+     "is_attribute_1": false,
+     "is_attribute_2": false,
+     "is_attribute_3": false,
+     "is_attribute_4": false,
+     "is_attribute_5": false,
+     "is_attribute_6": false,
+     "is_attribute_7": false,
+     "is_attribute_8": false,
+     "is_attribute_9": false,
+     "is_attribute_10": true,
+     "mp_attribute_stq_res_10": {
+      "class": "rSoundRequest",
+      "path": "sound\\se\\mt\\mt_rock\\mt_rock"
+     },
+     "is_attribute_11": false,
+     "is_attribute_12": false,
+     "is_attribute_13": false,
+     "is_attribute_14": false,
+     "is_attribute_15": true,
+     "mp_attribute_stq_res_15": {
+      "class": "rSoundRequest",
+      "path": "sound\\se\\mt\\mt_water\\mt_water"
+     },
+     "is_attribute_16": false,
+     "is_attribute_17": false,
+     "is_attribute_18": false,
+     "is_attribute_19": false,
+     "is_attribute_20": false,
+     "is_attribute_21": false,
+     "is_attribute_22": true,
+     "mp_attribute_stq_res_22": {
+      "class": "rSoundRequest",
+      "path": "sound\\se\\mt\\mt_deepwater\\mt_deepwater"
+     },
+     "is_attribute_23": false,
+     "is_attribute_24": false,
+     "is_attribute_25": false,
+     "is_attribute_26": false,
+     "is_attribute_27": false,
+     "is_attribute_28": false,
+     "is_attribute_29": false,
+     "is_attribute_30": false,
+     "is_attribute_31": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,291 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_32_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_02_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960",
+   "type_id": 386919230,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_30_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_29_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960_e",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960_p",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\stage\\stage_examine_st0960",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960_t",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_ver2",
+   "type_id": 1750923967,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960",
+   "type_id": 1509381429,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_28_p",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\stage\\stage_examine_st0960",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\sdl\\pd001_f02",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\sdl\\pd001_f01",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_26_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_09_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_23_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_07_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960",
+   "type_id": 1730093530,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\hoshi2_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\sky\\w_st_no_sky",
+   "type_id": 346535369,
+   "quality": 2
+  },
+  {
+   "path": "effect\\wep\\w_pd001_f_v2",
+   "type_id": 1636196989,
+   "quality": 2
+  },
+  {
+   "path": "effect\\zon\\pd\\c_pd001_01",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\occ_pd001",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_debris1",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_debris2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_debris3",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_hollow_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_river_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_watersurface_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_waterfall_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_waterfall_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_water_drop_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_base_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_far_bird1a",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_far_bird1b",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_far_bird2",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_base_r_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_openspace_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\wave\\bg_pd001_openspace_r_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\bg_pd001",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\bg_pd001",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\seq\\pd001_debris",
+   "type_id": 656214270,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\seg_pd001",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\rv\\snd_reverb_list",
+   "type_id": 590226060,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\st\\pd001\\tri_pd001",
+   "type_id": 458361704,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_field01\\bgm_field01",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_battle\\bgm_battle",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\etc\\st0960\\st0960",
+   "type_id": 574865884,
+   "quality": 2
+  },
+  {
+   "path": "effect\\mod\\mod_tex\\mod_tex_00_CM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "effect\\sdl\\li\\s_li_cm",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "effect\\sdl\\la\\s_la_cm",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960",
+   "type_id": 772923662,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_28_s",
+   "type_id": 708256813,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd001\\etc\\pd001_08_s",
+   "type_id": 708256813,
+   "quality": 2
+  }
+ ]
+}

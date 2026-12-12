@@ -1,0 +1,88 @@
+{
+ "class": "rStatusCheck",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "status_check": {
+    "V4": {
+     "records": [
+      {
+       "group": 5,
+       "result": 5,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": true
+      },
+      {
+       "group": 5,
+       "result": 6,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 10,
+       "result": 10,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": true
+      },
+      {
+       "group": 11,
+       "result": 15,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 12,
+       "result": 11,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": true
+      },
+      {
+       "group": 13,
+       "result": 16,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 14,
+       "result": 12,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": true
+      },
+      {
+       "group": 15,
+       "result": 17,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

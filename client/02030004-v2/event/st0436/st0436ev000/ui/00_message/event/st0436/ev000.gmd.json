@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "芯なる樹――\r\n聖なる不思議な場所――",
+      "この大いなる樹内は\r\n全ての出来事を記憶している",
+      "そう、精霊竜ウィルミアとの戦いも――",
+      "芯なる樹が呼び覚ますウィルミアは",
+      "過去を遥かに超えた試練となるだろう",
+      "さぁ、その内なる竜力を研ぎ澄まし",
+      "試練に立ち向かうのです"
+     ]
+    }
+   }
+  }
+ }
+}

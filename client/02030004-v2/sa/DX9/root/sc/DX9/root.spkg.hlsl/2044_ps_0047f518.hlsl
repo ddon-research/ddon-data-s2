@@ -1,0 +1,57 @@
+float4 CBFog__packed0 : register(c12);
+float4 CBFog__packed1 : register(c13);
+float4 CBFog__packed2 : register(c14);
+float4 CBFog__packed4 : register(c15);
+float4 CBHDRFactor__packed0 : register(c8);
+float4 CBMaterial__packed0 : register(c10);
+float4 Globals__packed0 : register(c11);
+sampler2D SSAlbedoMap__tAlbedoMap : register(s0);
+float fGlobalTransparency : register(c9);
+float4 fSHCoef[7] : register(c1);
+
+void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOORD1, in float2 v3 : TEXCOORD2, in float2 v4 : TEXCOORD3, in float vFace : VFACE, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    float4 r3;
+    float4 r4;
+    r0.x = -CBFog__packed1.z + v0.y;
+    r0.x = saturate(r0.x * CBFog__packed1.w);
+    r0.x = r0.x * CBFog__packed0.w;
+    r0.y = -CBFog__packed1.x + v3.y;
+    r0.y = saturate(r0.y * CBFog__packed1.y);
+    r0.y = r0.y * CBFog__packed2.w;
+    r0.xy = r0.xy * CBFog__packed4.yz;
+    r1.x = max(r0.x, r0.y);
+    r0 = tex2D(SSAlbedoMap__tAlbedoMap, v4);
+    r0.w = r0.w * v1.w;
+    r0.xyz = r0.xyz * r0.xyz;
+    r0.xyz = r0.xyz * Globals__packed0.yzw;
+    r0.w = r0.w * CBMaterial__packed0.w;
+    r0.w = r0.w * fGlobalTransparency;
+    oC0.w = r1.x * -r0.w + r0.w;
+    r1.w = 1.0;
+    r1.xyz = (vFace.xxx >= 0 ? -v2.xyz : v2.xyz);
+    r2.x = dot(fSHCoef[0], r1);
+    r2.y = dot(fSHCoef[1], r1);
+    r2.z = dot(fSHCoef[2], r1);
+    r3 = r1.yzzx * r1.xyzz;
+    r4.x = dot(fSHCoef[3], r3);
+    r4.y = dot(fSHCoef[4], r3);
+    r4.z = dot(fSHCoef[5], r3);
+    r2.xyz = r2.xyz + r4.xyz;
+    r0.w = r1.y * r1.y;
+    r0.w = r1.x * r1.x + -r0.w;
+    r1.xyz = fSHCoef[6].xyz * r0.www + r2.xyz;
+    r1.xyz = r1.xyz * CBMaterial__packed0.xyz;
+    r1.xyz = r1.xyz * v2.www;
+    r0.xyz = r0.xyz * r1.xyz;
+    r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
+    r0.x = rsqrt(r0.x);
+    oC0.x = 1.0 / r0.x;
+    r0.x = rsqrt(r0.y);
+    r0.y = rsqrt(r0.z);
+    oC0.z = 1.0 / r0.y;
+    oC0.y = 1.0 / r0.x;
+}

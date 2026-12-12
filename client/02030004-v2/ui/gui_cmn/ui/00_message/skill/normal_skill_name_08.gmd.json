@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "020d0188ea796e81f6d1e08569a82a011f2100e4b5ebe92714597d49ca4b0d54"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2432272660,
+       "hash_b": 2870716409,
+       "name": "NORMAL_SKILL_NAME_08_113",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3234717727,
+       "hash_b": 3779399433,
+       "name": "NORMAL_SKILL_NAME_08_114",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 306266247,
+       "hash_b": 3163652226,
+       "name": "NORMAL_SKILL_NAME_08_115",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3198527342,
+       "hash_b": 1525420063,
+       "name": "NORMAL_SKILL_NAME_08_116",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1814628342,
+       "hash_b": 121151380,
+       "name": "NORMAL_SKILL_NAME_08_117",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 516781432,
+       "hash_b": 3461431807,
+       "name": "NORMAL_SKILL_NAME_08_118",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3426866656,
+       "hash_b": 2475019892,
+       "name": "NORMAL_SKILL_NAME_08_119",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3848786118,
+       "hash_b": 3275662605,
+       "name": "NORMAL_SKILL_NAME_08_120",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 938176606,
+       "hash_b": 2666146438,
+       "name": "NORMAL_SKILL_NAME_08_121",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2601490359,
+       "hash_b": 2023209499,
+       "name": "NORMAL_SKILL_NAME_08_122",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1233336111,
+       "hash_b": 625161616,
+       "name": "NORMAL_SKILL_NAME_08_123",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 893217130,
+       "hash_b": 1224645836,
+       "name": "NORMAL_SKILL_NAME_08_135",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<PADM>Seeker Stance<KEYM>Change Stance (Seeker Stance)",
+      "Magick Eye: Seeker",
+      "Seeker Arrow",
+      "Concentration: Seeker",
+      "<PADM>True Aid Stance<KEYM>Change Stance （True Aid Stance）",
+      "Magick Eye: True Aid",
+      "True Aid Arrow",
+      "Concentration: True Aid",
+      "Front Kick",
+      "Healing Shroud",
+      "God's Eye: Aim",
+      "Invigorating Magick Arrow"
+     ]
+    }
+   }
+  }
+ }
+}

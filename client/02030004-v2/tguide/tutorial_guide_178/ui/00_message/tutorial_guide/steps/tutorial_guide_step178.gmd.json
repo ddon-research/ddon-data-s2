@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b3013ce494419dc4f8d3336a22c345821c28547cb2a16a8624e38a5f9fcbffc7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1759474601,
+       "hash_b": 646199799,
+       "name": "TUTORIAL_STEP_174",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 162701851,
+       "hash_b": 1947559401,
+       "name": "TUTORIAL_STEP_326",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "プリーストは、自身の周囲に展開した\r\nヒールオーラやセイントオーラを、\r\n味方全員へ転送することもできます\r\n\r\n　【<KC SKILL_NORMAL2>】フィールドシフト（味方に陣を転送）",
+      "ヒールオーラやセイントオーラなど、周囲に\r\n展開した陣を個別に解除することができます\r\n\r\n　【発動したスキルと同じコマンド】\r\n　　　　　　個別の展開陣解除\r\n\r\nまた全ての展開陣を一斉に解除することもできます\r\n\r\n　【<KC WEAPON_SUB>】＋【<KC WEAPON_MAIN>】＋【<KC JUMP>】\r\n　　　　　　展開している陣の一斉解除"
+     ]
+    }
+   }
+  }
+ }
+}

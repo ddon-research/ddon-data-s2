@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "90b517ea47a43e2bdc3906178b4d8de59597f42a52a2d785ccdc486a4c4d5097"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2833953182,
+       "hash_b": 882439191,
+       "name": "CUSTOM_SKILL_INFO_10_143",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4175354005,
+       "hash_b": 2126929127,
+       "name": "CUSTOM_SKILL_INFO_10_144",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2260115428,
+       "hash_b": 3312403441,
+       "name": "CUSTOM_SKILL_INFO_10_146",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4099075434,
+       "hash_b": 201760154,
+       "name": "CUSTOM_SKILL_INFO_10_149",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 710047757,
+       "hash_b": 588436332,
+       "name": "CUSTOM_SKILL_INFO_10_145",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1413103484,
+       "hash_b": 2562444410,
+       "name": "CUSTOM_SKILL_INFO_10_147",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4194877857,
+       "hash_b": 2832394925,
+       "name": "CUSTOM_SKILL_INFO_10_150",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 652103154,
+       "hash_b": 1372721681,
+       "name": "CUSTOM_SKILL_INFO_10_148",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Launch enemies upward with a slash.\r\n<COL ffdc78>LV UP: Increases damage of skill.\r\nLV.6: Invert direction of slash with an additional\r\nbutton press.</COL>",
+      "Swing the lance around, and attack\r\nthe surrounding area. Can be used in mid-air.\r\n<COL ffdc78>LV UP: Increases damage of skill.\r\nLV.6: Can be used while taking damage, and even while\r\nbeing knocked off an enemy.</COL>",
+      "Gather energy and thrust forward,\r\nreleasing a blast of energy. The first strike always\r\nchases an enemy.\r\n<COL ffdc78>LV UP: Increases damage of the skill.\r\nLV.6:Increases number of hits (1→2).</COL>",
+      "Form a pool of spiritual energy that\r\nrecovers health and grants allies whom walk into it\r\na Defense boost for a period of time.\r\n<COL ffdc78>LV UP: Increases duration of effect.\r\nLV.6: Increases duration of pool.</COL>",
+      "Spin the lance all-around, continuously slashing\r\nforward. The last blow's power changes according to the number of \r\nattacks made.\r\n<COL ffdc78>LV UP: Increases damage of skill.\r\nLV.6: Increases maximum number of attacks.</COL>",
+      "Form a spirit orb that generates shockwaves\r\nwhen attacked. The orb gathers spiritual energy when attacked.\r\nIt can also be detonated both on the ground and mid-air manually.\r\n<COL ffdc78>LV UP: Increases damage of skill.\r\nLV.6: Increases maximum hits of the detonation and amount of\r\nspirit energy gained.</COL>",
+      "Form spiritual spheres around yourself that\r\nrecovers health and status abnormalities. The range grows depending\r\non the charge time. The effectiveness of the skill rises upon a full\r\ncharge.\r\n<COL ffdc78>LV UP: Increases duration of skill.\r\nLV.6: Increases the area of effect of the skill.</COL>",
+      "Form a barrier around yourself to prevent\r\nenemy attacks. When attacking enemies while the barrier is active,\r\nspiritual energy gathers in the barrier. You can unleash the energy\r\nby pressing the set button.\r\n<COL ffdc78>LV UP: Increases damage of skill and duration.\r\nLV.6: Increase maximum barrier durability (1→2)</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

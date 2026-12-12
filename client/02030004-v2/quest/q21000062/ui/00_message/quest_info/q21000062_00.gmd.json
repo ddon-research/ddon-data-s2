@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1b4698945651457cb588b4fd9c0dd1066555b78a9cf14af101e4e484801f8ba4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2120972861,
+       "hash_b": 1942934052,
+       "name": "q21000062_00_381",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2120972861,
+       "hash_b": 1942934052,
+       "name": "q21000062_00_381",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2120972861,
+       "hash_b": 1942934052,
+       "name": "q21000062_00_381",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2120972861,
+       "hash_b": 1942934052,
+       "name": "q21000062_00_381",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2454007843,
+       "hash_b": 3573948521,
+       "name": "q21000062_00_1166",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 168867412,
+       "hash_b": 2194518486,
+       "name": "q21000062_00_1167",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1825574829,
+       "hash_b": 755090577,
+       "name": "q21000062_00_1168",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4102392282,
+       "hash_b": 2060080430,
+       "name": "q21000062_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Trial of Strength's Outcome",
+      "【納品討伐クエスト】\r\n依頼者に高価なアイテムを渡し\r\n珍しい敵の居場所を聞き出す",
+      "<NAME AREA>にいる何者かが\r\nエリア内で取得できる珍しいアイテムを求めている",
+      "島の洞窟に強力な魔物が現れたんだって\r\n力試しに挑戦する者が殺到してるらしい\r\nそんで、全員返り討ちなんだってさ――\r\nまったく、世話をするクラリッサの奴が\r\n気の毒だよ――",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)",
+      "指定された場所へ魔物を探しに行く",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

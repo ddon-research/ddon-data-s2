@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8cb7259fe502dd4c096c9a38b4ed88eaefd0bb346e34002876a2e35360e7546e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2942869576,
+       "hash_b": 3307456056,
+       "name": "q60050002_00_62",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2942869576,
+       "hash_b": 3307456056,
+       "name": "q60050002_00_62",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 873666313,
+       "hash_b": 2217512521,
+       "name": "q60050002_00_1409",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2067072601,
+       "hash_b": 1537342785,
+       "name": "q60050002_00_1410",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3814752302,
+       "hash_b": 208301310,
+       "name": "q60050002_00_1411",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dowe Valley Trial: Fear's Songstress",
+      "ダウ渓谷の問題解決のため\r\n崖の上に現れたスフィンクスを\r\n討伐する",
+      "歌姫の崖座に向い魔鳥を発見する",
+      "魔鳥、妖歌のローレライを討伐する",
+      "Report to Hayden in Jingen village"
+     ]
+    }
+   }
+  }
+ }
+}

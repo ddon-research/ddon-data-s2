@@ -1,0 +1,24 @@
+{
+ "class": "rEmWeakSafe",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_weak_safe": {
+    "V1": {
+     "records": [
+      {
+       "parent_jnt_no": 4,
+       "keep_sphere_rad": 100.0,
+       "offset_x": 0.0,
+       "offset_y": 22.0,
+       "offset_z": 48.0,
+       "safe_jnt_no": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

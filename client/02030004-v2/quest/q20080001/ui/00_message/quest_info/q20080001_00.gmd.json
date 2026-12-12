@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "92c3b00ba67de330a7df6b34486e4dea03afba052d1972a2136222723cf67568"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2807334163,
+       "hash_b": 1997288065,
+       "name": "q20080001_00_182",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2807334163,
+       "hash_b": 1997288065,
+       "name": "q20080001_00_182",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2807334163,
+       "hash_b": 1997288065,
+       "name": "q20080001_00_182",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2807334163,
+       "hash_b": 1997288065,
+       "name": "q20080001_00_182",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2522577894,
+       "hash_b": 816659536,
+       "name": "q20080001_00_1035",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3710641299,
+       "hash_b": 738273777,
+       "name": "q20080001_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3855939390,
+       "hash_b": 3371273873,
+       "name": "q20080001_00_1036",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3877180792,
+       "hash_b": 2077686268,
+       "name": "q20080001_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Bound Spirit",
+      "依頼者の願いを聞き入れ\r\n力を貸す",
+      "目撃情報が<NAME AREA>から届いている\r\n不吉な影が、住民や野生動物を怯えさせているようだ",
+      "誰もいないはずの祠でさ\r\nこっそり彼と待ち合わせたの\r\nせっかく二人で良いムードだったのに\r\n突然、誰かに呼びかけられて\r\nほんとびっくりしちゃったわ\r\nやっぱり誰もいないもの、気味悪いったらなかったわ",
+      "＜怨嗟の祠＞で古びた装具を探す",
+      "Defeat the enemy encountered",
+      "発見した古びた装具を獲得する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

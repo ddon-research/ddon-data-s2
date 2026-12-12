@@ -1,0 +1,3 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1170_ps.hlsl(2316,14-47): error X3548: in ps_3_0 uints can only be used with known-positive values, use int if possible
+
+compilation failed; no code produced

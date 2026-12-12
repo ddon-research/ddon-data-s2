@@ -1,0 +1,1756 @@
+{
+ "class": "rTutorialList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_list": {
+    "V5": {
+     "array": [
+      {
+       "id": 8,
+       "sort_no": 210,
+       "title_gmd_idx": 0,
+       "title_gmd_idx_text": "Main Quests",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 2,
+       "open_quest_id_name": "The Slumbering God"
+      },
+      {
+       "id": 24,
+       "sort_no": 54,
+       "title_gmd_idx": 1,
+       "title_gmd_idx_text": "Using the Area Map",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 3,
+       "open_quest_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "id": 27,
+       "sort_no": 2,
+       "title_gmd_idx": 2,
+       "title_gmd_idx_text": "Basic Abilities",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 1,
+       "open_quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "id": 29,
+       "sort_no": 57,
+       "title_gmd_idx": 3,
+       "title_gmd_idx_text": "Shortcut Bar",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 25,
+       "open_quest_id_name": "The Crimson Crystal"
+      },
+      {
+       "id": 31,
+       "sort_no": 258,
+       "title_gmd_idx": 4,
+       "title_gmd_idx_text": "Hazardous Locations",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60020003,
+       "open_quest_id_name": "Breya Coast Request: Troubled Shores 2"
+      },
+      {
+       "id": 32,
+       "sort_no": 211,
+       "title_gmd_idx": 5,
+       "title_gmd_idx_text": "Board Quest",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      },
+      {
+       "id": 33,
+       "sort_no": 253,
+       "title_gmd_idx": 6,
+       "title_gmd_idx_text": "Enemies to be Fought",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 3,
+       "open_quest_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "id": 35,
+       "sort_no": 300,
+       "title_gmd_idx": 7,
+       "title_gmd_idx_text": "The White Dragon Temple",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 2,
+       "open_quest_id_name": "The Slumbering God"
+      },
+      {
+       "id": 36,
+       "sort_no": 203,
+       "title_gmd_idx": 8,
+       "title_gmd_idx_text": "Priority Quests",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      },
+      {
+       "id": 38,
+       "sort_no": 257,
+       "title_gmd_idx": 9,
+       "title_gmd_idx_text": "NPCs",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60000013,
+       "open_quest_id_name": "The Temple's Tradespeople"
+      },
+      {
+       "id": 39,
+       "sort_no": 53,
+       "title_gmd_idx": 10,
+       "title_gmd_idx_text": "Using the Minimap",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 1,
+       "open_quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "id": 40,
+       "sort_no": 301,
+       "title_gmd_idx": 11,
+       "title_gmd_idx_text": "Lestania News",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000014,
+       "open_quest_id_name": "Reliable Source of Information"
+      },
+      {
+       "id": 42,
+       "sort_no": 213,
+       "title_gmd_idx": 12,
+       "title_gmd_idx_text": "World Quests",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 60000014,
+       "open_quest_id_name": "Reliable Source of Information"
+      },
+      {
+       "id": 43,
+       "sort_no": 201,
+       "title_gmd_idx": 13,
+       "title_gmd_idx_text": "Quest Recommended Level",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 60000014,
+       "open_quest_id_name": "Reliable Source of Information"
+      },
+      {
+       "id": 46,
+       "sort_no": 56,
+       "title_gmd_idx": 14,
+       "title_gmd_idx_text": "Chat Log",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 2,
+       "open_quest_id_name": "The Slumbering God"
+      },
+      {
+       "id": 49,
+       "sort_no": 9,
+       "title_gmd_idx": 15,
+       "title_gmd_idx_text": "Basic Growth",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 2,
+       "open_quest_id_name": "The Slumbering God"
+      },
+      {
+       "id": 53,
+       "sort_no": 8,
+       "title_gmd_idx": 16,
+       "title_gmd_idx_text": "Climbing",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 60030001,
+       "open_quest_id_name": "Mysree Forest Trial: An Ancient Emissary"
+      },
+      {
+       "id": 55,
+       "sort_no": 262,
+       "title_gmd_idx": 17,
+       "title_gmd_idx_text": "Obtaining Items",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 3,
+       "open_quest_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "id": 56,
+       "sort_no": 263,
+       "title_gmd_idx": 18,
+       "title_gmd_idx_text": "Using Items",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60040001,
+       "open_quest_id_name": "Volden Mines Trial: The Large Tunnels Exploration"
+      },
+      {
+       "id": 57,
+       "sort_no": 136,
+       "title_gmd_idx": 19,
+       "title_gmd_idx_text": "Tactical Role of the Elemental Archer",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000009,
+       "open_quest_id_name": "Element Archer Tactics Trial: A Magick Bow"
+      },
+      {
+       "id": 66,
+       "sort_no": 130,
+       "title_gmd_idx": 20,
+       "title_gmd_idx_text": "Tactical Role of the Fighter",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000003,
+       "open_quest_id_name": "Fighter Tactics Trial: A Stubborn Shield"
+      },
+      {
+       "id": 67,
+       "sort_no": 132,
+       "title_gmd_idx": 21,
+       "title_gmd_idx_text": "Tactical Role of the Priest",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000004,
+       "open_quest_id_name": "Priest Tactics Trial: Purification"
+      },
+      {
+       "id": 68,
+       "sort_no": 131,
+       "title_gmd_idx": 22,
+       "title_gmd_idx_text": "Tactical Role of the Hunter",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000007,
+       "open_quest_id_name": "Hunter Tactics Trial: An Ambushing Bow"
+      },
+      {
+       "id": 69,
+       "sort_no": 133,
+       "title_gmd_idx": 23,
+       "title_gmd_idx_text": "Tactical Role of the Shield Sage",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000006,
+       "open_quest_id_name": "Shield Sage Tactics Trial: A Magick Shield"
+      },
+      {
+       "id": 70,
+       "sort_no": 135,
+       "title_gmd_idx": 24,
+       "title_gmd_idx_text": "Tactical Role of the Seeker",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000005,
+       "open_quest_id_name": "Seeker Tactics Trial: A Whirlwind"
+      },
+      {
+       "id": 71,
+       "sort_no": 137,
+       "title_gmd_idx": 25,
+       "title_gmd_idx_text": "Tactical Role of the Warrior",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000010,
+       "open_quest_id_name": "Warrior Tactics Trial: A Strong Sword"
+      },
+      {
+       "id": 72,
+       "sort_no": 134,
+       "title_gmd_idx": 26,
+       "title_gmd_idx_text": "Tactical Role of the Sorcerer",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000008,
+       "open_quest_id_name": "Sorcer Tactics Trial: A Magick Attack"
+      },
+      {
+       "id": 73,
+       "sort_no": 102,
+       "title_gmd_idx": 27,
+       "title_gmd_idx_text": "Basic Tactics: Fighter",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000003,
+       "open_quest_id_name": "Fighter Tactics Trial: A Stubborn Shield"
+      },
+      {
+       "id": 74,
+       "sort_no": 106,
+       "title_gmd_idx": 28,
+       "title_gmd_idx_text": "Basic Tactics: Priest",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000004,
+       "open_quest_id_name": "Priest Tactics Trial: Purification"
+      },
+      {
+       "id": 75,
+       "sort_no": 104,
+       "title_gmd_idx": 29,
+       "title_gmd_idx_text": "Basic Tactics: Hunter",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000007,
+       "open_quest_id_name": "Hunter Tactics Trial: An Ambushing Bow"
+      },
+      {
+       "id": 76,
+       "sort_no": 108,
+       "title_gmd_idx": 30,
+       "title_gmd_idx_text": "Basic Tactics: Shield Sage",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000006,
+       "open_quest_id_name": "Shield Sage Tactics Trial: A Magick Shield"
+      },
+      {
+       "id": 77,
+       "sort_no": 112,
+       "title_gmd_idx": 31,
+       "title_gmd_idx_text": "Basic Tactics: Seeker",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000005,
+       "open_quest_id_name": "Seeker Tactics Trial: A Whirlwind"
+      },
+      {
+       "id": 78,
+       "sort_no": 116,
+       "title_gmd_idx": 32,
+       "title_gmd_idx_text": "Basic Tactics: Warrior",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000010,
+       "open_quest_id_name": "Warrior Tactics Trial: A Strong Sword"
+      },
+      {
+       "id": 79,
+       "sort_no": 110,
+       "title_gmd_idx": 33,
+       "title_gmd_idx_text": "Basic Tactics: Sorcerer",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000008,
+       "open_quest_id_name": "Sorcer Tactics Trial: A Magick Attack"
+      },
+      {
+       "id": 80,
+       "sort_no": 114,
+       "title_gmd_idx": 34,
+       "title_gmd_idx_text": "Basic Tactics: Elemental Archer",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000009,
+       "open_quest_id_name": "Element Archer Tactics Trial: A Magick Bow"
+      },
+      {
+       "id": 81,
+       "sort_no": 315,
+       "title_gmd_idx": 35,
+       "title_gmd_idx_text": "Beauty Shop",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 11,
+       "open_quest_id_name": "The God's Awakening"
+      },
+      {
+       "id": 86,
+       "sort_no": 305,
+       "title_gmd_idx": 36,
+       "title_gmd_idx_text": "Trading Goods",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000013,
+       "open_quest_id_name": "The Temple's Tradespeople"
+      },
+      {
+       "id": 87,
+       "sort_no": 264,
+       "title_gmd_idx": 37,
+       "title_gmd_idx_text": "装備品",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60000013,
+       "open_quest_id_name": "The Temple's Tradespeople"
+      },
+      {
+       "id": 88,
+       "sort_no": 304,
+       "title_gmd_idx": 38,
+       "title_gmd_idx_text": "Storage Box",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      },
+      {
+       "id": 91,
+       "sort_no": 302,
+       "title_gmd_idx": 39,
+       "title_gmd_idx_text": "Dragon's Keystone and Rift Teleport",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      },
+      {
+       "id": 92,
+       "sort_no": 312,
+       "title_gmd_idx": 40,
+       "title_gmd_idx_text": "Inn",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000013,
+       "open_quest_id_name": "The Temple's Tradespeople"
+      },
+      {
+       "id": 93,
+       "sort_no": 314,
+       "title_gmd_idx": 41,
+       "title_gmd_idx_text": "Bazaar",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60050001,
+       "open_quest_id_name": "Dowe Valley Trial: Echoes"
+      },
+      {
+       "id": 97,
+       "sort_no": 16,
+       "title_gmd_idx": 42,
+       "title_gmd_idx_text": "Party Creation",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 60000014,
+       "open_quest_id_name": "Reliable Source of Information"
+      },
+      {
+       "id": 100,
+       "sort_no": 18,
+       "title_gmd_idx": 43,
+       "title_gmd_idx_text": "Important Points of Party Play",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 27,
+       "open_quest_id_name": "The Goblin King"
+      },
+      {
+       "id": 102,
+       "sort_no": 10,
+       "title_gmd_idx": 44,
+       "title_gmd_idx_text": "Acquiring Combat Manuevers",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      },
+      {
+       "id": 103,
+       "sort_no": 500,
+       "title_gmd_idx": 45,
+       "title_gmd_idx_text": "Grand Missions",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 60000014,
+       "open_quest_id_name": "Reliable Source of Information"
+      },
+      {
+       "id": 107,
+       "sort_no": 520,
+       "title_gmd_idx": 46,
+       "title_gmd_idx_text": "Extreme Missions",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 60000101,
+       "open_quest_id_name": "The Dragon Force's Whirl"
+      },
+      {
+       "id": 109,
+       "sort_no": 12,
+       "title_gmd_idx": 47,
+       "title_gmd_idx_text": "Arisen's Further Growth and Dragon Force Augmentation",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 25,
+       "open_quest_id_name": "The Crimson Crystal"
+      },
+      {
+       "id": 110,
+       "sort_no": 100,
+       "title_gmd_idx": 48,
+       "title_gmd_idx_text": "Job Roles (Role in Combat)",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000003,
+       "open_quest_id_name": "Fighter Tactics Trial: A Stubborn Shield"
+      },
+      {
+       "id": 114,
+       "sort_no": 59,
+       "title_gmd_idx": 49,
+       "title_gmd_idx_text": "Auto-Run",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 60000016,
+       "open_quest_id_name": "Crafted Token of the Heart"
+      },
+      {
+       "id": 115,
+       "sort_no": 13,
+       "title_gmd_idx": 50,
+       "title_gmd_idx_text": "Retrying Quests",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 6,
+       "open_quest_id_name": "The Girl in the Forest"
+      },
+      {
+       "id": 118,
+       "sort_no": 320,
+       "title_gmd_idx": 51,
+       "title_gmd_idx_text": "Job Masters",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000050,
+       "open_quest_id_name": "Seeking the Master: Fighter"
+      },
+      {
+       "id": 119,
+       "sort_no": 265,
+       "title_gmd_idx": 52,
+       "title_gmd_idx_text": "拠点の利用",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 3,
+       "open_quest_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "id": 121,
+       "sort_no": 252,
+       "title_gmd_idx": 53,
+       "title_gmd_idx_text": "世界の探索",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      },
+      {
+       "id": 122,
+       "sort_no": 306,
+       "title_gmd_idx": 54,
+       "title_gmd_idx_text": "Blood Orb Exchange",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60030001,
+       "open_quest_id_name": "Mysree Forest Trial: An Ancient Emissary"
+      },
+      {
+       "id": 123,
+       "sort_no": 321,
+       "title_gmd_idx": 55,
+       "title_gmd_idx_text": "Area Masters",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 4,
+       "open_quest_id_name": "Soldiers of the Rift"
+      },
+      {
+       "id": 124,
+       "sort_no": 451,
+       "title_gmd_idx": 56,
+       "title_gmd_idx_text": "Basic Growth of a Pawn",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 26,
+       "open_quest_id_name": "A Servant's Pledge"
+      },
+      {
+       "id": 125,
+       "sort_no": 450,
+       "title_gmd_idx": 57,
+       "title_gmd_idx_text": "Pawns",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 26,
+       "open_quest_id_name": "A Servant's Pledge"
+      },
+      {
+       "id": 126,
+       "sort_no": 452,
+       "title_gmd_idx": 58,
+       "title_gmd_idx_text": "Hiring and Organizing Pawns",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 60000016,
+       "open_quest_id_name": "Crafted Token of the Heart"
+      },
+      {
+       "id": 128,
+       "sort_no": 453,
+       "title_gmd_idx": 59,
+       "title_gmd_idx_text": "Resurrecting Pawns",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 7,
+       "open_quest_id_name": "The House of Steam"
+      },
+      {
+       "id": 131,
+       "sort_no": 313,
+       "title_gmd_idx": 60,
+       "title_gmd_idx_text": "Craft Room",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000016,
+       "open_quest_id_name": "Crafted Token of the Heart"
+      },
+      {
+       "id": 132,
+       "sort_no": 400,
+       "title_gmd_idx": 61,
+       "title_gmd_idx_text": "Crafting Basic Items",
+       "category": 7,
+       "category_text": "Crafting Basics",
+       "open_quest_id": 60000016,
+       "open_quest_id_name": "Crafted Token of the Heart"
+      },
+      {
+       "id": 135,
+       "sort_no": 401,
+       "title_gmd_idx": 62,
+       "title_gmd_idx_text": "Customizing Equipment",
+       "category": 7,
+       "category_text": "Crafting Basics",
+       "open_quest_id": 60000016,
+       "open_quest_id_name": "Crafted Token of the Heart"
+      },
+      {
+       "id": 136,
+       "sort_no": 60,
+       "title_gmd_idx": 63,
+       "title_gmd_idx_text": "Achievements",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 5,
+       "open_quest_id_name": "The Dull Grey Ark"
+      },
+      {
+       "id": 139,
+       "sort_no": 317,
+       "title_gmd_idx": 64,
+       "title_gmd_idx_text": "Clans",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000002,
+       "open_quest_id_name": "Gathering in the Clan Tavern"
+      },
+      {
+       "id": 143,
+       "sort_no": 266,
+       "title_gmd_idx": 65,
+       "title_gmd_idx_text": "Item Limits",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60040001,
+       "open_quest_id_name": "Volden Mines Trial: The Large Tunnels Exploration"
+      },
+      {
+       "id": 144,
+       "sort_no": 204,
+       "title_gmd_idx": 66,
+       "title_gmd_idx_text": "Quest Limits",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 10,
+       "open_quest_id_name": "The Castle of Dusk"
+      },
+      {
+       "id": 152,
+       "sort_no": 14,
+       "title_gmd_idx": 67,
+       "title_gmd_idx_text": "Suspend/Resume Game",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 4,
+       "open_quest_id_name": "Soldiers of the Rift"
+      },
+      {
+       "id": 153,
+       "sort_no": 1,
+       "title_gmd_idx": 68,
+       "title_gmd_idx_text": "The Arisen",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 1,
+       "open_quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "id": 154,
+       "sort_no": 503,
+       "title_gmd_idx": 69,
+       "title_gmd_idx_text": "Raid Boss Combat",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90000404,
+       "open_quest_id_name": "Ancient Warrior"
+      },
+      {
+       "id": 155,
+       "sort_no": 510,
+       "title_gmd_idx": 70,
+       "title_gmd_idx_text": "Battle for Gritten Fort",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90000102,
+       "open_quest_id_name": "Battle for Gritten Fort"
+      },
+      {
+       "id": 156,
+       "sort_no": 511,
+       "title_gmd_idx": 71,
+       "title_gmd_idx_text": "The Crucible of Demons",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90000202,
+       "open_quest_id_name": "The Crucible of Demons"
+      },
+      {
+       "id": 158,
+       "sort_no": 261,
+       "title_gmd_idx": 72,
+       "title_gmd_idx_text": "Casting Light into Darkness",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 3,
+       "open_quest_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "id": 159,
+       "sort_no": 4,
+       "title_gmd_idx": 73,
+       "title_gmd_idx_text": "Custom Skills",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 1,
+       "open_quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "id": 161,
+       "sort_no": 101,
+       "title_gmd_idx": 74,
+       "title_gmd_idx_text": "Job Training Log",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000050,
+       "open_quest_id_name": "Seeking the Master: Fighter"
+      },
+      {
+       "id": 163,
+       "sort_no": 303,
+       "title_gmd_idx": 75,
+       "title_gmd_idx_text": "Portcrystals",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 3,
+       "open_quest_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "id": 164,
+       "sort_no": 260,
+       "title_gmd_idx": 76,
+       "title_gmd_idx_text": "Means of Recovery",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 27,
+       "open_quest_id_name": "The Goblin King"
+      },
+      {
+       "id": 165,
+       "sort_no": 251,
+       "title_gmd_idx": 77,
+       "title_gmd_idx_text": "Situation in Lestania",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 9,
+       "open_quest_id_name": "The Assailed Fort"
+      },
+      {
+       "id": 166,
+       "sort_no": 311,
+       "title_gmd_idx": 78,
+       "title_gmd_idx_text": "Stamp Bonus",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 7,
+       "open_quest_id_name": "The House of Steam"
+      },
+      {
+       "id": 167,
+       "sort_no": 402,
+       "title_gmd_idx": 79,
+       "title_gmd_idx_text": "Strengthening Equipment with Crests",
+       "category": 7,
+       "category_text": "Crafting Basics",
+       "open_quest_id": 7,
+       "open_quest_id_name": "The House of Steam"
+      },
+      {
+       "id": 168,
+       "sort_no": 316,
+       "title_gmd_idx": 80,
+       "title_gmd_idx_text": "Treasure Lot",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000013,
+       "open_quest_id_name": "The Temple's Tradespeople"
+      },
+      {
+       "id": 169,
+       "sort_no": 118,
+       "title_gmd_idx": 81,
+       "title_gmd_idx_text": "Basic Tactics: Alchemist",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000011,
+       "open_quest_id_name": "Alchemist Tactics Trial: Alchemy"
+      },
+      {
+       "id": 170,
+       "sort_no": 138,
+       "title_gmd_idx": 82,
+       "title_gmd_idx_text": "Tactical Role of the Alchemist",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000011,
+       "open_quest_id_name": "Alchemist Tactics Trial: Alchemy"
+      },
+      {
+       "id": 172,
+       "sort_no": 103,
+       "title_gmd_idx": 83,
+       "title_gmd_idx_text": "Advanced Tactics: Fighter",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000003,
+       "open_quest_id_name": "Fighter Tactics Trial: A Stubborn Shield"
+      },
+      {
+       "id": 174,
+       "sort_no": 200,
+       "title_gmd_idx": 84,
+       "title_gmd_idx_text": "How to Continue Quests",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 9,
+       "open_quest_id_name": "The Assailed Fort"
+      },
+      {
+       "id": 175,
+       "sort_no": 455,
+       "title_gmd_idx": 85,
+       "title_gmd_idx_text": "戦徒の契り",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 60000016,
+       "open_quest_id_name": "Crafted Token of the Heart"
+      },
+      {
+       "id": 176,
+       "sort_no": 530,
+       "title_gmd_idx": 86,
+       "title_gmd_idx_text": "着飾り装備",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 60000015,
+       "open_quest_id_name": "Lestania's Best Dressed"
+      },
+      {
+       "id": 177,
+       "sort_no": 105,
+       "title_gmd_idx": 87,
+       "title_gmd_idx_text": "Advanced Tactics: Hunter",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000007,
+       "open_quest_id_name": "Hunter Tactics Trial: An Ambushing Bow"
+      },
+      {
+       "id": 178,
+       "sort_no": 107,
+       "title_gmd_idx": 88,
+       "title_gmd_idx_text": "Advanced Tactics: Priest",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000004,
+       "open_quest_id_name": "Priest Tactics Trial: Purification"
+      },
+      {
+       "id": 179,
+       "sort_no": 109,
+       "title_gmd_idx": 89,
+       "title_gmd_idx_text": "Advanced Tactics：Shield Sage",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000006,
+       "open_quest_id_name": "Shield Sage Tactics Trial: A Magick Shield"
+      },
+      {
+       "id": 180,
+       "sort_no": 5,
+       "title_gmd_idx": 90,
+       "title_gmd_idx_text": "Clinging",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 27,
+       "open_quest_id_name": "The Goblin King"
+      },
+      {
+       "id": 181,
+       "sort_no": 250,
+       "title_gmd_idx": 91,
+       "title_gmd_idx_text": "Leaving to the Field",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      },
+      {
+       "id": 182,
+       "sort_no": 310,
+       "title_gmd_idx": 92,
+       "title_gmd_idx_text": "Recovering Revivals",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60000013,
+       "open_quest_id_name": "The Temple's Tradespeople"
+      },
+      {
+       "id": 195,
+       "sort_no": 267,
+       "title_gmd_idx": 93,
+       "title_gmd_idx_text": "Return to Temple",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 3,
+       "open_quest_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "id": 208,
+       "sort_no": 254,
+       "title_gmd_idx": 94,
+       "title_gmd_idx_text": "Fighting Large Enemies",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 25,
+       "open_quest_id_name": "The Crimson Crystal"
+      },
+      {
+       "id": 209,
+       "sort_no": 205,
+       "title_gmd_idx": 95,
+       "title_gmd_idx_text": "Using the Progress Marker",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 3,
+       "open_quest_id_name": "Envoy of Reconciliation"
+      },
+      {
+       "id": 211,
+       "sort_no": 113,
+       "title_gmd_idx": 96,
+       "title_gmd_idx_text": "Advanced Tactics: Seeker",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000005,
+       "open_quest_id_name": "Seeker Tactics Trial: A Whirlwind"
+      },
+      {
+       "id": 212,
+       "sort_no": 111,
+       "title_gmd_idx": 97,
+       "title_gmd_idx_text": "Advanced Tactics: Sorcerer",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000008,
+       "open_quest_id_name": "Sorcer Tactics Trial: A Magick Attack"
+      },
+      {
+       "id": 214,
+       "sort_no": 115,
+       "title_gmd_idx": 98,
+       "title_gmd_idx_text": "Advanced Tactics: Elemental Archer",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000009,
+       "open_quest_id_name": "Element Archer Tactics Trial: A Magick Bow"
+      },
+      {
+       "id": 216,
+       "sort_no": 117,
+       "title_gmd_idx": 99,
+       "title_gmd_idx_text": "Advanced Tactics: Warrior",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000010,
+       "open_quest_id_name": "Warrior Tactics Trial: A Strong Sword"
+      },
+      {
+       "id": 218,
+       "sort_no": 119,
+       "title_gmd_idx": 100,
+       "title_gmd_idx_text": "Advanced Tactics: Alchemist",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60000011,
+       "open_quest_id_name": "Alchemist Tactics Trial: Alchemy"
+      },
+      {
+       "id": 219,
+       "sort_no": 512,
+       "title_gmd_idx": 101,
+       "title_gmd_idx_text": "Ancient Warrior",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90000402,
+       "open_quest_id_name": "Ancient Warrior"
+      },
+      {
+       "id": 220,
+       "sort_no": 513,
+       "title_gmd_idx": 102,
+       "title_gmd_idx_text": "The Lost Order",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90000422,
+       "open_quest_id_name": "The Lost Order"
+      },
+      {
+       "id": 221,
+       "sort_no": 514,
+       "title_gmd_idx": 103,
+       "title_gmd_idx_text": "The Dazzling Gold",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90000402,
+       "open_quest_id_name": "Ancient Warrior"
+      },
+      {
+       "id": 222,
+       "sort_no": 457,
+       "title_gmd_idx": 104,
+       "title_gmd_idx_text": "Pawn Reaction Settings",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 60030002,
+       "open_quest_id_name": "Mysree Forest Trial: Elimination - Singa, the Ensorcelled One"
+      },
+      {
+       "id": 224,
+       "sort_no": 456,
+       "title_gmd_idx": 105,
+       "title_gmd_idx_text": "Pawn Commands",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 9,
+       "open_quest_id_name": "The Assailed Fort"
+      },
+      {
+       "id": 226,
+       "sort_no": 19,
+       "title_gmd_idx": 106,
+       "title_gmd_idx_text": "Rift Teleport with Party",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 10,
+       "open_quest_id_name": "The Castle of Dusk"
+      },
+      {
+       "id": 227,
+       "sort_no": 501,
+       "title_gmd_idx": 107,
+       "title_gmd_idx_text": "Withdrawing",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90000102,
+       "open_quest_id_name": "Battle for Gritten Fort"
+      },
+      {
+       "id": 229,
+       "sort_no": 454,
+       "title_gmd_idx": 108,
+       "title_gmd_idx_text": "ロストポーンの救出",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 7,
+       "open_quest_id_name": "The House of Steam"
+      },
+      {
+       "id": 230,
+       "sort_no": 55,
+       "title_gmd_idx": 109,
+       "title_gmd_idx_text": "便利なフリーマーカー",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 6,
+       "open_quest_id_name": "The Girl in the Forest"
+      },
+      {
+       "id": 231,
+       "sort_no": 214,
+       "title_gmd_idx": 110,
+       "title_gmd_idx_text": "Purchasing World Quest Information",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 60000014,
+       "open_quest_id_name": "Reliable Source of Information"
+      },
+      {
+       "id": 232,
+       "sort_no": 215,
+       "title_gmd_idx": 111,
+       "title_gmd_idx_text": "Reap Rewards for the World Quest",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 60000014,
+       "open_quest_id_name": "Reliable Source of Information"
+      },
+      {
+       "id": 233,
+       "sort_no": 256,
+       "title_gmd_idx": 112,
+       "title_gmd_idx_text": "魔物警戒スポットの強敵",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60010001,
+       "open_quest_id_name": "Hidell Plains Trial: What Lurks in the Catacombs"
+      },
+      {
+       "id": 234,
+       "sort_no": 255,
+       "title_gmd_idx": 113,
+       "title_gmd_idx_text": "Blood Orb Enemies",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 25,
+       "open_quest_id_name": "The Crimson Crystal"
+      },
+      {
+       "id": 235,
+       "sort_no": 6,
+       "title_gmd_idx": 114,
+       "title_gmd_idx_text": "Coordinated Actions",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 6,
+       "open_quest_id_name": "The Girl in the Forest"
+      },
+      {
+       "id": 236,
+       "sort_no": 323,
+       "title_gmd_idx": 115,
+       "title_gmd_idx_text": "エリアマスターの支援品",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60010001,
+       "open_quest_id_name": "Hidell Plains Trial: What Lurks in the Catacombs"
+      },
+      {
+       "id": 237,
+       "sort_no": 502,
+       "title_gmd_idx": 116,
+       "title_gmd_idx_text": "Challenge Ranking",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90000403,
+       "open_quest_id_name": "Ancient Warrior"
+      },
+      {
+       "id": 238,
+       "sort_no": 322,
+       "title_gmd_idx": 117,
+       "title_gmd_idx_text": "Area Rank and Leveling Up",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 4,
+       "open_quest_id_name": "Soldiers of the Rift"
+      },
+      {
+       "id": 239,
+       "sort_no": 50,
+       "title_gmd_idx": 118,
+       "title_gmd_idx_text": "Tutorial Guide",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 2,
+       "open_quest_id_name": "The Slumbering God"
+      },
+      {
+       "id": 240,
+       "sort_no": 404,
+       "title_gmd_idx": 119,
+       "title_gmd_idx_text": "Crafting Level Test",
+       "category": 7,
+       "category_text": "Crafting Basics",
+       "open_quest_id": 11,
+       "open_quest_id_name": "The God's Awakening"
+      },
+      {
+       "id": 241,
+       "sort_no": 217,
+       "title_gmd_idx": 120,
+       "title_gmd_idx_text": "Area Quests",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 60020001,
+       "open_quest_id_name": "Breya Coast Request: Troubled Shores 1"
+      },
+      {
+       "id": 242,
+       "sort_no": 20,
+       "title_gmd_idx": 121,
+       "title_gmd_idx_text": "未知なるジョブへの挑戦",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 60200051,
+       "open_quest_id_name": "Seeking the Master: Spirit Lancer"
+      },
+      {
+       "id": 243,
+       "sort_no": 206,
+       "title_gmd_idx": 122,
+       "title_gmd_idx_text": "Party Rewards",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 11,
+       "open_quest_id_name": "The God's Awakening"
+      },
+      {
+       "id": 245,
+       "sort_no": 403,
+       "title_gmd_idx": 123,
+       "title_gmd_idx_text": "Allocating Craft Points",
+       "category": 7,
+       "category_text": "Crafting Basics",
+       "open_quest_id": 10,
+       "open_quest_id_name": "The Castle of Dusk"
+      },
+      {
+       "id": 247,
+       "sort_no": 15,
+       "title_gmd_idx": 124,
+       "title_gmd_idx_text": "Dealing With Weakness",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 9,
+       "open_quest_id_name": "The Assailed Fort"
+      },
+      {
+       "id": 249,
+       "sort_no": 17,
+       "title_gmd_idx": 125,
+       "title_gmd_idx_text": "Responding to Party Invites",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 60050001,
+       "open_quest_id_name": "Dowe Valley Trial: Echoes"
+      },
+      {
+       "id": 250,
+       "sort_no": 207,
+       "title_gmd_idx": 126,
+       "title_gmd_idx_text": "メインクエストのボス戦時の注意点",
+       "category": 3,
+       "category_text": "About Quests",
+       "open_quest_id": 5,
+       "open_quest_id_name": "The Dull Grey Ark"
+      },
+      {
+       "id": 252,
+       "sort_no": 1000,
+       "title_gmd_idx": 127,
+       "title_gmd_idx_text": "レスタニア序節　到達",
+       "category": 9,
+       "category_text": "Scenarios",
+       "open_quest_id": 11,
+       "open_quest_id_name": "The God's Awakening"
+      },
+      {
+       "id": 253,
+       "sort_no": 1001,
+       "title_gmd_idx": 128,
+       "title_gmd_idx_text": "レスタニア第二節　到達",
+       "category": 9,
+       "category_text": "Scenarios",
+       "open_quest_id": 17,
+       "open_quest_id_name": "The Course of Life"
+      },
+      {
+       "id": 255,
+       "sort_no": 318,
+       "title_gmd_idx": 129,
+       "title_gmd_idx_text": "鑑定交換",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 17,
+       "open_quest_id_name": "The Course of Life"
+      },
+      {
+       "id": 257,
+       "sort_no": 1002,
+       "title_gmd_idx": 130,
+       "title_gmd_idx_text": "レスタニア第三節　到達",
+       "category": 9,
+       "category_text": "Scenarios",
+       "open_quest_id": 30,
+       "open_quest_id_name": "Be Forevermore, White Dragon"
+      },
+      {
+       "id": 258,
+       "sort_no": 324,
+       "title_gmd_idx": 131,
+       "title_gmd_idx_text": "覚者の自室",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60200000,
+       "open_quest_id_name": "Living with the Partner Pawn"
+      },
+      {
+       "id": 261,
+       "sort_no": 326,
+       "title_gmd_idx": 132,
+       "title_gmd_idx_text": "鑑定ジュエリー",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 20070,
+       "open_quest_id_name": "The Fate of Lestania"
+      },
+      {
+       "id": 264,
+       "sort_no": 328,
+       "title_gmd_idx": 133,
+       "title_gmd_idx_text": "覚者のさらなる成長・戦技の継承",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 60200001,
+       "open_quest_id_name": "Skill Augmentation: Guidance of a Renewed White Dragon"
+      },
+      {
+       "id": 266,
+       "sort_no": 269,
+       "title_gmd_idx": 134,
+       "title_gmd_idx_text": "侵食魔について：小型敵",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 20010,
+       "open_quest_id_name": "The Storm That Brought a Tragedy"
+      },
+      {
+       "id": 267,
+       "sort_no": 271,
+       "title_gmd_idx": 135,
+       "title_gmd_idx_text": "汚染植物について",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 20040,
+       "open_quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "id": 268,
+       "sort_no": 121,
+       "title_gmd_idx": 136,
+       "title_gmd_idx_text": "スピリットランサーの戦法：基本",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60200050,
+       "open_quest_id_name": "Spirit Lancer Tactics Trial: A Spirit Lance"
+      },
+      {
+       "id": 269,
+       "sort_no": 122,
+       "title_gmd_idx": 137,
+       "title_gmd_idx_text": "スピリットランサーの戦法：追記",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60200050,
+       "open_quest_id_name": "Spirit Lancer Tactics Trial: A Spirit Lance"
+      },
+      {
+       "id": 271,
+       "sort_no": 139,
+       "title_gmd_idx": 138,
+       "title_gmd_idx_text": "スピリットランサーの戦術的役割",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60200050,
+       "open_quest_id_name": "Spirit Lancer Tactics Trial: A Spirit Lance"
+      },
+      {
+       "id": 275,
+       "sort_no": 270,
+       "title_gmd_idx": 139,
+       "title_gmd_idx_text": "侵食魔について：大型敵 ",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 20030,
+       "open_quest_id_name": "The Corruption and the Knights"
+      },
+      {
+       "id": 278,
+       "sort_no": 516,
+       "title_gmd_idx": 140,
+       "title_gmd_idx_text": "Bloodbane Isle's Feast of Madness",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90020200,
+       "open_quest_id_name": "Bloodbane Isle's Feast of Madness"
+      },
+      {
+       "id": 279,
+       "sort_no": 515,
+       "title_gmd_idx": 141,
+       "title_gmd_idx_text": "The Demon of Darkness Awakens",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90020100,
+       "open_quest_id_name": "The Demon of Darkness Awakens"
+      },
+      {
+       "id": 286,
+       "sort_no": 523,
+       "title_gmd_idx": 142,
+       "title_gmd_idx_text": "Phantasmic Great Dragon",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 50202000,
+       "open_quest_id_name": "Phantasmic Great Dragon"
+      },
+      {
+       "id": 288,
+       "sort_no": 522,
+       "title_gmd_idx": 143,
+       "title_gmd_idx_text": "歪みの執行人",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 50201000,
+       "open_quest_id_name": "Agent of Corruption"
+      },
+      {
+       "id": 293,
+       "sort_no": 1003,
+       "title_gmd_idx": 144,
+       "title_gmd_idx_text": "侵食の大災 序説　到達",
+       "category": 9,
+       "category_text": "Scenarios",
+       "open_quest_id": 20070,
+       "open_quest_id_name": "The Fate of Lestania"
+      },
+      {
+       "id": 294,
+       "sort_no": 1004,
+       "title_gmd_idx": 145,
+       "title_gmd_idx_text": "侵食の大災 第二節　到達",
+       "category": 9,
+       "category_text": "Scenarios",
+       "open_quest_id": 20140,
+       "open_quest_id_name": "The Entrusted One"
+      },
+      {
+       "id": 295,
+       "sort_no": 330,
+       "title_gmd_idx": 146,
+       "title_gmd_idx_text": "新エリア解放",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 20040,
+       "open_quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "id": 297,
+       "sort_no": 521,
+       "title_gmd_idx": 147,
+       "title_gmd_idx_text": "Average Item Rank (IR)",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 60200006,
+       "open_quest_id_name": "The Treasure Lying in the Frontier 1"
+      },
+      {
+       "id": 299,
+       "sort_no": 335,
+       "title_gmd_idx": 148,
+       "title_gmd_idx_text": "ポーン遠征隊",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 20200,
+       "open_quest_id_name": "The Darkness of the Heart"
+      },
+      {
+       "id": 301,
+       "sort_no": 331,
+       "title_gmd_idx": 149,
+       "title_gmd_idx_text": "辺境の礎",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 20070,
+       "open_quest_id_name": "The Fate of Lestania"
+      },
+      {
+       "id": 302,
+       "sort_no": 11,
+       "title_gmd_idx": 150,
+       "title_gmd_idx_text": "Custom Skill Palette Switching",
+       "category": 0,
+       "category_text": "The Arisen",
+       "open_quest_id": 20070,
+       "open_quest_id_name": "The Fate of Lestania"
+      },
+      {
+       "id": 303,
+       "sort_no": 333,
+       "title_gmd_idx": 151,
+       "title_gmd_idx_text": "Furniture",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 20070,
+       "open_quest_id_name": "The Fate of Lestania"
+      },
+      {
+       "id": 304,
+       "sort_no": 332,
+       "title_gmd_idx": 152,
+       "title_gmd_idx_text": "エリアランクキャップ解放",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 20010,
+       "open_quest_id_name": "The Storm That Brought a Tragedy"
+      },
+      {
+       "id": 306,
+       "sort_no": 272,
+       "title_gmd_idx": 153,
+       "title_gmd_idx_text": "大型敵との戦い：ブレイクアイコン",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 20060,
+       "open_quest_id_name": "The Man from Another Land"
+      },
+      {
+       "id": 307,
+       "sort_no": 273,
+       "title_gmd_idx": 154,
+       "title_gmd_idx_text": "大型敵との戦い：特殊状態",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 60200006,
+       "open_quest_id_name": "The Treasure Lying in the Frontier 1"
+      },
+      {
+       "id": 314,
+       "sort_no": 517,
+       "title_gmd_idx": 155,
+       "title_gmd_idx_text": "Ancient Temple's Death Struggle",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90020300,
+       "open_quest_id_name": "Ancient Temple's Death Struggle"
+      },
+      {
+       "id": 315,
+       "sort_no": 518,
+       "title_gmd_idx": 156,
+       "title_gmd_idx_text": "呼び覚まされし竜",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 90020401,
+       "open_quest_id_name": "呼び覚まされし竜"
+      },
+      {
+       "id": 316,
+       "sort_no": 137,
+       "title_gmd_idx": 157,
+       "title_gmd_idx_text": "Play Points",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 60200014,
+       "open_quest_id_name": "Road to Mastery"
+      },
+      {
+       "id": 317,
+       "sort_no": 334,
+       "title_gmd_idx": 158,
+       "title_gmd_idx_text": "クランレベルとクラン拠点",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 60200005,
+       "open_quest_id_name": "Banging the Gates of the Clan Hall"
+      },
+      {
+       "id": 320,
+       "sort_no": 532,
+       "title_gmd_idx": 159,
+       "title_gmd_idx_text": "ある探検家の軌跡",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 20250,
+       "open_quest_id_name": "The New Generation"
+      },
+      {
+       "id": 321,
+       "sort_no": 459,
+       "title_gmd_idx": 160,
+       "title_gmd_idx_text": "ポーンからのお願い",
+       "category": 6,
+       "category_text": "Pawns",
+       "open_quest_id": 20200,
+       "open_quest_id_name": "The Darkness of the Heart"
+      },
+      {
+       "id": 322,
+       "sort_no": 524,
+       "title_gmd_idx": 161,
+       "title_gmd_idx_text": "大地の怒り",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 60200010,
+       "open_quest_id_name": "The Stirring Ground"
+      },
+      {
+       "id": 323,
+       "sort_no": 525,
+       "title_gmd_idx": 162,
+       "title_gmd_idx_text": "降臨せし闇",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 60200011,
+       "open_quest_id_name": "蠢きし影"
+      },
+      {
+       "id": 326,
+       "sort_no": 1005,
+       "title_gmd_idx": 163,
+       "title_gmd_idx_text": "侵食の大災 第三節　到達",
+       "category": 9,
+       "category_text": "Scenarios",
+       "open_quest_id": 20200,
+       "open_quest_id_name": "The Darkness of the Heart"
+      },
+      {
+       "id": 327,
+       "sort_no": 1006,
+       "title_gmd_idx": 164,
+       "title_gmd_idx_text": "侵食の大災 第四節　到達",
+       "category": 9,
+       "category_text": "Scenarios",
+       "open_quest_id": 20250,
+       "open_quest_id_name": "The New Generation"
+      },
+      {
+       "id": 328,
+       "sort_no": 275,
+       "title_gmd_idx": 165,
+       "title_gmd_idx_text": "狂侵魔の触芽",
+       "category": 1,
+       "category_text": "Adventuring Basics",
+       "open_quest_id": 20180,
+       "open_quest_id_name": "Homecoming"
+      },
+      {
+       "id": 329,
+       "sort_no": 336,
+       "title_gmd_idx": 166,
+       "title_gmd_idx_text": "鍛練の小部屋",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 20190,
+       "open_quest_id_name": "Gallant Footsteps"
+      },
+      {
+       "id": 330,
+       "sort_no": 337,
+       "title_gmd_idx": 167,
+       "title_gmd_idx_text": "クランダンジョン",
+       "category": 4,
+       "category_text": "Establishments and Locations",
+       "open_quest_id": 50205003,
+       "open_quest_id_name": "The Foreigner's Tower"
+      },
+      {
+       "id": 332,
+       "sort_no": 138,
+       "title_gmd_idx": 168,
+       "title_gmd_idx_text": "Play Point Shop",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 60200014,
+       "open_quest_id_name": "Road to Mastery"
+      },
+      {
+       "id": 333,
+       "sort_no": 531,
+       "title_gmd_idx": 169,
+       "title_gmd_idx_text": "エリア目視調査",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 60215006,
+       "open_quest_id_name": "Farana Plains Trial: 赤き妖光の謎"
+      },
+      {
+       "id": 334,
+       "sort_no": 120,
+       "title_gmd_idx": 170,
+       "title_gmd_idx_text": "アルケミストの戦法：追記２",
+       "category": 2,
+       "category_text": "Job Roles",
+       "open_quest_id": 60200134,
+       "open_quest_id_name": "Skill Augmentation: Alchemist Trial 3"
+      },
+      {
+       "id": 335,
+       "sort_no": 526,
+       "title_gmd_idx": 171,
+       "title_gmd_idx_text": "闇の再動",
+       "category": 8,
+       "category_text": "Dungeons",
+       "open_quest_id": 50204000,
+       "open_quest_id_name": "闇の再動"
+      },
+      {
+       "id": 336,
+       "sort_no": 63,
+       "title_gmd_idx": 172,
+       "title_gmd_idx_text": "オンラインショップ",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      },
+      {
+       "id": 337,
+       "sort_no": 64,
+       "title_gmd_idx": 173,
+       "title_gmd_idx_text": "メールの確認",
+       "category": 5,
+       "category_text": "Menu Functions",
+       "open_quest_id": 60000012,
+       "open_quest_id_name": "The Arisen's Abilities"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

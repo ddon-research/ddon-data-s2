@@ -1,0 +1,82 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 4,
+     "field_area_id_name": "Bloodbane Isle",
+     "marker_info_list": [
+      {
+       "pos": [31507.69, 19550.0, -31530.4],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [31426.512, 19547.92, -31253.162],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [31508.21, 19536.736, -30924.148],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [31492.88, 19539.113, -30545.574],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 1,
+       "unique_id": 4
+      },
+      {
+       "pos": [31385.709, 19550.0, -31395.977],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [31286.613, 19547.014, -31164.94],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 2,
+       "unique_id": 2
+      },
+      {
+       "pos": [31232.873, 19545.969, -31590.824],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 2,
+       "unique_id": 3
+      },
+      {
+       "pos": [30982.592, 19548.053, -31129.95],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 2,
+       "unique_id": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "de5f5621a628c8fc147a4047a7a37b63726fbab01ac1e37e55058e90eb5b7376"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3388063160,
+       "hash_b": 2791028008,
+       "name": "q20075002_00_160",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3388063160,
+       "hash_b": 2791028008,
+       "name": "q20075002_00_160",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3388063160,
+       "hash_b": 2791028008,
+       "name": "q20075002_00_160",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3388063160,
+       "hash_b": 2791028008,
+       "name": "q20075002_00_160",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 236065492,
+       "hash_b": 155265047,
+       "name": "q20075002_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Raging Demonic Bird",
+      "Defeat the enemy encountered",
+      "目撃情報が<NAME AREA>から届いている\r\n不吉な影が、住民や野生動物を怯えさせているようだ",
+      "嘘だってのか！？いや、ほんとだね\r\n奴は自分の体よりも、ずっとどでかい熊を\r\nひょいよと、かっさらっていったんだよ\r\nあん？そんなどでかい熊のほうが気になるってか\r\nとにかく命が惜しけりゃよ\r\nあそこには、近付かないほうが身のためだぜ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

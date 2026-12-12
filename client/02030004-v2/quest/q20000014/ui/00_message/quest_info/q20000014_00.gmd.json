@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "71b0416d2a481551c3f845a6b4733a69cccf1aa927779894036f471ab2bf32ff"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 119506036,
+       "hash_b": 3252892921,
+       "name": "q20000014_00_223",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 119506036,
+       "hash_b": 3252892921,
+       "name": "q20000014_00_223",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 119506036,
+       "hash_b": 3252892921,
+       "name": "q20000014_00_223",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 119506036,
+       "hash_b": 3252892921,
+       "name": "q20000014_00_223",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 764060040,
+       "hash_b": 1654458711,
+       "name": "q20000014_00_958",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Heart Throbs Once More",
+      "メイリーフの願いを聞き入れ\r\n該当の物品を集める",
+      "<NAME AREA>には今\r\n覚者の助けを欲する者がいるらしい",
+      "あのメイリーフって子、覚者の仕事に\r\n相当興味があるみたいね\r\nレオ様の後をずっとついて行ってた時もあったし\r\n今日なんかは、別の覚者の後ろ姿をじっと\r\n見つめてたわ",
+      "Deliver <SQDI NAME> x<SQDI NUM> to Mayleaf (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

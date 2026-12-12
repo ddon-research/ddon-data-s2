@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1a0ddc974775ec71ea33cb3f352a8854f32dadbbd839f6c351868bb4ab758ac1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 82710706,
+       "hash_b": 1453351729,
+       "name": "q40000127_00_127",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 82710706,
+       "hash_b": 1453351729,
+       "name": "q40000127_00_127",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fenced Off",
+      "実は少し、困っているの。――というのも、<LQEM>が私の庭を踏み荒らすのよ\r\n親切な方、<LQVA>匹程度見つけ出して、息の根を止めておいてくれないかしら\r\nうふふ、よろしくお願いね"
+     ]
+    }
+   }
+  }
+ }
+}

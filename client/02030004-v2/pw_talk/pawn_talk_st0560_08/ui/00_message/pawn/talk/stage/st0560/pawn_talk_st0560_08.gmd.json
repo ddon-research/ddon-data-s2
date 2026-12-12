@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "異界の狭間、苦手なの\r\nなんていうかあたし自身の存在が\r\n曖昧になる気がして――",
+      "マスター、あの子が待ってるわ\r\n少しでも早く助けに行きましょう",
+      "あたしも異界に堕ちないよう\r\n気を付けなくちゃね\r\nさまよう彼らみたいになったら洒落にならないわ",
+      "マスターの強さが異界全体に影響するみたい\r\nこれも、覚者とポーンの試練なのかしら",
+      "さまようポーン達に気遣いは必要ないわ\r\nマスターの手で倒してあげてくださいね"
+     ]
+    }
+   }
+  }
+ }
+}

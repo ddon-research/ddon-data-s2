@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 201,
+     "stage_no_name": "Audience Chamber",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-134.77533, 9166.5, -27.779522],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [73.52002, 9166.5, 111.07253],
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [578.6726, 9165.002, -598.7472],
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [-112.076965, 9166.5, 1.511395],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [428.63358, 9165.0, -569.16895],
+       "group_no": 2,
+       "unique_id": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

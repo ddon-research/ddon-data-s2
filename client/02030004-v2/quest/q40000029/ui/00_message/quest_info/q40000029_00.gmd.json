@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "379d7158d84b6fe74abaf71aedd3fffc4b09b9fab655a35c91c6a74c96dc766a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3275051382,
+       "hash_b": 1354732335,
+       "name": "q40000029_00_29",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3275051382,
+       "hash_b": 1354732335,
+       "name": "q40000029_00_29",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Gritten Fort: Elimination",
+      "<LQEM>討伐任務\r\n上記対象の出現報告があった\r\nオーク軍と合流の危機もあるため、優先的に見つけ出し<LQVA>体を討伐されたし"
+     ]
+    }
+   }
+  }
+ }
+}

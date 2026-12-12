@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7101a58dff040404f9c90455ea8626732b0eb9605f7747e4a88288102463eaf9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4267663502,
+       "hash_b": 1785403676,
+       "name": "q20105004_00_156",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4267663502,
+       "hash_b": 1785403676,
+       "name": "q20105004_00_156",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4267663502,
+       "hash_b": 1785403676,
+       "name": "q20105004_00_156",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4267663502,
+       "hash_b": 1785403676,
+       "name": "q20105004_00_156",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3057668990,
+       "hash_b": 2435090895,
+       "name": "q20105004_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Keeper of the Woods",
+      "Defeat the enemy encountered",
+      "目撃情報が<NAME AREA>から届いている\r\n不吉な影が、住民や野生動物を怯えさせているようだ",
+      "ついに奴が現れた――\r\n俺たち狩人の間では\r\n奴を狩ることができた者こそ敬われ\r\n一目置かれることになっている\r\n又とないこの機会に\r\nみな、色めき立っているところだ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者よ\r\nさらなる力を望むか――",
+      "――よかろう\r\nレスタニアの各地に散る求道者たちに\r\n我が力の一部を授けた",
+      "求道者たちに認められた時\r\n新たなる力を手にすることができるだろう",
+      "新たなる戦力を\r\n手にすることを望むならば\r\n各求道者たちに己が力を示すのだ――",
+      "求道者に認められたか――\r\n新たな戦技を求道者より継承し\r\n世界の均衡を保つ糧とするがよい",
+      "覚者よ\r\n新たな力を受け入れる器となったか――\r\n我が元へ来るがいい"
+     ]
+    }
+   }
+  }
+ }
+}

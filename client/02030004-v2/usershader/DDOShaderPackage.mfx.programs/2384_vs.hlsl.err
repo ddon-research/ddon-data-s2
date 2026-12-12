@@ -1,0 +1,4 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2384_vs.hlsl(1695,17-27): error X4502: invalid vs_3_0 output semantic 'Direction'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2384_vs.hlsl(2229,106-116): error X4502: invalid vs_3_0 input semantic 'Direction'
+
+compilation failed; no code produced

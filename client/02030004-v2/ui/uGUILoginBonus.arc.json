@@ -1,0 +1,75 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\03_loginbonus\\login00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\07_localize\\jpn\\word_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_loginbonus\\loginbonus",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_login\\wave\\id_login_st",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_login\\id_login",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\id\\id_login\\id_login",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\StampBonus",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "0c2c051bbcb5e7ef16285eed2ae4c91bce8a9a77f04479dcc6a981e20c99fd89",
+    "zlib": "eJxz93VhYGJmZEAGnFB8DIgXADE7EIekVpSEpyaB5edozPY2zvTfCVMP0t2me+ZwSfOSZHmoGBMQl96XNLn9etJeCyCbA4iZgThlsd6mYvkjE7yh6liAONhE5P9dA5UzcVAxViCersi7fPrPmW3lUDE2ILb7263ycG3UoWlQMZC7vnjXe0/rsfq/DCoGskf4vvrcnypud7YyDE3ATECenWEUkAKYqGQOG8PIBYwMxANWHOL/gYAY/SwM1AXFSfElpUnxxUn5eaXF8cmluaU5iSWZZanxJfkliTno0vl5JZl5pZkllWCJzJKcVJhUah6GUFYBSCgxLxG7dmQJLNaCpNNTS+IzS1JzkflFmXBuSmIl0MzSvBIGZ7gBCsElibkFCk4gcxmc8/OKU5NLMcRxsTVswhx97BSSkbQB7ShWKAarAbtVE64IYSWmGoXE5MLSzKLUFGChDpRkAADDbrgTAA=="
+   }
+  }
+ ]
+}

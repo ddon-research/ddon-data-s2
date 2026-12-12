@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1d37e17b1163a266d7cc2151f0e1165f26b72156760b511d947af750e592ead7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 670588908,
+       "hash_b": 1517291577,
+       "name": "photo_frame_6142",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3612976185,
+       "hash_b": 2619564831,
+       "name": "photo_frame_6143",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1773096401,
+       "hash_b": 2718464046,
+       "name": "photo_frame_6144",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2567878148,
+       "hash_b": 1683690248,
+       "name": "photo_frame_6145",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1402846266,
+       "hash_b": 4125075491,
+       "name": "photo_frame_6146",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2738636783,
+       "hash_b": 864862981,
+       "name": "photo_frame_6147",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4110510507,
+       "hash_b": 2307497537,
+       "name": "photo_frame_6148",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 94409342,
+       "hash_b": 1339749735,
+       "name": "photo_frame_6149",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3951241639,
+       "hash_b": 3748400802,
+       "name": "photo_frame_6150",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 455266930,
+       "hash_b": 423585156,
+       "name": "photo_frame_6151",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2410517070,
+       "hash_b": 2585504945,
+       "name": "photo_frame_9370",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "None",
+      "Logo Frame",
+      "Heart Frame",
+      "Intense Line Frame",
+      "Sparkling Frame",
+      "News Frame",
+      "Shock Frame",
+      "Flame Frame",
+      "Cinematic Frame",
+      "Flower Frame",
+      "Bounty Frame"
+     ]
+    }
+   }
+  }
+ }
+}

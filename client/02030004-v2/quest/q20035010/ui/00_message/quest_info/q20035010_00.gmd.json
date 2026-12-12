@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "845f58029913ac7ba57acb00d7dd860ea73ae7ad2c470beffdc4c1d163b43b45"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2289668404,
+       "hash_b": 2591353622,
+       "name": "q20035010_00_422",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2289668404,
+       "hash_b": 2591353622,
+       "name": "q20035010_00_422",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2289668404,
+       "hash_b": 2591353622,
+       "name": "q20035010_00_422",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2289668404,
+       "hash_b": 2591353622,
+       "name": "q20035010_00_422",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 438238004,
+       "hash_b": 2492165180,
+       "name": "q20035010_00_1183",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Urgent Inspection: Dowe Valley Treasure Expedition",
+      "探索者の障害となる\r\n魔物の討伐に協力する",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "貴重な財宝を探し求める者が\r\n様々な場所をうろついているようだ\r\n各地にて覚者の協力を求めているとの事",
+      "Defeat the encountered dangerous enemy"
+     ]
+    }
+   }
+  }
+ }
+}

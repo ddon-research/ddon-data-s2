@@ -1,0 +1,70 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60214003",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60214003_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "a168814b3d4b012c7f06672f34416d0104b1cd76338bc3c914d5af5a4abc3c27",
+    "zlib": "eJxz93VhYGJmZEAGnFC8AIj7gFLsQDoktaIkPDUJLM/r+ThQZYHHGxCbEYphYoJQM5iAOLY/8mq4wT41JagYMxCrNP1c/Jr1kpAJVIwFiLU4eXxfLCwtdIOKsQKx6NLGCVPt1npFQMXYgHglk89u5ZLWwCyoGMhdScpXOLTWp8nWQMU4gLiw7/CJR8duruxjoBwwMVAH/AcChmEEOCjQy8owNAEzHjkWhlFAC8CGxGYn04xCMwMjQxMDA+N4A4N4QwsDAgJGxuaWaCImlhYYajBEMMwxNTHDUGOIocaUwTUnMU8hPLEktUjBvSi/LFUhpCgzMcdK4fn2iY8b1z1d1vJ0/naGx00rHjevety06HHzvMdNOx837X/cvOdxY/fjps4nu7qf7N4GVPpi5ebnWzY8bpr0onHe48ZeXq6nU/tfLux5sXzxs427HjeuftYz8XFTA4ONX4CzgqmppR1EO1zX80W7Xqzqfdw483FTN8OLVfufzd8N1PR0wkSQusbFjxvnP9k948V+IHc5xAgzIzugtmd9i4B6GJ7s3vRy2mQQv3vGs7nzHzdOB2p4uXbK886VIBet6HuyZwLUbIRuoJswVQP9vLH16YItzzobYH7pZ3i+dwFQ9ePG9Y+bGrErbdwBc2obA9zep60rnu1ufdw49XHjbJDVQakF+UUlCiX5CvBQUMjMU7AJDvAPUbAwN7NjAAApLzjZAAAAAAAAAA=="
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60214003_00",
+   "type_id": 323398500,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60214003",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60214003",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60214003",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214003\\st0121_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214003\\fa005_marker_npc",
+   "type_id": 447335827,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214003\\fa005_marker_om",
+   "type_id": 447335827,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214003\\npc\\battle_npc",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214003\\q60214003_st0121",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60214003\\st0121_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,1249 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "a474bb73084b6733f8fa799aa9b44d41e5e9dda8dc5ab5deee5df28902084cc0"
+     },
+     "groups": [
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 951,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2097.9863,
+              "bottom": 2356.7178,
+              "vertex": [8560.921, 2356.7178, -7004.2783, 0.0, 14328.251, 2356.7178, -11373.428, 0.0, 9959.118, 2356.7178, -17140.754, 0.0, 4191.7886, 2356.7178, -12771.614, 0.0],
+              "concave_cross_pos": [9210.02, 2356.7178, -12022.519, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2223.0198,
+            "bottom": 2356.7178,
+            "vertex": [8519.258, 2356.7178, -6702.225, 0.0, 14630.305, 2356.7178, -11331.765, 0.0, 10000.781, 2356.7178, -17442.81, 0.0, 3889.7363, 2356.7178, -12813.277, 0.0],
+            "concave_cross_pos": [9210.02, 2356.7178, -12022.519, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2708.2046,
+            "bottom": 1728.7632,
+            "vertex": [5477.7305, 1728.7632, -13394.757, 0.0, 7549.699, 1728.7632, -15138.694, 0.0, 5906.5273, 1728.7632, -18141.543, 0.0, 2705.653, 1728.7632, -16778.598, 0.0],
+            "concave_cross_pos": [5591.744, 1728.7632, -15252.711, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 951,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4223.1426,
+              "bottom": -93.640625,
+              "vertex": [405.833, -93.640625, 13865.846, 0.0, 8031.9775, -93.640625, 16445.408, 0.0, 11525.569, -93.640625, 8089.3525, 0.0, 3378.2656, -93.640625, 6508.848, 0.0],
+              "concave_cross_pos": [5655.121, -93.640625, 11527.131, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4985.5747,
+            "bottom": -93.640625,
+            "vertex": [-574.40234, -93.640625, 14342.1875, 0.0, 8428.535, -93.640625, 17387.459, 0.0, 12552.849, -93.640625, 7522.828, 0.0, 2934.661, -93.640625, 5656.982, 0.0],
+            "concave_cross_pos": [5655.121, -93.640625, 11527.131, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4076.3672,
+            "bottom": 977.1455,
+            "vertex": [4943.6616, 977.1455, 7498.5933, 0.0, 8461.75, 977.1455, 7987.619, 0.0, 10150.878, 977.1455, 5861.603, 0.0, 5540.873, 977.1455, 3492.0928, 0.0],
+            "concave_cross_pos": [6897.2163, 977.1455, 6034.0674, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 951,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3764.4346,
+              "bottom": 3039.7354,
+              "vertex": [-31159.793, 3039.7354, 21244.855, 0.0, -21018.922, 3039.7354, 21244.855, 0.0, -21018.922, 3039.7354, 11103.95, 0.0, -31159.793, 3039.7354, 11103.95, 0.0],
+              "concave_cross_pos": [-26139.357, 3039.7354, 16224.404, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6219.3105,
+            "bottom": 1371.3086,
+            "vertex": [-32640.06, 1371.3086, 22725.123, 0.0, -19538.654, 1371.3086, 22725.123, 0.0, -19538.654, 1371.3086, 9623.67, 0.0, -32640.06, 1371.3086, 9623.67, 0.0],
+            "concave_cross_pos": [-26139.357, 1371.3086, 16224.404, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3084.3306,
+            "bottom": 2961.1084,
+            "vertex": [-26458.982, 2961.1084, 9986.43, 0.0, -24206.6, 2961.1084, 9986.43, 0.0, -24376.463, 2961.1084, 6796.418, 0.0, -26821.562, 2961.1084, 7104.0977, 0.0],
+            "concave_cross_pos": [-25397.701, 2961.1084, 8866.328, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 951,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2118.2769,
+              "bottom": 1523.291,
+              "vertex": [-339.83862, 1523.291, -14814.0, 0.0, 2913.183, 1523.291, -17182.902, 0.0, 3307.8496, 1523.291, -23285.377, 0.0, -2673.6875, 1523.291, -22269.252, 0.0],
+              "concave_cross_pos": [1385.0415, 1523.291, -18611.033, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2255.2249,
+            "bottom": 1523.291,
+            "vertex": [-441.0503, 1523.291, -14518.295, 0.0, 3022.2817, 1523.291, -17040.346, 0.0, 3442.4624, 1523.291, -23537.35, 0.0, -3263.6724, 1523.291, -22455.54, 0.0],
+            "concave_cross_pos": [1385.0415, 1523.291, -18611.033, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2212.3022,
+            "bottom": 1270.6245,
+            "vertex": [805.4674, 1270.6245, -14685.937, 0.0, 4571.109, 1270.6245, -14368.677, 0.0, 2486.5122, 1270.6245, -16959.822, 0.0, 805.4674, 1270.6245, -16685.938, 0.0],
+            "concave_cross_pos": [1755.4673, 1270.6245, -15635.937, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 951,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2610.6792,
+              "bottom": 1435.8291,
+              "vertex": [11843.876, 1435.8291, -4216.3306, 0.0, 15683.413, 1435.8291, -3577.5127, 0.0, 15503.072, 1435.8291, -10235.403, 0.0, 11843.876, 1435.8291, -8070.072, 0.0],
+              "concave_cross_pos": [13720.747, 1435.8291, -6093.2017, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3048.159,
+            "bottom": 1098.7002,
+            "vertex": [10467.111, 1098.7002, -2699.4648, 0.0, 17326.975, 1098.7002, -1876.9673, 0.0, 17312.783, 1098.7002, -13370.99, 0.0, 10441.513, 1098.7002, -7988.414, 0.0],
+            "concave_cross_pos": [13858.148, 1098.7002, -6093.2017, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 951,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3947.2217,
+              "bottom": 754.46704,
+              "vertex": [3019.496, 754.46704, 1972.2225, 0.0, 11904.935, 754.46704, 445.3392, 0.0, 11896.48, 754.46704, -4063.275, 0.0, 2785.6084, 754.46704, -2310.9695, 0.0],
+              "concave_cross_pos": [8814.213, 754.46704, -1226.646, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": 1050.954,
+              "vertex": [10302.32, 1050.954, 2622.4355, 0.0, 12521.639, 1050.954, 8562.716, 0.0, 17564.12, 1050.954, 4156.6914, 0.0, 12899.997, 1050.954, 49.49286, 0.0],
+              "concave_cross_pos": [13284.522, 1050.954, 4362.596, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4633.714,
+            "bottom": 754.46704,
+            "vertex": [742.46094, 754.46704, 1114.6733, 0.0, 17156.773, 754.46704, 8902.455, 0.0, 15161.359, 754.46704, -6050.618, 0.0, 1887.29, 754.46704, -2484.98, 0.0],
+            "concave_cross_pos": [8814.213, 754.46704, -1226.646, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 951,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4216.2065,
+              "bottom": -334.49756,
+              "vertex": [-11439.428, -334.49756, 11206.383, 0.0, -4078.0046, -334.49756, 13047.115, 0.0, -1250.0605, -334.49756, 5274.8594, 0.0, -9410.65, -334.49756, 1768.124, 0.0],
+              "concave_cross_pos": [-7238.907, -334.49756, 7005.864, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5064.3823,
+            "bottom": 269.6875,
+            "vertex": [-12922.538, 269.6875, 12411.324, 0.0, -980.5597, 269.6875, 15254.756, 0.0, 1193.6523, 269.6875, 7666.286, 0.0, -13578.703, 269.6875, -1432.1373, 0.0],
+            "concave_cross_pos": [-7238.907, 269.6875, 7005.864, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5339.7915,
+            "bottom": 291.23438,
+            "vertex": [-13386.783, 291.23438, 3185.7136, 0.0, -8047.0093, 291.23438, 3185.7136, 0.0, -8047.0093, 291.23438, -2154.0808, 0.0, -13386.783, 291.23438, -2154.0808, 0.0],
+            "concave_cross_pos": [-10766.897, 291.23438, 565.81635, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 9,
+       "ids": [
+        {
+         "area": 951,
+         "group": 9,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4293.6016,
+              "bottom": 880.96265,
+              "vertex": [-23176.672, 880.96265, 6162.1396, 0.0, -19576.686, 880.96265, 9015.746, 0.0, -15440.158, 880.96265, 6026.1787, 0.0, -16283.096, 880.96265, 553.98, 0.0],
+              "concave_cross_pos": [-19156.031, 880.96265, 5211.092, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5596.4307,
+            "bottom": 314.48145,
+            "vertex": [-25669.008, 314.48145, 5645.18, 0.0, -19757.078, 314.48145, 9689.484, 0.0, -13374.784, 314.48145, 7203.208, 0.0, -13749.067, 314.48145, -1395.0137, 0.0],
+            "concave_cross_pos": [-19156.031, 314.48145, 5211.092, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3459.564,
+            "bottom": 1756.3394,
+            "vertex": [-24195.06, 1756.3394, 8764.459, 0.0, -22324.258, 1756.3394, 8613.071, 0.0, -22324.258, 1756.3394, 6613.0713, 0.0, -24324.258, 1756.3394, 6613.0713, 0.0],
+            "concave_cross_pos": [-23374.258, 1756.3394, 7663.0713, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 951,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2109.0537,
+              "bottom": -944.01843,
+              "vertex": [12569.834, -944.01843, 7370.359, 0.0, 16452.574, -944.01843, 4955.4414, 0.0, 17070.473, -944.01843, 964.67847, 0.0, 12122.773, -944.01843, 966.30176, 0.0],
+              "concave_cross_pos": [14636.38, -944.01843, 3239.2454, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2296.7925,
+            "bottom": -944.01843,
+            "vertex": [12393.223, -944.01843, 7709.165, 0.0, 16621.578, -944.01843, 5079.2847, 0.0, 17499.47, -944.01843, -1326.7378, 0.0, 11906.363, -944.01843, 735.0498, 0.0],
+            "concave_cross_pos": [14636.38, -944.01843, 3239.2454, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 951,
+         "group": 11,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2002.097,
+              "bottom": -779.93945,
+              "vertex": [-7273.419, -779.93945, 1523.0648, 0.0, -3278.8503, -779.93945, 1399.0366, 0.0, -3002.7734, -779.93945, -3382.0308, 0.0, -8485.727, -779.93945, -1957.4922, 0.0],
+              "concave_cross_pos": [-5773.3267, -779.93945, -565.5053, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2175.3955,
+            "bottom": -779.93945,
+            "vertex": [-7426.0425, -779.93945, 1707.2108, 0.0, -3085.709, -779.93945, 1572.4467, 0.0, -2785.7356, -779.93945, -3622.4604, 0.0, -8743.284, -779.93945, -2074.6172, 0.0],
+            "concave_cross_pos": [-5773.3267, -779.93945, -565.5053, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -724.2112,
+            "vertex": [-5622.967, -724.2112, 3334.9155, 0.0, -3688.6355, -724.2112, 4477.1143, 0.0, -3356.3765, -724.2112, 1061.7095, 0.0, -5615.7666, -724.2112, 728.48303, 0.0],
+            "concave_cross_pos": [-4574.424, -724.2112, 2721.791, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 13,
+       "ids": [
+        {
+         "area": 951,
+         "group": 13,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2291.892,
+              "bottom": -127.7063,
+              "vertex": [-29175.643, -127.7063, 6795.035, 0.0, -24466.625, -127.7063, 5314.6577, 0.0, -25425.486, -127.7063, 2009.1959, 0.0, -29643.21, -127.7063, 2333.8694, 0.0],
+              "concave_cross_pos": [-27328.27, -127.7063, 4372.996, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3664.8445,
+            "bottom": -869.7229,
+            "vertex": [-29452.64, -869.7229, 7496.217, 0.0, -24069.266, -869.7229, 4934.114, 0.0, -25472.883, -869.7229, 456.51172, 0.0, -30852.297, -869.7229, 1433.575, 0.0],
+            "concave_cross_pos": [-27586.617, -869.7229, 3984.1128, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 14,
+       "ids": [
+        {
+         "area": 951,
+         "group": 14,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4216.2065,
+              "bottom": -334.49756,
+              "vertex": [-11439.428, -334.49756, 11206.383, 0.0, -4078.0046, -334.49756, 13047.115, 0.0, -1250.0605, -334.49756, 5274.8594, 0.0, -9410.65, -334.49756, 1768.124, 0.0],
+              "concave_cross_pos": [-6594.5356, 773.6057, 7874.12, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5064.3823,
+            "bottom": 269.6875,
+            "vertex": [-12922.538, 269.6875, 12411.324, 0.0, -980.5597, 269.6875, 15254.756, 0.0, 1193.6523, 269.6875, 7666.286, 0.0, -13578.703, 269.6875, -1432.1373, 0.0],
+            "concave_cross_pos": [-6622.037, 1801.8787, 8525.058, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5339.7915,
+            "bottom": 291.23438,
+            "vertex": [-13386.783, 291.23438, 3185.7136, 0.0, -8047.0093, 291.23438, 3185.7136, 0.0, -8047.0093, 291.23438, -2154.0808, 0.0, -13386.783, 291.23438, -2154.0808, 0.0],
+            "concave_cross_pos": [-10766.896, 1961.1301, 565.8166, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

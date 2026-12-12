@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e1bd95580888515eaaff3af19afcd52f014701653f2cf76b475bb99a70bd9e2d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2225705884,
+       "hash_b": 573983641,
+       "name": "q60000052_00_39",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2225705884,
+       "hash_b": 573983641,
+       "name": "q60000052_00_39",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3187220354,
+       "hash_b": 3212971707,
+       "name": "q60000052_00_1217",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking the Master: Hunter",
+      "ジョブマスター・イヴァンに\r\nハンター求道試練の許可をもらいに行く",
+      "Talk to Ivan in Mysree Grove"
+     ]
+    }
+   }
+  }
+ }
+}

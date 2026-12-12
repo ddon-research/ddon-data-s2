@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3933699a55e2825b46c42b40ab8c2908287365f857c278ed77bbc81e024be8a5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2549424970,
+       "hash_b": 55104880,
+       "name": "q20045005_00_117",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2549424970,
+       "hash_b": 55104880,
+       "name": "q20045005_00_117",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2549424970,
+       "hash_b": 55104880,
+       "name": "q20045005_00_117",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2549424970,
+       "hash_b": 55104880,
+       "name": "q20045005_00_117",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1083177325,
+       "hash_b": 3281614943,
+       "name": "q20045005_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Trapped in a Nightmare",
+      "Defeat the enemy encountered",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "このあたりに魔物？\r\nバカ言うな、つい一週間前騎士団が来てやつらを\r\n一掃していったぞ\r\n１ヵ月くらいは何も寄りつかなくなるって言ってたぜ\r\nそりゃあ、不審な物音は何度かあったけどよ――ん？\r\nそれって何が原因なんだ？",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

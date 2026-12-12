@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "77d7a77ef3f15fbd9158899d743e642c4d9c8c6cdea659691f20fa4c33201d11"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2696560744,
+       "hash_b": 3346102426,
+       "name": "q40201026_00_366",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2696560744,
+       "hash_b": 3346102426,
+       "name": "q40201026_00_366",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】魔赤島①：物資供給",
+      "隊の備蓄量を調整するため、<LQIM>を重点的に補充するぞ\r\n各々<LQVA>個ずつ集めれば、しばらくはもつだろう\r\nとはいえ、焦る必要は無いからな\r\n腰を据えて取り組んでくれて構わん！"
+     ]
+    }
+   }
+  }
+ }
+}

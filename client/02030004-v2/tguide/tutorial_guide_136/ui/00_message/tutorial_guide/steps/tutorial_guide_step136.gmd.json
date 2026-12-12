@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ba8850cf2cabf7453e894ab286afc672bd87322e973877c7cd3f2a78d8e6867c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3376549482,
+       "hash_b": 3126759724,
+       "name": "TUTORIAL_STEP_152",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《アチーブメント》</COL>は、\r\nあなたがゲーム内で行ったさまざまな行動に\r\n対して送られる達成の証です\r\n\r\n敵の討伐、クエスト攻略、クラフトなど\r\n多岐にわたりますので、ぜひ探してみてください\r\n\r\n獲得したアチーブメントは【<KC UI_GAME_MENU>】\r\nゲームメニュー《キャラクター》の\r\n《アチーブメント》で確認できます"
+     ]
+    }
+   }
+  }
+ }
+}

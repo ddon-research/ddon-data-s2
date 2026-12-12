@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "80a6fac3add5bfb34a9b6fe7cbdf4db4582e4bf162c68bfea9201eea9e87469a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3843347659,
+       "hash_b": 3405031468,
+       "name": "q20085001_00_191",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3843347659,
+       "hash_b": 3405031468,
+       "name": "q20085001_00_191",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3843347659,
+       "hash_b": 3405031468,
+       "name": "q20085001_00_191",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3843347659,
+       "hash_b": 3405031468,
+       "name": "q20085001_00_191",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2746300629,
+       "hash_b": 3535199969,
+       "name": "q20085001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Mighty Brutes",
+      "Defeat the enemy encountered",
+      "<NAME AREA>から緊急報告\r\n至急、魔物らしき脅威を排除されたし、とのこと",
+      "危険な魔物が街道に出没し、幾人かの\r\n旅人や冒険者が犠牲になってしまったようだ\r\nかく言う私も寸前のところで\r\n命からがら逃げおおせてきた\r\n一刻も早く、魔物を討伐し街道の安全を回復されたし",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0dcc51bb46a0cec5fe4af82590cb36d6c0adc1be95e9ba27facc5101225196f0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4103369830,
+       "hash_b": 1862769551,
+       "name": "q21000014_00_326",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4103369830,
+       "hash_b": 1862769551,
+       "name": "q21000014_00_326",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4103369830,
+       "hash_b": 1862769551,
+       "name": "q21000014_00_326",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4103369830,
+       "hash_b": 1862769551,
+       "name": "q21000014_00_326",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1186054407,
+       "hash_b": 3259977747,
+       "name": "q21000014_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lighthouse Keeper's Favor",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "灯台にいる爺さん――？\r\nああ、この村にいる人はみんな知ってるよ\r\n雨の日も風の日も、あの灯台を守ってる\r\nああいう人がいるとさ、俺も頑張って\r\nこのブリアのために何かできないか――\r\nなんて思っちゃうんだよな",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

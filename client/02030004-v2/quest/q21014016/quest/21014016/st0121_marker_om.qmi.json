@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 121,
+     "stage_no_name": "Elan Water Grove",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [-70920.805, 2240.4302, 37025.668],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-68494.9, 4872.7305, 25426.041],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

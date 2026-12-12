@@ -1,0 +1,56 @@
+{
+ "class": "rBitTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "bit_table": {
+    "V2": {
+     "records": [
+      {
+       "bit_data": 1,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 1075838977,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 33554433,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 268435457,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 33554433,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 134217729,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 1073741825,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 2147483649,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

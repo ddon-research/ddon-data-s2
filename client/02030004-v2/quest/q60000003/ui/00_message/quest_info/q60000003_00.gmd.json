@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "57eec65e00c501414a3192178f37a20bd9d1307f61eb40e88d598f9ecf32332e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3693344179,
+       "hash_b": 2759234035,
+       "name": "q60000003_00_20",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3693344179,
+       "hash_b": 2759234035,
+       "name": "q60000003_00_20",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2242874320,
+       "hash_b": 2983821903,
+       "name": "q60000003_00_1081",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4129294088,
+       "hash_b": 1233465486,
+       "name": "q60000003_00_1082",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1853194623,
+       "hash_b": 508469553,
+       "name": "q60000003_00_1083",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1016663342,
+       "hash_b": 3680214292,
+       "name": "q60000003_00_1134",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3611494273,
+       "hash_b": 1959575146,
+       "name": "q60000003_00_1136",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2764868441,
+       "hash_b": 2358250667,
+       "name": "q60000003_00_1135",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1326875126,
+       "hash_b": 587673557,
+       "name": "q60000003_00_1137",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 701904911,
+       "hash_b": 2362137234,
+       "name": "q60000003_00_1138",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fighter Tactics Trial: A Stubborn Shield",
+      "In order to learn the basic tactics of Fighter,\r\nchallenge the trial of the Training Chapel",
+      "Speak with White Knight at the base of the cliff before Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "Attack the enemy with Onslaught",
+      "Break the enemy's guard stance with your charged attack",
+      "Guard and block when the enemy attacks",
+      "Defeat the remaining Goblins in the inner sanctum",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "808fc22b5628e5b02492d830e4ef236ea351aab45ef8dc9e425047a3822df14b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1698419414,
+       "hash_b": 2296328117,
+       "name": "q60208001_00_124",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1698419414,
+       "hash_b": 2296328117,
+       "name": "q60208001_00_124",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2329622770,
+       "hash_b": 1969167659,
+       "name": "q60208001_00_1910",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 311344773,
+       "hash_b": 580160660,
+       "name": "q60208001_00_1911",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3321702818,
+       "hash_b": 2865917475,
+       "name": "q60208001_00_1909",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Betland Plains Trial: Requiem for the Fallen Lady",
+      "バートランド平原の問題解決のため\r\n罪人の修獄へ向かい\r\n女の笑い声の正体を調査する",
+      "罪人の修獄へ向かい笑い声の正体を探る",
+      "笑い声の正体である魔物を討伐する",
+      "Report to Scherzo in Gritten Fort"
+     ]
+    }
+   }
+  }
+ }
+}

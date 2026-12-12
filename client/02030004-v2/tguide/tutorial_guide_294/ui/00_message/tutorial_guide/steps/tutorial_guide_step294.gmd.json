@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1d58fcd06574986fd9162a468d252683c7476b21b665455c6ea4aaad8c13be2e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4096610179,
+       "hash_b": 3270311251,
+       "name": "TUTORIAL_STEP_463",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4175977628,
+       "hash_b": 1186184686,
+       "name": "TUTORIAL_STEP_467",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1355895932,
+       "hash_b": 3002510629,
+       "name": "TUTORIAL_STEP_478",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>侵食の大災 第二節：「託されし者」到達！</COL>\r\n\r\n　”崇高なる志は\r\n　　その身をもって黒き脅威を退けた\r\n　　友を失い、また新たなる絆を得て\r\n　　覚者は進み続ける――\r\n　\r\n　　異なる竜、異なる理が治める\r\n　　二つの大陸が今繋がれようとしている――”",
+      "あなたが率いた覚者隊は\r\n黒騎士を退けることに成功しました\r\n\r\n侵食という災禍の根源を探るべく\r\nセシリーの故郷である《フィンダム大陸》での\r\n物語が始まろうとしています\r\n\r\n装備を鍛え、異なる文化を持つ地での\r\n新たなる戦いに備えましょう",
+      "また、エクストリームミッションに参加するための\r\n必須クエスト『混沌の兆し』が解放されました\r\n\r\nクエストは謁見の間にいるジョゼフから\r\n受注することができます\r\n\r\n腕に覚えのある覚者は\r\nぜひ新たなミッションに挑戦してください"
+     ]
+    }
+   }
+  }
+ }
+}

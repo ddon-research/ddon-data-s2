@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "バートランド平原冒険中は\r\nグリッテン砦がぼくらの家ですね",
+      "覚者さま、オークが現れたら\r\nぼくらでみんなやっつけてしまいましょう！",
+      "禊の神殿、面白そうですね！\r\n内部も水が流れているんでしょう",
+      "ぼくたちもグリッテン砦の任務を\r\nお手伝いしてあげましょう！",
+      "バートランド、思ったより広いですね\r\n砦の近くと湖方面の行き来は大変そうだなぁ"
+     ]
+    }
+   }
+  }
+ }
+}

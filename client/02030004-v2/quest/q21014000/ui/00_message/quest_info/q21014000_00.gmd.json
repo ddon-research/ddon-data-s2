@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "90fcb5d52c829f7dcf851958793bc6b7ac0ca53173068a8982409c5b9f430fea"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1870706596,
+       "hash_b": 2154205201,
+       "name": "q21014000_00_540",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1870706596,
+       "hash_b": 2154205201,
+       "name": "q21014000_00_540",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1870706596,
+       "hash_b": 2154205201,
+       "name": "q21014000_00_540",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1870706596,
+       "hash_b": 2154205201,
+       "name": "q21014000_00_540",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2165191939,
+       "hash_b": 320802510,
+       "name": "q21014000_00_1222",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4265913028,
+       "hash_b": 1864170674,
+       "name": "q21014000_00_1225",
+       "link": 7
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 425440116,
+       "hash_b": 1154785137,
+       "name": "q21014000_00_1223",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4265913028,
+       "hash_b": 1864170674,
+       "name": "q21014000_00_1225",
+       "link": 9
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1712401587,
+       "hash_b": 953642253,
+       "name": "q21014000_00_1224",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4265913028,
+       "hash_b": 1864170674,
+       "name": "q21014000_00_1225",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3420497040,
+       "hash_b": 2052482998,
+       "name": "q21014000_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Protecting the Protectors",
+      "【敵群討伐クエスト】\r\n依頼者から話を聞き\r\n敵の群れを討伐する",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "俺達は、エラン水林を守ると共に\r\nミューセルさんを守ってるんだ\r\nあの穏やかで知的だけど、どこか儚げな――\r\nなんとも素敵だろ？\r\nおっと、この話はディリスには言うなよ",
+      "指定された場所で魔物の群れを探す(残り３)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り２)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り１)",
+      "遭遇した魔物群を討伐する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

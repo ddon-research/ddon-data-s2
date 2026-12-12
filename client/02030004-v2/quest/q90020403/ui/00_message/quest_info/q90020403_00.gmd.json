@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "28af230fc734461c39207c09309a78031f0fb0fe27a1eb1141bb5dac15cb0a80"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2585923744,
+       "hash_b": 1445507493,
+       "name": "q90020403_00_97",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2585923744,
+       "hash_b": 1445507493,
+       "name": "q90020403_00_97",
+       "link": 3
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 951984474,
+       "hash_b": 3684591560,
+       "name": "q90020403_00_2680",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2585923744,
+       "hash_b": 1445507493,
+       "name": "q90020403_00_97",
+       "link": 4
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2585923744,
+       "hash_b": 1445507493,
+       "name": "q90020403_00_97",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "呼び覚まされし竜",
+      "フィンダムの未来を賭けた精霊竜との戦いは\r\n芯なる樹の樹内で起きた出来事のひとつとして\r\nこの聖なる不思議な場所に記憶された\r\nその記憶を求める一部の覚者にとって\r\nそれは過去を越える壮絶な試練となって\r\n相対することになるだろう",
+      "呼び覚まされし精霊竜を討伐する",
+      "呼び覚まされし竜《リザルト報酬》",
+      "ダナ・セントラムのリアガンより\r\n芯なる樹が記憶する戦いについて\r\n詳細を調べよ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,6793 @@
+{
+ "class": "rEffectList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect_list": {
+    "V20120306": {
+     "base_fps": 30.0,
+     "unit_generator_type": 0,
+     "unit_move_type": 0,
+     "joint_share": 1,
+     "header_0415": 0,
+     "header_1616": 0,
+     "header_3218": 0,
+     "header_321c": 0,
+     "offsets": [0, 0, 0, 13088],
+     "params": {
+      "index": [
+       {
+        "generator": {
+         "joint_index": 0,
+         "offset": 352
+        },
+        "particle": {
+         "particle_type": 5,
+         "offset": 2848
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 9696
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 9952
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 1,
+         "offset": 544
+        },
+        "particle": {
+         "particle_type": 5,
+         "offset": 3232
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 9712
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 9952
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 2,
+         "offset": 736
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 3616
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 1,
+         "offset": 9728
+        },
+        "moves": {
+         "move_type": 2,
+         "particle_alternative_flag": 0,
+         "offset": 9968
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 3,
+         "offset": 928
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 4064
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 1,
+         "offset": 9744
+        },
+        "moves": {
+         "move_type": 2,
+         "particle_alternative_flag": 0,
+         "offset": 9968
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 4,
+         "offset": 1120
+        },
+        "particle": {
+         "particle_type": 9,
+         "offset": 4512
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 9760
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 10048
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 5,
+         "offset": 1312
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 4736
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 9776
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 10048
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 6,
+         "offset": 1504
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 5152
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 5,
+         "offset": 9792
+        },
+        "moves": {
+         "move_type": 2,
+         "particle_alternative_flag": 0,
+         "offset": 10064
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 7,
+         "offset": 1312
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 5568
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 9824
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 10048
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 8,
+         "offset": 1312
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 5984
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 9840
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 10048
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 9,
+         "offset": 1312
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 6400
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 9840
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 10048
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 10,
+         "offset": 1312
+        },
+        "particle": {
+         "particle_type": 5,
+         "offset": 6816
+        },
+        "life": {
+         "generator_type": 1,
+         "life_type": 1,
+         "offset": 9856
+        },
+        "moves": {
+         "move_type": 4,
+         "particle_alternative_flag": 0,
+         "offset": 10144
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 11,
+         "offset": 1696
+        },
+        "particle": {
+         "particle_type": 8,
+         "offset": 7296
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 1,
+         "offset": 9872
+        },
+        "moves": {
+         "move_type": 8,
+         "particle_alternative_flag": 0,
+         "offset": 10416
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 12,
+         "offset": 1888
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 7520
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 1,
+         "offset": 9888
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 10048
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 13,
+         "offset": 2080
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 7968
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 1,
+         "offset": 9904
+        },
+        "moves": {
+         "move_type": 0,
+         "particle_alternative_flag": 0,
+         "offset": 10048
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 14,
+         "offset": 2272
+        },
+        "particle": {
+         "particle_type": 0,
+         "offset": 8416
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 1,
+         "offset": 9920
+        },
+        "moves": {
+         "move_type": 8,
+         "particle_alternative_flag": 0,
+         "offset": 10608
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 15,
+         "offset": 2464
+        },
+        "particle": {
+         "particle_type": 1,
+         "offset": 8832
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 1,
+         "offset": 9936
+        },
+        "moves": {
+         "move_type": 8,
+         "particle_alternative_flag": 0,
+         "offset": 10800
+        }
+       },
+       {
+        "generator": {
+         "joint_index": 16,
+         "offset": 2656
+        },
+        "particle": {
+         "particle_type": 1,
+         "offset": 9264
+        },
+        "life": {
+         "generator_type": 2,
+         "life_type": 1,
+         "offset": 9936
+        },
+        "moves": {
+         "move_type": 8,
+         "particle_alternative_flag": 0,
+         "offset": 10992
+        }
+       }
+      ],
+      "joints": [11184, 11296, 11408, 11520, 11632, 11744, 11856, 11968, 12080, 12192, 12304, 12416, 12528, 12640, 12752, 12864, 12976],
+      "records": [
+       {
+        "offset": 352,
+        "record": {
+         "Generator": {
+          "group_flag": 1879048194,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 1,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [0, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 0,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 544,
+        "record": {
+         "Generator": {
+          "group_flag": 1879048193,
+          "material_flag": 4294967295,
+          "generator_option_flag": 134217728,
+          "word_0c": {
+           "particle_num": 1,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [1, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 0,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 736,
+        "record": {
+         "Generator": {
+          "group_flag": 1879048193,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 6,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [3, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 6,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 60.0,
+            "r": 10.0
+           },
+           {
+            "s": 60.0,
+            "r": 10.0
+           },
+           {
+            "s": 60.0,
+            "r": 10.0
+           }
+          ],
+          "word_78": {
+           "range_type": 7,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 928,
+        "record": {
+         "Generator": {
+          "group_flag": 1879048193,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 12,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [2, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 12,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 18.0
+           },
+           {
+            "s": 0.0,
+            "r": 18.0
+           },
+           {
+            "s": 0.0,
+            "r": 18.0
+           }
+          ],
+          "word_78": {
+           "range_type": 7,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 1120,
+        "record": {
+         "Generator": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 1,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [0, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 0,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 1312,
+        "record": {
+         "Generator": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 1,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [1, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 0,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 1504,
+        "record": {
+         "Generator": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 2,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [1, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 2,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 0,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 1696,
+        "record": {
+         "Generator": {
+          "group_flag": 4294967295,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 80,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [1, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 10,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 8,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 6,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 2,
+           "r": 3
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 35.0,
+            "r": 35.0
+           },
+           {
+            "s": 50.0,
+            "r": 50.0
+           },
+           {
+            "s": 35.0,
+            "r": 35.0
+           }
+          ],
+          "word_78": {
+           "range_type": 7,
+           "range_dir_type": 1,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 1888,
+        "record": {
+         "Generator": {
+          "group_flag": 1879048193,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 9,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [2, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 1,
+           "r": 2
+          },
+          "loop_num": {
+           "s": 4,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 3,
+           "r": 3
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 1.0,
+          "range": [
+           {
+            "s": 0.0,
+            "r": 120.0
+           },
+           {
+            "s": 0.0,
+            "r": 120.0
+           },
+           {
+            "s": 0.0,
+            "r": 120.0
+           }
+          ],
+          "word_78": {
+           "range_type": 7,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 2080,
+        "record": {
+         "Generator": {
+          "group_flag": 1879048193,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 8,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [4, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 8,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 600.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 10.0
+           },
+           {
+            "s": 600.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 5,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 2272,
+        "record": {
+         "Generator": {
+          "group_flag": 1879048193,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 2,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [1, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 2,
+           "r": 0
+          },
+          "loop_num": {
+           "s": 1,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 200.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 10.0
+           },
+           {
+            "s": 200.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 5,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 2464,
+        "record": {
+         "Generator": {
+          "group_flag": 2147483647,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 80,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [8, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 10,
+           "r": 10
+          },
+          "loop_num": {
+           "s": 5,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 1,
+           "r": 3
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 8.0,
+            "r": 0.0
+           },
+           {
+            "s": 300.0,
+            "r": 0.0
+           },
+           {
+            "s": 8.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 1,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 2656,
+        "record": {
+         "Generator": {
+          "group_flag": 2147483647,
+          "material_flag": 4294967295,
+          "generator_option_flag": 0,
+          "word_0c": {
+           "particle_num": 80,
+           "unit_end_type": 0,
+           "random_no_num": 1
+          },
+          "random_no": [9, -1, -1, -1, -1, -1, -1, -1],
+          "word_30": {
+           "axis_type": 6,
+           "lod_type": 6,
+           "vib_req_type": 0,
+           "vib_pad": 0,
+           "vib_camera": 0
+          },
+          "vib_priority": 0,
+          "word_38": {
+           "vib_list_no": 0,
+           "vib_option_flag": 0
+          },
+          "word_3c": {
+           "se_req_no": 0,
+           "se_option_flag": 0
+          },
+          "particle_scale": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "set_num": {
+           "s": 10,
+           "r": 10
+          },
+          "loop_num": {
+           "s": 2,
+           "r": 0
+          },
+          "set_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "interval_frame": {
+           "s": 0,
+           "r": 2
+          },
+          "set_frame_dist": 0.0,
+          "interval_frame_dist": 0.0,
+          "range": [
+           {
+            "s": 8.0,
+            "r": 0.0
+           },
+           {
+            "s": 300.0,
+            "r": 0.0
+           },
+           {
+            "s": 8.0,
+            "r": 0.0
+           }
+          ],
+          "word_78": {
+           "range_type": 1,
+           "range_dir_type": 0,
+           "range_option_flag": 0,
+           "range_disperse_type": 0
+          },
+          "word_7c": {
+           "range_strip_type": 0,
+           "range_strip_flag": 0,
+           "range_strip_parts_no": 0
+          },
+          "range_dir_blend_rate": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "range_scale_x": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_y": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "range_scale_z": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_a0": {
+           "range_divide_num": 0,
+           "boundary_flag": 0,
+           "generator_04a_2": 0,
+           "generator_08a_3": 0
+          },
+          "range_collision_dist": 0.0,
+          "range_coll_correct_dist": 0.0,
+          "revival_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "set_num_correct_coef": 0.0,
+          "word_b4": {
+           "keyframe_set_num_param_offset": 0,
+           "keyframe_range_param_offset": 0
+          },
+          "word_b8": {
+           "range_strip_path_offset": 0,
+           "ext_vibration_path_offset": 0
+          },
+          "word_bc": {
+           "sound_request_path_offset": 0,
+           "boundary_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 2848,
+        "record": {
+         "ParticleModel": {
+          "base": {
+           "base": {
+            "word_00": {
+             "draw_mode": 1,
+             "entry_type": 0,
+             "culling_flag": 0,
+             "blend_state": 0
+            },
+            "particle_option_flag": 0,
+            "light_group_flag": 0,
+            "zofs": 0,
+            "ot_depth_bias": 0.0,
+            "word_14": {
+             "fix_ot_depth": 0,
+             "volume_blend_rate": 3,
+             "volume_blend_rate_range": 0
+            },
+            "word_18": {
+             "color_correct_type": 0,
+             "gpu_particle_type": 0,
+             "shade_light_type": 0,
+             "shader_type": 0,
+             "synchro_unit_flag": 0,
+             "ot_depth_bias_flag": 0,
+             "synchro_unit_limit_flag": 0,
+             "p_scale_adapted_flag": 0,
+             "p_common_041a": 0,
+             "rot_option_flag": 0
+            },
+            "scale_add_coef": 0.98,
+            "intensity": {
+             "s": 2.0,
+             "r": 0.0
+            },
+            "scale": {
+             "s": 1.0,
+             "r": 0.0
+            },
+            "scale_add": {
+             "s": 2.0,
+             "r": 0.0
+            },
+            "word_38": {
+             "keyframe_intensity_param_offset": 0,
+             "keyframe_scale_param_offset": 0
+            },
+            "word_3c": {
+             "level_correction_param_offset": 0,
+             "culling_param_offset": 0
+            }
+           },
+           "word_40": {
+            "color_flag": 0,
+            "keyframe_pat_speed_param_flag": 0,
+            "p_draw_common_0741": 0,
+            "keyframe_color_param_offset": 0
+           },
+           "word_44": {
+            "keyframe_pat_no_param_offset": 0,
+            "p_draw_common_1646": 0
+           },
+           "color": [
+            {
+             "r": 240,
+             "g": 193,
+             "b": 51,
+             "a": 218
+            },
+            {
+             "r": 240,
+             "g": 193,
+             "b": 51,
+             "a": 218
+            }
+           ]
+          },
+          "model_path": "effect\\mod\\cm\\m_cm07_01\\m_cm07_01_01",
+          "model_scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.3,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "model_scale_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.005,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "model_scale_add_coef": [1.0, 1.0, 1.0, 0.0],
+          "rot": [
+           {
+            "s": 3.1415927,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.05235988,
+            "r": 0.0
+           }
+          ],
+          "rot_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_100": {
+           "rot_order": 4,
+           "dir_axis_type": 6,
+           "model_billboard_type": 0,
+           "parts_no_min": 1,
+           "parts_no_range": 0
+          },
+          "parts_no_max": 2.0,
+          "anim_speed": 0.0,
+          "word_10c": {
+           "anim_flag": 0,
+           "rot_reset_flag": 0,
+           "shadow_cast_group": 0,
+           "shadow_receive_group": 0,
+           "model_zofs_flag": 1,
+           "model_billboard_order": 0,
+           "model_billboard_look_at": 0,
+           "model_scale_add_coef_flag": 0
+          },
+          "model_zofs": -5.0,
+          "env_map_power": 1.0,
+          "rot_add_coef": 1.0,
+          "sub_pos_dist_coef": 0.0,
+          "transparent_priority_bias": 40960,
+          "model_light_boundary_radius": 0.01,
+          "edge_smoothing_coef_start": -8.742278e-8,
+          "edge_smoothing_coef_end": 1.0,
+          "word_130": {
+           "keyframe_rot_param_offset": 0,
+           "keyframe_model_scale_param_offset": 0
+          },
+          "word_134": {
+           "tex_scroll_param_offset": 320,
+           "sub_tex_scroll_param_offset": 0
+          },
+          "word_138": {
+           "pat_anim_param_offset": 0,
+           "model_pat_anim_flag": 0,
+           "sub_tex_scroll_num": 0,
+           "tex_scroll_keyframe": 0
+          },
+          "word_13c": {
+           "edge_smoothing_type": 1,
+           "p_model_0413c": 0,
+           "p_model_0813d": 0,
+           "p_model_0813e": 0,
+           "p_model_0813f": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 3168,
+        "record": {
+         "TexScroll": {
+          "base": {
+           "tex_scroll_offset_u": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_offset_v": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_speed_u": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_speed_v": {
+            "s": -0.02,
+            "r": 0.0
+           },
+           "tex_scroll_speed_coef": 1.0,
+           "param_tex_scroll_3224": 0.0,
+           "param_tex_scroll_3228": 0.0,
+           "param_tex_scroll_322c": 0.0
+          },
+          "keyframe_tex_scroll_u_param_offset": 0,
+          "keyframe_tex_scroll_v_param_offset": 0,
+          "keyframe_tex_scroll_speed_u_param_flag": 0,
+          "keyframe_tex_scroll_speed_v_param_flag": 0
+         }
+        }
+       },
+       {
+        "offset": 3232,
+        "record": {
+         "ParticleModel": {
+          "base": {
+           "base": {
+            "word_00": {
+             "draw_mode": 1,
+             "entry_type": 0,
+             "culling_flag": 0,
+             "blend_state": 1
+            },
+            "particle_option_flag": 0,
+            "light_group_flag": 0,
+            "zofs": 0,
+            "ot_depth_bias": 0.0,
+            "word_14": {
+             "fix_ot_depth": 0,
+             "volume_blend_rate": 1,
+             "volume_blend_rate_range": 0
+            },
+            "word_18": {
+             "color_correct_type": 0,
+             "gpu_particle_type": 0,
+             "shade_light_type": 0,
+             "shader_type": 0,
+             "synchro_unit_flag": 0,
+             "ot_depth_bias_flag": 0,
+             "synchro_unit_limit_flag": 0,
+             "p_scale_adapted_flag": 0,
+             "p_common_041a": 0,
+             "rot_option_flag": 128
+            },
+            "scale_add_coef": 0.98,
+            "intensity": {
+             "s": 2.0,
+             "r": 0.0
+            },
+            "scale": {
+             "s": 1.0,
+             "r": 0.0
+            },
+            "scale_add": {
+             "s": 1.0,
+             "r": 0.0
+            },
+            "word_38": {
+             "keyframe_intensity_param_offset": 0,
+             "keyframe_scale_param_offset": 0
+            },
+            "word_3c": {
+             "level_correction_param_offset": 0,
+             "culling_param_offset": 0
+            }
+           },
+           "word_40": {
+            "color_flag": 0,
+            "keyframe_pat_speed_param_flag": 0,
+            "p_draw_common_0741": 0,
+            "keyframe_color_param_offset": 0
+           },
+           "word_44": {
+            "keyframe_pat_no_param_offset": 0,
+            "p_draw_common_1646": 0
+           },
+           "color": [
+            {
+             "r": 235,
+             "g": 199,
+             "b": 42,
+             "a": 150
+            },
+            {
+             "r": 235,
+             "g": 199,
+             "b": 42,
+             "a": 150
+            }
+           ]
+          },
+          "model_path": "effect\\mod\\cm\\m_cm07_01\\m_cm07_01_01",
+          "model_scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "model_scale_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "model_scale_add_coef": [1.0, 1.0, 1.0, 0.0],
+          "rot": [
+           {
+            "s": 3.1415927,
+            "r": 0.0
+           },
+           {
+            "s": -3.1415927,
+            "r": 6.2831855
+           },
+           {
+            "s": 0.17453292,
+            "r": 0.0
+           }
+          ],
+          "rot_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": -0.017453292,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_100": {
+           "rot_order": 4,
+           "dir_axis_type": 6,
+           "model_billboard_type": 0,
+           "parts_no_min": 1,
+           "parts_no_range": 0
+          },
+          "parts_no_max": 2.0,
+          "anim_speed": 0.0,
+          "word_10c": {
+           "anim_flag": 0,
+           "rot_reset_flag": 0,
+           "shadow_cast_group": 0,
+           "shadow_receive_group": 0,
+           "model_zofs_flag": 0,
+           "model_billboard_order": 0,
+           "model_billboard_look_at": 0,
+           "model_scale_add_coef_flag": 0
+          },
+          "model_zofs": 0.0,
+          "env_map_power": 1.0,
+          "rot_add_coef": 1.0,
+          "sub_pos_dist_coef": 0.01,
+          "transparent_priority_bias": 163840,
+          "model_light_boundary_radius": 0.01,
+          "edge_smoothing_coef_start": 0.17398381,
+          "edge_smoothing_coef_end": 1.0,
+          "word_130": {
+           "keyframe_rot_param_offset": 0,
+           "keyframe_model_scale_param_offset": 0
+          },
+          "word_134": {
+           "tex_scroll_param_offset": 320,
+           "sub_tex_scroll_param_offset": 0
+          },
+          "word_138": {
+           "pat_anim_param_offset": 0,
+           "model_pat_anim_flag": 0,
+           "sub_tex_scroll_num": 0,
+           "tex_scroll_keyframe": 0
+          },
+          "word_13c": {
+           "edge_smoothing_type": 1,
+           "p_model_0413c": 0,
+           "p_model_0813d": 0,
+           "p_model_0813e": 0,
+           "p_model_0813f": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 3552,
+        "record": {
+         "TexScroll": {
+          "base": {
+           "tex_scroll_offset_u": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_offset_v": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_speed_u": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_speed_v": {
+            "s": -0.005,
+            "r": 0.0
+           },
+           "tex_scroll_speed_coef": 1.0,
+           "param_tex_scroll_3224": 0.0,
+           "param_tex_scroll_3228": 0.0,
+           "param_tex_scroll_322c": 0.0
+          },
+          "keyframe_tex_scroll_u_param_offset": 0,
+          "keyframe_tex_scroll_v_param_offset": 0,
+          "keyframe_tex_scroll_speed_u_param_flag": 0,
+          "keyframe_tex_scroll_speed_v_param_flag": 0
+         }
+        }
+       },
+       {
+        "offset": 3616,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 1
+              },
+              "particle_option_flag": 0,
+              "light_group_flag": 0,
+              "zofs": 15,
+              "ot_depth_bias": -500.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 20,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 5,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.9,
+              "intensity": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 1.4,
+               "r": 0.8
+              },
+              "scale_add": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 416,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 0,
+               "g": 0,
+               "b": 0,
+               "a": 132
+              },
+              {
+               "r": 0,
+               "g": 0,
+               "b": 0,
+               "a": 132
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 3075,
+             "seq_no_min": 0,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 31
+            },
+            "pat_speed": 1.0,
+            "pat_no_max": 31.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 28
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm01_03_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm01_03"
+          },
+          "angle": {
+           "s": -4.712389,
+           "r": 6.2831855
+          },
+          "angle_add": {
+           "s": 0.0017453292,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 4032,
+        "record": {
+         "LevelCorrection": {
+          "correction_type": 2,
+          "attenuation": 0,
+          "level_min": 0.0,
+          "level_max": 1.0,
+          "color": [1.0, 1.0, 1.0],
+          "keyframe_range_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 4064,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 1
+              },
+              "particle_option_flag": 0,
+              "light_group_flag": 0,
+              "zofs": 15,
+              "ot_depth_bias": -500.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 20,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 5,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.9,
+              "intensity": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 1.4,
+               "r": 0.8
+              },
+              "scale_add": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 416,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 7,
+               "g": 220,
+               "b": 225,
+               "a": 132
+              },
+              {
+               "r": 7,
+               "g": 220,
+               "b": 225,
+               "a": 132
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 3075,
+             "seq_no_min": 0,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 31
+            },
+            "pat_speed": 1.0,
+            "pat_no_max": 31.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 28
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm01_03_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm01_03"
+          },
+          "angle": {
+           "s": -4.712389,
+           "r": 6.2831855
+          },
+          "angle_add": {
+           "s": 0.0017453292,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 4480,
+        "record": {
+         "LevelCorrection": {
+          "correction_type": 2,
+          "attenuation": 0,
+          "level_min": 0.0,
+          "level_max": 1.0,
+          "color": [1.0, 1.0, 1.0],
+          "keyframe_range_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 4512,
+        "record": {
+         "ParticleRadialBlurFilter": {
+          "base": {
+           "base": {
+            "word_00": {
+             "draw_mode": 1,
+             "entry_type": 0,
+             "culling_flag": 0,
+             "blend_state": 0
+            },
+            "particle_option_flag": 0,
+            "light_group_flag": 0,
+            "zofs": -150,
+            "ot_depth_bias": 0.0,
+            "word_14": {
+             "fix_ot_depth": 0,
+             "volume_blend_rate": 50,
+             "volume_blend_rate_range": 0
+            },
+            "word_18": {
+             "color_correct_type": 0,
+             "gpu_particle_type": 0,
+             "shade_light_type": 0,
+             "shader_type": 0,
+             "synchro_unit_flag": 1,
+             "ot_depth_bias_flag": 0,
+             "synchro_unit_limit_flag": 0,
+             "p_scale_adapted_flag": 0,
+             "p_common_041a": 0,
+             "rot_option_flag": 0
+            },
+            "scale_add_coef": 1.0,
+            "intensity": {
+             "s": 1.0,
+             "r": 0.0
+            },
+            "scale": {
+             "s": 20.0,
+             "r": 0.0
+            },
+            "scale_add": {
+             "s": 0.35,
+             "r": 0.0
+            },
+            "word_38": {
+             "keyframe_intensity_param_offset": 0,
+             "keyframe_scale_param_offset": 0
+            },
+            "word_3c": {
+             "level_correction_param_offset": 0,
+             "culling_param_offset": 0
+            }
+           },
+           "word_40": {
+            "filter_type": 0,
+            "screen_attenuate_flag": 0,
+            "dist_z_add_flag": 0,
+            "occlusion_enable": 0,
+            "occlusion_width_enable": 0,
+            "p_filter_0741": 0,
+            "local_priority": 2
+           },
+           "word_44": {
+            "keyframe_color_param_offset": 0,
+            "screen_attenuate_dist": 0
+           },
+           "screen_attenuate_rate": 0.0,
+           "occlusion_radius": 0.0,
+           "start_z": 0.0,
+           "end_z": 10000.0,
+           "start_z_add": 0.0,
+           "end_z_add": 0.0
+          },
+          "word_60": {
+           "blend_state_type": 1,
+           "samples": 4,
+           "filter_mode": 5,
+           "filter_option_flag": 2
+          },
+          "bright_threshold": 0.0,
+          "blur_start": 1.0,
+          "blur_width": -0.1,
+          "start_w": 0.0,
+          "end_w": 0.0,
+          "start_h": 0.0,
+          "end_h": 0.0,
+          "filter_color": [15.0, 14.9136, 12.839999, 1.0],
+          "filter_center": [0.5, 0.5],
+          "occlusion_offset": 0.0,
+          "occlusion_scale": 0.0,
+          "alpha_map_path": "effect\\tex\\cm\\t_cm20_00_BM"
+         }
+        }
+       },
+       {
+        "offset": 4736,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 1
+              },
+              "particle_option_flag": 0,
+              "light_group_flag": 0,
+              "zofs": 0,
+              "ot_depth_bias": 100.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 10,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.9,
+              "intensity": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale_add": {
+               "s": 0.8,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 0,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 0,
+               "g": 0,
+               "b": 0,
+               "a": 255
+              },
+              {
+               "r": 0,
+               "g": 0,
+               "b": 0,
+               "a": 255
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 0,
+             "seq_no_min": 1,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 0
+            },
+            "pat_speed": 0.0,
+            "pat_no_max": 0.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 64
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm00_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm00_00"
+          },
+          "angle": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 5152,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 1
+              },
+              "particle_option_flag": 65536,
+              "light_group_flag": 0,
+              "zofs": -100,
+              "ot_depth_bias": 0.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 10,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 0,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.98,
+              "intensity": {
+               "s": 2.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 0.13,
+               "r": 0.04
+              },
+              "scale_add": {
+               "s": 0.7,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 0,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 47,
+               "g": 201,
+               "b": 152,
+               "a": 128
+              },
+              {
+               "r": 47,
+               "g": 201,
+               "b": 152,
+               "a": 128
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 3075,
+             "seq_no_min": 0,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 31
+            },
+            "pat_speed": 1.0,
+            "pat_no_max": 31.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 80
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm09_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm09_00"
+          },
+          "angle": {
+           "s": -3.1415927,
+           "r": 6.2831855
+          },
+          "angle_add": {
+           "s": -0.017453292,
+           "r": 0.034906585
+          },
+          "aspect_ratio": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 1,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 5568,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 0
+              },
+              "particle_option_flag": 4096,
+              "light_group_flag": 0,
+              "zofs": -200,
+              "ot_depth_bias": -200.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 10,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.85,
+              "intensity": {
+               "s": 2.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 0.1,
+               "r": 0.0
+              },
+              "scale_add": {
+               "s": 0.4,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 0,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 152,
+               "g": 249,
+               "b": 251,
+               "a": 255
+              },
+              {
+               "r": 152,
+               "g": 249,
+               "b": 251,
+               "a": 255
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 0,
+             "seq_no_min": 18,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 0
+            },
+            "pat_speed": 0.0,
+            "pat_no_max": 0.0
+           },
+           "pat_center": {
+            "x": 256,
+            "y": 256
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm00_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm00_00"
+          },
+          "angle": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 5984,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 0
+              },
+              "particle_option_flag": 0,
+              "light_group_flag": 0,
+              "zofs": -100,
+              "ot_depth_bias": -100.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 10,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.99,
+              "intensity": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale_add": {
+               "s": 0.1,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 0,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 238,
+               "g": 205,
+               "b": 19,
+               "a": 128
+              },
+              {
+               "r": 238,
+               "g": 205,
+               "b": 19,
+               "a": 128
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 0,
+             "seq_no_min": 14,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 0
+            },
+            "pat_speed": 0.0,
+            "pat_no_max": 0.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 64
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm00_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm00_00"
+          },
+          "angle": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 6400,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 0
+              },
+              "particle_option_flag": 0,
+              "light_group_flag": 0,
+              "zofs": -100,
+              "ot_depth_bias": -100.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 10,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.98,
+              "intensity": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale_add": {
+               "s": 0.1,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 0,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 238,
+               "g": 233,
+               "b": 19,
+               "a": 128
+              },
+              {
+               "r": 238,
+               "g": 233,
+               "b": 19,
+               "a": 128
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 0,
+             "seq_no_min": 14,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 0
+            },
+            "pat_speed": 0.0,
+            "pat_no_max": 0.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 64
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm00_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm00_00"
+          },
+          "angle": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 6816,
+        "record": {
+         "ParticleModel": {
+          "base": {
+           "base": {
+            "word_00": {
+             "draw_mode": 1,
+             "entry_type": 0,
+             "culling_flag": 0,
+             "blend_state": 1
+            },
+            "particle_option_flag": 0,
+            "light_group_flag": 0,
+            "zofs": 0,
+            "ot_depth_bias": 0.0,
+            "word_14": {
+             "fix_ot_depth": 0,
+             "volume_blend_rate": 10,
+             "volume_blend_rate_range": 0
+            },
+            "word_18": {
+             "color_correct_type": 0,
+             "gpu_particle_type": 0,
+             "shade_light_type": 0,
+             "shader_type": 0,
+             "synchro_unit_flag": 0,
+             "ot_depth_bias_flag": 0,
+             "synchro_unit_limit_flag": 0,
+             "p_scale_adapted_flag": 0,
+             "p_common_041a": 0,
+             "rot_option_flag": 128
+            },
+            "scale_add_coef": 0.96,
+            "intensity": {
+             "s": 3.0,
+             "r": 2.0
+            },
+            "scale": {
+             "s": 1.2,
+             "r": 0.4
+            },
+            "scale_add": {
+             "s": 0.1,
+             "r": 0.0
+            },
+            "word_38": {
+             "keyframe_intensity_param_offset": 0,
+             "keyframe_scale_param_offset": 0
+            },
+            "word_3c": {
+             "level_correction_param_offset": 0,
+             "culling_param_offset": 0
+            }
+           },
+           "word_40": {
+            "color_flag": 0,
+            "keyframe_pat_speed_param_flag": 0,
+            "p_draw_common_0741": 0,
+            "keyframe_color_param_offset": 0
+           },
+           "word_44": {
+            "keyframe_pat_no_param_offset": 0,
+            "p_draw_common_1646": 0
+           },
+           "color": [
+            {
+             "r": 245,
+             "g": 209,
+             "b": 56,
+             "a": 136
+            },
+            {
+             "r": 245,
+             "g": 209,
+             "b": 56,
+             "a": 136
+            }
+           ]
+          },
+          "model_path": "effect\\mod\\cm\\m_cm09_04\\m_cm09_04",
+          "model_scale": [
+           {
+            "s": 0.5,
+            "r": 0.0
+           },
+           {
+            "s": 0.5,
+            "r": 1.0
+           },
+           {
+            "s": 0.5,
+            "r": 0.0
+           }
+          ],
+          "model_scale_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "model_scale_add_coef": [1.0, 1.0, 1.0, 0.0],
+          "rot": [
+           {
+            "s": -1.0471976,
+            "r": 2.0943952
+           },
+           {
+            "s": -3.1415927,
+            "r": 6.2831855
+           },
+           {
+            "s": -0.17453292,
+            "r": 0.34906584
+           }
+          ],
+          "rot_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.008726646,
+            "r": 0.034906585
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "word_100": {
+           "rot_order": 3,
+           "dir_axis_type": 6,
+           "model_billboard_type": 11,
+           "parts_no_min": 0,
+           "parts_no_range": 0
+          },
+          "parts_no_max": 5.0,
+          "anim_speed": 0.0,
+          "word_10c": {
+           "anim_flag": 0,
+           "rot_reset_flag": 0,
+           "shadow_cast_group": 0,
+           "shadow_receive_group": 0,
+           "model_zofs_flag": 0,
+           "model_billboard_order": 0,
+           "model_billboard_look_at": 1,
+           "model_scale_add_coef_flag": 0
+          },
+          "model_zofs": 0.0,
+          "env_map_power": 0.0,
+          "rot_add_coef": 1.0,
+          "sub_pos_dist_coef": 0.01,
+          "transparent_priority_bias": 0,
+          "model_light_boundary_radius": 0.01,
+          "edge_smoothing_coef_start": -8.742278e-8,
+          "edge_smoothing_coef_end": 1.0,
+          "word_130": {
+           "keyframe_rot_param_offset": 0,
+           "keyframe_model_scale_param_offset": 0
+          },
+          "word_134": {
+           "tex_scroll_param_offset": 320,
+           "sub_tex_scroll_param_offset": 384
+          },
+          "word_138": {
+           "pat_anim_param_offset": 0,
+           "model_pat_anim_flag": 0,
+           "sub_tex_scroll_num": 2,
+           "tex_scroll_keyframe": 0
+          },
+          "word_13c": {
+           "edge_smoothing_type": 0,
+           "p_model_0413c": 0,
+           "p_model_0813d": 0,
+           "p_model_0813e": 0,
+           "p_model_0813f": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 7136,
+        "record": {
+         "TexScroll": {
+          "base": {
+           "tex_scroll_offset_u": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_offset_v": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_speed_u": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_speed_v": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "tex_scroll_speed_coef": 1.0,
+           "param_tex_scroll_3224": 0.0,
+           "param_tex_scroll_3228": 0.0,
+           "param_tex_scroll_322c": 0.0
+          },
+          "keyframe_tex_scroll_u_param_offset": 0,
+          "keyframe_tex_scroll_v_param_offset": 0,
+          "keyframe_tex_scroll_speed_u_param_flag": 0,
+          "keyframe_tex_scroll_speed_v_param_flag": 0
+         }
+        }
+       },
+       {
+        "offset": 7200,
+        "record": {
+         "TexScrollBase": {
+          "tex_scroll_offset_u": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "tex_scroll_offset_v": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "tex_scroll_speed_u": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "tex_scroll_speed_v": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "tex_scroll_speed_coef": 1.0,
+          "param_tex_scroll_3224": 0.0,
+          "param_tex_scroll_3228": 0.0,
+          "param_tex_scroll_322c": 0.0
+         }
+        }
+       },
+       {
+        "offset": 7248,
+        "record": {
+         "TexScrollBase": {
+          "tex_scroll_offset_u": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "tex_scroll_offset_v": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "tex_scroll_speed_u": {
+           "s": -0.03,
+           "r": 0.02
+          },
+          "tex_scroll_speed_v": {
+           "s": 0.003,
+           "r": 0.004
+          },
+          "tex_scroll_speed_coef": 1.0,
+          "param_tex_scroll_3224": 0.0,
+          "param_tex_scroll_3228": 0.0,
+          "param_tex_scroll_322c": 0.0
+         }
+        }
+       },
+       {
+        "offset": 7296,
+        "record": {
+         "ParticleMassBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "word_00": {
+              "draw_mode": 1,
+              "entry_type": 0,
+              "culling_flag": 0,
+              "blend_state": 0
+             },
+             "particle_option_flag": 0,
+             "light_group_flag": 0,
+             "zofs": 0,
+             "ot_depth_bias": 0.0,
+             "word_14": {
+              "fix_ot_depth": 0,
+              "volume_blend_rate": 0,
+              "volume_blend_rate_range": 0
+             },
+             "word_18": {
+              "color_correct_type": 0,
+              "gpu_particle_type": 1,
+              "shade_light_type": 0,
+              "shader_type": 0,
+              "synchro_unit_flag": 0,
+              "ot_depth_bias_flag": 0,
+              "synchro_unit_limit_flag": 0,
+              "p_scale_adapted_flag": 0,
+              "p_common_041a": 0,
+              "rot_option_flag": 0
+             },
+             "scale_add_coef": 1.0,
+             "intensity": {
+              "s": 1.0,
+              "r": 0.6
+             },
+             "scale": {
+              "s": 0.015,
+              "r": 0.01
+             },
+             "scale_add": {
+              "s": -0.0001,
+              "r": 0.0
+             },
+             "word_38": {
+              "keyframe_intensity_param_offset": 0,
+              "keyframe_scale_param_offset": 0
+             },
+             "word_3c": {
+              "level_correction_param_offset": 0,
+              "culling_param_offset": 0
+             }
+            },
+            "word_40": {
+             "color_flag": 0,
+             "keyframe_pat_speed_param_flag": 0,
+             "p_draw_common_0741": 0,
+             "keyframe_color_param_offset": 0
+            },
+            "word_44": {
+             "keyframe_pat_no_param_offset": 0,
+             "p_draw_common_1646": 0
+            },
+            "color": [
+             {
+              "r": 196,
+              "g": 150,
+              "b": 0,
+              "a": 255
+             },
+             {
+              "r": 196,
+              "g": 150,
+              "b": 0,
+              "a": 255
+             }
+            ]
+           },
+           "word_50": {
+            "anim_flag": 0,
+            "seq_no_min": 2,
+            "seq_no_range": 0
+           },
+           "word_54": {
+            "pat_no_min": 0,
+            "pat_no_range": 0
+           },
+           "pat_speed": 0.0,
+           "pat_no_max": 0.0
+          },
+          "anim_path": "effect\\tex\\cm\\t_cm00_00",
+          "base_map_path": "effect\\tex\\cm\\t_cm00_00_BM"
+         }
+        }
+       },
+       {
+        "offset": 7520,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 0
+              },
+              "particle_option_flag": 4096,
+              "light_group_flag": 0,
+              "zofs": 0,
+              "ot_depth_bias": 200.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 0,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 1.0,
+              "intensity": {
+               "s": 4.0,
+               "r": 4.0
+              },
+              "scale": {
+               "s": 0.3,
+               "r": 0.4
+              },
+              "scale_add": {
+               "s": 0.0,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 416,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 255,
+               "g": 193,
+               "b": 60,
+               "a": 255
+              },
+              {
+               "r": 255,
+               "g": 193,
+               "b": 60,
+               "a": 255
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 7963,
+             "seq_no_min": 0,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 0
+            },
+            "pat_speed": 1.0,
+            "pat_no_max": 15.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 64
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm03_00_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm03_00"
+          },
+          "angle": {
+           "s": -1.5707964,
+           "r": 6.2831855
+          },
+          "angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 7936,
+        "record": {
+         "LevelCorrection": {
+          "correction_type": 2,
+          "attenuation": 0,
+          "level_min": 0.0,
+          "level_max": 1.0,
+          "color": [1.0, 1.0, 1.0],
+          "keyframe_range_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 7968,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 1
+              },
+              "particle_option_flag": 4096,
+              "light_group_flag": 0,
+              "zofs": 150,
+              "ot_depth_bias": 100.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 1,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.78,
+              "intensity": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 6.0,
+               "r": 0.0
+              },
+              "scale_add": {
+               "s": 0.8,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 416,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 0,
+               "g": 0,
+               "b": 0,
+               "a": 114
+              },
+              {
+               "r": 0,
+               "g": 0,
+               "b": 0,
+               "a": 114
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 3587,
+             "seq_no_min": 0,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 31
+            },
+            "pat_speed": 2.0,
+            "pat_no_max": 31.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 21
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm01_03_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm01_03"
+          },
+          "angle": {
+           "s": -1.5707964,
+           "r": 6.2831855
+          },
+          "angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 0.7,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 8384,
+        "record": {
+         "LevelCorrection": {
+          "correction_type": 2,
+          "attenuation": 1,
+          "level_min": 0.0,
+          "level_max": 1.0,
+          "color": [1.0, 1.0, 1.0],
+          "keyframe_range_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 8416,
+        "record": {
+         "ParticleBillboard": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 1
+              },
+              "particle_option_flag": 4096,
+              "light_group_flag": 0,
+              "zofs": 150,
+              "ot_depth_bias": 100.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 1,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 0
+              },
+              "scale_add_coef": 0.78,
+              "intensity": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale": {
+               "s": 2.0,
+               "r": 0.0
+              },
+              "scale_add": {
+               "s": 0.8,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 0,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 0,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 0,
+               "g": 0,
+               "b": 0,
+               "a": 255
+              },
+              {
+               "r": 0,
+               "g": 0,
+               "b": 0,
+               "a": 255
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 3587,
+             "seq_no_min": 0,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 31
+            },
+            "pat_speed": 2.0,
+            "pat_no_max": 31.0
+           },
+           "pat_center": {
+            "x": 64,
+            "y": 21
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm01_03_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm01_03"
+          },
+          "angle": {
+           "s": -1.5707964,
+           "r": 6.2831855
+          },
+          "angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "aspect_ratio": {
+           "s": 0.7,
+           "r": 0.0
+          },
+          "aspect_ratio_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "angle_add_coef": 1.0,
+          "angle_add_random_reverse": 0,
+          "keyframe_angle_param_offset": 0,
+          "shade_light_param_offset": 0
+         }
+        }
+       },
+       {
+        "offset": 8832,
+        "record": {
+         "ParticlePolyline": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 0
+              },
+              "particle_option_flag": 4096,
+              "light_group_flag": 0,
+              "zofs": -1,
+              "ot_depth_bias": -50.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 3,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 128
+              },
+              "scale_add_coef": 1.0,
+              "intensity": {
+               "s": 1.0,
+               "r": 4.0
+              },
+              "scale": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale_add": {
+               "s": 0.0,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 0,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 15,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 255,
+               "g": 244,
+               "b": 77,
+               "a": 255
+              },
+              {
+               "r": 255,
+               "g": 178,
+               "b": 11,
+               "a": 203
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 3079,
+             "seq_no_min": 6,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 31
+            },
+            "pat_speed": 1.0,
+            "pat_no_max": 31.0
+           },
+           "pat_center": {
+            "x": 8,
+            "y": 8
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm05_04_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm05_04"
+          },
+          "word_170": {
+           "line_type": 0,
+           "line_ofs_num": 2,
+           "color_place_no": 0,
+           "size_place_no": 0
+          },
+          "word_174": {
+           "color_place_type": 0,
+           "size_place_type": 0,
+           "cloth_type": 4,
+           "line_divide_num": 0,
+           "p_polyline_16176": 0
+          },
+          "place_color": [
+           {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 255
+           },
+           {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 255
+           }
+          ],
+          "head_size": {
+           "s": 4.0,
+           "r": 8.0
+          },
+          "head_size_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "place_size": {
+           "s": 50.0,
+           "r": 0.0
+          },
+          "place_size_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "pat_repeat_coef": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_1a8": {
+           "keyframe_place_color_param_offset": 0,
+           "keyframe_head_size_param_offset": 0
+          },
+          "word_1ac": {
+           "keyframe_place_size_param_offset": 0,
+           "tex_scroll_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9264,
+        "record": {
+         "ParticlePolyline": {
+          "base": {
+           "base": {
+            "base": {
+             "base": {
+              "word_00": {
+               "draw_mode": 1,
+               "entry_type": 0,
+               "culling_flag": 0,
+               "blend_state": 0
+              },
+              "particle_option_flag": 4096,
+              "light_group_flag": 0,
+              "zofs": -1,
+              "ot_depth_bias": -50.0,
+              "word_14": {
+               "fix_ot_depth": 0,
+               "volume_blend_rate": 3,
+               "volume_blend_rate_range": 0
+              },
+              "word_18": {
+               "color_correct_type": 0,
+               "gpu_particle_type": 0,
+               "shade_light_type": 0,
+               "shader_type": 0,
+               "synchro_unit_flag": 0,
+               "ot_depth_bias_flag": 1,
+               "synchro_unit_limit_flag": 0,
+               "p_scale_adapted_flag": 0,
+               "p_common_041a": 0,
+               "rot_option_flag": 128
+              },
+              "scale_add_coef": 1.0,
+              "intensity": {
+               "s": 1.0,
+               "r": 4.0
+              },
+              "scale": {
+               "s": 1.0,
+               "r": 0.0
+              },
+              "scale_add": {
+               "s": 0.0,
+               "r": 0.0
+              },
+              "word_38": {
+               "keyframe_intensity_param_offset": 0,
+               "keyframe_scale_param_offset": 0
+              },
+              "word_3c": {
+               "level_correction_param_offset": 0,
+               "culling_param_offset": 0
+              }
+             },
+             "word_40": {
+              "color_flag": 15,
+              "keyframe_pat_speed_param_flag": 0,
+              "p_draw_common_0741": 0,
+              "keyframe_color_param_offset": 0
+             },
+             "word_44": {
+              "keyframe_pat_no_param_offset": 0,
+              "p_draw_common_1646": 0
+             },
+             "color": [
+              {
+               "r": 77,
+               "g": 250,
+               "b": 255,
+               "a": 255
+              },
+              {
+               "r": 11,
+               "g": 132,
+               "b": 255,
+               "a": 203
+              }
+             ]
+            },
+            "word_50": {
+             "anim_flag": 3079,
+             "seq_no_min": 6,
+             "seq_no_range": 0
+            },
+            "word_54": {
+             "pat_no_min": 0,
+             "pat_no_range": 31
+            },
+            "pat_speed": 1.0,
+            "pat_no_max": 31.0
+           },
+           "pat_center": {
+            "x": 8,
+            "y": 8
+           },
+           "word_68": {
+            "fresnel_factor_fix": 0,
+            "fresnel_bias_fix": 0
+           },
+           "fresnel_exponent": 5.0,
+           "texture_path": [
+            "effect\\tex\\cm\\t_cm05_04_BM",
+            "",
+            ""
+           ],
+           "anim_path": "effect\\tex\\cm\\t_cm05_04"
+          },
+          "word_170": {
+           "line_type": 0,
+           "line_ofs_num": 2,
+           "color_place_no": 0,
+           "size_place_no": 0
+          },
+          "word_174": {
+           "color_place_type": 0,
+           "size_place_type": 0,
+           "cloth_type": 4,
+           "line_divide_num": 0,
+           "p_polyline_16176": 0
+          },
+          "place_color": [
+           {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 255
+           },
+           {
+            "r": 255,
+            "g": 255,
+            "b": 255,
+            "a": 255
+           }
+          ],
+          "head_size": {
+           "s": 4.0,
+           "r": 8.0
+          },
+          "head_size_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "place_size": {
+           "s": 50.0,
+           "r": 0.0
+          },
+          "place_size_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "pat_repeat_coef": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "word_1a8": {
+           "keyframe_place_color_param_offset": 0,
+           "keyframe_head_size_param_offset": 0
+          },
+          "word_1ac": {
+           "keyframe_place_size_param_offset": 0,
+           "tex_scroll_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9696,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 15,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9712,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 30,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9728,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 4,
+           "r": 2
+          },
+          "keep_frame": {
+           "s": 0,
+           "r": 1
+          },
+          "vanish_frame": {
+           "s": 8,
+           "r": 4
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9744,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 12,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 16,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9760,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 15,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 20,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9776,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 5,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 30,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 45,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9792,
+        "record": {
+         "LifeHideframe": {
+          "base": {
+           "appear_frame": {
+            "s": 10,
+            "r": 5
+           },
+           "keep_frame": {
+            "s": 0,
+            "r": 0
+           },
+           "vanish_frame": {
+            "s": 20,
+            "r": 2
+           },
+           "word_0c": {
+            "keep_hold_flag": 0,
+            "keyframe_keep_frame_param_offset": 0,
+            "keep_hold_frame": 0
+           }
+          },
+          "hide_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "l_hide_frame_3214": 0,
+          "l_hide_frame_3218": 0,
+          "l_hide_frame_321c": 0
+         }
+        }
+       },
+       {
+        "offset": 9824,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 15,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 30,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9840,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 30,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 40,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9856,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 10,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 15,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9872,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 2,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 20,
+           "r": 28
+          },
+          "vanish_frame": {
+           "s": 30,
+           "r": 30
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9888,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 2,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 6,
+           "r": 6
+          },
+          "vanish_frame": {
+           "s": 2,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9904,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 1,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 40,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9920,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 2,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 12,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 40,
+           "r": 0
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9936,
+        "record": {
+         "LifeFrame": {
+          "appear_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "keep_frame": {
+           "s": 15,
+           "r": 0
+          },
+          "vanish_frame": {
+           "s": 18,
+           "r": 6
+          },
+          "word_0c": {
+           "keep_hold_flag": 0,
+           "keyframe_keep_frame_param_offset": 0,
+           "keep_hold_frame": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9952,
+        "record": {
+         "MoveCommon": {
+          "move_option_flag": 4,
+          "word_04": {
+           "force_type": 0,
+           "rot_axis_type": 2,
+           "rot_order": 4,
+           "coll_param_offset": 0
+          },
+          "force_rate": {
+           "s": 0.0,
+           "r": 0.0
+          }
+         }
+        }
+       },
+       {
+        "offset": 9968,
+        "record": {
+         "MoveMul": {
+          "base": {
+           "base": {
+            "move_option_flag": 16777216,
+            "word_04": {
+             "force_type": 0,
+             "rot_axis_type": 2,
+             "rot_order": 0,
+             "coll_param_offset": 0
+            },
+            "force_rate": {
+             "s": 0.0,
+             "r": 0.0
+            }
+           },
+           "rot": [
+            {
+             "s": -3.1415927,
+             "r": 6.2831855
+            },
+            {
+             "s": -3.1415927,
+             "r": 6.2831855
+            },
+            {
+             "s": -3.1415927,
+             "r": 6.2831855
+            }
+           ],
+           "speed": {
+            "s": 55.0,
+            "r": 40.0
+           },
+           "gravity": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "word_38": {
+            "keyframe_rot_param_offset": 0,
+            "keyframe_speed_param_offset": 0
+           },
+           "word_3c": {
+            "keyframe_fall_speed_param_offset": 0,
+            "m_base_163e": 0
+           }
+          },
+          "speed_coef": {
+           "s": 0.98,
+           "r": 0.0
+          },
+          "always_correct_release_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "m_mul_324c": 0
+         }
+        }
+       },
+       {
+        "offset": 10048,
+        "record": {
+         "MoveCommon": {
+          "move_option_flag": 4,
+          "word_04": {
+           "force_type": 0,
+           "rot_axis_type": 4,
+           "rot_order": 4,
+           "coll_param_offset": 0
+          },
+          "force_rate": {
+           "s": 0.0,
+           "r": 0.0
+          }
+         }
+        }
+       },
+       {
+        "offset": 10064,
+        "record": {
+         "MoveMul": {
+          "base": {
+           "base": {
+            "move_option_flag": 8,
+            "word_04": {
+             "force_type": 0,
+             "rot_axis_type": 4,
+             "rot_order": 4,
+             "coll_param_offset": 0
+            },
+            "force_rate": {
+             "s": 0.0,
+             "r": 0.0
+            }
+           },
+           "rot": [
+            {
+             "s": 0.0,
+             "r": 0.0
+            },
+            {
+             "s": 0.0,
+             "r": 0.0
+            },
+            {
+             "s": 0.0,
+             "r": 0.0
+            }
+           ],
+           "speed": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "gravity": {
+            "s": -0.07,
+            "r": 0.04
+           },
+           "word_38": {
+            "keyframe_rot_param_offset": 0,
+            "keyframe_speed_param_offset": 0
+           },
+           "word_3c": {
+            "keyframe_fall_speed_param_offset": 0,
+            "m_base_163e": 0
+           }
+          },
+          "speed_coef": {
+           "s": 1.0,
+           "r": 0.0
+          },
+          "always_correct_release_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "m_mul_324c": 0
+         }
+        }
+       },
+       {
+        "offset": 10144,
+        "record": {
+         "MovePathChain": {
+          "base": {
+           "base": {
+            "base": {
+             "move_option_flag": 16777216,
+             "word_04": {
+              "force_type": 0,
+              "rot_axis_type": 4,
+              "rot_order": 4,
+              "coll_param_offset": 0
+             },
+             "force_rate": {
+              "s": 0.0,
+              "r": 0.0
+             }
+            },
+            "rot": [
+             {
+              "s": 0.0,
+              "r": 0.0
+             },
+             {
+              "s": 0.0,
+              "r": 0.0
+             },
+             {
+              "s": 0.0,
+              "r": 0.0
+             }
+            ],
+            "speed": {
+             "s": 10.0,
+             "r": 0.0
+            },
+            "gravity": {
+             "s": 0.0,
+             "r": 0.0
+            },
+            "word_38": {
+             "keyframe_rot_param_offset": 0,
+             "keyframe_speed_param_offset": 0
+            },
+            "word_3c": {
+             "keyframe_fall_speed_param_offset": 0,
+             "m_base_163e": 0
+            }
+           },
+           "word_40": {
+            "release_type": 0,
+            "option_flag": 0,
+            "keyframe_release_frame_param_offset": 0
+           },
+           "release_frame": {
+            "s": 0,
+            "r": 0
+           },
+           "acceleration": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "path_3d_scale_x": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "path_3d_scale_y": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "path_3d_scale_z": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "path_length_scale": {
+            "s": 1.0,
+            "r": 0.0
+           }
+          },
+          "distance": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "word_78": {
+           "chain_pos_num": 3,
+           "m_path_chain_0879": 0,
+           "m_path_chain_087a": 0,
+           "m_path_chain_087b": 0
+          },
+          "m_path_chain_327c": 0,
+          "chain_param": {
+           "word_00": {
+            "option_flag": 0,
+            "pre_update_loop_num": 3
+           },
+           "word_04": {
+            "rot_axis_type": 2,
+            "rot_order": 4,
+            "blend_rot_axis_type": 5,
+            "blend_rot_order": 4,
+            "hold_pos_num": 0,
+            "param_chain_0807": 0
+           },
+           "length": {
+            "s": 20.0,
+            "r": 0.0
+           },
+           "length_add": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "blend_rate": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "acceleration": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "frame_inf": {
+            "s": 0.9,
+            "r": 0.0
+           },
+           "vertex_inf": {
+            "s": 0.1,
+            "r": 0.0
+           },
+           "rot": [
+            {
+             "s": 0.0,
+             "r": 0.0
+            },
+            {
+             "s": 0.0,
+             "r": 0.0
+            },
+            {
+             "s": 0.0,
+             "r": 0.0
+            }
+           ],
+           "blend_rot": [
+            {
+             "s": 0.0,
+             "r": 0.0
+            },
+            {
+             "s": 0.0,
+             "r": 0.0
+            },
+            {
+             "s": 0.0,
+             "r": 0.0
+            }
+           ],
+           "force_rate": {
+            "s": 0.0,
+            "r": 0.0
+           },
+           "force_vertex_attenuate_rate": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "stretch_scale": 2.0,
+           "shrink_coef": 0.1,
+           "length_add_coef": 1.0,
+           "word_84": {
+            "keyframe_length_param_offset": 0,
+            "keyframe_blend_rate_param_offset": 0
+           },
+           "keyframe_rot_param_offset": 0,
+           "keyframe_blend_rot_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 10416,
+        "record": {
+         "MoveSpin": {
+          "base": {
+           "base": {
+            "base": {
+             "move_option_flag": 16777216,
+             "word_04": {
+              "force_type": 0,
+              "rot_axis_type": 2,
+              "rot_order": 4,
+              "coll_param_offset": 0
+             },
+             "force_rate": {
+              "s": 0.0,
+              "r": 0.0
+             }
+            },
+            "rot": [
+             {
+              "s": 0.0,
+              "r": 0.0
+             },
+             {
+              "s": 0.0,
+              "r": 0.0
+             },
+             {
+              "s": 0.0,
+              "r": 0.0
+             }
+            ],
+            "speed": {
+             "s": 1.0,
+             "r": 2.0
+            },
+            "gravity": {
+             "s": -0.15,
+             "r": 0.1
+            },
+            "word_38": {
+             "keyframe_rot_param_offset": 0,
+             "keyframe_speed_param_offset": 0
+            },
+            "word_3c": {
+             "keyframe_fall_speed_param_offset": 0,
+             "m_base_163e": 0
+            }
+           },
+           "speed_coef": {
+            "s": 0.97,
+            "r": 0.0
+           },
+           "always_correct_release_frame": {
+            "s": 0,
+            "r": 0
+           },
+           "m_mul_324c": 0
+          },
+          "circle_rot": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "circle_rot_add": [
+           {
+            "s": -0.08726646,
+            "r": 0.17453292
+           },
+           {
+            "s": -0.15707964,
+            "r": 0.31415927
+           },
+           {
+            "s": -0.08726646,
+            "r": 0.17453292
+           }
+          ],
+          "circle_rot_add_coef": [1.0, 1.0, 1.0, 0.0],
+          "circle_radius": {
+           "s": 21.0,
+           "r": 0.0
+          },
+          "circle_radius_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "circle_radius_add_coef": 1.0,
+          "word_a4": {
+           "circle_rot_add_random_reverse": 0,
+           "circle_radius_add_random_reverse": 0,
+           "circle_angle_add_random_reverse": 0,
+           "apply_generator_rotation": 1,
+           "m_spin_04a_4": 0,
+           "m_spin_08a_5": 0,
+           "m_spin_08a_6": 0,
+           "m_spin_08a_7": 0
+          },
+          "circle_angle": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "circle_angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "circle_angle_add_coef": 1.0,
+          "m_spin_32bc": 0
+         }
+        }
+       },
+       {
+        "offset": 10608,
+        "record": {
+         "MoveSpin": {
+          "base": {
+           "base": {
+            "base": {
+             "move_option_flag": 16777216,
+             "word_04": {
+              "force_type": 0,
+              "rot_axis_type": 2,
+              "rot_order": 4,
+              "coll_param_offset": 0
+             },
+             "force_rate": {
+              "s": 0.0,
+              "r": 0.0
+             }
+            },
+            "rot": [
+             {
+              "s": 0.0,
+              "r": 0.0
+             },
+             {
+              "s": 0.0,
+              "r": 0.0
+             },
+             {
+              "s": 0.0,
+              "r": 0.0
+             }
+            ],
+            "speed": {
+             "s": 0.0,
+             "r": 0.0
+            },
+            "gravity": {
+             "s": 0.0,
+             "r": 0.0
+            },
+            "word_38": {
+             "keyframe_rot_param_offset": 0,
+             "keyframe_speed_param_offset": 0
+            },
+            "word_3c": {
+             "keyframe_fall_speed_param_offset": 0,
+             "m_base_163e": 0
+            }
+           },
+           "speed_coef": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "always_correct_release_frame": {
+            "s": 0,
+            "r": 0
+           },
+           "m_mul_324c": 0
+          },
+          "circle_rot": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "circle_rot_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "circle_rot_add_coef": [1.0, 1.0, 1.0, 0.0],
+          "circle_radius": {
+           "s": 60.0,
+           "r": 0.0
+          },
+          "circle_radius_add": {
+           "s": 4.0,
+           "r": 0.0
+          },
+          "circle_radius_add_coef": 1.0,
+          "word_a4": {
+           "circle_rot_add_random_reverse": 0,
+           "circle_radius_add_random_reverse": 0,
+           "circle_angle_add_random_reverse": 0,
+           "apply_generator_rotation": 1,
+           "m_spin_04a_4": 0,
+           "m_spin_08a_5": 0,
+           "m_spin_08a_6": 0,
+           "m_spin_08a_7": 0
+          },
+          "circle_angle": {
+           "s": -3.1415927,
+           "r": 6.2831855
+          },
+          "circle_angle_add": {
+           "s": 0.0,
+           "r": 0.0
+          },
+          "circle_angle_add_coef": 1.0,
+          "m_spin_32bc": 0
+         }
+        }
+       },
+       {
+        "offset": 10800,
+        "record": {
+         "MoveSpin": {
+          "base": {
+           "base": {
+            "base": {
+             "move_option_flag": 16777216,
+             "word_04": {
+              "force_type": 1,
+              "rot_axis_type": 2,
+              "rot_order": 4,
+              "coll_param_offset": 0
+             },
+             "force_rate": {
+              "s": 5.0,
+              "r": 1.0
+             }
+            },
+            "rot": [
+             {
+              "s": -0.13962634,
+              "r": 0.27925268
+             },
+             {
+              "s": -0.13962634,
+              "r": 0.27925268
+             },
+             {
+              "s": -0.13962634,
+              "r": 0.27925268
+             }
+            ],
+            "speed": {
+             "s": 1.0,
+             "r": 4.0
+            },
+            "gravity": {
+             "s": -0.01,
+             "r": 0.02
+            },
+            "word_38": {
+             "keyframe_rot_param_offset": 0,
+             "keyframe_speed_param_offset": 0
+            },
+            "word_3c": {
+             "keyframe_fall_speed_param_offset": 0,
+             "m_base_163e": 0
+            }
+           },
+           "speed_coef": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "always_correct_release_frame": {
+            "s": 0,
+            "r": 0
+           },
+           "m_mul_324c": 0
+          },
+          "circle_rot": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "circle_rot_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "circle_rot_add_coef": [1.0, 1.0, 1.0, 0.0],
+          "circle_radius": {
+           "s": 80.0,
+           "r": 240.0
+          },
+          "circle_radius_add": {
+           "s": 30.0,
+           "r": 20.0
+          },
+          "circle_radius_add_coef": 1.0,
+          "word_a4": {
+           "circle_rot_add_random_reverse": 0,
+           "circle_radius_add_random_reverse": 0,
+           "circle_angle_add_random_reverse": 0,
+           "apply_generator_rotation": 1,
+           "m_spin_04a_4": 0,
+           "m_spin_08a_5": 0,
+           "m_spin_08a_6": 0,
+           "m_spin_08a_7": 0
+          },
+          "circle_angle": {
+           "s": 0.0,
+           "r": 3.1415927
+          },
+          "circle_angle_add": {
+           "s": -0.019198623,
+           "r": 0.017453292
+          },
+          "circle_angle_add_coef": 1.0,
+          "m_spin_32bc": 0
+         }
+        }
+       },
+       {
+        "offset": 10992,
+        "record": {
+         "MoveSpin": {
+          "base": {
+           "base": {
+            "base": {
+             "move_option_flag": 16777216,
+             "word_04": {
+              "force_type": 1,
+              "rot_axis_type": 2,
+              "rot_order": 4,
+              "coll_param_offset": 0
+             },
+             "force_rate": {
+              "s": 5.0,
+              "r": 1.0
+             }
+            },
+            "rot": [
+             {
+              "s": -0.13962634,
+              "r": 0.27925268
+             },
+             {
+              "s": -0.13962634,
+              "r": 0.27925268
+             },
+             {
+              "s": -0.13962634,
+              "r": 0.27925268
+             }
+            ],
+            "speed": {
+             "s": 2.0,
+             "r": 6.0
+            },
+            "gravity": {
+             "s": -0.01,
+             "r": 0.02
+            },
+            "word_38": {
+             "keyframe_rot_param_offset": 0,
+             "keyframe_speed_param_offset": 0
+            },
+            "word_3c": {
+             "keyframe_fall_speed_param_offset": 0,
+             "m_base_163e": 0
+            }
+           },
+           "speed_coef": {
+            "s": 1.0,
+            "r": 0.0
+           },
+           "always_correct_release_frame": {
+            "s": 0,
+            "r": 0
+           },
+           "m_mul_324c": 0
+          },
+          "circle_rot": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "circle_rot_add": [
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           },
+           {
+            "s": 0.0,
+            "r": 0.0
+           }
+          ],
+          "circle_rot_add_coef": [1.0, 1.0, 1.0, 0.0],
+          "circle_radius": {
+           "s": 80.0,
+           "r": 240.0
+          },
+          "circle_radius_add": {
+           "s": 30.0,
+           "r": 20.0
+          },
+          "circle_radius_add_coef": 1.0,
+          "word_a4": {
+           "circle_rot_add_random_reverse": 0,
+           "circle_radius_add_random_reverse": 0,
+           "circle_angle_add_random_reverse": 0,
+           "apply_generator_rotation": 1,
+           "m_spin_04a_4": 0,
+           "m_spin_08a_5": 0,
+           "m_spin_08a_6": 0,
+           "m_spin_08a_7": 0
+          },
+          "circle_angle": {
+           "s": 0.4537856,
+           "r": 2.094395
+          },
+          "circle_angle_add": {
+           "s": -0.034906585,
+           "r": 0.034906585
+          },
+          "circle_angle_add_coef": 1.0,
+          "m_spin_32bc": 0
+         }
+        }
+       },
+       {
+        "offset": 11184,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 0,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 2,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 0.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 0,
+          "wait_frame": {
+           "s": 2,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 11296,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 1,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 2,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, -120.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 4,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 11408,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 2,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 2,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 0,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 0.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 3,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 11520,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 3,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 2,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 0,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 0.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 2,
+          "wait_frame": {
+           "s": 6,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 11632,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 4,
+           "order": 4,
+           "relation_type": 0,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 0.0, 0.0],
+          "parent_no": 4,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 0,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 11744,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 5,
+           "order": 4,
+           "relation_type": 0,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 0.0, 0.0],
+          "parent_no": 2,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 11856,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 6,
+           "order": 4,
+           "relation_type": 0,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 0.0, 0.0],
+          "parent_no": 1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 8,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 11968,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 7,
+           "order": 4,
+           "relation_type": 0,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, -40.0, 0.0],
+          "parent_no": 1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12080,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 8,
+           "order": 4,
+           "relation_type": 0,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, -10.0, 0.0],
+          "parent_no": 2,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12192,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 9,
+           "order": 4,
+           "relation_type": 0,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 0.0, 0.0],
+          "parent_no": 3,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12304,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 10,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 0,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, -50.0, 0.0],
+          "parent_no": 0,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 32,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12416,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 11,
+           "order": 4,
+           "relation_type": 0,
+           "relation_scale_type": 0,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 0,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           },
+           {
+            "s": 0.9,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 0.0, 0.0],
+          "parent_no": 2,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 20,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12528,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 12,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 2,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, -80.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 2,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12640,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 13,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 2,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 1,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 10.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 4,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12752,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 14,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 2,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 0,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, 10.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 1,
+          "wait_frame": {
+           "s": 10,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12864,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 15,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 1,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 0,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, -440.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 8,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 12976,
+        "record": {
+         "Joint": {
+          "word_00": {
+           "joint_index": 16,
+           "order": 4,
+           "relation_type": 2,
+           "relation_scale_type": 1,
+           "sub_order": 4,
+           "sub_relation_type": 0,
+           "sub_relation_scale_type": 2
+          },
+          "word_04": {
+           "parent_symmetry": 0,
+           "parent_symmetry_scale": 0,
+           "const_update_flag": 0,
+           "move_const_update_flag": 0,
+           "sub_wmat_flag": 0,
+           "ofs_scale_flag": 1,
+           "joint_0204": 0,
+           "joint_0805": 0,
+           "joint_option_flag": 0
+          },
+          "scale": [
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           },
+           {
+            "s": 1.0,
+            "r": 0.0
+           }
+          ],
+          "ofs": [0.0, -234.0, 0.0],
+          "parent_no": -1,
+          "quat": [0.0, 0.0, 0.0, 1.0],
+          "sub_ofs": [0.0, 0.0, 0.0],
+          "sub_parent_no": -1,
+          "sub_quat": [0.0, 0.0, 0.0, 1.0],
+          "random_no": 9,
+          "wait_frame": {
+           "s": 0,
+           "r": 0
+          },
+          "word_68": {
+           "keyframe_scale_param_offset": 0,
+           "keyframe_ofs_param_offset": 0
+          },
+          "word_6c": {
+           "keyframe_angle_param_offset": 0,
+           "angle_range_param_offset": 0
+          }
+         }
+        }
+       },
+       {
+        "offset": 13088,
+        "record": {
+         "Unit": {
+          "unit_option_flag": 8,
+          "word_04": {
+           "draw_view": 1,
+           "boundary_type": 0,
+           "boundary_flag": 0,
+           "unit_0807": 0
+          },
+          "word_08": {
+           "boundary_param_offset": 0,
+           "serial_effect_param_offset": 0
+          },
+          "word_0c": {
+           "color_blend_rate": 0,
+           "color_id": 0,
+           "unit_080f": 0
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

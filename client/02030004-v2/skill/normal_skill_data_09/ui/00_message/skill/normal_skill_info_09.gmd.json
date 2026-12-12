@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "80bd66a5a232189ce6277b496ecb7d28a159ea36c6f22d6cbf4d2b25a11d7660"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3818778185,
+       "hash_b": 1076805941,
+       "name": "NORMAL_SKILL_INFO_09_136",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 823217873,
+       "hash_b": 502943422,
+       "name": "NORMAL_SKILL_INFO_09_137",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1514352082,
+       "hash_b": 204397159,
+       "name": "NORMAL_SKILL_INFO_09_143",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 175588569,
+       "hash_b": 1181774487,
+       "name": "NORMAL_SKILL_INFO_09_144",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1140145247,
+       "hash_b": 3566440661,
+       "name": "NORMAL_SKILL_INFO_09_138",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2440666311,
+       "hash_b": 2303139678,
+       "name": "NORMAL_SKILL_INFO_09_139",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2295303498,
+       "hash_b": 1375360492,
+       "name": "NORMAL_SKILL_INFO_09_142",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 606825123,
+       "hash_b": 3079128433,
+       "name": "NORMAL_SKILL_INFO_09_141",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4138191419,
+       "hash_b": 3931327226,
+       "name": "NORMAL_SKILL_INFO_09_140",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3640386625,
+       "hash_b": 463797532,
+       "name": "NORMAL_SKILL_INFO_09_145",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2794693424,
+       "hash_b": 2685264394,
+       "name": "NORMAL_SKILL_INFO_09_147",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3564622270,
+       "hash_b": 1768176737,
+       "name": "NORMAL_SKILL_INFO_09_148",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 755723572,
+       "hash_b": 2988404441,
+       "name": "NORMAL_SKILL_INFO_09_164",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Create an alchemical substance\r\nand fire it forward.",
+      "Create alchemical substances\r\nand release them over a wide area.",
+      "Create an alchemical substance while in the air,\r\nand fire it downward.",
+      "Create an alchemical substance while in the air,\r\nand launch it spinning forward.",
+      "Create an alchemical substance that expands outward.\r\nPressing the set button with correct timing increases number of attacks.\r\nCan be activated even while in the air.\r\n<COL ffdc78>LV UP: Becomes Cluster Magis, increasing maximum number\r\nof attacks and expansion radius.</COL>",
+      "Concentrate an alchemical substance on one point\r\nand expand it outwards. Pressing the set button with correct timing\r\nincreases the number of attacks.\r\nCan be activated even while in the air.",
+      "Unleash the Elixir's hidden potential.\r\nCan be activated even while in the air.",
+      "Switch the currently equipped elixir.\r\nDepending on the Elixir's type, the status abnormality\r\ninflicted upon Elixir activation changes.\r\nCan be activated even while in the air.",
+      "Create a mass of alchemical substances that\r\nquickly propels you backward. When an enemy's attack comes into\r\ncontact with the mass, it will explode outward and damage them.",
+      "Generate a temporary foothold while in the air\r\nand propel yourself by kicking off of it.",
+      "While climbing an enemy,\r\nconcentrate an alchemical substance on one point and expand it \r\noutwards. Pressing the set button with correct timing increases\r\nthe number of attacks.\r\n<COL ffdc78>LV UP: Becomes Concluster Magis, increasing maximum number\r\nof attacks and expansion radius.</COL>",
+      "While climbing an enemy,\r\nconcentrate an alchemical substance on one point and expand it \r\noutwards. Pressing the set button with correct timing increases\r\nthe number of attacks.",
+      "敵の攻撃に対してタイミングよく自身のスキルを\r\n放つことで、敵の攻撃を防いで錬成物質を\r\n付着させる。また、自身に金を纏って一定時間\r\n敵の攻撃を遮断する\r\n一部の回避／防御スキルでは発動不可"
+     ]
+    }
+   }
+  }
+ }
+}

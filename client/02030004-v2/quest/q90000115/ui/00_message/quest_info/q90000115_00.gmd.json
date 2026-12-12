@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fad62fbabcfaaeced482c842b8f6ca46c7cd0806736b8d790c31186987db9ef6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4156909888,
+       "hash_b": 3992256203,
+       "name": "q90000115_00_40",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4156909888,
+       "hash_b": 3992256203,
+       "name": "q90000115_00_40",
+       "link": 13
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3008816582,
+       "hash_b": 3353233483,
+       "name": "q90000115_00_1322",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 721642417,
+       "hash_b": 2417351156,
+       "name": "q90000115_00_1323",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1414134902,
+       "hash_b": 3960875912,
+       "name": "q90000115_00_1324",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3424418305,
+       "hash_b": 3151870519,
+       "name": "q90000115_00_1325",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3214145241,
+       "hash_b": 1132529910,
+       "name": "q90000115_00_1326",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 667316398,
+       "hash_b": 340433225,
+       "name": "q90000115_00_1327",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1090963799,
+       "hash_b": 3146181646,
+       "name": "q90000115_00_1328",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3646115616,
+       "hash_b": 3964501425,
+       "name": "q90000115_00_1329",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2524274288,
+       "hash_b": 868224697,
+       "name": "q90000115_00_1330",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3235473694,
+       "hash_b": 1065548426,
+       "name": "q90000115_00_1321",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4286195328,
+       "hash_b": 1454196481,
+       "name": "q90000115_00_1470",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 4156909888,
+       "hash_b": 3992256203,
+       "name": "q90000115_00_40",
+       "link": 14
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4156909888,
+       "hash_b": 3992256203,
+       "name": "q90000115_00_40",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Battle for Gritten Fort: Fierce Battle",
+      "熟練者でないと攻略が難しい高難度大規模戦闘だ\r\n過去に何人もの覚者をほふった、いわくつきの\r\n戦士らが集結するとみられる\r\n戦闘経験の浅い者など数分と生き残れまい\r\nもはや誰しも無傷では済まされないと覚悟しろ",
+      "Escort Fabio and defeat the enemy at the target locations",
+      "Aim to aquire 9000pt or more",
+      "急襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "急襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "強襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した強襲部隊を撃破で戦功ボーナス",
+      "強襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した強襲部隊を撃破で戦功ボーナス",
+      "大隊長を撃破し、防衛を完遂せよ",
+      "Battle for Gritten Fort: Fierce Battle (Result Reward)",
+      "熟練者でも致命傷を負う可能性のある\r\n難度の高い大規模戦闘となる\r\n歴戦をくぐった強敵を前に無傷では済まされない"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1fae97d69bd285a3d7ea0b888a682b9a18ae71c105ba6da73afe1c172e02a117"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 850810840,
+       "hash_b": 2929298809,
+       "name": "TUTORIAL_STEP_161",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 703627153,
+       "hash_b": 1825299382,
+       "name": "TUTORIAL_STEP_309",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1725329089,
+       "hash_b": 3007752382,
+       "name": "TUTORIAL_STEP_310",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "この世界レスタニアの状況は\r\nパーティーリーダーのメインクエスト進行度や\r\nエリアランクに基づき、変化します\r\n\r\n登場する敵、遊べるクエスト、封鎖区域の\r\n解放状況などさまざまな要素が\r\n影響を受けます",
+      "あなたがパーティーリーダーでない場合は\r\n自身がリーダーの時と世界の状況が違うことを\r\n覚えておきましょう\r\n\r\nまた、この世界はパーティーで\r\n１回冒険に出るたびに、入手したアイテムや\r\n倒した敵が再び出現するようになります",
+      "アイテムの採取や敵の討伐を狙いたい場合は\r\n一度パーティー全員で神殿や各地の拠点\r\n（リムストーンのある組合宿など）に帰ることで\r\n世界状況をリセットすることができます\r\n\r\n<COL ffdc78>また、リセットされることで破棄したり\r\nクリアしたワールドクエスト、パーソナルクエスト\r\n（進行に関わるものを除く）も\r\n再受注可能になります</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

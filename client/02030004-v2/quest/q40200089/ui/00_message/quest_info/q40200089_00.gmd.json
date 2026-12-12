@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cdcd3c66c9ce86b5d87afa697ceb8306388de75cebf94e0b9fd5ec3ed176abcc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3436893921,
+       "hash_b": 3990382815,
+       "name": "q40200089_00_427",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3436893921,
+       "hash_b": 3990382815,
+       "name": "q40200089_00_427",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "みんなの無事を祈って",
+      "<LQEM>が辺りをうろついているらしいの\r\n森に行く人たちが心配だわ――\r\n何せ<LQVA>匹もいるらしいから、群れになったら大変よ"
+     ]
+    }
+   }
+  }
+ }
+}

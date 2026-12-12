@@ -1,0 +1,106 @@
+{
+ "class": "rSoundOptData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "sound_opt_data": {
+    "V1": {
+     "records": [
+      {
+       "category": 2,
+       "category_name": "SOUND_REQUEST_VOICE",
+       "item": 0,
+       "channel": [2, -1, -1, -1, -1, -1]
+      },
+      {
+       "category": 2,
+       "category_name": "SOUND_REQUEST_VOICE",
+       "item": 1,
+       "channel": [1, -1, -1, -1, -1, -1]
+      },
+      {
+       "category": 3,
+       "category_name": "SOUND_REQUEST_SYSTEM",
+       "item": 0,
+       "channel": [80, 81, -1, -1, -1, -1]
+      },
+      {
+       "category": 1,
+       "category_name": "SOUND_REQUEST_ENV",
+       "item": 4,
+       "channel": [20, 40, 78, -1, -1, -1]
+      },
+      {
+       "category": 3,
+       "category_name": "SOUND_REQUEST_SYSTEM",
+       "item": 1,
+       "channel": [10, 30, 31, 70, 75, 76]
+      },
+      {
+       "category": 1,
+       "category_name": "SOUND_REQUEST_ENV",
+       "item": 2,
+       "channel": [58, -1, -1, -1, -1, -1]
+      },
+      {
+       "category": 3,
+       "category_name": "SOUND_REQUEST_SYSTEM",
+       "item": 2,
+       "channel": [50, 55, 56, 59, 103, -1]
+      },
+      {
+       "category": 1,
+       "category_name": "SOUND_REQUEST_ENV",
+       "item": 3,
+       "channel": [68, -1, -1, -1, -1, -1]
+      },
+      {
+       "category": 3,
+       "category_name": "SOUND_REQUEST_SYSTEM",
+       "item": 3,
+       "channel": [60, 65, 66, -1, -1, -1]
+      },
+      {
+       "category": 3,
+       "category_name": "SOUND_REQUEST_SYSTEM",
+       "item": 4,
+       "channel": [90, 99, 0, -1, -1, -1]
+      },
+      {
+       "category": 1,
+       "category_name": "SOUND_REQUEST_ENV",
+       "item": 0,
+       "channel": [110, 120, -1, -1, -1, -1]
+      },
+      {
+       "category": 1,
+       "category_name": "SOUND_REQUEST_ENV",
+       "item": 1,
+       "channel": [130, -1, -1, -1, -1, -1]
+      },
+      {
+       "category": 1,
+       "category_name": "SOUND_REQUEST_ENV",
+       "item": 5,
+       "channel": [140, -1, -1, -1, -1, -1]
+      },
+      {
+       "category": 0,
+       "category_name": "SOUND_REQUEST_SE",
+       "item": 0,
+       "channel": [102, -1, -1, -1, -1, -1]
+      },
+      {
+       "category": 0,
+       "category_name": "SOUND_REQUEST_SE",
+       "item": 2,
+       "channel": [101, 102, 104, 105, 106, -1]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

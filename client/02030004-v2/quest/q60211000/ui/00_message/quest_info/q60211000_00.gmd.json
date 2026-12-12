@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9a54accec8a47250884b3aee527148a04ff515a5042f504f00d72e060e03c3c5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1424850983,
+       "hash_b": 1963917096,
+       "name": "q60211000_00_115",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1424850983,
+       "hash_b": 1963917096,
+       "name": "q60211000_00_115",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3620918974,
+       "hash_b": 314538724,
+       "name": "q60211000_00_1925",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2757581414,
+       "hash_b": 3940796453,
+       "name": "q60211000_00_1926",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1334268105,
+       "hash_b": 1165290331,
+       "name": "q60211000_00_1924",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Eastern Zandora Trial: The Hollow Visitors",
+      "ザンドラ東部の問題解決のため\r\n屍のすすり泣く地を調査し\r\n遭遇した魔物を討伐する",
+      "屍のすすり泣く地へ向かい魔物を発見する",
+      "Defeat the enemy encountered",
+      "Report to Nadia in Zoma village"
+     ]
+    }
+   }
+  }
+ }
+}

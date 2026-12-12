@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "“破れかけたメモ”",
+      "この青い光はなんだ？\r\n円状の台座に乗ると1つ消えたが、降りると再び光る\r\nどうやら前の扉と関係しているようだが――",
+      "ついに森民の遺跡を発見したと思ったのに\r\nこんなところで足止めを食うとは！\r\nだがせっかくだ。詳細に記録し、これがどんな仕掛け\r\nなのか解き明かそうと思う",
+      "――ん？　なにかの唸り声が聞こえた\r\n早く扉を開けなければ、こんな小部屋で魔物に\r\n襲われたらどうしようもないな"
+     ]
+    }
+   }
+  }
+ }
+}

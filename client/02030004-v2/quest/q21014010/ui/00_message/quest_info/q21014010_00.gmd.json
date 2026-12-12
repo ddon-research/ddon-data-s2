@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1b05ecad796edf118ceeece5651190727077c67a2a57619f433e732c15174627"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 725201993,
+       "hash_b": 139088491,
+       "name": "q21014010_00_550",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 725201993,
+       "hash_b": 139088491,
+       "name": "q21014010_00_550",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 725201993,
+       "hash_b": 139088491,
+       "name": "q21014010_00_550",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 725201993,
+       "hash_b": 139088491,
+       "name": "q21014010_00_550",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4212092,
+       "hash_b": 3094955731,
+       "name": "q21014010_00_1222",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2131417787,
+       "hash_b": 3296375983,
+       "name": "q21014010_00_1225",
+       "link": 7
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2551563019,
+       "hash_b": 4021475180,
+       "name": "q21014010_00_1223",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2131417787,
+       "hash_b": 3296375983,
+       "name": "q21014010_00_1225",
+       "link": 9
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3881786572,
+       "hash_b": 2477860112,
+       "name": "q21014010_00_1224",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2131417787,
+       "hash_b": 3296375983,
+       "name": "q21014010_00_1225",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1252971759,
+       "hash_b": 3509596075,
+       "name": "q21014010_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "振り向いてはいけない",
+      "【敵群討伐クエスト】\r\n依頼者から話を聞き\r\n敵の群れを討伐する",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "最近、あの辺りで襲われる旅人が増えたって話だけど\r\nワシもそこを頻繁に通るからもう怖くて怖くて\r\nだが原因となる魔物の正体も、数も、強さも不明だ\r\n誰かが解決してくれないか、なんて都合良すぎかね",
+      "指定された場所で魔物の群れを探す(残り３)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り２)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り１)",
+      "遭遇した魔物群を討伐する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

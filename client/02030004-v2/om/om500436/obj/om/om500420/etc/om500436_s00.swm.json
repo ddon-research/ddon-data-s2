@@ -1,0 +1,1055 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [246.69669, 111.43631, 222.27771, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-170.12914, -17.22623, -118.336266, 0.0],
+       "low": 84,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [229.96373, 61.42285, 218.34863, 0.0],
+       "vertex_base": 336,
+       "quant_offset": [-157.12088, 12.046921, -110.259605, 0.0],
+       "low": 44,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [246.69669, 111.43631, 222.27771, 0.0],
+       "vertex_base": 512,
+       "quant_offset": [-170.12914, -17.22623, -118.336266, 0.0],
+       "low": 84,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [258.7474, 111.43631, 140.85345, 0.0],
+       "vertex_base": 848,
+       "quant_offset": [-170.12914, -17.22623, -70.77345, 0.0],
+       "low": 33,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": true,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": [
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 2
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 6
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 4
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 1
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 3
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 4
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 2
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 6
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 3
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 1
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 4
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 2
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 6
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 7
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 7
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 1
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 3
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 4
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 2
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 6
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 7
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 7
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 4
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 3
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 4
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 1
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 2
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 6
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 7
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 4
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 7
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 1
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 3
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 2
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 4
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 7
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 7
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 3
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 6
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 1
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 4
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 2
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 6
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 4
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 7
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 3
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 4
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 7
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 1
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 7
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 7
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 6
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 1
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 3
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 2
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 4
+       },
+       {
+        "origin": [138, 50, 152],
+        "weight": 5
+       },
+       {
+        "origin": [138, 50, 152],
+        "weight": 7
+       },
+       {
+        "origin": [138, 50, 152],
+        "weight": 0
+       },
+       {
+        "origin": [138, 50, 152],
+        "weight": 2
+       },
+       {
+        "origin": [201, 50, 141],
+        "weight": 5
+       },
+       {
+        "origin": [201, 50, 141],
+        "weight": 7
+       },
+       {
+        "origin": [201, 50, 141],
+        "weight": 0
+       },
+       {
+        "origin": [201, 50, 141],
+        "weight": 2
+       },
+       {
+        "origin": [149, 83, 89],
+        "weight": 7
+       },
+       {
+        "origin": [149, 83, 89],
+        "weight": 5
+       },
+       {
+        "origin": [149, 83, 89],
+        "weight": 2
+       },
+       {
+        "origin": [149, 83, 89],
+        "weight": 0
+       },
+       {
+        "origin": [175, 121, 164],
+        "weight": 2
+       },
+       {
+        "origin": [175, 121, 164],
+        "weight": 7
+       },
+       {
+        "origin": [175, 121, 164],
+        "weight": 0
+       },
+       {
+        "origin": [175, 121, 164],
+        "weight": 5
+       },
+       {
+        "origin": [206, 121, 105],
+        "weight": 7
+       },
+       {
+        "origin": [206, 121, 105],
+        "weight": 0
+       },
+       {
+        "origin": [206, 121, 105],
+        "weight": 5
+       },
+       {
+        "origin": [206, 121, 105],
+        "weight": 2
+       },
+       {
+        "origin": [136, 154, 115],
+        "weight": 7
+       },
+       {
+        "origin": [136, 154, 115],
+        "weight": 5
+       },
+       {
+        "origin": [136, 154, 115],
+        "weight": 2
+       },
+       {
+        "origin": [136, 154, 115],
+        "weight": 0
+       },
+       {
+        "origin": [173, 207, 124],
+        "weight": 7
+       },
+       {
+        "origin": [173, 207, 124],
+        "weight": 0
+       },
+       {
+        "origin": [173, 207, 124],
+        "weight": 1
+       },
+       {
+        "origin": [173, 207, 124],
+        "weight": 5
+       },
+       {
+        "origin": [47, 0, 31],
+        "weight": 1
+       },
+       {
+        "origin": [47, 0, 31],
+        "weight": 5
+       },
+       {
+        "origin": [47, 0, 31],
+        "weight": 0
+       },
+       {
+        "origin": [47, 0, 31],
+        "weight": 7
+       },
+       {
+        "origin": [26, 42, 61],
+        "weight": 0
+       },
+       {
+        "origin": [26, 42, 61],
+        "weight": 1
+       },
+       {
+        "origin": [26, 42, 61],
+        "weight": 5
+       },
+       {
+        "origin": [26, 42, 61],
+        "weight": 7
+       },
+       {
+        "origin": [232, 24, 192],
+        "weight": 7
+       },
+       {
+        "origin": [232, 24, 192],
+        "weight": 0
+       },
+       {
+        "origin": [232, 24, 192],
+        "weight": 1
+       },
+       {
+        "origin": [232, 24, 192],
+        "weight": 5
+       },
+       {
+        "origin": [210, 66, 223],
+        "weight": 0
+       },
+       {
+        "origin": [210, 66, 223],
+        "weight": 1
+       },
+       {
+        "origin": [210, 66, 223],
+        "weight": 5
+       },
+       {
+        "origin": [210, 66, 223],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 6
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 3
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 1
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 2
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 4
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 6
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 4
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 4
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 7
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 3
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 1
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 0
+       },
+       {
+        "origin": [173, 0, 134],
+        "weight": 2
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 7
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 6
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 4
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 7
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 3
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 1
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 2
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 7
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 6
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 3
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 4
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 7
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 1
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 0
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 4
+       },
+       {
+        "origin": [173, 5, 136],
+        "weight": 2
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 2
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 6
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 7
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 7
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 3
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 1
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 4
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 4
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 7
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 7
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 6
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 3
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 4
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 1
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 0
+       },
+       {
+        "origin": [47, 9, 53],
+        "weight": 2
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 4
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 7
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 6
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 3
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 4
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 7
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 1
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 2
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 2
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 7
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 6
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 3
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 7
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 1
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 0
+       },
+       {
+        "origin": [219, 4, 215],
+        "weight": 4
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 0
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 4
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 0
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 2
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 7
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 8
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 7
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 3
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 2
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 0
+       },
+       {
+        "origin": [165, 0, 130],
+        "weight": 4
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 0
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 0
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 8
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 7
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 7
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 4
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 3
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 2
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 0
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 2
+       },
+       {
+        "origin": [45, 9, 0],
+        "weight": 4
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 0
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 0
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 4
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 2
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 8
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 3
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 7
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 4
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 7
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 2
+       },
+       {
+        "origin": [209, 4, 251],
+        "weight": 0
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

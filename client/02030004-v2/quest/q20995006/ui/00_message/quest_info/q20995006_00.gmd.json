@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "43e4216c0dd43d1e11f0a7c915a53272ab32aad89a6806ff122b66a556adc08a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1719556211,
+       "hash_b": 1063887676,
+       "name": "q20995006_00_277",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1719556211,
+       "hash_b": 1063887676,
+       "name": "q20995006_00_277",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1719556211,
+       "hash_b": 1063887676,
+       "name": "q20995006_00_277",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1719556211,
+       "hash_b": 1063887676,
+       "name": "q20995006_00_277",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2185407591,
+       "hash_b": 3372780981,
+       "name": "q20995006_00_1124",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Training Requirement",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "“あれ”の錬成に必要なあるものが\r\nどうしても手に入らないのです\r\nもちろん相応の対価はお支払いいたします\r\nどなたかお譲りいただけないでしょうか――",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

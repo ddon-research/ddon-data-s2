@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "396171e91ca5200919a25f8ddeeeafa53b326a86af16b317efa4c752b4f0f65a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2275591003,
+       "hash_b": 984633234,
+       "name": "TUTORIAL_STEP_460",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 608447904,
+       "hash_b": 1492914728,
+       "name": "TUTORIAL_STEP_504",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3155274711,
+       "hash_b": 255296407,
+       "name": "TUTORIAL_STEP_505",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《ポーン遠征隊》が解放されました！</COL>\r\n\r\n<COL ffdc78>《ポーン遠征隊》</COL>は、\r\nクラン拠点から１日１回パートナーポーンを\r\n指定したスポットに派遣できるコンテンツです\r\n\r\n派遣したポーンは翌日まで戻ってこないため\r\n冒険の終わりに派遣させるとよいでしょう\r\n\r\n※スポットに採取物が無い場合、\r\n　ゴールドを持ち帰ります",
+      "ポーン遠征隊に派遣したポーンは、\r\n≪ホットスポット≫と呼ばれる\r\n特殊な状態のスポットを発見することがあります\r\n\r\nポーン隊帰還後の報告で知ることができ、\r\nスポットリストにホットスポットが登録されます\r\n\r\nホットスポットでは≪発掘武器≫と呼ばれる\r\n未知のお宝を入手する事ができるため\r\n積極的に参加しましょう",
+      "※≪発掘武器≫とは\r\nホットスポットで入手する事ができる\r\n特殊な鑑定素材です\r\n鑑定することで特殊な武器として生まれ変わります"
+     ]
+    }
+   }
+  }
+ }
+}

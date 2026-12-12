@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fcac4ae4ed23d9974bf98e1c8f3420efcc20e98b8a6b3d175b7441e6466fd43d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3099653410,
+       "hash_b": 1334813916,
+       "name": "q20100002_00_150",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3099653410,
+       "hash_b": 1334813916,
+       "name": "q20100002_00_150",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3099653410,
+       "hash_b": 1334813916,
+       "name": "q20100002_00_150",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3099653410,
+       "hash_b": 1334813916,
+       "name": "q20100002_00_150",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 336940637,
+       "hash_b": 4183777397,
+       "name": "q20100002_00_1056",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2353055786,
+       "hash_b": 2928996810,
+       "name": "q20100002_00_1057",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1086515723,
+       "hash_b": 193683751,
+       "name": "q20100002_00_1105",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 860710611,
+       "hash_b": 4091007974,
+       "name": "q20100002_00_1106",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2870534308,
+       "hash_b": 2753315417,
+       "name": "q20100002_00_1107",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2226791684,
+       "hash_b": 460297237,
+       "name": "q20100002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Remains of Splendor",
+      "クリストフの願いを聞き入れ\r\n望む物品を集める",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "ああ、魔術師仲間のクリストフのことなんだが\r\nかなりぶっ飛んでる奴だけど\r\n悪い奴じゃあないんだよ、研究熱心なだけなんだ\r\n今はこの辺りに出向いているんだが\r\n良ければ彼の仕事を手伝ってやってくれないか",
+      "Retrieve the relics within Erte Deenan (5 left)",
+      "Retrieve the relics within Erte Deenan (4 left)",
+      "Retrieve the elven relics within Erte Deenan (3 left)",
+      "Retrieve the elven relics within Erte Deenan (2 left)",
+      "Retrieve the elven relics within Erte Deenan (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

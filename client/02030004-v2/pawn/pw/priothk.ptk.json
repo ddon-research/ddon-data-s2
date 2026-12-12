@@ -1,0 +1,6943 @@
+{
+ "class": "rPriorityThink",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "priority_think": {
+    "V47": {
+     "head": {
+      "magic_act": 1946600510
+     },
+     "records": [
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 6
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4199182703,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 19100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 3
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1084318560,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 19000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 4
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1962564655,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [131072, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 745574508,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOtherFlag": {
+          "is": true,
+          "check_prio_thk_other_flag": [16]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3306160310,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsDamage": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3661817482,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [64, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdConFollowArea": {
+          "area_type": 3,
+          "area_pos_type": 0,
+          "area_pos_ofs_z": 0.0,
+          "area_enable_min_xz": 0.0,
+          "area_enable_max_xz": 2500.0,
+          "area_enable_min_y": -700.0,
+          "area_enable_max_y": 700.0,
+          "area_enable_radius": 0.0,
+          "no_continue": false
+         }
+        }
+       ],
+       "prio": 18500,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 5,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [64, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4154339023,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 5,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [32, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4154339023,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 1,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [64, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1685454989,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18200,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 2,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [64, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4252979511,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 3,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [64, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1789757631,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 18000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 12,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [64, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2472759520,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 17900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [65536, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [64, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 215067189,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 17800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [65536, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [32, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 215067189,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 17700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [64, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 996080123,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [1]
+         }
+        }
+       ],
+       "prio": 17600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [16, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdConFollowArea": {
+          "area_type": 4,
+          "area_pos_type": 0,
+          "area_pos_ofs_z": 0.0,
+          "area_enable_min_xz": 0.0,
+          "area_enable_max_xz": 700.0,
+          "area_enable_min_y": -600.0,
+          "area_enable_max_y": 300.0,
+          "area_enable_radius": 0.0,
+          "no_continue": false
+         }
+        }
+       ],
+       "prio": 17500,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [16, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdConFollowArea": {
+          "area_type": 3,
+          "area_pos_type": 0,
+          "area_pos_ofs_z": 0.0,
+          "area_enable_min_xz": 0.0,
+          "area_enable_max_xz": 300.0,
+          "area_enable_min_y": -600.0,
+          "area_enable_max_y": 300.0,
+          "area_enable_radius": 0.0,
+          "no_continue": false
+         }
+        }
+       ],
+       "prio": 17400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [1, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 501149296,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 17300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdRetRouteInfo": {}
+        }
+       ],
+       "prio": 17200,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdRetNoMoveJump": {}
+        }
+       ],
+       "prio": 17100,
+       "id": 2584113781,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": false,
+          "order_flag": [258, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1522467238,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 17000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": false,
+          "order_flag": [258, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.4
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.15,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdFilTargetStatus": {
+          "prio_thk_status_flag": [2048, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1522467238,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": false,
+          "order_flag": [258, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.7
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdFilTargetStatus": {
+          "prio_thk_status_flag": [2048, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1522467238,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1522467238,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [258, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 497727529,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [258, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 497727529,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16500,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 5,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4154339023,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 5,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4154339023,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 1,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1685454989,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16200,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 1,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1685454989,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 2,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4252979511,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 16000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 2,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4252979511,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 3,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1789757631,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 3,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1789757631,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 12,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2472759520,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 12,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2472759520,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15500,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [65536, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 215067189,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [16, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [16, 0],
+          "check_target_master": true
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetGoto": {
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_range": 100.0,
+          "req_move_type": 3
+         }
+        }
+       ],
+       "prio": 15300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [128, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2340611577,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15200,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsGuardBit": {
+          "is": true,
+          "check_guard_bit_num": 1
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2367006136,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [524288, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 218613059,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 15000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsShl": {
+          "is": true,
+          "shl_id": 64,
+          "length": 2500.0,
+          "chk_type": 3
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1595946724,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsAction": {
+          "is": true,
+          "act_no": 391
+         }
+        },
+        {
+         "CPrioThkCmdIsNotice": {
+          "is": true,
+          "notice_flag": 2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1859720285,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsNotice": {
+          "is": true,
+          "notice_flag": 2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4208401063,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14700,
+       "id": 1822537153,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsAction": {
+          "is": true,
+          "act_no": 391
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 745574508,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [268435456, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsEnableArea": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1758238187,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14500,
+       "id": 763396170,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [8, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsReleaseAlchemy": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 15,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddEnemyClimb": {
+          "filter": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActGoldBurst": {
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [8, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddEnemyClimb": {
+          "filter": false
+         }
+        },
+        {
+         "CPrioThkCmdRetEnemyTable": {
+          "pawn_action_group": 34
+         }
+        }
+       ],
+       "prio": 14300,
+       "id": 4294967295,
+       "disable_order": [134244, 3846, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [65536, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsHp": {
+          "is": true,
+          "hp_min": 0.0,
+          "hp_max": 0.3
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 215067189,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14200,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [16, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyAction": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "do_act_no": 195,
+          "do_act_no_job": 255
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1784404830,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [0, 4, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 1
+         }
+        },
+        {
+         "CPrioThkCmdRetActGroup": {
+          "action_interface_group": 55,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "req_use_em_checker": true,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 14000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHpForShift": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 500.0,
+          "target_distance_y": 400.0,
+          "stamina_rate_min": 0.0,
+          "stamina_rate_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1868686719,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        },
+        {
+         "CPrioThkCmdRetFreeParam": {
+          "free_param_f32": [0.3, 0.1, 350.0, 400.0]
+         }
+        }
+       ],
+       "prio": 13900,
+       "id": 4294967295,
+       "disable_order": [244812, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHpForShift": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 1000.0,
+          "target_distance_y": 400.0,
+          "stamina_rate_min": 0.0,
+          "stamina_rate_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1868686719,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        },
+        {
+         "CPrioThkCmdRetFreeParam": {
+          "free_param_f32": [0.3, 0.1, 500.0, 400.0]
+         }
+        }
+       ],
+       "prio": 13900,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 200.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 821632837,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 13800,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 200.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 821632837,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 13800,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [530, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "enable_ocd": [4099, 4108, 4100, 4109, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyStatus": {
+          "filter": false,
+          "target_party_flag": 0,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "prio_thk_status_flag": [32, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 892530856,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 13700,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [530, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "enable_ocd": [4123, 4124, 4125, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsCanErosionRescue": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 892530856,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 13600,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.3,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [3]
+         }
+        }
+       ],
+       "prio": 13500,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.3,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [134217728, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "enable_ocd": [4097, 4098, 4099, 4100, 4101, 4102, 4103, 4104, 4105, 4108, 4109, 4110, 4111, 4112, 4127, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetCureAct": {}
+        }
+       ],
+       "prio": 13500,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 80,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 13400,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [134217728, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [134217728, 0],
+          "check_target_master": true
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetGoto": {
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_range": 100.0,
+          "req_move_type": 2
+         }
+        }
+       ],
+       "prio": 13300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [67108864, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 81,
+          "length": 2000.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 13300,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConHealFountain": {}
+        }
+       ],
+       "prio": 13300,
+       "id": 4294967295,
+       "disable_order": [244812, 4102, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 1,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 13300,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 79,
+          "length": 1500.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 13300,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [100663296, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 63,
+          "length": 2000.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 13300,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 77,
+          "length": 600.0,
+          "through_length": 320.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 13200,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.3,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 76,
+          "length": 400.0,
+          "through_length": 320.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 13100,
+       "id": 4294967295,
+       "disable_order": [244812, 7942, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [4],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [268435456, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsEnableArea": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1758238187,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 13000,
+       "id": 763396170,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [16, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyAction": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "do_act_no": 195,
+          "do_act_no_job": 255
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1784404830,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 12900,
+       "id": 4294967295,
+       "disable_order": [244846, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [16, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdConEventOmElf": {}
+        }
+       ],
+       "prio": 12800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [67108864, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActGroup": {
+          "action_interface_group": 50,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "req_use_em_checker": false,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 12700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [268435456, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetOrder": {
+          "order_group": 1
+         }
+        }
+       ],
+       "prio": 12700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [2147483648, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetOrder": {
+          "order_group": 1
+         }
+        }
+       ],
+       "prio": 12700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [1073741824, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetOrder": {
+          "order_group": 1
+         }
+        }
+       ],
+       "prio": 12700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [536870912, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetOrder": {
+          "order_group": 1
+         }
+        }
+       ],
+       "prio": 12700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [0, 128, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActGroup": {
+          "action_interface_group": 54,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "req_use_em_checker": false,
+          "ret_act_flag": [2]
+         }
+        }
+       ],
+       "prio": 12600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [4096, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdIsDanger": {
+          "is": true,
+          "range": 0.0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2712841747,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 12500,
+       "id": 4294967295,
+       "disable_order": [3028266838, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsNotice": {
+          "is": true,
+          "notice_flag": 1
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 4208401063,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 12400,
+       "id": 1808560600,
+       "disable_order": [132100, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsLanternOn": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [1024, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1568605234,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 12300,
+       "id": 4294967295,
+       "disable_order": [2, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsLanternOff": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2683060265,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 12200,
+       "id": 4294967295,
+       "disable_order": [2, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusEx": {
+          "is": true,
+          "check_id": 5
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1240064534,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 12100,
+       "id": 4294967295,
+       "disable_order": [244846, 8064, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusEx": {
+          "is": true,
+          "check_id": 4
+         }
+        },
+        {
+         "CPrioThkCmdAddErosionRequest": {
+          "filter": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3866578312,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 12000,
+       "id": 4294967295,
+       "disable_order": [114286, 8064, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusEx": {
+          "is": true,
+          "check_id": 3
+         }
+        },
+        {
+         "CPrioThkCmdAddErosionRequest": {
+          "filter": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2440068382,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 11900,
+       "id": 4294967295,
+       "disable_order": [310894, 8064, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.3
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 8,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 11800,
+       "id": 4294967295,
+       "disable_order": [244748, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.3,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 8,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "enable_ocd": [4097, 4098, 4099, 4100, 4101, 4102, 4103, 4104, 4105, 4108, 4109, 4110, 4111, 4112, 0, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetCureAct": {}
+        }
+       ],
+       "prio": 11800,
+       "id": 4294967295,
+       "disable_order": [244748, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyAction": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "do_act_no": 195,
+          "do_act_no_job": 255
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1784404830,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 11700,
+       "id": 4294967295,
+       "disable_order": [244846, 3968, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHpForShift": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.15,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 500.0,
+          "target_distance_y": 400.0,
+          "stamina_rate_min": 0.0,
+          "stamina_rate_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1868686719,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        },
+        {
+         "CPrioThkCmdRetFreeParam": {
+          "free_param_f32": [0.45, 0.15, 350.0, 400.0]
+         }
+        }
+       ],
+       "prio": 11600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHpForShift": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.15,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 1000.0,
+          "target_distance_y": 400.0,
+          "stamina_rate_min": 0.0,
+          "stamina_rate_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1868686719,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        },
+        {
+         "CPrioThkCmdRetFreeParam": {
+          "free_param_f32": [0.45, 0.15, 500.0, 400.0]
+         }
+        }
+       ],
+       "prio": 11600,
+       "id": 4294967295,
+       "disable_order": [244748, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.15,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 200.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 821632837,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 11500,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.15,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 200.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 821632837,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 11500,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyStatus": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "prio_thk_status_flag": [32, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 892530856,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 11400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.45,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.15,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [4]
+         }
+        }
+       ],
+       "prio": 11300,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyStamina": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 1500.0,
+          "add_sort_type": 0,
+          "stamina_rate_min": 0.0,
+          "stamina_rate_max": 0.2,
+          "ignore_tired": true
+         }
+        },
+        {
+         "CPrioThkCmdRetStaminaHealAct": {}
+        }
+       ],
+       "prio": 11300,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [],
+       "prio": 11300,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "enable_ocd": [4099, 4108, 4100, 4109, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 892530856,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 11200,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 6,
+          "enable_ocd": [4123, 4124, 4125, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsCanErosionRescue": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3379456045,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 11100,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "enable_ocd": [4097, 4098, 4099, 4100, 4101, 4102, 4103, 0, 4105, 4108, 4109, 4110, 4111, 4112, 4127, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 2,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 11000,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "enable_ocd": [4097, 4098, 4099, 4100, 4101, 4102, 4103, 0, 4105, 4108, 4109, 4110, 4111, 4112, 4127, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 80,
+          "length": 2000.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 10900,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "enable_ocd": [4097, 4098, 4099, 4100, 4101, 4102, 4103, 0, 4105, 4108, 4109, 4110, 4111, 4112, 4127, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 79,
+          "length": 2000.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 80,
+          "length": 1500.0,
+          "through_length": 600.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [67108864, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 81,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 77,
+          "length": 650.0,
+          "through_length": 200.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 1,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 79,
+          "length": 600.0,
+          "through_length": 320.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [100663296, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 63,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 76,
+          "length": 450.0,
+          "through_length": 200.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 77,
+          "length": 650.0,
+          "through_length": 150.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdIsShl": {
+          "is": true,
+          "shl_id": 35,
+          "length": 2000.0,
+          "chk_type": 1
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3587049169,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        },
+        {
+         "CPrioThkCmdRetFreeParam": {
+          "free_param_f32": [2000.0, 0.7, 0.0, 0.0]
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 76,
+          "length": 450.0,
+          "through_length": 150.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [244812, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.45,
+          "white_hp_rate_min": 0.1,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConHealFountain": {}
+        }
+       ],
+       "prio": 10800,
+       "id": 4294967295,
+       "disable_order": [64, 4, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [268435456, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsEnableArea": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1758238187,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10700,
+       "id": 763396170,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddBreakTarget": {
+          "filter": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActGroup": {
+          "action_interface_group": 45,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "req_use_em_checker": false,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10600,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdConEventOmElf": {}
+        }
+       ],
+       "prio": 10500,
+       "id": 4294967295,
+       "disable_order": [244750, 7938, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [268435456, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsEnableArea": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1758238187,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10400,
+       "id": 763396170,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [2048, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyAction": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "do_act_no": 8196,
+          "do_act_no_job": 5
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddEvaluation": {
+          "filter": false,
+          "target_type": 1,
+          "eve_value_min": 0.0,
+          "eve_value_max": 250.0
+         }
+        },
+        {
+         "CPrioThkCmdAddEvaluation": {
+          "filter": false,
+          "target_type": 0,
+          "eve_value_min": 0.0,
+          "eve_value_max": 200.0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInterTarget": {
+          "action_interface_id": 2254915544,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10300,
+       "id": 4294967295,
+       "disable_order": [67089518, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.2,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyAction": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "do_act_no": 8196,
+          "do_act_no_job": 5
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddEvaluation": {
+          "filter": false,
+          "target_type": 1,
+          "eve_value_min": 0.0,
+          "eve_value_max": 250.0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInterTarget": {
+          "action_interface_id": 2254915544,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10300,
+       "id": 4294967295,
+       "disable_order": [67089518, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.2,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyAction": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "do_act_no": 4294967295,
+          "do_act_no_job": 255
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddEvaluation": {
+          "filter": false,
+          "target_type": 0,
+          "eve_value_min": 0.0,
+          "eve_value_max": 200.0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInterTarget": {
+          "action_interface_id": 2254915544,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10300,
+       "id": 4294967295,
+       "disable_order": [67089518, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [4, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1081220144,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10200,
+       "id": 4294967295,
+       "disable_order": [67023974, 8070, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 20
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3854646252,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusEx": {
+          "is": true,
+          "check_id": 1
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 607059128,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 10000,
+       "id": 4294967295,
+       "disable_order": [16194, 8064, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 2
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1726239236,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9900,
+       "id": 4294967295,
+       "disable_order": [16194, 8068, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 2
+         }
+        },
+        {
+         "CPrioThkCmdRetActGroup": {
+          "action_interface_group": 52,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "req_use_em_checker": true,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9800,
+       "id": 4294967295,
+       "disable_order": [16194, 8068, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 1
+         }
+        },
+        {
+         "CPrioThkCmdRetActGroup": {
+          "action_interface_group": 48,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "req_use_em_checker": true,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9700,
+       "id": 184288121,
+       "disable_order": [64, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 1,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdIsDanger": {
+          "is": true,
+          "range": 0.0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2942903841,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9600,
+       "id": 4294967295,
+       "disable_order": [4102008662, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 2,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdIsDanger": {
+          "is": true,
+          "range": 0.0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 912291739,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9500,
+       "id": 4294967295,
+       "disable_order": [4102008662, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 12,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdIsDanger": {
+          "is": true,
+          "range": 0.0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1484551756,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9400,
+       "id": 4294967295,
+       "disable_order": [4102008662, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsImpactForce": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1595946724,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9300,
+       "id": 4294967295,
+       "disable_order": [98, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBakuensen": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 39607759,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9200,
+       "id": 4294967295,
+       "disable_order": [98, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 13,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.4,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [1048576, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInterTarget": {
+          "action_interface_id": 2393079795,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9100,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": true,
+          "state_id": 5,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusEx": {
+          "is": true,
+          "check_id": 1
+         }
+        },
+        {
+         "CPrioThkCmdIsDanger": {
+          "is": true,
+          "range": 0.0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3079036282,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 9000,
+       "id": 4294967295,
+       "disable_order": [4097818482, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 7,
+          "state_time": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdAddCoreNearTarget": {
+          "filter": true,
+          "target_type": 1
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInterTarget": {
+          "action_interface_id": 1694287962,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8900,
+       "id": 4294967295,
+       "disable_order": [4160724850, 2, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [4194304, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 710054721,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8800,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [67108864, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 81,
+          "length": 2000.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 8700,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [100663296, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 63,
+          "length": 2000.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 8700,
+       "id": 4294967295,
+       "disable_order": [64, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsEnableArea": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1508986443,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8600,
+       "id": 763396170,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsReleaseAlchemy": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 15,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActGoldBurst": {
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8500,
+       "id": 4294967295,
+       "disable_order": [2146, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsBattleAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsReleaseAlchemy": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2603697531,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8400,
+       "id": 4294967295,
+       "disable_order": [2146, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.25
+         }
+        },
+        {
+         "CPrioThkCmdIsGuardBit": {
+          "is": true,
+          "check_guard_bit_num": 1
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2367006136,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsPartyJob": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [16777216, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1878433822,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8200,
+       "id": 4294967295,
+       "disable_order": [4362, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [16777216, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [1028, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1878433822,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [16777216, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3563627854,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 8000,
+       "id": 4294967295,
+       "disable_order": [1028, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [16777216, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [778, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3563627854,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.25
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [524288, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 218613059,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [262144, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [2097152, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInterTarget": {
+          "action_interface_id": 3548975479,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsOtherFlag": {
+          "is": false,
+          "check_prio_thk_other_flag": [32]
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetSupport": {}
+        }
+       ],
+       "prio": 7700,
+       "id": 1009652663,
+       "disable_order": [132966, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsOtherFlag": {
+          "is": false,
+          "check_prio_thk_other_flag": [32]
+         }
+        },
+        {
+         "CPrioThkCmdIsStandOffTime": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetEnemyTable": {
+          "pawn_action_group": 33
+         }
+        }
+       ],
+       "prio": 7700,
+       "id": 623245810,
+       "disable_order": [866, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 3
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsReload": {
+          "is": true,
+          "under_num": 8,
+          "under_rate": 0.3
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 32994860,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7600,
+       "id": 4294967295,
+       "disable_order": [2, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddAnimalCoop": {
+          "filter": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActGroup": {
+          "action_interface_group": 45,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "req_use_em_checker": false,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7500,
+       "id": 4294967295,
+       "disable_order": [114, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddAnimalProtect": {
+          "filter": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActGroup": {
+          "action_interface_group": 45,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "req_use_em_checker": false,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7400,
+       "id": 4294967295,
+       "disable_order": [114, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.3
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 8,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.95,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [258, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.3
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 8,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [258, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.0,
+          "stamina_max": 0.3
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 8,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.3,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyOcd": {
+          "filter": false,
+          "target_party_flag": 8,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "enable_ocd": [4097, 4098, 4099, 4100, 4101, 4102, 4103, 4104, 4105, 4108, 4109, 4110, 4111, 4112, 0, 0],
+          "disable_ocd": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdRetCureAct": {}
+        }
+       ],
+       "prio": 7200,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [268435456, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3808767815,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7100,
+       "id": 4294967295,
+       "disable_order": [770, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsMasterDead": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddHiPrioEnemy": {
+          "filter": false,
+          "remove_flgs": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3808767815,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 7000,
+       "id": 4294967295,
+       "disable_order": [2, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsPhotoAct": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3070457033,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 6900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 6
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3905712416,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 6800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 3
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3397906513,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 6700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 4
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 2807698618,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 6600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 15
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3720681470,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 6500,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHpForShift": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.6,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": 1000.0,
+          "target_distance_y": 400.0,
+          "stamina_rate_min": 0.0,
+          "stamina_rate_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1868686719,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        },
+        {
+         "CPrioThkCmdRetFreeParam": {
+          "free_param_f32": [0.6, 0.0, 500.0, 400.0]
+         }
+        }
+       ],
+       "prio": 6400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHpForShift": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": 1000.0,
+          "target_distance_y": 400.0,
+          "stamina_rate_min": 0.0,
+          "stamina_rate_max": 0.2
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1868686719,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        },
+        {
+         "CPrioThkCmdRetFreeParam": {
+          "free_param_f32": [0.0, 0.04, 500.0, 400.0]
+         }
+        }
+       ],
+       "prio": 6400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [258, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdIsStatusCounter": {
+          "is": false,
+          "state_id": 6,
+          "state_time": 0.5
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1868686719,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        },
+        {
+         "CPrioThkCmdRetFreeParam": {
+          "free_param_f32": [0.0, 0.04, 200.0, 0.0]
+         }
+        }
+       ],
+       "prio": 6400,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.6,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": 200.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 821632837,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 6300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [2, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": 200.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 821632837,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 6200,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.5,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.6,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [8]
+         }
+        }
+       ],
+       "prio": 6100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStamina": {
+          "is": true,
+          "stamina_min": 0.8,
+          "stamina_max": 1.0
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.05,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": false,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [8]
+         }
+        }
+       ],
+       "prio": 6100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsOrder": {
+          "is": true,
+          "order_flag": [258, 0, 0, 0, 0, 0, 0, 0]
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 7,
+          "target_range": 3000.0,
+          "add_sort_type": 5,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdRetHealAct": {
+          "prio_thk_heal_act_flag": [8]
+         }
+        }
+       ],
+       "prio": 6100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 0.95,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConHealFountain": {}
+        }
+       ],
+       "prio": 6000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 1,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 6000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [67108864, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 81,
+          "length": 2000.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 6000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": false,
+          "prio_thk_status_flag": [100663296, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 63,
+          "length": 2000.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 6000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 80,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 6000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 79,
+          "length": 2000.0,
+          "follow_range": 200.0
+         }
+        }
+       ],
+       "prio": 6000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 400.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpotExt": {
+          "shl_id": 76,
+          "length": 1000.0,
+          "through_length": 150.0,
+          "follow_range": 100.0
+         }
+        }
+       ],
+       "prio": 6000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyHp": {
+          "filter": false,
+          "target_party_flag": 1,
+          "target_range": 600.0,
+          "add_sort_type": 0,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "white_hp_rate_min": 0.0,
+          "white_hp_rate_max": 1.0,
+          "white_no_zero": true,
+          "target_distance_min": -1.0,
+          "target_distance_y": -1.0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConSpot": {
+          "shl_id": 77,
+          "length": 1000.0,
+          "follow_range": 150.0
+         }
+        }
+       ],
+       "prio": 6000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyAction": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "do_act_no": 195,
+          "do_act_no_job": 255
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1784404830,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 5900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddEnemy": {
+          "filter": false,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "len_xz_min": 0.0,
+          "len_xz_max": 0.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdConFollowArea": {
+          "area_type": 3,
+          "area_pos_type": 2,
+          "area_pos_ofs_z": -200.0,
+          "area_enable_min_xz": 0.0,
+          "area_enable_max_xz": 200.0,
+          "area_enable_min_y": -600.0,
+          "area_enable_max_y": 300.0,
+          "area_enable_radius": 0.0,
+          "no_continue": false
+         }
+        }
+       ],
+       "prio": 5800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddEnemy": {
+          "filter": false,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "len_xz_min": 0.0,
+          "len_xz_max": 0.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 67982281,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 5700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [512, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyStatus": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "prio_thk_status_flag": [528, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetGoto": {
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_range": 100.0,
+          "req_move_type": 3
+         }
+        }
+       ],
+       "prio": 5600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsStatus": {
+          "is": true,
+          "prio_thk_status_flag": [1024, 0],
+          "check_target_master": false
+         }
+        },
+        {
+         "CPrioThkCmdAddPartyStatus": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0,
+          "prio_thk_status_flag": [1040, 0]
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetGoto": {
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_range": 100.0,
+          "req_move_type": 3
+         }
+        }
+       ],
+       "prio": 5500,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsEnableArea": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1508986443,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 5400,
+       "id": 607571041,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddEnemy": {
+          "filter": false,
+          "hp_rate_min": 0.0,
+          "hp_rate_max": 1.0,
+          "len_xz_min": 0.0,
+          "len_xz_max": 0.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdConFollowArea": {
+          "area_type": 3,
+          "area_pos_type": 0,
+          "area_pos_ofs_z": -200.0,
+          "area_enable_min_xz": 0.0,
+          "area_enable_max_xz": 600.0,
+          "area_enable_min_y": -400.0,
+          "area_enable_max_y": 400.0,
+          "area_enable_radius": 0.0,
+          "no_continue": false
+         }
+        }
+       ],
+       "prio": 5300,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsBattle": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdIsEnableArea": {
+          "is": false
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1508986443,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 5200,
+       "id": 607571041,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 1
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 550290381,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 5100,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsTalkWithPl": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdAddParty": {
+          "filter": false,
+          "target_party_flag": 2,
+          "target_range": 3000.0,
+          "add_sort_type": 0
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 206631678,
+          "req_target_type": 1,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 5000,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 30
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 1457010901,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 4900,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdAddPartyAction": {
+          "filter": false,
+          "target_party_flag": 6,
+          "target_range": 50.0,
+          "add_sort_type": 0,
+          "do_act_no": 0,
+          "do_act_no_job": 255
+         }
+        },
+        {
+         "CPrioThkCmdIsTarget": {
+          "is": true
+         }
+        },
+        {
+         "CPrioThkCmdRetDispersion": {}
+        }
+       ],
+       "prio": 4800,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdIsAutoSituation": {
+          "is": true,
+          "auto_situation": 31
+         }
+        },
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3054358987,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 4700,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 1
+      },
+      {
+       "commands": [
+        {
+         "CPrioThkCmdRetActInter": {
+          "action_interface_id": 3028586926,
+          "req_target_type": 3,
+          "req_target_real_pos": [0.0, 0.0, 0.0],
+          "req_target_frame_type": 0,
+          "req_target_frame": 0.0,
+          "ret_act_flag": [0]
+         }
+        }
+       ],
+       "prio": 4600,
+       "id": 4294967295,
+       "disable_order": [0, 0, 0, 0, 0, 0, 0, 0],
+       "disable_type_flag": [0],
+       "code_flag": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

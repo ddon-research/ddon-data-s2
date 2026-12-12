@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e7510180a3b62a7a235a0b40a17c9cdbedcf42d6680e7ca088344ac2fc5a44b2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2278522506,
+       "hash_b": 2580411032,
+       "name": "q21000004_00_316",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2278522506,
+       "hash_b": 2580411032,
+       "name": "q21000004_00_316",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2278522506,
+       "hash_b": 2580411032,
+       "name": "q21000004_00_316",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2278522506,
+       "hash_b": 2580411032,
+       "name": "q21000004_00_316",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3355423096,
+       "hash_b": 1764300814,
+       "name": "q21000004_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "魔女の噂",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "どうにも森の魔女が子どもらと親しいようでな――\r\n村の大人たちは、この状況を危惧しておる\r\nとって喰われでもするんじゃないかってのう――\r\n子どもが呪文なんか唱えた日にゃ\r\n驚いてそのまま昇天しそうじゃわい",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

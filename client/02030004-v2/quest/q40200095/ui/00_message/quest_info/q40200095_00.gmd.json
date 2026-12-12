@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f9b4e06bbf92ea215420998dab3c87f4a4d25eb6be513b0cff5adaa45287f451"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 279085428,
+       "hash_b": 2349694769,
+       "name": "q40200095_00_433",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 279085428,
+       "hash_b": 2349694769,
+       "name": "q40200095_00_433",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "香油が切れる前に",
+      "髪に付ける香油を作るのに\r\n<LQIM>が<LQVA>個必要なんだけど、誰か持ってないかしら\r\nそろそろ香油が切れそうなの"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "“すり切れたメモ”",
+      "あ、あぁ――ようやく発見した！\r\nここがオークたちのアジトで間違いない\r\nよし、少しだけ様子を伺った後すぐさま\r\n報告のためグリ",
+      "（文章はとうとつに途切れている）"
+     ]
+    }
+   }
+  }
+ }
+}

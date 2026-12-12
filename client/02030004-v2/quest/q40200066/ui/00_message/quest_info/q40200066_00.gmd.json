@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3feb60d6517359d1f0f17cf5f4afc880ea61d0ec5369fb6d4671e2e1082be7e5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2223827000,
+       "hash_b": 122274526,
+       "name": "q40200066_00_404",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2223827000,
+       "hash_b": 122274526,
+       "name": "q40200066_00_404",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "思惑が外れて",
+      "<LQEM>の群れを見つけたんだが\r\n<LQVA>匹ほど逃がしてしまったんだ――\r\nいいところ見せようと思ったのにな、ちぇっ\r\n誰か見かけたら討伐しといてくれないか？"
+     ]
+    }
+   }
+  }
+ }
+}

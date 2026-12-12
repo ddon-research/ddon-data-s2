@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1f3082f96fbe44df2eab27d771b04c0406826bb0cae36a2009e89f2fd6a24d38"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 107157666,
+       "hash_b": 196845406,
+       "name": "TUTORIAL_STEP_424",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《鑑定交換》</COL>では、特定のアイテムを\r\n特別なアイテムと交換することができます\r\n\r\n要求されるアイテムは入手・クラフト難度\r\nが高いことが多いですが、その分\r\n<COL ffdc78>得られるアイテムは非常に貴重なものや\r\n特殊効果を持つものばかりです</COL>\r\n\r\nさらなる強さを求めるのであれば、ぜひ\r\n要求アイテムの作成／入手に挑んでみましょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4cb45070227cb3738c086a19fcd893f1b36e3f9e0eb9462acadacaa7286b9780"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1219217816,
+       "hash_b": 2227389328,
+       "name": "q50000003_00_34",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1219217816,
+       "hash_b": 2227389328,
+       "name": "q50000003_00_34",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 939590866,
+       "hash_b": 2956860432,
+       "name": "q50000003_00_1265",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3554348669,
+       "hash_b": 531185518,
+       "name": "q50000003_00_1267",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1240162434,
+       "hash_b": 66821624,
+       "name": "q50000003_00_1369",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2660824997,
+       "hash_b": 2344451919,
+       "name": "q50000003_00_1371",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1967324426,
+       "hash_b": 606755889,
+       "name": "q50000003_00_1373",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2455626938,
+       "hash_b": 266485746,
+       "name": "q50000003_00_1375",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2038951445,
+       "hash_b": 2692029580,
+       "name": "q50000003_00_1377",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3268082643,
+       "hash_b": 878835382,
+       "name": "q50000003_00_1380",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Ancient City's Legacy",
+      "竜の翼たる歴戦の覚者たちよ\r\n戦鬼どもの残党が、指輪と霊材を求め\r\nエルフの遺跡を占拠した\r\n奴らの手に霊材が渡る前に、これを一掃せよ",
+      "制限時間内にモゴックを探し討伐する",
+      "第１守備隊を討伐する",
+      "第２守備隊を討伐する",
+      "第３守備隊を討伐する",
+      "第４守備隊を討伐する",
+      "第５守備隊を討伐する",
+      "第６守備隊を討伐する",
+      "発見したモゴックを倒す"
+     ]
+    }
+   }
+  }
+ }
+}

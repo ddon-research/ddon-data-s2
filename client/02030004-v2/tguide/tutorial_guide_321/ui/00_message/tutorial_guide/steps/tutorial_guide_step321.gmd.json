@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b14351baffa30fa9babcd8907a540eee49d8368f10890cb549ce342666db3743"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1527689831,
+       "hash_b": 620748884,
+       "name": "TUTORIAL_STEP_503",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1260446074,
+       "hash_b": 2679103359,
+       "name": "TUTORIAL_STEP_532",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ポーンとの絆が高まると\r\n特別なお願いをされることがあります\r\n\r\nポーンの気持ちに応えて、さらに絆を深めましょう",
+      "お願いを叶えてあげることで\r\n特別なお礼がもらえるかもしれません\r\n\r\n<COL ffdc78>お願いを受けずに自室を出入りすると\r\nポーンがお願いの内容を考え直してしまうので\r\n注意が必要です</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

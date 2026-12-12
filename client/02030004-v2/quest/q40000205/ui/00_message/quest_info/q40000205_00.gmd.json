@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b8c5bf80af21536173f2a046131bf33efbd6a3f361d54412000ebc97092b543"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2495628282,
+       "hash_b": 3743482709,
+       "name": "q40000205_00_205",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2495628282,
+       "hash_b": 3743482709,
+       "name": "q40000205_00_205",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hunting Grounds",
+      "この辺りを狩猟場にしている者だ\r\nもし<LQEM>を<LQVA>匹倒したなら、我々に一報をくれ\r\n狩り場を荒らす連中を駆除してくれた者には、一応礼をしたいのでな"
+     ]
+    }
+   }
+  }
+ }
+}

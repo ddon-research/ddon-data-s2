@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e7373010a83dcfb60a20deef4854a5375ee26d0a9722f08641b0921087afe5c2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1650575539,
+       "hash_b": 1795726619,
+       "name": "q80201023_00_30",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1650575539,
+       "hash_b": 1795726619,
+       "name": "q80201023_00_30",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1571738188,
+       "hash_b": 3789215149,
+       "name": "q80201023_00_2576",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 575918276,
+       "hash_b": 1926366020,
+       "name": "q80201023_00_2653",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ご機嫌を伺いに",
+      "",
+      "Take a picture with your pawn at the specified location using Photo Mode",
+      "Return to your room and reminiscence with your pawn"
+     ]
+    }
+   }
+  }
+ }
+}

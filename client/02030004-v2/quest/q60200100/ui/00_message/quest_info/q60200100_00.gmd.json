@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a9d4364ed24c514eb150d6a48b914ea2f69ca1d232ee3f1cb643a1e4bb384a7f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 531241662,
+       "hash_b": 1209848498,
+       "name": "q60200100_00_89",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 531241662,
+       "hash_b": 1209848498,
+       "name": "q60200100_00_89",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1870228712,
+       "hash_b": 1986261382,
+       "name": "q60200100_00_1818",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4146915999,
+       "hash_b": 564682809,
+       "name": "q60200100_00_1819",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3399789076,
+       "hash_b": 602837323,
+       "name": "q60200100_00_1998",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1391537251,
+       "hash_b": 1948582132,
+       "name": "q60200100_00_1999",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1114198472,
+       "hash_b": 2500334639,
+       "name": "q60200100_00_2000",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3661420479,
+       "hash_b": 3267593616,
+       "name": "q60200100_00_2001",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4270366652,
+       "hash_b": 1228396585,
+       "name": "q60200100_00_1820",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1725766091,
+       "hash_b": 519850390,
+       "name": "q60200100_00_1821",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Fighter Trial 1",
+      "To learn new Fighter tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"Hidell Catacombs\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

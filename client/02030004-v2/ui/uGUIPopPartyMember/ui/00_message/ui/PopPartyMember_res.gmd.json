@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6f11a668f96a211db73fbb05faee20b9e4ae289897451adbdf5a08286119be6c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1621791566,
+       "hash_b": 3786514506,
+       "name": "PopPartyMember_res_Title",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1995412304,
+       "hash_b": 1415013709,
+       "name": "PopPartyMember_res_ButtonText",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Party List",
+      "閉じる"
+     ]
+    }
+   }
+  }
+ }
+}

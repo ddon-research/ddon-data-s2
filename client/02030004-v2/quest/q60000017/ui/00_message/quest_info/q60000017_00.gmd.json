@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f53ba004e5d534b8e2224ac064748fc7bd79b9185814dcde93a1bc93e91d8ebb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3628700157,
+       "hash_b": 1072693834,
+       "name": "q60000017_00_45",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3628700157,
+       "hash_b": 1072693834,
+       "name": "q60000017_00_45",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2776427286,
+       "hash_b": 3894617780,
+       "name": "q60000017_00_1220",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1026125153,
+       "hash_b": 3219699467,
+       "name": "q60000017_00_1221",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1319559609,
+       "hash_b": 1202980298,
+       "name": "q60000017_00_1222",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3606276046,
+       "hash_b": 276796533,
+       "name": "q60000017_00_1223",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2847537161,
+       "hash_b": 1820091913,
+       "name": "q60000017_00_1224",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 837582462,
+       "hash_b": 1001912246,
+       "name": "q60000017_00_1225",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2955781511,
+       "hash_b": 180103034,
+       "name": "q60000017_00_1261",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2580221230,
+       "hash_b": 2063409461,
+       "name": "q60000017_00_1277",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1113846438,
+       "hash_b": 3286975863,
+       "name": "q60000017_00_1226",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2233486636,
+       "hash_b": 1173511843,
+       "name": "q60000017_00_1242",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3661001937,
+       "hash_b": 2485179592,
+       "name": "q60000017_00_1227",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Priest Tactics Trial: Break Attack",
+      "In order to learn the fundamentals of combat,\r\nchallenge the trial of the Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "敵にしがみつきライドセイントオーラを成功させよ",
+      "敵にしがみつきライドヒールオーラを成功させよ",
+      "しがみつき中に敵の振りほどき（黄）から耐えろ",
+      "しがみつき中に敵の引きはがし（赤）から離脱せよ",
+      "攻撃して敵を怒らせよ",
+      "ヒールオーラで怒る敵のシークレットコアを発見せよ",
+      "怒った敵を揺さぶって疲れさせろ",
+      "Defeat the Cyclops",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

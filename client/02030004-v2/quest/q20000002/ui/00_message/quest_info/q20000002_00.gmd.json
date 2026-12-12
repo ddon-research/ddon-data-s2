@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e40777c3fd7ec986643b5d539b7a0b5c0c777df63e5a39aa11a68c1aa2598e85"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1076042459,
+       "hash_b": 949031483,
+       "name": "q20000002_00_27",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1076042459,
+       "hash_b": 949031483,
+       "name": "q20000002_00_27",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1076042459,
+       "hash_b": 949031483,
+       "name": "q20000002_00_27",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1076042459,
+       "hash_b": 949031483,
+       "name": "q20000002_00_27",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3398098544,
+       "hash_b": 3225147358,
+       "name": "q20000002_00_805",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2814351984,
+       "hash_b": 1339571025,
+       "name": "q20000002_00_1079",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3798446136,
+       "hash_b": 600520083,
+       "name": "q20000002_00_1080",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2050111055,
+       "hash_b": 1946199084,
+       "name": "q20000002_00_1081",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 163429015,
+       "hash_b": 2354845421,
+       "name": "q20000002_00_1082",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 975906213,
+       "hash_b": 107527416,
+       "name": "q20000002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Transporter's Tragedy",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "いま<NAME AREA>にいる何者かが\r\n心配事に胸を曇らせ、覚者の助力を求めているようだ",
+      "困っている人がいたら、どうするかって？\r\nそんなの放っとくに決まってるだろ\r\nこの世界、親切なヤツほど早死にするのさ\r\n昨日見かけた騎士風の男も、しかめっ面でこっちを\r\n見てくるから、とっとと離れてやったよ\r\n俺のこの貧弱な体に、何を期待してんだっての",
+      "Retrieve the lost supplies (5 left)",
+      "Retrieve the lost supplies (4 left)",
+      "Retrieve the lost supplies (3 left)",
+      "Retrieve the lost supplies (2 left)",
+      "Retrieve the lost supplies (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

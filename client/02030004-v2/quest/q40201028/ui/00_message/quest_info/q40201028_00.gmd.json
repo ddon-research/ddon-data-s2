@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "998a9f4876c776600a04424af21b062d1dbbf761b3d2fb3b86105cc9faeb5de1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1906108709,
+       "hash_b": 3818377931,
+       "name": "q40201028_00_368",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1906108709,
+       "hash_b": 3818377931,
+       "name": "q40201028_00_368",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】魔赤島②：物資供給",
+      "備蓄している資材だが、時期によって減り方にかなり差があるようだ\r\nもう少しすれば<LQIM>が減り始めことが予測される\r\nそれまでに<LQVA>個の補給を頼みたい\r\n急ぎはしないが、減り始めるまでには頼むぞ！"
+     ]
+    }
+   }
+  }
+ }
+}

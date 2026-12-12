@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d9153afcd9d338510d86aa632052a6952db89fbc5a80d077633649625302937d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3124570474,
+       "hash_b": 2882775555,
+       "name": "q90000201_00_44",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3124570474,
+       "hash_b": 2882775555,
+       "name": "q90000201_00_44",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3124570474,
+       "hash_b": 2882775555,
+       "name": "q90000201_00_44",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3124570474,
+       "hash_b": 2882775555,
+       "name": "q90000201_00_44",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Crucible of Demons",
+      "",
+      "",
+      "大船長ゼルキンの洋撃船が、\r\n≪魔物のるつぼ≫へ進路を向け着々と出港準備中！\r\n狙うは爆炎の大竜、エルダードラゴン！！"
+     ]
+    }
+   }
+  }
+ }
+}

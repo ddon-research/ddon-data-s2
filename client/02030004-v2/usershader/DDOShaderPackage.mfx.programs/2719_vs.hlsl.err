@@ -1,0 +1,8 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2719_vs.hlsl(2187,18-30): error X4502: invalid vs_3_0 output semantic 'VertexColor'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2719_vs.hlsl(2188,18-24): error X4502: invalid vs_3_0 output semantic 'Scale'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2719_vs.hlsl(2189,17-22): error X4502: invalid vs_3_0 output semantic 'Life'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2719_vs.hlsl(2190,18-28): error X4502: invalid vs_3_0 output semantic 'Attribute'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2719_vs.hlsl(2191,18-29): error X4502: invalid vs_3_0 output semantic 'Attribute1'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2719_vs.hlsl(2187,18-30): error X4502: invalid vs_3_0 input semantic 'VertexColor'
+
+compilation failed; no code produced

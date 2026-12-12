@@ -1,0 +1,60 @@
+{
+ "class": "rJointEx2",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "joint_ex2": {
+    "V3": {
+     "records": [
+      {
+       "jnt_no": 54,
+       "ref_jnt_no": 6,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 55,
+       "ref_jnt_no": 10,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 56,
+       "ref_jnt_no": 8,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 57,
+       "ref_jnt_no": 12,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

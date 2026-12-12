@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [553.4244, 417.09897, 248.5729, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-318.89783, -46.010754, -132.36128, 0.0],
+       "low": 616,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [553.4244, 417.09897, 248.5729, 0.0],
+       "vertex_base": 2464,
+       "quant_offset": [-318.89783, -46.010754, -132.36128, 0.0],
+       "low": 145,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [353.20007, 182.64883, 244.38219, 0.0],
+       "vertex_base": 3044,
+       "quant_offset": [-218.78568, -15.089344, -132.36128, 0.0],
+       "low": 199,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [395.9834, 388.17813, 149.22003, 0.0],
+       "vertex_base": 3840,
+       "quant_offset": [-207.74844, -17.089912, -82.9818, 0.0],
+       "low": 21,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 981,
+       "item_shape": "object origin,weight",
+       "sha256": "4a9dce8570c5f9fc7b49e13caf89faa061ca1b066cabd23cfa23671f3e3cd247"
+      }
+     }
+    }
+   }
+  }
+ }
+}

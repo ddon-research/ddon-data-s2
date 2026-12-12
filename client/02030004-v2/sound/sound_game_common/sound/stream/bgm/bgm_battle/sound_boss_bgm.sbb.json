@@ -1,0 +1,990 @@
+{
+ "class": "rSoundBossBgm",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "sound_boss_bgm": {
+    "V1": {
+     "bgms": [
+      {
+       "enemy_id": 86016,
+       "enemy_id_name": "Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86017,
+       "enemy_id_name": "Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86018,
+       "enemy_id_name": "Armored Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86019,
+       "enemy_id_name": "Armored Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86048,
+       "enemy_id_name": "Colossus",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86080,
+       "enemy_id_name": "Troll",
+       "bgm_no": 68,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86081,
+       "enemy_id_name": "Mole Troll",
+       "bgm_no": 68,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 459792,
+       "enemy_id_name": "Mole Troll",
+       "bgm_no": 68,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 545040,
+       "enemy_id_name": "Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 545041,
+       "enemy_id_name": "Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 545042,
+       "enemy_id_name": "Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 545043,
+       "enemy_id_name": "Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 545044,
+       "enemy_id_name": "Cyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 458817,
+       "enemy_id_name": "Colossus",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 458818,
+       "enemy_id_name": "Colossus",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 88096,
+       "enemy_id_name": "Captain Orc",
+       "bgm_no": 61,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 88112,
+       "enemy_id_name": "General Orc",
+       "bgm_no": 61,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 88128,
+       "enemy_id_name": "Mogok",
+       "bgm_no": 61,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 544772,
+       "enemy_id_name": "Captain Orc",
+       "bgm_no": 61,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86272,
+       "enemy_id_name": "Golem",
+       "bgm_no": 62,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86274,
+       "enemy_id_name": "Goliath",
+       "bgm_no": 62,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86275,
+       "enemy_id_name": "Damned Golem",
+       "bgm_no": 62,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86276,
+       "enemy_id_name": "Geo Golem",
+       "bgm_no": 62,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86784,
+       "enemy_id_name": "Griffin",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86785,
+       "enemy_id_name": "Cockatrice",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86786,
+       "enemy_id_name": "Sphinx",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86787,
+       "enemy_id_name": "Black Griffin",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86788,
+       "enemy_id_name": "Alchemized Griffin",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86789,
+       "enemy_id_name": "Nightmare",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460288,
+       "enemy_id_name": "Griffin",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460304,
+       "enemy_id_name": "Black Griffin",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460544,
+       "enemy_id_name": "Sphinx",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 87808,
+       "enemy_id_name": "Drake",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87809,
+       "enemy_id_name": "Wyrm",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87811,
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87812,
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87815,
+       "enemy_id_name": "Lindwurm",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87816,
+       "enemy_id_name": "Angules",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87817,
+       "enemy_id_name": "Behemoth",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87824,
+       "enemy_id_name": "Mist Drake",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87825,
+       "enemy_id_name": "Mist Wyrm",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 461056,
+       "enemy_id_name": "Drake",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 461072,
+       "enemy_id_name": "Wyrm",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 461088,
+       "enemy_id_name": "Angules",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 461104,
+       "enemy_id_name": "Behemoth",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 461120,
+       "enemy_id_name": "Lindwurm",
+       "bgm_no": 64,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 132098,
+       "enemy_id_name": "Zuhl",
+       "bgm_no": 65,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 463616,
+       "enemy_id_name": "Zuhl",
+       "bgm_no": 65,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 525056,
+       "enemy_id_name": "Zuhl",
+       "bgm_no": 65,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86528,
+       "enemy_id_name": "Chimera",
+       "bgm_no": 66,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460800,
+       "enemy_id_name": "Chimera",
+       "bgm_no": 66,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86530,
+       "enemy_id_name": "White Chimera",
+       "bgm_no": 66,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86531,
+       "enemy_id_name": "Shadow Chimera",
+       "bgm_no": 66,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460816,
+       "enemy_id_name": "White Chimera",
+       "bgm_no": 66,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 87552,
+       "enemy_id_name": "Wight",
+       "bgm_no": 67,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87556,
+       "enemy_id_name": "Witch",
+       "bgm_no": 67,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87557,
+       "enemy_id_name": "Empress Ghost",
+       "bgm_no": 67,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86064,
+       "enemy_id_name": "Grand Ent",
+       "bgm_no": 68,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460048,
+       "enemy_id_name": "Grand Ent",
+       "bgm_no": 68,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 524800,
+       "enemy_id_name": "Grand Ent",
+       "bgm_no": 68,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 88144,
+       "enemy_id_name": "Gigant Machina",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 463872,
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 135169,
+       "enemy_id_name": "Elder Dragon",
+       "bgm_no": 70,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 463104,
+       "enemy_id_name": "Elder Dragon",
+       "bgm_no": 70,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 524288,
+       "enemy_id_name": "Elder Dragon",
+       "bgm_no": 70,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 135170,
+       "enemy_id_name": "Golgorran",
+       "bgm_no": 71,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 524544,
+       "enemy_id_name": "Golgorran",
+       "bgm_no": 71,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 66320,
+       "enemy_id_name": "Death Knight",
+       "bgm_no": 73,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 69696,
+       "enemy_id_name": "Iris",
+       "bgm_no": 76,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 69699,
+       "enemy_id_name": "???",
+       "bgm_no": 73,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 69698,
+       "enemy_id_name": "Leo",
+       "bgm_no": 73,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 132352,
+       "enemy_id_name": "Diamantes",
+       "bgm_no": 75,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 69697,
+       "enemy_id_name": "Diamantes",
+       "bgm_no": 74,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 87296,
+       "enemy_id_name": "Ogre",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87298,
+       "enemy_id_name": "Dread Ape",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87299,
+       "enemy_id_name": "Ghoul",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87301,
+       "enemy_id_name": "Silver Roar",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 459264,
+       "enemy_id_name": "Ghoul",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86034,
+       "enemy_id_name": "Infected Gorecyclops",
+       "bgm_no": 160,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86790,
+       "enemy_id_name": "Infected Griffin",
+       "bgm_no": 160,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87826,
+       "enemy_id_name": "Infected Behemoth",
+       "bgm_no": 160,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 87814,
+       "enemy_id_name": "Cursed Dragon",
+       "bgm_no": 164,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 88145,
+       "enemy_id_name": "Frost Machina",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 132609,
+       "enemy_id_name": "Scourge",
+       "bgm_no": 161,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86544,
+       "enemy_id_name": "Manticore",
+       "bgm_no": 167,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460848,
+       "enemy_id_name": "Manticore",
+       "bgm_no": 167,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 87568,
+       "enemy_id_name": "Medusa",
+       "bgm_no": 67,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 132099,
+       "enemy_id_name": "Altered Zuhl",
+       "bgm_no": 166,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 135171,
+       "enemy_id_name": "Phantasmic Great Dragon",
+       "bgm_no": 165,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86032,
+       "enemy_id_name": "Gorecyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 458832,
+       "enemy_id_name": "Gorecyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 458833,
+       "enemy_id_name": "Gorecyclops",
+       "bgm_no": 60,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86066,
+       "enemy_id_name": "Phindymian Ent",
+       "bgm_no": 68,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460064,
+       "enemy_id_name": "Phindymian Ent",
+       "bgm_no": 68,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86277,
+       "bgm_no": 62,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86529,
+       "enemy_id_name": "Gorechimera",
+       "bgm_no": 66,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460832,
+       "enemy_id_name": "Gorechimera",
+       "bgm_no": 66,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86816,
+       "enemy_id_name": "White Griffin",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460320,
+       "enemy_id_name": "White Griffin",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86817,
+       "enemy_id_name": "Bifrest",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460352,
+       "enemy_id_name": "Bifrest",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 460353,
+       "enemy_id_name": "Bifrest",
+       "bgm_no": 63,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 87302,
+       "enemy_id_name": "Spineback",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 459280,
+       "enemy_id_name": "Spineback",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 459281,
+       "enemy_id_name": "Spineback",
+       "bgm_no": 69,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 87840,
+       "enemy_id_name": "Tarasque",
+       "bgm_no": 170,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87841,
+       "enemy_id_name": "Wisened Tarasque",
+       "bgm_no": 170,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 525824,
+       "enemy_id_name": "Wisened Tarasque",
+       "bgm_no": 170,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 461136,
+       "bgm_no": 170,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 463632,
+       "enemy_id_name": "Scourge",
+       "bgm_no": 161,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 132864,
+       "enemy_id_name": "Black Knight",
+       "bgm_no": 163,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 525568,
+       "enemy_id_name": "Black Knight Phantom",
+       "bgm_no": 163,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 525569,
+       "enemy_id_name": "Black Knight",
+       "bgm_no": 163,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 525570,
+       "enemy_id_name": "Black Knight",
+       "bgm_no": 163,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 139264,
+       "enemy_id_name": "Spirit Dragon Willmia",
+       "bgm_no": 171,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 525312,
+       "enemy_id_name": "Spirit Dragon Willmia",
+       "bgm_no": 171,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 4294967295,
+       "bgm_no": 0,
+       "srqr_id": 0
+      },
+      {
+       "enemy_id": 86039,
+       "enemy_id_name": "Severely Infected Gorecyclops",
+       "bgm_no": 162,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 86800,
+       "enemy_id_name": "Severely Infected Griffin",
+       "bgm_no": 162,
+       "srqr_id": 1620658146629702946
+      },
+      {
+       "enemy_id": 87831,
+       "enemy_id_name": "Severely Infected Behemoth",
+       "bgm_no": 162,
+       "srqr_id": 1620658146629702946
+      }
+     ]
+    }
+   }
+  }
+ }
+}

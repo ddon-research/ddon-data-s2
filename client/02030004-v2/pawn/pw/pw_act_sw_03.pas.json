@@ -1,0 +1,201 @@
+{
+ "class": "rAIPawnActNoSwitch",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "a_i_pawn_act_no_switch": {
+    "V5": {
+     "head": {
+      "magic": 706054705
+     },
+     "records": [
+      {
+       "em_act_no": 53,
+       "pw_act_no": 760321183,
+       "type_flag": [48],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION",
+         "PW_ACT_SW_TYPE_NO_WAIT"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 56,
+       "pw_act_no": 1950224573,
+       "type_flag": [0]
+      },
+      {
+       "em_act_no": 57,
+       "pw_act_no": 2385587678,
+       "type_flag": [0]
+      },
+      {
+       "em_act_no": 4096,
+       "pw_act_no": 619025242,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4097,
+       "pw_act_no": 3874094171,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4098,
+       "pw_act_no": 2145431009,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4099,
+       "pw_act_no": 2022533624,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4100,
+       "pw_act_no": 104600901,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4106,
+       "pw_act_no": 260725102,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4108,
+       "pw_act_no": 3539331774,
+       "type_flag": [48],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION",
+         "PW_ACT_SW_TYPE_NO_WAIT"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4109,
+       "pw_act_no": 543225092,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4110,
+       "pw_act_no": 1727765664,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4136,
+       "pw_act_no": 2425471370,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4138,
+       "pw_act_no": 739283804,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4139,
+       "pw_act_no": 3165621965,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4144,
+       "pw_act_no": 2448346317,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4145,
+       "pw_act_no": 260725102,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4146,
+       "pw_act_no": 301771830,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      },
+      {
+       "em_act_no": 4151,
+       "pw_act_no": 4294102298,
+       "type_flag": [16],
+       "type_flag_names": [
+        [
+         "PW_ACT_SW_TYPE_ACTION"
+        ]
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

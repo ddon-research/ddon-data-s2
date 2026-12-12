@@ -1,0 +1,1939 @@
+{
+ "class": "rNavigationMesh",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "navigation_mesh": {
+    "V33": {
+     "kind": 0,
+     "name": "new Navigation",
+     "vertices": {
+      "positions": [
+       [418.08838, -19.439629, -1346.1868],
+       [800.60187, -190.05283, -403.2058],
+       [-458.16895, -19.439653, -1390.6464],
+       [549.9771, -189.84712, -1464.6398],
+       [-203.27063, -19.439651, -33.444984],
+       [148.4281, -19.43965, -33.444977],
+       [-116.377045, -3.760719, 32.66077],
+       [-109.48205, -3.760714, 179.18578],
+       [118.42811, -3.760723, 32.66077],
+       [85.99629, -3.760705, 179.18578],
+       [-146.37704, -3.760715, 179.18578],
+       [148.42812, -3.760704, 179.18578],
+       [-11.742878, -3.760709, 226.14499],
+       [483.8873, -16.202106, -582.9217],
+       [472.5335, -19.43966, -582.9217],
+       [483.88724, -16.202106, -479.81805],
+       [472.53348, -19.439655, -479.875],
+       [409.19528, -19.439655, -430.21442],
+       [409.1952, -19.43966, -632.4437],
+       [409.19528, -19.439653, -376.7563],
+       [422.99747, -19.439653, -346.7563],
+       [-233.27061, -19.439665, -14.599523],
+       [421.1319, -19.439651, -16.707144],
+       [422.99747, -19.43965, -44.96284],
+       [235.32172, -19.439682, -14.599523],
+       [-472.62927, -19.439653, -14.599523],
+       [-465.44467, -19.439653, -538.81354],
+       [-98.39732, -19.439629, -571.00073],
+       [-98.38902, -19.439646, -677.7196],
+       [420.91913, -19.439617, -716.195],
+       [409.19537, -19.43966, -686.195],
+       [350.54474, -19.439653, -1387.7811],
+       [-477.34653, -19.439653, -1360.6464],
+       [-477.34653, -19.439653, -726.4641],
+       [-435.44464, -19.439646, -677.7196],
+       [800.60187, -189.8471, -655.62616],
+       [537.56415, -21.788376, -460.4959],
+       [537.56415, -21.788376, -602.63184],
+       [1182.675, -189.8471, -121.85171],
+       [551.07916, -189.8471, -148.83371],
+       [551.07916, -189.8471, -344.3893],
+       [1182.675, -189.8471, -632.0018],
+       [1418.5525, -189.8471, -1462.8442],
+       [607.62103, -189.8471, -118.83369],
+       [549.9771, -189.8471, -716.2845],
+       [1418.5555, -189.84709, -632.0018],
+       [640.20135, -189.8471, -1497.9655],
+       [847.5249, -189.84714, -1345.5842],
+       [842.65234, -189.8471, -1497.9657],
+       [940.5833, -189.84715, -1345.5314],
+       [945.4872, -189.8471, -1497.9657],
+       [1166.7314, -189.84714, -1363.4481],
+       [1162.43, -189.8471, -1497.966],
+       [1271.6412, -189.84715, -1363.3953],
+       [-146.37704, -19.439651, -33.444984],
+       [-435.44464, -19.43964, -571.00073],
+       [205.32169, -19.439667, -33.444984],
+       [785.4502, -189.94995, -625.62616],
+       [785.52606, -190.00137, -433.20584],
+       [1321.6309, -189.8471, -1462.8442],
+       [1274.8407, -189.8471, -1462.8442]
+      ],
+      "walls": [
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       },
+       {
+        "near_wall": false,
+        "wall_distance": 0
+       }
+      ]
+     },
+     "nodes": [
+      {
+       "index": 0,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [48, 46, 47],
+       "links": [
+        {
+         "link_node_index": 1,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.782254,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 1,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [47, 46, 44],
+       "links": [
+        {
+         "link_node_index": 0,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.782254,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 2,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.068274,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 50,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.858251,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 2,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [46, 3, 44],
+       "links": [
+        {
+         "link_node_index": 1,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.068274,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 3,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [7, 6, 10],
+       "links": [
+        {
+         "link_node_index": 5,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.774578,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 4,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [8, 6, 9],
+       "links": [
+        {
+         "link_node_index": 5,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.903159,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 7,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.008802,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 44,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.740536,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 5,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [6, 7, 9],
+       "links": [
+        {
+         "link_node_index": 3,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.774578,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 4,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 0.903159,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 6,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.733215,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 6,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [9, 7, 12],
+       "links": [
+        {
+         "link_node_index": 5,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.733215,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 7,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [11, 8, 9],
+       "links": [
+        {
+         "link_node_index": 4,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.008802,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 8,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [25, 4, 26],
+       "links": [
+        {
+         "link_node_index": 9,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.858808,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 11,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.911094,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 9,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [26, 4, 55],
+       "links": [
+        {
+         "link_node_index": 8,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.858808,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 10,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.228186,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 10,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [4, 27, 55],
+       "links": [
+        {
+         "link_node_index": 9,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.228186,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 37,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.034498,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 11,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [25, 21, 4],
+       "links": [
+        {
+         "link_node_index": 8,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.911094,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 12,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [28, 27, 18],
+       "links": [
+        {
+         "link_node_index": 13,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.734999,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 34,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.882376,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 13,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [18, 30, 28],
+       "links": [
+        {
+         "link_node_index": 12,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.734999,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 20,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.379328,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 14,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [2, 34, 28],
+       "links": [
+        {
+         "link_node_index": 15,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.603412,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 18,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 3.530765,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 15,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [34, 2, 32],
+       "links": [
+        {
+         "link_node_index": 14,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.603412,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 16,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.214864,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 16,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [34, 32, 33],
+       "links": [
+        {
+         "link_node_index": 15,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.214864,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 17,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [29, 0, 30],
+       "links": [
+        {
+         "link_node_index": 20,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.735772,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 18,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [2, 28, 31],
+       "links": [
+        {
+         "link_node_index": 14,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 3.530765,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 19,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.924615,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 19,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [31, 28, 0],
+       "links": [
+        {
+         "link_node_index": 18,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.924615,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 20,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.346779,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 20,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [0, 28, 30],
+       "links": [
+        {
+         "link_node_index": 19,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.346779,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 13,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.379328,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 17,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.735772,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 21,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [40, 43, 1],
+       "links": [
+        {
+         "link_node_index": 22,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.23218,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 23,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.187747,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 22,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [1, 43, 38],
+       "links": [
+        {
+         "link_node_index": 21,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.23218,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 56,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.569108,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 23,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [39, 43, 40],
+       "links": [
+        {
+         "link_node_index": 21,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.187747,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 24,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [45, 53, 41],
+       "links": [
+        {
+         "link_node_index": 26,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.878922,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 29,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.578607,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 25,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [49, 41, 51],
+       "links": [
+        {
+         "link_node_index": 29,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.105132,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 30,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.992865,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 49,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.656362,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 26,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [53, 45, 42],
+       "links": [
+        {
+         "link_node_index": 24,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.878922,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 27,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.788258,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 27,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [42, 59, 53],
+       "links": [
+        {
+         "link_node_index": 26,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.788258,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 28,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.479039,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 28,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [53, 59, 60],
+       "links": [
+        {
+         "link_node_index": 27,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.479039,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 29,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [41, 53, 51],
+       "links": [
+        {
+         "link_node_index": 24,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.578607,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 25,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.105132,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 30,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [49, 51, 50],
+       "links": [
+        {
+         "link_node_index": 25,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.992865,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 31,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.897233,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 31,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [50, 51, 52],
+       "links": [
+        {
+         "link_node_index": 30,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.897233,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 32,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [17, 16, 18],
+       "links": [
+        {
+         "link_node_index": 33,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.551072,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 34,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.927191,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 33,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [16, 14, 18],
+       "links": [
+        {
+         "link_node_index": 32,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 0.551072,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 47,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.298921,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 34,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [17, 18, 27],
+       "links": [
+        {
+         "link_node_index": 32,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.927191,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 12,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.882376,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 35,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.723274,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 35,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [27, 54, 17],
+       "links": [
+        {
+         "link_node_index": 34,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.723274,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 36,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.811633,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 37,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.432512,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 36,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [17, 54, 19],
+       "links": [
+        {
+         "link_node_index": 35,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.811633,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 38,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.582633,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 37,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [54, 27, 4],
+       "links": [
+        {
+         "link_node_index": 35,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.432512,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 10,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.034498,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 38,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [54, 5, 19],
+       "links": [
+        {
+         "link_node_index": 36,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.582633,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 43,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.221347,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 45,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.172329,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 39,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [22, 23, 24],
+       "links": [
+        {
+         "link_node_index": 40,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.200823,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 40,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [23, 19, 24],
+       "links": [
+        {
+         "link_node_index": 39,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 1.200823,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 41,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.271702,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 42,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.726601,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 41,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [19, 23, 20],
+       "links": [
+        {
+         "link_node_index": 40,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.271702,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 42,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [19, 56, 24],
+       "links": [
+        {
+         "link_node_index": 40,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 0.726601,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 45,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.296379,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 43,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [54, 6, 5],
+       "links": [
+        {
+         "link_node_index": 38,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.221347,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 44,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.911272,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 44,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [5, 6, 8],
+       "links": [
+        {
+         "link_node_index": 43,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.911272,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 4,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.740536,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 45,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [56, 19, 5],
+       "links": [
+        {
+         "link_node_index": 42,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.296379,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 38,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.172329,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 46,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [15, 13, 16],
+       "links": [
+        {
+         "link_node_index": 47,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.345924,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 51,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.226325,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 47,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [16, 13, 14],
+       "links": [
+        {
+         "link_node_index": 46,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.345924,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 33,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 0.298921,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 48,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [35, 49, 47],
+       "links": [
+        {
+         "link_node_index": 49,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.627897,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 50,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.468748,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 49,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [49, 35, 41],
+       "links": [
+        {
+         "link_node_index": 48,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.627897,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 25,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.656362,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 54,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.454767,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 50,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [44, 35, 47],
+       "links": [
+        {
+         "link_node_index": 48,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 2.468748,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 1,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.858251,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 51,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [15, 36, 13],
+       "links": [
+        {
+         "link_node_index": 46,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 0.226325,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 52,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.44716,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 52,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [13, 36, 37],
+       "links": [
+        {
+         "link_node_index": 51,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 0.44716,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 57,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.168818,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 53,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [1, 41, 58],
+       "links": [
+        {
+         "link_node_index": 55,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.74312,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 56,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.682157,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 54,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [35, 57, 41],
+       "links": [
+        {
+         "link_node_index": 49,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.454767,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 55,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.743103,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 55,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [57, 58, 41],
+       "links": [
+        {
+         "link_node_index": 53,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 0.74312,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 54,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 0.743103,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 58,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 2.294501,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 56,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [38, 41, 1],
+       "links": [
+        {
+         "link_node_index": 53,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.682157,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 22,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.569108,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 57,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [37, 36, 57],
+       "links": [
+        {
+         "link_node_index": 52,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.168818,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 58,
+         "attribute": 0,
+         "portal_number": 1,
+         "link_cost": 1.147393,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      },
+      {
+       "index": 58,
+       "attributes": [0],
+       "connect": false,
+       "dir": [0.0, 0.0, 1.0],
+       "length": 0.0,
+       "c_attributes": [],
+       "polygon": [57, 36, 58],
+       "links": [
+        {
+         "link_node_index": 57,
+         "attribute": 0,
+         "portal_number": 0,
+         "link_cost": 1.147393,
+         "size": 0.0,
+         "height": 0.0
+        },
+        {
+         "link_node_index": 55,
+         "attribute": 0,
+         "portal_number": 2,
+         "link_cost": 2.294501,
+         "size": 0.0,
+         "height": 0.0
+        }
+       ]
+      }
+     ],
+     "path_base": {
+      "areas": [
+       {
+        "id": 0,
+        "name": "root",
+        "attribute": 0,
+        "geometries": [
+         {
+          "Aabb": {
+           "min": [-477.34653, -190.05283, -1497.966],
+           "max": [1418.5555, 0.0, 226.14499]
+          }
+         }
+        ],
+        "first_index": 0,
+        "last_index": 59,
+        "parent_id": -1,
+        "children": [],
+        "links": []
+       }
+      ]
+     },
+     "node_infos": [],
+     "quad_tree": {
+      "nest": 7,
+      "region": [-478.0844, -190.12534, -1498.637, 0.0, 1419.2935, -3.688202, 226.81604, 0.0],
+      "nodes": {
+       "elided": "numeric array",
+       "count": 5461,
+       "item_shape": "object objects",
+       "sha256": "34143243d47186830946194b2156d243d8fd42b280d8280385aa4e589d06f802"
+      }
+     }
+    }
+   }
+  }
+ }
+}

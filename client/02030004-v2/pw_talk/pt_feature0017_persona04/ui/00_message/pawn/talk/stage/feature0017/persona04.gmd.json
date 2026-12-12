@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "古き建造物からは歴史を垣間見ることが可能\r\nそして、その扱いによって現在の文化を\r\n推し量ることも――",
+      "乾燥した空気は、峡谷を抜けて吹く\r\n風によるものと察する",
+      "草木に枯れたものが目立つ――\r\n理由は定かではないが\r\n荒れた印象を持つことに変わりは無い",
+      "通路に岩が落ちているのが散見される\r\n足元には十分な注意を",
+      "崩れるままに任せる、というのも\r\n文化の一つか――"
+     ]
+    }
+   }
+  }
+ }
+}

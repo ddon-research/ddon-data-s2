@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "152b3a785c46c86f9474bb5f43764e38730b9778d1c91e277a3883c49f94c30e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3635739302,
+       "hash_b": 3949118969,
+       "name": "TUTORIAL_STEP_405",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3303301370,
+       "hash_b": 2127505987,
+       "name": "TUTORIAL_STEP_50",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《白竜神殿レーゼ》</COL>は、すべてのプレイヤーに\r\nとって冒険の起点となる重要な場所です\r\n\r\n覚者としての任務を受ける場所は\r\n<COL ffdc78>《謁見の間》</COL>となります\r\n\r\nマップを確認しながら《中央広場》の奥へ\r\n向いましょう",
+      "また、白竜神殿はいくつかの区画に分かれています\r\n\r\n《中央広場》…皆が集う神殿の中心部\r\n《商店区》　…武具や素材など各種店舗が集まる場\r\n《宿場区》　…宿と酒場の憩いの場\r\n\r\n《クラフトルーム》…ポーンのアイテム工房\r\n《港洞》　　…海洋任務に備える停船所\r\n\r\n《謁見の間》…白竜や重要人物との対話の場"
+     ]
+    }
+   }
+  }
+ }
+}

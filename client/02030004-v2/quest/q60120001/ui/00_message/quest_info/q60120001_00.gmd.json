@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5a6b369ea03aba429d7845cf01bb999280faa6f9ef17f6c138b6d1bf9d8fb18a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1577695690,
+       "hash_b": 3816948237,
+       "name": "q60120001_00_75",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1577695690,
+       "hash_b": 3816948237,
+       "name": "q60120001_00_75",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2971741794,
+       "hash_b": 3343595990,
+       "name": "q60120001_00_1448",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 695511061,
+       "hash_b": 2424350825,
+       "name": "q60120001_00_1449",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1716697413,
+       "hash_b": 1326308193,
+       "name": "q60120001_00_1450",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mergoda Ruins Trial: The Price of the Secret Arts",
+      "亡都メルゴダの問題解決のため\r\nエリクシル精製室に向かい、敵錬金術師の\r\n企てを阻止する",
+      "エリクシル精製室へ向かい敵術者の有無を確かめる",
+      "Defeat the enemy threat",
+      "Report to Beatrix in Mergoda Residential Area"
+     ]
+    }
+   }
+  }
+ }
+}

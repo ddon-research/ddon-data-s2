@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "なまじろき竜の理など――\r\n瞬時になぎ払い、焼き尽くしてくれよう――",
+      "帰って貴様の竜に告げるがよい\r\n黄金の竜が復活したとな",
+      "世界が我を欲したのか――\r\n我が世界を欲したのか――",
+      "いずれにせよ――我は戻った\r\nこの素晴らしきレスタニアにな"
+     ]
+    }
+   }
+  }
+ }
+}

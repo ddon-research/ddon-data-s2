@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "木の根が天井や壁を\r\n崩しているところがあります――\r\n岩を崩すとは、植物の力もあなどれませんね！",
+      "マスター、ここは元々長くのこすために\r\n造られた場所のようです\r\n壁もレンガではなく切り出した岩石を\r\n積んでありますよ！",
+      "こういう場所は魔物が巣くうと\r\n相場が決まっています！\r\nご注意を",
+      "周りを探せばアイテムや使えるものが\r\n落ちてるかもしれませんよ！",
+      "どこから何が来ようが\r\nねじ伏せるのみっ！"
+     ]
+    }
+   }
+  }
+ }
+}

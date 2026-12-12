@@ -1,0 +1,3587 @@
+{
+ "class": "rGUI",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui": {
+    "V21f13": {
+     "attr": 0,
+     "update_time": 1419496719,
+     "instance_id": 6,
+     "flow_id": 6,
+     "variable_id": 3,
+     "start_instance_index": 2,
+     "inst_exe_param_num": 3,
+     "vertex_buffer_size": 1056,
+     "base_z": 2,
+     "framerate_mode": 1,
+     "language_setting_no": 0,
+     "view_size": [1280, 720],
+     "start_flow_index": 0,
+     "inst_exe_param_offset": 13,
+     "sections": {
+      "animations": [
+       {
+        "id": 1,
+        "object_num": 13,
+        "sequence_num": 3,
+        "drawable_object_num": 9,
+        "animate_param_num": 8,
+        "object_index": 0,
+        "name_offset": 0,
+        "sequence_index": 0
+       }
+      ],
+      "sequences": [
+       {
+        "id": 1,
+        "frame_count": 0,
+        "name_offset": 12
+       },
+       {
+        "id": 2,
+        "frame_count": 29,
+        "name_offset": 20
+       },
+       {
+        "id": 3,
+        "frame_count": 9,
+        "name_offset": 28
+       }
+      ],
+      "objects": [
+       {
+        "id": 1,
+        "init_param_num": 0,
+        "animate_param_num": 0,
+        "next_index": 4294967295,
+        "child_index": 1,
+        "name_offset": 0,
+        "dti_id": 473969240,
+        "init_param_index": 0,
+        "obj_sequence_index": 0,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 28,
+        "init_param_num": 14,
+        "animate_param_num": 0,
+        "next_index": 6,
+        "child_index": 2,
+        "name_offset": 37,
+        "dti_id": 796866380,
+        "init_param_index": 0,
+        "obj_sequence_index": 3,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 29,
+        "init_param_num": 5,
+        "animate_param_num": 2,
+        "next_index": 4294967295,
+        "child_index": 3,
+        "name_offset": 46,
+        "dti_id": 122938906,
+        "init_param_index": 14,
+        "obj_sequence_index": 6,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 2,
+        "init_param_num": 30,
+        "animate_param_num": 0,
+        "next_index": 4,
+        "child_index": 4294967295,
+        "name_offset": 59,
+        "dti_id": 800599726,
+        "init_param_index": 19,
+        "obj_sequence_index": 9,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 14,
+        "init_param_num": 21,
+        "animate_param_num": 0,
+        "next_index": 5,
+        "child_index": 4294967295,
+        "name_offset": 66,
+        "dti_id": 459477923,
+        "init_param_index": 49,
+        "obj_sequence_index": 12,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 19,
+        "init_param_num": 21,
+        "animate_param_num": 0,
+        "next_index": 4294967295,
+        "child_index": 4294967295,
+        "name_offset": 72,
+        "dti_id": 459477923,
+        "init_param_index": 70,
+        "obj_sequence_index": 15,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 25,
+        "init_param_num": 14,
+        "animate_param_num": 0,
+        "next_index": 9,
+        "child_index": 7,
+        "name_offset": 79,
+        "dti_id": 796866380,
+        "init_param_index": 91,
+        "obj_sequence_index": 18,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 27,
+        "init_param_num": 5,
+        "animate_param_num": 2,
+        "next_index": 4294967295,
+        "child_index": 8,
+        "name_offset": 87,
+        "dti_id": 122938906,
+        "init_param_index": 105,
+        "obj_sequence_index": 21,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 23,
+        "init_param_num": 21,
+        "animate_param_num": 0,
+        "next_index": 4294967295,
+        "child_index": 4294967295,
+        "name_offset": 99,
+        "dti_id": 459477923,
+        "init_param_index": 110,
+        "obj_sequence_index": 24,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 20,
+        "init_param_num": 14,
+        "animate_param_num": 2,
+        "next_index": 4294967295,
+        "child_index": 10,
+        "name_offset": 108,
+        "dti_id": 796866380,
+        "init_param_index": 131,
+        "obj_sequence_index": 27,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 24,
+        "init_param_num": 5,
+        "animate_param_num": 2,
+        "next_index": 4294967295,
+        "child_index": 11,
+        "name_offset": 119,
+        "dti_id": 122938906,
+        "init_param_index": 145,
+        "obj_sequence_index": 30,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 22,
+        "init_param_num": 16,
+        "animate_param_num": 0,
+        "next_index": 12,
+        "child_index": 4294967295,
+        "name_offset": 134,
+        "dti_id": 1332881660,
+        "init_param_index": 150,
+        "obj_sequence_index": 33,
+        "extend_data_offset": 0
+       },
+       {
+        "id": 26,
+        "init_param_num": 16,
+        "animate_param_num": 0,
+        "next_index": 4294967295,
+        "child_index": 4294967295,
+        "name_offset": 139,
+        "dti_id": 1332881660,
+        "init_param_index": 166,
+        "obj_sequence_index": 36,
+        "extend_data_offset": 80
+       }
+      ],
+      "obj_sequences": [
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 182,
+        "param_index": 0
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 182,
+        "param_index": 0
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 182,
+        "param_index": 0
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 182,
+        "param_index": 0
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 182,
+        "param_index": 0
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 182,
+        "param_index": 0
+       },
+       {
+        "attr": 0,
+        "init_param_num": 2,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 182,
+        "param_index": 0
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 1,
+        "loop_start": 0,
+        "frame_count": 29,
+        "init_param_index": 184,
+        "param_index": 0
+       },
+       {
+        "attr": 0,
+        "init_param_num": 1,
+        "param_num": 1,
+        "loop_start": 0,
+        "frame_count": 9,
+        "init_param_index": 184,
+        "param_index": 1
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 1,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 185,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 1,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 186,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 1,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 187,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 188,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 2,
+        "loop_start": 0,
+        "frame_count": 29,
+        "init_param_index": 188,
+        "param_index": 2
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 188,
+        "param_index": 4
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 188,
+        "param_index": 4
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 188,
+        "param_index": 4
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 188,
+        "param_index": 4
+       },
+       {
+        "attr": 0,
+        "init_param_num": 1,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 188,
+        "param_index": 4
+       },
+       {
+        "attr": 0,
+        "init_param_num": 1,
+        "param_num": 2,
+        "loop_start": 0,
+        "frame_count": 29,
+        "init_param_index": 189,
+        "param_index": 4
+       },
+       {
+        "attr": 0,
+        "init_param_num": 1,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 190,
+        "param_index": 6
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 191,
+        "param_index": 6
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 2,
+        "loop_start": 0,
+        "frame_count": 29,
+        "init_param_index": 191,
+        "param_index": 6
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 191,
+        "param_index": 8
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 191,
+        "param_index": 8
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 191,
+        "param_index": 8
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 191,
+        "param_index": 8
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 191,
+        "param_index": 8
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 191,
+        "param_index": 8
+       },
+       {
+        "attr": 0,
+        "init_param_num": 0,
+        "param_num": 0,
+        "loop_start": 0,
+        "frame_count": 0,
+        "init_param_index": 191,
+        "param_index": 8
+       }
+      ],
+      "init_params": [
+       {
+        "param_type": 18,
+        "prop_name_offset": 396,
+        "value": {
+         "control_point": {
+          "horizontal": "left",
+          "vertical": "top"
+         }
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [-12.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [30]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 526,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 531,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 544,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 557,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 570,
+        "value": {
+         "vectors": [
+          [1.0, 1.0, 1.0, 1.0]
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 581,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 591,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 600,
+        "value": {
+         "vectors": [
+          [255.0, 255.0, 255.0, 255.0]
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 396,
+        "value": {
+         "control_point": {
+          "horizontal": "center",
+          "vertical": "top"
+         }
+        }
+       },
+       {
+        "param_type": 8,
+        "prop_name_offset": 606,
+        "value": {
+         "ints": [1]
+        }
+       },
+       {
+        "param_type": 14,
+        "prop_name_offset": 611,
+        "value": {
+         "ints": [-1]
+        }
+       },
+       {
+        "param_type": 14,
+        "prop_name_offset": 623,
+        "value": {
+         "ints": [-1]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 635,
+        "value": {
+         "vectors": [
+          [64.0, 64.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 644,
+        "value": {
+         "inline": 2
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 658,
+        "value": {
+         "text_layout": {
+          "horizontal": "center",
+          "vertical": "top"
+         }
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 665,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 678,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 690,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 703,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 713,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [16.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [20]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 723,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 740,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 753,
+        "value": {
+         "vectors": [
+          [600.0, 128.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 758,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 766,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 396,
+        "value": {
+         "control_point": {
+          "horizontal": "center",
+          "vertical": "center"
+         }
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 777,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 782,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 740,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 753,
+        "value": {
+         "vectors": [
+          [512.0, 66.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 7,
+        "prop_name_offset": 790,
+        "value": {
+         "ints": [4]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 798,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 805,
+        "value": {
+         "vectors": [
+          [255.0, 255.0, 255.0, 255.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 817,
+        "value": {
+         "vectors": [
+          [0.0, 959.0, 512.0, 1025.0]
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 766,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 396,
+        "value": {
+         "control_point": {
+          "horizontal": "center",
+          "vertical": "center"
+         }
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 777,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [-45.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 782,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 740,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 753,
+        "value": {
+         "vectors": [
+          [256.0, 48.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 7,
+        "prop_name_offset": 790,
+        "value": {
+         "ints": [4]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 798,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 805,
+        "value": {
+         "vectors": [
+          [255.0, 255.0, 255.0, 255.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 817,
+        "value": {
+         "vectors": [
+          [390.0, 808.0, 646.0, 856.0]
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 396,
+        "value": {
+         "control_point": {
+          "horizontal": "left",
+          "vertical": "top"
+         }
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [25.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [40.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [20]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 526,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 531,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 544,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 557,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 570,
+        "value": {
+         "vectors": [
+          [1.0, 1.0, 1.0, 1.0]
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 766,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 396,
+        "value": {
+         "control_point": {
+          "horizontal": "center",
+          "vertical": "center"
+         }
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 777,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 782,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 740,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 753,
+        "value": {
+         "vectors": [
+          [158.0, 256.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 7,
+        "prop_name_offset": 790,
+        "value": {
+         "ints": [6]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 798,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 805,
+        "value": {
+         "vectors": [
+          [255.0, 255.0, 255.0, 255.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 817,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 158.0, 256.0]
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 396,
+        "value": {
+         "control_point": {
+          "horizontal": "left",
+          "vertical": "top"
+         }
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [5.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [40.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 526,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 531,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 544,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 557,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 570,
+        "value": {
+         "vectors": [
+          [1.0, 1.0, 1.0, 1.0]
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 766,
+        "value": {
+         "inline": 5
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 777,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [20]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [10.000001]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 740,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 7,
+        "prop_name_offset": 790,
+        "value": {
+         "ints": [5]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 805,
+        "value": {
+         "vectors": [
+          [255.0, 255.0, 255.0, 255.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 766,
+        "value": {
+         "inline": 5
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 777,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [-20.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 740,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 7,
+        "prop_name_offset": 790,
+        "value": {
+         "ints": [5]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 805,
+        "value": {
+         "vectors": [
+          [255.0, 255.0, 255.0, 255.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 544,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 570,
+        "value": {
+         "vectors": [
+          [1.0, 1.0, 1.0, 1.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 544,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 830,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 835,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 850,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 526,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 531,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 557,
+        "value": {
+         "inline": 2
+        }
+       },
+       {
+        "param_type": 13,
+        "prop_name_offset": 860,
+        "value": {
+         "ints": [-1]
+        }
+       },
+       {
+        "param_type": 11,
+        "prop_name_offset": 871,
+        "value": {
+         "ints": [1]
+        }
+       },
+       {
+        "param_type": 16,
+        "prop_name_offset": 883,
+        "value": {
+         "ints": [1]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 894,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 777,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 830,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 835,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [10]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 900,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 909,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 850,
+        "value": {
+         "inline": 5
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 723,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [-39.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 526,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 531,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 557,
+        "value": {
+         "inline": 2
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 536,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 830,
+        "value": {
+         "bools": [
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "prop_name_offset": 835,
+        "value": {
+         "bools": [
+          false
+         ]
+        }
+       },
+       {
+        "param_type": 1,
+        "prop_name_offset": 424,
+        "value": {
+         "ints": [0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 900,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 909,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 850,
+        "value": {
+         "inline": 5
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 723,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 433,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 17,
+        "prop_name_offset": 451,
+        "value": {
+         "inline": 1
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 469,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 485,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 501,
+        "value": {
+         "inline": 3
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 409,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 414,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 419,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 526,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 531,
+        "value": {
+         "floats": [1.0]
+        }
+       },
+       {
+        "param_type": 2,
+        "prop_name_offset": 517,
+        "value": {
+         "floats": [0.0]
+        }
+       },
+       {
+        "param_type": 18,
+        "prop_name_offset": 557,
+        "value": {
+         "inline": 0
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 570,
+        "value": {
+         "vectors": [
+          [1.0, 1.0, 1.0, 1.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "prop_name_offset": 544,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       }
+      ],
+      "params": [
+       {
+        "param_type": 4,
+        "key_num": 3,
+        "parent_id": 29,
+        "prop_name_offset": 570,
+        "frame_offset": 0,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [1.0, 1.0, 1.0, 1.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "key_num": 2,
+        "parent_id": 29,
+        "prop_name_offset": 570,
+        "frame_offset": 3,
+        "value": {
+         "vectors": [
+          [1.0, 1.0, 1.0, 1.0],
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "key_num": 3,
+        "parent_id": 27,
+        "prop_name_offset": 544,
+        "frame_offset": 5,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [255.0, 255.0, 255.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "key_num": 5,
+        "parent_id": 27,
+        "prop_name_offset": 570,
+        "frame_offset": 8,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0],
+          [1.0, 1.0, 1.0, 0.8125],
+          [1.0, 1.0, 1.0, 1.0],
+          [0.52, 0.52, 0.52, 0.52],
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 2,
+        "key_num": 4,
+        "parent_id": 20,
+        "prop_name_offset": 526,
+        "frame_offset": 13,
+        "value": {
+         "floats": [0.0, 0.5, 2.0, 2.5]
+        }
+       },
+       {
+        "param_type": 2,
+        "key_num": 4,
+        "parent_id": 20,
+        "prop_name_offset": 531,
+        "frame_offset": 17,
+        "value": {
+         "floats": [0.0, 0.5, 2.0, 2.5]
+        }
+       },
+       {
+        "param_type": 4,
+        "key_num": 2,
+        "parent_id": 24,
+        "prop_name_offset": 544,
+        "frame_offset": 21,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 4,
+        "key_num": 4,
+        "parent_id": 24,
+        "prop_name_offset": 570,
+        "frame_offset": 23,
+        "value": {
+         "vectors": [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [1.0, 1.0, 1.0, 1.0],
+          [1.0, 1.0, 1.0, 0.0]
+         ]
+        }
+       },
+       {
+        "param_type": 15,
+        "key_num": 2,
+        "parent_id": 1,
+        "prop_name_offset": 920,
+        "frame_offset": 27,
+        "value": {
+         "inline": 92
+        }
+       },
+       {
+        "param_type": 16,
+        "key_num": 1,
+        "parent_id": 2,
+        "prop_name_offset": 883,
+        "frame_offset": 29,
+        "value": {
+         "ints": [3]
+        }
+       },
+       {
+        "param_type": 16,
+        "key_num": 1,
+        "parent_id": 2,
+        "prop_name_offset": 883,
+        "frame_offset": 30,
+        "value": {
+         "ints": [1]
+        }
+       },
+       {
+        "param_type": 15,
+        "key_num": 2,
+        "parent_id": 1,
+        "prop_name_offset": 920,
+        "frame_offset": 31,
+        "value": {
+         "inline": 96
+        }
+       },
+       {
+        "param_type": 16,
+        "key_num": 1,
+        "parent_id": 2,
+        "prop_name_offset": 883,
+        "frame_offset": 33,
+        "value": {
+         "ints": [2]
+        }
+       },
+       {
+        "param_type": 3,
+        "key_num": 3,
+        "parent_id": 5,
+        "prop_name_offset": 928,
+        "frame_offset": 34,
+        "value": {
+         "bools": [
+          true,
+          true,
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "key_num": 3,
+        "parent_id": 3,
+        "prop_name_offset": 928,
+        "frame_offset": 37,
+        "value": {
+         "bools": [
+          true,
+          true,
+          true
+         ]
+        }
+       },
+       {
+        "param_type": 3,
+        "key_num": 3,
+        "parent_id": 2,
+        "prop_name_offset": 928,
+        "frame_offset": 40,
+        "value": {
+         "bools": [
+          true,
+          true,
+          true
+         ]
+        }
+       }
+      ],
+      "instances": [
+       {
+        "id": 2,
+        "attr": 0,
+        "next_index": 4294967295,
+        "child_index": 4294967295,
+        "init_param_num": 22,
+        "name_offset": 0,
+        "dti_id": 497711579,
+        "init_param_index": 191,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 3,
+        "attr": 0,
+        "next_index": 4294967295,
+        "child_index": 0,
+        "init_param_num": 20,
+        "name_offset": 144,
+        "dti_id": 1100687399,
+        "init_param_index": 213,
+        "extend_data_offset": 4294967295
+       },
+       {
+        "id": 5,
+        "attr": 0,
+        "next_index": 4294967295,
+        "child_index": 1,
+        "init_param_num": 22,
+        "name_offset": 153,
+        "dti_id": 1100687399,
+        "init_param_index": 233,
+        "extend_data_offset": 4294967295
+       }
+      ],
+      "flows": [
+       {
+        "id": 1,
+        "flow_type": 0,
+        "attr": 0,
+        "name_offset": 158,
+        "next_index": 4
+       },
+       {
+        "id": 2,
+        "flow_type": 1,
+        "attr": 0,
+        "name_offset": 164,
+        "next_index": 0
+       },
+       {
+        "id": 5,
+        "flow_type": 2,
+        "attr": 0,
+        "name_offset": 168,
+        "next_index": 0
+       },
+       {
+        "id": 3,
+        "flow_type": 2,
+        "attr": 0,
+        "name_offset": 180,
+        "next_index": 1
+       },
+       {
+        "id": 4,
+        "flow_type": 2,
+        "attr": 0,
+        "name_offset": 188,
+        "next_index": 2
+       }
+      ],
+      "flow_processes": [
+       {
+        "is_loop": 0,
+        "loop_start": 0,
+        "total_frame": 9,
+        "param_num": 2,
+        "param_index": 8,
+        "action_num": 0,
+        "end_condition_type": 0,
+        "end_condition_param": 0,
+        "next_index": 1,
+        "action_index": 0
+       },
+       {
+        "is_loop": 0,
+        "loop_start": 0,
+        "total_frame": 0,
+        "param_num": 1,
+        "param_index": 10,
+        "action_num": 0,
+        "end_condition_type": 3,
+        "end_condition_param": 2,
+        "next_index": 2,
+        "action_index": 0
+       },
+       {
+        "is_loop": 0,
+        "loop_start": 0,
+        "total_frame": 29,
+        "param_num": 2,
+        "param_index": 11,
+        "action_num": 0,
+        "end_condition_type": 0,
+        "end_condition_param": 0,
+        "next_index": 3,
+        "action_index": 0
+       }
+      ],
+      "flow_inputs": [],
+      "flow_switches": [],
+      "flow_functions": [],
+      "actions": [],
+      "input_conditions": [],
+      "switch_operators": [],
+      "switch_conditions": [],
+      "variables": [
+       {
+        "id": 2,
+        "is_loop_value": false,
+        "name_offset": 199,
+        "dti_id": 1022169983,
+        "init": 0,
+        "min": 0,
+        "max": 100000
+       }
+      ],
+      "textures": [
+       {
+        "id": 4,
+        "rtype": 0,
+        "resize": false,
+        "l": 0,
+        "t": 0,
+        "r": 1024,
+        "b": 1024,
+        "clamp": [0.0, 0.0, 1.0, 1.0],
+        "inv_size": [0.0009765625, 0.0009765625],
+        "path_offset": 211,
+        "name_offset": 242
+       },
+       {
+        "id": 5,
+        "rtype": 0,
+        "resize": false,
+        "l": 0,
+        "t": 0,
+        "r": 256,
+        "b": 256,
+        "clamp": [0.0, 0.0, 1.0, 1.0],
+        "inv_size": [0.00390625, 0.00390625],
+        "path_offset": 251,
+        "name_offset": 274
+       },
+       {
+        "id": 6,
+        "rtype": 0,
+        "resize": false,
+        "l": 0,
+        "t": 0,
+        "r": 256,
+        "b": 256,
+        "clamp": [0.0, 0.0, 1.0, 1.0],
+        "inv_size": [0.00390625, 0.00390625],
+        "path_offset": 283,
+        "name_offset": 306
+       }
+      ],
+      "fonts": [
+       {
+        "id": 0,
+        "path_offset": 315
+       },
+       {
+        "id": 1,
+        "path_offset": 343
+       }
+      ],
+      "font_filters": [
+       {
+        "GradationOverlay": {
+         "id": 2,
+         "texture": {
+          "dti_id": 606035435,
+          "path_offset": 372
+         }
+        }
+       },
+       {
+        "Border": {
+         "id": 1,
+         "border_type": 0,
+         "distance": 1,
+         "color": 4278190080
+        }
+       }
+      ],
+      "messages": [],
+      "gui_resources": [],
+      "general_resources": [],
+      "camera_settings": [],
+      "keys": [
+       {
+        "frame": 0,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 20,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 29,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 9,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 13,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 16,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 13,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 16,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 20,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 29,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 16,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 21,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 29,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 16,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 21,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 29,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 10,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 10,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 16,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 29,
+        "mode": 3,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 2,
+        "curve_offset": 0
+       },
+       {
+        "frame": 9,
+        "mode": 2,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 2,
+        "curve_offset": 0
+       },
+       {
+        "frame": 29,
+        "mode": 2,
+        "curve_offset": 0
+       },
+       {
+        "frame": 0,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 3,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 4,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 5,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 3,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 4,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 5,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 3,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 4,
+        "mode": 0,
+        "curve_offset": 0
+       },
+       {
+        "frame": 5,
+        "mode": 0,
+        "curve_offset": 0
+       }
+      ],
+      "extend_data": [
+       {
+        "TextureSet": {
+         "vertex_buffer_offset": 0,
+         "rects": [
+          [-140.0, -140.0, 0.0, 0.0],
+          [0.0, -140.0, 140.0, 0.0],
+          [-140.0, 0.0, 0.0, 140.0],
+          [0.0, 0.0, 140.0, 140.0]
+         ]
+        }
+       },
+       {
+        "TextureSet": {
+         "vertex_buffer_offset": 22,
+         "rects": [
+          [-256.0, -256.0, 0.0, 0.0],
+          [0.0, -256.0, 256.0, 0.0],
+          [-256.0, 0.0, 0.0, 256.0],
+          [0.0, 0.0, 256.0, 256.0]
+         ]
+        }
+       }
+      ],
+      "strings": [
+       "msg_joblvup",
+       "DEFAULT",
+       "FADE_IN",
+       "FADE_OUT",
+       "Null_txt",
+       "ColorAdjust0",
+       "m_lvup",
+       "local",
+       "local2",
+       "Null_ef",
+       "ColorAdjust",
+       "symbol00",
+       "Null_flash",
+       "ColorAdjust_ef",
+       "ef01",
+       "ef00",
+       "Null_all",
+       "Null",
+       "Start",
+       "End",
+       "joblvup_out",
+       "joblvup",
+       "joblvup_in",
+       "change_flow",
+       "ui\\07_localize\\jpn\\word_ID_jpn",
+       "Texture1",
+       "ui\\01_hud\\levelup00_ID",
+       "Texture2",
+       "ui\\01_hud\\levelup01_ID",
+       "Texture3",
+       "ui\\00_font\\ddo_font_jpn_win",
+       "ui\\00_font\\ddo_font_number02",
+       "ui\\00_font\\font_gra0_ID",
+       "ControlPoint",
+       "PosX",
+       "PosY",
+       "PosZ",
+       "Priority",
+       "ReferencePosition",
+       "ReferenceRotation",
+       "ReferenceScaleX",
+       "ReferenceScaleY",
+       "ReferenceScaleZ",
+       "Rotation",
+       "SclX",
+       "SclY",
+       "Visible",
+       "AmbientColor",
+       "ColorControl",
+       "ColorScale",
+       "AutoScale",
+       "AutoWrap",
+       "Color",
+       "Font",
+       "FontFilter0",
+       "FontFilter1",
+       "FontSize",
+       "IconColorType",
+       "Layout",
+       "LetterHAlign",
+       "LetterSpace",
+       "LetterVAlign",
+       "LineSpace",
+       "Monospace",
+       "ResolutionAdjust",
+       "SamplerState",
+       "Size",
+       "UseRuby",
+       "BlendState",
+       "Mask",
+       "Reverse",
+       "Texture",
+       "Tiling",
+       "VertexColor",
+       "mTextureRect",
+       "Play",
+       "Mouse Reaction",
+       "Alignment",
+       "ResourceId",
+       "AnimationId",
+       "SequenceId",
+       "Speed",
+       "DrawPass",
+       "DepthState",
+       "Event00",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      "vertices": [
+       {
+        "x": -140.0,
+        "y": -140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": -140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": -140.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": -140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": -140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 140.0,
+        "y": -140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 140.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": 140.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": -140.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": -140.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": -140.0,
+        "y": 140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": 140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": 140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 140.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 140.0,
+        "y": 140.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 0.5
+       },
+       {
+        "x": -256.0,
+        "y": -256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": -256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": -256.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": -256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": -256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 256.0,
+        "y": -256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 256.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": 256.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": -256.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": -256.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": -256.0,
+        "y": 256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": 256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": 256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 255.5
+       },
+       {
+        "x": 256.0,
+        "y": 0.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 255.5
+       },
+       {
+        "x": 0.0,
+        "y": 256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 0.5,
+        "v": 0.5
+       },
+       {
+        "x": 256.0,
+        "y": 256.0,
+        "z": 0.0,
+        "color": 0,
+        "u": 255.5,
+        "v": 0.5
+       }
+      ],
+      "absent": [
+       "camera_settings"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

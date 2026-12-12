@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "59926a3ce87eb3e0521b4085a3541a4bfd83f4bc155b47868885cd6fe5e1e838"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3769521949,
+       "hash_b": 2854619398,
+       "name": "q00020040_00_35",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3769521949,
+       "hash_b": 2854619398,
+       "name": "q00020040_00_35",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 930279793,
+       "hash_b": 1872299345,
+       "name": "q00020040_00_1623",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1211657910,
+       "hash_b": 328922925,
+       "name": "q00020040_00_1624",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3415090828,
+       "hash_b": 1918589930,
+       "name": "q00020040_00_1987",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3524688889,
+       "hash_b": 3133641715,
+       "name": "q00020040_00_1767",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3033973248,
+       "hash_b": 353101492,
+       "name": "q00020040_00_1768",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1245969806,
+       "hash_b": 3976987212,
+       "name": "q00020040_00_1766",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3496863937,
+       "hash_b": 1146185362,
+       "name": "q00020040_00_1625",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2749522969,
+       "hash_b": 3155022931,
+       "name": "q00020040_00_1626",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1001906798,
+       "hash_b": 3955639788,
+       "name": "q00020040_00_1627",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2315570352,
+       "hash_b": 3427586588,
+       "name": "q00020040_00_1630",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Exploring the Den of Monsters",
+      "Search Bloodbane Isle for clues on Cecily's lost memories",
+      "Speak to Klaus",
+      "Speak to Zerkin in Cave Harbor",
+      "Board the ship at the pier to Bloodbane Isle",
+      "Speak to Gurdolin",
+      "Go to the Reconnaissance Expedition Garrison and activate the Portcrystal there",
+      "Speak to the Area Master, Bertrand",
+      "Speak to Gurdolin",
+      "Go to the nearby cave",
+      "Explore the cave interior",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

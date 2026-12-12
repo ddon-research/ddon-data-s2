@@ -1,0 +1,11 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\mt\\mt_atribase",
+   "type_id": 121863374,
+   "quality": 2
+  }
+ ]
+}

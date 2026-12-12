@@ -1,0 +1,685 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "148ea9cf403963c213ab80034bbd2ce608b459c4c8dc9de25667ce990d646b26"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3207836594,
+       "hash_b": 1929395385,
+       "name": "title_change_job_skill",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1736631405,
+       "hash_b": 802169261,
+       "name": "title_change_skill",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1437167557,
+       "hash_b": 3106717695,
+       "name": "option_change_job",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3880005913,
+       "hash_b": 4084399546,
+       "name": "option_change_skill",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2835286820,
+       "hash_b": 4264126546,
+       "name": "option_change_ability",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3484293055,
+       "hash_b": 2743608042,
+       "name": "heading_change_skill_ability",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3800662929,
+       "hash_b": 1933347726,
+       "name": "tab_normal_skill",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3905500164,
+       "hash_b": 1607618918,
+       "name": "tab_custom_skill",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1875326621,
+       "hash_b": 2230166927,
+       "name": "tab_ability",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1938091778,
+       "hash_b": 4196694561,
+       "name": "button_get",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 546773695,
+       "hash_b": 3638797501,
+       "name": "button_levelup",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2444736992,
+       "hash_b": 510185331,
+       "name": "button_levelmax",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 713424687,
+       "hash_b": 2887181669,
+       "name": "heading_current_skill",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3197590535,
+       "hash_b": 3981012126,
+       "name": "heading_current_ability",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1560726317,
+       "hash_b": 1121684326,
+       "name": "option_filter",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 939153523,
+       "hash_b": 3161537142,
+       "name": "option_preset",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2296434103,
+       "hash_b": 2134214946,
+       "name": "option_apply",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3587287598,
+       "hash_b": 229212490,
+       "name": "option_overwrite",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2570626808,
+       "hash_b": 3992486503,
+       "name": "option_rename",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 474532206,
+       "hash_b": 3964299459,
+       "name": "error_joblevel",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 518014560,
+       "hash_b": 3910206105,
+       "name": "error_jp",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3600735280,
+       "hash_b": 889076978,
+       "name": "error_both",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3775034395,
+       "hash_b": 1195846043,
+       "name": "dialog_job_change",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1372658054,
+       "hash_b": 522875431,
+       "name": "dialog_learn",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 858287199,
+       "hash_b": 3805849608,
+       "name": "dialog_lvup",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3171588601,
+       "hash_b": 2110020782,
+       "name": "dropdown_ability_search",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1642123889,
+       "hash_b": 3516869973,
+       "name": "announce_ability_search_result",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1421892799,
+       "hash_b": 2481973712,
+       "name": "job_infomation_window_title_infomation",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2019259221,
+       "hash_b": 4127169825,
+       "name": "job_infomation_window_heading_caption",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3364550699,
+       "hash_b": 3663834690,
+       "name": "job_infomation_window_heading_weapon",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 455900902,
+       "hash_b": 3296604512,
+       "name": "heading_normal_skill",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1671486295,
+       "hash_b": 206673807,
+       "name": "heading_custom_skill",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2700637690,
+       "hash_b": 4238026872,
+       "name": "heading_ability",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3643984175,
+       "hash_b": 671929622,
+       "name": "heading_command",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 152607914,
+       "hash_b": 129929279,
+       "name": "error_cost_over",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1599335133,
+       "hash_b": 1863302163,
+       "name": "error_set_already",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3350917759,
+       "hash_b": 354199846,
+       "name": "ability_type_secret",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1986418488,
+       "hash_b": 4156022413,
+       "name": "heading_change_skill_ability_eng",
+       "link": 4
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2316479882,
+       "hash_b": 579900335,
+       "name": "custom_skill_cmd_title",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 679110675,
+       "hash_b": 2224872733,
+       "name": "custom_skill_cmd_remove",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 4093881946,
+       "hash_b": 2449207372,
+       "name": "btn_guide_set_ability",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3123974809,
+       "hash_b": 4084792015,
+       "name": "btn_guide_sub_menu",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2483460097,
+       "hash_b": 1538860793,
+       "name": "ability_search_check_all",
+       "link": 13
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 3976403520,
+       "hash_b": 3136816884,
+       "name": "title_preset_ability",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 861148208,
+       "hash_b": 3392773639,
+       "name": "need_level_to_get",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 591748980,
+       "hash_b": 881829042,
+       "name": "error_server_request_fail",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 832072131,
+       "hash_b": 2513449810,
+       "name": "get_conditions",
+       "link": 2
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 2993257356,
+       "hash_b": 2694576281,
+       "name": "need_jp_to_get",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2346886280,
+       "hash_b": 1908742462,
+       "name": "level_up_conditions",
+       "link": 39
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3656203063,
+       "hash_b": 3811873490,
+       "name": "heading_skill",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1363891597,
+       "hash_b": 1510173026,
+       "name": "preset_default_name",
+       "link": 28
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3617298156,
+       "hash_b": 735854085,
+       "name": "preset_unregist",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 171914475,
+       "hash_b": 77029034,
+       "name": "job_change_error_capacity_over",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 13973596,
+       "hash_b": 1944807952,
+       "name": "job_change_error_no_weapon",
+       "link": -1
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 505395467,
+       "hash_b": 3902595021,
+       "name": "job_change_error_certain_reason",
+       "link": 16
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 693426582,
+       "hash_b": 3073682133,
+       "name": "release_condition_master_subject",
+       "link": 64
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1827036862,
+       "hash_b": 3548293355,
+       "name": "job_msg_job",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3864532817,
+       "hash_b": 401746584,
+       "name": "job_msg_category",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 2304702294,
+       "hash_b": 1798018877,
+       "name": "job_msg_normal_skill_j",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3904941191,
+       "hash_b": 3776026432,
+       "name": "job_msg_custom_skill_j",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 2199303514,
+       "hash_b": 1965919287,
+       "name": "job_msg_total_job_level",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1160733118,
+       "hash_b": 305830948,
+       "name": "job_cahnge_no_ability_notice",
+       "link": 6
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2112505332,
+       "hash_b": 769865012,
+       "name": "need_splimit_to_get",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 1418315384,
+       "hash_b": 171984877,
+       "name": "need_splimit_to_get_skill_info",
+       "link": 17
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 4191458433,
+       "hash_b": 3093098863,
+       "name": "btn_guide_change_skill_pallet",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 1423883671,
+       "hash_b": 4269363597,
+       "name": "btn_guide_change_pp_mode",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 3115079708,
+       "hash_b": 1239305221,
+       "name": "dialog_ability_learn",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 2451030773,
+       "hash_b": 2940757962,
+       "name": "dialog_ability_lvup",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 3023563596,
+       "hash_b": 2559385058,
+       "name": "ability_search_learn_check",
+       "link": 30
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 874155404,
+       "hash_b": 1988180618,
+       "name": "ability_search_not_learn_check",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 1682183969,
+       "hash_b": 1481438015,
+       "name": "ability_search_header_cost",
+       "link": 58
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 2897320134,
+       "hash_b": 1970323688,
+       "name": "ability_search_cost_over",
+       "link": 25
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 3158906989,
+       "hash_b": 1187976042,
+       "name": "ability_search_cost_under",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "転職・戦技補佐",
+      "戦技補佐",
+      "Change Vocation",
+      "スキル習得/装備",
+      "アビリティ習得/装備",
+      "Learn/Equip Skills and Augments",
+      "Core Skills",
+      "Custom Skills",
+      "Augments",
+      "習得",
+      "LV.UP",
+      "LV.MAX",
+      "Set Custom Skill",
+      "Set Augment",
+      "Filter",
+      "Preset List",
+      "Equip Preset",
+      "Register Equipped Augments",
+      "Rename Preset",
+      "Your job level is not high enough.",
+      "You do not have enough <UNIT JP>.",
+      "Your job level and <UNIT JP> are insufficient.",
+      "Are you sure you want to change vocation\r\nto <NAME JOB>?",
+      "Are you sure you want to spend <VAL JP> to learn this?",
+      "Are you sure you want to spend <VAL JP>\r\nto level it up?",
+      "Search Results",
+      "Found <VAL> results.",
+      "Information",
+      "Details",
+      "Weapons",
+      "Core Skills",
+      "Custom Skills",
+      "Augments",
+      "Command",
+      "You have reached maximum augment cost.",
+      "That augment is already set.",
+      "Secret Augments",
+      "Skills/Augments",
+      "操作選択",
+      "Remove",
+      "Set Augment",
+      "Sub Menu",
+      "All",
+      "Ability Set",
+      "Job Level: <VAL>",
+      "通信リクエストに失敗しました",
+      "Learning Conditions",
+      "Job Points: <VAL>",
+      "Level Up Requirements",
+      "Skills",
+      "Preset #",
+      "Unregistered",
+      "Your Storage Box is full.",
+      "There is no available weapon.",
+      "Failed to change vocation.",
+      "Clear the Job Master challenge.",
+      "Vocation",
+      "Category",
+      "Core Skills",
+      "Custom Skills",
+      "Total <VAL LV>",
+      "Your augments have been reset.",
+      "Special Conditions",
+      "Unlocked by clearing special conditions.",
+      "Switch Skill Palette",
+      "Switch <UNIT XP>/<UNIT PP>",
+      "<VAL>の\r\n<VAL JP>を消費して習得します\r\nよろしいですか？",
+      "<VAL>の\r\n<VAL JP>を消費してレベルアップします\r\nよろしいですか？",
+      "習得済み",
+      "未修得",
+      "コスト",
+      "以上",
+      "以下"
+     ]
+    }
+   }
+  }
+ }
+}

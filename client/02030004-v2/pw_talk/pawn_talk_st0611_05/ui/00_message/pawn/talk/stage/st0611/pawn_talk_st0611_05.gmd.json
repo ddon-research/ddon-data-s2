@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "古き民の家――廃墟とはいえ\r\nまったく立派なものです\r\n掃除すれば、すぐにでも住めるのでは？",
+      "バンデッドに占拠されている遺跡や\r\nその他の空き屋を、ゾマのように村として\r\n活用できれば辺境も賑わいそうですが",
+      "なかなかいい石材を使っているようです\r\nあまりレスタニアの中部や南部では\r\n見ない色ですね"
+     ]
+    }
+   }
+  }
+ }
+}

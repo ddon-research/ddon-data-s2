@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "まさか――\r\n命が――おれの命が――",
+      "生きたい――\r\n死にたくない――",
+      "《ゲート》を開くのは――おれなのに――",
+      "よし、器を回収するんだ",
+      "神殿へ帰ろう\r\n命を白竜に捧げるんだ"
+     ]
+    }
+   }
+  }
+ }
+}

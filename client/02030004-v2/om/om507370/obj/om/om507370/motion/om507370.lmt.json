@@ -1,0 +1,198 @@
+{
+ "class": "rMotionList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "motion_list": {
+    "V67": {
+     "blocks": [
+      {
+       "Motion": {
+        "param": 1,
+        "frame_num": 241,
+        "loop_frame": 0,
+        "base_trans": [0.0, 0.0, 0.0, 0.0],
+        "base_quat": [0.0, 0.0, 0.0, 1.0],
+        "attr": 1,
+        "seq_num": 4,
+        "duplicate": 0,
+        "reserved": 0,
+        "seq_info": 4
+       }
+      },
+      {
+       "Params": [
+        {
+         "kind": 2,
+         "usage": 3,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 4,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 5,
+         "jnt_type": 0,
+         "jnt_no": 255,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 2,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 0,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        },
+        {
+         "kind": 11,
+         "usage": 0,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "keys": 3,
+         "value": [0.0, 0.0, 0.0, 1.0],
+         "ex": 2
+        },
+        {
+         "kind": 1,
+         "usage": 1,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [0.0, 0.0, 0.0, 1.0]
+        },
+        {
+         "kind": 1,
+         "usage": 2,
+         "jnt_type": 0,
+         "jnt_no": 1,
+         "weight": 1.0,
+         "value": [1.0, 1.0, 1.0, 0.0]
+        }
+       ]
+      },
+      {
+       "ParamEx": {
+        "range": [1.9999063, 1.0, 1.0, 0.9912631],
+        "bottom": [-0.99994445, 0.0, 0.0, 0.008736883]
+       }
+      },
+      {
+       "Keys": "/x/+XwAg/h8J4P0fIOD9L2ig/V9hIfovsiH4H85h9x/e4fYf4uH2L89h9y+gofgvVWH6L/Ig/C93oP0v5d/9L0Df/C+Hnvk/VJ3vPwGc3T+UGsJPkdiMX/iVLS/q1P0uxlPELo5Sfy5GES4+SI+cPUKN7uwaBZU438OIJy2D2CaUwi0WOIK8Fe6BWCWvwf0Up4HwFKwB+STKASUV14E3FeDBRBXmAU0V6EFQFefBThXjwUgV20E+FdGBLyW0gQUlj4HLJGIBgyQxwSwk/YDJI8lAWiOXgOAyVkAYMiXAPkEIQAlgyf+VUUa/NGMyfin1VfmzeTg2dlvLc4dMyzFDTcpv403Q7Wg+YCy8Pv8qAj+w6Ts/d6hqP1injz9VJqxPHOXITwCk3T8/o+g/kaLwP/ch9j9v4fk//SD8P54g/T9W4P0/I+D9Pwbg/T//H/4P"
+      },
+      {
+       "Sequences": [
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 5
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 6
+        },
+        {
+         "work": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 7
+        },
+        {
+         "work": [100, 110, 120, 99, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+         "seq": 8
+        }
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 241]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 241]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 241]
+       ]
+      },
+      {
+       "Sequence": [
+        [0, 6],
+        [2, 1],
+        [0, 13],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [12, 1],
+        [0, 11],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [1, 1],
+        [0, 9],
+        [2, 1],
+        [0, 38]
+       ]
+      }
+     ],
+     "motions": [0]
+    }
+   }
+  }
+ }
+}

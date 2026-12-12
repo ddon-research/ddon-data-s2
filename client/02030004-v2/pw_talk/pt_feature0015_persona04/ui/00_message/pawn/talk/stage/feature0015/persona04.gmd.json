@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "独特ともいえる雄大な光景――\r\n足を止めて眺める価値はある",
+      "高所から崖沿いに降りられる様子\r\n足元には十分な注意を",
+      "レスタニアとの違いを知ることで\r\nレスタニアの特色をも学ぶ、良き機会と考える",
+      "白き岩壁は石灰質の土壌によるものと思われる\r\n柔らかい性質ゆえ、水や風の影響を受けやすい",
+      "周辺にはピクシーが多い様子\r\n侵食による被害は軽微かと――"
+     ]
+    }
+   }
+  }
+ }
+}

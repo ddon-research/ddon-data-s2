@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "etc\\wepResTable",
+   "type_id": 478500771,
+   "quality": 2
+  },
+  {
+   "path": "etc\\wepCateResTbl",
+   "type_id": 1091215607,
+   "quality": 2
+  }
+ ]
+}

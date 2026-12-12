@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4dcdb1cd42092bd1658aae02da7b93c82fcac37ff98da46f4df9a2cae9292ac5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1914551813,
+       "hash_b": 67329560,
+       "name": "NORMAL_SKILL_NAME_03_40",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2218781620,
+       "hash_b": 2606235852,
+       "name": "NORMAL_SKILL_NAME_03_41",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1160254246,
+       "hash_b": 3787777521,
+       "name": "NORMAL_SKILL_NAME_03_42",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 725829984,
+       "hash_b": 4047148130,
+       "name": "NORMAL_SKILL_NAME_03_46",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3003795095,
+       "hash_b": 2124397349,
+       "name": "NORMAL_SKILL_NAME_03_43",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 477553731,
+       "hash_b": 352137099,
+       "name": "NORMAL_SKILL_NAME_03_44",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3931419122,
+       "hash_b": 2342941023,
+       "name": "NORMAL_SKILL_NAME_03_45",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3714129105,
+       "hash_b": 1851902646,
+       "name": "NORMAL_SKILL_NAME_03_47",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2932542089,
+       "hash_b": 637517118,
+       "name": "NORMAL_SKILL_NAME_03_48",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1491689272,
+       "hash_b": 3131368426,
+       "name": "NORMAL_SKILL_NAME_03_49",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3465355082,
+       "hash_b": 2233602955,
+       "name": "NORMAL_SKILL_NAME_03_50",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3494771418,
+       "hash_b": 3710960511,
+       "name": "NORMAL_SKILL_NAME_03_60",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Aim",
+      "Loose",
+      "速弓の型",
+      "Keen Sight",
+      "<PADM>Explosive Stance<KEYM>Change Stance",
+      "Prepare Explosive Arrow",
+      "<PADM>Quick Charge Style<KEYM>Fast Change Stance",
+      "Front Kick",
+      "Reload Arrows",
+      "Adept Reload",
+      "Switch Arrows",
+      "Arrowhead Strike"
+     ]
+    }
+   }
+  }
+ }
+}

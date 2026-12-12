@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [1430.4514, 2393.4075, 912.92285, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-695.21967, -50.04687, -518.25256, 0.0],
+       "low": 784,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [1358.4648, 1496.56, 757.77856, 0.0],
+       "vertex_base": 3136,
+       "quant_offset": [-659.3516, 846.8005, -423.2485, 0.0],
+       "low": 127,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [0.0, 0.0, 0.0, 0.0],
+       "vertex_base": 3644,
+       "quant_offset": [0.0, 0.0, 0.0, 0.0],
+       "low": 11,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": true,
+       "high": 12
+      },
+      {
+       "quant_scale": [1430.4514, 2393.4075, 912.92285, 0.0],
+       "vertex_base": 3688,
+       "quant_offset": [-695.21967, -50.04687, -518.25256, 0.0],
+       "low": 231,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 1153,
+       "item_shape": "object origin,weight",
+       "sha256": "77c71524fd52c7ef55db0c3f73b01942055474e9d5c074172dcd888481ce32da"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "class": "rShopGoods",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "shop_goods": {
+    "V259": {
+     "head": {
+      "dmy": 0
+     },
+     "records": [
+      {
+       "category": 3,
+       "category_name": "CATEGORY_ELEMENT",
+       "id": 53,
+       "price": 1,
+       "gold_type": 3,
+       "sale_type": 0,
+       "sale_type_name": "SALE_NORMAL",
+       "requied_favorite": 0,
+       "start_date_year": 2000,
+       "start_date_month": 1,
+       "start_date_day": 1,
+       "end_date_year": 2000,
+       "end_date_month": 1,
+       "end_date_day": 1,
+       "stock_num": 0,
+       "max_stock_num": 0,
+       "replenish_rate": 0,
+       "replenish_type": 0,
+       "replenish_type_name": "REPLENISH_GAME_DAYS",
+       "in_game_days": 0,
+       "real_date_year": 2000,
+       "real_date_month": 1,
+       "real_date_day": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

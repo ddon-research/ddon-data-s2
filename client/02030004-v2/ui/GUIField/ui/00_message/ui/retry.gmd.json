@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4fd12797911c70f5ebcf62d84bc1c121d791521040786f63bdafd060f131ddff"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2169354325,
+       "hash_b": 1370600678,
+       "name": "RETRY_MSG_REVIVE_MENU_STOCK",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4129478800,
+       "hash_b": 2949202771,
+       "name": "RETRY_MSG_SELECT_ANNOUNCE",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3501117728,
+       "hash_b": 1357003859,
+       "name": "RETRY_MSG_NEAR_OUTPOST",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3199874329,
+       "hash_b": 4112636361,
+       "name": "RETRY_MSG_PENALTY_EXP",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3111151117,
+       "hash_b": 900471809,
+       "name": "RETRY_MSG_STOCK_EXP",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 704549335,
+       "hash_b": 824828663,
+       "name": "RETRY_MSG_GOLD_STONE_EXP",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 820931930,
+       "hash_b": 357748987,
+       "name": "RETRY_MSG_DIALOG_GOLD_STONE",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3727914377,
+       "hash_b": 3070886369,
+       "name": "RETRY_MSG_DIALOG_STOCK",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3701580826,
+       "hash_b": 201620420,
+       "name": "RETRY_MSG_DIALOG_GPSHOP_OPEN",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2540562711,
+       "hash_b": 979082771,
+       "name": "RETRY_MSG_REVIVE_MENU_TICKET",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1071298623,
+       "hash_b": 333464121,
+       "name": "RETRY_MSG_REVIVE_MENU_SHOP",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1740256305,
+       "hash_b": 1870425889,
+       "name": "RETRY_MSG_REVIVE_MENU_PENALTY",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3503867233,
+       "hash_b": 2251492024,
+       "name": "RETRY_MSG_DIALOG_PENALTY",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2922665438,
+       "hash_b": 3335024179,
+       "name": "RETRY_MSG_REVIVE_MENU_RIM",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 310573933,
+       "hash_b": 3025964689,
+       "name": "RETRY_MSG_DIALOG_RIM",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Revive with Revival Force",
+      "Please select a revival method.",
+      "Last Camp",
+      "Revive at the last camp.\r\n<COL AA1414>You will be afflicted with the Weakness debilitation.</COL>",
+      "Use a revival force and recover full health.",
+      "Use <VAL> Golden Gemstone and completely recover your strength.\r\nYou will also receive an Invulnerability effect.\r\n(You can open the shop screen if you do not have enough Golden Gemstones)",
+      "Are you sure you want to resurrect with\r\n<VAL> <COL FFFF00>Golden Gemstone</COL>?",
+      "Are you sure you want to resurrect using\r\na <COL FFFF00>revival force?</COL>",
+      "The shop screen will open because you are missing Golden Gemstones.",
+      "Resurrect using <VAL> Golden Gemstone",
+      "Revive with Golden Gemstone",
+      "Revive at Last Camp",
+      "\r\nAre you sure you want to revive\r\nat the last camp?\r\n<COL AA1414>You will be afflicted with\r\nthe Weakness debilitation.</COL>",
+      "Revive with Rift Crystals",
+      "Are you sure you want to resurrect by using\r\n<VAL RIM> <COL FFFF00>Rift Crystals</COL>?"
+     ]
+    }
+   }
+  }
+ }
+}

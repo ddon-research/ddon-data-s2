@@ -1,0 +1,1608 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 1,
+     "category_attribute": 104447,
+     "category_dti_id": 702239321,
+     "category_name": "Scr_OM_Light",
+     "contents_list_num": 19,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1054706567,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "mZoneLinkType",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mInDoors",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 1,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 2,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 3,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 4,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 5,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 6,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 7,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 8,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 9,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 10,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 11,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 13,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 14,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 12,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 15,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 16,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 17,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 18,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "cZoneCategoryUnitCtrl",
+           "Native": true,
+           "Use": true,
+           "mInDoors": false,
+           "mZoneLinkType": 0
+          }
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [],
+     "groups": [
+      {
+       "global_layout_indices": [],
+       "grid": {
+        "grid": {
+         "bounding_aabb": [-40523.76953125, -19705.3671875, -39936.39453125, 0.0, -5765.0751953125, 34202.47265625, -11037.71484375, 0.0],
+         "cell_mode": 0,
+         "cells": {
+          "static": {
+           "infos": [
+            {
+             "leaf_num": 3,
+             "leaf_start": 0,
+             "padding": 0
+            },
+            {
+             "leaf_num": 5,
+             "leaf_start": 16,
+             "padding": 0
+            },
+            {
+             "leaf_num": 6,
+             "leaf_start": 38,
+             "padding": 0
+            },
+            {
+             "leaf_num": 6,
+             "leaf_start": 86,
+             "padding": 0
+            },
+            {
+             "leaf_num": 3,
+             "leaf_start": 3,
+             "padding": 0
+            },
+            {
+             "leaf_num": 7,
+             "leaf_start": 21,
+             "padding": 0
+            },
+            {
+             "leaf_num": 14,
+             "leaf_start": 44,
+             "padding": 0
+            },
+            {
+             "leaf_num": 14,
+             "leaf_start": 92,
+             "padding": 0
+            },
+            {
+             "leaf_num": 7,
+             "leaf_start": 6,
+             "padding": 0
+            },
+            {
+             "leaf_num": 7,
+             "leaf_start": 28,
+             "padding": 0
+            },
+            {
+             "leaf_num": 24,
+             "leaf_start": 58,
+             "padding": 0
+            },
+            {
+             "leaf_num": 21,
+             "leaf_start": 106,
+             "padding": 0
+            },
+            {
+             "leaf_num": 3,
+             "leaf_start": 13,
+             "padding": 0
+            },
+            {
+             "leaf_num": 3,
+             "leaf_start": 35,
+             "padding": 0
+            },
+            {
+             "leaf_num": 4,
+             "leaf_start": 82,
+             "padding": 0
+            },
+            {
+             "leaf_num": 5,
+             "leaf_start": 127,
+             "padding": 0
+            }
+           ],
+           "params": [30, 28, 12, 30, 28, 12, 23, 35, 30, 28, 15, 16, 12, 23, 35, 15, 30, 28, 13, 11, 12, 30, 31, 29, 28, 13, 11, 12, 23, 35, 30, 28, 15, 16, 12, 23, 35, 15, 22, 1, 2, 13, 11, 12, 26, 22, 31, 29, 18, 4, 5, 3, 1, 2, 14, 13, 11, 12, 25, 26, 23, 20, 21, 22, 34, 35, 27, 33, 8, 18, 7, 4, 5, 6, 3, 9, 17, 14, 15, 16, 10, 12, 23, 22, 35, 15, 36, 22, 1, 2, 13, 0, 36, 24, 26, 22, 19, 32, 18, 4, 3, 1, 2, 14, 13, 0, 24, 25, 26, 23, 21, 22, 34, 35, 27, 33, 32, 8, 18, 7, 4, 6, 3, 9, 14, 15, 10, 24, 23, 22, 35, 15]
+          }
+         },
+         "grid_num_x": 4,
+         "grid_num_z": 4
+        },
+        "regist_infos": [
+         {
+          "max": [-8625.919921875, 3909.69921875, -28111.4921875],
+          "min": [-13417.736328125, -2646.90625, -32903.30859375],
+          "param": 0
+         },
+         {
+          "max": [-13213.1728515625, 2113.179443359375, -28542.150390625],
+          "min": [-19605.130859375, -331.130859375, -32749.033203125],
+          "param": 1
+         },
+         {
+          "max": [-13713.1484375, 1870.0931396484375, -32632.1953125],
+          "min": [-17241.228515625, 826.3524169921875, -34041.83984375],
+          "param": 2
+         },
+         {
+          "max": [-10991.4912109375, 1898.2135009765625, -25095.44921875],
+          "min": [-16110.486328125, -4789.888671875, -28678.5546875],
+          "param": 3
+         },
+         {
+          "max": [-10940.26171875, 1898.2135009765625, -23426.28125],
+          "min": [-16110.486328125, -4748.46923828125, -27610.6953125],
+          "param": 4
+         },
+         {
+          "max": [-15775.8994140625, 2396.038330078125, -24307.81640625],
+          "min": [-20278.3828125, 874.7406005859375, -28106.482421875],
+          "param": 5
+         },
+         {
+          "max": [-13708.0322265625, 5622.296875, -18775.40234375],
+          "min": [-18884.017578125, -3232.939453125, -23951.38671875],
+          "param": 6
+         },
+         {
+          "max": [-13544.962890625, 3499.32763671875, -21974.5390625],
+          "min": [-17038.63671875, 857.73046875, -24077.3203125],
+          "param": 7
+         },
+         {
+          "max": [-13708.0322265625, 7635.41015625, -18775.40234375],
+          "min": [-18884.017578125, -351.2587890625, -23951.38671875],
+          "param": 8
+         },
+         {
+          "max": [-13544.962890625, 5066.4052734375, -21974.5390625],
+          "min": [-16465.669921875, 3038.581298828125, -23909.916015625],
+          "param": 9
+         },
+         {
+          "max": [-9020.15234375, 4412.1767578125, -18702.015625],
+          "min": [-14710.8173828125, -7895.76171875, -24652.951171875],
+          "param": 10
+         },
+         {
+          "max": [-16745.603515625, 5926.98828125, -29052.83203125],
+          "min": [-25556.4453125, 2897.760498046875, -32959.7890625],
+          "param": 11
+         },
+         {
+          "max": [-22906.19140625, 34202.47265625, -21958.498046875],
+          "min": [-40523.76953125, -17456.2265625, -39576.078125],
+          "param": 12
+         },
+         {
+          "max": [-5899.24951171875, 11470.1923828125, -30088.37890625],
+          "min": [-23748.21484375, -9545.4755859375, -39936.39453125],
+          "param": 13
+         },
+         {
+          "max": [-11455.2744140625, 7809.73583984375, -23654.771484375],
+          "min": [-22189.9609375, 2387.5185546875, -30242.458984375],
+          "param": 14
+         },
+         {
+          "max": [-11568.2509765625, 10186.642578125, -11037.71484375],
+          "min": [-34850.921875, -8522.060546875, -21471.845703125],
+          "param": 15
+         },
+         {
+          "max": [-17708.818359375, 5926.98828125, -19013.66015625],
+          "min": [-32185.5, 2659.400390625, -23507.671875],
+          "param": 16
+         },
+         {
+          "max": [-16976.474609375, 5926.98828125, -22148.8984375],
+          "min": [-22620.037109375, 2659.400390625, -24602.5390625],
+          "param": 17
+         },
+         {
+          "max": [-9060.9560546875, 1898.2135009765625, -23878.33984375],
+          "min": [-16110.486328125, -5047.345703125, -27222.68359375],
+          "param": 18
+         },
+         {
+          "max": [-5987.8330078125, 9973.921875, -26538.326171875],
+          "min": [-14047.3779296875, -8027.7978515625, -31326.763671875],
+          "param": 19
+         },
+         {
+          "max": [-15358.525390625, 4214.6298828125, -21974.5390625],
+          "min": [-18279.232421875, 2058.378173828125, -23909.916015625],
+          "param": 20
+         },
+         {
+          "max": [-12248.8173828125, 4214.6298828125, -21974.5390625],
+          "min": [-15169.5224609375, 2058.378173828125, -23909.916015625],
+          "param": 21
+         },
+         {
+          "max": [-11406.458984375, 10250.4306640625, -14626.93359375],
+          "min": [-22628.345703125, 2285.576171875, -39912.95703125],
+          "param": 22
+         },
+         {
+          "max": [-11406.458984375, 10250.4306640625, -14626.93359375],
+          "min": [-33168.546875, 2285.576171875, -23623.515625],
+          "param": 23
+         },
+         {
+          "max": [-5765.0751953125, 10250.4306640625, -14626.93359375],
+          "min": [-13742.720703125, -6897.1689453125, -28048.1796875],
+          "param": 24
+         },
+         {
+          "max": [-12483.65234375, 2087.476318359375, -21867.06640625],
+          "min": [-17067.396484375, -302.385009765625, -23877.859375],
+          "param": 25
+         },
+         {
+          "max": [-13916.9609375, 1898.2135009765625, -24935.2421875],
+          "min": [-16110.486328125, 874.7406005859375, -26921.1328125],
+          "param": 26
+         },
+         {
+          "max": [-12483.65234375, 2087.476318359375, -21867.06640625],
+          "min": [-17067.396484375, -302.385009765625, -23877.859375],
+          "param": 27
+         },
+         {
+          "max": [-25420.63671875, 31688.02734375, -24472.943359375],
+          "min": [-38009.32421875, -335.4462890625, -37061.6328125],
+          "param": 28
+         },
+         {
+          "max": [-18919.55078125, 31688.02734375, -30394.8203125],
+          "min": [-28605.1796875, -335.4462890625, -31754.060546875],
+          "param": 29
+         },
+         {
+          "max": [-25420.63671875, 14592.677734375, -24472.943359375],
+          "min": [-38009.32421875, -19705.3671875, -37061.6328125],
+          "param": 30
+         },
+         {
+          "max": [-18919.55078125, 31688.02734375, -30394.8203125],
+          "min": [-28605.1796875, -335.4462890625, -31754.060546875],
+          "param": 31
+         },
+         {
+          "max": [-9060.9560546875, 5342.146484375, -23824.724609375],
+          "min": [-14314.419921875, 922.5986328125, -28144.123046875],
+          "param": 32
+         },
+         {
+          "max": [-13749.44921875, 2235.381591796875, -18702.015625],
+          "min": [-16748.03125, 144.44921875, -24652.951171875],
+          "param": 33
+         },
+         {
+          "max": [-13749.44921875, 2235.381591796875, -18702.015625],
+          "min": [-16748.03125, 144.44921875, -24652.951171875],
+          "param": 34
+         },
+         {
+          "max": [-11406.458984375, 10103.095703125, -11449.8271484375],
+          "min": [-33168.546875, -9321.462890625, -20914.8515625],
+          "param": 35
+         },
+         {
+          "max": [-5987.8330078125, 9973.921875, -26538.326171875],
+          "min": [-12061.349609375, -8027.7978515625, -34791.21875],
+          "param": 36
+         }
+        ]
+       },
+       "group_id": -1,
+       "index": 0,
+       "layout_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 0,
+       "group_id": -1,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [-11021.828125, 1513.791015625, -30507.400390625, 0.0, -11021.828125, -250.998046875, -30507.400390625, 0.0, 2394.908203125, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 0
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "group_id": -1,
+       "index": 1,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-19604.130859375, -330.130859375, -32748.033203125, 0.0, -13214.1728515625, 2112.179443359375, -28543.150390625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 1
+      },
+      {
+       "contents_pool_group_id": 2,
+       "contents_pool_id": 2,
+       "group_id": -1,
+       "index": 2,
+       "index_of_layout_group": 2,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-17240.228515625, 827.3524169921875, -34040.83984375, 0.0, -13714.1484375, 1869.0931396484375, -32633.1953125, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 2
+      },
+      {
+       "contents_pool_group_id": 3,
+       "contents_pool_id": 3,
+       "group_id": -1,
+       "index": 3,
+       "index_of_layout_group": 3,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-16109.486328125, -4788.888671875, -28677.5546875, 0.0, -10992.4912109375, 1897.2135009765625, -25096.44921875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 3
+      },
+      {
+       "contents_pool_group_id": 4,
+       "contents_pool_id": 4,
+       "group_id": -1,
+       "index": 4,
+       "index_of_layout_group": 4,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-16109.486328125, -4747.46923828125, -27609.6953125, 0.0, -10941.26171875, 1897.2135009765625, -23427.28125, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 4
+      },
+      {
+       "contents_pool_group_id": 5,
+       "contents_pool_id": 5,
+       "group_id": -1,
+       "index": 5,
+       "index_of_layout_group": 5,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-20277.3828125, 875.7406005859375, -28105.482421875, 0.0, -15776.8994140625, 2395.038330078125, -24308.81640625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 5
+      },
+      {
+       "contents_pool_group_id": 6,
+       "contents_pool_id": 6,
+       "group_id": -1,
+       "index": 6,
+       "index_of_layout_group": 6,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [-16296.025390625, -644.946533203125, -21363.39453125, 0.0, -16296.025390625, 3034.303955078125, -21363.39453125, 0.0, 2586.992919921875, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 6
+      },
+      {
+       "contents_pool_group_id": 6,
+       "contents_pool_id": 6,
+       "group_id": -1,
+       "index": 7,
+       "index_of_layout_group": 7,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-17037.63671875, 858.73046875, -24076.3203125, 0.0, -13545.962890625, 3498.32763671875, -21975.5390625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 7
+      },
+      {
+       "contents_pool_group_id": 7,
+       "contents_pool_id": 7,
+       "group_id": -1,
+       "index": 8,
+       "index_of_layout_group": 8,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [-16296.025390625, 2236.734130859375, -21363.39453125, 0.0, -16296.025390625, 5047.4169921875, -21363.39453125, 0.0, 2586.992919921875, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 8
+      },
+      {
+       "contents_pool_group_id": 7,
+       "contents_pool_id": 7,
+       "group_id": -1,
+       "index": 9,
+       "index_of_layout_group": 9,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-16464.669921875, 3039.581298828125, -23908.916015625, 0.0, -13545.962890625, 5065.4052734375, -21975.5390625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 9
+      },
+      {
+       "contents_pool_group_id": 8,
+       "contents_pool_id": 8,
+       "group_id": -1,
+       "index": 10,
+       "index_of_layout_group": 10,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-14709.8173828125, -7894.76171875, -24651.951171875, 0.0, -9021.15234375, 4411.1767578125, -18703.015625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 10
+      },
+      {
+       "contents_pool_group_id": 9,
+       "contents_pool_id": 9,
+       "group_id": -1,
+       "index": 11,
+       "index_of_layout_group": 11,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-25555.4453125, 2898.760498046875, -32958.7890625, 0.0, -16746.603515625, 5925.98828125, -29053.83203125, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 11
+      },
+      {
+       "contents_pool_group_id": 10,
+       "contents_pool_id": 10,
+       "group_id": -1,
+       "index": 12,
+       "index_of_layout_group": 12,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [-31714.98046875, -8647.4375, -30767.287109375, 0.0, -31714.98046875, 25393.68359375, -30767.287109375, 0.0, 8807.7890625, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 12
+      },
+      {
+       "contents_pool_group_id": 11,
+       "contents_pool_id": 11,
+       "group_id": -1,
+       "index": 13,
+       "index_of_layout_group": 13,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": -9544.4755859375,
+          "concave_cross_pos": [0.0, -9544.4755859375, 0.0, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 21013.66796875,
+          "vertex": [-5900.24951171875, -9544.4755859375, -30089.37890625, 0.0, -6571.4736328125, -9544.4755859375, -39887.83203125, 0.0, -23747.21484375, -9544.4755859375, -39935.39453125, 0.0, -20994.21484375, -9544.4755859375, -30089.37890625, 0.0]
+         }
+        }
+       },
+       "unique_id": 13
+      },
+      {
+       "contents_pool_group_id": 15,
+       "contents_pool_id": 15,
+       "group_id": -1,
+       "index": 14,
+       "index_of_layout_group": 14,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 2388.5185546875,
+          "concave_cross_pos": [0.0, 2388.5185546875, 0.0, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 5420.21728515625,
+          "vertex": [-11456.2744140625, 2388.5185546875, -23655.771484375, 0.0, -13687.009765625, 2388.5185546875, -30241.458984375, 0.0, -19224.390625, 2388.5185546875, -30241.458984375, 0.0, -22188.9609375, 2388.5185546875, -23865.044921875, 0.0]
+         }
+        }
+       },
+       "unique_id": 14
+      },
+      {
+       "contents_pool_group_id": 13,
+       "contents_pool_id": 12,
+       "group_id": -1,
+       "index": 15,
+       "index_of_layout_group": 15,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": -8521.060546875,
+          "concave_cross_pos": [0.0, -8521.060546875, 0.0, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 18706.703125,
+          "vertex": [-11569.2509765625, -8521.060546875, -11368.2587890625, 0.0, -11843.404296875, -8521.060546875, -19341.08984375, 0.0, -34671.54296875, -8521.060546875, -21470.845703125, 0.0, -34849.921875, -8521.060546875, -11038.71484375, 0.0]
+         }
+        }
+       },
+       "unique_id": 15
+      },
+      {
+       "contents_pool_group_id": 13,
+       "contents_pool_id": 12,
+       "group_id": -1,
+       "index": 16,
+       "index_of_layout_group": 16,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 2660.400390625,
+          "concave_cross_pos": [0.0, 2660.400390625, -3442.162109375, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 3265.587646484375,
+          "vertex": [-17709.818359375, 2660.400390625, -19014.66015625, 0.0, -18736.283203125, 2660.400390625, -22209.94140625, 0.0, -22354.02734375, 2660.400390625, -23506.671875, 0.0, -32184.5, 2660.400390625, -20310.634765625, 0.0]
+         }
+        }
+       },
+       "unique_id": 16
+      },
+      {
+       "contents_pool_group_id": 13,
+       "contents_pool_id": 12,
+       "group_id": -1,
+       "index": 17,
+       "index_of_layout_group": 17,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 2660.400390625,
+          "concave_cross_pos": [0.0, 2660.400390625, -3442.162109375, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 3265.587646484375,
+          "vertex": [-18721.353515625, 2660.400390625, -22149.8984375, 0.0, -16977.474609375, 2660.400390625, -24308.994140625, 0.0, -22354.02734375, 2660.400390625, -24601.5390625, 0.0, -22619.037109375, 2660.400390625, -23144.763671875, 0.0]
+         }
+        }
+       },
+       "unique_id": 17
+      },
+      {
+       "contents_pool_group_id": 14,
+       "contents_pool_id": 13,
+       "group_id": -1,
+       "index": 18,
+       "index_of_layout_group": 18,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-16109.486328125, -5046.345703125, -27221.68359375, 0.0, -9061.9560546875, 1897.2135009765625, -23879.33984375, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 18
+      },
+      {
+       "contents_pool_group_id": 12,
+       "contents_pool_id": 14,
+       "group_id": -1,
+       "index": 19,
+       "index_of_layout_group": 19,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-14046.3779296875, -8026.7978515625, -31325.763671875, 0.0, -5988.8330078125, 9972.921875, -26539.326171875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 20
+      },
+      {
+       "contents_pool_group_id": 7,
+       "contents_pool_id": 7,
+       "group_id": -1,
+       "index": 20,
+       "index_of_layout_group": 20,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-18278.232421875, 2059.378173828125, -23908.916015625, 0.0, -15359.525390625, 4213.6298828125, -21975.5390625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 21
+      },
+      {
+       "contents_pool_group_id": 7,
+       "contents_pool_id": 7,
+       "group_id": -1,
+       "index": 21,
+       "index_of_layout_group": 21,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-15168.5224609375, 2059.378173828125, -23908.916015625, 0.0, -12249.8173828125, 4213.6298828125, -21975.5390625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 22
+      },
+      {
+       "contents_pool_group_id": 16,
+       "contents_pool_id": 16,
+       "group_id": -1,
+       "index": 22,
+       "index_of_layout_group": 22,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-22627.345703125, 2286.576171875, -39911.95703125, 0.0, -11407.458984375, 10249.4306640625, -14627.93359375, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 19
+      },
+      {
+       "contents_pool_group_id": 16,
+       "contents_pool_id": 16,
+       "group_id": -1,
+       "index": 23,
+       "index_of_layout_group": 23,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-33167.546875, 2286.576171875, -23622.515625, 0.0, -11407.458984375, 10249.4306640625, -14627.93359375, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 23
+      },
+      {
+       "contents_pool_group_id": 16,
+       "contents_pool_id": 16,
+       "group_id": -1,
+       "index": 24,
+       "index_of_layout_group": 24,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-13741.720703125, -6896.1689453125, -28047.1796875, 0.0, -5766.0751953125, 10249.4306640625, -14627.93359375, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 24
+      },
+      {
+       "contents_pool_group_id": 16,
+       "contents_pool_id": 16,
+       "group_id": -1,
+       "index": 25,
+       "index_of_layout_group": 25,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-17066.396484375, -301.385009765625, -23876.859375, 0.0, -12484.65234375, 2086.476318359375, -21868.06640625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 25
+      },
+      {
+       "contents_pool_group_id": 16,
+       "contents_pool_id": 16,
+       "group_id": -1,
+       "index": 26,
+       "index_of_layout_group": 26,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-16109.486328125, 875.7406005859375, -26920.1328125, 0.0, -13917.9609375, 1897.2135009765625, -24936.2421875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 26
+      },
+      {
+       "contents_pool_group_id": 8,
+       "contents_pool_id": 8,
+       "group_id": -1,
+       "index": 27,
+       "index_of_layout_group": 27,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-17066.396484375, -301.385009765625, -23876.859375, 0.0, -12484.65234375, 2086.476318359375, -21868.06640625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 27
+      },
+      {
+       "contents_pool_group_id": 17,
+       "contents_pool_id": 17,
+       "group_id": -1,
+       "index": 28,
+       "index_of_layout_group": 28,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [-31714.98046875, 5958.8974609375, -30767.287109375, 0.0, -31714.98046875, 25393.68359375, -30767.287109375, 0.0, 6293.34375, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 28
+      },
+      {
+       "contents_pool_group_id": 17,
+       "contents_pool_id": 17,
+       "group_id": -1,
+       "index": 29,
+       "index_of_layout_group": 29,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-28604.1796875, -334.4462890625, -31753.060546875, 0.0, -18920.55078125, 31687.02734375, -30395.8203125, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 29
+      },
+      {
+       "contents_pool_group_id": 18,
+       "contents_pool_id": 18,
+       "group_id": -1,
+       "index": 30,
+       "index_of_layout_group": 30,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [-31714.98046875, -13411.0234375, -30767.287109375, 0.0, -31714.98046875, 8298.333984375, -30767.287109375, 0.0, 6293.34375, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 30
+      },
+      {
+       "contents_pool_group_id": 18,
+       "contents_pool_id": 18,
+       "group_id": -1,
+       "index": 31,
+       "index_of_layout_group": 31,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-28604.1796875, -334.4462890625, -31753.060546875, 0.0, -18920.55078125, 31687.02734375, -30395.8203125, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 31
+      },
+      {
+       "contents_pool_group_id": 15,
+       "contents_pool_id": 15,
+       "group_id": -1,
+       "index": 32,
+       "index_of_layout_group": 32,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-14313.419921875, 923.5986328125, -28143.123046875, 0.0, -9061.9560546875, 5341.146484375, -23825.724609375, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 32
+      },
+      {
+       "contents_pool_group_id": 16,
+       "contents_pool_id": 16,
+       "group_id": -1,
+       "index": 33,
+       "index_of_layout_group": 33,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-16747.03125, 145.44921875, -24651.951171875, 0.0, -13750.44921875, 2234.381591796875, -18703.015625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 33
+      },
+      {
+       "contents_pool_group_id": 8,
+       "contents_pool_id": 8,
+       "group_id": -1,
+       "index": 34,
+       "index_of_layout_group": 34,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-16747.03125, 145.44921875, -24651.951171875, 0.0, -13750.44921875, 2234.381591796875, -18703.015625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 34
+      },
+      {
+       "contents_pool_group_id": 16,
+       "contents_pool_id": 16,
+       "group_id": -1,
+       "index": 35,
+       "index_of_layout_group": 35,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": -9320.462890625,
+          "concave_cross_pos": [0.0, -9320.462890625, 0.0, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 19422.55859375,
+          "vertex": [-11407.458984375, -9320.462890625, -11450.8271484375, 0.0, -11407.458984375, -9320.462890625, -17729.328125, 0.0, -33167.546875, -9320.462890625, -20913.8515625, 0.0, -33167.546875, -9320.462890625, -11450.8271484375, 0.0]
+         }
+        }
+       },
+       "unique_id": 35
+      },
+      {
+       "contents_pool_group_id": 12,
+       "contents_pool_id": 14,
+       "group_id": -1,
+       "index": 36,
+       "index_of_layout_group": 36,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-12060.349609375, -8026.7978515625, -34790.21875, 0.0, -5988.8330078125, 9972.921875, -26539.326171875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 36
+      }
+     ],
+     "unique_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 22, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+    }
+   }
+  }
+ }
+}

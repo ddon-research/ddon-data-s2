@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "本来このような場にいて良いはずの\r\n無い魔物たち――\r\n精霊竜が健在であれば、近寄ることすら\r\nできなかったでしょうに",
+      "この塔と“芯なる樹”は一体となっているとか――\r\nであれば、天井から下がっている木の根は\r\n“芯なる樹”のものなのでしょうね",
+      "おや？　これは――精霊竜の竜力でしょうか？\r\nいえ、あまりにかすかでしたが\r\n混乱した波動を感じたもので"
+     ]
+    }
+   }
+  }
+ }
+}

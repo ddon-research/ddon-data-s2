@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1cab440a0c4cada1c4b120836ef176ca0be1c741290b8667ee6da265b365fd0f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2327803797,
+       "hash_b": 1417897169,
+       "name": "TUTORIAL_STEP_102",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1568374269,
+       "hash_b": 869180147,
+       "name": "TUTORIAL_STEP_238",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3308190602,
+       "hash_b": 1678062412,
+       "name": "TUTORIAL_STEP_239",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2872800894,
+       "hash_b": 322860856,
+       "name": "TUTORIAL_STEP_406",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "この世界の主要通貨は<COL ffdc78>《</COL><ICON G><COL ffdc78>：ゴールド》</COL>です\r\nゴールドを所持していれば、神殿や各地の村\r\nなどにある店でアイテム売買が可能です\r\n\r\n　＜アイテム売買＞\r\n店舗ＮＰＣの会話メニュー《ショップ》を選択\r\n　　【<KC UI_START>】アイテム購入／売却の切替\r\n　　【<KC UI_Y>】アイテム情報の切替\r\n　　【<KC UI_X>】装備品試着の切替",
+      "また、他にも覚者にとって重要となる\r\n以下２種の通貨があります\r\n\r\n＜<ICON RIM>：リム＞\r\n　　リム転移やポーン雇用に用いる異界の通貨\r\n\r\n＜<ICON BO>：ブラッドオーブ＞\r\n　　白竜に捧げ《竜力の継承》を受けることが\r\n　　できるほか、貴重アイテムと物々交換できる",
+      "それ以外にも特別な取引きに使える\r\n特殊通貨が存在します\r\n\r\n＜<COL ffdc78>黄金石</COL>＞\r\n　　復活、パスポート・コース、トレジャーズロット\r\n　　美容院など、さまざまな特典に利用できる\r\n\r\n＜<COL ffdc78>シルバーチケット</COL>＞\r\n　　トレジャーズロットなどに利用できる",
+      "ＮＰＣや取引アイテムにより\r\nどの通貨がどれくらい必要となるかは\r\n異なります\r\n\r\nいつ誰と何を取引するか\r\n計画的に利用しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

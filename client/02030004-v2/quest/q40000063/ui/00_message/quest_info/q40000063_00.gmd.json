@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0bbfcbb6b43f1c5cf3c2ba2d00fb4895cfdf7c299313f261a718eb316ab05f75"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2000879400,
+       "hash_b": 2721433659,
+       "name": "q40000063_00_63",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2000879400,
+       "hash_b": 2721433659,
+       "name": "q40000063_00_63",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Guard's Concern",
+      "警備が心配だ！　む、村の近くで<LQEM>が<LQVA>体いるのを見たんだ！\r\nあいつらがどっかいかないと、心配で心配で\r\nフロイトは良い奴なんだがちょっと頼りないし――"
+     ]
+    }
+   }
+  }
+ }
+}

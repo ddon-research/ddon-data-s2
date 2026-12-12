@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "49b53fa11e11cef8251dceac5a94cbccb2d232b5cd1f30f981852d33569f977b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 935938644,
+       "hash_b": 4149654428,
+       "name": "TUTORIAL_STEP_111",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2857651424,
+       "hash_b": 374945875,
+       "name": "TUTORIAL_STEP_242",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《クラン》が解放されました！</COL>\r\n\r\n<COL ffdc78>《クラン》</COL>とはプレイヤー同士で結成する同盟隊です\r\nクランに参加し、覚者同士の絆を結ぶことは\r\n冒険の幅を広げる良いきっかけになるでしょう\r\n\r\n神殿内、《宿場区》にある《クラン酒場》の主\r\nキビザに相談することで\r\nクランの作成・検索・参加表明などが行えます",
+      "クランメンバー間では、ポーンの貸し借りリムが\r\n安くなったり、クランチャットやメールなど、\r\nコミュニケーションの幅も広がります\r\n\r\n仲間を募り、クランに参加して\r\n覚者同士の絆を深めましょう"
+     ]
+    }
+   }
+  }
+ }
+}

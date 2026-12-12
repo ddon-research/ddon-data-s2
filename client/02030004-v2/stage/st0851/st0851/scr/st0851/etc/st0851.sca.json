@@ -1,0 +1,53 @@
+{
+ "class": "rStageCustom",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_custom": {
+    "V9": {
+     "parts": {
+      "class": "rStageCustomPartsEx",
+      "path": "scr\\pd\\pd002\\etc\\pd002_ver2"
+     },
+     "areas": [
+      {
+       "area_no": 13,
+       "area_no_name": "Bloodbane Isle",
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 20,
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 19,
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 18,
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 11,
+       "area_no_name": "Eastern Zandora",
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 17,
+       "area_no_name": "Kingal Canyon",
+       "filter_no": 0,
+       "group_no": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,217 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9167c8cc3f9f4780d56af24fe94ba6d00e27cb129ddf127b334b7910361115df"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3960541759,
+       "hash_b": 1667352381,
+       "name": "SC_MSG_HEADER",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3028069443,
+       "hash_b": 37283077,
+       "name": "SC_MSG_MESSAGE",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3815024809,
+       "hash_b": 4075481710,
+       "name": "SC_MSG_EMOTION",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3238191394,
+       "hash_b": 3797010095,
+       "name": "SC_MSG_MACRO",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3743152673,
+       "hash_b": 2275564357,
+       "name": "SC_MSG_SPEAK_J",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1601785749,
+       "hash_b": 235488566,
+       "name": "SC_MSG_EXECMOTION_J",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3861489301,
+       "hash_b": 75126944,
+       "name": "SC_MSG_EXECMOTIONNC_J",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1807606431,
+       "hash_b": 3070538906,
+       "name": "SC_MSG_SUBMENU_J",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 573745439,
+       "hash_b": 2444532346,
+       "name": "SC_MSG_MYPHRASE_J",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2879010497,
+       "hash_b": 893492720,
+       "name": "SC_MSG_TMPPHRASE_J",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3664877978,
+       "hash_b": 3757729886,
+       "name": "SC_MSG_EMOTION_J",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3424620402,
+       "hash_b": 804618431,
+       "name": "SC_MSG_EDITCTGR_J",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3526571842,
+       "hash_b": 909228983,
+       "name": "SC_MSG_EDITSC_MSG_J",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3494287100,
+       "hash_b": 2816618268,
+       "name": "SC_MSG_ADDSCM_J",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2501689909,
+       "hash_b": 3126375886,
+       "name": "SC_MSG_DECIDE_J",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3504866780,
+       "hash_b": 2864327760,
+       "name": "SC_MSG_CANCEL_J",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2117131170,
+       "hash_b": 473995661,
+       "name": "SC_MSG_MESSAGE_J",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2186656948,
+       "hash_b": 544785117,
+       "name": "SC_MSG_EMOTIONONCHAT_J",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3454079853,
+       "hash_b": 851215720,
+       "name": "SC_MSG_NOSC_MSG_J",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 156910202,
+       "hash_b": 2631725008,
+       "name": "SC_MSG_TITLE",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2627965119,
+       "hash_b": 3826653183,
+       "name": "SC_MSG_TITLE_J",
+       "link": 6
+      }
+     ],
+     "messages": [
+      "Category",
+      "Message",
+      "Emote",
+      "",
+      "Speak",
+      "Perform",
+      "モーションのみ実行",
+      "Submenu",
+      "My Phrases",
+      "Phrases",
+      "Emotes",
+      "Edit Category",
+      "Edit Phrase",
+      "Register Shortcut",
+      "OK",
+      "Cancel",
+      "Message",
+      "エモートをチャットログに表示する",
+      "(None)",
+      "Communication",
+      "Communication"
+     ]
+    }
+   }
+  }
+ }
+}

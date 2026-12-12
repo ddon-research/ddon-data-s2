@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "307606d180865e6403ba46607aa3d0c0b4e486d8db0be00c48af7b4f2ceb11fd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4043492898,
+       "hash_b": 249330222,
+       "name": "TUTORIAL_STEP_381",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "これらのゲーム説明は【<KC UI_GAME_MENU>】ゲームメニュー\r\n《ワールド》の<COL ffdc78>《チュートリアルガイド》</COL>から\r\n再確認できます\r\n\r\nカテゴリー別にゲームの各種情報が\r\nいつでも見られますので\r\n迷った時はまず目を通してみましょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "class": "rJointEx2",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "joint_ex2": {
+    "V3": {
+     "records": [
+      {
+       "jnt_no": 68,
+       "ref_jnt_no": 16,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 69,
+       "ref_jnt_no": 20,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 70,
+       "ref_jnt_no": 8,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 71,
+       "ref_jnt_no": 12,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 72,
+       "ref_jnt_no": 17,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 73,
+       "ref_jnt_no": 21,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 74,
+       "ref_jnt_no": 22,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 75,
+       "ref_jnt_no": 38,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,605 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 0,
+     "category_attribute": 86528,
+     "category_dti_id": 907454224,
+     "category_name": "SoundOcclusion",
+     "contents_list_num": 4,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 907454224,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 2
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 9,
+          "name": "HollowID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 2
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 9,
+          "name": "HollowPriority",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "Option",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "Line [0 - 1]",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "Line [0 - 3]",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "Line [1 - 2]",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "Line [2 - 3]",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "VolumeRate",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "nSoundOcclusion::cBaseContents",
+           "HollowID": -1,
+           "HollowPriority": 0,
+           "Line [0 - 1]": 0.0,
+           "Line [0 - 3]": 0.0,
+           "Line [1 - 2]": 0.0,
+           "Line [2 - 3]": 0.0,
+           "Native": true,
+           "Option": 0,
+           "Use": true,
+           "VolumeRate": 0.6
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 1,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "nSoundOcclusion::cBaseContents",
+           "HollowID": -1,
+           "HollowPriority": 0,
+           "Line [0 - 1]": 0.0,
+           "Line [0 - 3]": 0.0,
+           "Line [1 - 2]": 0.0,
+           "Line [2 - 3]": 0.0,
+           "Native": true,
+           "Option": 0,
+           "Use": true,
+           "VolumeRate": 0.6
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 2,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "nSoundOcclusion::cBaseContents",
+           "HollowID": -1,
+           "HollowPriority": 0,
+           "Line [0 - 1]": 0.0,
+           "Line [0 - 3]": 0.0,
+           "Line [1 - 2]": 0.0,
+           "Line [2 - 3]": 0.0,
+           "Native": true,
+           "Option": 0,
+           "Use": true,
+           "VolumeRate": 0.6
+          }
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 3,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "nSoundOcclusion::cBaseContents",
+           "HollowID": -1,
+           "HollowPriority": 0,
+           "Line [0 - 1]": 0.0,
+           "Line [0 - 3]": 0.0,
+           "Line [1 - 2]": 0.0,
+           "Line [2 - 3]": 0.0,
+           "Native": true,
+           "Option": 0,
+           "Use": true,
+           "VolumeRate": 0.6
+          }
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [],
+     "groups": [
+      {
+       "global_layout_indices": [],
+       "group_id": 1,
+       "index": 0,
+       "layout_indices": [0, 1, 2, 3]
+      },
+      {
+       "global_layout_indices": [],
+       "group_id": -1,
+       "index": 1,
+       "layout_indices": []
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 0,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 2060717553,
+          "init": false,
+          "properties": [
+           {
+            "attr": 1,
+            "bytes": {
+             "fixed": 2
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 9,
+            "name": "mHollowManagerIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           },
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundOcclusionLayoutInfo",
+         "mContentsIndex": [0, -1],
+         "mHollowManagerIndex": -1
+        }
+       },
+       "group_id": 1,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "panel": {
+          "vertex": [1856.4873046875, 1339.1390380859375, 268.7586669921875, 0.0, 1856.4871826171875, 1339.1390380859375, -3325.2568359375, 0.0, 1862.393798828125, -328.7596740722656, -3325.2568359375, 0.0, 1862.3939208984375, -328.7596740722656, 268.7586669921875, 0.0]
+         }
+        }
+       },
+       "unique_id": 0
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 2060717553,
+          "init": false,
+          "properties": [
+           {
+            "attr": 1,
+            "bytes": {
+             "fixed": 2
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 9,
+            "name": "mHollowManagerIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           },
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundOcclusionLayoutInfo",
+         "mContentsIndex": [0, -1],
+         "mHollowManagerIndex": -1
+        }
+       },
+       "group_id": 1,
+       "index": 1,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "panel": {
+          "vertex": [-1520.31103515625, 1067.540771484375, -1976.2564697265625, 0.0, -1520.3111572265625, 1067.540771484375, -3630.69140625, 0.0, -1514.404541015625, -600.3580932617188, -3630.69140625, 0.0, -1514.4044189453125, -600.3580932617188, -1976.2564697265625, 0.0]
+         }
+        }
+       },
+       "unique_id": 1
+      },
+      {
+       "contents_pool_group_id": 2,
+       "contents_pool_id": 2,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 2060717553,
+          "init": false,
+          "properties": [
+           {
+            "attr": 1,
+            "bytes": {
+             "fixed": 2
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 9,
+            "name": "mHollowManagerIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           },
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundOcclusionLayoutInfo",
+         "mContentsIndex": [0, -1],
+         "mHollowManagerIndex": -1
+        }
+       },
+       "group_id": 1,
+       "index": 2,
+       "index_of_layout_group": 2,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "panel": {
+          "vertex": [-1953.7705078125, 1064.635009765625, -563.9221801757812, 0.0, -311.538330078125, 1070.451904296875, -764.4169311523438, 0.0, -305.631103515625, -597.4503173828125, -764.4171752929688, 0.0, -1947.862548828125, -603.2662353515625, -563.9219970703125, 0.0]
+         }
+        }
+       },
+       "unique_id": 2
+      },
+      {
+       "contents_pool_group_id": 3,
+       "contents_pool_id": 3,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 2060717553,
+          "init": false,
+          "properties": [
+           {
+            "attr": 1,
+            "bytes": {
+             "fixed": 2
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 9,
+            "name": "mHollowManagerIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           },
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundOcclusionLayoutInfo",
+         "mContentsIndex": [0, -1],
+         "mHollowManagerIndex": -1
+        }
+       },
+       "group_id": 1,
+       "index": 3,
+       "index_of_layout_group": 3,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "panel": {
+          "vertex": [901.5075073242188, 1065.72607421875, -4424.58154296875, 0.0, 2235.75, 1070.4517822265625, -4587.47509765625, 0.0, 2240.48486328125, -597.4266357421875, -4597.0751953125, 0.0, 906.2431030273438, -602.1513671875, -4434.1806640625, 0.0]
+         }
+        }
+       },
+       "unique_id": 3
+      }
+     ],
+     "unique_ids": [0, 1, 2, 3]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この森、かなり侵食が進んでます――\r\n洞窟の中でもないのに菌糸体があちこちに――",
+      "木が――立ったままで枯れてます\r\nかわいそうに――",
+      "こ、怖くない――怖くない――\r\n侵食魔から覚者さまをお守りしないと――",
+      "か、覚者さま\r\n十分周囲に警戒を――"
+     ]
+    }
+   }
+  }
+ }
+}

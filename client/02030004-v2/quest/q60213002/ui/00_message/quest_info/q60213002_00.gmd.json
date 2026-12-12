@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "639d6dda2b415be776430fcd31ce850f9b21890a69a8ba0afd6c3f5305e21a0b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2640135049,
+       "hash_b": 3083175035,
+       "name": "q60213002_00_143",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2640135049,
+       "hash_b": 3083175035,
+       "name": "q60213002_00_143",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1298495841,
+       "hash_b": 4027990540,
+       "name": "q60213002_00_1981",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1055585721,
+       "hash_b": 139129037,
+       "name": "q60213002_00_1982",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3576758038,
+       "hash_b": 2816332723,
+       "name": "q60213002_00_1980",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Bloodbane Isle Trial: The Worn Twin Tusks",
+      "魔赤島の問題解決のため\r\n菌糸の襲窟を調査し\r\n脅威となる魔物を討伐する",
+      "菌糸の襲窟で調査を行う",
+      "Defeat the demonic threat",
+      "Report to Bertrand in Expedition Garrison"
+     ]
+    }
+   }
+  }
+ }
+}

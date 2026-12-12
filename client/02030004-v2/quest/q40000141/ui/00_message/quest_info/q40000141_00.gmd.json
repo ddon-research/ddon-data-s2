@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8394e422642fb8167abb1c16137dbfa016803ada4f9bc6bc22252d4c2d3f018a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2081183607,
+       "hash_b": 201042047,
+       "name": "q40000141_00_141",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2081183607,
+       "hash_b": 201042047,
+       "name": "q40000141_00_141",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "An Inch from Death",
+      "ぎゃぎゃぎゃ～～！！　デ、出タ～～～！！\r\n<LQEM>ガ！！　急二！！\r\nビックリして死ヌトコ、アブナイ！\r\n<LQVA>匹ヤッツケル安心！"
+     ]
+    }
+   }
+  }
+ }
+}

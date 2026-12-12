@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8a674ee4b8693ca56baab116dc359f68ded6401f8c5be1c26b7133b121ff1188"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1300770017,
+       "hash_b": 2071405540,
+       "name": "SAME_LETTER_244_565",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2066231441,
+       "hash_b": 2655789935,
+       "name": "SAME_LETTER_244_566",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1766341441,
+       "hash_b": 3265602326,
+       "name": "SAME_LETTER_244_567",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1060507832,
+       "hash_b": 198541562,
+       "name": "SAME_LETTER_244_661",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 160828616,
+       "hash_b": 4008607857,
+       "name": "SAME_LETTER_244_662",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1691759656,
+       "hash_b": 4293494566,
+       "name": "SAME_LETTER_244_664",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ｿ",
+      "そ",
+      "ソ",
+      "ン",
+      "ﾝ",
+      "ん"
+     ]
+    }
+   }
+  }
+ }
+}

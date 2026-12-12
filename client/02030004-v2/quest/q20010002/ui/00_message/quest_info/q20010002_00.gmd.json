@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4e7e9574a34b646492d39d648437b39e907c14943bd9aed361df808982e9de32"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4064194583,
+       "hash_b": 2788779625,
+       "name": "q20010002_00_32",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4064194583,
+       "hash_b": 2788779625,
+       "name": "q20010002_00_32",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4064194583,
+       "hash_b": 2788779625,
+       "name": "q20010002_00_32",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4064194583,
+       "hash_b": 2788779625,
+       "name": "q20010002_00_32",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2533433309,
+       "hash_b": 2026952057,
+       "name": "q20010002_00_1085",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3834548997,
+       "hash_b": 2156685240,
+       "name": "q20010002_00_1086",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2094732658,
+       "hash_b": 3611817479,
+       "name": "q20010002_00_1087",
+       "link": -1
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2688259287,
+       "hash_b": 3058709992,
+       "name": "q20010002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Waterfall of Mystery",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "<NAME AREA>に\r\n覚者に会って相談に乗ってほしい人物がいるという",
+      "ブリア海岸のあたり――だっかかな\r\n確かに、何か顔色の悪そうなやつがいたよ\r\n俺もこんな怪我してなけりゃ\r\n荷物運びや物探しくらいなら手伝えたかも知れないが\r\n――まあ、お互い運が無かったんだろうね",
+      "Retrieve the items dropped in the cave (3 left)",
+      "Retrieve the items dropped in the cave (2 left)",
+      "Retrieve the items dropped in the cave (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

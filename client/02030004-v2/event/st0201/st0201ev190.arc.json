@@ -1,0 +1,71 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0201\\ev190\\fsm\\n0021",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\fsm\\n0501",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\fsm\\n0013",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\fsm\\n0003",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\fsm\\n0004",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\fsm\\em021000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\fsm\\st0201ev190",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0201\\ev190",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\sdl\\st0201ev190_night",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0201\\ev190",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\sdl\\st0201ev190_day",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\fsm\\n6000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev190\\fsm\\st0201ev190",
+   "type_id": 1723094544,
+   "quality": 2
+  }
+ ]
+}

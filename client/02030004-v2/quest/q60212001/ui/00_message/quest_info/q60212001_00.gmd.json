@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4dba893fd52e410b160f5e4802772fdfc085cea8cf36308541c5fc0088957497"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3364737302,
+       "hash_b": 2407396847,
+       "name": "q60212001_00_127",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3364737302,
+       "hash_b": 2407396847,
+       "name": "q60212001_00_127",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2744052376,
+       "hash_b": 4215594961,
+       "name": "q60212001_00_1934",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1004236015,
+       "hash_b": 2895072878,
+       "name": "q60212001_00_1935",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3703862623,
+       "hash_b": 2269588909,
+       "name": "q60212001_00_1933",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mergoda Ruins Trial: 凍てつく魂の標榜",
+      "亡都メルゴダの問題解決のため\r\n秘匿の実験場を調査し\r\n脅威となる魔物を討伐する",
+      "秘匿の実験場へ向かい魔物を調査する",
+      "Defeat the demonic threat",
+      "Report to Beatrix in Mergoda Residential Area"
+     ]
+    }
+   }
+  }
+ }
+}

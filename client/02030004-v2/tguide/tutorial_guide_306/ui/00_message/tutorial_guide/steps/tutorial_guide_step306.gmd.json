@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c550cc9bdec365d6d5ef946677ab068dda7fc69577f96c766ff44b79dcf42622"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2174348124,
+       "hash_b": 225538789,
+       "name": "TUTORIAL_STEP_484",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 432827691,
+       "hash_b": 1522197338,
+       "name": "TUTORIAL_STEP_485",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2497109629,
+       "hash_b": 1524741475,
+       "name": "TUTORIAL_STEP_488",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "敵スタミナゲージを減少させるための\r\n”揺さぶり”　そして\r\n”弱点 《シークレットコア》 への攻撃” \r\nこれらにつづく新たな手段が追加されました\r\n\r\n怒ってダメージが通りにくくなった敵に攻撃を加え、\r\n<COL ffdc78>ブレイク状態</COL>にすることで\r\nスタミナゲージを大量に減少させることができます",
+      "怒った敵に攻撃を加えて\r\n<COL ffdc78>《ブレイクアイコン》</COL>が満了になると\r\n敵は大きく体勢を崩してブレイク状態となります\r\n\r\nブレイク値の上昇量は\r\n攻撃を加えた敵の部位によって大きく異なります\r\n\r\nまた、吹き飛ばし力が高い攻撃ほど\r\nブレイク値が大きく上昇します",
+      "ダウンさせるまでの時間短縮に大きく貢献しますので\r\nブレイク値の上昇量が多い部位を\r\n積極的に狙いましょう"
+     ]
+    }
+   }
+  }
+ }
+}

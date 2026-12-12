@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ed70a81dd8280325a94cac0f57d6e8f4ed5a7c977ad061ceed1b33a68576a644"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3463232972,
+       "hash_b": 2537330151,
+       "name": "NORMAL_SKILL_INFO_05_70",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1790457486,
+       "hash_b": 243852735,
+       "name": "NORMAL_SKILL_INFO_05_83",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4183363823,
+       "hash_b": 1929063950,
+       "name": "NORMAL_SKILL_INFO_05_72",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 259736926,
+       "hash_b": 3986714842,
+       "name": "NORMAL_SKILL_INFO_05_73",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2684872586,
+       "hash_b": 2277696628,
+       "name": "NORMAL_SKILL_INFO_05_74",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1445311035,
+       "hash_b": 412727968,
+       "name": "NORMAL_SKILL_INFO_05_75",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2536655529,
+       "hash_b": 1644519325,
+       "name": "NORMAL_SKILL_INFO_05_76",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1628446488,
+       "hash_b": 4250796361,
+       "name": "NORMAL_SKILL_INFO_05_77",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 314181952,
+       "hash_b": 3066066625,
+       "name": "NORMAL_SKILL_INFO_05_78",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3835190513,
+       "hash_b": 698034197,
+       "name": "NORMAL_SKILL_INFO_05_79",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2880425500,
+       "hash_b": 1947467906,
+       "name": "NORMAL_SKILL_INFO_05_80",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1569561517,
+       "hash_b": 3947847254,
+       "name": "NORMAL_SKILL_INFO_05_81",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3776789218,
+       "hash_b": 1785598917,
+       "name": "NORMAL_SKILL_INFO_05_91",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Attack with your greatshield.",
+      "Attack with your greatshield in the air.",
+      "Change the elemental attribute on your rod.\r\n(Ice/Fire/Thunder)\r\nCan be activated in the air.\r\n<COL ffdc78>LV UP: Add the elements of Light and Darkness\r\nto the elements you can change to.</COL>",
+      "Change the elemental attribute on your rod.\r\n(Ice/Fire/Thunder/Light/Darkness)\r\nCan be activated in the air.",
+      "Block the enemy's attack with your greatshield to\r\ncharge the gauge with the current element on your rod.\r\nCan be activated in the air.",
+      "Affix your greatshield towards the enemy, increasing\r\nthe rate of gauge gain. Gauge increase is larger\r\nif the attack matches the element on your rod.\r\nCan be activated in the air.",
+      "Activate the greatshield as an enemy strikes you to\r\nincrease the gauge by a large amount. Gauge increase\r\nis larger if the attack matches the element on\r\nyour rod. Consumes no Stamina on block.",
+      "Fire a ball of elemental energy at the enemy.\r\nThe element is the same as the current selected.\r\nConsumes 1 bar of Force Gauge.",
+      "Attract the attention of the enemies.\r\nIncreases Force Gauge slightly during execution.\r\n<COL ffdc78>LV UP Increases the amount of attraction.</COL>",
+      "Attract the attention of enemies by a large amount.\r\nIncreases Force Gauge slightly during execution.\r\nCan be activated in the air.",
+      "Consumes 1 bar of Force Gauge to enchant ally\r\nweapons with the currently selected rod element.\r\nCan be activated in the air.",
+      "Immediately after blocking, either attack\r\nthe enemy to increase enmity or dodge backwards.\r\nWill consume 1 Force Gauge to increase effects if available.",
+      "While clinging to an enemy, attack with the currently\r\nselected attribute. Will consume 1 bar of force\r\ngauge to enhance the effect if available."
+     ]
+    }
+   }
+  }
+ }
+}

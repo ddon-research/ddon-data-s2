@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "553d0cbdb2766eaad617fac36853f7550995b0fc789a4e0e1240cc1a4f0c418e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 709725975,
+       "hash_b": 1004368065,
+       "name": "q50205002_00_60",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 709725975,
+       "hash_b": 1004368065,
+       "name": "q50205002_00_60",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 964876957,
+       "hash_b": 1159873391,
+       "name": "q50205002_00_2621",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1242388037,
+       "hash_b": 3179213230,
+       "name": "q50205002_00_2622",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3529035826,
+       "hash_b": 3937755153,
+       "name": "q50205002_00_2623",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2903658485,
+       "hash_b": 2528547437,
+       "name": "q50205002_00_2624",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Foreigner's Underground Tomb",
+      "集いし勇敢なる冒険者たちよ\r\n手がかりの導く古墓に眠る\r\n黄金の秘宝を探し出せ",
+      "Defeat the enemy encountered",
+      "次なる敵を探し出す",
+      "パーティー集合マーカーに集まる",
+      "最奥に潜む魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

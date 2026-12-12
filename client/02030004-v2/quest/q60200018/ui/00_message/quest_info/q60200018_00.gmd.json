@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5ed65c161ad753f53edbe7646e621fb2865ca233450bf55e950c6741637a1629"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2243881410,
+       "hash_b": 4099089957,
+       "name": "q60200018_00_205",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2243881410,
+       "hash_b": 4099089957,
+       "name": "q60200018_00_205",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2371418797,
+       "hash_b": 1589859324,
+       "name": "q60200018_00_2734",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 353205466,
+       "hash_b": 151568963,
+       "name": "q60200018_00_2735",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1719857154,
+       "hash_b": 4048842882,
+       "name": "q60200018_00_2736",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4275533429,
+       "hash_b": 2795495741,
+       "name": "q60200018_00_2737",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2551697292,
+       "hash_b": 156472442,
+       "name": "q60200018_00_2738",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4344315,
+       "hash_b": 1587021253,
+       "name": "q60200018_00_2739",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2229466174,
+       "hash_b": 2203266468,
+       "name": "q60200018_00_2740",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3261108301,
+       "hash_b": 876734140,
+       "name": "q60200018_00_2760",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Path to Miracles (2)",
+      "Grant Nicholas's request",
+      "Equip red-dyed equipment or seasonal lot equipment",
+      "Show what you wore to Nicholas",
+      "Listen to Marco's words of happiness",
+      "Say \"メリークリスマス\" (\"Merry Christmas\") to Marco in chat",
+      "Listen to Mia's greetings",
+      "Use the emote \"Greet 2\" to Mia",
+      "Report to Nicholas",
+      "(ﾒ|メ|め)(ﾘ|リ|り)(ｰ|ー).*(ｸ|ク|く)(ﾘ|リ|り)(ｽ|ス|す)(ﾏ|マ|ま)(ｽ|ス|す)"
+     ]
+    }
+   }
+  }
+ }
+}

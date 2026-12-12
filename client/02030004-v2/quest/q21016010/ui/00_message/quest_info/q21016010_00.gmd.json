@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5da8f9cefbc365e949811199b03e0437e9e3769a7f92ffc776a393c805d2db84"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3531242311,
+       "hash_b": 1529072490,
+       "name": "q21016010_00_582",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3531242311,
+       "hash_b": 1529072490,
+       "name": "q21016010_00_582",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3531242311,
+       "hash_b": 1529072490,
+       "name": "q21016010_00_582",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3531242311,
+       "hash_b": 1529072490,
+       "name": "q21016010_00_582",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3085528863,
+       "hash_b": 2362562285,
+       "name": "q21016010_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1081197389,
+       "hash_b": 1179478232,
+       "name": "q21016010_00_1229",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1546872240,
+       "hash_b": 591852947,
+       "name": "q21016010_00_1173",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Guardian of the Diseased Forest",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "森で巨大な音を聞いたの――\r\nそれで、戦士を伴って様子を見に行ったら\r\n地は割れ樹は裂かれ\r\nこの世の光景とは思えなかった\r\n恐ろしい――一体誰があれをやったの？",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して危機を回避",
+      "残る魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

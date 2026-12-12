@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "93d7711feeb264f263a3b988eed7ee8fb04e83a3f13f508e473bb7351c576e8b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3484186367,
+       "hash_b": 1649591867,
+       "name": "q00000009_00_9",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3484186367,
+       "hash_b": 1649591867,
+       "name": "q00000009_00_9",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4014336981,
+       "hash_b": 3776659413,
+       "name": "q00000009_00_983",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1370686013,
+       "hash_b": 3744474340,
+       "name": "q00000009_00_984",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2702375400,
+       "hash_b": 425938882,
+       "name": "q00000009_00_985",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1803678678,
+       "hash_b": 2296902889,
+       "name": "q00000009_00_986",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Assailed Fort",
+      "オークに占拠されたグリッテン砦に向かい\r\n覚者と白衛騎士団の混成部隊とともに\r\n砦攻防戦に参じる",
+      "Head to Gritten Fort",
+      "Eliminate the attacking Orc army",
+      "Eliminate the rest of the enemies in the fort",
+      "Report back to the Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

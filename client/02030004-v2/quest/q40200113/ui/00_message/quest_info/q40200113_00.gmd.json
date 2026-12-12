@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e9688f4866f7e8a132e54d0c62bfc0b83d34350394076434e9f3f6e0b70e3b7e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2615725133,
+       "hash_b": 1754762408,
+       "name": "q40200113_00_451",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2615725133,
+       "hash_b": 1754762408,
+       "name": "q40200113_00_451",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "独自の火種レシピ",
+      "火種を作る時に<LQIM>を使うと、何となく火が\r\n長持ちする気がして気に入ってるんだけど、今手元に無いんだよな\r\n誰か<LQVA>つだけくれないか？\r\nほんの少しでいいんだよ"
+     ]
+    }
+   }
+  }
+ }
+}

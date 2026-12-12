@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 16,
+     "polygon_num": 18,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, 0.0, 0.0, 213.6001],
+     "bounding_box": [-75.0, -200.0, 0.0, 0.0, 75.0, 200.0, 0.0, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, 0.0, 0.0, 213.6001]
+      }
+     ],
+     "materials": [
+      "VFX000M_Al_D_CullOff__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 16,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 545087543,
+       "index_ofs": 0,
+       "index_num": 54,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 15,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 0.0, 0.0, 213.6001],
+         "aabb": [-75.0, -200.0, 0.0, 0.0, 75.0, 200.0, 0.0, 0.0],
+         "obb": [3.1960226e-9, 1.0, 0.0, 0.0, 1.0, -3.1960226e-9, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 200.0, 75.0, 0.0, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "AACWwgAASMMAAAAAf3/+/wAAADx/f3//+//HwQAASMMAAAAAf3/+/1U1ADx/f3//+//HwVdVhcIAAAAAf3/+/1U1VTl/f3//+//HQQAASMMAAAAAf3/+/1U5ADx/f3//AACWQgAASMMAAAAAf3/+/wA8ADx/f3//+//HQVdVhcIAAAAAf3/+/1U5VTl/f3//AACWwldVhcIAAAAAf3/+/wAAVTl/f3//AACWwldVhUIAAAAAf3/+/wAAVTV/f3//AACWQldVhcIAAAAAf3/+/wA8VTl/f3//+//HQVdVhUIAAAAAf3/+/1U5VTV/f3//AACWwgAASEMAAAAAf3/+/wAAAAB/f3//+//HwVdVhUIAAAAAf3/+/1U1VTV/f3//+//HwQAASEMAAAAAf3/+/1U1AAB/f3//AACWQldVhUIAAAAAf3/+/wA8VTV/f3//AACWQgAASEMAAAAAf3/+/wA8AAB/f3//+//HQQAASEMAAAAAf3/+/1U5AAB/f3//",
+     "indices": "DQAOAAkACQAOAA8ACAANAAUABQANAAkABQAJAAIAAgAJAAsACwAJAA8ACwAPAAwABAAIAAMAAwAIAAUAAwAFAAEAAQAFAAIAAQACAAAAAAACAAYABgACAAsABgALAAcABwALAAwABwAMAAoA"
+    }
+   }
+  }
+ }
+}

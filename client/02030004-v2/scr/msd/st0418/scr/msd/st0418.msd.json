@@ -1,0 +1,44 @@
+{
+ "class": "rMapSpotData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "map_spot_data": {
+    "V0": {
+     "data": [
+      {
+       "pos": [-19815.002, 3302.5247, -30762.748],
+       "mess_id": 609,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [-14246.0, 3010.0415, -28903.748],
+       "mess_id": 502,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [-15941.542, 974.2807, -26178.877],
+       "mess_id": 612,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [-10874.161, 3070.1685, -30569.166],
+       "mess_id": 668,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

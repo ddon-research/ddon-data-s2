@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "居住区の民たちは、白竜の意思に\r\n反せぬと判断\r\n協力できることあらば、ぜひ",
+      "学ぶべきは学び、封ずるべきは封ずる\r\nいかに選択するかは、主の意思次第",
+      "メルゴダの状況について、出立前に\r\n把握しておくことを勧める"
+     ]
+    }
+   }
+  }
+ }
+}

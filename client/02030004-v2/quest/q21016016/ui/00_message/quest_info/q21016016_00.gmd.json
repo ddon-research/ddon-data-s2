@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1bb5605a0a6a2dba5cc7e9bb76bbd03772fa206ff4d4c7d66946e054e2e1870f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3981587813,
+       "hash_b": 214366172,
+       "name": "q21016016_00_622",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3981587813,
+       "hash_b": 214366172,
+       "name": "q21016016_00_622",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3981587813,
+       "hash_b": 214366172,
+       "name": "q21016016_00_622",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3981587813,
+       "hash_b": 214366172,
+       "name": "q21016016_00_622",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2228275628,
+       "hash_b": 436507748,
+       "name": "q21016016_00_1254",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3260198367,
+       "hash_b": 2903924604,
+       "name": "q21016016_00_1274",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1862976259,
+       "hash_b": 3046356762,
+       "name": "q21016016_00_1256",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4150216052,
+       "hash_b": 3797427877,
+       "name": "q21016016_00_1257",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "侵鬼の手招き",
+      "【偶発討伐クエスト】\r\n出現した危険な魔物を追い詰め\r\n討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "森の魔物を倒すと、隠れていた恐ろしい魔物たちに\r\n襲われるという話が増えている\r\n弱い相手でも見境なく倒すのは、避けた方がいい\r\nいつの間にか凶悪な魔物に囲まれていた\r\nということがあり得るからな",
+      "出現した魔物を討伐する",
+      "魔物が落とした痕跡を調べる",
+      "魔物の行方を追う",
+      "危険な魔物を追い詰め、止めを刺す"
+     ]
+    }
+   }
+  }
+ }
+}

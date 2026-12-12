@@ -1,0 +1,106 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 7,
+       "mess_id": 460,
+       "id": 0,
+       "stage_no": -1,
+       "point": [18.461735, 41.01143],
+       "world_pos": [-115382.65, 3853.8281, -89885.73],
+       "disp_wide_map": true,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 17,
+       "mess_id": 450,
+       "id": 0,
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "point": [14.753745, 38.698524],
+       "world_pos": [-152462.55, 5302.734, -113014.76],
+       "disp_wide_map": true,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 11,
+       "mess_id": 555,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [17.291916, 43.726776],
+       "world_pos": [-127080.836, 3221.061, -62732.258],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 16,
+       "mess_id": 451,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [18.529968, 43.863823],
+       "world_pos": [-114700.32, 4105.2754, -61361.773],
+       "disp_wide_map": true,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 9,
+       "mess_id": 580,
+       "id": 511010,
+       "stage_no": -1,
+       "point": [17.053846, 39.355476],
+       "world_pos": [-129461.53, 3708.7954, -106445.24],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 15,
+       "mess_id": 582,
+       "id": 511090,
+       "stage_no": -1,
+       "point": [17.654024, 43.599617],
+       "world_pos": [-123459.75, 3879.5498, -64003.85],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 18,
+       "mess_id": 517,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [16.42644, 44.243652],
+       "world_pos": [-135735.61, 3775.849, -57563.46],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      },
+      {
+       "kind": 7,
+       "mess_id": 715,
+       "id": 0,
+       "stage_no": -1,
+       "point": [16.281, 43.7219],
+       "world_pos": [-137190.0, 2792.0, -62781.0],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

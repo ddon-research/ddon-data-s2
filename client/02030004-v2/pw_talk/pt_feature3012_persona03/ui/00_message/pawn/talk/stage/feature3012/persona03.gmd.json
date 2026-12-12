@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "すがすがしい遺跡ですね、マスター！\r\n地下墓地や水路の後だと、特に！",
+      "爽やかな緑に森の空気！\r\n魔物さえいなければ、ピクニックでも\r\nしたい気分です",
+      "おお、かなり精巧な石細工が！\r\n次回クラフトの参考にするとしましょう",
+      "あまり見かけぬ扉もありますね\r\n床パネルに何か仕掛けがありそうです",
+      "相当昔の遺跡のようですが\r\n時を経てなおこの美しさ――！"
+     ]
+    }
+   }
+  }
+ }
+}

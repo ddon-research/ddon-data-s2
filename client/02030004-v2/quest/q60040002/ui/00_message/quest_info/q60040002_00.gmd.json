@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1622b9b2c01525b8607d47af6fb6335bcaf75028a6f3db2cd480450b7cec1172"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3763707216,
+       "hash_b": 2143730211,
+       "name": "q60040002_00_60",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3763707216,
+       "hash_b": 2143730211,
+       "name": "q60040002_00_60",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3232372901,
+       "hash_b": 1530099751,
+       "name": "q60040002_00_1405",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1493147346,
+       "hash_b": 217639320,
+       "name": "q60040002_00_1404",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 666173717,
+       "hash_b": 1895504868,
+       "name": "q60040002_00_1403",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Volden Mines Trial: Summit-Concealing Wings",
+      "ボルド鉱山の問題解決のため\r\n山頂の小堂に巣を作った\r\n宝狩りのグリフィンを討伐する",
+      "山頂の小堂近くの巣へ向かう",
+      "Defeat the enemy threat",
+      "Report to Roy in Kinoza Mineral Springs"
+     ]
+    }
+   }
+  }
+ }
+}

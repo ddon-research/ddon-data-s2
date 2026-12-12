@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ab1f9910c8c82ab35ba8fbea5d6d4b2620140f161a2e4b22eb45238f5bfd726c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 631722113,
+       "hash_b": 932174859,
+       "name": "q20030005_00_242",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 631722113,
+       "hash_b": 932174859,
+       "name": "q20030005_00_242",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 631722113,
+       "hash_b": 932174859,
+       "name": "q20030005_00_242",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 631722113,
+       "hash_b": 932174859,
+       "name": "q20030005_00_242",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 296760689,
+       "hash_b": 3256119622,
+       "name": "q20030005_00_921",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3757761383,
+       "hash_b": 2581045682,
+       "name": "q20030005_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1958137372,
+       "hash_b": 3434146992,
+       "name": "q20030005_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Petty Thief's Woes",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>には\r\n誰かの救援を待っている者がいるようだ",
+      "準備を怠ったまま遠方に出向くやつはバカだ\r\n特に、ダンジョンの奥深くでのトラブルは\r\n死に直結する\r\n以前、何人かそんなやつらを助けたが、\r\n彼らは反省せず、同じ失敗を繰り返すだけだった\r\n学ばない者は、いくら素養があろうと大成せん",
+      "Defeat the enemy within the Catacombs",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

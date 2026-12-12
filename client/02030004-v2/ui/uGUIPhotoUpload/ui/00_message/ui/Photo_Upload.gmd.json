@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8604f42a29c252e3adb4f715b7306c39ce9052e57395b179faf0411226326c82"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3719703232,
+       "hash_b": 2009685117,
+       "name": "pu_msg_000",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1799341462,
+       "hash_b": 1587163317,
+       "name": "pu_msg_001",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1809117741,
+       "hash_b": 628065773,
+       "name": "pu_msg_002",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3713867131,
+       "hash_b": 205318437,
+       "name": "pu_msg_003",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1778556251,
+       "hash_b": 3531927389,
+       "name": "pu_msg_004",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3700126221,
+       "hash_b": 4225205141,
+       "name": "pu_msg_005",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3743919329,
+       "hash_b": 3480244404,
+       "name": "pu_msg_009",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3697296822,
+       "hash_b": 2149725901,
+       "name": "pu_msg_006",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1793698528,
+       "hash_b": 2842778117,
+       "name": "pu_msg_007",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1773028279,
+       "hash_b": 3861068924,
+       "name": "pu_msg_008",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Post Photo",
+      "Taken at",
+      "Category",
+      "Comment",
+      "写真送信中",
+      "電源を切らないでください",
+      "現在サーバーが混み合っています\r\nしばらく経ってから再度お試しください",
+      "送信が完了しました",
+      "Post",
+      "通信中のため、投稿できません"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e07901c3d6ca7eaf7791343393d9cab5118b0ca7db8cdc7a57a4036ef74916ac"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1237344818,
+       "hash_b": 1349674514,
+       "name": "q20080004_00_184",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1237344818,
+       "hash_b": 1349674514,
+       "name": "q20080004_00_184",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1237344818,
+       "hash_b": 1349674514,
+       "name": "q20080004_00_184",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1237344818,
+       "hash_b": 1349674514,
+       "name": "q20080004_00_184",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 67779521,
+       "hash_b": 1611572614,
+       "name": "q20080004_00_1039",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2158659076,
+       "hash_b": 3183840743,
+       "name": "q20080004_00_1040",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 419364979,
+       "hash_b": 3926793304,
+       "name": "q20080004_00_1041",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1205526628,
+       "hash_b": 2765151608,
+       "name": "q20080004_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "An Irreplaceable Treasure",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "ああ、奴の卑しさにはうんざりするね\r\nぺらっぺらの平たい野郎だ\r\nあれじゃぁ、手を組もうって奴なんて\r\n現れやしないよ\r\n余程の物好きでない限りはね",
+      "＜死王の迷宮＞で亡国の宝物を探す（残り３）",
+      "＜死王の迷宮＞で亡国の宝物を探す（残り２）",
+      "＜死王の迷宮＞で亡国の宝物を探す（残り１）",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

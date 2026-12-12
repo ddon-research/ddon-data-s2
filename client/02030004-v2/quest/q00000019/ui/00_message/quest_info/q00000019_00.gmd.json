@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "38f9c12b211c0868c8cf8fde0b01cfd3ef0cae513b65c076e5c8e6fd4b257b4f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 220891685,
+       "hash_b": 3002573100,
+       "name": "q00000019_00_19",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 220891685,
+       "hash_b": 3002573100,
+       "name": "q00000019_00_19",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2652790889,
+       "hash_b": 1962983394,
+       "name": "q00000019_00_1603",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 842485659,
+       "hash_b": 3723353767,
+       "name": "q00000019_00_1028",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2858600940,
+       "hash_b": 2317766424,
+       "name": "q00000019_00_1029",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3846494396,
+       "hash_b": 1437285392,
+       "name": "q00000019_00_1030",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 14231782,
+       "hash_b": 1326379511,
+       "name": "q00000019_00_1589",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2098290379,
+       "hash_b": 39890351,
+       "name": "q00000019_00_1031",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 245289491,
+       "hash_b": 4198244206,
+       "name": "q00000019_00_1032",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Thinking of a Friend",
+      "イリスの身を案じるレオの相談に乗る",
+      "Hear out what Joseph has to say",
+      "Speak with Leo",
+      "Head to the village of Zoma through the Temple of Purification",
+      "Listen to what the Area Master at Zoma has to say about Iris",
+      "Find Iris in the Eastern Zandora Ruins",
+      "Head to the ruined chapel on the hill just like in the message",
+      "Report back to Leo in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

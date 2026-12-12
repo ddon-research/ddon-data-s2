@@ -1,0 +1,36 @@
+{
+ "class": "rPartsCtrlTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "parts_ctrl_table": {
+    "V256": {
+     "records": [
+      {
+       "parts_key_no": 0,
+       "parts_disp": [135, 0, 64, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "parts_key_no": 1,
+       "parts_disp": [1024, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "parts_key_no": 2,
+       "parts_disp": [2048, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "parts_key_no": 3,
+       "parts_disp": [1024, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      {
+       "parts_key_no": 4,
+       "parts_disp": [2048, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

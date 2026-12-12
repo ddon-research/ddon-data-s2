@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5c9b7d79a25d12f6372605c56704d109836199304303738e0a5c4e9b6deef3f0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2776230961,
+       "hash_b": 958319120,
+       "name": "q40000192_00_192",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2776230961,
+       "hash_b": 958319120,
+       "name": "q40000192_00_192",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Buying Materials!",
+      "探訪者の皆さん！\r\n余った品をお持ちでしたら保管担当のイザベルまでお送りを！\r\n現在<LQIM>を<LQVA>個、お得な価格で引き取ってます！\r\nいかがですか？"
+     ]
+    }
+   }
+  }
+ }
+}

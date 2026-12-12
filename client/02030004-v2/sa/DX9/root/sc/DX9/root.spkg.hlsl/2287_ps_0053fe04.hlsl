@@ -1,0 +1,30 @@
+sampler2D SSGUI__tGUIBaseMap : register(s0);
+float4 fGUISaturationParam : register(c2);
+float4 fGUIUVClamp : register(c1);
+
+void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    r0.xy = -fGUIUVClamp.xy + fGUIUVClamp.zw;
+    r1.x = 1.0 / r0.x;
+    r1.y = 1.0 / r0.y;
+    r0.xy = r1.xy * v1;
+    r0.zw = frac(abs(r0.xy));
+    r0.xy = (r0.xy >= 0 ? r0.zw : -r0.zw);
+    r1.xy = lerp(fGUIUVClamp.xy, fGUIUVClamp.zw, r0.xy);
+    r0 = tex2D(SSGUI__tGUIBaseMap, r1.xy);
+    r0.xyz = r0.xyz * r0.xyz;
+    r1 = r0 * v0;
+    r2.x = dot(r1.xyz, float3(0.2989, 0.5866, 0.1145));
+    r0 = r0 * -v0 + r2.xxxx;
+    r0 = fGUISaturationParam * r0 + r1;
+    r0.x = rsqrt(r0.x);
+    oC0.x = 1.0 / r0.x;
+    r0.x = rsqrt(r0.y);
+    oC0.y = 1.0 / r0.x;
+    r0.x = rsqrt(r0.z);
+    oC0.w = r0.w;
+    oC0.z = 1.0 / r0.x;
+}

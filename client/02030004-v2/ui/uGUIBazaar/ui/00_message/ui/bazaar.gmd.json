@@ -1,0 +1,892 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f9ab14c252c193196239ad09ebbb2356d3d8dd0f49d4b7f0c0556bef424596d6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1296393660,
+       "hash_b": 1418754099,
+       "name": "bazaar_msg_itemsearch_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2734672629,
+       "hash_b": 3348829098,
+       "name": "bazaar_msg_itemsearch_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1209321317,
+       "hash_b": 509349246,
+       "name": "bazaar_msg_categorysearch_en",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 27445710,
+       "hash_b": 2215707471,
+       "name": "bazaar_msg_categorysearch_jp",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2020457284,
+       "hash_b": 1703869387,
+       "name": "bazaar_msg_cs_categorysort",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3839292624,
+       "hash_b": 2213548280,
+       "name": "bazaar_msg_cs_rank",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 906808802,
+       "hash_b": 1157988306,
+       "name": "bazaar_msg_cs_morethan",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2103672482,
+       "hash_b": 3012203055,
+       "name": "bazaar_msg_bt_search",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2059318237,
+       "hash_b": 2150759302,
+       "name": "bazaar_msg_freewordsearch_en",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 856210806,
+       "hash_b": 444396983,
+       "name": "bazaar_msg_freewordsearch_jp",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2811668305,
+       "hash_b": 792189384,
+       "name": "bazaar_msg_disp_itemname",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 442306826,
+       "hash_b": 1264817467,
+       "name": "bazaar_msg_disp_number",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3409588500,
+       "hash_b": 2976193634,
+       "name": "bazaar_msg_searchresult_num",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3605352113,
+       "hash_b": 2591947643,
+       "name": "bazaar_msg_category_l_mineral",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 32099907,
+       "hash_b": 2451748034,
+       "name": "bazaar_msg_category_l_plant",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 493274724,
+       "hash_b": 3544954977,
+       "name": "bazaar_msg_category_l_animal",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3530581472,
+       "hash_b": 1639085501,
+       "name": "bazaar_msg_category_l_sewing",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 17561960,
+       "hash_b": 3061844236,
+       "name": "bazaar_msg_category_l_artifact",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2340206935,
+       "hash_b": 3368761699,
+       "name": "bazaar_msg_category_s_all",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3069664947,
+       "hash_b": 949861012,
+       "name": "bazaar_msg_category_s_ore",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 784643942,
+       "hash_b": 1464365596,
+       "name": "bazaar_msg_category_s_metal",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1430176719,
+       "hash_b": 19751879,
+       "name": "bazaar_msg_category_s_sand",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1368671607,
+       "hash_b": 2988877419,
+       "name": "bazaar_msg_category_s_jewel",
+       "link": 5
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 35354612,
+       "hash_b": 700705601,
+       "name": "bazaar_msg_category_s_liquid",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3028440118,
+       "hash_b": 3246352050,
+       "name": "bazaar_msg_category_s_grass",
+       "link": 92
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 802259840,
+       "hash_b": 301832230,
+       "name": "bazaar_msg_category_s_mushroom",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 106048725,
+       "hash_b": 584408726,
+       "name": "bazaar_msg_category_s_wood",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2222808433,
+       "hash_b": 3874207634,
+       "name": "bazaar_msg_category_s_skin",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3720298457,
+       "hash_b": 4020515799,
+       "name": "bazaar_msg_category_s_bone",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3646187494,
+       "hash_b": 3943894010,
+       "name": "bazaar_msg_category_s_tusk",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 3793859964,
+       "hash_b": 3575066149,
+       "name": "bazaar_msg_category_s_horn",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2758858039,
+       "hash_b": 4037921447,
+       "name": "bazaar_msg_category_s_feather",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3116039448,
+       "hash_b": 1330335885,
+       "name": "bazaar_msg_category_s_meat",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2811846844,
+       "hash_b": 2746780436,
+       "name": "bazaar_msg_category_s_cloth",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3213718717,
+       "hash_b": 2959350336,
+       "name": "bazaar_msg_category_s_string",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3655992593,
+       "hash_b": 2713189470,
+       "name": "bazaar_msg_category_s_fur",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3229029316,
+       "hash_b": 23311100,
+       "name": "bazaar_msg_category_s_scroll",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 312075743,
+       "hash_b": 1319400173,
+       "name": "bazaar_msg_category_s_other",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3903022887,
+       "hash_b": 741695156,
+       "name": "bazaar_msg_category_l_crest",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2600924308,
+       "hash_b": 385859812,
+       "name": "bazaar_msg_category_l_strength",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 657554463,
+       "hash_b": 684011148,
+       "name": "bazaar_msg_category_s_dye",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 6967462,
+       "hash_b": 2708981921,
+       "name": "bazaar_msg_itemlist_disp_unitprice",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 4138228373,
+       "hash_b": 3937597439,
+       "name": "bazaar_msg_itemlist_disp_price",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1453435230,
+       "hash_b": 2713695297,
+       "name": "bazaar_msg_itemlist_disp_number_num",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3560064207,
+       "hash_b": 1110373645,
+       "name": "bazaar_msg_buy_distribution",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 1274083607,
+       "hash_b": 2535233669,
+       "name": "bazaar_msg_bt_buy",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 3614853278,
+       "hash_b": 3156219782,
+       "name": "bazaar_msg_bt_cancel",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3898970474,
+       "hash_b": 1699807737,
+       "name": "bazaar_msg_buy_confirmation",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 585596945,
+       "hash_b": 1975109032,
+       "name": "bazaar_msg_bt_yes",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 678046063,
+       "hash_b": 1999780958,
+       "name": "bazaar_msg_bt_no",
+       "link": 33
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 535078234,
+       "hash_b": 280801110,
+       "name": "bazaar_msg_info_switch",
+       "link": 13
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3275703699,
+       "hash_b": 1040583466,
+       "name": "bazaar_msg_info_trade",
+       "link": 22
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2081215678,
+       "hash_b": 2748203803,
+       "name": "bazaar_msg_info_exhibit",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2321314212,
+       "hash_b": 2853823177,
+       "name": "bazaar_msg_info_disp_tradingday",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 14652480,
+       "hash_b": 1697661532,
+       "name": "bazaar_msg_info_disp_number",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 4113344131,
+       "hash_b": 4019492267,
+       "name": "bazaar_msg_exhibit_set_unitprice",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1694566774,
+       "hash_b": 1777292879,
+       "name": "bazaar_msg_exhibit_set_unitprice_limit",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 2501783902,
+       "hash_b": 2910977840,
+       "name": "bazaar_msg_exhibit_set_number",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 3850244672,
+       "hash_b": 2550419266,
+       "name": "bazaar_msg_bt_decision",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3488178473,
+       "hash_b": 1906248243,
+       "name": "bazaar_msg_exhibit_confirmation",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 584399111,
+       "hash_b": 3132344330,
+       "name": "bazaar_msg_announce_exhibited",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 4149169009,
+       "hash_b": 691674744,
+       "name": "bazaar_msg_situation_en",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 1977095185,
+       "hash_b": 1563321357,
+       "name": "bazaar_msg_situation_jp",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 1867882856,
+       "hash_b": 4001971508,
+       "name": "bazaar_msg_situation_disp_exhibiting",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 2615963799,
+       "hash_b": 147831492,
+       "name": "bazaar_msg_situation_disp_totalsales",
+       "link": 23
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 2260662833,
+       "hash_b": 2528326121,
+       "name": "bazaar_msg_bt_salesreceipt",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 39580131,
+       "hash_b": 766616048,
+       "name": "bazaar_msg_situation_exhibition_poss",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3361137408,
+       "hash_b": 3615224288,
+       "name": "bazaar_msg_situation_exhibition_imposs",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2271939834,
+       "hash_b": 1308951389,
+       "name": "bazaar_msg_category_s_weapon",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 1574790988,
+       "hash_b": 2581318874,
+       "name": "bazaar_msg_category_s_armor",
+       "link": 46
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 1521880373,
+       "hash_b": 2643061460,
+       "name": "bazaar_msg_situation_congrats",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 2622461300,
+       "hash_b": 1928292786,
+       "name": "bazaar_msg_announce_get_money",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 4146461855,
+       "hash_b": 1543721240,
+       "name": "bazaar_msg_bt_stop",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 838774828,
+       "hash_b": 3566985886,
+       "name": "bazaar_msg_bt_re_exhibit",
+       "link": 59
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 4084379876,
+       "hash_b": 3680011793,
+       "name": "bazaar_msg_stop_confirmation",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 2034218545,
+       "hash_b": 64735066,
+       "name": "bazaar_msg_announce_stop",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2415336576,
+       "hash_b": 1873384839,
+       "name": "bazaar_msg_re_exhibit_set_unitprice",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 2937458749,
+       "hash_b": 2145160679,
+       "name": "bazaar_msg_re_exhibit_confirmation",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 1300570356,
+       "hash_b": 3938215151,
+       "name": "bazaar_msg_announce_re_exhibited",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 82883516,
+       "hash_b": 3042038925,
+       "name": "bazaar_msg_announce_buy",
+       "link": 7
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 3250282993,
+       "hash_b": 1368330077,
+       "name": "bazaar_msg_disp_search_info",
+       "link": 45
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 1695728574,
+       "hash_b": 434834082,
+       "name": "bazaar_msg_disp_search_notfound",
+       "link": 12
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 2501433215,
+       "hash_b": 3849881103,
+       "name": "bazaar_msg_announce_error_buy",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 1597204372,
+       "hash_b": 1907791702,
+       "name": "bazaar_msg_announce_error_exhibit",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 173215488,
+       "hash_b": 819803684,
+       "name": "bazaar_msg_announce_error_stop",
+       "link": 73
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 2427379459,
+       "hash_b": 1422703526,
+       "name": "bazaar_msg_announce_error_info",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 1326370327,
+       "hash_b": 4194743879,
+       "name": "bazaar_msg_announce_error_exhibit_over",
+       "link": 0
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 2785805933,
+       "hash_b": 3614829356,
+       "name": "bazaar_msg_announce_error_possession_full ",
+       "link": 47
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 2456514995,
+       "hash_b": 2718471030,
+       "name": "bazaar_msg_announce_error_stop_storage_full",
+       "link": 38
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 2247343331,
+       "hash_b": 871573394,
+       "name": "bazaar_msg_shortcut_exhibit",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 2156937355,
+       "hash_b": 813216593,
+       "name": "bazaar_msg_announce_error_bazaaritem0",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 3464030978,
+       "hash_b": 1817313192,
+       "name": "bazaar_msg_disp_snatching_notfound",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 3719333219,
+       "hash_b": 4030094731,
+       "name": "bazaar_msg_announce_many_search",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 1118467030,
+       "hash_b": 562480243,
+       "name": "bazaar_msg_exhibit_set_number_limit",
+       "link": 0
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 3107153908,
+       "hash_b": 2865908838,
+       "name": "bazaar_msg_disp_access_frequency_error",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 3939590861,
+       "hash_b": 1942892996,
+       "name": "bazaar_msg_category_l_material_area",
+       "link": 49
+      }
+     ],
+     "messages": [
+      "Item Search",
+      "Item Search",
+      "Category Search",
+      "Category Search",
+      "＞",
+      "Rank",
+      "or higher",
+      "Search",
+      "Free Word Search",
+      "Free Word Search",
+      "Item Name",
+      "Number",
+      "results",
+      "Mineral",
+      "Plant",
+      "Animal",
+      "Sewing",
+      "Special",
+      "All",
+      "Ore",
+      "Metal",
+      "Sand",
+      "Gem",
+      "Liquid",
+      "Grass",
+      "Mushroom",
+      "Wood",
+      "Skin",
+      "Bone",
+      "Tusk",
+      "Horn",
+      "Feather",
+      "Meat",
+      "Cloth",
+      "String",
+      "Fur",
+      "Scroll",
+      "Other",
+      "Crest",
+      "Refining",
+      "Dye",
+      "Unit Price",
+      "Price",
+      "",
+      "Please distribute your purchase.",
+      "Buy",
+      "Cancel",
+      "Are you sure you want to buy the following?\r\n\r\nItem: <NAME ITEM>\r\nAmount: <VAL>\r\nTotal Price: <VAL GOLD>",
+      "Yes",
+      "No",
+      "Switch Information",
+      "Current Market",
+      "Exhibit",
+      "Date",
+      "Number",
+      "Set Unit Price",
+      "※<VAL GOLD> ～ <VAL GOLD>",
+      "Set Number",
+      "Choose",
+      "Are you sure you want to exhibit the following?\r\n\r\nItem: <NAME ITEM>\r\nAmount: <VAL>\r\nSell Price: <VAL GOLD>\r\nSales Tax(<VAL>%): <VAL GOLD>",
+      "<NAME ITEM> is now being exhibited.",
+      "Sell List",
+      "Sell List",
+      "Total: ",
+      "Total sales: ",
+      "Sales Receipt",
+      "Exhibition Available",
+      "Available in <COL FFFF00><JKAN HM></COL>",
+      "Weapon",
+      "Armor",
+      "Congratulations! It was sold!",
+      "Received <VAL GOLD> from bazaar sales.",
+      "Cancel",
+      "Re-Exhibit",
+      "Are you sure you want to stop exhibiting?\r\n(The canceled item will go to storage)\r\n\r\nItem: <NAME ITEM>\r\nAmount: <VAL>\r\nPrice: <VAL GOLD>",
+      "<NAME ITEM> has been moved to storage.",
+      "Resetting unit price.",
+      "Are you sure you want to re-exhibit the following?\r\n\r\nItem: <NAME ITEM>\r\nAmount: <VAL>\r\nSell Price: <VAL GOLD>\r\nSales Tax(<VAL>%): <VAL GOLD>",
+      "<NAME ITEM> has been re-exhibited.",
+      "<NAME ITEM> has been purchased.",
+      "Please search using the menu to the left.",
+      "There were no results.",
+      "Failed to purchase.",
+      "Failed to exhibit.",
+      "Failed to cancel.",
+      "Failed to get information.",
+      "You have 0 available exhibitions.",
+      "You cannot purchase it because there is no free space in the item bag or storage.",
+      "You cannot purchase it because there is no free space in storage.",
+      "Shortcut to Exhibit",
+      "There are no items that can be exhibited.",
+      "There were no purchasable items found.\r\nPlease go back to the previous screen.\r\n\r\n(It was purchased by other players\r\nor the exhibition was canceled)",
+      "There were too many results.",
+      "※<VAL> 個まで",
+      "Due to a high frequency of searches in a small timespan,\r\nwe will restrict the use of the Bazaar search for a period of time.\r\nPlease lower the frequency of searches in the future, and\r\ntry again later.",
+      "Regional Material"
+     ]
+    }
+   }
+  }
+ }
+}

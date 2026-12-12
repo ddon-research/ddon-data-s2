@@ -1,0 +1,396 @@
+{
+ "class": "rGUIIconInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_icon_info": {
+    "V10000": {
+     "icons": [
+      {
+       "icon_name": "KB_1",
+       "code": 49
+      },
+      {
+       "icon_name": "KB_2",
+       "code": 50
+      },
+      {
+       "icon_name": "KB_3",
+       "code": 51
+      },
+      {
+       "icon_name": "KB_4",
+       "code": 52
+      },
+      {
+       "icon_name": "KB_5",
+       "code": 53
+      },
+      {
+       "icon_name": "KB_6",
+       "code": 54
+      },
+      {
+       "icon_name": "KB_7",
+       "code": 55
+      },
+      {
+       "icon_name": "KB_8",
+       "code": 56
+      },
+      {
+       "icon_name": "KB_9",
+       "code": 57
+      },
+      {
+       "icon_name": "KB_0",
+       "code": 48
+      },
+      {
+       "icon_name": "KB_A",
+       "code": 65
+      },
+      {
+       "icon_name": "KB_B",
+       "code": 66
+      },
+      {
+       "icon_name": "KB_C",
+       "code": 67
+      },
+      {
+       "icon_name": "KB_D",
+       "code": 68
+      },
+      {
+       "icon_name": "KB_E",
+       "code": 69
+      },
+      {
+       "icon_name": "KB_F",
+       "code": 70
+      },
+      {
+       "icon_name": "KB_G",
+       "code": 71
+      },
+      {
+       "icon_name": "KB_H",
+       "code": 72
+      },
+      {
+       "icon_name": "KB_I",
+       "code": 73
+      },
+      {
+       "icon_name": "KB_J",
+       "code": 74
+      },
+      {
+       "icon_name": "KB_K",
+       "code": 75
+      },
+      {
+       "icon_name": "KB_L",
+       "code": 76
+      },
+      {
+       "icon_name": "KB_M",
+       "code": 77
+      },
+      {
+       "icon_name": "KB_N",
+       "code": 78
+      },
+      {
+       "icon_name": "KB_O",
+       "code": 79
+      },
+      {
+       "icon_name": "KB_P",
+       "code": 80
+      },
+      {
+       "icon_name": "KB_Q",
+       "code": 81
+      },
+      {
+       "icon_name": "KB_R",
+       "code": 82
+      },
+      {
+       "icon_name": "KB_S",
+       "code": 83
+      },
+      {
+       "icon_name": "KB_T",
+       "code": 84
+      },
+      {
+       "icon_name": "KB_U",
+       "code": 85
+      },
+      {
+       "icon_name": "KB_V",
+       "code": 86
+      },
+      {
+       "icon_name": "KB_W",
+       "code": 87
+      },
+      {
+       "icon_name": "KB_X",
+       "code": 88
+      },
+      {
+       "icon_name": "KB_Y",
+       "code": 89
+      },
+      {
+       "icon_name": "KB_Z",
+       "code": 90
+      },
+      {
+       "icon_name": "KB_F1",
+       "code": 97
+      },
+      {
+       "icon_name": "KB_F2",
+       "code": 98
+      },
+      {
+       "icon_name": "KB_F3",
+       "code": 99
+      },
+      {
+       "icon_name": "KB_F4",
+       "code": 100
+      },
+      {
+       "icon_name": "KB_F5",
+       "code": 101
+      },
+      {
+       "icon_name": "KB_F6",
+       "code": 102
+      },
+      {
+       "icon_name": "KB_F7",
+       "code": 103
+      },
+      {
+       "icon_name": "KB_F8",
+       "code": 104
+      },
+      {
+       "icon_name": "KB_F9",
+       "code": 105
+      },
+      {
+       "icon_name": "KB_F10",
+       "code": 106
+      },
+      {
+       "icon_name": "KB_F11",
+       "code": 107
+      },
+      {
+       "icon_name": "KB_F12",
+       "code": 108
+      },
+      {
+       "icon_name": "KB_ESC",
+       "code": 109
+      },
+      {
+       "icon_name": "KB_ENTER",
+       "code": 110
+      },
+      {
+       "icon_name": "KB_TAB",
+       "code": 111
+      },
+      {
+       "icon_name": "KB_BK",
+       "code": 112
+      },
+      {
+       "icon_name": "KB_SHIFT",
+       "code": 113
+      },
+      {
+       "icon_name": "KB_CTRL",
+       "code": 114
+      },
+      {
+       "icon_name": "KB_ALT",
+       "code": 115
+      },
+      {
+       "icon_name": "KB_SPACE",
+       "code": 116
+      },
+      {
+       "icon_name": "KB_INSERT",
+       "code": 117
+      },
+      {
+       "icon_name": "KB_HOME",
+       "code": 118
+      },
+      {
+       "icon_name": "KB_PGUP",
+       "code": 119
+      },
+      {
+       "icon_name": "KB_DEL",
+       "code": 120
+      },
+      {
+       "icon_name": "KB_END",
+       "code": 121
+      },
+      {
+       "icon_name": "KB_PGDOWN",
+       "code": 122
+      },
+      {
+       "icon_name": "MOUSE_CL_L",
+       "code": 9312
+      },
+      {
+       "icon_name": "MOUSE_CL_R",
+       "code": 9313
+      },
+      {
+       "icon_name": "MOUSE_WHL_1",
+       "code": 9314
+      },
+      {
+       "icon_name": "MOUSE_WHL_2",
+       "code": 9315
+      },
+      {
+       "icon_name": "MOUSE_WHL_3",
+       "code": 9316
+      },
+      {
+       "icon_name": "MOUSE_WHL_4",
+       "code": 9317
+      },
+      {
+       "icon_name": "MOUSE",
+       "code": 9318
+      },
+      {
+       "icon_name": "MOUSE_SIDE",
+       "code": 9319
+      },
+      {
+       "icon_name": "KB_ARW_L",
+       "code": 9320
+      },
+      {
+       "icon_name": "KB_ARW_T",
+       "code": 9321
+      },
+      {
+       "icon_name": "KB_ARW_R",
+       "code": 9322
+      },
+      {
+       "icon_name": "KB_ARW_B",
+       "code": 9323
+      },
+      {
+       "icon_name": "KB_HYPHEN",
+       "code": 9324
+      },
+      {
+       "icon_name": "KB_CULLET",
+       "code": 9325
+      },
+      {
+       "icon_name": "KB_PIPELINE",
+       "code": 9326
+      },
+      {
+       "icon_name": "KB_AT",
+       "code": 9327
+      },
+      {
+       "icon_name": "KB_KAGI_L",
+       "code": 9328
+      },
+      {
+       "icon_name": "KB_SEMI_COLON",
+       "code": 9329
+      },
+      {
+       "icon_name": "KB_COLON",
+       "code": 9330
+      },
+      {
+       "icon_name": "KB_KAGI_R",
+       "code": 9331
+      },
+      {
+       "icon_name": "KB_COMMA",
+       "code": 12354
+      },
+      {
+       "icon_name": "KB_PERIOD",
+       "code": 12356
+      },
+      {
+       "icon_name": "KB_SLASH",
+       "code": 12358
+      },
+      {
+       "icon_name": "KB_BKSLASH",
+       "code": 12360
+      },
+      {
+       "icon_name": "G",
+       "code": 12362
+      },
+      {
+       "icon_name": "RIM",
+       "code": 12363
+      },
+      {
+       "icon_name": "BO",
+       "code": 12365
+      },
+      {
+       "icon_name": "GP",
+       "code": 12367
+      },
+      {
+       "icon_name": "CAP",
+       "code": 12369
+      },
+      {
+       "icon_name": "PAD_CHARGE00",
+       "code": 12371
+      },
+      {
+       "icon_name": "PAD_CHARGE01",
+       "code": 12373
+      },
+      {
+       "icon_name": "PAD_CHARGE02",
+       "code": 12375
+      },
+      {
+       "icon_name": "PAD_CHARGE03",
+       "code": 12377
+      }
+     ]
+    }
+   }
+  }
+ }
+}

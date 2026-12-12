@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0d553f2441a458ea050f8b4ed16ea607543ef41102a3dddfb0041f083000f92e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3514907587,
+       "hash_b": 62886380,
+       "name": "TUTORIAL_CATEGORY_17",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3755435770,
+       "hash_b": 823055979,
+       "name": "TUTORIAL_CATEGORY_8",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3679148946,
+       "hash_b": 36427454,
+       "name": "TUTORIAL_CATEGORY_15",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2054628362,
+       "hash_b": 1592713195,
+       "name": "TUTORIAL_CATEGORY_3",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 751323241,
+       "hash_b": 6110433,
+       "name": "TUTORIAL_CATEGORY_12",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 89593658,
+       "hash_b": 318822597,
+       "name": "TUTORIAL_CATEGORY_4",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 220965244,
+       "hash_b": 127428347,
+       "name": "TUTORIAL_CATEGORY_18",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3858111092,
+       "hash_b": 122832210,
+       "name": "TUTORIAL_CATEGORY_19",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 878171835,
+       "hash_b": 732368451,
+       "name": "TUTORIAL_CATEGORY_20",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3700057523,
+       "hash_b": 728575466,
+       "name": "TUTORIAL_CATEGORY_21",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Arisen",
+      "Adventuring Basics",
+      "Job Roles",
+      "About Quests",
+      "Establishments and Locations",
+      "Menu Functions",
+      "Pawns",
+      "Crafting Basics",
+      "Dungeons",
+      "Scenarios"
+     ]
+    }
+   }
+  }
+ }
+}

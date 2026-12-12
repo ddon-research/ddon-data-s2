@@ -1,0 +1,262 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "86e50af26f0d2bb1ae2ede63fd882d9c5abf802a7a63ee54145e0e1f2185fdce"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3064840455,
+       "hash_b": 3274597747,
+       "name": "RIM_POP_MSG_HEADER_M_HEADER",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1129253455,
+       "hash_b": 394309448,
+       "name": "RIM_POP_MSG_CHARACTER_M_JOB",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1096087447,
+       "hash_b": 4171853442,
+       "name": "RIM_POP_MSG_CHARACTER_M_LV",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3112815459,
+       "hash_b": 1509549921,
+       "name": "RIM_POP_MSG_CHARACTER_M_SKILL",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3783191059,
+       "hash_b": 3922853248,
+       "name": "RIM_POP_MSG_CHARACTER_M_CHARACTER",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2020629081,
+       "hash_b": 1883899979,
+       "name": "RIM_POP_MSG_M_ALL",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1351504576,
+       "hash_b": 4186034143,
+       "name": "RIM_POP_MSG_M_UP",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1537392068,
+       "hash_b": 342665417,
+       "name": "RIM_POP_MSG_SKILL_M_LV",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4133151600,
+       "hash_b": 1807260267,
+       "name": "RIM_POP_MSG_SKILL_M_SKILL00",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2162700027,
+       "hash_b": 1057613040,
+       "name": "RIM_POP_MSG_SKILL_M_SKILL01",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 457144422,
+       "hash_b": 3269093213,
+       "name": "RIM_POP_MSG_SKILL_M_SKILL02",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1838003693,
+       "hash_b": 2523601350,
+       "name": "RIM_POP_MSG_SKILL_M_SKILL03",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4158706461,
+       "hash_b": 3792463430,
+       "name": "RIM_POP_MSG_SKILL_M_SKILL04",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2169642646,
+       "hash_b": 3065845981,
+       "name": "RIM_POP_MSG_SKILL_M_SKILL05",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 891307844,
+       "hash_b": 2230451151,
+       "name": "RIM_POP_MSG_OWNER_M_OWNER",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 411487287,
+       "hash_b": 3864909953,
+       "name": "RIM_POP_MSG_OWNER_M_FIRST",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3682166190,
+       "hash_b": 2350859895,
+       "name": "RIM_POP_MSG_OWNER_M_FAMILY",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 506920467,
+       "hash_b": 3137201391,
+       "name": "RIM_POP_MSG_OWNER_M_PAWN",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3239697824,
+       "hash_b": 1046864038,
+       "name": "RIM_POP_MSG_BTN_SEARCH",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3870638045,
+       "hash_b": 560988394,
+       "name": "RIM_POP_MSG_M_DOWN",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 574299702,
+       "hash_b": 1457940832,
+       "name": "RIM_POP_MSG_M_GENDER_ALL",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2098134817,
+       "hash_b": 2887180756,
+       "name": "RIM_POP_MSG_M_GENDER_MALE",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3616717486,
+       "hash_b": 1429336434,
+       "name": "RIM_POP_MSG_M_GENDER_FEMALE",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 815414596,
+       "hash_b": 301137899,
+       "name": "RIM_POP_MSG_SEARCH_JOB",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1883370289,
+       "hash_b": 3051868122,
+       "name": "RIM_POP_MSG_SEARCH_CRAFTSKILL",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1567466983,
+       "hash_b": 3283154137,
+       "name": "RIM_POP_MSG_CHARACTER_M_IR",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Search Criteria",
+      "Job",
+      "Specify Vocation Level",
+      "Skill",
+      "Gender",
+      "All",
+      "Min",
+      "Craft Level",
+      "Craft Skills",
+      "Production Speed",
+      "Equipment Enhancement",
+      "Equipment Quality",
+      "Consumable Quantity",
+      "Cost Performance",
+      "Owner Name",
+      "First Name",
+      "Last Name",
+      "Pawn Name",
+      "Search",
+      "Maximum",
+      "Any",
+      "Male",
+      "Female",
+      "Search by Job",
+      "Search by Craft Skill",
+      "Specify Item Rank"
+     ]
+    }
+   }
+  }
+ }
+}

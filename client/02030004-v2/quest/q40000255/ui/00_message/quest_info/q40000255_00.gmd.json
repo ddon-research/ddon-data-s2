@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "657eac352adbf9a12255063d1cfac8e5d9785bbaf0a8161639cec7e009e620c3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 434915810,
+       "hash_b": 439206404,
+       "name": "q40000255_00_255",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 434915810,
+       "hash_b": 439206404,
+       "name": "q40000255_00_255",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "失われし秘物",
+      "今や入手の機会の少なくなった<LQIM>だが、ようやく存在の検知に成功した\r\n<LQVA>個はまだあるはずだ\r\n入手に成功したら、ぜひ報告してくれ。喜んで礼をする"
+     ]
+    }
+   }
+  }
+ }
+}

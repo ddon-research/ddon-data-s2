@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f5990acc4487f7c0b31139f6d1f898210eb65c6048b6406c1ee4c23d1365a3ce"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2515993470,
+       "hash_b": 2138473944,
+       "name": "TUTORIAL_STEP_513",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 290047243,
+       "hash_b": 397569009,
+       "name": "TUTORIAL_STEP_527",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>侵食の大災 第三節：「精霊の地」到達！</COL>\r\n\r\n　“強き絆を憎しみに変え\r\n　　手元の絆を凶刃とし\r\n　　かつての友は去っていった――\r\n\r\n　　黒き騎士の影を知りながらも\r\n　　二つの大陸の未来をその手に\r\n　　覚者たちは歩みを止めることはない\r\n\r\n　　最後の希望の灯火を絶やさんがため――”",
+      "覚者隊隊長であるあなたはついに\r\nフィンダムを癒す手段を手に入れました\r\n\r\n白竜とも黄金竜とも異なる\r\n精霊竜という存在を癒すため、\r\nあなたはこれから《芯なる樹》の内へと\r\n歩みを進めます\r\n\r\nさらなる侵食魔の猛攻、\r\nそして黒騎士の目論みに打ち勝つため\r\n戦技や装備をさらに強化しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

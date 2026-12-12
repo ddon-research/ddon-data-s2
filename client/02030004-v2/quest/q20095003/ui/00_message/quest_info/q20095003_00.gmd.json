@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b6d59bcfe588062aca58dac95bad3029dea55f2fcb736f1f4adb3369b4a1a7f1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2790801313,
+       "hash_b": 760023072,
+       "name": "q20095003_00_202",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2790801313,
+       "hash_b": 760023072,
+       "name": "q20095003_00_202",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2790801313,
+       "hash_b": 760023072,
+       "name": "q20095003_00_202",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2790801313,
+       "hash_b": 760023072,
+       "name": "q20095003_00_202",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2730443477,
+       "hash_b": 2087239244,
+       "name": "q20095003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Sinister Beasts",
+      "Defeat the enemy encountered",
+      "いま<NAME AREA>に近づくなら\r\n魔物の襲撃に備え万全を期した方がよさそうだ",
+      "あの辺りを通ると、妙な気配がするんです――\r\nいやに視線を感じることがあるというか――\r\nこちらを虎視眈々と狙っている、そんな感じ\r\n何か邪悪なものが群れなして襲ってくるような\r\n恐ろしい予感が――",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

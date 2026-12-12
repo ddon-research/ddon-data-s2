@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "784b742eb98de1e030db9c858a87d2114fb2b91ce2926fed92c553e58c1b2fbc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 565428627,
+       "hash_b": 1176285964,
+       "name": "q20020010_00_239",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 565428627,
+       "hash_b": 1176285964,
+       "name": "q20020010_00_239",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 565428627,
+       "hash_b": 1176285964,
+       "name": "q20020010_00_239",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 565428627,
+       "hash_b": 1176285964,
+       "name": "q20020010_00_239",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 744331301,
+       "hash_b": 4098823647,
+       "name": "q20020010_00_915",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3332898772,
+       "hash_b": 2931721669,
+       "name": "q20020010_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3707528176,
+       "hash_b": 840728313,
+       "name": "q20020010_00_914",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1697344323,
+       "hash_b": 55038194,
+       "name": "q20020010_00_1092",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4252953908,
+       "hash_b": 1418477901,
+       "name": "q20020010_00_1093",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4237626943,
+       "hash_b": 4184430024,
+       "name": "q20020010_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Stolen Treasure",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "<NAME AREA>からの噂では\r\n腕に覚えのある者を、求める人物がいるそうだ",
+      "外でなれなれしく覚者に話しかけてくるやつがいたら\r\n警戒しろよ\r\nとくに騎士団、あいつらの中には\r\n体よく経験の浅い覚者を利用しようとするヤツがいる\r\n親切にするのはかまわんが、ナメられないようにな",
+      "Search for the antiques within the Lakeside Cellar",
+      "Defeat the enemy encountered",
+      "Retrieve the antiques (3 left)",
+      "Retrieve the antiques (2 left)",
+      "Retrieve the antiques (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

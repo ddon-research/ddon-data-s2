@@ -1,0 +1,79 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 507,
+     "stage_no_name": "Dead Lord's Labyrinth",
+     "stage_no_area_name": "Eastern Zandora",
+     "info_list": [
+      {
+       "pos": [-487.6107, -3010.4177, -45219.57],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-4269.695, -2230.9365, -10004.047],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [5412.427, -647.15765, -13211.808],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [-4658.463, -2275.8115, -57126.38],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [6513.2363, -2200.0, -53702.23],
+       "group_no": 5,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1328.3169, 200.0, -23543.178],
+       "group_no": 6,
+       "unique_id": 1
+      },
+      {
+       "pos": [6140.327, 390.0, -24705.086],
+       "group_no": 7,
+       "unique_id": 1
+      },
+      {
+       "pos": [-217.75201, -2900.0, -74476.23],
+       "group_no": 8,
+       "unique_id": 1
+      },
+      {
+       "pos": [3386.7551, -1446.5293, -33139.65],
+       "group_no": 9,
+       "unique_id": 1
+      },
+      {
+       "pos": [-2062.5024, -1539.381, -34957.66],
+       "group_no": 10,
+       "unique_id": 1
+      },
+      {
+       "pos": [12022.034, -2010.0, -58853.047],
+       "group_no": 11,
+       "unique_id": 1
+      },
+      {
+       "pos": [-4412.3223, -2197.8245, -43049.664],
+       "group_no": 12,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

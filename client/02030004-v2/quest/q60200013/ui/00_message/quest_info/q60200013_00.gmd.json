@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "359d006193782f720608c3bd243c9fccca6803eedab3167288f84353253d0987"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1451245774,
+       "hash_b": 896497034,
+       "name": "q60200013_00_146",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1451245774,
+       "hash_b": 896497034,
+       "name": "q60200013_00_146",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3246185668,
+       "hash_b": 2193482443,
+       "name": "q60200013_00_2074",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Singing Praises of Success",
+      "風の噂になっている新たな試練について\r\nシーベルから話を聞く",
+      "宿場区にいる吟遊詩人シーベルから話を聞く"
+     ]
+    }
+   }
+  }
+ }
+}

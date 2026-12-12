@@ -1,0 +1,300 @@
+struct Output {
+    @location(0) out_8_0_: vec4<f32>,
+}
+
+var<private> v0_: vec4<f32>;
+var<private> v1_: vec4<f32>;
+var<private> v2_: vec4<f32>;
+var<private> v3_: vec4<f32>;
+var<private> v4_: vec4<f32>;
+var<private> v5_: vec4<f32>;
+var<private> vPos: vec4<f32>;
+var<private> vFace: vec4<f32>;
+var<private> r0_: vec4<f32>;
+@group(1) @binding(2) 
+var t1_: texture_2d<f32>;
+@group(1) @binding(3) 
+var s1_: sampler;
+var<private> r1_: vec4<f32>;
+@group(0) @binding(0) 
+var<uniform> c: array<vec4<f32>, 256>;
+var<private> r2_: vec4<f32>;
+@group(1) @binding(0) 
+var t0_: texture_2d<f32>;
+@group(1) @binding(1) 
+var s0_: sampler;
+@group(1) @binding(4) 
+var t2_: texture_2d<f32>;
+@group(1) @binding(5) 
+var s2_: sampler;
+@group(1) @binding(6) 
+var t3_: texture_2d<f32>;
+@group(1) @binding(7) 
+var s3_: sampler;
+@group(1) @binding(8) 
+var t4_: texture_2d<f32>;
+@group(1) @binding(9) 
+var s4_: sampler;
+@group(1) @binding(10) 
+var t5_: texture_2d<f32>;
+@group(1) @binding(11) 
+var s5_: sampler;
+var<private> oC0_: vec4<f32>;
+
+@fragment 
+fn main(@location(2) in_v0_: vec4<f32>, @location(3) in_v1_: vec4<f32>, @location(4) in_v2_: vec4<f32>, @location(5) in_v3_: vec4<f32>, @location(6) in_v4_: vec4<f32>, @location(7) in_v5_: vec4<f32>, @builtin(position) position: vec4<f32>, @builtin(front_facing) front: bool) -> Output {
+    v0_ = in_v0_;
+    v1_ = in_v1_;
+    v2_ = in_v2_;
+    v3_ = in_v3_;
+    v4_ = in_v4_;
+    v5_ = in_v5_;
+    vPos = (position - vec4<f32>(0.5f, 0.5f, 0f, 0f));
+    vFace = select(vec4(-1f), vec4(1f), front);
+    let _e28 = vFace;
+    let _e30 = v1_;
+    let _e33 = v1_;
+    let _e37 = select(_e33, -(_e30), (_e28 >= vec4(0f)));
+    r0_.x = _e37.x;
+    r0_.y = _e37.y;
+    r0_.z = _e37.z;
+    let _e46 = v5_;
+    let _e47 = _e46.zwzw;
+    let _e52 = textureSample(t1_, s1_, _e47.xy);
+    r1_ = _e52;
+    let _e55 = r1_;
+    let _e63 = (_e55.wyzw + vec4<f32>(-0.49803922f, 2f, 1f, 0f).xxxx);
+    r1_.x = _e63.x;
+    r1_.y = _e63.y;
+    let _e70 = r1_;
+    let _e73 = c[8];
+    let _e75 = (_e70 * _e73.zwzw);
+    r1_.x = _e75.x;
+    r1_.y = _e75.y;
+    r2_.y = vec4<f32>(-0.49803922f, 2f, 1f, 0f).yyyy.y;
+    let _e91 = r1_;
+    let _e93 = r2_;
+    let _e97 = c[8];
+    let _e99 = ((_e91 * _e93.yyyy) + _e97);
+    r1_.x = _e99.x;
+    r1_.y = _e99.y;
+    let _e106 = r1_;
+    let _e108 = v5_;
+    let _e109 = (_e106 + _e108);
+    r1_.x = _e109.x;
+    r1_.y = _e109.y;
+    let _e116 = r1_;
+    let _e121 = textureSample(t0_, s0_, _e116.xy);
+    r2_ = _e121;
+    let _e124 = r2_;
+    let _e132 = (_e124.xywy + vec4<f32>(-0.49803922f, 2f, 1f, 0f).xxxx);
+    r1_.z = _e132.z;
+    r1_.w = _e132.w;
+    let _e140 = c[7];
+    let _e143 = v5_;
+    let _e145 = (_e140.yyyy * _e143.zwzw);
+    r2_.x = _e145.x;
+    r2_.y = _e145.y;
+    let _e152 = r2_;
+    let _e157 = textureSample(t2_, s2_, _e152.xy);
+    r2_ = _e157;
+    let _e160 = r2_;
+    let _e168 = (_e160.wyzw + vec4<f32>(-0.49803922f, 2f, 1f, 0f).xxxx);
+    r2_.x = _e168.x;
+    r2_.y = _e168.y;
+    let _e175 = r2_;
+    let _e178 = c[7];
+    let _e180 = (_e175 * _e178.xxxx);
+    r2_.x = _e180.x;
+    r2_.y = _e180.y;
+    let _e187 = r2_;
+    let _e189 = r2_;
+    let _e190 = (_e187 + _e189);
+    r2_.x = _e190.x;
+    r2_.y = _e190.y;
+    let _e197 = r1_;
+    let _e205 = r2_;
+    let _e208 = ((_e197 * vec4<f32>(-0.49803922f, 2f, 1f, 0f).yyyy) + _e205.xyxy);
+    r1_.z = _e208.z;
+    r1_.w = _e208.w;
+    let _e215 = r1_;
+    let _e218 = r1_;
+    r0_.w = ((_e215.zzzz * -(_e218.zzzz)) + vec4<f32>(-0.49803922f, 2f, 1f, 0f).zzzz).w;
+    let _e233 = r1_;
+    let _e236 = r1_;
+    let _e240 = r0_;
+    r0_.w = ((_e233.wwww * -(_e236.wwww)) + _e240.wwww).w;
+    let _e248 = r0_;
+    r2_.x = max(_e248.wwww, vec4<f32>(-0.49803922f, 2f, 1f, 0f).wwww).x;
+    let _e261 = r2_;
+    r0_.w = vec4(inverseSqrt(abs(_e261.xxxx.w))).w;
+    let _e271 = r0_;
+    r0_.w = vec4((1f / _e271.wwww.w)).w;
+    let _e281 = r1_;
+    let _e284 = v4_;
+    let _e285 = (_e281.wwww * _e284);
+    r2_.x = _e285.x;
+    r2_.y = _e285.y;
+    r2_.z = _e285.z;
+    let _e294 = v3_;
+    let _e296 = r1_;
+    let _e299 = r2_;
+    let _e301 = ((_e294 * _e296.zzzz) + _e299);
+    r2_.x = _e301.x;
+    r2_.y = _e301.y;
+    r2_.z = _e301.z;
+    let _e310 = r0_;
+    let _e312 = r0_;
+    let _e315 = r2_;
+    let _e317 = ((_e310 * _e312.wwww) + _e315);
+    r0_.x = _e317.x;
+    r0_.y = _e317.y;
+    r0_.z = _e317.z;
+    let _e326 = r0_;
+    let _e333 = _e326.xyz;
+    let _e337 = (_e326 * vec4(inverseSqrt(dot(_e333, _e333))));
+    r2_.x = _e337.x;
+    r2_.y = _e337.y;
+    r2_.z = _e337.z;
+    let _e346 = r2_;
+    let _e350 = c[2];
+    let _e351 = (_e346.yyyy * _e350);
+    r0_.x = _e351.x;
+    r0_.y = _e351.y;
+    r0_.z = _e351.z;
+    let _e360 = r2_;
+    let _e364 = c[1];
+    let _e366 = r0_;
+    let _e368 = ((_e360.xxxx * _e364) + _e366);
+    r0_.x = _e368.x;
+    r0_.y = _e368.y;
+    r0_.z = _e368.z;
+    let _e377 = r2_;
+    let _e381 = c[3];
+    let _e383 = r0_;
+    let _e385 = ((_e377.zzzz * _e381) + _e383);
+    r0_.x = _e385.x;
+    r0_.y = _e385.y;
+    r0_.z = _e385.z;
+    let _e394 = r0_;
+    let _e396 = r0_;
+    r0_.w = vec4(dot(_e394.xyz, _e396.xyz)).w;
+    let _e405 = r0_;
+    r0_.w = vec4(inverseSqrt(abs(_e405.wwww.w))).w;
+    let _e415 = r0_;
+    let _e418 = r0_;
+    let _e420 = (_e415.wwww * _e418.xyxy);
+    r1_.z = _e420.z;
+    r1_.w = _e420.w;
+    let _e427 = r1_;
+    let _e442 = ((_e427.zwzw * vec4<f32>(0.5f, -0.0019607844f, 8f, 0.0866434f).xxxx) + vec4<f32>(0.5f, -0.0019607844f, 8f, 0.0866434f).xxxx);
+    r2_.x = _e442.x;
+    r2_.y = _e442.y;
+    let _e449 = r2_;
+    r2_.z = (-(_e449.yyyy) + vec4<f32>(-0.49803922f, 2f, 1f, 0f).zzzz).z;
+    let _e463 = r2_;
+    let _e464 = _e463.xzzw;
+    let _e469 = textureSample(t3_, s3_, _e464.xy);
+    r2_ = _e469;
+    let _e472 = r1_;
+    let _e477 = textureSample(t4_, s4_, _e472.xy);
+    r1_ = _e477;
+    let _e480 = r1_;
+    let _e484 = c[10];
+    r1_ = (_e480.yyyy + -(_e484.wwww));
+    let _e490 = r1_;
+    if ((((_e490.x < 0f) || (_e490.y < 0f)) || (_e490.z < 0f)) || (_e490.w < 0f)) {
+        discard;
+    }
+    let _e504 = r2_;
+    let _e507 = v0_;
+    r0_.w = (_e504.wwww * _e507.wwww).w;
+    let _e515 = c[13];
+    let _e518 = v2_;
+    let _e519 = (_e515.yyyy * _e518);
+    r1_.x = _e519.x;
+    r1_.y = _e519.y;
+    r1_.z = _e519.z;
+    let _e529 = c[12];
+    r2_.x = _e529.x;
+    r2_.y = _e529.y;
+    r2_.z = _e529.z;
+    let _e538 = r2_;
+    let _e541 = c[13];
+    let _e544 = r1_;
+    let _e546 = ((_e538 * _e541.xxxx) + _e544);
+    r1_.x = _e546.x;
+    r1_.y = _e546.y;
+    r1_.z = _e546.z;
+    let _e555 = r1_;
+    let _e558 = c[12];
+    let _e560 = (_e555 + -(_e558));
+    r1_.x = _e560.x;
+    r1_.y = _e560.y;
+    r1_.z = _e560.z;
+    let _e569 = r1_;
+    let _e572 = c[11];
+    r1_ = vec4(dot(_e569.xyz, _e572.xyz));
+    let _e579 = r1_;
+    if ((((_e579.x < 0f) || (_e579.y < 0f)) || (_e579.z < 0f)) || (_e579.w < 0f)) {
+        discard;
+    }
+    r1_.y = vec4<f32>(0.5f, -0.0019607844f, 8f, 0.0866434f).yyyy.y;
+    let _e602 = r0_;
+    let _e606 = c[6];
+    let _e609 = r1_;
+    r0_.w = saturate(((_e602.wwww * _e606.wwww) + _e609.yyyy)).w;
+    let _e618 = r0_;
+    let _e623 = c[4];
+    r1_.x = (-(_e618.wwww) + _e623.xxxx).x;
+    let _e630 = r1_;
+    r1_ = select(-(vec4<f32>(-0.49803922f, 2f, 1f, 0f).wwww), -(vec4<f32>(-0.49803922f, 2f, 1f, 0f).zzzz), (_e630.xxxx >= vec4(0f)));
+    let _e652 = r1_;
+    if ((((_e652.x < 0f) || (_e652.y < 0f)) || (_e652.z < 0f)) || (_e652.w < 0f)) {
+        discard;
+    }
+    let _e672 = vPos;
+    let _e673 = (vec4<f32>(0.5f, -0.0019607844f, 8f, 0.0866434f).xxxx + _e672);
+    r1_.x = _e673.x;
+    r1_.y = _e673.y;
+    let _e680 = r1_;
+    let _e683 = c[14];
+    let _e684 = (_e680 * _e683);
+    r1_.x = _e684.x;
+    r1_.y = _e684.y;
+    let _e691 = r1_;
+    let _e696 = textureSample(t5_, s5_, _e691.xy);
+    r1_ = _e696;
+    let _e699 = r0_;
+    let _e703 = c[5];
+    let _e706 = r1_;
+    r0_.w = ((_e699.wwww * _e703.xxxx) + -(_e706.xxxx)).w;
+    let _e715 = r0_;
+    let _e719 = c[14];
+    r0_.w = (_e715.wwww + -(_e719.zzzz)).w;
+    let _e727 = r0_;
+    r1_ = (_e727.wwww + vec4<f32>(-0.49803922f, 2f, 1f, 0f).zzzz);
+    let _e738 = r1_;
+    if ((((_e738.x < 0f) || (_e738.y < 0f)) || (_e738.z < 0f)) || (_e738.w < 0f)) {
+        discard;
+    }
+    let _e752 = r0_;
+    r0_.z = ((_e752.zzzz * vec4<f32>(0.5f, -0.0019607844f, 8f, 0.0866434f).zzzz) + vec4<f32>(0.5f, -0.0019607844f, 8f, 0.0866434f).zzzz).z;
+    let _e772 = r0_;
+    r0_.z = vec4(inverseSqrt(abs(_e772.zzzz.w))).z;
+    let _e782 = r0_;
+    let _e784 = r0_;
+    let _e793 = ((_e782 * _e784.zzzz) + vec4<f32>(0.5f, -0.0019607844f, 8f, 0.0866434f).xxxx);
+    oC0_.x = _e793.x;
+    oC0_.y = _e793.y;
+    let _e801 = c[9];
+    r0_.x = vec4(log2(abs(_e801.wwww.w))).x;
+    let _e811 = r0_;
+    oC0_.z = saturate((_e811.xxxx * vec4<f32>(0.5f, -0.0019607844f, 8f, 0.0866434f).wwww)).z;
+    let _e826 = c[15];
+    r0_.x = _e826.xxxx.x;
+    let _e832 = r0_;
+    oC0_.w = (_e832.xxxx + vec4<f32>(0.5019608f, 0f, 0f, 0f).xxxx).w;
+    let _e845 = oC0_;
+    return Output(_e845);
+}

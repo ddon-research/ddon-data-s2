@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ba8850cf2cabf7453e894ab286afc672bd87322e973877c7cd3f2a78d8e6867c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1158275896,
+       "hash_b": 4052543218,
+       "name": "q40000236_00_236",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1158275896,
+       "hash_b": 4052543218,
+       "name": "q40000236_00_236",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Healing Assistance",
+      "――癒しの術は魔力のみにあらず\r\n深く傷ついた者を真に癒すには、自然より賜った精命の結晶――つまり、薬によってのみなし得る時もあるのです\r\n心ある方よ、そのために必要な<LQIM>を<LQVA>個届けてはいただけないでしょうか"
+     ]
+    }
+   }
+  }
+ }
+}

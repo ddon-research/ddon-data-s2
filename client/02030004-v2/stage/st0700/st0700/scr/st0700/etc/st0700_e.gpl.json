@@ -1,0 +1,431 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "21d06e7554a4d4f7fdba713944591f1a2f2a02ee35e5eed4cd9278dafd30e39a"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 700,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Deenan Woods"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4017.3118,
+              "bottom": -1000.0,
+              "vertex": [-3977.2793, -1000.0, -13990.185, 0.0, 3539.126, -1000.0, -14095.106, 0.0, 3434.2031, -1000.0, -18585.273, 0.0, -4082.202, -1000.0, -18480.352, 0.0],
+              "concave_cross_pos": [2438.042, -1000.0, -14991.27, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6679.0586,
+            "bottom": -1700.0,
+            "vertex": [-4649.316, -1700.0, -11078.36, 0.0, 4910.716, -1700.0, -11109.428, 0.0, 4910.716, -1700.0, -20575.922, 0.0, -4649.316, -1700.0, -20544.855, 0.0],
+            "concave_cross_pos": [-1544.7915, -1700.0, -12059.428, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 700,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Deenan Woods"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2892.0188,
+              "bottom": -879.0134,
+              "vertex": [-1259.582, -879.0134, -21867.637, 0.0, 6383.503, -879.0134, -21879.18, 0.0, 6383.503, -879.0134, -25752.562, 0.0, -1276.2627, -879.0134, -25752.562, 0.0],
+              "concave_cross_pos": [5333.503, -879.0134, -22829.18, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2583.7368,
+              "bottom": -351.48438,
+              "vertex": [-4893.912, -351.48438, -20483.346, 0.0, -1010.5608, -351.48438, -20484.799, 0.0, -1008.74, -351.48438, -25873.098, 0.0, -4894.2866, -351.48438, -25873.098, 0.0],
+              "concave_cross_pos": [359.195, -351.48438, -23495.328, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4024.5881,
+            "bottom": -1000.0,
+            "vertex": [-5335.3, -1000.0, -20306.396, 0.0, 903.7415, -1000.0, -20429.127, 0.0, 918.9641, -1000.0, -25873.266, 0.0, -5356.966, -1000.0, -25979.875, 0.0],
+            "concave_cross_pos": [-138.61902, -1000.0, -21386.715, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4315.9844,
+            "bottom": -1274.8386,
+            "vertex": [606.51025, -1274.8386, -19967.967, 0.0, 7189.422, -1274.8386, -19967.967, 0.0, 7181.2417, -1274.8386, -26554.943, 0.0, 598.3301, -1274.8386, -26554.943, 0.0],
+            "concave_cross_pos": [4514.0386, -1274.8386, -25504.943, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 700,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Deenan Woods"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2623.7354,
+              "bottom": -497.57373,
+              "vertex": [3380.048, -497.57373, -26589.686, 0.0, 8024.381, -497.57373, -26583.486, 0.0, 8007.41, -497.57373, -28787.297, 0.0, 3380.048, -497.57373, -28786.893, 0.0],
+              "concave_cross_pos": [4455.7764, -497.57373, -27737.297, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -112.27417,
+              "vertex": [336.73035, -112.27417, -26102.996, 0.0, 3501.651, -112.27417, -26102.996, 0.0, 3507.018, -112.27417, -28794.748, 0.0, 342.09766, -112.27417, -28794.748, 0.0],
+              "concave_cross_pos": [1286.7303, -112.27417, -27052.996, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4044.87,
+            "bottom": -1274.7886,
+            "vertex": [253.4497, -1274.7886, -25822.84, 0.0, 8131.2334, -1274.7886, -25825.084, 0.0, 8143.92, -1274.7886, -29735.62, 0.0, 262.95508, -1274.7886, -29724.895, 0.0],
+            "concave_cross_pos": [4246.3843, -1274.7886, -26764.36, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 700,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Deenan Woods"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3250.6523,
+              "bottom": -1152.847,
+              "vertex": [7516.008, -1152.847, -20590.617, 0.0, 13329.137, -1152.847, -20590.617, 0.0, 13329.137, -1152.847, -24856.803, 0.0, 7516.008, -1152.847, -24856.803, 0.0],
+              "concave_cross_pos": [12279.137, -1152.847, -21540.617, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4718.7373,
+            "bottom": -1646.1404,
+            "vertex": [6523.698, -1646.1404, -19824.375, 0.0, 13943.568, -1646.1404, -19824.375, 0.0, 13943.568, -1646.1404, -25746.209, 0.0, 6523.698, -1646.1404, -25746.209, 0.0],
+            "concave_cross_pos": [12893.568, -1646.1404, -24696.209, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d607a4f11fac747321fa3c38e8e0b3781ff5cfe02d782677e2858dcccba4a99f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1451295014,
+       "hash_b": 3408027462,
+       "name": "q00020090_00_44",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1451295014,
+       "hash_b": 3408027462,
+       "name": "q00020090_00_44",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1473188022,
+       "hash_b": 2618602355,
+       "name": "q00020090_00_1739",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3483014849,
+       "hash_b": 3420398284,
+       "name": "q00020090_00_1738",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2841259832,
+       "hash_b": 1678989195,
+       "name": "q00020090_00_1737",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 823109967,
+       "hash_b": 869844532,
+       "name": "q00020090_00_1736",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Negotiations",
+      "Go to Leo's Hideout in Dowe Valley so Cecily\r\ncan compare her memories with Loeg's",
+      "Speak with Gurdolin at the entrance to Leo's Hideout in Dowe Valley",
+      "Head for Leo's Hideout deep within the dungeon",
+      "Defeat the enemy encountered",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

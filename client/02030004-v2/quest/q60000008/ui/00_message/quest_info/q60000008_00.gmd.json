@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4fdb79fdae8adc104f7dd8fd60a58709d946a84f1385372b3f5a9a2f5c7ca03c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1412170640,
+       "hash_b": 2680602203,
+       "name": "q60000008_00_25",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1412170640,
+       "hash_b": 2680602203,
+       "name": "q60000008_00_25",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1993777005,
+       "hash_b": 2770053324,
+       "name": "q60000008_00_1102",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1451899223,
+       "hash_b": 147509467,
+       "name": "q60000008_00_1160",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3470769952,
+       "hash_b": 1593917796,
+       "name": "q60000008_00_1161",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3884878534,
+       "hash_b": 3226166206,
+       "name": "q60000008_00_1255",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2145062065,
+       "hash_b": 2541810177,
+       "name": "q60000008_00_1254",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 739663331,
+       "hash_b": 1996684959,
+       "name": "q60000008_00_1278",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4001569050,
+       "hash_b": 4073732467,
+       "name": "q60000008_00_1103",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3176150008,
+       "hash_b": 2807952293,
+       "name": "q60000008_00_1162",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 621131151,
+       "hash_b": 4036387354,
+       "name": "q60000008_00_1163",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2445903581,
+       "hash_b": 2396244751,
+       "name": "q60000008_00_1104",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Sorcer Tactics Trial: A Magick Attack",
+      "In order to learn the basic tactics of Sorcerer,\r\nchallenge the trial of the Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "Attack the enemy 3 times with your Magick Ball",
+      "Attack the enemy 3 times with Magick Trap",
+      "Charge a spell and move around when it is fully charged",
+      "Charge a spell with lock-on off",
+      "Increase spell power while chanting",
+      "Cling to the enemy in the deeper chamber and use Magic Cracker",
+      "Defeat the Cyclops",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

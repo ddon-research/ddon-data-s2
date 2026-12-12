@@ -1,0 +1,35 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 314,
+     "title_gmd_idx_text": "Ancient Temple's Death Struggle",
+     "category_gmd_idx": 517,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 263
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 263
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 277
+      },
+      {
+       "text_gmd_idx": 3,
+       "image_id": 277
+      }
+     ]
+    }
+   }
+  }
+ }
+}

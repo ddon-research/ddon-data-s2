@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f44907974c49090042d5e46d40978e8e697a863c1444349f9a68b2c514593bc3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 822810753,
+       "hash_b": 258790830,
+       "name": "TUTORIAL_STEP_508",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1845713612,
+       "hash_b": 1806801293,
+       "name": "TUTORIAL_STEP_520",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4132887739,
+       "hash_b": 1014630450,
+       "name": "TUTORIAL_STEP_521",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4203990948,
+       "hash_b": 3089451151,
+       "name": "TUTORIAL_STEP_525",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《古代神殿の死闘》</COL>は\r\n最大８人のパーティーを結成して\r\n《シェドレアン大神殿》に現れた脅威と戦う\r\nグランドミッションです\r\n\r\nミッション開始後、《殲滅区　右方》と\r\n《殲滅区　左方》への道が拓かれます\r\n\r\nパーティーメンバー同士で協力し\r\n神殿の最奥にいる元凶となる魔物を退けましょう",
+      "先に宝物庫へ到達したメンバーは\r\nアイテムを受け取った後に最奥へ進むか\r\nもう一方のメンバーを加勢しにいくことができます\r\n\r\n最奥に潜む魔物を討伐することでミッションは\r\nクリアーとなるため、まだ<COL ffdc78>《殲滅区》を進行途中の\r\nメンバーがいる場合は、加勢することをオススメします</COL>",
+      "<COL ffdc78>特別な宝物庫への行き方</COL>\r\n\r\n《殲滅区　右方》と《殲滅区　左方》のどちらかの\r\n魔物が全て殲滅されると、礎を封じる魔壁が\r\n片方のみ消滅します\r\n\r\n<COL ffdc78>ミッションに出撃したパーティーメンバーの\r\n誰一人として死亡状態にならないことも条件</COL>である\r\nため、競い合いつつも、互いに協力することが\r\n不可欠となります",
+      "弱化して復活した覚者は入口に戻され\r\n《殲滅区　右方》と《殲滅区　左方》の\r\nどちらにも移動することができます"
+     ]
+    }
+   }
+  }
+ }
+}

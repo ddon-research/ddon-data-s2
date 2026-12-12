@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dd8af078b4f2328d7faeafb355e3aa92db75e3ac15693b72229cc64804f64090"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4267425237,
+       "hash_b": 1494840951,
+       "name": "HISTORY_STEP_43",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　長すぎるメイリーフの不在に何か行動を起こすべき\r\nだと考えた頃、クラウスとレオもまた行動を起こした\r\nようだ\r\n\r\n　その結果、メイリーフは無事に戻ったが、ゆゆしき\r\n問題が発覚した。メイリーフをここから連れ出したの\r\nがイリスであったこと。彼女は明らかに敵の手先とし\r\nて行動したこと。レオたちは知っていたにもかかわら\r\nずわたしに黙っていたこと\r\n\r\n　さて、イリスの裏切り行為とその始末に関してはレ\r\nオに任せるしかあるまい。彼女の関与を隠そうとした\r\nことも、悪気があってのことではなかろう\r\n\r\n　訓戒の後、不問とすることが分別ある者としての正\r\nしい態度に違いない。となれば事はわたしの問題だ"
+     ]
+    }
+   }
+  }
+ }
+}

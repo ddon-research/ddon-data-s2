@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fcee8da043f69253fcad4a78315914ce3836fcc38598877b69609f157b310e61"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3307586767,
+       "hash_b": 2226099259,
+       "name": "TUTORIAL_STEP_9",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2871030520,
+       "hash_b": 2197978265,
+       "name": "TUTORIAL_STEP_10",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《ボードクエスト》が解放されました！</COL>\r\n\r\n世界各地の拠点にある<COL ffdc78>《クエストボード》</COL>には\r\n住民の依頼書、さまざまな<COL ffdc78>《ボードクエスト》</COL>が\r\n日々寄せられています\r\n\r\n<COL ffdc78>「討伐クエスト」</COL>と<COL ffdc78>「納品クエスト」</COL>\r\nから、受注したいものを選びましょう",
+      "<COL ffdc78>「討伐クエスト」は指定の魔物討伐が目的と\r\nなり、対象敵はミニマップに緑の丸で示されます</COL>\r\n\r\n<COL ffdc78>「納品クエスト」は依頼の品を入手し\r\n《納品ボックス》に納めることが目的となります</COL>\r\n\r\nなお、依頼期間（配信）が過ぎてしまった\r\n場合は自動的にクエスト破棄されますので\r\nご注意ください"
+     ]
+    }
+   }
+  }
+ }
+}

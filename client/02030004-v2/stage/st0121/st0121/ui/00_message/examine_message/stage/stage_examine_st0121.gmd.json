@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "鳥らしき図が描かれている\r\n注意喚起の立て札だろうか――",
+      "立て札はぼろぼろに朽ちている",
+      "湖の北：モロー樹林\r\n東の丘：ナバド",
+      "“この先、モロー樹林”と書かれている\r\nこの桟橋は船着き場のようだ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b29e09ef903a553aefc2f27f60c50cb2019f6f34177b1b91ff3492ff8c36448"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3945396302,
+       "hash_b": 4122891876,
+       "name": "q00020030_00_38",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3945396302,
+       "hash_b": 4122891876,
+       "name": "q00020030_00_38",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2942099422,
+       "hash_b": 3355584259,
+       "name": "q00020030_00_1671",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 923359657,
+       "hash_b": 2680796860,
+       "name": "q00020030_00_1670",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2016364793,
+       "hash_b": 1078248884,
+       "name": "q00020030_00_1669",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3766144654,
+       "hash_b": 395269131,
+       "name": "q00020030_00_1668",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2260367223,
+       "hash_b": 3091407180,
+       "name": "q00020030_00_1667",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 519041280,
+       "hash_b": 4018712819,
+       "name": "q00020030_00_1666",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1835040216,
+       "hash_b": 399770162,
+       "name": "q00020030_00_1665",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4113955759,
+       "hash_b": 1075811213,
+       "name": "q00020030_00_1664",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2323604584,
+       "hash_b": 1008493041,
+       "name": "q00020030_00_1663",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 304800287,
+       "hash_b": 1809313870,
+       "name": "q00020030_00_1662",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1638231751,
+       "hash_b": 2475377295,
+       "name": "q00020030_00_1661",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Corruption and the Knights",
+      "The White Knights have requested support, head to Lynwood",
+      "Listen to what Heinz has to say in the Knights' Headquarters",
+      "Rendezvous with Gerd in Lynwood",
+      "Destroy the corruption that has appeared in the forests of Lynwood",
+      "Defeat the enemy encountered",
+      "Seek out the enemy elsewhere",
+      "Defeat the enemy encountered",
+      "Seek out the enemy elsewhere",
+      "Defeat the enemy encountered",
+      "Speak to Gerd",
+      "Return to the Audience Chamber",
+      "Speak to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

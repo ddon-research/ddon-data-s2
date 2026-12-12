@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "af3c29c698cc5fae734ee7254c3ea67cecba8c43ee937449a9f6c63a0eaeeae7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3426554854,
+       "hash_b": 3817975753,
+       "name": "TUTORIAL_STEP_122",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ファイターは地上での接近戦に長けた\r\n攻撃ジョブの花形です。剣と盾を装備し、\r\n盾で身を守ることもできます　　\r\n\r\n＜基本操作＞\r\n　【<KC ATTACK1>】連撃　　（剣による連続攻撃）\r\n　【<KC ATTACK2>】斬り崩し（長押しで溜め攻撃）\r\n　【<KC WEAPON_SUB>】ガード"
+     ]
+    }
+   }
+  }
+ }
+}

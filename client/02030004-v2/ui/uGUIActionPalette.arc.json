@@ -1,0 +1,44 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\button_guide",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "84a79a40cdbcaf14fcc0237e4bcd6f655d7ea7b42fd3327ba4c57ded01b2c11a",
+    "zlib": "eJy9lH9MVlUYxw+g8gIiGkj4A7jSKMzm4o1ssdxEaChGEi/pqOnlvPceuKf3vve+3HsuL9Yay5mztv5gbdlay2yRGq21WeFIlmuVKG4yx5ir1T+BK8NZbjBHDXvOfQ8b3O67NnA92/e953y+55x7znOe+9bW16DUtBQ0N0qEnk6DJ1jp0G4inWwvCbv+c+UNz2ZO3T44O57PPjbZ31NxItCxRrBU0Knm8eKmt355OCgYLIfixouFm/p2tNYJtgQ0U/ngz28OHepWBVsK+n1g2xtZjdEbXYItA708RP6+cOJU6TtiLb6vrSfLTncOX975hRgXAN0MkA/Uns/zLwuWARrO3rqp94ehgeuCZYJy00unzn16pStFHD8LNH21pL/i/POFRcDuhf5yUOfwyK2LXV/2VYpx2aDwvtfLm3GgrFGwFaC3gxN9Z0arZiKC5YC6u3OqR6TyulcFWwlq+Kjgq+6nIrHjgq0CXTr50GvtJTePDgh2D+f7H6j6yVEzRwXLBW0ZV7qzZ669PyFYHs/LWKl2p/Ds+dTUBFsN+rh4orpeOr6lQLB80P3j0zVHD/02uFkwfr6Dgy0XevHk5hrBCkD9zXX7RvJSKsOC8TudOffdjanTn/S+JNhavsdfvzkS74nseVewdaDbVYOP7PmwRflMsPWg69NjZSnfq8e+FayQ39/gwONnss5eGhWsiN9lbu8fj70nXftTsGJQS/3E2H4t+GhGWoJJoB+vTtb+dfjWE/cJtgF0xQq8su3ri7hCsNk7Thapnn6Wp1/gMycDLS5S0MJimae/bgFrrPb0c+e0pSRzeA3egUB3OZYn4UvQ/xN5SXjOAtZaMae9weOtTTInHy0uAkk4/66yPazI018lnmuQfxSjuxNLfVj6nPb6Ra6/8j/8sMOYachtDlWJzExH0WQFM0XzNTSiRPwMhnVfbhFbcUgSh5mWr2VTpppxw9di2FCdmJ8VxkyjRjLHdNh8S7dkAkt5d6BQS9GJrFI7ajoG8zVjDgtjbx4Uy7Rt+QUnGvPj7ckMlTD8r1xbFBtt8CJbwxGSxGOaZcbne3a7gy0iR6h3b3q5bEeors+nli+FvNgabfVmKygrZjTqeFYIylFHZ9Q3S2GL4AiO4wPz3VYKW9QgtcTyMYhOosRgNrag1DwDVKLAw/MubCjEc4Ko2eEdpUHOiFs8isdKMDnszWViYTmK26gy34l5KymGdcLEO1CthcPoyU4cpQZBTfyraEx8Ao2kg8K+QpShEC9iVEuYtNOQtkNxuu3dDqg10Yc51GaoZrYKG8DbzkuujpfRMw7csOQ2axLlE3ILpcktiV38+kPuxYpf9zqr+fUZFD5tahqonl+bFNJMiymwdgM/AiNoL2WaauE4zDFNJn5370LViTTX88yWudunRttGqdo9sxRK5LWRYPUA/OoE24RvGZXtMHV1oxSKU/g/kdzd2OgfHERaog=="
+   }
+  },
+  {
+   "path": "ui\\00_message\\ui\\shortcut_setting",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33864,
+   "stream": {
+    "sha256": "665f5a35f057170e94764af3c51623b5be0b5bee7782d8eb22ee85895f8afae8",
+    "zlib": "eJxz93VhYGJmZEAGTFCsBcSWQMwOxCGpFSXhqUlg+cjfSzUyfgRHwdSDdAd6VBw4eHtmlCjD8AOMDKNgOID/QMAwCugCijPyi0qSS0vii1NLSjLz0uNNjcywCZozBKWmZxaXpBYpBENlixki80sVkhPzFIpgUsWpOanJJakpCpklqbnFChmpRal6DADguDVB"
+   }
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 34184
+  },
+  {
+   "path": "ui\\01_hud\\hud02_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 59576
+  },
+  {
+   "path": "ui\\01_hud\\actionpalette",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 79168
+  }
+ ]
+}

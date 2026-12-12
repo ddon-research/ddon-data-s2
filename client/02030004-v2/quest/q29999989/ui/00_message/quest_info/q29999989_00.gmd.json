@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "29011f8bdfcb8f4c125278016f072243b8738dfd9a60a0275e211aa83ed190d8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1181818440,
+       "hash_b": 488309651,
+       "name": "q29999989_00_311",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1181818440,
+       "hash_b": 488309651,
+       "name": "q29999989_00_311",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1181818440,
+       "hash_b": 488309651,
+       "name": "q29999989_00_311",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1181818440,
+       "hash_b": 488309651,
+       "name": "q29999989_00_311",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 552636136,
+       "hash_b": 1742469964,
+       "name": "q29999989_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クエスト検証用ID１",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fe733db92568542931d06a40d1fe8cfac0790f22f61cefc15983b1d3cb236334"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3672290512,
+       "hash_b": 4278211421,
+       "name": "pick_recieve_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 369544333,
+       "hash_b": 484699264,
+       "name": "pick_recive_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2247522949,
+       "hash_b": 1906561865,
+       "name": "pick_item_select",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2626552544,
+       "hash_b": 3437237511,
+       "name": "pick_item_noselect",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3563158481,
+       "hash_b": 2532354545,
+       "name": "pick_item_allget",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2471474691,
+       "hash_b": 1961652006,
+       "name": "pick_item_get",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2315360336,
+       "hash_b": 2629046777,
+       "name": "pick_item_limit",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4166311930,
+       "hash_b": 3298915443,
+       "name": "pick_item_not_get",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 289783787,
+       "hash_b": 432326156,
+       "name": "pick_item_limit_max",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Receive",
+      "Receive",
+      "Select which item to use",
+      "Nothing",
+      "Take All",
+      "Take",
+      "You cannot hold more of this item.",
+      "Your item bag is full and you cannot receive all the items.",
+      "Your item bag is full."
+     ]
+    }
+   }
+  }
+ }
+}

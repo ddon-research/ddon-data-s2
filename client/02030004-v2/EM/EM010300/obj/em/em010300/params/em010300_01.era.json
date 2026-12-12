@@ -1,0 +1,88 @@
+{
+ "class": "rEnemyReactResEx",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_react_res_ex": {
+    "V6": {
+     "head": {
+      "overall_conditions_type": 2,
+      "overall_conditions0": 0.0,
+      "overall_conditions1": 0.0,
+      "overall_conditions_reverse": true,
+      "overall_conditions_bit_mode": false,
+      "where_type_0": 1,
+      "where_no_0": -1,
+      "where_type_1": 1,
+      "where_no_1": -1,
+      "where_type_2": 1,
+      "where_no_2": -1,
+      "where_type_3": 1,
+      "where_no_3": -1,
+      "where_type_4": 1,
+      "where_no_4": -1,
+      "where_type_5": 1,
+      "where_no_5": -1,
+      "where_type_6": 1,
+      "where_no_6": -1,
+      "where_type_7": 1,
+      "where_no_7": -1,
+      "where_no_rev": false,
+      "play_type_guard": 1,
+      "play_type_named": 1,
+      "play_type_anger": 1,
+      "play_type_nanteki": 1,
+      "play_type_yojinobori_attack": 1,
+      "play_type_hp": false,
+      "play_type_hp_param": [50.0, 0.0],
+      "play_type_hp_param_reverse": false,
+      "play_type_use_seq": 3,
+      "play_type_use_seq_work_no": 1,
+      "play_type_seq_no": 10,
+      "play_type_seq_work_no": 0,
+      "count_type": [
+       false,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ],
+      "reset_type_blow": true,
+      "reset_type_blow_count": 1,
+      "reset_type_shrink": false,
+      "reset_type_shrink_count": 1,
+      "reset_type_down": true,
+      "reset_type_down_count": 1,
+      "reset_type": 2,
+      "f_reset_param": 60.0,
+      "u_reset_param": 0,
+      "result_think_table": true,
+      "result_think_table_no": 12,
+      "result_think_table_action_get": true,
+      "result_action": true,
+      "result_action_no": 43,
+      "overall_conditions_bit": 512
+     },
+     "records": [
+      {
+       "count_start": 2,
+       "count_end": 0,
+       "percent": 30.0,
+       "param0": 0,
+       "param1": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "121a13fc0226d39c5945766b55fd5aa2984e62c3b579ca551114017ebdeee31b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2343915654,
+       "hash_b": 170951938,
+       "name": "ability_category_2",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 726720584,
+       "hash_b": 707076819,
+       "name": "ability_category_3",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4278910624,
+       "hash_b": 3394065892,
+       "name": "ability_category_4",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1609518702,
+       "hash_b": 3931697717,
+       "name": "ability_category_5",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1706072445,
+       "hash_b": 2321947206,
+       "name": "ability_category_6",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3310692787,
+       "hash_b": 2859711895,
+       "name": "ability_category_7",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 376808172,
+       "hash_b": 2445800041,
+       "name": "ability_category_8",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3062895138,
+       "hash_b": 2983351736,
+       "name": "ability_category_9",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2927473260,
+       "hash_b": 1336961381,
+       "name": "ability_category_10",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3156064700,
+       "hash_b": 324626716,
+       "name": "ability_category_11",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2327684556,
+       "hash_b": 4133644695,
+       "name": "ability_category_12",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2564664860,
+       "hash_b": 2861263342,
+       "name": "ability_category_13",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Action Improvement",
+      "Increase Attack Power",
+      "Increase Attack Force",
+      "Status/Debilitation",
+      "Increase Defense Power",
+      "Increase Defense Force",
+      "Increase Resistance",
+      "Stamina Recovery",
+      "Stamina",
+      "Threat",
+      "Adventure",
+      "Unique"
+     ]
+    }
+   }
+  }
+ }
+}

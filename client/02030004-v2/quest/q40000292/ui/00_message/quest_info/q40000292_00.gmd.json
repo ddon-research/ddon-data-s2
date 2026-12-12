@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9e03ad62c7ab6c7d7b6ad6147ca7aa958c85108c0cd78d6729c63a178859309b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 487162426,
+       "hash_b": 847647089,
+       "name": "q40000292_00_292",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 487162426,
+       "hash_b": 847647089,
+       "name": "q40000292_00_292",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Of Great Interest",
+      "<LQIM>は大変興味深い\r\n<LQVA>つあれば、よりつぶさに比較もできよう\r\nもし何者か報せを見し者あれば、そう覚え応ずるを望む"
+     ]
+    }
+   }
+  }
+ }
+}

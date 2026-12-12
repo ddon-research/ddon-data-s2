@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c2f133a6634657331ca153eb994f8fb1adfa351321cae09bf2c52aaaa5a59bb9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3827120207,
+       "hash_b": 1850084785,
+       "name": "q40000056_00_56",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3827120207,
+       "hash_b": 1850084785,
+       "name": "q40000056_00_56",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "In Search of Rarities",
+      "テルのため、どなたか<LQIM>を<LQVA>個提供いただけないでしょうか。貴重な物ですので、品物は村の者で大切に使わせていただきます\r\nもちろん、報酬もご用意いたします"
+     ]
+    }
+   }
+  }
+ }
+}

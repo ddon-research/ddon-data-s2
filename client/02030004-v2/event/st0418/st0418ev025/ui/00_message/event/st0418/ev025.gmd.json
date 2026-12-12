@@ -1,0 +1,38 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "未来が――見えないか――",
+      "竜の――世で――",
+      "満足か――",
+      "そこの――",
+      "若き錬金の継承者よ――",
+      "わたしの遺志を――",
+      "僕？　僕に言ってるのかい？",
+      "ああ",
+      "あんたの遺志なんて知るもんか",
+      "あんたは――友達の仇だ\r\n僕は仇が討てて満足さ",
+      "クラウス――",
+      "嗚呼、哀れ――",
+      "哀れ",
+      "小さき者",
+      "大界を",
+      "知らず――"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cff139c427c0aa8d65bb9ccdca3acde425671e585be2272f446c93e8fb56bb53"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1348833570,
+       "hash_b": 521311596,
+       "name": "q40200147_00_485",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1348833570,
+       "hash_b": 521311596,
+       "name": "q40200147_00_485",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "せめてもの安全確保",
+      "外に出た時に<LQEM>に襲われたんだ\r\n俺はなんとかなるけど、ダレンはまだ若いから\r\n咄嗟の時に身を守れるか心配だ\r\n誰か<LQVA>匹討伐してきてくれないか？"
+     ]
+    }
+   }
+  }
+ }
+}

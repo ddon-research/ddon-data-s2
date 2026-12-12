@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e856e7b0ad4a8ce06d12e27ba7aa17f1b433291e8768829ba8cbeb01ba7b3326"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4171021134,
+       "hash_b": 4087081659,
+       "name": "q40000280_00_280",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4171021134,
+       "hash_b": 4087081659,
+       "name": "q40000280_00_280",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Deenan Resupply",
+      "“重要度の高いアイテム入手について”\r\nこの森で採れる<LQIM>を、できるだけ多く――<LQVA>個確保しておいてくれないかな\r\nうまくいけば、エルフの使っていた日用品の再現に成功するかもしれないんだ。他のより優先でぜひ、頼むよ！"
+     ]
+    }
+   }
+  }
+ }
+}

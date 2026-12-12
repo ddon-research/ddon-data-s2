@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4b3dee602df690ec5e930d7f70cf2cef2ce276852275039d1cff4177817d1103"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3820713728,
+       "hash_b": 2280162526,
+       "name": "q21015015_00_571",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3820713728,
+       "hash_b": 2280162526,
+       "name": "q21015015_00_571",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3820713728,
+       "hash_b": 2280162526,
+       "name": "q21015015_00_571",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3820713728,
+       "hash_b": 2280162526,
+       "name": "q21015015_00_571",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1995519725,
+       "hash_b": 179981462,
+       "name": "q21015015_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4003770522,
+       "hash_b": 1567743273,
+       "name": "q21015015_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2636856386,
+       "hash_b": 2771218408,
+       "name": "q21015015_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "かの日の強者",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "この村の戦士は、腕に自信があるからといって\r\n少し、魔物の脅威を軽んじている節があるな\r\n魔物は好敵手などではないというのに\r\n――いつか、それを身を持って知らされる時が\r\nくるのではないだろうか",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

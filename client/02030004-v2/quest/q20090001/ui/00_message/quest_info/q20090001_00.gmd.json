@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d590efbab2cffbbd42d29999d99d4334692ad8ee5a5da9e3ef796e427254bdc6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2209537417,
+       "hash_b": 4179599520,
+       "name": "q20090001_00_185",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2209537417,
+       "hash_b": 4179599520,
+       "name": "q20090001_00_185",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2209537417,
+       "hash_b": 4179599520,
+       "name": "q20090001_00_185",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2209537417,
+       "hash_b": 4179599520,
+       "name": "q20090001_00_185",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1738369478,
+       "hash_b": 3061707995,
+       "name": "q20090001_00_1049",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3594881393,
+       "hash_b": 2659794414,
+       "name": "q20090001_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2097783818,
+       "hash_b": 3421401324,
+       "name": "q20090001_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The One Called \"Knight-Devourer\"",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>から集められた支援要請の\r\n中には、緊急性の高いものもあったようだ",
+      "ついに我が隊は、長きに渡る宿敵の怪物を\r\n水路の中に追い詰めることに成功した\r\nだが、残念なことに\r\nここで我々の戦力も尽きてしまった\r\nあの怪物が水路から這い出す前に\r\n急ぎ救援に駆けつけて欲しい",
+      "Defeat the Knight-Eater within the Mergoda Flood Channels",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

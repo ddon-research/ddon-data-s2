@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 4,
+     "polygon_num": 2,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, -497.78265, -3657.4321, 894.5932],
+     "bounding_box": [-632.5729, -497.78265, -4290.005, 0.0, 632.5729, -497.78265, -3024.8591, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, -497.78265, -3657.4321, 894.59314]
+      }
+     ],
+     "materials": [
+      "SCR031_D3_lake__36"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 4,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 28,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 1236594729,
+       "index_ofs": 0,
+       "index_num": 6,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 3,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, -497.78265, -3657.4321, 894.5932],
+         "aabb": [-632.5729, -497.78265, -4290.005, 0.0, 632.5729, -497.78265, -3024.8591, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, -497.78265, -3657.4321, 1.0, 632.5729, 632.5729, 0.0, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "qiQexC7k+MO/DT3Ff/5///5/f/6TuEk+f39//6okHkQu5PjDvw09xX/+f//+f3/+ST5JPn9/f/+qJB5ELuT4wwoQhsV//n///n9//kk+k7h/f3//qiQexC7k+MMKEIbFf/5///5/f/6TuJO4f39//w==",
+     "indices": "AQACAAAAAAACAAMA"
+    }
+   }
+  }
+ }
+}

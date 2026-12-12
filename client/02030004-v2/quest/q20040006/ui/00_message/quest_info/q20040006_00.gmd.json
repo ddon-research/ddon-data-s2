@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fceedbd1079ef21179b8c7d48c19607aa8c7857f15dbed1900a8715946fba249"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 123993237,
+       "hash_b": 68663942,
+       "name": "q20040006_00_247",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 123993237,
+       "hash_b": 68663942,
+       "name": "q20040006_00_247",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 123993237,
+       "hash_b": 68663942,
+       "name": "q20040006_00_247",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 123993237,
+       "hash_b": 68663942,
+       "name": "q20040006_00_247",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3071372239,
+       "hash_b": 1112775194,
+       "name": "q20040006_00_989",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2046449520,
+       "hash_b": 3283291139,
+       "name": "q20040006_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3535174155,
+       "hash_b": 2530492673,
+       "name": "q20040006_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Grim Pilgrimage",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>からの報告では\r\n問題を抱えた者の救護を求む声が集まっている",
+      "鉱山一帯の山道はとても険しい\r\n切り立った崖に張りつかないと登れない場所もある\r\n俺は戦士として体を鍛えるために\r\nよくあの場所を利用するんだ\r\n覚者にとっても体は資本だから、崖登りで\r\n鍛えてみちゃどうかな",
+      "Defeat the enemies within the mountain",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

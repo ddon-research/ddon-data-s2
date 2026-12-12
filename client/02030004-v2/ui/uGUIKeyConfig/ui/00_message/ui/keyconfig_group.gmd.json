@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "45b805e7a7b8f6e563e8c539bf5ead1939cd02112ab04eb1c122b27c9efa4722"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 596456514,
+       "hash_b": 3072749842,
+       "name": "kcg_00",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4076670816,
+       "hash_b": 3149960117,
+       "name": "kcg_01",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1511801927,
+       "hash_b": 2934682716,
+       "name": "kcg_02",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2339143525,
+       "hash_b": 2718783227,
+       "name": "kcg_03",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Action",
+      "Job Action",
+      "Tool",
+      "Menu"
+     ]
+    }
+   }
+  }
+ }
+}

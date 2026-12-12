@@ -1,0 +1,58 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20040004",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20040004",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32800
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20040004",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32816
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20040004",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33864
+  },
+  {
+   "path": "quest\\20040004\\q20040004_st0519",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 34064
+  },
+  {
+   "path": "quest\\20040004\\st0519_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34232
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20040004_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34824
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20040004_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34864,
+   "stream": {
+    "sha256": "d3140da5c327eff0a2171a3468ae047be977b7e17f4ba5973c059507d96f4e7f",
+    "zlib": "eJztUdtOE1EUPVxNmjTxwQ+YDzBmQqqBxBhqASUGE5HEJ0MKHC6xzkA7GOCJMxVK6cWIotCGiwUKQqAlEK1JC5/Cw+ZMp5/gk+45M00wvglvspI92XvttW9nHnW1kdq6GnIRNxwLoXXU2n4PndBe0D6R/7n28lZL/Da1/BrHqtxN9Gsdq3IS+nWOVTnZmVVvccmmKbiTN1odrgFtoTUVOpzgZ88crhFt8nCns7jTNNdHLo/6f6hpJFeLBnKN/w2/EOQaV4KxJln2yGi9stx713O5uKX53p9Es/wX4SE9w1Ty+cdDVFIHJQ2Dx6omPR8NjihDIelhQO1/5R+i5PxkpbJeNKdngB1UviwBewv6gslWgSX4zBbocbfLKHw1jqKYN/LH5vfceSFhRnMY8uQaT6+j3EhmQI+R+0+9Xe2St7vd+wCz56VFHskCiwHbc7vMbMqegdryccYMl/h82pqUjZknRWCnMM3K6YK5FwH2Gdga7iH0cbEQ9tixHDZLytsMpcbSR9D3IZwE/RuwbR5OiHRWVH4QaqzUrUodw21gy3hHLsl/HPP8ezEiBWwTzzKPdlHLN6M8/glVoiIqBO+wn9vFC4XK9AY/yADDm1esV2KL9isZWyVL6Ayw1zy1d7dHgj7ndtlFwAqWEA/eXbWE4QjoGxAuQhgn4QbzYkKcn86IzexmWDhbXb6ykikvly62BrZPOpU3NKSNDPk1Kn7xkxFFnfJLHQFVHZB8qqIF1YDkG/YrCg2QNjpI/ZrQUYW+nsRvvzquaDRIB0g3HVWDmFRFPkjHxrExDZLfYt6QcwA="
+   }
+  }
+ ]
+}

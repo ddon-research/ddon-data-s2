@@ -1,0 +1,1 @@
+../../../../launcher/sc/DX9/launcher.spkg.wgsl/0004_vs_0000059c.wgsl

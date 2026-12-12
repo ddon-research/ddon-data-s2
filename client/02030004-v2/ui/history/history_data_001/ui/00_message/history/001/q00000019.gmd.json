@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "08533b6566d6b4b6fc47a62858425452e6b3fcb9b518330e76231a003289781b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3658779398,
+       "hash_b": 2866558952,
+       "name": "HISTORY_STEP_55",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　わたしは一同にアークの破壊を提言し、その方法を\r\n検討することを約束した\r\n\r\n　レオが賛成したせいかクラウスも表向きは従ってい\r\nる。レオはどちらかと言えばクラウスにくみすると想\r\n像していたので意外ではあったが、ありがたいこと\r\nだ\r\n\r\n　まだ知る者は少ないがクラウスは錬金術師の末裔\r\nだ。ちょっとした誤解が誤解を呼び、神殿での立場を\r\n失う可能性がある\r\n\r\n　まだ未熟とはいえ、わたしの次にここに立つのはク\r\nラウス以外に考えられない。今は反感しかないだろう\r\nが、いつか真意が伝わると信じよう\r\n\r\n　追記：レオはイリスをどこかに匿っているらしい。\r\n胸騒ぎがしたが、わたしとてあの子を憎く思っている\r\nわけではない。この件に関しては知らないふりが賢明\r\nだろう"
+     ]
+    }
+   }
+  }
+ }
+}

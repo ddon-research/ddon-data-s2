@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6d29fd1e6a27e400bd3e48ec7b0e0e3afd06c832384ea66ecae912f21d5d4ffe"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2604187316,
+       "hash_b": 275229419,
+       "name": "q20045008_00_533",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2604187316,
+       "hash_b": 275229419,
+       "name": "q20045008_00_533",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2604187316,
+       "hash_b": 275229419,
+       "name": "q20045008_00_533",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2604187316,
+       "hash_b": 275229419,
+       "name": "q20045008_00_533",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4169230136,
+       "hash_b": 3209192347,
+       "name": "q20045008_00_1215",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 530480776,
+       "hash_b": 2491416664,
+       "name": "q20045008_00_1213",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2333010912,
+       "hash_b": 1192546650,
+       "name": "q20045008_00_1216",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1163836422,
+       "hash_b": 1184454155,
+       "name": "q20045008_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【怪盗乱魔】情念の追跡隊",
+      "依頼者の願いを聞き入れ\r\n力を貸す",
+      "”怪盗団”と呼ばれる者たちが今\r\n<NAME AREA>界隈を騒がせているらしい",
+      "”怪盗団”という得体の知れない者達が\r\n人々の話題を攫っているようだ\r\n彼らを追い求めるのなら\r\nボルド鉱山へ足を運んでみれば\r\n何か得られるかもしれない",
+      "指定された場所で怪盗団の捜査を行う",
+      "妨害する敵を排除する",
+      "怪盗団の捜査を続ける",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

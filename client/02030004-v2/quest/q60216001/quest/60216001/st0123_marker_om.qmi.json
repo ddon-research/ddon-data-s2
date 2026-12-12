@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 123,
+     "stage_no_name": "Morrow Forest",
+     "stage_no_area_name": "Morrow Forest",
+     "info_list": [
+      {
+       "pos": [-62041.863, 2411.419, -58887.49],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-61394.793, 2306.4556, -56760.793],
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

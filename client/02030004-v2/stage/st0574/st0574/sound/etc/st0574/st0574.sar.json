@@ -1,0 +1,102 @@
+{
+ "class": "rSoundAreaInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "sound_area_info": {
+    "V15": {
+     "stage_no": 574,
+     "stage_no_name": "The Second Ark",
+     "stage_no_area_name": "Betland Plains",
+     "area_no": 0,
+     "is_amb": false,
+     "bgm_no": 67,
+     "day_bgm_no": 0,
+     "night_bgm_no": 0,
+     "is_second": false,
+     "is_amb2": false,
+     "bgm_no2": 4294967295,
+     "day_bgm_no2": 4294967295,
+     "night_bgm_no2": 4294967295,
+     "is_cycle": false,
+     "cycle_bgm_no": 0,
+     "btl_bgm_no": 38,
+     "btl_bgm_outro_no": 39,
+     "eq_length": [1200.0, 2000.0, 2800.0, 4000.0],
+     "mp_snd_zone_res": [
+      {
+       "class": "rZone",
+       "path": "sound\\se\\st\\pd007\\occ_pd007"
+      },
+      {
+       "class": "rZone",
+       "path": "sound\\se\\st\\pd007\\seg_pd007"
+      },
+      {
+       "class": "rZone",
+       "path": "sound\\se\\st\\pd007\\tri_pd007"
+      }
+     ],
+     "is_attribute_0": false,
+     "is_attribute_1": false,
+     "is_attribute_2": false,
+     "is_attribute_3": true,
+     "mp_attribute_stq_res_3": {
+      "class": "rSoundRequest",
+      "path": "sound\\se\\mt\\mt_stone\\mt_stone"
+     },
+     "is_attribute_4": true,
+     "mp_attribute_stq_res_4": {
+      "class": "rSoundRequest",
+      "path": "sound\\se\\mt\\mt_wood\\mt_wood"
+     },
+     "is_attribute_5": true,
+     "mp_attribute_stq_res_5": {
+      "class": "rSoundRequest",
+      "path": "sound\\se\\mt\\mt_iron\\mt_iron"
+     },
+     "is_attribute_6": false,
+     "is_attribute_7": false,
+     "is_attribute_8": false,
+     "is_attribute_9": false,
+     "is_attribute_10": true,
+     "mp_attribute_stq_res_10": {
+      "class": "rSoundRequest",
+      "path": "sound\\se\\mt\\mt_rock\\mt_rock"
+     },
+     "is_attribute_11": false,
+     "is_attribute_12": false,
+     "is_attribute_13": false,
+     "is_attribute_14": false,
+     "is_attribute_15": false,
+     "is_attribute_16": false,
+     "is_attribute_17": false,
+     "is_attribute_18": false,
+     "is_attribute_19": false,
+     "is_attribute_20": false,
+     "is_attribute_21": false,
+     "is_attribute_22": false,
+     "is_attribute_23": false,
+     "is_attribute_24": false,
+     "is_attribute_25": false,
+     "is_attribute_26": false,
+     "is_attribute_27": false,
+     "is_attribute_28": false,
+     "is_attribute_29": false,
+     "is_attribute_30": false,
+     "is_attribute_31": false,
+     "mp_bgm_stq_res": {
+      "class": "rSoundStreamRequest",
+      "path": "sound\\stream\\bgm\\bgm_field01\\bgm_field01"
+     },
+     "mp_btl_bgm_stq_res": {
+      "class": "rSoundStreamRequest",
+      "path": "sound\\stream\\bgm\\bgm_battle\\bgm_battle"
+     }
+    }
+   }
+  }
+ }
+}

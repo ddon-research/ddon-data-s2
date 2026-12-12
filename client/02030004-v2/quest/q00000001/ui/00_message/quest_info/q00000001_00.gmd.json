@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1cee6113339af2d2556240ffcb7257009c72bf34c3b7d54f50e2ce915c2d98fe"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4144127318,
+       "hash_b": 2924203181,
+       "name": "q00000001_00_2",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4144127318,
+       "hash_b": 2924203181,
+       "name": "q00000001_00_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1477019309,
+       "hash_b": 1396627902,
+       "name": "q00000001_00_952",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2829614456,
+       "hash_b": 2506994328,
+       "name": "q00000001_00_953",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Resolutions and Omens",
+      "Gritten Fort is being raided by the Orc army\r\nJoin battle with Leo and Iris as reinforcements",
+      "Make your way to Gritten Fort with Leo and Iris",
+      "Defeat all Orcs in the fort"
+     ]
+    }
+   }
+  }
+ }
+}

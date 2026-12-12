@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0737647b79ed82dc4d9678a0515fc05115f8af27220fc68f1363150b3637a000"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3672631444,
+       "hash_b": 1308681809,
+       "name": "q00020180_00_50",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3672631444,
+       "hash_b": 1308681809,
+       "name": "q00020180_00_50",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2226498182,
+       "hash_b": 4054088024,
+       "name": "q00020180_00_2098",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1202247043,
+       "hash_b": 199584978,
+       "name": "q00020180_00_2117",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 560491642,
+       "hash_b": 2754156949,
+       "name": "q00020180_00_2118",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3107842573,
+       "hash_b": 4091709482,
+       "name": "q00020180_00_2119",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2962857774,
+       "hash_b": 2608672826,
+       "name": "q00020180_00_2120",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2167256680,
+       "hash_b": 3533691568,
+       "name": "q00020180_00_2458",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 427307039,
+       "hash_b": 2236893967,
+       "name": "q00020180_00_2459",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 484453617,
+       "hash_b": 2792351975,
+       "name": "q00020180_00_2099",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1937611513,
+       "hash_b": 2932309749,
+       "name": "q00020180_00_2452",
+       "link": 6
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4129028957,
+       "hash_b": 745536290,
+       "name": "q00020180_00_2100",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1850637610,
+       "hash_b": 2074372765,
+       "name": "q00020180_00_2101",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 499249650,
+       "hash_b": 2214123612,
+       "name": "q00020180_00_2102",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Homecoming",
+      "セシリーの父の手掛かりを探しながら\r\nセシリーの故郷を目指す",
+      "Head to Dana village and speak with Cecily",
+      "エラン水林のエリアマスターのミューセルを訪ねる",
+      "水林の桟橋にいる船頭のトレアサと話す",
+      "船に乗り対岸にある洞窟へ向かう",
+      "洞窟を抜けモルフォールの集落へ向かう",
+      "Defeat the enemy encountered",
+      "洞窟を抜けモルフォールの集落へ向かう",
+      "モルフォールの集落を目指す",
+      "モルフォールの集落にある礎を解放する",
+      "Head to Morfall's centrum and speak with Altofell",
+      "Find Cecily",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

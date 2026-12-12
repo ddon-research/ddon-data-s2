@@ -1,0 +1,1774 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "89b98b0b9af64e87b4841b1a193f005a91c4bc773f853c6fbf7dad37f4f0052f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3472940361,
+       "hash_b": 4255742906,
+       "name": "ng_word_chat_252",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1067525788,
+       "hash_b": 1006243996,
+       "name": "ng_word_chat_253",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1911960737,
+       "hash_b": 3280101515,
+       "name": "ng_word_chat_255",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3143974559,
+       "hash_b": 1376181152,
+       "name": "ng_word_chat_256",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2060365886,
+       "hash_b": 4264273499,
+       "name": "ng_word_chat_266",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2322549739,
+       "hash_b": 947441021,
+       "name": "ng_word_chat_267",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 754163322,
+       "hash_b": 1143929631,
+       "name": "ng_word_chat_269",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 846323318,
+       "hash_b": 315321340,
+       "name": "ng_word_chat_271",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3065366133,
+       "hash_b": 2067243200,
+       "name": "ng_word_chat_274",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1175731616,
+       "hash_b": 3177499622,
+       "name": "ng_word_chat_275",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2082917451,
+       "hash_b": 3937606635,
+       "name": "ng_word_chat_277",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3669629402,
+       "hash_b": 2531601801,
+       "name": "ng_word_chat_279",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3006766340,
+       "hash_b": 2777907214,
+       "name": "ng_word_chat_280",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2298834159,
+       "hash_b": 4064563203,
+       "name": "ng_word_chat_282",
+       "link": 102
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2040829754,
+       "hash_b": 873937701,
+       "name": "ng_word_chat_283",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2875040125,
+       "hash_b": 3891178845,
+       "name": "ng_word_chat_289",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1165892260,
+       "hash_b": 2002278040,
+       "name": "ng_word_chat_290",
+       "link": 109
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3051348337,
+       "hash_b": 2970303934,
+       "name": "ng_word_chat_291",
+       "link": 108
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2135747407,
+       "hash_b": 546277013,
+       "name": "ng_word_chat_292",
+       "link": 107
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2414678170,
+       "hash_b": 3873238451,
+       "name": "ng_word_chat_293",
+       "link": 106
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 823916914,
+       "hash_b": 3640129154,
+       "name": "ng_word_chat_294",
+       "link": 50
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 187238553,
+       "hash_b": 2401248911,
+       "name": "ng_word_chat_296",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 4220056396,
+       "hash_b": 1232293289,
+       "name": "ng_word_chat_297",
+       "link": 110
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2914376968,
+       "hash_b": 4084601069,
+       "name": "ng_word_chat_298",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1561601757,
+       "hash_b": 891648971,
+       "name": "ng_word_chat_299",
+       "link": 47
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1245620410,
+       "hash_b": 1519762810,
+       "name": "ng_word_chat_301",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2158862980,
+       "hash_b": 3406890577,
+       "name": "ng_word_chat_302",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1879857489,
+       "hash_b": 222457207,
+       "name": "ng_word_chat_303",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3472535737,
+       "hash_b": 862549574,
+       "name": "ng_word_chat_304",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1046170476,
+       "hash_b": 4114226528,
+       "name": "ng_word_chat_305",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 4106764626,
+       "hash_b": 1690216011,
+       "name": "ng_word_chat_306",
+       "link": 120
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1381274819,
+       "hash_b": 417894441,
+       "name": "ng_word_chat_308",
+       "link": 119
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2733993750,
+       "hash_b": 3736861455,
+       "name": "ng_word_chat_309",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1289147599,
+       "hash_b": 1309475018,
+       "name": "ng_word_chat_310",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3161927450,
+       "hash_b": 2287889388,
+       "name": "ng_word_chat_311",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3356675276,
+       "hash_b": 670157814,
+       "name": "ng_word_chat_315",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2753368931,
+       "hash_b": 3391309503,
+       "name": "ng_word_chat_318",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2373802606,
+       "hash_b": 3793780017,
+       "name": "ng_word_chat_320",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3075451781,
+       "hash_b": 3052907836,
+       "name": "ng_word_chat_322",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1206800464,
+       "hash_b": 1940178458,
+       "name": "ng_word_chat_323",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 163136109,
+       "hash_b": 2346497549,
+       "name": "ng_word_chat_325",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3274328147,
+       "hash_b": 441978150,
+       "name": "ng_word_chat_326",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 864793478,
+       "hash_b": 3691734528,
+       "name": "ng_word_chat_327",
+       "link": 105
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1706466754,
+       "hash_b": 1712208708,
+       "name": "ng_word_chat_328",
+       "link": 104
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2501338647,
+       "hash_b": 2690469986,
+       "name": "ng_word_chat_329",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2067062222,
+       "hash_b": 820751271,
+       "name": "ng_word_chat_330",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1090923557,
+       "hash_b": 1732017066,
+       "name": "ng_word_chat_332",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 256982552,
+       "hash_b": 2672036797,
+       "name": "ng_word_chat_334",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3317838886,
+       "hash_b": 247509142,
+       "name": "ng_word_chat_337",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 2482969186,
+       "hash_b": 3032870354,
+       "name": "ng_word_chat_338",
+       "link": 111
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1667162551,
+       "hash_b": 1922467572,
+       "name": "ng_word_chat_339",
+       "link": 112
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3579527533,
+       "hash_b": 1628143750,
+       "name": "ng_word_chat_340",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 637188792,
+       "hash_b": 2807622560,
+       "name": "ng_word_chat_341",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 4016681094,
+       "hash_b": 920408203,
+       "name": "ng_word_chat_342",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 533220179,
+       "hash_b": 4035918765,
+       "name": "ng_word_chat_343",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1369397614,
+       "hash_b": 150424506,
+       "name": "ng_word_chat_345",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 2601276240,
+       "hash_b": 2574512273,
+       "name": "ng_word_chat_346",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 1806542981,
+       "hash_b": 1595972535,
+       "name": "ng_word_chat_347",
+       "link": 158
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1032881857,
+       "hash_b": 3844458227,
+       "name": "ng_word_chat_348",
+       "link": 156
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3442572564,
+       "hash_b": 594980309,
+       "name": "ng_word_chat_349",
+       "link": 157
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 588433101,
+       "hash_b": 3015726608,
+       "name": "ng_word_chat_350",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 3551739160,
+       "hash_b": 1972583734,
+       "name": "ng_word_chat_351",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 421541670,
+       "hash_b": 3826746909,
+       "name": "ng_word_chat_352",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3917597939,
+       "hash_b": 574942523,
+       "name": "ng_word_chat_353",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 1467426075,
+       "hash_b": 477099530,
+       "name": "ng_word_chat_354",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 2815876814,
+       "hash_b": 3661405484,
+       "name": "ng_word_chat_355",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 1833293040,
+       "hash_b": 1270359559,
+       "name": "ng_word_chat_356",
+       "link": 165
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 2648977189,
+       "hash_b": 2381008161,
+       "name": "ng_word_chat_357",
+       "link": 166
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 3419996513,
+       "hash_b": 938348645,
+       "name": "ng_word_chat_358",
+       "link": 163
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 997784244,
+       "hash_b": 4055726915,
+       "name": "ng_word_chat_359",
+       "link": 164
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 3803793516,
+       "hash_b": 535636971,
+       "name": "ng_word_chat_360",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 303608761,
+       "hash_b": 3653124301,
+       "name": "ng_word_chat_361",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 3633035655,
+       "hash_b": 1211825126,
+       "name": "ng_word_chat_362",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 673858130,
+       "hash_b": 2389283008,
+       "name": "ng_word_chat_363",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 2531044282,
+       "hash_b": 2957151217,
+       "name": "ng_word_chat_364",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 1719488623,
+       "hash_b": 1980883159,
+       "name": "ng_word_chat_365",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2901301841,
+       "hash_b": 3885325308,
+       "name": "ng_word_chat_366",
+       "link": 139
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 1548722564,
+       "hash_b": 566636762,
+       "name": "ng_word_chat_367",
+       "link": 140
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 175280064,
+       "hash_b": 2613276062,
+       "name": "ng_word_chat_368",
+       "link": 137
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 4208161813,
+       "hash_b": 1569719992,
+       "name": "ng_word_chat_369",
+       "link": 138
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 351326156,
+       "hash_b": 3441884541,
+       "name": "ng_word_chat_370",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 3830527001,
+       "hash_b": 192255579,
+       "name": "ng_word_chat_371",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 3731080690,
+       "hash_b": 1554138710,
+       "name": "ng_word_chat_373",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 1620388890,
+       "hash_b": 1653169511,
+       "name": "ng_word_chat_374",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 2419382223,
+       "hash_b": 2765764161,
+       "name": "ng_word_chat_375",
+       "link": 0
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 1520950769,
+       "hash_b": 895389034,
+       "name": "ng_word_chat_376",
+       "link": 148
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 4231727200,
+       "hash_b": 1225308936,
+       "name": "ng_word_chat_378",
+       "link": 146
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 1696036715,
+       "hash_b": 3157097897,
+       "name": "ng_word_chat_380",
+       "link": 187
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 2511768766,
+       "hash_b": 2055083663,
+       "name": "ng_word_chat_381",
+       "link": 186
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 2944695637,
+       "hash_b": 766101122,
+       "name": "ng_word_chat_383",
+       "link": 184
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 292721853,
+       "hash_b": 327343539,
+       "name": "ng_word_chat_384",
+       "link": 191
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 3788730216,
+       "hash_b": 3587290773,
+       "name": "ng_word_chat_385",
+       "link": 190
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 725640534,
+       "hash_b": 1146424766,
+       "name": "ng_word_chat_386",
+       "link": 189
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 3688996483,
+       "hash_b": 2181457560,
+       "name": "ng_word_chat_387",
+       "link": 188
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 2380050631,
+       "hash_b": 939736028,
+       "name": "ng_word_chat_388",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 2105363218,
+       "hash_b": 4266676474,
+       "name": "ng_word_chat_389",
+       "link": 0
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 2472472779,
+       "hash_b": 1860610879,
+       "name": "ng_word_chat_390",
+       "link": 0
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 1677658910,
+       "hash_b": 2830483481,
+       "name": "ng_word_chat_391",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 1506671349,
+       "hash_b": 4284616724,
+       "name": "ng_word_chat_393",
+       "link": 0
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 396028104,
+       "hash_b": 119169027,
+       "name": "ng_word_chat_395",
+       "link": 0
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 765991203,
+       "hash_b": 1355657230,
+       "name": "ng_word_chat_397",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 2335493298,
+       "hash_b": 748389996,
+       "name": "ng_word_chat_399",
+       "link": 0
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 89077108,
+       "hash_b": 380456207,
+       "name": "ng_word_chat_401",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 2173382007,
+       "hash_b": 2136049203,
+       "name": "ng_word_chat_404",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 3149520028,
+       "hash_b": 679892542,
+       "name": "ng_word_chat_406",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 3984913112,
+       "hash_b": 2458061690,
+       "name": "ng_word_chat_409",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 61294849,
+       "hash_b": 37089471,
+       "name": "ng_word_chat_410",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 4077302484,
+       "hash_b": 3295058841,
+       "name": "ng_word_chat_411",
+       "link": 0
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 966113514,
+       "hash_b": 1440882866,
+       "name": "ng_word_chat_412",
+       "link": 0
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 3375645503,
+       "hash_b": 2477869972,
+       "name": "ng_word_chat_413",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 2009246423,
+       "hash_b": 2912571557,
+       "name": "ng_word_chat_414",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 1307597628,
+       "hash_b": 4199383208,
+       "name": "ng_word_chat_416",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 3176243433,
+       "hash_b": 1008659342,
+       "name": "ng_word_chat_417",
+       "link": 0
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 3949760173,
+       "hash_b": 2249963210,
+       "name": "ng_word_chat_418",
+       "link": 0
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 3255617440,
+       "hash_b": 2920844612,
+       "name": "ng_word_chat_420",
+       "link": 0
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 850214005,
+       "hash_b": 1749804642,
+       "name": "ng_word_chat_421",
+       "link": 0
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 4164826699,
+       "hash_b": 4191116617,
+       "name": "ng_word_chat_422",
+       "link": 0
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 144690590,
+       "hash_b": 1067202159,
+       "name": "ng_word_chat_423",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 1187569571,
+       "hash_b": 3353626232,
+       "name": "ng_word_chat_425",
+       "link": 0
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 2354828701,
+       "hash_b": 1449196883,
+       "name": "ng_word_chat_426",
+       "link": 0
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 717684748,
+       "hash_b": 708234033,
+       "name": "ng_word_chat_428",
+       "link": 0
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 3664182233,
+       "hash_b": 3966083095,
+       "name": "ng_word_chat_429",
+       "link": 0
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 876953600,
+       "hash_b": 2094226386,
+       "name": "ng_word_chat_430",
+       "link": 0
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 3303324629,
+       "hash_b": 3128963316,
+       "name": "ng_word_chat_431",
+       "link": 0
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 242725355,
+       "hash_b": 721718239,
+       "name": "ng_word_chat_432",
+       "link": 0
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 4275456574,
+       "hash_b": 3981959417,
+       "name": "ng_word_chat_433",
+       "link": 0
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 1075880918,
+       "hash_b": 3548183496,
+       "name": "ng_word_chat_434",
+       "link": 0
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 2961266691,
+       "hash_b": 355438830,
+       "name": "ng_word_chat_435",
+       "link": 0
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 2327030248,
+       "hash_b": 1123565795,
+       "name": "ng_word_chat_437",
+       "link": 0
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 3700328364,
+       "hash_b": 4177337767,
+       "name": "ng_word_chat_438",
+       "link": 0
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 741309561,
+       "hash_b": 1051620993,
+       "name": "ng_word_chat_439",
+       "link": 0
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 2586500259,
+       "hash_b": 758345971,
+       "name": "ng_word_chat_440",
+       "link": 0
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 1787504502,
+       "hash_b": 3948944341,
+       "name": "ng_word_chat_441",
+       "link": 0
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 2685939016,
+       "hash_b": 2061803774,
+       "name": "ng_word_chat_442",
+       "link": 0
+      },
+      {
+       "index": 134,
+       "same_hash_different_name": false,
+       "hash_a": 1354356381,
+       "hash_b": 3166161880,
+       "name": "ng_word_chat_443",
+       "link": 0
+      },
+      {
+       "index": 135,
+       "same_hash_different_name": false,
+       "hash_a": 3998170997,
+       "hash_b": 2191315177,
+       "name": "ng_word_chat_444",
+       "link": 0
+      },
+      {
+       "index": 136,
+       "same_hash_different_name": false,
+       "hash_a": 518964384,
+       "hash_b": 1154464719,
+       "name": "ng_word_chat_445",
+       "link": 0
+      },
+      {
+       "index": 137,
+       "same_hash_different_name": false,
+       "hash_a": 3565014686,
+       "hash_b": 3578462436,
+       "name": "ng_word_chat_446",
+       "link": 0
+      },
+      {
+       "index": 138,
+       "same_hash_different_name": false,
+       "hash_a": 618411339,
+       "hash_b": 320367554,
+       "name": "ng_word_chat_447",
+       "link": 0
+      },
+      {
+       "index": 139,
+       "same_hash_different_name": false,
+       "hash_a": 1927355151,
+       "hash_b": 2837264006,
+       "name": "ng_word_chat_448",
+       "link": 0
+      },
+      {
+       "index": 140,
+       "same_hash_different_name": false,
+       "hash_a": 2185289946,
+       "hash_b": 1867406752,
+       "name": "ng_word_chat_449",
+       "link": 0
+      },
+      {
+       "index": 141,
+       "same_hash_different_name": false,
+       "hash_a": 1818450691,
+       "hash_b": 4294485605,
+       "name": "ng_word_chat_450",
+       "link": 0
+      },
+      {
+       "index": 142,
+       "same_hash_different_name": false,
+       "hash_a": 2630000854,
+       "hash_b": 967560515,
+       "name": "ng_word_chat_451",
+       "link": 0
+      },
+      {
+       "index": 143,
+       "same_hash_different_name": false,
+       "hash_a": 2800767293,
+       "hash_b": 1853627726,
+       "name": "ng_word_chat_453",
+       "link": 0
+      },
+      {
+       "index": 144,
+       "same_hash_different_name": false,
+       "hash_a": 403093717,
+       "hash_b": 1347880575,
+       "name": "ng_word_chat_454",
+       "link": 0
+      },
+      {
+       "index": 145,
+       "same_hash_different_name": false,
+       "hash_a": 3903275776,
+       "hash_b": 2516872537,
+       "name": "ng_word_chat_455",
+       "link": 0
+      },
+      {
+       "index": 146,
+       "same_hash_different_name": false,
+       "hash_a": 573851966,
+       "hash_b": 125884018,
+       "name": "ng_word_chat_456",
+       "link": 0
+      },
+      {
+       "index": 147,
+       "same_hash_different_name": false,
+       "hash_a": 3533026027,
+       "hash_b": 3251879252,
+       "name": "ng_word_chat_457",
+       "link": 0
+      },
+      {
+       "index": 148,
+       "same_hash_different_name": false,
+       "hash_a": 2225642671,
+       "hash_b": 2077679632,
+       "name": "ng_word_chat_458",
+       "link": 0
+      },
+      {
+       "index": 149,
+       "same_hash_different_name": false,
+       "hash_a": 1946773370,
+       "hash_b": 3179645750,
+       "name": "ng_word_chat_459",
+       "link": 0
+      },
+      {
+       "index": 150,
+       "same_hash_different_name": false,
+       "hash_a": 2915620258,
+       "hash_b": 1406524318,
+       "name": "ng_word_chat_460",
+       "link": 0
+      },
+      {
+       "index": 151,
+       "same_hash_different_name": false,
+       "hash_a": 1567174263,
+       "hash_b": 2508632248,
+       "name": "ng_word_chat_461",
+       "link": 0
+      },
+      {
+       "index": 152,
+       "same_hash_different_name": false,
+       "hash_a": 2549752905,
+       "hash_b": 67242899,
+       "name": "ng_word_chat_462",
+       "link": 0
+      },
+      {
+       "index": 153,
+       "same_hash_different_name": false,
+       "hash_a": 1734074268,
+       "hash_b": 3260113077,
+       "name": "ng_word_chat_463",
+       "link": 0
+      },
+      {
+       "index": 154,
+       "same_hash_different_name": false,
+       "hash_a": 3652007540,
+       "hash_b": 4235885444,
+       "name": "ng_word_chat_464",
+       "link": 0
+      },
+      {
+       "index": 155,
+       "same_hash_different_name": false,
+       "hash_a": 688704929,
+       "hash_b": 975769762,
+       "name": "ng_word_chat_465",
+       "link": 0
+      },
+      {
+       "index": 156,
+       "same_hash_different_name": false,
+       "hash_a": 3818899359,
+       "hash_b": 2880285577,
+       "name": "ng_word_chat_466",
+       "link": 0
+      },
+      {
+       "index": 157,
+       "same_hash_different_name": false,
+       "hash_a": 322845770,
+       "hash_b": 1845412015,
+       "name": "ng_word_chat_467",
+       "link": 0
+      },
+      {
+       "index": 158,
+       "same_hash_different_name": false,
+       "hash_a": 3047352795,
+       "hash_b": 296285901,
+       "name": "ng_word_chat_469",
+       "link": 0
+      },
+      {
+       "index": 159,
+       "same_hash_different_name": false,
+       "hash_a": 1535201794,
+       "hash_b": 2166230280,
+       "name": "ng_word_chat_470",
+       "link": 0
+      },
+      {
+       "index": 160,
+       "same_hash_different_name": false,
+       "hash_a": 2871044567,
+       "hash_b": 1196254766,
+       "name": "ng_word_chat_471",
+       "link": 0
+      },
+      {
+       "index": 161,
+       "same_hash_different_name": false,
+       "hash_a": 2433898556,
+       "hash_b": 278574627,
+       "name": "ng_word_chat_473",
+       "link": 0
+      },
+      {
+       "index": 162,
+       "same_hash_different_name": false,
+       "hash_a": 3745860097,
+       "hash_b": 3907175988,
+       "name": "ng_word_chat_475",
+       "link": 0
+      },
+      {
+       "index": 163,
+       "same_hash_different_name": false,
+       "hash_a": 366362687,
+       "hash_b": 2036759839,
+       "name": "ng_word_chat_476",
+       "link": 0
+      },
+      {
+       "index": 164,
+       "same_hash_different_name": false,
+       "hash_a": 3849829354,
+       "hash_b": 3207927353,
+       "name": "ng_word_chat_477",
+       "link": 0
+      },
+      {
+       "index": 165,
+       "same_hash_different_name": false,
+       "hash_a": 3008009646,
+       "hash_b": 87051133,
+       "name": "ng_word_chat_478",
+       "link": 0
+      },
+      {
+       "index": 166,
+       "same_hash_different_name": false,
+       "hash_a": 1139502715,
+       "hash_b": 3278053467,
+       "name": "ng_word_chat_479",
+       "link": 0
+      },
+      {
+       "index": 167,
+       "same_hash_different_name": false,
+       "hash_a": 711387813,
+       "hash_b": 4027944412,
+       "name": "ng_word_chat_480",
+       "link": 0
+      },
+      {
+       "index": 168,
+       "same_hash_different_name": false,
+       "hash_a": 3670479216,
+       "hash_b": 910616314,
+       "name": "ng_word_chat_481",
+       "link": 0
+      },
+      {
+       "index": 169,
+       "same_hash_different_name": false,
+       "hash_a": 273947470,
+       "hash_b": 2814533073,
+       "name": "ng_word_chat_482",
+       "link": 0
+      },
+      {
+       "index": 170,
+       "same_hash_different_name": false,
+       "hash_a": 3774210203,
+       "hash_b": 1636906743,
+       "name": "ng_word_chat_483",
+       "link": 0
+      },
+      {
+       "index": 171,
+       "same_hash_different_name": false,
+       "hash_a": 1577257331,
+       "hash_b": 1606036934,
+       "name": "ng_word_chat_484",
+       "link": 0
+      },
+      {
+       "index": 172,
+       "same_hash_different_name": false,
+       "hash_a": 2929914534,
+       "hash_b": 2582202080,
+       "name": "ng_word_chat_485",
+       "link": 0
+      },
+      {
+       "index": 173,
+       "same_hash_different_name": false,
+       "hash_a": 1680996504,
+       "hash_b": 141426123,
+       "name": "ng_word_chat_486",
+       "link": 0
+      },
+      {
+       "index": 174,
+       "same_hash_different_name": false,
+       "hash_a": 2492465997,
+       "hash_b": 3460208365,
+       "name": "ng_word_chat_487",
+       "link": 0
+      },
+      {
+       "index": 175,
+       "same_hash_different_name": false,
+       "hash_a": 3266129161,
+       "hash_b": 1950075817,
+       "name": "ng_word_chat_488",
+       "link": 0
+      },
+      {
+       "index": 176,
+       "same_hash_different_name": false,
+       "hash_a": 3694095621,
+       "hash_b": 584997706,
+       "name": "ng_word_chat_490",
+       "link": 0
+      },
+      {
+       "index": 177,
+       "same_hash_different_name": false,
+       "hash_a": 747542224,
+       "hash_b": 3834458220,
+       "name": "ng_word_chat_491",
+       "link": 0
+      },
+      {
+       "index": 178,
+       "same_hash_different_name": false,
+       "hash_a": 3860700398,
+       "hash_b": 1963559751,
+       "name": "ng_word_chat_492",
+       "link": 0
+      },
+      {
+       "index": 179,
+       "same_hash_different_name": false,
+       "hash_a": 381445947,
+       "hash_b": 3009077345,
+       "name": "ng_word_chat_493",
+       "link": 0
+      },
+      {
+       "index": 180,
+       "same_hash_different_name": false,
+       "hash_a": 2823458515,
+       "hash_b": 2373057360,
+       "name": "ng_word_chat_494",
+       "link": 0
+      },
+      {
+       "index": 181,
+       "same_hash_different_name": false,
+       "hash_a": 1491825926,
+       "hash_b": 1260556406,
+       "name": "ng_word_chat_495",
+       "link": 0
+      },
+      {
+       "index": 182,
+       "same_hash_different_name": false,
+       "hash_a": 887401129,
+       "hash_b": 2800753983,
+       "name": "ng_word_chat_498",
+       "link": 0
+      },
+      {
+       "index": 183,
+       "same_hash_different_name": false,
+       "hash_a": 3292877180,
+       "hash_b": 1621325337,
+       "name": "ng_word_chat_499",
+       "link": 0
+      },
+      {
+       "index": 184,
+       "same_hash_different_name": false,
+       "hash_a": 600712398,
+       "hash_b": 3376470926,
+       "name": "ng_word_chat_500",
+       "link": 0
+      },
+      {
+       "index": 185,
+       "same_hash_different_name": false,
+       "hash_a": 3547324187,
+       "hash_b": 252948648,
+       "name": "ng_word_chat_501",
+       "link": 0
+      },
+      {
+       "index": 186,
+       "same_hash_different_name": false,
+       "hash_a": 436000037,
+       "hash_b": 2660699011,
+       "name": "ng_word_chat_502",
+       "link": 0
+      },
+      {
+       "index": 187,
+       "same_hash_different_name": false,
+       "hash_a": 3915198192,
+       "hash_b": 1489264805,
+       "name": "ng_word_chat_503",
+       "link": 0
+      },
+      {
+       "index": 188,
+       "same_hash_different_name": false,
+       "hash_a": 1470875416,
+       "hash_b": 1726970772,
+       "name": "ng_word_chat_504",
+       "link": 0
+      },
+      {
+       "index": 189,
+       "same_hash_different_name": false,
+       "hash_a": 2802465997,
+       "hash_b": 2696679602,
+       "name": "ng_word_chat_505",
+       "link": 0
+      },
+      {
+       "index": 190,
+       "same_hash_different_name": false,
+       "hash_a": 1838757619,
+       "hash_b": 825797529,
+       "name": "ng_word_chat_506",
+       "link": 0
+      },
+      {
+       "index": 191,
+       "same_hash_different_name": false,
+       "hash_a": 2637745446,
+       "hash_b": 4151034047,
+       "name": "ng_word_chat_507",
+       "link": 0
+      },
+      {
+       "index": 192,
+       "same_hash_different_name": false,
+       "hash_a": 3406160738,
+       "hash_b": 1299095035,
+       "name": "ng_word_chat_508",
+       "link": 0
+      },
+      {
+       "index": 193,
+       "same_hash_different_name": false,
+       "hash_a": 1000609975,
+       "hash_b": 2336093917,
+       "name": "ng_word_chat_509",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "きんしんそうかん",
+      "でりばりーへるす",
+      "しっくすないん",
+      "VAGINA",
+      "いんでぃあん",
+      "すわっぴんぐ",
+      "ちえおくれ",
+      "あきめくら",
+      "ばかちょん",
+      "トルコ風呂",
+      "くりとりす",
+      "ふぇらちお",
+      "BITCH",
+      "PENIS",
+      "PUSSY",
+      "おちんちん",
+      "こんどーむ",
+      "じゅうかん",
+      "しょうべん",
+      "気ちがい",
+      "きちがい",
+      "気ぐるい",
+      "キグルイ",
+      "精神薄弱",
+      "知恵遅れ",
+      "ろんぱり",
+      "河原乞食",
+      "特殊部落",
+      "チョン公",
+      "トルコ嬢",
+      "くろんぼ",
+      "不可触民",
+      "百貫デブ",
+      "ルンペン",
+      "やりまん",
+      "ちんちん",
+      "せっくす",
+      "すぺるま",
+      "ざーめん",
+      "せんずり",
+      "おなにー",
+      "FUCK",
+      "ファック",
+      "ANAL",
+      "CUNT",
+      "ヴァギナ",
+      "ちんぽこ",
+      "ぽこちん",
+      "あいえき",
+      "あおかん",
+      "anus",
+      "いんけい",
+      "いんしん",
+      "いんばい",
+      "いんもう",
+      "おしっこ",
+      "かうぱー",
+      "かったい",
+      "きくもん",
+      "きょこん",
+      "近親相姦",
+      "ごうかん",
+      "しおふき",
+      "しゃせい",
+      "しょうふ",
+      "しょじょ",
+      "すかとろ",
+      "せんじん",
+      "ていのう",
+      "でりへる",
+      "なかだし",
+      "ぱいずり",
+      "ぱいぱん",
+      "はめ撮り",
+      "ぶるせら",
+      "ほうけい",
+      "まえつき",
+      "まんぐり",
+      "まんずり",
+      "やりちん",
+      "りんかん",
+      "http",
+      "気違い",
+      "気狂い",
+      "脳膜炎",
+      "めくら",
+      "つんぼ",
+      "ライ病",
+      "ちんば",
+      "せむし",
+      "三ツ口",
+      "新平民",
+      "三国人",
+      "紅毛人",
+      "黒んぼ",
+      "アメ公",
+      "イタ公",
+      "まんこ",
+      "おめこ",
+      "ちんこ",
+      "ちんぽ",
+      "ちんぼ",
+      "SEX",
+      "ザー麺",
+      "くんに",
+      "ペニス",
+      "バギナ",
+      "させ子",
+      "ちん毛",
+      "うんち",
+      "うんこ",
+      "あくめ",
+      "あなる",
+      "あぬす",
+      "かたわ",
+      "潮吹き",
+      "すまた",
+      "ちょん",
+      "てこき",
+      "てまん",
+      "どかた",
+      "どじん",
+      "肉便器",
+      "ばいぶ",
+      "はくち",
+      "ふぇら",
+      "ぼっき",
+      "まんげ",
+      "精薄",
+      "目暗",
+      "明盲",
+      "吃り",
+      "癩病",
+      "白痴",
+      "片端",
+      "傴僂",
+      "屠殺",
+      "乞食",
+      "賤民",
+      "穢多",
+      "非人",
+      "細民",
+      "窮民",
+      "北鮮",
+      "南鮮",
+      "鮮人",
+      "毛唐",
+      "露助",
+      "売女",
+      "淫売",
+      "強姦",
+      "死ね",
+      "殺す",
+      "売春",
+      "買春",
+      "汚物",
+      "陰毛",
+      "精液",
+      "童貞",
+      "愛撫",
+      "陰茎",
+      "片輪",
+      "浣腸",
+      "菊門",
+      "巨根",
+      "射精",
+      "獣姦",
+      "娼婦",
+      "小便",
+      "処女",
+      "素股",
+      "性交",
+      "低脳",
+      "東夷",
+      "土方",
+      "馬鹿",
+      "和姦",
+      "聾",
+      "跛",
+      "傴",
+      "糞",
+      "癩",
+      "ttp:",
+      "docomo.ne.jp",
+      "mopera.net",
+      "dwmail.jp",
+      "softbank.ne.jp",
+      "i.softbank.jp",
+      "disney.ne.jp",
+      "vodafone.ne.jp",
+      "ezweb.ne.jp",
+      "ezweb.ne.jp",
+      "hotmail.com",
+      "hotmail.co.jp"
+     ]
+    }
+   }
+  }
+ }
+}

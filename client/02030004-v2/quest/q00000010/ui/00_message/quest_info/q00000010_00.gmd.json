@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6ee6430fe649e29cc9d0598c7a5f72c6ae578221ac73ab666b6af1f734682944"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2457746252,
+       "hash_b": 137167997,
+       "name": "q00000010_00_10",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2457746252,
+       "hash_b": 137167997,
+       "name": "q00000010_00_10",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1706544892,
+       "hash_b": 2365839913,
+       "name": "q00000010_00_987",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1741084804,
+       "hash_b": 3351188265,
+       "name": "q00000010_00_1197",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 864739512,
+       "hash_b": 923174765,
+       "name": "q00000010_00_988",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3274382189,
+       "hash_b": 4048940107,
+       "name": "q00000010_00_989",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 755540148,
+       "hash_b": 1642272654,
+       "name": "q00000010_00_990",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3718863713,
+       "hash_b": 2813361320,
+       "name": "q00000010_00_991",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Castle of Dusk",
+      "Explore how to awaken the White Dragon",
+      "Explore ways to awaken the White Dragon by\r\ntalking to the people in the Audience Chamber",
+      "Speak with Leo in Audience Chamber",
+      "Head to Dreed Castle in Dowe Valley",
+      "Search for the Vessel of Life in Dreed Castle",
+      "Defeat the summoned beast",
+      "Report back to Mysial in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

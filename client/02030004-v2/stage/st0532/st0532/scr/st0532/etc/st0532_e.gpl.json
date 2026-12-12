@@ -1,0 +1,523 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "28da8981c8603faec9ef6e84900ba83e74c9b8cc05361aa9aec0c4852e8360f0"
+     },
+     "groups": [
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 532,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Dowe Valley"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3677.8625,
+              "bottom": -1000.0,
+              "vertex": [3134.981, -1000.0, 869.4658, 0.0, 3145.107, -1000.0, -7834.2524, 0.0, -2982.2305, -1000.0, -7821.6694, 0.0, -2937.1792, -1000.0, 917.7871, 0.0],
+              "concave_cross_pos": [36.138184, -1000.0, -5065.6074, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3996.381,
+            "bottom": -1000.0,
+            "vertex": [3548.6992, -1000.0, 1136.2705, 0.0, 3510.313, -1000.0, -10594.413, 0.0, -3271.1094, -1000.0, -10592.423, 0.0, -3220.7073, -1000.0, 1124.0742, 0.0],
+            "concave_cross_pos": [-41.611084, -1000.0, -6758.8574, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -48.169434,
+            "vertex": [1288.9481, -48.169434, -9912.467, 0.0, 2552.7046, -48.169434, -9912.467, 0.0, 2552.7046, -48.169434, -11912.467, 0.0, 1288.9481, -48.169434, -11912.467, 0.0],
+            "concave_cross_pos": [1502.7046, -48.169434, -10862.467, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870914,
+       "ids": [
+        {
+         "area": 532,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Dowe Valley"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3260.3276,
+              "bottom": -804.1162,
+              "vertex": [6927.59, -804.1162, -11454.161, 0.0, 6960.1377, -804.1162, -15747.315, 0.0, -3174.745, -804.1162, -15726.531, 0.0, -3269.43, -804.1162, -11361.853, 0.0],
+              "concave_cross_pos": [85.366486, -804.1162, -18393.361, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3982.6138,
+              "bottom": -1031.5295,
+              "vertex": [3868.188, -1031.5295, -15565.776, 0.0, 3905.0198, -1031.5295, -18808.613, 0.0, 1454.3167, -1031.5295, -18842.8, 0.0, 1429.2527, -1031.5295, -15582.916, 0.0],
+              "concave_cross_pos": [3545.3733, -1031.5295, -16524.31, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2447.1765,
+              "bottom": 446.9859,
+              "vertex": [2682.2332, 446.9859, -17419.012, 0.0, 4234.316, 446.9859, -17419.012, 0.0, 4394.545, 446.9859, -18761.27, 0.0, 2684.0784, 446.9859, -18761.27, 0.0],
+              "concave_cross_pos": [4010.124, 446.9859, -17711.27, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3863.7458,
+            "bottom": -804.1162,
+            "vertex": [6927.59, -804.1162, -11454.161, 0.0, 6960.1377, -804.1162, -15747.315, 0.0, -3174.745, -804.1162, -15726.531, 0.0, -3269.43, -804.1162, -11361.853, 0.0],
+            "concave_cross_pos": [99.67482, -1045.3398, -15594.743, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4362.1753,
+            "bottom": -1174.46,
+            "vertex": [6210.0474, -1174.46, -15282.183, 0.0, 6217.749, -1174.46, -18959.68, 0.0, 1429.8169, -1174.46, -18955.912, 0.0, 1400.3047, -1174.46, -15330.023, 0.0],
+            "concave_cross_pos": [3823.2427, -1174.46, -16825.432, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3465.225,
+            "bottom": -993.10156,
+            "vertex": [-557.60913, -993.10156, -15397.809, 0.0, -633.8788, -993.10156, -17397.81, 0.0, -2172.4482, -993.10156, -17396.266, 0.0, -2170.911, -993.10156, -15396.2705, 0.0],
+            "concave_cross_pos": [-1221.6794, -993.10156, -16347.039, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2779.5461,
+            "bottom": -25.419739,
+            "vertex": [-2806.6748, -25.419739, -9931.773, 0.0, 1082.2369, -25.419739, -9931.773, 0.0, 1082.2369, -25.419739, -11931.773, 0.0, -2806.6748, -25.419739, -11931.773, 0.0],
+            "concave_cross_pos": [32.236877, -25.419739, -10881.773, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 532,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Dowe Valley"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2548.8184,
+              "bottom": -999.999,
+              "vertex": [5617.1226, -999.999, -18432.584, 0.0, 5565.1387, -999.999, -21820.121, 0.0, -1488.4705, -999.999, -21791.13, 0.0, -1441.7913, -999.999, -18479.268, 0.0],
+              "concave_cross_pos": [781.6432, -999.999, -20755.73, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5424.298,
+            "bottom": -2023.3447,
+            "vertex": [6485.447, -2023.3447, -19209.973, 0.0, 6465.205, -2023.3447, -22642.377, 0.0, -3545.1267, -2023.3447, -22623.18, 0.0, -3343.75, -2023.3447, -19135.578, 0.0],
+            "concave_cross_pos": [1053.5288, -2023.3447, -18957.342, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3048.8923,
+            "bottom": -993.10156,
+            "vertex": [1226.5317, -993.10156, -16467.797, 0.0, 1189.7991, -993.10156, -20171.469, 0.0, -533.8013, -993.10156, -20199.166, 0.0, -557.5654, -993.10156, -16456.688, 0.0],
+            "concave_cross_pos": [-21.577225, -993.10156, -17633.838, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 532,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Dowe Valley"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3262.4941,
+              "bottom": -345.401,
+              "vertex": [6047.526, -345.401, -15658.869, 0.0, 6123.722, -345.401, -18457.426, 0.0, 2939.4873, -345.401, -18459.031, 0.0, 1600.6006, -345.401, -16612.145, 0.0],
+              "concave_cross_pos": [3882.9573, -345.401, -17203.996, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3482.6653,
+            "bottom": -508.44727,
+            "vertex": [6400.2344, -508.44727, -14351.429, 0.0, 6324.4634, -508.44727, -18926.377, 0.0, 1395.1998, -508.44727, -18911.383, 0.0, 1403.2263, -508.44727, -14424.324, 0.0],
+            "concave_cross_pos": [4094.2783, -508.44727, -16636.518, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

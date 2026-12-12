@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "701c794f666d4d073ae3dc1717d413f8af61963664c260558d645f3c2c267f79"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 173097278,
+       "hash_b": 3850992431,
+       "name": "q40000039_00_39",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 173097278,
+       "hash_b": 3850992431,
+       "name": "q40000039_00_39",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Gritten Fort: Delivery",
+      "<LQIM>手配依頼\r\n砦の補強に使用する建材が不足しがちの状況にある\r\n対応が可能な者は、<LQVA>個の手配に協力願いたい"
+     ]
+    }
+   }
+  }
+ }
+}

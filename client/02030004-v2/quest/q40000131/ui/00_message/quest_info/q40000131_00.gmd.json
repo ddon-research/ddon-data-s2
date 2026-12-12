@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ab9fc7aa8461c25f610fa9edf6ec62e007f9c89eb70b5c002ab2a8758942376c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2018663093,
+       "hash_b": 98560923,
+       "name": "q40000131_00_131",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2018663093,
+       "hash_b": 98560923,
+       "name": "q40000131_00_131",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Gift of the Forest",
+      "森は素材の宝庫なの。特に、<LQIM>はよく採れるわね\r\n丁度在庫を補充したいから、採ってきたなら<LQVA>個引きとるわよ。代金は提示額でどうかしら"
+     ]
+    }
+   }
+  }
+ }
+}

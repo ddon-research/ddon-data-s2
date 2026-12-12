@@ -1,0 +1,64 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 410,
+     "stage_no_name": "Mergoda Ruins: Lower Level",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [8963.568, -240.50095, -16029.395],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [1450.1984, -255.7285, -25332.037],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [0.0, 0.0, 0.0],
+       "group_no": 3,
+       "unique_id": 2
+      },
+      {
+       "pos": [384.4408, -10.284599, -25058.082],
+       "group_no": 3,
+       "unique_id": 3
+      },
+      {
+       "pos": [1220.3286, -468.03784, -24717.418],
+       "group_no": 3,
+       "unique_id": 4
+      },
+      {
+       "pos": [2252.665, 362.9112, -26749.625],
+       "group_no": 3,
+       "unique_id": 8
+      },
+      {
+       "pos": [287.42813, -736.61224, -23512.828],
+       "group_no": 3,
+       "unique_id": 7
+      },
+      {
+       "pos": [2722.4023, -43.107483, -26671.836],
+       "group_no": 3,
+       "unique_id": 6
+      },
+      {
+       "pos": [1391.9711, -383.14575, -24895.494],
+       "group_no": 3,
+       "unique_id": 5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

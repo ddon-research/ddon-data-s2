@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 814,
+     "stage_no_name": "Dancing Rainbow Cave",
+     "stage_no_area_name": "Elan Water Grove",
+     "info_list": [
+      {
+       "pos": [3245.6628, 17.073044, -17035.146],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [3212.8267, 8.562012, -18739.777],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [3212.8267, 8.562012, -18739.777],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

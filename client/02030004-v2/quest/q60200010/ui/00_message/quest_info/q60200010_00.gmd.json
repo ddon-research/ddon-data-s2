@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e03d36acf41a5dbcaedeb05617f0dbeefb6cbf78de45dfe15b15d70f281e8ce2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1890588112,
+       "hash_b": 252772591,
+       "name": "q60200010_00_147",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1890588112,
+       "hash_b": 252772591,
+       "name": "q60200010_00_147",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3808924782,
+       "hash_b": 3511877348,
+       "name": "q60200010_00_2134",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2068976153,
+       "hash_b": 2258202459,
+       "name": "q60200010_00_2135",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Stirring Ground",
+      "新たな任務を受けるため、再びアイザックを訪ねる",
+      "覚者隊の隊士から詳細を確認する",
+      "Talk to Isaac in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

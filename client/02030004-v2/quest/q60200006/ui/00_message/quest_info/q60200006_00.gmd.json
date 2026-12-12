@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8f5eaadcb0b742beea052bb3a88d9ac956305152f75224f768d8db1f843093bd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 182723490,
+       "hash_b": 1224095221,
+       "name": "q60200006_00_140",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 182723490,
+       "hash_b": 1224095221,
+       "name": "q60200006_00_140",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 648068364,
+       "hash_b": 3717416842,
+       "name": "q60200006_00_1973",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1508516555,
+       "hash_b": 2710615542,
+       "name": "q60200006_00_1974",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Treasure Lying in the Frontier 1",
+      "アイザックの依頼で、「氷気の遺路」「群像の岩屋」\r\n「不浄の掃き溜め」のどれか1か所へ向かい、\r\n最奥の宝箱を調べてくる",
+      "指定されたダンジョンのうち1か所で、最奥の宝箱を調べる",
+      "Report to Isaac"
+     ]
+    }
+   }
+  }
+ }
+}

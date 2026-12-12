@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6ec4b3e6dc283bf4c78bdd5390509d56c29b0a02096f73278bad3c9c81ffd105"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3111311900,
+       "hash_b": 4223264557,
+       "name": "q60216000_00_173",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3111311900,
+       "hash_b": 4223264557,
+       "name": "q60216000_00_173",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 45107210,
+       "hash_b": 4031243277,
+       "name": "q60216000_00_2411",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1900004562,
+       "hash_b": 136009420,
+       "name": "q60216000_00_2412",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3916055205,
+       "hash_b": 1607518067,
+       "name": "q60216000_00_2413",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2598751869,
+       "hash_b": 2811000242,
+       "name": "q60216000_00_2410",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Morrow Forest Trial: 群れ、蔓延する不安",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm details from <NPC 2608> in <SPOT 878>",
+      "問題となる場所を調査する",
+      "諸悪の根源となる魔物を討伐する",
+      "Report to <NPC 2608> in <SPOT 878>"
+     ]
+    }
+   }
+  }
+ }
+}

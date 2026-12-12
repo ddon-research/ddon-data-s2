@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "06d547e004ec10820ab6d0d064dc7fc551c4749c1a2df9a7fbd57d845c24d755"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4177742113,
+       "hash_b": 866770014,
+       "name": "q20055005_00_255",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4177742113,
+       "hash_b": 866770014,
+       "name": "q20055005_00_255",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4177742113,
+       "hash_b": 866770014,
+       "name": "q20055005_00_255",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4177742113,
+       "hash_b": 866770014,
+       "name": "q20055005_00_255",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3667871775,
+       "hash_b": 1939992911,
+       "name": "q20055005_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fluttering Calls of Death",
+      "Defeat the enemy encountered",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "我、魔物の痕跡を発見せり\r\n速やかなる追跡が必須と判断\r\nこれよりやつらの住処を探り討伐を果たす\r\n日暮れをすぎても我が戻らぬ場合は応援を請う",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

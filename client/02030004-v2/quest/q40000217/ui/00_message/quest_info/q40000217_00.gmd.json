@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9ed4791c96476d5611b0dbe0f7e01d9d4390784367f435bf477b1024b83a1bca"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1901427342,
+       "hash_b": 507312287,
+       "name": "q40000217_00_217",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1901427342,
+       "hash_b": 507312287,
+       "name": "q40000217_00_217",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mysree Grove Materials Request",
+      "行商をやってる者だが、ミスリウ森林深部ではなかなか良質の<LQIM>が採れるのだ\r\n他方からも問い合わせが多くて品薄になっている\r\n<LQVA>個ほど納品してくれれば、相応の対価を支払おう"
+     ]
+    }
+   }
+  }
+ }
+}

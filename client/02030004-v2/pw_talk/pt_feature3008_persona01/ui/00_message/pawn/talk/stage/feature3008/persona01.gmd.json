@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この水路、現在のものではないようです\r\n旧時代の技術のなごりでしょうか",
+      "淀んだ水路には、時として毒化した\r\n汚水溜まりがあるそうです\r\n念のため、毒への備えはしておきましょう",
+      "水路には、小型の魔物が\r\n入り込むことが多いようです\r\n角を曲がる時は特に警戒しましょう",
+      "足元が滑りやすいです\r\n覚者さま、転びませんよう"
+     ]
+    }
+   }
+  }
+ }
+}

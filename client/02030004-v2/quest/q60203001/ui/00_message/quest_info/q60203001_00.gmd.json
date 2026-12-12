@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "528d0e280879efa5767e79f9a32b3cee2d7cbf73019d0afa1df688a01fade289"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3016275672,
+       "hash_b": 791428754,
+       "name": "q60203001_00_121",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3016275672,
+       "hash_b": 791428754,
+       "name": "q60203001_00_121",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2486723395,
+       "hash_b": 599272746,
+       "name": "q60203001_00_1810",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 208528692,
+       "hash_b": 1953741973,
+       "name": "q60203001_00_1811",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3676205587,
+       "hash_b": 4231355938,
+       "name": "q60203001_00_1809",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mysree Forest Trial: The Malice of the Accursed",
+      "ミスリウ森林の問題解決のため\r\nミスリウ古墳墓を調査し\r\n魔物の正体を突き止める",
+      "ミスリウ古墳墓へ向かい魔物の正体を探る",
+      "Defeat the enemy encountered",
+      "Report to Patricia in Lynwood village"
+     ]
+    }
+   }
+  }
+ }
+}

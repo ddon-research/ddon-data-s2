@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "69cfe454f7032626eefec43c197d55bbe67b646fd2accd6a5dc2e21fb3776866"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2423040484,
+       "hash_b": 44410039,
+       "name": "q20040003_00_42",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2423040484,
+       "hash_b": 44410039,
+       "name": "q20040003_00_42",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2423040484,
+       "hash_b": 44410039,
+       "name": "q20040003_00_42",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2423040484,
+       "hash_b": 44410039,
+       "name": "q20040003_00_42",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1714759284,
+       "hash_b": 3965599306,
+       "name": "q20040003_00_979",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 263758506,
+       "hash_b": 3743978445,
+       "name": "q20040003_00_980",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4279851391,
+       "hash_b": 427555051,
+       "name": "q20040003_00_981",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1920306967,
+       "hash_b": 1238525317,
+       "name": "q20040003_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Burden of Procurement",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "ボルド鉱山にいたあの男\r\n前にどこかで見たような気がするんだよな\r\nなぜか頭に浮かぶのは、酒場のにぎやかさ――\r\nうーん、こういうのって思い出せないと\r\n鼻がムズムズするんだよなあ",
+      "Retrieve the items within the Volden Narrow Tunnels (3 left)",
+      "Retrieve the items within the Volden Narrow Tunnels (2 left)",
+      "Retrieve the items within the Volden Narrow Tunnels (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

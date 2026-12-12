@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "abf0f78c9ccc0c1576fc207e27e1f4f565e0a3650f1762d20ab0fc4f98620b55"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1038432963,
+       "hash_b": 3017533345,
+       "name": "q20015000_00_73",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1038432963,
+       "hash_b": 3017533345,
+       "name": "q20015000_00_73",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1038432963,
+       "hash_b": 3017533345,
+       "name": "q20015000_00_73",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1038432963,
+       "hash_b": 3017533345,
+       "name": "q20015000_00_73",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2139976200,
+       "hash_b": 30866248,
+       "name": "q20015000_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "From the Water's Depths",
+      "Defeat the enemy encountered",
+      "<NAME AREA>からの報告では\r\n問題を抱えた者の救護を求む声が集まっている",
+      "そうなのよ、聞いておくれよ！\r\n子供ふたりを連れてさ、貝でも拾ってやろうかって\r\n海岸近くまで行ったのよ\r\nそしたら茂みの中か、岩場の影か――とにかく物影\r\nから、なにかがじーっと見つめてるのよ\r\nあたしゃ気味が悪くてねえ、とっとと帰ったってわけ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

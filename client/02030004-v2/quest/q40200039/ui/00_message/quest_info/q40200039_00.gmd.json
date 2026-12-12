@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d9418479ccfc3bf9c1718a3a8c557d4522ba009e34e3251208355e3291dcd97b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4274520829,
+       "hash_b": 1231220411,
+       "name": "q40200039_00_340",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4274520829,
+       "hash_b": 1231220411,
+       "name": "q40200039_00_340",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "内密に調達してほしい",
+      "これを見た君へ――\r\nサンプルとして神殿に送られてきた<LQIM>、あれは興味深いものだね\r\n個人的にも調べてみたいから<LQVA>個くらい送ってくれないかな\r\nできればジョゼフ様のお耳に入らないように、こっそりお願いするよ"
+     ]
+    }
+   }
+  }
+ }
+}

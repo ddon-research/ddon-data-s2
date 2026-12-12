@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3cd1dd004725a7b83c1186cb2ba23345e33ce74e92bb2356ef403f463d15744b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4264149838,
+       "hash_b": 1537296148,
+       "name": "pawn_personality_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3296072797,
+       "hash_b": 1000320871,
+       "name": "pawn_personality_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1687397523,
+       "hash_b": 462031030,
+       "name": "pawn_personality_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2966010491,
+       "hash_b": 4225924993,
+       "name": "pawn_personality_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 271321781,
+       "hash_b": 3690453072,
+       "name": "pawn_personality_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 712236454,
+       "hash_b": 3150524451,
+       "name": "pawn_personality_6",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2325114216,
+       "hash_b": 2614925298,
+       "name": "pawn_personality_7",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1505158711,
+       "hash_b": 2691225612,
+       "name": "pawn_personality_8",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Normal",
+      "Shy",
+      "Active",
+      "Smart",
+      "Cool",
+      "Pure",
+      "Wild",
+      "Sexy"
+     ]
+    }
+   }
+  }
+ }
+}

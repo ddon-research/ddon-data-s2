@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e5955c925309607a59e14285cdd1389b2c3065f2664d029b81fbcf49516b6ef5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4223065569,
+       "hash_b": 295632951,
+       "name": "q21000039_00_351",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4223065569,
+       "hash_b": 295632951,
+       "name": "q21000039_00_351",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4223065569,
+       "hash_b": 295632951,
+       "name": "q21000039_00_351",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4223065569,
+       "hash_b": 295632951,
+       "name": "q21000039_00_351",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2003598675,
+       "hash_b": 2000206851,
+       "name": "q21000039_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Jewelry: Truth behind the Legend",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "お主らは知っておるか？\r\nなあに――この地に伝わる伝承に過ぎん\r\n《罪人の修堂》は知っておろう\r\nその奥深くに、それはそれは惨烈な魔物がおるのじゃ\r\n今まで幾人もの腕に覚えのある者が\r\n挑んでいったが、誰一人戻ってはこない",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

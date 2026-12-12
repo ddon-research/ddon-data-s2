@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "188d758a42653aba19e1739d7bbff2dd4ad9b72694229ed3f6f3e56a1c6a7447"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2498157022,
+       "hash_b": 683763447,
+       "name": "q40201007_00_347",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2498157022,
+       "hash_b": 683763447,
+       "name": "q40201007_00_347",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ボルド鉱山：治安維持討伐",
+      "ここキノザに長期ご滞在の覚者様がた！\r\n<LQEM>にひどい目に遭わされたって方がいらっしゃいましてね\r\n客足が遠のく前に、本腰入れて何とかしたいわけです\r\nどうかご滞在中に<LQVA>匹ほど退治していただけませんか"
+     ]
+    }
+   }
+  }
+ }
+}

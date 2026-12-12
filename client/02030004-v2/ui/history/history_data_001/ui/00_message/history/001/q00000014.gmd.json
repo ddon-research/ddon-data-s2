@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f9b4e06bbf92ea215420998dab3c87f4a4d25eb6be513b0cff5adaa45287f451"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2647052291,
+       "hash_b": 305365398,
+       "name": "HISTORY_STEP_44",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　ハイデル平原にこれほど多くの敵が入り込んだの\r\nは、長い戦争の歴史の中でも初めてのことだ\r\n\r\n　これまでグリッテン砦を落とすことに執着していた\r\nオークどもが方針を変えてダウ渓谷から入り込んだの\r\nだ\r\n\r\n　この方針の転換が意味するものは何か。ヴァネッサ\r\nは、オークと手を組んだズールと呼ばれる魔物が軍師\r\nの役割を果たしていると推測しているようだ。となれ\r\nばズールの狙いが問題だ\r\n\r\n　また、敵の戦いぶりについても様々な報告を受けて\r\nいる。特に気になるのは、奴らの目的は作物や財宝で\r\nはなく、我々の命そのものだったのではないかという\r\n推測だ\r\n\r\n　命の使い道を今や、我々はよく知っている。では、\r\n我々にとっての白竜に相当する者が彼らにもいるのだ\r\nろうか。その存在、不在を我々はどのようにして知る\r\nことができるだろうか\r\n\r\n　有識者の意見を求め、じっくりと考える必要があ\r\nる"
+     ]
+    }
+   }
+  }
+ }
+}

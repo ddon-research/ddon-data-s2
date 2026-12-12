@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 194,
+     "polygon_num": 270,
+     "texture_num": 0,
+     "bounding_sphere": [0.17580128, 7.591591, -0.27639055, 15.653932],
+     "bounding_box": [-8.104696, -3.533157, -14.935054, 0.0, 8.456299, 18.71634, 14.382273, 0.0],
+     "model_info": {
+      "middist": 3000,
+      "lowdist": 5000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.17580128, 7.591591, -0.27639055, 20.179274]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__3"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 194,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 810,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 193,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.17580128, 7.591591, -0.27639055, 15.653932],
+         "aabb": [-8.104696, -3.533157, -14.935054, 0.0, 8.456299, 18.71634, 14.382273, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.17580128, 7.591591, -0.27639055, 1.0, 8.280498, 11.124748, 14.658663, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:4656-bytes:sha256-of-text:d5a6594f253192c2",
+     "indices": "omitted:base64:1620-bytes:sha256-of-text:8a84a1c0a6c24e4b"
+    }
+   }
+  }
+ }
+}

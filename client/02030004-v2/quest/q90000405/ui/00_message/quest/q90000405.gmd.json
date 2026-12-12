@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "永遠不変をうそぶく厚顔なる白竜と覚者よ――",
+      "永遠なるは我が輝き、不変なるは我が志し――\r\n思い知るがよい――",
+      "うつろう世にしがみつく\r\n哀れなる白竜と覚者よ――",
+      "白がくすみ人が絶えても我が輝きは不滅――\r\nこの黄金こそが永遠の象徴――",
+      "世界は我が物と信じて疑わぬ白竜と覚者よ――",
+      "教えてやろう\r\n貴様らが信じる理のもろさを――"
+     ]
+    }
+   }
+  }
+ }
+}

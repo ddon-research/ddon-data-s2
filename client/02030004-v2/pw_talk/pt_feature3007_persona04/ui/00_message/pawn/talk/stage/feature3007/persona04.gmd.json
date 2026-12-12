@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "古い時代の水路と見受けられる",
+      "毒素で緑色に変化した水には注意を\r\n体を蝕まれれば、治療が必要に",
+      "一般的な錠には《盗賊の小鍵》を\r\n閉ざされた部屋には、良きアイテムも",
+      "水辺を好む魔物には注意を\r\n狭い場所での戦いは、少々不利",
+      "主に従い、水路の探索を続行する"
+     ]
+    }
+   }
+  }
+ }
+}

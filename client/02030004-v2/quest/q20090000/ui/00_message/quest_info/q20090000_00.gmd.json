@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3a379fb2d397785f885035a1744f5c181850e7c3be7a980a6aadd509220bd651"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1385405514,
+       "hash_b": 810922289,
+       "name": "q20090000_00_189",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1385405514,
+       "hash_b": 810922289,
+       "name": "q20090000_00_189",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1385405514,
+       "hash_b": 810922289,
+       "name": "q20090000_00_189",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1385405514,
+       "hash_b": 810922289,
+       "name": "q20090000_00_189",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1768875164,
+       "hash_b": 4178531340,
+       "name": "q20090000_00_1047",
+       "link": 6
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 179581016,
+       "hash_b": 2129811231,
+       "name": "q20090000_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1768875164,
+       "hash_b": 4178531340,
+       "name": "q20090000_00_1047",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1002325292,
+       "hash_b": 344736194,
+       "name": "q20090000_00_837",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Dead City's Chronicles",
+      "リズの願いを聞き入れ\r\n望む物品を持ち帰る",
+      "<NAME AREA>には\r\n誰かの救援を待っている者がいるようだ",
+      "ザンドラ禁域で、リズを見かけたんだがな\r\nどうも誰かを、待ち伏せしているように俺には見えた\r\n気に入った相手でもできたのだろうか\r\nあいつも、あいつなりによくやってきたと俺は思う\r\n力になって、やるかどうかは別の話だが",
+      "Search for the book within the Mergoda Security District",
+      "Defeat the enemy encountered",
+      "Search for the book within the Mergoda Security District",
+      "Report to Lise"
+     ]
+    }
+   }
+  }
+ }
+}

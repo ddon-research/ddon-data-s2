@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "洞窟探検、張り切っていきましょう！！",
+      "わ、冷たい！\r\nここ、結構水っけが多いですね。覚者さま",
+      "ピッケル多めに持ってきました？\r\nきっとここ、鉱石がたくさん採れますよ！",
+      "この洞窟には、何がいるんでしょうね！\r\nまだ見てない魔物はいないかなぁ"
+     ]
+    }
+   }
+  }
+ }
+}

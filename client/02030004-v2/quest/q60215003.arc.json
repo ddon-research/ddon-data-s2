@@ -1,0 +1,70 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60215003",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60215003_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32848,
+   "stream": {
+    "sha256": "b6616c26122a81879a2aa2f84df43701752dccc7270436f8270c14970c8c1571",
+    "zlib": "eJxz93VhYGJmZEAGbFCcBcQyQCl2IB2SWlESnpoElk+vuXwk2KkvGMRmhGKYmCDUDCYgdlj5cMG2jL6FSlAxZiCetm62bUldqZUJVIwFiGeo5l0uv3Up0g0qxgrE7xdbe5/wluSLYBgFgx2wYBFjZhgFAw3+AwEl+pkYqAtYKdBbaGZgZGhqYGAcb2AQb2hhREDAyNjcBE3ExNIcQw2miBmDW2JRYl6iQkBOYmZesUJIUWZijpXC46amx41tT3Y0PG5c8rhx3bN5cxkeN6143LzqcdOix83zHjftfNy0/3HznseN3Y+bOp/s6n6yextQ3YuVm59v2fC4adKLxnmPG3t5uZ5O7X+5sOfF8sXPNu563Lj6Wc/Ex00NDDbBIe4KFoYGdkAtNn4BzgoKRqamZnYQw+BmPF+068Wq3seNMx83dUO1mBkCFa1+OmEiSGljC1ivqRnQnKZJz/oWAZUyPNm96eW0ySB+94xnc+c/bpz+uHH+y7VTnneuBDlrRd+TPROgRgalFuQXlSiU5CsguUEhM08B7jwGANe10BIAAAA="
+   }
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60215003",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33272
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60215003",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33520
+  },
+  {
+   "path": "quest\\60215003\\st0861_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 33704
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60215003",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33792
+  },
+  {
+   "path": "quest\\60215003\\q60215003_st0861",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 35544
+  },
+  {
+   "path": "quest\\60215003\\st0861_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 36864
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60215003_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 36904
+  },
+  {
+   "path": "quest\\60215003\\npc\\battle_npc",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 36936
+  }
+ ]
+}

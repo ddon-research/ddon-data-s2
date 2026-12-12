@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 532,
+     "polygon_num": 448,
+     "texture_num": 0,
+     "bounding_sphere": [-0.000011444092, 138.69957, -0.00061416626, 162.55872],
+     "bounding_box": [-115.12283, 0.000839, -115.122765, 0.0, 115.12281, 277.39832, 115.12154, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.000011444092, 138.69957, -0.00061416626, 213.8778]
+      }
+     ],
+     "materials": [
+      "SCR002_Albd__38"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 532,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 1344,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 531,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.000011444092, 138.69957, -0.00061416626, 162.55872],
+         "aabb": [-115.12283, 0.000839, -115.122765, 0.0, 115.12281, 277.39832, 115.12154, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.000011444092, 138.69957, -0.00061416626, 1.0, 115.12282, 138.69875, 115.12215, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:12768-bytes:sha256-of-text:64c8b8890c0c2f6e",
+     "indices": "omitted:base64:2688-bytes:sha256-of-text:a7d1b082c2c3a682"
+    }
+   }
+  }
+ }
+}

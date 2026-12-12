@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "54dfd0d2adba3eb9b9f876bcd0bd22e4dd9fa083c808438291accc2e0d9336a5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3768886979,
+       "hash_b": 3391068003,
+       "name": "TUTORIAL_STEP_144",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1566901837,
+       "hash_b": 2260821179,
+       "name": "TUTORIAL_STEP_275",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ソーサラー最大の魅せ場は、敵の弱点属性を\r\n突いた一撃必殺の大魔法を放つことです\r\n\r\n火力に秀でた反面、大魔法の詠唱中はスキも多く\r\n敵に狙われると脆くもあります\r\n位置やタイミングに注意して立ち回りましょう",
+      "そして、ソーサラーにとって重要なのは\r\n魔法の威力をあげる《スペリング》です\r\n\r\n詠唱中に唱えたスペリングコマンドの\r\n分だけ、放たれた魔法の威力は上がります\r\n\r\nスペリングを磨き、優れた術師になりましょう"
+     ]
+    }
+   }
+  }
+ }
+}

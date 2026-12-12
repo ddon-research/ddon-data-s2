@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c353bc470a4635e6e7d973a66b8999755a533afe6dc5c6839353a887a53e162b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1079448415,
+       "hash_b": 3733758283,
+       "name": "q40000137_00_137",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1079448415,
+       "hash_b": 3733758283,
+       "name": "q40000137_00_137",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Request for Elixir Ingredients",
+      "どなたか、薬の調合に必要な材料を手配していただけない？\r\n品は<LQIM>を丁度<LQVA>個よ\r\n届けてくれた方にはきちんとお礼させていただくわ\r\nお互い、いい思いをしましょう。ふふふ――"
+     ]
+    }
+   }
+  }
+ }
+}

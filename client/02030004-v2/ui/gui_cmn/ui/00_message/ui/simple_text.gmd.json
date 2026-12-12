@@ -1,0 +1,2233 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d79df88fb923ca1b8cd629594ddff0916806065406d577b3867e36266878e2a5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3354747470,
+       "hash_b": 3980115627,
+       "name": "simple_text_2388",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 928291227,
+       "hash_b": 728290701,
+       "name": "simple_text_2389",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3648463426,
+       "hash_b": 3151900232,
+       "name": "simple_text_2390",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 701946263,
+       "hash_b": 2106410350,
+       "name": "simple_text_2391",
+       "link": 94
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3813004201,
+       "hash_b": 3960077893,
+       "name": "simple_text_2392",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 333719676,
+       "hash_b": 710579555,
+       "name": "simple_text_2393",
+       "link": 128
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2903687572,
+       "hash_b": 342986322,
+       "name": "simple_text_2394",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1572026945,
+       "hash_b": 3525502324,
+       "name": "simple_text_2395",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2535469183,
+       "hash_b": 1134976607,
+       "name": "simple_text_2396",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1736559530,
+       "hash_b": 2247439737,
+       "name": "simple_text_2397",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 834463214,
+       "hash_b": 1072719933,
+       "name": "simple_text_2398",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3239910971,
+       "hash_b": 4188209947,
+       "name": "simple_text_2399",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3217497128,
+       "hash_b": 96904030,
+       "name": "simple_text_2400",
+       "link": 208
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1332144125,
+       "hash_b": 3281373304,
+       "name": "simple_text_2401",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2247486915,
+       "hash_b": 1376875347,
+       "name": "simple_text_2402",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1968444950,
+       "hash_b": 2487359605,
+       "name": "simple_text_2403",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3416457214,
+       "hash_b": 2859008836,
+       "name": "simple_text_2404",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 990053419,
+       "hash_b": 1815767138,
+       "name": "simple_text_2405",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 4052749845,
+       "hash_b": 4257141577,
+       "name": "simple_text_2406",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 20051392,
+       "hash_b": 1005434991,
+       "name": "simple_text_2407",
+       "link": 201
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1460460420,
+       "hash_b": 2179523883,
+       "name": "simple_text_2408",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2813141073,
+       "hash_b": 1203473933,
+       "name": "simple_text_2409",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3106889821,
+       "hash_b": 291380974,
+       "name": "simple_text_2411",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1941727843,
+       "hash_b": 2161812933,
+       "name": "simple_text_2412",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2199753142,
+       "hash_b": 1183436515,
+       "name": "simple_text_2413",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1038841950,
+       "hash_b": 2023937490,
+       "name": "simple_text_2414",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3444212619,
+       "hash_b": 3203514100,
+       "name": "simple_text_2415",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 131697077,
+       "hash_b": 796198367,
+       "name": "simple_text_2416",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 4151865952,
+       "hash_b": 3911610105,
+       "name": "simple_text_2417",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1373939697,
+       "hash_b": 2507167899,
+       "name": "simple_text_2419",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2284131625,
+       "hash_b": 2065696819,
+       "name": "simple_text_2420",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2021977852,
+       "hash_b": 3178455829,
+       "name": "simple_text_2421",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2987910338,
+       "hash_b": 754440254,
+       "name": "simple_text_2422",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 4232115967,
+       "hash_b": 3566184489,
+       "name": "simple_text_2424",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 216075562,
+       "hash_b": 316457743,
+       "name": "simple_text_2425",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3329361684,
+       "hash_b": 2203613220,
+       "name": "simple_text_2426",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 919862465,
+       "hash_b": 1158353666,
+       "name": "simple_text_2427",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1626264197,
+       "hash_b": 4279127622,
+       "name": "simple_text_2428",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2421107024,
+       "hash_b": 962405728,
+       "name": "simple_text_2429",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2121044617,
+       "hash_b": 2850807461,
+       "name": "simple_text_2430",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3036649655,
+       "hash_b": 946824590,
+       "name": "simple_text_2433",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 168391007,
+       "hash_b": 105152191,
+       "name": "simple_text_2434",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 4205349514,
+       "hash_b": 3222738329,
+       "name": "simple_text_2435",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 809205940,
+       "hash_b": 1368633010,
+       "name": "simple_text_2436",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3231349601,
+       "hash_b": 2545993108,
+       "name": "simple_text_2437",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2527548709,
+       "hash_b": 767924432,
+       "name": "simple_text_2438",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1711714032,
+       "hash_b": 3952538614,
+       "name": "simple_text_2439",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 547550719,
+       "hash_b": 1045995170,
+       "name": "simple_text_2441",
+       "link": 238
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3929145281,
+       "hash_b": 2950440329,
+       "name": "simple_text_2442",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 445645844,
+       "hash_b": 1770999471,
+       "name": "simple_text_2443",
+       "link": 236
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 2758209020,
+       "hash_b": 1470387614,
+       "name": "simple_text_2444",
+       "link": 233
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1422333481,
+       "hash_b": 2448899768,
+       "name": "simple_text_2445",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1861609410,
+       "hash_b": 3324047029,
+       "name": "simple_text_2447",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 952682886,
+       "hash_b": 2082845681,
+       "name": "simple_text_2448",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3362337363,
+       "hash_b": 3128350935,
+       "name": "simple_text_2449",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 642419082,
+       "hash_b": 717234962,
+       "name": "simple_text_2450",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 3605754463,
+       "hash_b": 3969075252,
+       "name": "simple_text_2451",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 1378839132,
+       "hash_b": 2238677768,
+       "name": "simple_text_2454",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 2727252361,
+       "hash_b": 1128065070,
+       "name": "simple_text_2455",
+       "link": 244
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 1746770871,
+       "hash_b": 3535295237,
+       "name": "simple_text_2456",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 2562482274,
+       "hash_b": 350959651,
+       "name": "simple_text_2457",
+       "link": 242
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 762449173,
+       "hash_b": 392816066,
+       "name": "simple_text_2463",
+       "link": 216
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2474960125,
+       "hash_b": 692256499,
+       "name": "simple_text_2464",
+       "link": 213
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 2847282454,
+       "hash_b": 2123706110,
+       "name": "simple_text_2466",
+       "link": 211
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 1494740675,
+       "hash_b": 3100001752,
+       "name": "simple_text_2467",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 296255627,
+       "hash_b": 1411811455,
+       "name": "simple_text_2470",
+       "link": 227
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 3775495006,
+       "hash_b": 2457199449,
+       "name": "simple_text_2471",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 731541856,
+       "hash_b": 66148466,
+       "name": "simple_text_2472",
+       "link": 225
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 3678112437,
+       "hash_b": 3315741524,
+       "name": "simple_text_2473",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 2942200163,
+       "hash_b": 1779274574,
+       "name": "simple_text_2477",
+       "link": 222
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 4184033063,
+       "hash_b": 3490237962,
+       "name": "simple_text_2478",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 163757298,
+       "hash_b": 375104812,
+       "name": "simple_text_2479",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 1518193095,
+       "hash_b": 1929042086,
+       "name": "simple_text_2482",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 2866557458,
+       "hash_b": 3031020416,
+       "name": "simple_text_2483",
+       "link": 155
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 338353146,
+       "hash_b": 2323818673,
+       "name": "simple_text_2484",
+       "link": 154
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 773335569,
+       "hash_b": 3713366204,
+       "name": "simple_text_2486",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2290417536,
+       "hash_b": 2701348574,
+       "name": "simple_text_2488",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 2015691861,
+       "hash_b": 1733305848,
+       "name": "simple_text_2489",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 2517024652,
+       "hash_b": 4159102525,
+       "name": "simple_text_2490",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 1722238041,
+       "hash_b": 833991963,
+       "name": "simple_text_2491",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 2889109095,
+       "hash_b": 2687569456,
+       "name": "simple_text_2492",
+       "link": 146
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 1553315250,
+       "hash_b": 1717724438,
+       "name": "simple_text_2493",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 314746767,
+       "hash_b": 2652509441,
+       "name": "simple_text_2495",
+       "link": 143
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 3629231537,
+       "hash_b": 262057514,
+       "name": "simple_text_2496",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 686839396,
+       "hash_b": 3385705740,
+       "name": "simple_text_2497",
+       "link": 0
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 2127394848,
+       "hash_b": 1942526024,
+       "name": "simple_text_2498",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 2389476341,
+       "hash_b": 3046896494,
+       "name": "simple_text_2499",
+       "link": 0
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 2571505042,
+       "hash_b": 3660264927,
+       "name": "simple_text_2501",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 1406470060,
+       "hash_b": 1269796596,
+       "name": "simple_text_2502",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 495064465,
+       "hash_b": 3017277155,
+       "name": "simple_text_2504",
+       "link": 134
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 3978554948,
+       "hash_b": 1971623365,
+       "name": "simple_text_2505",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 3608223663,
+       "hash_b": 575882696,
+       "name": "simple_text_2507",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 1905117758,
+       "hash_b": 1577415594,
+       "name": "simple_text_2509",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 2679009767,
+       "hash_b": 3467872367,
+       "name": "simple_text_2510",
+       "link": 0
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 2778497036,
+       "hash_b": 2573490274,
+       "name": "simple_text_2512",
+       "link": 126
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 1430092761,
+       "hash_b": 1597453124,
+       "name": "simple_text_2513",
+       "link": 2
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 459958756,
+       "hash_b": 2806989651,
+       "name": "simple_text_2515",
+       "link": 123
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 3522782170,
+       "hash_b": 919337080,
+       "name": "simple_text_2516",
+       "link": 7
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 2003154507,
+       "hash_b": 1251855898,
+       "name": "simple_text_2518",
+       "link": 0
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 1681329837,
+       "hash_b": 893986201,
+       "name": "simple_text_2522",
+       "link": 159
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 2492921208,
+       "hash_b": 4078587583,
+       "name": "simple_text_2523",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 3774027438,
+       "hash_b": 1555426981,
+       "name": "simple_text_2527",
+       "link": 0
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 1181729599,
+       "hash_b": 551803079,
+       "name": "simple_text_2529",
+       "link": 74
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 2823583974,
+       "hash_b": 2958369538,
+       "name": "simple_text_2530",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 1658811096,
+       "hash_b": 567384105,
+       "name": "simple_text_2533",
+       "link": 150
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 3693714224,
+       "hash_b": 536511256,
+       "name": "simple_text_2534",
+       "link": 86
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 381325582,
+       "hash_b": 2390636595,
+       "name": "simple_text_2537",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 1082638154,
+       "hash_b": 880502135,
+       "name": "simple_text_2538",
+       "link": 82
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 2955297951,
+       "hash_b": 4062711377,
+       "name": "simple_text_2539",
+       "link": 0
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 103015493,
+       "hash_b": 3786737699,
+       "name": "simple_text_2540",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 4103701013,
+       "hash_b": 1398297487,
+       "name": "simple_text_9069",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 448412108,
+       "hash_b": 3287197770,
+       "name": "simple_text_9070",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 3927687705,
+       "hash_b": 96322412,
+       "name": "simple_text_9071",
+       "link": 0
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 545835047,
+       "hash_b": 2486794311,
+       "name": "simple_text_9072",
+       "link": 53
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 3492361202,
+       "hash_b": 1382683489,
+       "name": "simple_text_9073",
+       "link": 54
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 1860164122,
+       "hash_b": 1816201296,
+       "name": "simple_text_9074",
+       "link": 0
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 2659066319,
+       "hash_b": 2853331830,
+       "name": "simple_text_9075",
+       "link": 0
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 1424829425,
+       "hash_b": 999741533,
+       "name": "simple_text_9076",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 2756497444,
+       "hash_b": 4257592187,
+       "name": "simple_text_9077",
+       "link": 0
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 4067556960,
+       "hash_b": 1203826239,
+       "name": "simple_text_9078",
+       "link": 48
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 47187381,
+       "hash_b": 2173928729,
+       "name": "simple_text_9079",
+       "link": 49
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 1801290091,
+       "hash_b": 3001362590,
+       "name": "simple_text_9080",
+       "link": 6
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 2617014974,
+       "hash_b": 1958101944,
+       "name": "simple_text_9081",
+       "link": 97
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 1366257792,
+       "hash_b": 3845322899,
+       "name": "simple_text_9082",
+       "link": 8
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 2714667861,
+       "hash_b": 593597365,
+       "name": "simple_text_9083",
+       "link": 9
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 523788989,
+       "hash_b": 491423876,
+       "name": "simple_text_9084",
+       "link": 170
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 4019820904,
+       "hash_b": 3675906978,
+       "name": "simple_text_9085",
+       "link": 0
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 621450070,
+       "hash_b": 1251825801,
+       "name": "simple_text_9086",
+       "link": 4
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 3584780419,
+       "hash_b": 2362323887,
+       "name": "simple_text_9087",
+       "link": 93
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 2207663815,
+       "hash_b": 919301867,
+       "name": "simple_text_9088",
+       "link": 166
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 1933032722,
+       "hash_b": 4036494797,
+       "name": "simple_text_9089",
+       "link": 0
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 2635335371,
+       "hash_b": 1613692424,
+       "name": "simple_text_9090",
+       "link": 91
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 1840643358,
+       "hash_b": 2793248046,
+       "name": "simple_text_9091",
+       "link": 0
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 2804348704,
+       "hash_b": 939077125,
+       "name": "simple_text_9092",
+       "link": 90
+      },
+      {
+       "index": 134,
+       "same_hash_different_name": false,
+       "hash_a": 1468468469,
+       "hash_b": 4054467875,
+       "name": "simple_text_9093",
+       "link": 0
+      },
+      {
+       "index": 135,
+       "same_hash_different_name": false,
+       "hash_a": 3916555549,
+       "hash_b": 3481361938,
+       "name": "simple_text_9094",
+       "link": 0
+      },
+      {
+       "index": 136,
+       "same_hash_different_name": false,
+       "hash_a": 433069768,
+       "hash_b": 164771124,
+       "name": "simple_text_9095",
+       "link": 179
+      },
+      {
+       "index": 137,
+       "same_hash_different_name": false,
+       "hash_a": 3544388854,
+       "hash_b": 2555809311,
+       "name": "simple_text_9096",
+       "link": 87
+      },
+      {
+       "index": 138,
+       "same_hash_different_name": false,
+       "hash_a": 602074915,
+       "hash_b": 1577444665,
+       "name": "simple_text_9097",
+       "link": 0
+      },
+      {
+       "index": 139,
+       "same_hash_different_name": false,
+       "hash_a": 1977598311,
+       "hash_b": 3825252477,
+       "name": "simple_text_9098",
+       "link": 0
+      },
+      {
+       "index": 140,
+       "same_hash_different_name": false,
+       "hash_a": 2239642290,
+       "hash_b": 575918939,
+       "name": "simple_text_9099",
+       "link": 175
+      },
+      {
+       "index": 141,
+       "same_hash_different_name": false,
+       "hash_a": 1660243712,
+       "hash_b": 2343599820,
+       "name": "simple_text_9100",
+       "link": 84
+      },
+      {
+       "index": 142,
+       "same_hash_different_name": false,
+       "hash_a": 2455024853,
+       "hash_b": 1306727914,
+       "name": "simple_text_9101",
+       "link": 83
+      },
+      {
+       "index": 143,
+       "same_hash_different_name": false,
+       "hash_a": 1489485547,
+       "hash_b": 3697782465,
+       "name": "simple_text_9102",
+       "link": 0
+      },
+      {
+       "index": 144,
+       "same_hash_different_name": false,
+       "hash_a": 2825274686,
+       "hash_b": 439666151,
+       "name": "simple_text_9103",
+       "link": 108
+      },
+      {
+       "index": 145,
+       "same_hash_different_name": false,
+       "hash_a": 378580182,
+       "hash_b": 606068438,
+       "name": "simple_text_9104",
+       "link": 81
+      },
+      {
+       "index": 146,
+       "same_hash_different_name": false,
+       "hash_a": 3861993219,
+       "hash_b": 3796678128,
+       "name": "simple_text_9105",
+       "link": 0
+      },
+      {
+       "index": 147,
+       "same_hash_different_name": false,
+       "hash_a": 748838205,
+       "hash_b": 1942490843,
+       "name": "simple_text_9106",
+       "link": 79
+      },
+      {
+       "index": 148,
+       "same_hash_different_name": false,
+       "hash_a": 3691226856,
+       "hash_b": 3046860285,
+       "name": "simple_text_9107",
+       "link": 78
+      },
+      {
+       "index": 149,
+       "same_hash_different_name": false,
+       "hash_a": 2319354028,
+       "hash_b": 262027449,
+       "name": "simple_text_9108",
+       "link": 0
+      },
+      {
+       "index": 150,
+       "same_hash_different_name": false,
+       "hash_a": 2057270137,
+       "hash_b": 3385676703,
+       "name": "simple_text_9109",
+       "link": 0
+      },
+      {
+       "index": 151,
+       "same_hash_different_name": false,
+       "hash_a": 2495400096,
+       "hash_b": 1501276250,
+       "name": "simple_text_9110",
+       "link": 0
+      },
+      {
+       "index": 152,
+       "same_hash_different_name": false,
+       "hash_a": 1679635317,
+       "hash_b": 2670248828,
+       "name": "simple_text_9111",
+       "link": 75
+      },
+      {
+       "index": 153,
+       "same_hash_different_name": false,
+       "hash_a": 2928556363,
+       "hash_b": 246184023,
+       "name": "simple_text_9112",
+       "link": 0
+      },
+      {
+       "index": 154,
+       "same_hash_different_name": false,
+       "hash_a": 1580188318,
+       "hash_b": 3372159857,
+       "name": "simple_text_9113",
+       "link": 0
+      },
+      {
+       "index": 155,
+       "same_hash_different_name": false,
+       "hash_a": 3772328822,
+       "hash_b": 4141090880,
+       "name": "simple_text_9114",
+       "link": 0
+      },
+      {
+       "index": 156,
+       "same_hash_different_name": false,
+       "hash_a": 276353187,
+       "hash_b": 814179174,
+       "name": "simple_text_9115",
+       "link": 72
+      },
+      {
+       "index": 157,
+       "same_hash_different_name": false,
+       "hash_a": 3672890013,
+       "hash_b": 2701383757,
+       "name": "simple_text_9116",
+       "link": 0
+      },
+      {
+       "index": 158,
+       "same_hash_different_name": false,
+       "hash_a": 709501256,
+       "hash_b": 1733342059,
+       "name": "simple_text_9117",
+       "link": 0
+      },
+      {
+       "index": 159,
+       "same_hash_different_name": false,
+       "hash_a": 2088177420,
+       "hash_b": 3713396271,
+       "name": "simple_text_9118",
+       "link": 0
+      },
+      {
+       "index": 160,
+       "same_hash_different_name": false,
+       "hash_a": 2362897625,
+       "hash_b": 453412105,
+       "name": "simple_text_9119",
+       "link": 100
+      },
+      {
+       "index": 161,
+       "same_hash_different_name": false,
+       "hash_a": 1427588609,
+       "hash_b": 4116108705,
+       "name": "simple_text_9120",
+       "link": 11
+      },
+      {
+       "index": 162,
+       "same_hash_different_name": false,
+       "hash_a": 2780216788,
+       "hash_b": 856014471,
+       "name": "simple_text_9121",
+       "link": 10
+      },
+      {
+       "index": 163,
+       "same_hash_different_name": false,
+       "hash_a": 1864742890,
+       "hash_b": 2726364588,
+       "name": "simple_text_9122",
+       "link": 98
+      },
+      {
+       "index": 164,
+       "same_hash_different_name": false,
+       "hash_a": 2676247615,
+       "hash_b": 1691512458,
+       "name": "simple_text_9123",
+       "link": 0
+      },
+      {
+       "index": 165,
+       "same_hash_different_name": false,
+       "hash_a": 561161687,
+       "hash_b": 1526298043,
+       "name": "simple_text_9124",
+       "link": 130
+      },
+      {
+       "index": 166,
+       "same_hash_different_name": false,
+       "hash_a": 3520290306,
+       "hash_b": 2628394653,
+       "name": "simple_text_9125",
+       "link": 0
+      },
+      {
+       "index": 167,
+       "same_hash_different_name": false,
+       "hash_a": 457200700,
+       "hash_b": 221160886,
+       "name": "simple_text_9126",
+       "link": 0
+      },
+      {
+       "index": 168,
+       "same_hash_different_name": false,
+       "hash_a": 3957436393,
+       "hash_b": 3414019728,
+       "name": "simple_text_9127",
+       "link": 0
+      },
+      {
+       "index": 169,
+       "same_hash_different_name": false,
+       "hash_a": 3185344941,
+       "hash_b": 1903727572,
+       "name": "simple_text_9128",
+       "link": 3
+      },
+      {
+       "index": 170,
+       "same_hash_different_name": false,
+       "hash_a": 1300068984,
+       "hash_b": 3073112306,
+       "name": "simple_text_9129",
+       "link": 95
+      },
+      {
+       "index": 171,
+       "same_hash_different_name": false,
+       "hash_a": 2740896161,
+       "hash_b": 664601399,
+       "name": "simple_text_9130",
+       "link": 1
+      },
+      {
+       "index": 172,
+       "same_hash_different_name": false,
+       "hash_a": 1409235572,
+       "hash_b": 3788400657,
+       "name": "simple_text_9131",
+       "link": -1
+      },
+      {
+       "index": 173,
+       "same_hash_different_name": false,
+       "hash_a": 2574004298,
+       "hash_b": 1883951930,
+       "name": "simple_text_9132",
+       "link": 0
+      },
+      {
+       "index": 174,
+       "same_hash_different_name": false,
+       "hash_a": 1775094687,
+       "hash_b": 3055138844,
+       "name": "simple_text_9133",
+       "link": 92
+      },
+      {
+       "index": 175,
+       "same_hash_different_name": false,
+       "hash_a": 3610976887,
+       "hash_b": 2285019949,
+       "name": "simple_text_9134",
+       "link": 0
+      },
+      {
+       "index": 176,
+       "same_hash_different_name": false,
+       "hash_a": 664459682,
+       "hash_b": 1315031051,
+       "name": "simple_text_9135",
+       "link": 139
+      },
+      {
+       "index": 177,
+       "same_hash_different_name": false,
+       "hash_a": 3976844188,
+       "hash_b": 3756356384,
+       "name": "simple_text_9136",
+       "link": 0
+      },
+      {
+       "index": 178,
+       "same_hash_different_name": false,
+       "hash_a": 497559625,
+       "hash_b": 431364102,
+       "name": "simple_text_9137",
+       "link": 0
+      },
+      {
+       "index": 179,
+       "same_hash_different_name": false,
+       "hash_a": 1268057613,
+       "hash_b": 2746434882,
+       "name": "simple_text_9138",
+       "link": 88
+      },
+      {
+       "index": 180,
+       "same_hash_different_name": false,
+       "hash_a": 3140812248,
+       "hash_b": 1709190756,
+       "name": "simple_text_9139",
+       "link": 135
+      },
+      {
+       "index": 181,
+       "same_hash_different_name": false,
+       "hash_a": 221338882,
+       "hash_b": 1987913750,
+       "name": "simple_text_9140",
+       "link": 0
+      },
+      {
+       "index": 182,
+       "same_hash_different_name": false,
+       "hash_a": 4254115543,
+       "hash_b": 2955821872,
+       "name": "simple_text_9141",
+       "link": 0
+      },
+      {
+       "index": 183,
+       "same_hash_different_name": false,
+       "hash_a": 922987753,
+       "hash_b": 564852763,
+       "name": "simple_text_9142",
+       "link": 0
+      },
+      {
+       "index": 184,
+       "same_hash_different_name": false,
+       "hash_a": 3349305148,
+       "hash_b": 3891893053,
+       "name": "simple_text_9143",
+       "link": 0
+      },
+      {
+       "index": 185,
+       "same_hash_different_name": false,
+       "hash_a": 2035597012,
+       "hash_b": 3654453260,
+       "name": "simple_text_9144",
+       "link": 0
+      },
+      {
+       "index": 186,
+       "same_hash_different_name": false,
+       "hash_a": 2314552577,
+       "hash_b": 528605994,
+       "name": "simple_text_9145",
+       "link": 0
+      },
+      {
+       "index": 187,
+       "same_hash_different_name": false,
+       "hash_a": 1130778431,
+       "hash_b": 2382714881,
+       "name": "simple_text_9146",
+       "link": 0
+      },
+      {
+       "index": 188,
+       "same_hash_different_name": false,
+       "hash_a": 3016209642,
+       "hash_b": 1213608743,
+       "name": "simple_text_9147",
+       "link": 0
+      },
+      {
+       "index": 189,
+       "same_hash_different_name": false,
+       "hash_a": 3858406062,
+       "hash_b": 4065554019,
+       "name": "simple_text_9148",
+       "link": 0
+      },
+      {
+       "index": 190,
+       "same_hash_different_name": false,
+       "hash_a": 358310267,
+       "hash_b": 872416581,
+       "name": "simple_text_9149",
+       "link": 0
+      },
+      {
+       "index": 191,
+       "same_hash_different_name": false,
+       "hash_a": 4219001506,
+       "hash_b": 2763456128,
+       "name": "simple_text_9150",
+       "link": 0
+      },
+      {
+       "index": 192,
+       "same_hash_different_name": false,
+       "hash_a": 198779255,
+       "hash_b": 1659213222,
+       "name": "simple_text_9151",
+       "link": 0
+      },
+      {
+       "index": 193,
+       "same_hash_different_name": false,
+       "hash_a": 3242863433,
+       "hash_b": 4083232397,
+       "name": "simple_text_9152",
+       "link": 0
+      },
+      {
+       "index": 194,
+       "same_hash_different_name": false,
+       "hash_a": 837537948,
+       "hash_b": 892487083,
+       "name": "simple_text_9153",
+       "link": 0
+      },
+      {
+       "index": 195,
+       "same_hash_different_name": false,
+       "hash_a": 2401057140,
+       "hash_b": 186211994,
+       "name": "simple_text_9154",
+       "link": 0
+      },
+      {
+       "index": 196,
+       "same_hash_different_name": false,
+       "hash_a": 2143077025,
+       "hash_b": 3444192700,
+       "name": "simple_text_9155",
+       "link": 0
+      },
+      {
+       "index": 197,
+       "same_hash_different_name": false,
+       "hash_a": 3039807647,
+       "hash_b": 1557040791,
+       "name": "simple_text_9156",
+       "link": 0
+      },
+      {
+       "index": 198,
+       "same_hash_different_name": false,
+       "hash_a": 1166947146,
+       "hash_b": 2594039217,
+       "name": "simple_text_9157",
+       "link": 0
+      },
+      {
+       "index": 199,
+       "same_hash_different_name": false,
+       "hash_a": 330505486,
+       "hash_b": 546879733,
+       "name": "simple_text_9158",
+       "link": 0
+      },
+      {
+       "index": 200,
+       "same_hash_different_name": false,
+       "hash_a": 2769770365,
+       "hash_b": 3911645290,
+       "name": "simple_text_9189",
+       "link": 0
+      },
+      {
+       "index": 201,
+       "same_hash_different_name": false,
+       "hash_a": 1261759652,
+       "hash_b": 2039481263,
+       "name": "simple_text_9190",
+       "link": 0
+      },
+      {
+       "index": 202,
+       "same_hash_different_name": false,
+       "hash_a": 3147110257,
+       "hash_b": 3217254537,
+       "name": "simple_text_9191",
+       "link": 18
+      },
+      {
+       "index": 203,
+       "same_hash_different_name": false,
+       "hash_a": 1896226127,
+       "hash_b": 776459170,
+       "name": "simple_text_9192",
+       "link": 17
+      },
+      {
+       "index": 204,
+       "same_hash_different_name": false,
+       "hash_a": 2175264410,
+       "hash_b": 3893672068,
+       "name": "simple_text_9193",
+       "link": 16
+      },
+      {
+       "index": 205,
+       "same_hash_different_name": false,
+       "hash_a": 1062276978,
+       "hash_b": 3594494901,
+       "name": "simple_text_9194",
+       "link": 15
+      },
+      {
+       "index": 206,
+       "same_hash_different_name": false,
+       "hash_a": 3488674983,
+       "hash_b": 275564691,
+       "name": "simple_text_9195",
+       "link": 14
+      },
+      {
+       "index": 207,
+       "same_hash_different_name": false,
+       "hash_a": 90439321,
+       "hash_b": 2179494840,
+       "name": "simple_text_9196",
+       "link": 13
+      },
+      {
+       "index": 208,
+       "same_hash_different_name": false,
+       "hash_a": 4123133260,
+       "hash_b": 1203443870,
+       "name": "simple_text_9197",
+       "link": 0
+      },
+      {
+       "index": 209,
+       "same_hash_different_name": false,
+       "hash_a": 2751408904,
+       "hash_b": 4257105370,
+       "name": "simple_text_9198",
+       "link": 0
+      },
+      {
+       "index": 210,
+       "same_hash_different_name": false,
+       "hash_a": 1398722781,
+       "hash_b": 1005399804,
+       "name": "simple_text_9199",
+       "link": 0
+      },
+      {
+       "index": 211,
+       "same_hash_different_name": false,
+       "hash_a": 3286595568,
+       "hash_b": 2708699173,
+       "name": "simple_text_9200",
+       "link": 0
+      },
+      {
+       "index": 212,
+       "same_hash_different_name": false,
+       "hash_a": 860130341,
+       "hash_b": 1730155267,
+       "name": "simple_text_9201",
+       "link": 64
+      },
+      {
+       "index": 213,
+       "same_hash_different_name": false,
+       "hash_a": 4191651355,
+       "hash_b": 4137986088,
+       "name": "simple_text_9202",
+       "link": 0
+      },
+      {
+       "index": 214,
+       "same_hash_different_name": false,
+       "hash_a": 158760398,
+       "hash_b": 821543694,
+       "name": "simple_text_9203",
+       "link": 0
+      },
+      {
+       "index": 215,
+       "same_hash_different_name": false,
+       "hash_a": 3078657062,
+       "hash_b": 249354303,
+       "name": "simple_text_9204",
+       "link": 0
+      },
+      {
+       "index": 216,
+       "same_hash_different_name": false,
+       "hash_a": 1193373683,
+       "hash_b": 3364860697,
+       "name": "simple_text_9205",
+       "link": 0
+      },
+      {
+       "index": 217,
+       "same_hash_different_name": false,
+       "hash_a": 2377278925,
+       "hash_b": 1493895218,
+       "name": "simple_text_9206",
+       "link": 0
+      },
+      {
+       "index": 218,
+       "same_hash_different_name": false,
+       "hash_a": 2098437656,
+       "hash_b": 2673369876,
+       "name": "simple_text_9207",
+       "link": 0
+      },
+      {
+       "index": 219,
+       "same_hash_different_name": false,
+       "hash_a": 724480092,
+       "hash_b": 626867792,
+       "name": "simple_text_9208",
+       "link": 0
+      },
+      {
+       "index": 220,
+       "same_hash_different_name": false,
+       "hash_a": 3683601289,
+       "hash_b": 3809367414,
+       "name": "simple_text_9209",
+       "link": 0
+      },
+      {
+       "index": 221,
+       "same_hash_different_name": false,
+       "hash_a": 900526160,
+       "hash_b": 1941483187,
+       "name": "simple_text_9210",
+       "link": 0
+      },
+      {
+       "index": 222,
+       "same_hash_different_name": false,
+       "hash_a": 3305966469,
+       "hash_b": 3052127637,
+       "name": "simple_text_9211",
+       "link": 0
+      },
+      {
+       "index": 223,
+       "same_hash_different_name": false,
+       "hash_a": 262013371,
+       "hash_b": 611286718,
+       "name": "simple_text_9212",
+       "link": 0
+      },
+      {
+       "index": 224,
+       "same_hash_different_name": false,
+       "hash_a": 4282382958,
+       "hash_b": 3795588504,
+       "name": "simple_text_9213",
+       "link": 0
+      },
+      {
+       "index": 225,
+       "same_hash_different_name": false,
+       "hash_a": 1103696774,
+       "hash_b": 3692498601,
+       "name": "simple_text_9214",
+       "link": 0
+      },
+      {
+       "index": 226,
+       "same_hash_different_name": false,
+       "hash_a": 2976442451,
+       "hash_b": 440690063,
+       "name": "simple_text_9215",
+       "link": 68
+      },
+      {
+       "index": 227,
+       "same_hash_different_name": false,
+       "hash_a": 2080105069,
+       "hash_b": 2344672932,
+       "name": "simple_text_9216",
+       "link": 0
+      },
+      {
+       "index": 228,
+       "same_hash_different_name": false,
+       "hash_a": 2337937848,
+       "hash_b": 1301525890,
+       "name": "simple_text_9217",
+       "link": 66
+      },
+      {
+       "index": 229,
+       "same_hash_different_name": false,
+       "hash_a": 3714529276,
+       "hash_b": 4153862342,
+       "name": "simple_text_9218",
+       "link": 0
+      },
+      {
+       "index": 230,
+       "same_hash_different_name": false,
+       "hash_a": 768003113,
+       "hash_b": 835027936,
+       "name": "simple_text_9219",
+       "link": 0
+      },
+      {
+       "index": 231,
+       "same_hash_different_name": false,
+       "hash_a": 4094131953,
+       "hash_b": 3751138120,
+       "name": "simple_text_9220",
+       "link": 0
+      },
+      {
+       "index": 232,
+       "same_hash_different_name": false,
+       "hash_a": 78021924,
+       "hash_b": 432453742,
+       "name": "simple_text_9221",
+       "link": 52
+      },
+      {
+       "index": 233,
+       "same_hash_different_name": false,
+       "hash_a": 3459616538,
+       "hash_b": 2286027589,
+       "name": "simple_text_9222",
+       "link": 0
+      },
+      {
+       "index": 234,
+       "same_hash_different_name": false,
+       "hash_a": 1049916623,
+       "hash_b": 1309763683,
+       "name": "simple_text_9223",
+       "link": 51
+      },
+      {
+       "index": 235,
+       "same_hash_different_name": false,
+       "hash_a": 2153946407,
+       "hash_b": 1882878802,
+       "name": "simple_text_9224",
+       "link": 119
+      },
+      {
+       "index": 236,
+       "same_hash_different_name": false,
+       "hash_a": 1891854066,
+       "hash_b": 3060340852,
+       "name": "simple_text_9225",
+       "link": 0
+      },
+      {
+       "index": 237,
+       "same_hash_different_name": false,
+       "hash_a": 3125832908,
+       "hash_b": 669885279,
+       "name": "simple_text_9226",
+       "link": 0
+      },
+      {
+       "index": 238,
+       "same_hash_different_name": false,
+       "hash_a": 1257346841,
+       "hash_b": 3787376761,
+       "name": "simple_text_9227",
+       "link": 0
+      },
+      {
+       "index": 239,
+       "same_hash_different_name": false,
+       "hash_a": 483178845,
+       "hash_b": 1539020093,
+       "name": "simple_text_9228",
+       "link": 115
+      },
+      {
+       "index": 240,
+       "same_hash_different_name": false,
+       "hash_a": 3966583432,
+       "hash_b": 2649292315,
+       "name": "simple_text_9229",
+       "link": 116
+      },
+      {
+       "index": 241,
+       "same_hash_different_name": false,
+       "hash_a": 38730065,
+       "hash_b": 224265694,
+       "name": "simple_text_9230",
+       "link": 59
+      },
+      {
+       "index": 242,
+       "same_hash_different_name": false,
+       "hash_a": 4075750020,
+       "hash_b": 3406655224,
+       "name": "simple_text_9231",
+       "link": 0
+      },
+      {
+       "index": 243,
+       "same_hash_different_name": false,
+       "hash_a": 947652794,
+       "hash_b": 1518982611,
+       "name": "simple_text_9232",
+       "link": 57
+      },
+      {
+       "index": 244,
+       "same_hash_different_name": false,
+       "hash_a": 3369988975,
+       "hash_b": 2631581429,
+       "name": "simple_text_9233",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "〓How do you do",
+      "〓Nice to meet you",
+      "〓Good morning",
+      "〓Hello",
+      "〓Good evening",
+      "〓Good night",
+      "〓Goodbye",
+      "〓I had fun today",
+      "〓Good work!",
+      "〓Let's play together again sometime",
+      "〓I'm back",
+      "〓Welcome back",
+      "〓Congratulations!",
+      "〓Good job!",
+      "〓Good luck!",
+      "〓All right!!!",
+      "〓Thank you",
+      "〓You're welcome",
+      "〓Take care",
+      "〓I'm sorry",
+      "〓Please forgive me",
+      "〓That's too bad",
+      "〓Excuse me...",
+      "〓Who?",
+      "〓Which?",
+      "〓How?",
+      "〓What?",
+      "〓When?",
+      "〓How many?",
+      "〓Where to?*",
+      "〓Where shall we go?",
+      "〓Do you have it?",
+      "〓What weapons can you use?",
+      "〓Can you do it?",
+      "〓Can I add you to my friend list?",
+      "〓Shall we take a break?",
+      "〓Do you need any help?",
+      "〓Why?",
+      "〓How come?",
+      "〓Do you want to join my clan?",
+      "〓Can I join your clan?",
+      "〓Do you want to join group chat?",
+      "〓Can I join your group chat?",
+      "〓どのジョブを持っていますか？",
+      "〓他にどのジョブができますか？",
+      "〓準備はできていますか？",
+      "〓I don't understand",
+      "〓No thanks",
+      "〓Yes, please",
+      "〓If you would be so kind",
+      "〓Understood",
+      "〓後でまたお話ししてください",
+      "〓今は個人行動を優先中です",
+      "〓I don't know how to answer that question*",
+      "〓I see",
+      "〓It's rare but I'll hold back",
+      "〓That's interesting",
+      "〓Um...",
+      "〓Huh!?",
+      "〓Really?",
+      "〓OK!",
+      "〓Hmmm",
+      "〓I don't have any other plans yet",
+      "〓Yes",
+      "〓No",
+      "〓I will explain",
+      "〓I have no questions",
+      "〓I can't",
+      "〓Please don't do that",
+      "〓I'll rely on you",
+      "〓Time for work",
+      "〓約束があります",
+      "〓I'm sleepy",
+      "〓I'm tired",
+      "〓用事があります",
+      "〓I'm not feeling well",
+      "〓I'm not up for it",
+      "〓I'm interested",
+      "〓I'm in the middle of a fight",
+      "〓I want to make money",
+      "〓覚えていません",
+      "〓知りません",
+      "〓Just used it",
+      "〓I want experience points",
+      "〓Oops",
+      "〓I already have an invite",
+      "〓I already have one",
+      "〓No longer recruiting",
+      "〓Looking for members",
+      "〓Gather together",
+      "〓Team up?",
+      "〓Are you alone?",
+      "〓Any vacancies?",
+      "〓Please invite me",
+      "〓Please let me join",
+      "〓Who is the leader?",
+      "〓I only have a little time but OK.",
+      "〓Party is full",
+      "〓Please assist",
+      "〓解散します",
+      "〓Taking a break",
+      "〓レベル差が少ないほうがいいですね",
+      "〓Tank",
+      "〓Short distance attacks",
+      "〓Long distance attacks",
+      "〓Healer",
+      "〓Buffer",
+      "〓Caster",
+      "〓参加を希望します",
+      "〓Solo",
+      "〓Leader",
+      "〓ポーンを参加させます",
+      "〓引きつける！",
+      "〓助けてくれ！",
+      "〓回復を頼む",
+      "〓回復する！",
+      "〓跳ね上げる！",
+      "〓こっちだ",
+      "〓いまだ、攻撃を！",
+      "〓退くぞ！",
+      "〓引きつける！",
+      "〓Help me out!",
+      "〓回復をお願い",
+      "〓回復します！",
+      "〓跳ね上げます！",
+      "〓こっちです",
+      "〓いまこそ、攻撃を！",
+      "〓退きましょう！",
+      "〓Please follow",
+      "〓I'll follow you",
+      "〓Please check it",
+      "〓Found it",
+      "〓Full attack!",
+      "〓少し下がってください",
+      "〓敵に注視されぬよう気をつけてください",
+      "〓Defeat this one first!",
+      "〓Please don't attack",
+      "〓Please deactivate it",
+      "〓支援行動をお願いします！",
+      "〓Run away!",
+      "〓Down! Help me out!!!",
+      "〓Standing by",
+      "〓None left",
+      "〓Don't have it",
+      "〓Ready!",
+      "〓Please use it",
+      "〓Let's rest for a while",
+      "〓しがみつきます",
+      "〓Drawing enemy over",
+      "〓Wait, please",
+      "〓Let's meet there",
+      "〓Stay there",
+      "〓On my way",
+      "〓Will be right back",
+      "〓がんばりましょう！",
+      "〓I'll do my best!",
+      "〓やりましょう！",
+      "〓いきましょう！",
+      "〓楽しかった！",
+      "〓すごい！",
+      "〓すばらしい！",
+      "〓グッジョブ！",
+      "〓さすが！",
+      "〓ナイスです！",
+      "〓気にしないで！",
+      "〓お気になさらず",
+      "〓それではまた！",
+      "〓次こそは！",
+      "〓ザコは無視しますか？",
+      "〓いいですね！",
+      "〓了解！",
+      "〓無理です！",
+      "〓マーカーを目指しましょう",
+      "〓帰還しましょう",
+      "〓拠点に行きましょう",
+      "〓リム転移します",
+      "〓装備を変えます",
+      "〓ジョブを変えます",
+      "〓アイテムを補充します",
+      "〓アイテムを取ります！",
+      "〓アイテムがいっぱいになりました",
+      "〓もう一度行きませんか？",
+      "〓離脱します！",
+      "〓リーダーを変更します",
+      "〓どんまい！",
+      "〓気にするな！",
+      "〓気にしないで！",
+      "〓大丈夫です！",
+      "〓申し訳ない！",
+      "〓すみません！",
+      "〓俺が！",
+      "〓私が！",
+      "〓状態異常に気を付けましょう！",
+      "〓エンチャントを頼む！",
+      "〓エンチャントをお願い！",
+      "〓ザコは無視しよう！",
+      "〓ザコは無視しましょう！",
+      "〓この敵は倒そう！",
+      "〓この敵は倒しましょう！",
+      "〓先に行ってください",
+      "〓急ごう！",
+      "〓急ぎましょう！",
+      "〓焦らずに",
+      "〓助かりました！",
+      "〓う、動けない！",
+      "〓少し準備します",
+      "〓手を出すな",
+      "〓手を出さないで",
+      "〓敵を引きつける",
+      "〓Drawing enemy over",
+      "〓俺に任せろ！",
+      "〓私に任せて！",
+      "〓俺の背中に隠れて！",
+      "〓私の背中に隠れて！",
+      "〓凍らせる！",
+      "〓凍らせます！",
+      "〓スローにする！",
+      "〓スローにします！",
+      "〓眠らせる！",
+      "〓眠らせます！",
+      "〓状態異常を狙う！",
+      "〓状態異常を狙います！",
+      "〓状態異常にする！",
+      "〓状態異常にします！",
+      "〓弱点を攻撃してくれ！",
+      "〓弱点を攻撃して！",
+      "〓別れて戦おう！",
+      "〓別れて戦いましょう！",
+      "〓Gather together!",
+      "〓散らばってください！",
+      "〓弱点を出そう！",
+      "〓弱点を狙おう！",
+      "〓弱点を攻撃しよう！",
+      "〓スタミナを減らそう！",
+      "〓一気に揺さぶろう！",
+      "〓今助ける！",
+      "〓今助けます！",
+      "〓こっちだ、跳ね上げる！",
+      "〓こっちです、跳ね上げます！",
+      "〓おきろ！",
+      "〓起きて！",
+      "〓トドメだ！",
+      "〓仕切り直そう！",
+      "〓仕切り直しましょう！",
+      "〓こいつは危険です！"
+     ]
+    }
+   }
+  }
+ }
+}

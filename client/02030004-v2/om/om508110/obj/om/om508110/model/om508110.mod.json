@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 521,
+     "polygon_num": 404,
+     "texture_num": 0,
+     "bounding_sphere": [3.8146973e-6, 7.402529, 5.6259274, 39.72204],
+     "bounding_box": [-15.408657, -28.10617, -7.529834, 0.0, 15.408665, 42.91123, 18.781689, 0.0],
+     "model_info": {
+      "middist": 2000,
+      "lowdist": 5000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [3.8146973e-6, 7.402529, 5.6259274, 40.882374]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__18"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65013,
+       "vertex_num": 521,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 1212,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 520,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [3.8146973e-6, 7.402529, 5.6259274, 39.72204],
+         "aabb": [-15.408657, -28.10617, -7.529834, 0.0, 15.408665, 42.91123, 18.781689, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.8146973e-6, 7.402529, 5.6259274, 1.0, 15.408661, 35.508698, 13.155762, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:12504-bytes:sha256-of-text:8ce137faafde9803",
+     "indices": "omitted:base64:2424-bytes:sha256-of-text:df0cd3a38a8b4bd8"
+    }
+   }
+  }
+ }
+}

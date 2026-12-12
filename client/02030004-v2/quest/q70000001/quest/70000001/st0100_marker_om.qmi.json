@@ -1,0 +1,74 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 100,
+     "stage_no_name": "Lestania",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-76085.48, 5732.099, -184144.7],
+       "group_no": 6,
+       "unique_id": 2
+      },
+      {
+       "pos": [-76099.96, 5631.2935, -184900.33],
+       "group_no": 6,
+       "unique_id": 1
+      },
+      {
+       "pos": [-45513.273, 6993.1562, -40385.67],
+       "group_no": 7,
+       "unique_id": 1
+      },
+      {
+       "pos": [-45513.273, 6993.1562, -40385.67],
+       "group_no": 8,
+       "unique_id": 1
+      },
+      {
+       "pos": [-33213.426, 14865.025, -161549.17],
+       "group_no": 9,
+       "unique_id": 2
+      },
+      {
+       "pos": [-49423.95, 14421.854, -189623.42],
+       "group_no": 9,
+       "unique_id": 1
+      },
+      {
+       "pos": [-136728.95, 3666.695, -52732.215],
+       "group_no": 10,
+       "unique_id": 1
+      },
+      {
+       "pos": [-136728.95, 3666.695, -52732.215],
+       "group_no": 11,
+       "unique_id": 1
+      },
+      {
+       "pos": [-76085.48, 5732.099, -184144.7],
+       "group_no": 12,
+       "unique_id": 1
+      },
+      {
+       "pos": [-76099.96, 5631.2935, -184900.33],
+       "group_no": 12,
+       "unique_id": 2
+      },
+      {
+       "pos": [-127080.836, 3223.4717, -63116.85],
+       "group_no": 13,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

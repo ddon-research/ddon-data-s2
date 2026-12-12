@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "38d10161b686c08f8da1006c4aaf5a42619f3e8f558bb97ac35d62f6506e1b7d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3764508853,
+       "hash_b": 2653814737,
+       "name": "q20095010_00_209",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3764508853,
+       "hash_b": 2653814737,
+       "name": "q20095010_00_209",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3764508853,
+       "hash_b": 2653814737,
+       "name": "q20095010_00_209",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3764508853,
+       "hash_b": 2653814737,
+       "name": "q20095010_00_209",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3034553375,
+       "hash_b": 2466034694,
+       "name": "q20095010_00_1142",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3336464467,
+       "hash_b": 3668096227,
+       "name": "q20095010_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4243364280,
+       "hash_b": 2373281006,
+       "name": "q20095010_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Clash with the Orc Elite Corps",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "オークの残党を追っていたのだが\r\n予想以上に我が隊の損害が大きく、\r\nやむなく帰還した\r\nだが、隊士が一人戻ってきていないのだ\r\nあのオークどもを一人で討伐するのは無理がある\r\n無事でいてくれればよいが――",
+      "Search for the elite orc troops",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

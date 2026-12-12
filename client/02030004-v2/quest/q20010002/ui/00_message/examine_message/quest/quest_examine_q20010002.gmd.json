@@ -1,0 +1,33 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "\"魔物避けの護符\" found.",
+      "\"安全祈願の護符\" found.",
+      "\"健康祈願の護符\" found.",
+      "\"平穏祈願の護符\" found.",
+      "\"災害避けの護符\" found.",
+      "\"豊作祈願の護符\" found.",
+      "\"成功祈願の護符\" found.",
+      "\"護符\" found.",
+      "\"護符\" found.",
+      "\"護符\" found.",
+      "\"護符\" found."
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "立派な神殿ですね、マスター！\r\n白竜神殿に勝るとも劣らぬ荘厳さ！！",
+      "いたる所に水が流れていますね！\r\n見るも入るも、涼しげで良いではありませんか！",
+      "この禊の神殿――、中央から\r\n左右対称の構造になっているようです\r\nとなると、かなりの部屋数ですね",
+      "周りを探せばアイテムや使えるものが\r\n落ちてるかもしれませんよ！",
+      "どこから何が来ようが\r\nねじ伏せるのみっ！",
+      "もし錠のかかった扉があれば《盗賊の小鍵》を\r\n使いましょう\r\n簡単な錠なら開けるはずです"
+     ]
+    }
+   }
+  }
+ }
+}

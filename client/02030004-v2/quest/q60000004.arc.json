@@ -1,0 +1,88 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q60000004",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60000004_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34288,
+   "stream": {
+    "sha256": "465d59954c8f48d7ddc848add2178968a937e05627e2c9ff10121f02d684b84b",
+    "zlib": "eJztUL9rFEEUntwllx9wIrY2T7SwsLhfxESUkGTxIhoIcTGFRZhd394OmZs5Z+fUC4IIEUEClmIjNkJKtdLGwvwHdjbBzk5IJzbJzO6cyC0ECQYEfezHzvve+75585qLHikUh8ivMeHw2uCzKY2av4/39AoGaX3dr71qvHn71Z6HHPrccedRMHi6u/Pl9PauB44rGnwvNC/ff6ke1Bw3bPs2TuxsV9+f9Rw3YvBs61Q5OLnFbjiuZNE7c3Oz/G0mdpyd68nzYz8+Ppy5tu64MYPFkvfoQ3Kxsum4cYM7lz692/C6j1+Qo4sR9y+Q/3GUMfYbPcWBfM9E/zx+iDtL5N+OUfJ3xPAf8rk9WUmjsVqprNaqB+fV6nRtgKlMTeaY84Oq+vQAU2vkehr1HNPIOU+RJcUw0eDTULMwAV8xyi/AUlexiIVUMynIFQFS3UIFWgJHqgToGCGgCQtBO52MIHM6V54IY8o5ihamfdo62rpNfEWZYKIF8zHtICfXO0jX4C7TMazETCNcFawVa6C6fwf2pSFnUQQBRlId7MN4IgUwkWua1WbatdQMBbZ7UAfN2phkujlOzR7mmE7IApqJgx50E6tOs9muonmDVLggeS+rexihm1xh213elAFnIrED2QITwmwyoSLU3TaZl2ZTYSbpKGmear5QtjsctRX/XCBZxo5U2mzEDiBhGYXOXmlbst15irYM56OVk319M/+ZAA=="
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60000004_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34888
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60000004",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 34936
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60000004",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 35120
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60000004",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 35424
+  },
+  {
+   "path": "quest\\60000004\\npc\\n0545_st550",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 36264
+  },
+  {
+   "path": "quest\\60000004\\st0550_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 38072
+  },
+  {
+   "path": "quest\\60000004\\st0550_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 38128
+  },
+  {
+   "path": "quest\\60000004\\st0100_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 38216
+  },
+  {
+   "path": "quest\\60000004\\q60000004_st0100",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 38256
+  },
+  {
+   "path": "quest\\60000004\\q60000004_st0550",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 38928
+  },
+  {
+   "path": "quest\\60000004\\fa001_marker_npc",
+   "type_id": 447335827,
+   "quality": 2,
+   "offset": 40240
+  }
+ ]
+}

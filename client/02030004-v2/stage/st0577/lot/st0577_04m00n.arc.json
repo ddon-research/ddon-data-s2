@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0577\\etc\\st0577_04m00n_s02",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0577\\etc\\st0577_04m00n_s06",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0577\\etc\\st0577_04m00n_p10",
+   "type_id": 355479284,
+   "quality": 2
+  }
+ ]
+}

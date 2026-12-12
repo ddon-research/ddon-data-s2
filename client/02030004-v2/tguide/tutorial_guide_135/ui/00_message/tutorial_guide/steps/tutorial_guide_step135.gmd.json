@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c2272134114fbbbee4a87d1fcbe4de33b04a7d8233f1159d230211445833abed"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3216154430,
+       "hash_b": 466427144,
+       "name": "TUTORIAL_STEP_121",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 669456713,
+       "hash_b": 1275497655,
+       "name": "TUTORIAL_STEP_120",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 388133153,
+       "hash_b": 3045912350,
+       "name": "TUTORIAL_STEP_251",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クラフトルームでは《アイテム生産》のほかに\r\n<COL ffdc78>《装備の強化》や《クレスト装着》、《カラー変更》</COL>\r\nといった装備品のカスタマイズが可能です\r\n\r\n必要アイテムを集め、作業費を支払うことで\r\n基本性能アップやおしゃれができるため\r\n好みの装備に改良しましょう",
+      "＜装備の強化＞\r\n　　素材アイテムを装備品に合成し\r\n　　鍛えることで、グレード（★）を上げます\r\n　　基本性能が大幅アップします\r\n\r\n＜クレスト装着＞\r\n　　特殊素材アイテム《クレスト》を装着\r\n　　することで、性能、属性や追加効果など\r\n　　さまざまな能力を付与できます\r\n　　装着済みのクレストは破壊により外せます",
+      "＜カラー変更＞\r\n　　特殊素材アイテム《染料》を使うことで\r\n　　グレード（★１以上）の装備を染色できます\r\n　　染料に対応したカラーにのみ変更可能です\r\n\r\n\r\n<COL ffdc78>※各要素で対応する装備品カテゴリーが異なります</COL>\r\n<COL ffdc78>※一部の装備品は要素に対応しないものがあります</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

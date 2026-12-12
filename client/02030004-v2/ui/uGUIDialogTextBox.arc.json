@@ -1,0 +1,22 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\DialogTextBox_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "27dee3821764c4401d5ca5f463b8c39689e48a17e09707b47756f5de9723b233",
+    "zlib": "eJxz93VhYGJmZEAGjFAsDsRqQMwOxCGpFSXhqUlg+eCspjVRvcf5GAYZ+A8EDKNgFIwCugKXzMSc/HRQCeGUXxFflFocb2pubsEQkJOaWJyqkJpXklqkUJKRqpCXmJuqkJ8GYaeWKxQklucxAAAmdSDcAAAAAAAA"
+   }
+  },
+  {
+   "path": "ui\\00_common\\pop_input_form",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 32912
+  }
+ ]
+}

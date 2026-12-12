@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a656e4fb9bd924ecdc206f14b8253af023b84b45f0f241284458f809b026fa95"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2003793389,
+       "hash_b": 3608061810,
+       "name": "q40000016_00_16",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2003793389,
+       "hash_b": 3608061810,
+       "name": "q40000016_00_16",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Actually, I Lost It!",
+      "あああ、どうしよう！！\r\nクライアントから受け取ったバザー品<LQIM>をどっかに落っことしてしまったぁ！\r\n数は<LQVA>個――！　誰か、なんとかしてくれぇ！"
+     ]
+    }
+   }
+  }
+ }
+}

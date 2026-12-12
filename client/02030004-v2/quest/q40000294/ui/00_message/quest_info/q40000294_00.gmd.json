@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "64c6f08803975069e517f4c6a0085493f47f1756fe8458f18b023509d238d252"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 621595600,
+       "hash_b": 3923073953,
+       "name": "q40000294_00_294",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 621595600,
+       "hash_b": 3923073953,
+       "name": "q40000294_00_294",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "美食家のスパイス探し",
+      "300年閉ざされていたザンドラ禁域には、あまり世間で流通していない食材が数多く眠っているのだ\r\n今私が欲する<LQIM>は<LQVA>個砕いて焙煎すると、至高のスパイスになるという！\r\n報酬は十分支払う。ささ、急いで手に入れてくれ！"
+     ]
+    }
+   }
+  }
+ }
+}

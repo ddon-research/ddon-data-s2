@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "54806218de6bbdff140db1b99084cef57da0b6b8611e9a4965e842cde0e33f01"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4165348337,
+       "hash_b": 1435687753,
+       "name": "SAME_LETTER_242_559",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 689287041,
+       "hash_b": 4180652947,
+       "name": "SAME_LETTER_242_560",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 997565521,
+       "hash_b": 2781262826,
+       "name": "SAME_LETTER_242_561",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ｽ",
+      "す",
+      "ス"
+     ]
+    }
+   }
+  }
+ }
+}

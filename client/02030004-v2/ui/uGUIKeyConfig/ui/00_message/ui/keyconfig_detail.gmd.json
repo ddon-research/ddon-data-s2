@@ -1,0 +1,757 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dd9ecf0c4c48798ea242dbda753550aaac1b9e2cd3e29e7fb634a64fbe9d37a1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2021434163,
+       "hash_b": 2975011183,
+       "name": "kcd_000",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3285291835,
+       "hash_b": 3003513487,
+       "name": "kcd_001",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3562521954,
+       "hash_b": 3053373103,
+       "name": "kcd_002",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1878717802,
+       "hash_b": 3081252175,
+       "name": "kcd_003",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4217072080,
+       "hash_b": 3087580911,
+       "name": "kcd_004",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1089886680,
+       "hash_b": 3126744335,
+       "name": "kcd_005",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1466961793,
+       "hash_b": 3164956975,
+       "name": "kcd_006",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3973922697,
+       "hash_b": 3203629775,
+       "name": "kcd_007",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2772578484,
+       "hash_b": 2749648495,
+       "name": "kcd_008",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 518979772,
+       "hash_b": 2712839567,
+       "name": "kcd_009",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1981580849,
+       "hash_b": 291218940,
+       "name": "kcd_010",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3450975801,
+       "hash_b": 319639068,
+       "name": "kcd_011",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3661095008,
+       "hash_b": 368472636,
+       "name": "kcd_012",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1637535848,
+       "hash_b": 396401116,
+       "name": "kcd_013",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4114304210,
+       "hash_b": 402655868,
+       "name": "kcd_014",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1318485210,
+       "hash_b": 441901468,
+       "name": "kcd_015",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1494231683,
+       "hash_b": 481156540,
+       "name": "kcd_016",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3804043915,
+       "hash_b": 519779932,
+       "name": "kcd_017",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2871137718,
+       "hash_b": 65862396,
+       "name": "kcd_018",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 277816766,
+       "hash_b": 28971292,
+       "name": "kcd_019",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1690102071,
+       "hash_b": 708017672,
+       "name": "kcd_020",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3742488895,
+       "hash_b": 677746152,
+       "name": "kcd_021",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3365375846,
+       "hash_b": 782150088,
+       "name": "kcd_022",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1933229934,
+       "hash_b": 751321640,
+       "name": "kcd_023",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3885704148,
+       "hash_b": 594071944,
+       "name": "kcd_024",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1547047900,
+       "hash_b": 557726312,
+       "name": "kcd_025",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1269843333,
+       "hash_b": 667223624,
+       "name": "kcd_026",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 4028462477,
+       "hash_b": 630451624,
+       "name": "kcd_027",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3112336048,
+       "hash_b": 948183304,
+       "name": "kcd_028",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 36653752,
+       "hash_b": 986893032,
+       "name": "kcd_029",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1792855093,
+       "hash_b": 2319174299,
+       "name": "kcd_030",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3513908285,
+       "hash_b": 2288853371,
+       "name": "kcd_031",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3338119780,
+       "hash_b": 2392202587,
+       "name": "kcd_032",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2103089772,
+       "hash_b": 2361456315,
+       "name": "kcd_033",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3925542614,
+       "hash_b": 2204132635,
+       "name": "kcd_034",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1381381854,
+       "hash_b": 2167836411,
+       "name": "kcd_035",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1171284103,
+       "hash_b": 2278404827,
+       "name": "kcd_036",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 4269625487,
+       "hash_b": 2241550651,
+       "name": "kcd_037",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3085066162,
+       "hash_b": 2559350171,
+       "name": "kcd_038",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 206532538,
+       "hash_b": 2598010491,
+       "name": "kcd_039",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 1107048251,
+       "hash_b": 1558366688,
+       "name": "kcd_040",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 4199614259,
+       "hash_b": 1588863488,
+       "name": "kcd_041",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3990311274,
+       "hash_b": 1481580064,
+       "name": "kcd_042",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1450860898,
+       "hash_b": 1511650752,
+       "name": "kcd_043",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3269197272,
+       "hash_b": 1438213728,
+       "name": "kcd_044",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2037829072,
+       "hash_b": 1475317120,
+       "name": "kcd_045",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1861262217,
+       "hash_b": 1360310688,
+       "name": "kcd_046",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3579685761,
+       "hash_b": 1396857408,
+       "name": "kcd_047",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2630001852,
+       "hash_b": 1314232032,
+       "name": "kcd_048",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 661623988,
+       "hash_b": 1275297024,
+       "name": "kcd_049",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1335628345,
+       "hash_b": 4243225971,
+       "name": "kcd_050",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 4096860721,
+       "hash_b": 4273772179,
+       "name": "kcd_051",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 3820450920,
+       "hash_b": 4165446323,
+       "name": "kcd_052",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1478116448,
+       "hash_b": 4195434835,
+       "name": "kcd_053",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3434862810,
+       "hash_b": 4122071795,
+       "name": "kcd_054",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1997990098,
+       "hash_b": 4159125779,
+       "name": "kcd_055",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1620098699,
+       "hash_b": 4045145395,
+       "name": "kcd_056",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3678244483,
+       "hash_b": 4081774291,
+       "name": "kcd_057",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 2460123582,
+       "hash_b": 3999081075,
+       "name": "kcd_058",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 688894390,
+       "hash_b": 3960195475,
+       "name": "kcd_059",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 1564245311,
+       "hash_b": 3347228295,
+       "name": "kcd_060",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 3868282167,
+       "hash_b": 3319024999,
+       "name": "kcd_061",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 4044823406,
+       "hash_b": 3274666311,
+       "name": "kcd_062",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 1253714790,
+       "hash_b": 3245972135,
+       "name": "kcd_063",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 3726358492,
+       "hash_b": 3470330119,
+       "name": "kcd_064",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 1706461140,
+       "hash_b": 3431981799,
+       "name": "kcd_065",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 1915801997,
+       "hash_b": 3396656839,
+       "name": "kcd_066",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3382567301,
+       "hash_b": 3357685031,
+       "name": "kcd_067",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2147675832,
+       "hash_b": 3577084295,
+       "name": "kcd_068",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 1001381552,
+       "hash_b": 3613594215,
+       "name": "kcd_069",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 1398560829,
+       "hash_b": 1737101844,
+       "name": "kcd_070",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 3908134965,
+       "hash_b": 1708980724,
+       "name": "kcd_071",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 4286004844,
+       "hash_b": 1663550932,
+       "name": "kcd_072",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 1155141220,
+       "hash_b": 1634807348,
+       "name": "kcd_073",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 3497759454,
+       "hash_b": 1859239316,
+       "name": "kcd_074",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 1809228502,
+       "hash_b": 1820808820,
+       "name": "kcd_075",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2085680271,
+       "hash_b": 1786538580,
+       "name": "kcd_076",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 3355296903,
+       "hash_b": 1747616180,
+       "name": "kcd_077",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 2388839354,
+       "hash_b": 1966951700,
+       "name": "kcd_078",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 902822834,
+       "hash_b": 2003543796,
+       "name": "kcd_079",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 192776995,
+       "hash_b": 2973869616,
+       "name": "kcd_080",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Move ↑",
+      "Move ↓",
+      "Move ←",
+      "Move →",
+      "Auto-Run",
+      "Item Move ↑",
+      "Item Move ↓",
+      "Item Move ←",
+      "Item Move →",
+      "Chat",
+      "Direct Chat",
+      "Multi Shortcut 1\r\nSimple Communication 1",
+      "Multi Shortcut 2\r\nSimple Communication 2",
+      "Multi Shortcut 3\r\nSimple Communication 3",
+      "Multi Shortcut 4\r\nSimple Communication 4",
+      "Multi Shortcut 5\r\nSimple Communication 5",
+      "Multi Shortcut 6\r\nSimple Communication 6",
+      "Multi Shortcut 7\r\nSimple Communication 7",
+      "Multi Shortcut 8\r\nSimple Communication 8",
+      "Multi Shortcut 9\r\nSimple Communication Page Switch ←",
+      "Multi Shortcut 10\r\nSimple Communication Page Switch →",
+      "Multi Shortcut 11",
+      "Multi Shortcut 12",
+      "Jump / Cancel Action, etc",
+      "Interact / Grab / Endure, etc",
+      "Normal Skill 1",
+      "Normal Skill 2\r\n※ Hunter / Element Archer is separate",
+      "<COL DAEEF3>(Shield Sage)</COL> Attract",
+      "Hold Weapon / Accept",
+      "Custom Skill Palette Switch (Long Press)",
+      "Custom Skill 1",
+      "Custom Skill 2",
+      "Custom Skill 3",
+      "Custom Skill 4",
+      "Camera Reset",
+      "Game Menu",
+      "Shortcut: Status / Equipment",
+      "Shortcut: Item Bag",
+      "Shortcut: Game Config",
+      "Shortcut: Party",
+      "Shortcut: Tutorial",
+      "Shortcut: Quest Log",
+      "Shortcut: Community List",
+      "Shortcut: Map",
+      "Multi Shortcut,\r\nToggle Simple Communication",
+      "Activate Mini-map Operation",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_DECIDE></COL> (Decide)",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_CANCEL></COL> (Cancel)",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_START></COL>",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_X></COL>",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_Y></COL>",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_LB></COL>",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_RB></COL>",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_LT></COL>",
+      "Same function as <PFWD 0>'s <COL FFFFFF><KCP UI_RT></COL>",
+      "Left Mouse Button (Decide)",
+      "Right Mouse Button (Cancel)",
+      "Middle Mouse Button (Multiple item selection, etc)",
+      "During Mini-map Operation: Scale Window",
+      "During Mini-map Operation: Lock Map Position",
+      "During Mini-map Operation: Set Free Marker / Erase (Long Press)",
+      "<COL DAEEF3>(Priest)</COL> Holy Aura  <COL DAEEF3>(Shield Sage)</COL> Force Enchantment\r\n<COL DAEEF3>(Alchemist)</COL> Elixir  <COL DAEEF3>(Spirit Lancer)</COL> Heal Boost",
+      "<COL DAEEF3>(Hunter)</COL> Keen Sight (when aiming bow)  <COL DAEEF3>(Sorcerer)</COL> Chanting",
+      "(Unused) Behavior Cancellation",
+      "Shake (while clinging)",
+      "<COL DAEEF3>(Sorcerer)</COL> Back Move  <COL DAEEF3>(Warrior)</COL> Brace\r\n<COL DAEEF3>(Alchemist)</COL> Alchemical Fuga  <COL DAEEF3>(Spirit Lancer)</COL> Scar Move",
+      "Dash (simultaneous input with move key)\r\n※ If this is a blank key, dash by pressing the move key twice",
+      "<COL DAEEF3>(Fighter)</COL> <COL DAEEF3>(Seeker)</COL> <COL DAEEF3>(Warrior)</COL> Linking Throw",
+      "<COL DAEEF3>(Hunter)</COL> <COL DAEEF3>(Element Archer)</COL> Aim",
+      "<COL DAEEF3>(Hunter)</COL> <COL DAEEF3>(Element Archer)</COL> Shoot (when aiming bow)",
+      "(unused)",
+      "<COL DAEEF3>(Hunter)</COL> Switch Arrows  <COL DAEEF3>(Element Archer)</COL> Healing Dress",
+      "<COL DAEEF3>(Priest)</COL> <COL DAEEF3>(Sorcerer)</COL> Lock on mode switch (casting)",
+      "<COL DAEEF3>(Fighter)</COL> Guard  <COL DAEEF3>(Shield Sage)</COL> Shield Lock\r\n<COL DAEEF3>(Seeker)</COL> Rope Stance",
+      "<COL DAEEF3>(Priest)</COL> Field Shift  <COL DAEEF3>(Shield Sage)</COL> Force Burst",
+      "<COL DAEEF3>(Seeker)</COL> Forward Roll",
+      "<COL DAEEF3>(Seeker)</COL> Throw Rope (Rope Holding)",
+      "<COL DAEEF3>(Hunter)</COL> Reload Arrows",
+      "<COL DAEEF3>(Alchemist)</COL> Change Elixir  <COL DAEEF3>(Spirit Lancer)</COL> Attack Boost",
+      "<COL DAEEF3>(Hunter)</COL> <COL DAEEF3>(Element Archer)</COL> Change Stance (when aiming bow)\r\n※ If this is a blank key, change stance by mouse wheel forward/back",
+      "Custom Skill Additional Input (repeated hits/derivative/etc)\r\n※ If this is a blank key, additional input with each Custom Skill key setting"
+     ]
+    }
+   }
+  }
+ }
+}

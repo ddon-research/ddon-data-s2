@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e54cb0314feadb4b581fdde8fbefc8ae738e117a6d22b55bc458498f319cfa35"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4043096056,
+       "hash_b": 4206807871,
+       "name": "q90000403_00_58",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4043096056,
+       "hash_b": 4206807871,
+       "name": "q90000403_00_58",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4043096056,
+       "hash_b": 4206807871,
+       "name": "q90000403_00_58",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4043096056,
+       "hash_b": 4206807871,
+       "name": "q90000403_00_58",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ancient Warrior",
+      "",
+      "",
+      "祭祀場での事態は収束した、覚者の協力に\r\n感謝する、戦況報告がまとまったら、戦果報酬を\r\n配分しよう、しばらく待機してくれ"
+     ]
+    }
+   }
+  }
+ }
+}

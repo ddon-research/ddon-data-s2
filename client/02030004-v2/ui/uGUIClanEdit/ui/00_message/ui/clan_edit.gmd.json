@@ -1,0 +1,235 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f2d1161209110b0e4a0d7979ab9803a8a274a9c9d97aafc42032f8c04345d7d3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1911261885,
+       "hash_b": 281100431,
+       "name": "CLAN_EDHIT_MSG_NAME",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1467585964,
+       "hash_b": 3812376424,
+       "name": "CLAN_EDHIT_MSG_NAME_S",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2980817263,
+       "hash_b": 3501303470,
+       "name": "CLAN_EDHIT_MSG_MOTTO",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3806878101,
+       "hash_b": 2769101655,
+       "name": "CLAN_EDHIT_MSG_ATIME",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 601812217,
+       "hash_b": 3398081908,
+       "name": "CLAN_EDHIT_MSG_STYLE",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1201368745,
+       "hash_b": 4218692245,
+       "name": "CLAN_EDHIT_MSG_INFO",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3162853930,
+       "hash_b": 2299245826,
+       "name": "CLAN_EDHIT_MSG_BOARD",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1411532814,
+       "hash_b": 4252339772,
+       "name": "CLAN_EDHIT_MSG_ACHECK",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3722131229,
+       "hash_b": 3890244787,
+       "name": "CLAN_EDHIT_MSG_STATUS",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3043320611,
+       "hash_b": 3003436477,
+       "name": "CLAN_EDHIT_MSG_MEMBER",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 928582804,
+       "hash_b": 1896854303,
+       "name": "CLAN_EDHIT_MSG_MISSION",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 273276794,
+       "hash_b": 3020998008,
+       "name": "CLAN_EDHIT_MSG_REWARDS",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 897287311,
+       "hash_b": 1557742794,
+       "name": "CLAN_EDHIT_MSG_HISTORY",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2727843607,
+       "hash_b": 814033531,
+       "name": "CLAN_EDHIT_MSG_OPEN_INFO",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1727030163,
+       "hash_b": 2350348187,
+       "name": "CLAN_EDHIT_MSG_OK",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 290825231,
+       "hash_b": 1195071650,
+       "name": "CLAN_EDHIT_MSG_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 711910420,
+       "hash_b": 1270496196,
+       "name": "CLAN_EDHIT_MSG_NAME_INPUT_TITLE",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 57029514,
+       "hash_b": 172137911,
+       "name": "CLAN_EDHIT_MSG_NAME_INPUT_TEXT",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2963729275,
+       "hash_b": 221323306,
+       "name": "CLAN_EDHIT_MSG_NAME_S_INPUT_TITLE",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1449766695,
+       "hash_b": 1558738957,
+       "name": "CLAN_EDHIT_MSG_NAME_S_INPUT_TEXT",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 66109620,
+       "hash_b": 3190430337,
+       "name": "CLAN_EDIT_BBS",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2442734090,
+       "hash_b": 3828902485,
+       "name": "CLAN_EDIT_INDEX_EN",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 397301275,
+       "hash_b": 3379470077,
+       "name": "CLAN_EDIT_INDEX_JP",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Clan name",
+      "Clan tag",
+      "Motto",
+      "Time active",
+      "Style",
+      "Introduction",
+      "メンバーへのメッセージ",
+      "すべてにチェック",
+      "ステータス",
+      "メンバー",
+      "ミッション",
+      "リワード",
+      "歴史",
+      "公開情報",
+      "OK",
+      "Cancel",
+      "Enter clan name",
+      "注意事項\r\n・半角２文字～１２文字まで入力可能です\r\n・半角英数字と一部の記号 '.,:;!?&-_ が使用可能です",
+      "Enter clan tag",
+      "注意事項\r\n・半角２文字～３文字まで入力可能です\r\n・半角英数字と一部の記号 '.,:;!?&-_ が使用可能です",
+      "Message",
+      "Clan Edit",
+      "Clan Edit"
+     ]
+    }
+   }
+  }
+ }
+}

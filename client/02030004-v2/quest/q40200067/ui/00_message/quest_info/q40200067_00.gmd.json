@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3505cd3bf11e849f7331e01226e12780488d7eecb047618f6a7ad6e2bf346335"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 966948436,
+       "hash_b": 600923654,
+       "name": "q40200067_00_405",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 966948436,
+       "hash_b": 600923654,
+       "name": "q40200067_00_405",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "小さな監視人",
+      "物見台から景色を眺めてたら<LQEM>が村の周りで\r\nコソコソ何かやってるのが見えたんだ！\r\n全部で<LQVA>匹いたよ"
+     ]
+    }
+   }
+  }
+ }
+}

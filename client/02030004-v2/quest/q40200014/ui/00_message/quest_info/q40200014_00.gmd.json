@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7f3ee08e0958fced53a3b01f3f56831a3f06dc18c009f8b4d0718c4c0abacdc5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 211527749,
+       "hash_b": 3633866053,
+       "name": "q40200014_00_314",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 211527749,
+       "hash_b": 3633866053,
+       "name": "q40200014_00_314",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "どこにあるんだ",
+      "任務の合間に<LQIM>を探しているが、中々見つからない\r\n<LQVA>個ほど融通してもらえないだろうか"
+     ]
+    }
+   }
+  }
+ }
+}

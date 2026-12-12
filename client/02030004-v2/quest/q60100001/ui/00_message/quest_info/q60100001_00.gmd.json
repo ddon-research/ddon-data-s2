@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "616def16466a337ba9050244478ba80c7bc2f7a59acdf1f5a60e36a02daf284f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3228812282,
+       "hash_b": 1295645818,
+       "name": "q60100001_00_71",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3228812282,
+       "hash_b": 1295645818,
+       "name": "q60100001_00_71",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1381400379,
+       "hash_b": 2901182042,
+       "name": "q60100001_00_1436",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3389258060,
+       "hash_b": 4213643237,
+       "name": "q60100001_00_1437",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2898477237,
+       "hash_b": 1424712354,
+       "name": "q60100001_00_1438",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Zandora Wastelands Trial: To Arms",
+      "ザンドラ禁域の問題解決のため\r\nバンデッドホーントに出現した\r\n巨人兵を破壊する",
+      "バンデッドホーントに向かい巨人兵を発見する",
+      "Defeat the enemy threat",
+      "Report to Dian in the shrine"
+     ]
+    }
+   }
+  }
+ }
+}

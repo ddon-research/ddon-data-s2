@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dfcb15a9c36fcc3ff0e9888605c0043cd99552295055f9b29f3dd045adcaa7f6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2382473857,
+       "hash_b": 3075306273,
+       "name": "SAME_LETTER_140_219",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1599221489,
+       "hash_b": 468720635,
+       "name": "SAME_LETTER_140_220",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1295131937,
+       "hash_b": 1192827778,
+       "name": "SAME_LETTER_140_221",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2073180497,
+       "hash_b": 2720144137,
+       "name": "SAME_LETTER_140_222",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1777480321,
+       "hash_b": 4274723696,
+       "name": "SAME_LETTER_140_223",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 382861745,
+       "hash_b": 3005553758,
+       "name": "SAME_LETTER_140_224",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 78776929,
+       "hash_b": 4023131175,
+       "name": "SAME_LETTER_140_225",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 840046097,
+       "hash_b": 183966892,
+       "name": "SAME_LETTER_140_226",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ﾍﾟ",
+      "ﾍ°",
+      "へﾟ",
+      "へ°",
+      "ぺ",
+      "ヘﾟ",
+      "ヘ°",
+      "ペ"
+     ]
+    }
+   }
+  }
+ }
+}

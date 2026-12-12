@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ザンドラ禁域って、神殿が立入禁止に\r\nしていたエリアだって聞きました！\r\nあまりそういう実感、ありませんけど",
+      "怪しい化け物がこっちを見てましたよ！\r\nアークにいたのと同じ、金ピカの\r\nプレートが付いた奴です",
+      "北の端にある大きな遺跡、\r\n《メルゴダ護政区》でしたっけ\r\n昔の実験室とか兵器庫とか面白そうです！",
+      "あ、見てください覚者さま！\r\nあっちにも変な石像がありますよ",
+      "よーし、もうひと頑張り！\r\nリム転移より、ぼくは覚者さまと\r\nあちこち歩いていきたいな"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "275e385cab00a70548e0092caf6c42d8e5655848c6a15ab4b33db2ee6bcf87e5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2381823164,
+       "hash_b": 3067977581,
+       "name": "q00000029_00_29",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2381823164,
+       "hash_b": 3067977581,
+       "name": "q00000029_00_29",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1009161605,
+       "hash_b": 1115370170,
+       "name": "q00000029_00_1074",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2759005170,
+       "hash_b": 363897605,
+       "name": "q00000029_00_1075",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3623657258,
+       "hash_b": 3991671236,
+       "name": "q00000029_00_1076",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1336482141,
+       "hash_b": 3123150971,
+       "name": "q00000029_00_1077",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 694788260,
+       "hash_b": 367785276,
+       "name": "q00000029_00_1078",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Beast's Final Moments",
+      "Go to the Second Ark and join the mission\r\nto eliminate everything",
+      "Storm into the Second Ark in the Betland Plains",
+      "Destroy the device at the Second Ark's lower level",
+      "Defeat the Orcs",
+      "Defeat Zuhl",
+      "Report back to Leo in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

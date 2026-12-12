@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5f352b0b400dd313a47bf54b9cd8bcc6ae5f641858147dbb447f36659881742e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2647090113,
+       "hash_b": 3301052497,
+       "name": "q40000123_00_123",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2647090113,
+       "hash_b": 3301052497,
+       "name": "q40000123_00_123",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Postponement",
+      "森に遊びに行きたいのに、母さんが森は<LQEM>とかが出るから、ダメだっていうんだ！\r\nお願い、<LQVA>匹やっつけてよ\r\nそしたら母さんも怒らないと思うんだ"
+     ]
+    }
+   }
+  }
+ }
+}

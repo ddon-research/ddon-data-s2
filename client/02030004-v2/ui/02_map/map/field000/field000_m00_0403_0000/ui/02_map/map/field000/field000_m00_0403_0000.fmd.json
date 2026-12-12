@@ -1,0 +1,27 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 14,
+       "mess_id": 569,
+       "id": 511040,
+       "stage_no": -1,
+       "point": [16.727116, 38.577293],
+       "world_pos": [-132728.84, 4839.9414, -114227.07],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

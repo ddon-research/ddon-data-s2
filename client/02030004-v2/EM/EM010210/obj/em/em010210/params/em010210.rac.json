@@ -1,0 +1,15 @@
+{
+ "class": "rReaction",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "reaction": {
+    "V13": {
+     "records": []
+    }
+   }
+  }
+ }
+}

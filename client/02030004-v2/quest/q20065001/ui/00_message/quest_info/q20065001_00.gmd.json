@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bf0883fb92b56a42deb26eee526da262c6663e01f2acb4dd9770c8f453e1bd3e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2995956480,
+       "hash_b": 2494073110,
+       "name": "q20065001_00_140",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2995956480,
+       "hash_b": 2494073110,
+       "name": "q20065001_00_140",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2995956480,
+       "hash_b": 2494073110,
+       "name": "q20065001_00_140",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2995956480,
+       "hash_b": 2494073110,
+       "name": "q20065001_00_140",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1116933485,
+       "hash_b": 1163181892,
+       "name": "q20065001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Guardian of Green Leaves",
+      "Defeat the enemy encountered",
+      "特定地域から、魔物の急激な台頭を危惧する声がある\r\n<NAME AREA>の調査が必要そうだ",
+      "誰もこの話を信じてくれないんだが\r\n俺は確かにこの目でしっかりと見たんだよ\r\nあんな魔物が、森に出没しているなんて\r\nまったくこの先、どうなってしまうのか心配だ\r\nとにもかくにも、今のうちに\r\n魔物を撃退しておかねばなるまいよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

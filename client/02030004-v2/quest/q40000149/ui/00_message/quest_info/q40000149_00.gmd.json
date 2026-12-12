@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2e376c01f51323f044796f6c255b4e2d80f9d6433c011e907c22590cc7c08451"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2502932432,
+       "hash_b": 4098771198,
+       "name": "q40000149_00_149",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2502932432,
+       "hash_b": 4098771198,
+       "name": "q40000149_00_149",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Royal Orders: Competition",
+      "王ガ憂慮されテいル\r\n城ノ近く、<LQEM>が現レ、勢力ヲ伸ばシツツアルのダ。最悪、城を乗っ取ラレル危険もアル\r\n<LQVA>匹コロシ、報告セヨ"
+     ]
+    }
+   }
+  }
+ }
+}

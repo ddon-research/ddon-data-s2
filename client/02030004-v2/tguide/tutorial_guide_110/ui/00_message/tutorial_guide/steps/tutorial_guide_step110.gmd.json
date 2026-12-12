@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2c261d2d5d953c6ac403348c7392de0a9a2cd8bc3252b624846a0dc3c1c3473b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3375667216,
+       "hash_b": 1476284707,
+       "name": "TUTORIAL_STEP_72",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2271447597,
+       "hash_b": 2944803124,
+       "name": "TUTORIAL_STEP_74",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1830286186,
+       "hash_b": 2420122503,
+       "name": "TUTORIAL_STEP_226",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 966091717,
+       "hash_b": 2444048901,
+       "name": "TUTORIAL_STEP_73",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "パーティープレイでは、\r\n戦闘時に自身のジョブがどのような役割を\r\n担っているかを把握しておくことが重要です\r\n\r\nジョブの役割（ジョブロール）には\r\n<COL ffdc78>アタッカー／ヒーラー／タンク</COL>\r\nの３種があります\r\n期待される役割を理解し戦闘に臨みましょう",
+      "＜アタッカー＞　：ファイター、ハンターなど\r\n　　敵にダメージを与えることが主な役割です\r\n\r\n＜ヒーラー＞　　：プリーストなど\r\n　　仲間の回復と戦況に合わせた支援が主な役割です\r\n\r\n＜タンク＞　　　：シールドセージなど\r\n　　高い防御力を生かし、敵の注目と攻撃を\r\n　　引き受けるのが主な役割です",
+      "【パーティープレイ時の基本】\r\nタンク系ジョブのメンバーを狙っている敵は、\r\n体力ゲージに<COL ffdc78>《タンクアイコン》</COL>が表示されます\r\n\r\nアタッカーやヒーラーは、そのアイコンを確認して\r\nタンクを狙っている敵を攻撃したり、回復や支援を\r\n行うことで安全な立ち回りが可能です\r\n\r\nタンクはアトラクトなど《挑発スキル》の使用\r\nにより、敵の注目を集めることができます",
+      "敵の注目度があがる主な要因は下記です\r\n\r\n　・敵に攻撃する、ダメージを与える\r\n　・回復魔法を使う\r\n　・敵との距離が近い\r\n　・敵にしがみつく （中～大型敵）\r\n　・挑発スキルを使う \r\n\r\n敵に狙われたくない時、または自分に注目度を\r\n集めたい時は意識して立ち回りましょう"
+     ]
+    }
+   }
+  }
+ }
+}

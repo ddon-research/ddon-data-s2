@@ -1,0 +1,636 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "e556f96a51ca5ea32d4123b2e2edfb8d1aecd658fd5fce77cfa6652e15834fc5"
+     },
+     "groups": [
+      {
+       "data_common": 20,
+       "ids": [
+        {
+         "area": 572,
+         "group": 20,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 572,
+         "group": 20,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 572,
+         "group": 20,
+         "split_x": 0,
+         "split_z": 3
+        },
+        {
+         "area": 572,
+         "group": 20,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 21,
+       "ids": [
+        {
+         "area": 572,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 572,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 22,
+       "ids": [
+        {
+         "area": 572,
+         "group": 22,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 572,
+         "group": 22,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 572,
+         "group": 22,
+         "split_x": 0,
+         "split_z": 3
+        },
+        {
+         "area": 572,
+         "group": 22,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 23,
+       "ids": [
+        {
+         "area": 572,
+         "group": 23,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 200,
+       "ids": [
+        {
+         "area": 572,
+         "group": 200,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 572,
+         "group": 200,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5787.0557,
+            "bottom": -921.9663,
+            "vertex": [-8379.254, -921.9663, 1000.0, 0.0, 7236.0317, -921.9663, 1000.0, 0.0, 6943.399, -921.9663, -12879.373, 0.0, -8094.1465, -921.9663, -12757.596, 0.0],
+            "concave_cross_pos": [-50.00006, -921.9663, 50.00006, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 201,
+       "ids": [
+        {
+         "area": 572,
+         "group": 201,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5677.454,
+            "bottom": -2844.4377,
+            "vertex": [-6582.1636, -2844.4377, -12935.754, 0.0, 5587.236, -2844.4377, -12884.849, 0.0, 6346.9014, -2844.4377, -29808.117, 0.0, -5964.828, -2844.4377, -29872.854, 0.0],
+            "concave_cross_pos": [39.88498, -2844.4377, -15286.801, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 202,
+       "ids": [
+        {
+         "area": 572,
+         "group": 202,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5318.05,
+            "bottom": -3725.4238,
+            "vertex": [-5106.845, -3725.4238, -29310.842, 0.0, 6255.3145, -3725.4238, -29310.842, 0.0, 6530.424, -3725.4238, -42524.992, 0.0, -4937.5225, -3725.4238, -42592.688, 0.0],
+            "concave_cross_pos": [57.75418, -3725.4238, -30260.842, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 203,
+       "ids": [
+        {
+         "area": 572,
+         "group": 203,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6968.3857,
+            "bottom": -4641.0337,
+            "vertex": [-11044.27, -4641.0337, -41589.98, 0.0, 12339.935, -4641.0337, -41562.527, 0.0, 13773.014, -4641.0337, -61684.426, 0.0, -8325.97, -4641.0337, -61150.504, 0.0],
+            "concave_cross_pos": [-68.46507, -4641.0337, -43078.027, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 204,
+       "ids": [
+        {
+         "area": 572,
+         "group": 204,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4890.0337,
+            "bottom": -5687.525,
+            "vertex": [-2686.974, -5687.525, -60552.01, 0.0, 3951.6729, -5687.525, -60552.01, 0.0, 2818.2285, -5687.525, -73150.99, 0.0, -2255.0498, -5687.525, -73140.945, 0.0],
+            "concave_cross_pos": [-212.20844, -5687.525, -61502.01, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 205,
+       "ids": [
+        {
+         "area": 572,
+         "group": 205,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6679.2466,
+            "bottom": -6460.5303,
+            "vertex": [-9139.597, -6460.5303, -71817.58, 0.0, 2947.7148, -6460.5303, -71634.45, 0.0, 3843.7334, -6460.5303, -87655.37, 0.0, -11410.085, -6460.5303, -90956.93, 0.0],
+            "concave_cross_pos": [-843.9414, -6460.5303, -74278.82, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 208,
+       "ids": [
+        {
+         "area": 572,
+         "group": 208,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764287,
+       "load_layout_flag": true,
+       "quest_no": 21,
+       "quest_no_name": "The Quandary of Soldiers",
+       "layout_flag_no": 1313,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 209,
+       "ids": [
+        {
+         "area": 572,
+         "group": 209,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764287,
+       "load_layout_flag": true,
+       "quest_no": 21,
+       "quest_no_name": "The Quandary of Soldiers",
+       "layout_flag_no": 1314,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 210,
+       "ids": [
+        {
+         "area": 572,
+         "group": 210,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 572,
+         "group": 210,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 572,
+         "group": 210,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 572,
+         "group": 210,
+         "split_x": 0,
+         "split_z": 3
+        },
+        {
+         "area": 572,
+         "group": 210,
+         "split_x": 0,
+         "split_z": 4
+        },
+        {
+         "area": 572,
+         "group": 210,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

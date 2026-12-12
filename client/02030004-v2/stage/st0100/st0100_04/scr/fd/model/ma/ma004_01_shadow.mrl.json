@@ -1,0 +1,43 @@
+{
+ "class": "rMaterial",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "material": {
+    "V34": {
+     "shader_version": 1130614260,
+     "textures": [],
+     "materials": [
+      {
+       "dti": 139777156,
+       "name": 1633029967,
+       "bsstate": 1655886214,
+       "dsstate": 3088290233,
+       "rsstate": 277672386,
+       "reserved1": false,
+       "id": 0,
+       "fog": true,
+       "tangent": false,
+       "half_lambert": false,
+       "stencil_ref": 0,
+       "alphatest_ref": 0,
+       "polygon_offset": 0,
+       "alphatest": false,
+       "alphatest_func": 4,
+       "draw_pass": 12,
+       "layer_id": 0,
+       "deferred_lighting": true,
+       "blend_factor": [0.0, 0.0, 0.0, 0.0],
+       "states": {
+        "states": [],
+        "constants": []
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

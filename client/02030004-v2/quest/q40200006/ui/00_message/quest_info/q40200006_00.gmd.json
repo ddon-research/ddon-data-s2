@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c7ce57be353aacd7b4c28d4a98bfda8cf3f4bc3390b78936c5d67b1ef0893706"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3910046001,
+       "hash_b": 428187279,
+       "name": "q40200006_00_306",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3910046001,
+       "hash_b": 428187279,
+       "name": "q40200006_00_306",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "魔赤島生物の行動調査",
+      "魔赤島の生物の行動を調査する\r\n各自<LQEM>を<LQVA>体ほど討伐し、その際に気付いたことを報告してくれ\r\nなお、各自の報告はまとめて神殿に送る\r\n気を抜かないようにな！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "敵勢力の一部制圧に成功\r\n次の目標地点を目指せ",
+      "急襲部隊の撃破に成功\r\n引き続き敵勢力の殲滅を続行せよ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1297f46a985b063348413dd205455522e50fe5045bec2f6586db4927a61cde2e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3894986344,
+       "hash_b": 2694468760,
+       "name": "q40000299_00_299",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3894986344,
+       "hash_b": 2694468760,
+       "name": "q40000299_00_299",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "To Wasteland Explorers: About Finds",
+      "ザンドラ禁域を訪れる者へ\r\n<LQIM>という品を確認した場合は細心の注意を払い<LQVA>個確保の上、至急神殿へ転送ください\r\nまた、原則として同対象の個人的持ち出しを禁じます"
+     ]
+    }
+   }
+  }
+ }
+}

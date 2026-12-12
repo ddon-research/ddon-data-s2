@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7f52bc5cf1ac25ed0070f350a065d0dfad49859de8c4bac3e1e34256c664d938"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 320472631,
+       "hash_b": 4216203977,
+       "name": "q20035003_00_103",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 320472631,
+       "hash_b": 4216203977,
+       "name": "q20035003_00_103",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 320472631,
+       "hash_b": 4216203977,
+       "name": "q20035003_00_103",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 320472631,
+       "hash_b": 4216203977,
+       "name": "q20035003_00_103",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1179433062,
+       "hash_b": 1190916458,
+       "name": "q20035003_00_806",
+       "link": -1
+      }
+     ],
+     "messages": [
+      "The Glowing Horn",
+      "Defeat the enemy encountered",
+      "<NAME AREA>あたりで\r\n正体不明の襲撃者を警戒する民が増えている",
+      "いまどきは性能のいい武器や防具が出回るせいか\r\n腕に見合わないエモノを狩りたがるヒヨッ子が増えた\r\nこっちの狩場を荒らされちゃあ困るんだ\r\nこのあたりは今\r\nいい感じに魔物の気配が集まっている\r\n初心者どもはさっさと退散してくれないもんかね",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

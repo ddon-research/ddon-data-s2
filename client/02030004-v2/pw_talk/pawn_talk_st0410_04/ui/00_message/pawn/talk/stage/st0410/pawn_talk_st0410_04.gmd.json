@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "災厄の地、亡都メルゴダが今なお\r\n存在していること――\r\nそれ自体、驚嘆に値する",
+      "ここは大地より切り離された地\r\n落下の危険を鑑み、\r\n間合いと足場には十分注意を",
+      "かつて栄えし技術と智\r\n再び活かすも封ずるも、主の意思次第",
+      "この地は亡都の中心ゆえ\r\nおそらく護りはもっとも強固",
+      "有用なものがあれば、入手を",
+      "十分周囲に警戒を\r\n錬魔の気配を複数確認"
+     ]
+    }
+   }
+  }
+ }
+}

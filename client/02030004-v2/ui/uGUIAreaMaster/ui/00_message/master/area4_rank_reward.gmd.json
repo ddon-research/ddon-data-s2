@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e1739a5ebe8609aa950dcca1660a5bf56cdbf062ee5d832af54b1568591263fc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2357656940,
+       "hash_b": 4028941673,
+       "name": "AREA_RANK_REWARD_53",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4087795292,
+       "hash_b": 3184181831,
+       "name": "AREA_RANK_REWARD_54",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3787900300,
+       "hash_b": 3777217086,
+       "name": "AREA_RANK_REWARD_55",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3613841916,
+       "hash_b": 68731573,
+       "name": "AREA_RANK_REWARD_56",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3305558572,
+       "hash_b": 1492239052,
+       "name": "AREA_RANK_REWARD_57",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 690405276,
+       "hash_b": 2680474857,
+       "name": "AREA_RANK_REWARD_58",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 994489420,
+       "hash_b": 3274558608,
+       "name": "AREA_RANK_REWARD_59",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3927257148,
+       "hash_b": 1871750218,
+       "name": "AREA_RANK_REWARD_60",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4168432620,
+       "hash_b": 863609907,
+       "name": "AREA_RANK_REWARD_61",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3470075804,
+       "hash_b": 3594691768,
+       "name": "AREA_RANK_REWARD_62",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3149106665,
+       "hash_b": 2953333744,
+       "name": "AREA_RANK_REWARD_196",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1399733985,
+       "hash_b": 2965530713,
+       "name": "AREA_RANK_REWARD_197",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2412031070,
+       "hash_b": 3034947406,
+       "name": "AREA_RANK_REWARD_198",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1729699670,
+       "hash_b": 3023027431,
+       "name": "AREA_RANK_REWARD_199",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1017428148,
+       "hash_b": 2210794396,
+       "name": "AREA_RANK_REWARD_324",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "Unblock area \"Southern Wall Fissure\"",
+      "Improve resources of \"Kinoza Mineral Springs\"",
+      "Unblock area \"Volden Large Tunnels\"",
+      "Restore path \"Southern Wall Gorge\" to \"Dowe Valley\"",
+      "New powerful enemy at \"Mountainside Battlefield\"",
+      "Support goods rank up",
+      "Unblock area \"Bandit Hideout\"",
+      "New powerful enemy at \"The Giant Eagle's Treasure Hoard\"",
+      "Support goods rank up",
+      "Release \"Volden Mines\" Portcrystals",
+      "New powerful enemy at \"鉱山の大踊り場\"",
+      "Unblock area \"Scorching Blocked Passage\"",
+      "New powerful enemy at \"Scorching Blocked Passage\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

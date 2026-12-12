@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0b5fb83b5b9f71124dbdf5bbff4923ba4532d22785a29fefd58b4ad91fe8a0d8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2087539082,
+       "hash_b": 2198584708,
+       "name": "q20040005_00_55",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2087539082,
+       "hash_b": 2198584708,
+       "name": "q20040005_00_55",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2087539082,
+       "hash_b": 2198584708,
+       "name": "q20040005_00_55",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2087539082,
+       "hash_b": 2198584708,
+       "name": "q20040005_00_55",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3340505237,
+       "hash_b": 3257446971,
+       "name": "q20040005_00_987",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2434875089,
+       "hash_b": 2016276351,
+       "name": "q20040005_00_988",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 81475460,
+       "hash_b": 3502779902,
+       "name": "q20040005_00_1110",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 69719232,
+       "hash_b": 1794727746,
+       "name": "q20040005_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Tempting Lights",
+      "依頼者の願いを聞き入れ\r\n洞窟内部を調査し物品を収集する",
+      "報告によると<NAME AREA>で\r\nトラブルに遭った者が協力者を求めているようだ",
+      "キノザ組合を知ってるかい？\r\nボルド鉱山のキノザ鉱泉と周辺施設なんかを\r\n管理している組織なんだ\r\n温泉は娯楽施設だけれど、山間の険しい場所でも\r\nあるから、危ない場所は封鎖しているんだって\r\nいろいろ面倒なんだね",
+      "Retrieve the shiny trinkets within the Southern Wall Fissure (3 left)",
+      "Retrieve the shiny trinkets within the Southern Wall Fissure (2 left)",
+      "Retrieve the shiny trinkets within the Southern Wall Fissure (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

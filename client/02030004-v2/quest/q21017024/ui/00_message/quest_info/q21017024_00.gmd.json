@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "674582a6f68c36c77ac152ee90ac84278d12336cb60a23402cbe412cc8f10ea6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4011606507,
+       "hash_b": 1120911650,
+       "name": "q21017024_00_620",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4011606507,
+       "hash_b": 1120911650,
+       "name": "q21017024_00_620",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4011606507,
+       "hash_b": 1120911650,
+       "name": "q21017024_00_620",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4011606507,
+       "hash_b": 1120911650,
+       "name": "q21017024_00_620",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4173671729,
+       "hash_b": 3404500371,
+       "name": "q21017024_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Dragon Force: 招かれざる侵翼",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "な、なんであの魔物がキンガルに――\r\nくそ！　キンガルに派遣されたから\r\n侵食の脅威からは離れられると思ったのに！\r\nあいつを倒せば実力向上は必至だって――？\r\nそんなの、俺には関係ないね！",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

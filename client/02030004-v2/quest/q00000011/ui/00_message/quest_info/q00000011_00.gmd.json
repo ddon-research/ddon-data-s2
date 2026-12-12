@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ca719dfba5d205c75ae0f5f9bdb78c65f794b7b23af8032f721414244d572090"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4199478591,
+       "hash_b": 3993646528,
+       "name": "q00000011_00_11",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4199478591,
+       "hash_b": 3993646528,
+       "name": "q00000011_00_11",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1521824998,
+       "hash_b": 3573493885,
+       "name": "q00000011_00_992",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The God's Awakening",
+      "命の器を白竜に捧げ覚醒を促す",
+      "Speak with Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 11,
+       "mess_id": 472,
+       "id": 15,
+       "stage_no": 401,
+       "stage_no_name": "Glowworm Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "point": [17.282715, 56.547913],
+       "world_pos": [-127172.86, 1885.1725, 65479.1],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

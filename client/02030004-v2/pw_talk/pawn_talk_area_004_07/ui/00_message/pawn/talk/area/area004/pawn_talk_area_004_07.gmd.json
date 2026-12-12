@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さま、ボルドっていや採掘です\r\nそこらに鉱脈や坑道があるんで\r\n掘る道具は必須ですぜ",
+      "山登りで疲れたら\r\nキノザでひとっ風呂浴びていきましょう",
+      "ボルド大鉱山か――\r\n大陸じゃ一番の高さだそうで\r\nどうせ目指すならてっぺんですかね",
+      "ゴブリンどもの巣窟でもなんでも\r\n使えるモンは利用してやりましょう",
+      "そういや、キノザは火薬の消費が多いそうで\r\nま、坑道で発破に使うんでしょうが――\r\n厄介なことに、ゴブリンどももそれを真似する\r\nようになったそうですぜ"
+     ]
+    }
+   }
+  }
+ }
+}

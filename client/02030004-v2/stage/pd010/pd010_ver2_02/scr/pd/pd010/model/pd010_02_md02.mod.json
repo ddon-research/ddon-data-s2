@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 33,
+     "polygon_num": 56,
+     "texture_num": 0,
+     "bounding_sphere": [-5119.999, 3086.5254, -2950.879, 1268.6012],
+     "bounding_box": [-6309.328, 2645.1128, -4140.208, 0.0, -3930.6702, 3527.938, -1761.5499, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-5119.999, 3086.5254, -2950.879, 1738.9227]
+      }
+     ],
+     "materials": [
+      "SCR008_constant__2sky00_"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 33,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 168,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 32,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-5119.999, 3086.5254, -2950.879, 1268.6012],
+         "aabb": [-6309.328, 2645.1128, -4140.208, 0.0, -3930.6702, 3527.938, -1761.5499, 0.0],
+         "obb": [0.24708748, -7.603827e-9, 0.9689932, 0.0, 0.9689932, -2.5680073e-8, -0.24708748, 0.0, 2.6762626e-8, 1.0, 1.022832e-9, 0.0, -5119.999, 3086.5254, -2950.879, 1.0, 1152.4517, 1152.4514, 441.4126, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:792-bytes:sha256-of-text:1dea7c997be8f50b",
+     "indices": "GwAcAAsACwAcAB0ACwAdABQAFAAdAB4AFAAeABUAFQAeABYAFQAWAA8ADwAWAB8ADwAfABEAEQAfABcAEQAXABMAEwAXABkAEwAZABgAGAAZABoAGAAaABsAGwAaABwAHAAaACAAHAAgAB0AHQAgAB4AHgAgABYAFgAgAB8AHwAgABcAFwAgABkAGQAgABoACwAKABsAGwAKAAcAGwAHABgAGAAHAAYAGAAGABMAEwAGABIAEwASABEAEQASABAAEQAQAA8ADwAQAA4ADwAOABUAFQAOAA0AFQANABQAFAANAAwAFAAMAAsACwAMAAoACgAMAAkACgAJAAgACgAIAAcABwAIAAUABwAFAAYABgAFAAQABgAEABIAEgAEAAMAEgADABAAEAADAAIAEAACAA4ADgACAAEADgABAA0ADQABAAAADQAAAAwADAAAAAkA"
+    }
+   }
+  }
+ }
+}

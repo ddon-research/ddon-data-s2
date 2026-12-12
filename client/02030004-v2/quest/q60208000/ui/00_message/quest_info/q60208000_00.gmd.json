@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d3bedb6325ded57900c1cb97ee2f8aea36290d6dda7ff10a8d02be61c5a6c413"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1843077581,
+       "hash_b": 2948951692,
+       "name": "q60208000_00_111",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1843077581,
+       "hash_b": 2948951692,
+       "name": "q60208000_00_111",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3406734584,
+       "hash_b": 3852521204,
+       "name": "q60208000_00_1907",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2915966209,
+       "hash_b": 1248639923,
+       "name": "q60208000_00_1908",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1398481551,
+       "hash_b": 2993381195,
+       "name": "q60208000_00_1906",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Betland Plains Trial: The Crafty Stone Ones",
+      "バートランド平原の問題解決のため\r\n薄煙の荒れ地を調査し\r\n危険なガーゴイルを討伐する",
+      "薄煙の荒れ地でガーゴイルを発見する",
+      "Defeat the demonic threat",
+      "Report to Scherzo in Gritten Fort"
+     ]
+    }
+   }
+  }
+ }
+}

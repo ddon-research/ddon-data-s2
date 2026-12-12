@@ -1,0 +1,2394 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "646940978daff10d3458e4e3e9635ac62326763b1379af9ce6b70c9c18ffcc47"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 571,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4283.176,
+              "bottom": -3546.2327,
+              "vertex": [3460.979, -3546.2327, -42598.832, 0.0, 1897.4897, -3546.2327, -46316.285, 0.0, -1551.5487, -3546.2327, -46304.92, 0.0, -3277.586, -3546.2327, -42655.93, 0.0],
+              "concave_cross_pos": [-444.15637, -3546.2327, -43642.82, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4231.547,
+              "bottom": -3495.9456,
+              "vertex": [1689.163, -3495.9456, -40774.055, 0.0, 3006.8608, -3495.9456, -43415.59, 0.0, -2912.415, -3495.9456, -43418.62, 0.0, -2107.6392, -3495.9456, -40815.965, 0.0],
+              "concave_cross_pos": [-327.99963, -3495.9456, -42367.1, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4567.121,
+            "bottom": -3700.0,
+            "vertex": [3698.7798, -3700.0, -42379.668, 0.0, 2026.5845, -3700.0, -46372.22, 0.0, -1672.2244, -3700.0, -46373.145, 0.0, -3372.7312, -3700.0, -42428.195, 0.0],
+            "concave_cross_pos": [-121.7677, -3700.0, -43353.645, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4598.6426,
+            "bottom": -3700.0,
+            "vertex": [3653.964, -3700.0, -39144.688, 0.0, 3635.0369, -3700.0, -42988.184, 0.0, -3742.684, -3700.0, -42934.215, 0.0, -3614.7253, -3700.0, -39110.15, 0.0],
+            "concave_cross_pos": [-24.158936, -3700.0, -41978.176, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4779.921,
+            "bottom": -4050.002,
+            "vertex": [-2686.1428, -4050.002, -39869.473, 0.0, -2758.9392, -4050.002, -41869.285, 0.0, -5642.619, -4050.002, -41842.3, 0.0, -5615.6396, -4050.002, -39842.49, 0.0],
+            "concave_cross_pos": [-4679.222, -4050.002, -40805.887, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1617.6165,
+            "bottom": -3700.0,
+            "vertex": [1091.6991, -3700.0, -37208.08, 0.0, 1101.4015, -3700.0, -39463.566, 0.0, -898.5796, -3700.0, -39494.13, 0.0, -908.28894, -3700.0, -37217.793, 0.0],
+            "concave_cross_pos": [46.560303, -3700.0, -38162.92, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 571,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3056.2026,
+              "bottom": 206.60303,
+              "vertex": [3913.6887, 206.60303, -6859.3384, 0.0, 7518.207, 206.60303, -7204.6255, 0.0, 7172.92, 206.60303, -10809.141, 0.0, 3575.5557, 206.60303, -10464.538, 0.0],
+              "concave_cross_pos": [5493.2954, 206.60303, -8784.41, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4098.211,
+            "bottom": -300.04883,
+            "vertex": [7169.9463, -300.04883, -4910.4517, 0.0, 10561.259, -300.04883, -10162.594, 0.0, 3941.3643, -300.04883, -12621.09, 0.0, 1473.1493, -300.04883, -8037.8843, 0.0],
+            "concave_cross_pos": [4194.4624, -300.04883, -4662.551, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 571,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2716.0718,
+              "bottom": 251.74963,
+              "vertex": [2129.4683, 251.74963, 3405.9243, 0.0, 4554.9814, 251.74963, -1622.3699, 0.0, -368.3012, 251.74963, -4410.9746, 0.0, -3002.257, 251.74963, -142.91406, 0.0],
+              "concave_cross_pos": [1738.4985, 251.74963, -1412.563, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3850.6748,
+            "bottom": -300.05078,
+            "vertex": [2228.6086, -300.05078, 4373.6465, 0.0, 5827.8486, -300.05078, -1560.9213, 0.0, -1794.9602, -300.05078, -5809.507, 0.0, -5311.315, -300.05078, -69.346924, 0.0],
+            "concave_cross_pos": [1757.9409, -300.05078, -1881.6477, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3894.6675,
+            "bottom": -300.05078,
+            "vertex": [5201.9473, -300.05078, -1786.8993, 0.0, 6119.7227, -300.05078, -3894.6157, 0.0, 4527.812, -300.05078, -5355.0825, 0.0, 2955.0037, -300.05078, -2990.2378, 0.0],
+            "concave_cross_pos": [4943.1875, -300.05078, -3658.8545, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 571,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [-4298.561, -1500.0, -9626.526, 0.0, -4298.561, 2412.8252, -9626.526, 0.0, 2864.4878, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3129.4731,
+            "bottom": -895.8462,
+            "vertex": [-2794.8132, -895.8462, -6951.7104, 0.0, -1009.2208, -895.8462, -9669.051, 0.0, -3145.522, -895.8462, -13278.124, 0.0, -7299.417, -895.8462, -6983.568, 0.0],
+            "concave_cross_pos": [-4437.305, -895.8462, -9082.228, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3755.8306,
+            "bottom": -1649.9902,
+            "vertex": [-6961.9526, -1649.9902, -5700.8247, 0.0, -1875.4062, -1649.9902, -14567.469, 0.0, -4932.8013, -1649.9902, -16411.055, 0.0, -10051.918, -1649.9902, -7295.836, 0.0],
+            "concave_cross_pos": [-6236.124, -1649.9902, -10847.022, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1376.4225,
+            "bottom": -724.76575,
+            "vertex": [2360.3542, -724.76575, -4426.5825, 0.0, 3369.7915, -724.76575, -6153.15, 0.0, -2190.267, -724.76575, -9488.189, 0.0, -3155.131, -724.76575, -7776.528, 0.0],
+            "concave_cross_pos": [1951.7886, -724.76575, -5744.586, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4158.5293,
+            "bottom": -698.80896,
+            "vertex": [2861.687, -698.80896, -4060.9, 0.0, 3929.9524, -698.80896, -5899.912, 0.0, 1636.2463, -698.80896, -7226.9873, 0.0, 568.95605, -698.80896, -5381.946, 0.0],
+            "concave_cross_pos": [2293.7776, -698.80896, -5588.0776, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 571,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [2781.9102, -1153.8799, -13371.742, 0.0, 2781.9102, 1894.0479, -13371.742, 0.0, 1022.89453, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4144.151,
+            "bottom": -1550.0,
+            "vertex": [2380.8252, -1550.0, -11712.594, 0.0, 5261.537, -1550.0, -13590.551, 0.0, 472.44617, -1550.0, -16446.4, 0.0, -1328.4761, -1550.0, -13894.325, 0.0],
+            "concave_cross_pos": [2517.9507, -1550.0, -13361.873, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4319.305,
+            "bottom": -1743.1733,
+            "vertex": [729.78827, -1743.1733, -14341.827, 0.0, 700.72546, -1743.1733, -16341.612, 0.0, -1299.0657, -1743.1733, -16312.555, 0.0, -1726.4128, -1743.1733, -13930.113, 0.0],
+            "concave_cross_pos": [-334.6374, -1743.1733, -15277.188, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 571,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2045.1368,
+              "bottom": -1298.6733,
+              "vertex": [1018.14514, -1298.6733, -15614.136, 0.0, 995.2282, -1298.6733, -22207.63, 0.0, -1004.6403, -1298.6733, -22184.215, 0.0, -981.7233, -1298.6733, -15587.231, 0.0],
+              "concave_cross_pos": [-43.247498, -1298.6733, -19706.254, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2818.8574,
+            "bottom": -1899.998,
+            "vertex": [369.98047, -1899.998, -13183.497, 0.0, 2243.347, -1899.998, -16028.253, 0.0, -2655.8054, -1899.998, -16176.352, 0.0, -1247.4895, -1899.998, -13722.975, 0.0],
+            "concave_cross_pos": [-12.567741, -1899.998, -15139.2705, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3247.6748,
+            "bottom": -1900.0,
+            "vertex": [1405.2871, -1900.0, -15563.592, 0.0, 1113.1185, -1900.0, -22742.855, 0.0, -1296.8881, -1900.0, -22747.578, 0.0, -1235.4238, -1900.0, -15629.141, 0.0],
+            "concave_cross_pos": [-54.618187, -1900.0, -19666.832, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4051.5776,
+            "bottom": -1791.1211,
+            "vertex": [778.8284, -1791.1211, -21632.064, 0.0, 2361.358, -1791.1211, -24461.232, 0.0, 524.295, -1791.1211, -27174.562, 0.0, -3423.9805, -1791.1211, -24154.64, 0.0],
+            "concave_cross_pos": [-6.820038, -1791.1211, -23782.742, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 571,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2102.528,
+              "bottom": -1093.3596,
+              "vertex": [3910.191, -1093.3596, -17955.436, 0.0, 4368.7036, -1093.3596, -23815.848, 0.0, 2464.7397, -1093.3596, -23948.162, 0.0, 1261.6592, -1093.3596, -21979.322, 0.0],
+              "concave_cross_pos": [3411.5618, -1093.3596, -22129.912, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1053.4021,
+              "vertex": [3992.4636, -1053.4021, -20098.107, 0.0, 5496.0703, -1053.4021, -20098.107, 0.0, 5496.0703, -1053.4021, -22098.107, 0.0, 4326.712, -1053.4021, -23887.07, 0.0],
+              "concave_cross_pos": [4446.0703, -1053.4021, -21048.107, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4051.5776,
+            "bottom": -1791.1211,
+            "vertex": [778.8284, -1791.1211, -21632.064, 0.0, 2361.358, -1791.1211, -24461.232, 0.0, 524.295, -1791.1211, -27174.562, 0.0, -3423.9805, -1791.1211, -24154.64, 0.0],
+            "concave_cross_pos": [-6.820038, -1791.1211, -23782.742, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3916.4087,
+            "bottom": -1825.0,
+            "vertex": [8326.908, -1825.0, -17652.168, 0.0, 4305.38, -1825.0, -24215.252, 0.0, 1260.3615, -1825.0, -24209.812, 0.0, 1136.9094, -1825.0, -17677.812, 0.0],
+            "concave_cross_pos": [3226.0427, -1825.0, -21912.506, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3270.7744,
+            "bottom": -1508.4652,
+            "vertex": [5848.3057, -1508.4652, -19973.654, 0.0, 8050.146, -1508.4652, -21570.727, 0.0, 5694.704, -1508.4652, -25286.936, 0.0, 4118.701, -1508.4652, -24061.867, 0.0],
+            "concave_cross_pos": [6712.874, -1508.4652, -23854.828, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3955.07,
+            "bottom": -2800.0,
+            "vertex": [4408.7515, -2800.0, -24253.83, 0.0, 4419.334, -2800.0, -26469.783, 0.0, 2118.4204, -2800.0, -26445.396, 0.0, 2143.2678, -2800.0, -24264.412, 0.0],
+            "concave_cross_pos": [3364.0576, -2800.0, -25209.11, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 571,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2529.516,
+              "bottom": -1954.4177,
+              "vertex": [11720.632, -1954.4177, -24780.514, 0.0, 10057.359, -1954.4177, -27724.283, 0.0, 5044.5264, -1954.4177, -24648.621, 0.0, 6598.3745, -1954.4177, -21998.71, 0.0],
+              "concave_cross_pos": [8250.501, -1954.4177, -24435.385, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5079.0347,
+            "bottom": -2400.0,
+            "vertex": [7008.534, -2400.0, -20689.576, 0.0, 12495.707, -2400.0, -23844.129, 0.0, 9821.941, -2400.0, -28545.916, 0.0, 4464.0146, -2400.0, -25545.91, 0.0],
+            "concave_cross_pos": [8502.125, -2400.0, -24847.344, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3637.2769,
+            "bottom": -1825.0,
+            "vertex": [7210.2417, -1825.0, -21454.898, 0.0, 5566.842, -1825.0, -24341.865, 0.0, 4433.2256, -1825.0, -23727.918, 0.0, 5956.5723, -1825.0, -20921.875, 0.0],
+            "concave_cross_pos": [3532.1377, -1825.0, -21645.21, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 9,
+       "ids": [
+        {
+         "area": 571,
+         "group": 9,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1008.44434,
+              "bottom": -2142.5686,
+              "vertex": [11351.188, -2142.5686, -23704.613, 0.0, 15872.778, -2142.5686, -26347.54, 0.0, 13360.5, -2142.5686, -30713.742, 0.0, 8877.505, -2142.5686, -27982.291, 0.0],
+              "concave_cross_pos": [11282.451, -2142.5686, -27208.936, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1787.6143,
+            "bottom": -2800.0,
+            "vertex": [12208.569, -2800.0, -24041.959, 0.0, 16386.809, -2800.0, -26371.719, 0.0, 11252.421, -2800.0, -34498.836, 0.0, 8626.935, -2800.0, -28977.023, 0.0],
+            "concave_cross_pos": [13053.336, -2800.0, -27327.889, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1311.7385,
+            "bottom": -2240.1582,
+            "vertex": [10686.4, -2240.1582, -22435.035, 0.0, 13072.152, -2240.1582, -23777.766, 0.0, 9918.2, -2240.1582, -28950.31, 0.0, 7634.0166, -2240.1582, -27553.729, 0.0],
+            "concave_cross_pos": [10968.09, -2240.1582, -26385.016, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 571,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1310.19,
+              "vertex": [10353.019, -1310.19, -19809.29, 0.0, 13831.461, -1310.19, -19810.562, 0.0, 13831.461, -1310.19, -22972.152, 0.0, 10366.144, -1310.19, -22944.088, 0.0],
+              "concave_cross_pos": [12067.531, -1310.19, -21922.152, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4402.191,
+            "bottom": -1898.3203,
+            "vertex": [11664.601, -1898.3203, -16678.99, 0.0, 16205.102, -1898.3203, -19274.848, 0.0, 13095.184, -1898.3203, -24710.908, 0.0, 8582.92, -1898.3203, -22106.334, 0.0],
+            "concave_cross_pos": [12611.708, -1898.3203, -20289.787, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 571,
+         "group": 11,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2348.88,
+              "bottom": -2197.2808,
+              "vertex": [7701.946, -2197.2808, -28953.045, 0.0, 6765.499, -2197.2808, -30723.64, 0.0, 4339.9365, -2197.2808, -29375.393, 0.0, 5220.366, -2197.2808, -27684.924, 0.0],
+              "concave_cross_pos": [5820.6997, -2197.2808, -29244.25, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2635.8691,
+            "bottom": -2314.5176,
+            "vertex": [5227.4453, -2314.5176, -27586.193, 0.0, 8018.4414, -2314.5176, -29099.607, 0.0, 7031.926, -2314.5176, -30895.197, 0.0, 4276.191, -2314.5176, -29383.049, 0.0],
+            "concave_cross_pos": [5919.1885, -2314.5176, -29094.463, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2574.4937,
+            "bottom": -2243.0322,
+            "vertex": [8994.089, -2243.0322, -28583.014, 0.0, 9941.323, -2243.0322, -30268.05, 0.0, 7651.673, -2243.0322, -31454.855, 0.0, 6778.3228, -2243.0322, -29655.62, 0.0],
+            "concave_cross_pos": [8064.6177, -2243.0322, -30068.562, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3067.1145,
+            "bottom": -2800.0,
+            "vertex": [4207.7847, -2800.0, -26695.162, 0.0, 5194.052, -2800.0, -28156.672, 0.0, 4115.317, -2800.0, -30066.416, 0.0, 1807.0703, -2800.0, -26683.977, 0.0],
+            "concave_cross_pos": [3436.0881, -2800.0, -28432.527, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3105.0037,
+            "bottom": -2800.002,
+            "vertex": [1885.741, -2800.002, -26434.299, 0.0, 4373.648, -2800.002, -29986.088, 0.0, 2629.4048, -2800.002, -29557.2, 0.0, 1714.0537, -2800.002, -28064.787, 0.0],
+            "concave_cross_pos": [3329.9146, -2800.002, -28130.406, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 12,
+       "ids": [
+        {
+         "area": 571,
+         "group": 12,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [3433.9941, -2800.002, -28100.49, 0.0, 3433.9941, 1207.5753, -28100.49, 0.0, 1464.625, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4465.186,
+            "bottom": -2800.0,
+            "vertex": [4383.6475, -2800.0, -24318.29, 0.0, 4461.1772, -2800.0, -29805.889, 0.0, 2448.4512, -2800.0, -29851.057, 0.0, 2444.7527, -2800.0, -24263.89, 0.0],
+            "concave_cross_pos": [3352.4463, -2800.0, -28210.562, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4495.966,
+            "bottom": -2800.0,
+            "vertex": [1990.6101, -2800.0, -25723.43, 0.0, 7709.8877, -2800.0, -28722.377, 0.0, 6441.558, -2800.0, -31062.41, 0.0, 1051.3828, -2800.0, -28193.707, 0.0],
+            "concave_cross_pos": [4877.3027, -2800.0, -28700.33, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4391.4077,
+            "bottom": -2800.0,
+            "vertex": [2127.4185, -2800.0, -27710.283, 0.0, 3118.3374, -2800.0, -29447.545, 0.0, 1320.6313, -2800.0, -32198.293, 0.0, -1146.832, -2800.0, -27963.363, 0.0],
+            "concave_cross_pos": [1704.2458, -2800.0, -29024.371, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 13,
+       "ids": [
+        {
+         "area": 571,
+         "group": 13,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [3226.8242, -2081.927, -36340.758, 0.0, 3226.8242, 878.3336, -36340.758, 0.0, 2000.0, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3899.1821,
+            "bottom": -2053.6956,
+            "vertex": [6035.582, -2053.6956, -33707.39, 0.0, 5931.379, -2053.6956, -39001.11, 0.0, -82.708984, -2053.6956, -38900.008, 0.0, -72.23926, -2053.6956, -33737.875, 0.0],
+            "concave_cross_pos": [2732.308, -2053.6956, -36182.79, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 14,
+       "ids": [
+        {
+         "area": 571,
+         "group": 14,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -3946.444,
+              "vertex": [-6203.4956, -3946.444, -45063.18, 0.0, -3102.1787, -3946.444, -45137.6, 0.0, -3167.2446, -3946.444, -47848.61, 0.0, -6268.559, -3946.444, -47774.195, 0.0],
+              "concave_cross_pos": [-5286.4736, -3946.444, -46050.0, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3981.2874,
+            "bottom": -4050.0,
+            "vertex": [-3179.2935, -4050.0, -43558.465, 0.0, -3126.4521, -4050.0, -48317.56, 0.0, -8100.6523, -4050.0, -48177.46, 0.0, -8071.8555, -4050.0, -43590.934, 0.0],
+            "concave_cross_pos": [-4932.4316, -4050.0, -46408.633, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3979.733,
+            "bottom": -4050.0,
+            "vertex": [-4089.7954, -4050.0, -41894.65, 0.0, -4050.4817, -4050.0, -44072.242, 0.0, -5222.9478, -4050.0, -44078.734, 0.0, -5216.989, -4050.0, -41912.953, 0.0],
+            "concave_cross_pos": [-4734.996, -4050.0, -43025.492, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3745.522,
+            "bottom": -3770.5732,
+            "vertex": [-3669.5303, -3770.5732, -45746.49, 0.0, -1564.4028, -3770.5732, -47029.78, 0.0, -2581.9883, -3770.5732, -48743.79, 0.0, -4720.7573, -3770.5732, -47335.094, 0.0],
+            "concave_cross_pos": [-510.994, -3770.5732, -48443.582, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 15,
+       "ids": [
+        {
+         "area": 571,
+         "group": 15,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [434.2939, -3660.2246, -49121.33, 0.0, 434.2939, -510.22485, -49121.33, 0.0, 2916.2898, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3582.2466,
+              "bottom": -3682.7336,
+              "vertex": [1573.3113, -3682.7336, -50154.945, 0.0, 2696.7568, -3682.7336, -55808.71, 0.0, -1743.1238, -3682.7336, -55724.05, 0.0, -848.17993, -3682.7336, -50076.65, 0.0],
+              "concave_cross_pos": [128.09302, -3682.7336, -53982.785, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3981.2874,
+            "bottom": -4050.0,
+            "vertex": [-3179.2935, -4050.0, -44802.098, 0.0, -3126.4521, -4050.0, -48317.56, 0.0, -4871.9126, -4050.0, -48298.79, 0.0, -7276.961, -4050.0, -44590.42, 0.0],
+            "concave_cross_pos": [-4932.4316, -4050.0, -46408.633, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3745.522,
+            "bottom": -3770.5732,
+            "vertex": [-3669.5303, -3770.5732, -45746.49, 0.0, 908.6868, -3770.5732, -48141.484, 0.0, -108.89859, -3770.5732, -49863.258, 0.0, -4720.7573, -3770.5732, -47335.094, 0.0],
+            "concave_cross_pos": [-510.994, -3770.5732, -48443.582, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4126.002,
+            "bottom": -3686.4238,
+            "vertex": [3440.1206, -3686.4238, -46460.137, 0.0, 3551.4175, -3686.4238, -56418.992, 0.0, -3096.6497, -3686.4238, -56195.3, 0.0, -3019.963, -3686.4238, -46457.547, 0.0],
+            "concave_cross_pos": [39.968475, -3686.4238, -49267.566, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 16,
+       "ids": [
+        {
+         "area": 571,
+         "group": 16,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4067.0142,
+              "bottom": -4567.2515,
+              "vertex": [-4101.4355, -4567.2515, -48520.773, 0.0, -4034.729, -4567.2515, -58756.984, 0.0, -11036.635, -4567.2515, -58854.258, 0.0, -11109.055, -4567.2515, -48352.42, 0.0],
+              "concave_cross_pos": [-6712.042, -4567.2515, -52147.504, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5147.537,
+            "bottom": -4950.0,
+            "vertex": [-5044.859, -4950.0, -48355.215, 0.0, -3819.734, -4950.0, -59200.02, 0.0, -11219.139, -4950.0, -59585.176, 0.0, -11078.204, -4950.0, -38505.797, 0.0],
+            "concave_cross_pos": [-6762.702, -4950.0, -52848.98, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 17,
+       "ids": [
+        {
+         "area": 571,
+         "group": 17,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [-3130.4033, -1951.3184, -36354.785, 0.0, -3130.4033, 773.2092, -36354.785, 0.0, 1879.4393, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3899.1821,
+            "bottom": -2053.6956,
+            "vertex": [-143.28032, -2053.6956, -33707.39, 0.0, -180.47852, -2053.6956, -39001.11, 0.0, -6194.566, -2053.6956, -38900.008, 0.0, -6184.096, -2053.6956, -33737.875, 0.0],
+            "concave_cross_pos": [-3379.5493, -2053.6956, -36182.79, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 18,
+       "ids": [
+        {
+         "area": 571,
+         "group": 18,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4532.3105,
+              "bottom": -4875.0,
+              "vertex": [-4334.092, -4875.0, -53009.984, 0.0, -4366.26, -4875.0, -58660.5, 0.0, -10860.937, -4875.0, -58716.883, 0.0, -10837.859, -4875.0, -52927.34, 0.0],
+              "concave_cross_pos": [-6841.4443, -4875.0, -55590.14, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5143.0947,
+            "bottom": -4950.0,
+            "vertex": [-4153.1855, -4950.0, -48650.57, 0.0, -4111.683, -4950.0, -59048.82, 0.0, -11021.319, -4950.0, -59048.875, 0.0, -10976.195, -4950.0, -48518.81, 0.0],
+            "concave_cross_pos": [-6423.918, -4950.0, -52110.977, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 20,
+       "ids": [
+        {
+         "area": 571,
+         "group": 20,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8472.648,
+            "bottom": -2078.9897,
+            "vertex": [3122.37, -2078.9897, 4913.6772, 0.0, 11998.59, -2078.9897, -9881.008, 0.0, -3163.1235, -2078.9897, -11626.891, 0.0, -8918.55, -2078.9897, -2758.5894, 0.0],
+            "concave_cross_pos": [1979.8425, -2078.9897, -4496.6206, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8176.671,
+            "bottom": -2248.7727,
+            "vertex": [-3349.4595, -2248.7727, -4014.2217, 0.0, 2108.1956, -2248.7727, -11518.236, 0.0, -6910.7744, -2248.7727, -17024.395, 0.0, -12091.023, -2248.7727, -9283.029, 0.0],
+            "concave_cross_pos": [-6238.5547, -2248.7727, -10031.352, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 21,
+       "ids": [
+        {
+         "area": 571,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3457.8286,
+            "bottom": -1086.0156,
+            "vertex": [7447.5176, -1086.0156, -19378.783, 0.0, 5013.7617, -1086.0156, -24153.396, 0.0, 1474.5112, -1086.0156, -24150.393, 0.0, 1430.6824, -1086.0156, -19577.045, 0.0],
+            "concave_cross_pos": [3332.8752, -1086.0156, -22079.666, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 22,
+       "ids": [
+        {
+         "area": 571,
+         "group": 22,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4192.2393,
+            "bottom": -2725.0,
+            "vertex": [-1133.3907, -2725.0, -33639.39, 0.0, -1129.6881, -2725.0, -38372.992, 0.0, -6318.607, -2725.0, -38393.133, 0.0, -6232.8516, -2725.0, -33559.14, 0.0],
+            "concave_cross_pos": [-3544.7463, -2725.0, -36240.168, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 23,
+       "ids": [
+        {
+         "area": 571,
+         "group": 23,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Betland Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7073.587,
+            "bottom": -4886.9443,
+            "vertex": [3154.4814, -4886.9443, -46506.945, 0.0, 3233.129, -4886.9443, -58931.84, 0.0, -10987.348, -4886.9443, -58702.527, 0.0, -10826.1, -4886.9443, -46513.445, 0.0],
+            "concave_cross_pos": [-3231.9304, -4886.9443, -48636.58, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

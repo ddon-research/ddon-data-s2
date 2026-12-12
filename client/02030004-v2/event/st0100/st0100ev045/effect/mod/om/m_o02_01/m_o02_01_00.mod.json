@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 63,
+     "polygon_num": 70,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, -0.060567856, -0.14225864, 14.755297],
+     "bounding_box": [-4.894955, -14.71283, -1.8544881, 0.0, 4.894955, 14.591694, 1.5699708, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, -0.060567856, -0.14225864, 15.542879]
+      }
+     ],
+     "materials": [
+      "VFX003M_AlSpE_D__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 63,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 545087543,
+       "index_ofs": 0,
+       "index_num": 210,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 62,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, -0.060567856, -0.14225864, 14.755297],
+         "aabb": [-4.894955, -14.71283, -1.8544881, 0.0, 4.894955, 14.591694, 1.5699708, 0.0],
+         "obb": [2.9023242e-6, 0.9992538, 0.03862461, 0.0, 1.0, -2.801023e-6, -2.676827e-6, 0.0, 2.5666411e-6, -0.03862461, 0.9992538, 0.0, -0.0000174971, -0.094202265, -0.38133714, 1.0, 14.656509, 4.894955, 1.6630344, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:1512-bytes:sha256-of-text:94839d0770faddb9",
+     "indices": "OwA5AC4ALgA5ADoALgA6AC0ALQA6ABwAOQA7AD0APQA7ADwAPQA8AD4APgA8ADMAPgAzADgAOAAzADQAOAA0ADYANgA0ADcANgA3ADUANQA3ADIANQAyADEAMQAyAC8AMQAvADAAMAAvAB0AMAAdACEAIQAdAB4AIQAeACAAIAAeAB8AIAAfACcAJwAfACYAJwAmACUAJQAmACIAJQAiACQAJAAiACMAJAAjACkAKQAjACoAKQAqACwALAAqACgALAAoACsAKwAoABsAKwAbABwAHAAbAC0ABwADAAkACQADAAwACQAMAAYABgAMAAsACwAMAAoACgAMAAAAAAAMAAEAAAABAAIAAgABAA4ADgABAAUABQABAAwABQAMAAMABwAIAAMAAwAIAAQAAwAEAAUABQAEAA8ABQAPAA4ADgAPABAAEAAPABEAEAARABIAEgARABYAEgAWABUAEgAVABMAEgATABcAFwATABQAFwAUABoAFwAaABkAFwAZABgAFwAYAA0ADQAYAAIADQACAA4ADQAOABAADQAQABcAFwAQABIA"
+    }
+   }
+  }
+ }
+}

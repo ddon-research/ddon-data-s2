@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "eed9eaf9508be4ee2f018b225628b3c7f66a7a81daff2a6b2f4533570f11ae22"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4269973534,
+       "hash_b": 429970376,
+       "name": "q60000053_00_40",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4269973534,
+       "hash_b": 429970376,
+       "name": "q60000053_00_40",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3586796321,
+       "hash_b": 1597823787,
+       "name": "q60000053_00_1216",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking the Master: Shield Sage",
+      "ジョブマスター・ルドルフォに\r\nシールドセージ求道試練の許可をもらいに行く",
+      "Talk to the lighthouse keeper Rudolfo in Breya Coast"
+     ]
+    }
+   }
+  }
+ }
+}

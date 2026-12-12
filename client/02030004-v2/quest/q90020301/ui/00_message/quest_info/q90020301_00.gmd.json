@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b5e0eb0d5f7d9f26399e7562e188aef48d41926aee92f37a08ddf1214ec17e2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3429260902,
+       "hash_b": 3462631908,
+       "name": "q90020301_00_91",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3429260902,
+       "hash_b": 3462631908,
+       "name": "q90020301_00_91",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3429260902,
+       "hash_b": 3462631908,
+       "name": "q90020301_00_91",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3429260902,
+       "hash_b": 3462631908,
+       "name": "q90020301_00_91",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ancient Temple's Death Struggle",
+      "シェドレアン大神殿全域に侵食魔が出現した\r\nアデルドナハと共する戦士が、急ぎ対応に向かったが\r\nおびただしい数の侵食魔を前に救援要請が届いている\r\nシェドレアン大神殿へ進攻し、侵食魔の拡がりを\r\n最小限に食い止めよ",
+      "Ancient Temple's Death Struggle (Final Reward)",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

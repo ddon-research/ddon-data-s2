@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a55e35501b932beae5aa5f4f8e2c905cabcf7dfe794188f99c9db654fc4bda96"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2360998476,
+       "hash_b": 2321380258,
+       "name": "q80201018_00_25",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2360998476,
+       "hash_b": 2321380258,
+       "name": "q80201018_00_25",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1600947666,
+       "hash_b": 34668856,
+       "name": "q80201018_00_2571",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2649209499,
+       "hash_b": 852230300,
+       "name": "q80201018_00_2647",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4213637986,
+       "hash_b": 2634053083,
+       "name": "q80201018_00_2648",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "青田買い？",
+      "",
+      "Take a picture with your pawn at the specified location using Photo Mode",
+      "Return to your room and reminiscence with your pawn",
+      "Return to your room and reminiscence with your pawn"
+     ]
+    }
+   }
+  }
+ }
+}

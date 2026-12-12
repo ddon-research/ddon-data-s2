@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8024387f9bcbfa48ccf42a2439de9576c61e04ed90c77876fa136a266e3953bd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1414636505,
+       "hash_b": 1138341935,
+       "name": "q00020190_00_51",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1414636505,
+       "hash_b": 1138341935,
+       "name": "q00020190_00_51",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 81397754,
+       "hash_b": 2136277502,
+       "name": "q00020190_00_2103",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3658343934,
+       "hash_b": 2676775769,
+       "name": "q00020190_00_2122",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2073073725,
+       "hash_b": 56030082,
+       "name": "q00020190_00_2104",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1113088905,
+       "hash_b": 3360148198,
+       "name": "q00020190_00_2123",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1785097457,
+       "hash_b": 1382721367,
+       "name": "q00020190_00_2453",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3821346378,
+       "hash_b": 1419600445,
+       "name": "q00020190_00_2105",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1024654414,
+       "hash_b": 3024369818,
+       "name": "q00020190_00_2124",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2420806290,
+       "hash_b": 2898383100,
+       "name": "q00020190_00_2106",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 136254693,
+       "hash_b": 4211753283,
+       "name": "q00020190_00_2107",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1860152604,
+       "hash_b": 1422275588,
+       "name": "q00020190_00_2108",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Gallant Footsteps",
+      "セシリーの父親を追って\r\n彼らが向かった場所を目指す",
+      "Head to Morfall and speak with Cecily",
+      "ガラダの行先についてアルトフェイルから話を聞く",
+      "ファーラナ平原の関所からキンガル峡谷へ向かう",
+      "グリンデュアへ向かい集落にある礎を解放する",
+      "グリンデュアのエリアマスターのキアランを訪ねる",
+      "ガラダの向かった＜シェドレアン大神殿＞へ行く",
+      "Speak with Cecily",
+      "Find Garada",
+      "モルフォールへ戻りガラダの容態を確かめる",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

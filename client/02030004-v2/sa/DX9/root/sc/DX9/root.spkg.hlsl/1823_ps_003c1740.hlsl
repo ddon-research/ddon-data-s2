@@ -1,0 +1,58 @@
+float4 CBDissolve__packed0 : register(c9);
+float4 CBFog__packed0 : register(c5);
+float4 CBFog__packed1 : register(c6);
+float4 CBFog__packed2 : register(c7);
+float4 CBFog__packed4 : register(c8);
+float4 CBHDRFactor__packed0 : register(c1);
+float4 CBMaterial__packed0 : register(c4);
+float4 Globals__packed0 : register(c3);
+sampler2D SSAlbedoMap__tAlbedoMap : register(s0);
+sampler2D SSDisolveMap__tNoise : register(s1);
+float fGlobalTransparency : register(c2);
+
+void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOORD1, in float2 v3 : TEXCOORD2, in float2 v4 : TEXCOORD3, in float2 vPos : VPOS, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    float4 r3;
+    r0.xy = float2(0.5, 0.5) + vPos;
+    r0.xy = r0.xy * CBDissolve__packed0.xy;
+    r0 = tex2D(SSDisolveMap__tNoise, r0.xy);
+    r0.x = fGlobalTransparency * v1.w + -r0.x;
+    r0.x = r0.x + -CBDissolve__packed0.z;
+    r0 = r0.xxxx + float4(1.0, 1.0, 1.0, 1.0);
+    clip(r0.xyzw);
+    r0.z = CBDissolve__packed0.z;
+    oC0.w = saturate(fGlobalTransparency * v1.w + r0.z);
+    r0.x = -CBFog__packed1.z + v0.y;
+    r0.x = saturate(r0.x * CBFog__packed1.w);
+    r0.x = r0.x * CBFog__packed0.w;
+    r0.y = r0.x * CBFog__packed4.y;
+    r1.y = 1.0;
+    r0.x = r0.x * -CBFog__packed4.y + r1.y;
+    r0.yzw = r0.yyy * CBFog__packed0.xyz;
+    r1.x = -CBFog__packed1.x + v3.y;
+    r1.x = saturate(r1.x * CBFog__packed1.y);
+    r1.x = r1.x * CBFog__packed2.w;
+    r1.z = r1.x * CBFog__packed4.z;
+    r1.x = r1.x * -CBFog__packed4.z + r1.y;
+    r2.xyz = lerp(r0.yzw, CBFog__packed2.xyz, r1.zzz);
+    r3 = tex2D(SSAlbedoMap__tAlbedoMap, v4);
+    r0.yzw = r3.xyz * r3.xyz;
+    r0.yzw = r0.yzw * Globals__packed0.yzw;
+    r1.yzw = CBMaterial__packed0.xyz + v1.xyz;
+    r1.yzw = r1.yzw * v2.www;
+    r0.yzw = r0.yzw * r1.yzw;
+    r1.yzw = r1.yzw * CBFog__packed4.xxx;
+    r1.xyz = r0.xxx * r1.xxx + r1.yzw;
+    r3.xyz = min(r1.xyz, float3(1.0, 1.0, 1.0));
+    r0.xyz = r0.yzw * r3.xyz + r2.xyz;
+    r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
+    r0.x = rsqrt(r0.x);
+    oC0.x = 1.0 / r0.x;
+    r0.x = rsqrt(r0.y);
+    r0.y = rsqrt(r0.z);
+    oC0.z = 1.0 / r0.y;
+    oC0.y = 1.0 / r0.x;
+}

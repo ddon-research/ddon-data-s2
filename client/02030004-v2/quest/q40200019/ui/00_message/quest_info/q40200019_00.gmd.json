@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0f7cd8c75eb7bd6b1dd254e09628c0d7f21543859ed25683072cc3def3f23272"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3250562557,
+       "hash_b": 2446813820,
+       "name": "q40200019_00_319",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3250562557,
+       "hash_b": 2446813820,
+       "name": "q40200019_00_319",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "魔赤島の珍味",
+      "魔赤島の調査をしている皆さんにお願いがある\r\nとある筋から知ったのだが――そちらで<LQIM>というものが採れるじゃないか\r\nそれを是非とも食したいのだ！\r\n<LQVA>つほど送ってはもらえないだろうか"
+     ]
+    }
+   }
+  }
+ }
+}

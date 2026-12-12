@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1a8f7c9160cf5553f68a2251a04293178ffff1242a6c7cdcacf3b4dbb5fe2814"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1431733574,
+       "hash_b": 2807007986,
+       "name": "q60000051_00_38",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1431733574,
+       "hash_b": 2807007986,
+       "name": "q60000051_00_38",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 283342662,
+       "hash_b": 312521164,
+       "name": "q60000051_00_1218",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking the Master: Priest",
+      "ジョブマスター・カミュに\r\nプリースト求道試練の許可をもらいに行く",
+      "Talk to Camus in the Pawn Cathedral"
+     ]
+    }
+   }
+  }
+ }
+}

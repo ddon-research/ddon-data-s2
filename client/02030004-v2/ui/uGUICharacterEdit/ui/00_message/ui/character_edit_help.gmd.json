@@ -1,0 +1,289 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5657edb6840b78055d8b95a40dcb9231d00d199dec4b3022da6ac479b6b49840"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3301796051,
+       "hash_b": 2144372030,
+       "name": "EDIT_MSG_GUIDE_NAME",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3308854493,
+       "hash_b": 1191683698,
+       "name": "EDIT_MSG_GUIDE_SEX",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2773601683,
+       "hash_b": 838419582,
+       "name": "EDIT_MSG_GUIDE_PRESET",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2802747030,
+       "hash_b": 2570448061,
+       "name": "EDIT_MSG_GUIDE_RANDOM",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4171762875,
+       "hash_b": 3795529575,
+       "name": "EDIT_MSG_GUIDE_HAIR",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 534885748,
+       "hash_b": 1580478676,
+       "name": "EDIT_MSG_GUIDE_BONE",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4070824010,
+       "hash_b": 909555351,
+       "name": "EDIT_MSG_GUIDE_EYE",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 702059987,
+       "hash_b": 4235492436,
+       "name": "EDIT_MSG_GUIDE_EYEBROW",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1233852634,
+       "hash_b": 434234159,
+       "name": "EDIT_MSG_GUIDE_NOSE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 336367505,
+       "hash_b": 566245905,
+       "name": "EDIT_MSG_GUIDE_MOUSE",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3607758850,
+       "hash_b": 1195530822,
+       "name": "EDIT_MSG_GUIDE_EAR",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3377432206,
+       "hash_b": 3967526807,
+       "name": "EDIT_MSG_GUIDE_FASHION",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1846659791,
+       "hash_b": 3698812682,
+       "name": "EDIT_MSG_GUIDE_COLOR",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 63545204,
+       "hash_b": 1991207324,
+       "name": "EDIT_MSG_GUIDE_BODY",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3042135413,
+       "hash_b": 2976057191,
+       "name": "EDIT_MSG_GUIDE_VOICE",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 4224555283,
+       "hash_b": 582340454,
+       "name": "EDIT_MSG_GUIDE_PERSONAL",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2586150169,
+       "hash_b": 1806493197,
+       "name": "EDIT_MSG_GUIDE_VOICE_FREQUENTLY",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3616118936,
+       "hash_b": 2202534627,
+       "name": "EDIT_MSG_BUTTON_GUIDE_HISTORY",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 212370305,
+       "hash_b": 1421940873,
+       "name": "EDIT_MSG_BUTTON_GUIDE_HISTORY_L",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1101394784,
+       "hash_b": 3263165125,
+       "name": "EDIT_MSG_BUTTON_GUIDE_HISTORY_R",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 847294509,
+       "hash_b": 2379385917,
+       "name": "EDIT_MSG_BUTTON_GUIDE_DEFAULT",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1191026026,
+       "hash_b": 903143762,
+       "name": "EDIT_MSG_BUTTON_GUIDE_SAVE_LOAD",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1473085414,
+       "hash_b": 1643046431,
+       "name": "EDIT_MSG_BUTTON_GUIDE_CAMERA_ZOOM",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2371448248,
+       "hash_b": 557935022,
+       "name": "EDIT_MSG_BUTTON_GUIDE_CAMERA_ROTA",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2020201706,
+       "hash_b": 1375511115,
+       "name": "EDIT_MSG_BUTTON_GUIDE_CHANGE_EQUIP",
+       "link": 18
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1285329848,
+       "hash_b": 2524067078,
+       "name": "EDIT_MSG_BUTTON_GUIDE_CHANGE_LOCATION",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 4159339438,
+       "hash_b": 655974686,
+       "name": "EDIT_MSG_BUTTON_GUIDE_TRIAL_MOTION",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3955082616,
+       "hash_b": 1071320584,
+       "name": "EDIT_MSG_BUTTON_GUIDE_TRIAL_FACE",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3453458152,
+       "hash_b": 3646650858,
+       "name": "EDIT_MSG_BUTTON_GUIDE_TRIAL_VOICE",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Set name",
+      "Set gender",
+      "Select a preset",
+      "Randomize face and skin color",
+      "Set hair style and color",
+      "Set facial contours",
+      "Set eye shape, color, size, etc",
+      "Set brow shape, color, spacing, etc",
+      "Set nose shape and position",
+      "Set mouth shape, width, etc",
+      "Set ear size and orientation",
+      "Makeup/scars/others, and set wrinkles, etc",
+      "Set a variety of colors",
+      "Set skin color and build",
+      "Set voice",
+      "Set personality",
+      "Set speech rate",
+      "History",
+      "Undo",
+      "Redo",
+      "Reset to Default",
+      "Save / Load",
+      "Rotate<PADM> / Zoom</PADM>",
+      "Camera",
+      "Outfit",
+      "Background",
+      "Change Pose",
+      "Change Expression",
+      "Listen to Voice"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "effect\\epv\\st\\pd\\pd010\\p_pd010_m03",
+   "type_id": 303635361,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\etc\\pd010_03_nav",
+   "type_id": 1324456003,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\sdl\\pd010_l03",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\collision\\pd010_03_h00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stoneceiling00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stoneceiling00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonebase00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonebase00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonepole00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonepole00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonewall00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonewall00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone54_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone54_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonestair00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonestair00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonewall02_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stonewall02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2arch00_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2arch00_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2statue00_NUKI",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone77_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone77_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2iron01_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2iron02_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone05_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone05_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone12_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone12_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone15_NM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_2stone15_BM",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_03_md00",
+   "type_id": 659146920,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\model\\pd010_03_md00",
+   "type_id": 1486968918,
+   "quality": 2
+  },
+  {
+   "path": "scr\\pd\\pd010\\sdl\\pd010_m03",
+   "type_id": 1275967545,
+   "quality": 2
+  }
+ ]
+}

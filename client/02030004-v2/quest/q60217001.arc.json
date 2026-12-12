@@ -1,0 +1,70 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60217001",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60217001_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32816,
+   "stream": {
+    "sha256": "d1ee1e23377b761f493329099f8b702fbba2e9285b6c18cb82bf5ba636b2e5c8",
+    "zlib": "eJxz93VhYGJmZEAGHFDcB8QuQCl2IB2SWlESnpoElv80Y5b+5qYzcSA2IxTDxAShZjAB8f7b8jyiWulJSlAxZiB2S7qfFRS/+qwJVIwFiA2fdH16ey5hlhtUjBWIE7+u2ft071vXCKgYGxCLFf9UjdJRE8qCioHcdSLWa8qq3WtMaxiGD/gPBLjkWPDoYyLRHjaGUTAQgB2LGDPD0AWsDIMHFJoZGBmaGxgYxhsYxBuamxMQMDI2wxSxwBCxRBcxN8AQMcTQZcbgnZmXnpij4JyYV5mfpxBSlJmYY6XwrGnVy4a2x43rXqzY82xGH8PjphWPm1c9blr0uHne46adj5v2P27e87ix+3FT55Nd3U92bwMpXbn5+ZYNj5smvWic97ixl5fr6dT+lwt7Xixf/GzjrseNq5/1THzc1MDgnJ+XllmUq1CeWZKhYOMX4KxgZG5gbqeQmadgExzgH6JgYW5px4AwddX+Z/N3g0xd2PO4sY3h5dopzztXgvgr+p7smfC4cebjpm6Q6LPp/UDlz6dPfbF9IUgaog8s/X5Px7N1QLd2vd8z6f2eTuJVTwSpDkotyC8qUSjJx+1aANMkAt8AAAAAAAAA"
+   }
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60217001",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33288
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q60217001",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33456
+  },
+  {
+   "path": "quest\\60217001\\fa005_marker_om",
+   "type_id": 447335827,
+   "quality": 2,
+   "offset": 33528
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60217001",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33584
+  },
+  {
+   "path": "quest\\60217001\\st0122_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34744
+  },
+  {
+   "path": "quest\\60217001\\st0122_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34768
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q60217001_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34824
+  },
+  {
+   "path": "quest\\60217001\\q60217001_st0122",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 34864
+  }
+ ]
+}

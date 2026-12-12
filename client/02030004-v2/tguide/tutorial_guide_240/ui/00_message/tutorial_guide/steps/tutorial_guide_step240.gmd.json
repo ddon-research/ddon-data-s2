@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7b7ef41c188c4d11c7d509b3a404f3a38931ea5d4b585b0f72723f72356161c5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2190295802,
+       "hash_b": 4135635183,
+       "name": "TUTORIAL_STEP_382",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 450413709,
+       "hash_b": 2706069840,
+       "name": "TUTORIAL_STEP_383",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "一定のクラフトレベルに達したメインポーンは\r\n<COL ffdc78>《クラフトレベル昇格試験》</COL>に挑むことが\r\nできます\r\n\r\n示された<COL ffdc78>《昇格試験レシピ》</COL>のクラフトに\r\n成功すれば、クラフトレベルの上限が引き上げられ\r\nポーンのクラフト技術を\r\nより高めることができるようになります",
+      "<COL ffdc78>昇格試験をクリアしなければそれ以上に\r\nクラフトレベルは上がらず、クラフト経験値も\r\n入らなくなるため注意しましょう</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

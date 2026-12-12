@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2ae1823833a04dea0d2ec73528d09142446911d98d00d2dbf04bc0193a5193f8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1608184317,
+       "hash_b": 3230090420,
+       "name": "q29999995_00_297",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1608184317,
+       "hash_b": 3230090420,
+       "name": "q29999995_00_297",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1608184317,
+       "hash_b": 3230090420,
+       "name": "q29999995_00_297",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1608184317,
+       "hash_b": 3230090420,
+       "name": "q29999995_00_297",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4014219718,
+       "hash_b": 1329625382,
+       "name": "q29999995_00_1161",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2630593822,
+       "hash_b": 3072117735,
+       "name": "q29999995_00_1162",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 77474665,
+       "hash_b": 3772209752,
+       "name": "q29999995_00_1163",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2077537454,
+       "hash_b": 2631182372,
+       "name": "q29999995_00_1164",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1898614710,
+       "hash_b": 793433582,
+       "name": "q29999995_00_1184",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3917416897,
+       "hash_b": 2021737553,
+       "name": "q29999995_00_1185",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3816895193,
+       "hash_b": 3407821211,
+       "name": "q29999995_00_1165",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クエスト検証用ID７",
+      "【連続討伐クエスト】\r\nエリアマスターの願いを聞き入れ\r\nダンジョン付近にて起きている問題を調査する",
+      "<NAME AREA>のエリアマスターが\r\nダンジョン付近の不穏な空気を警戒しているようだ",
+      "１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７",
+      "Investigate the specified location",
+      "Defeat the monster encountered",
+      "Search within the specified dungeon",
+      "Defeat the monsters at locations in the dungeon (3 left)",
+      "Defeat the monsters at locations in the dungeon (2 left)",
+      "Defeat the monsters at locations in the dungeon (1 left)",
+      "Report to the Area Master"
+     ]
+    }
+   }
+  }
+ }
+}

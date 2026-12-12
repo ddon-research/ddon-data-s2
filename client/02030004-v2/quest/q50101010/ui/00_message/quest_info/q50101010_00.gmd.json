@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "29405608ddf6ea546e7d21bce2781bca33a8d1d9195bcb5670a95d8fe47ba0a1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3749250805,
+       "hash_b": 2294437323,
+       "name": "q50101010_00_39",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3749250805,
+       "hash_b": 2294437323,
+       "name": "q50101010_00_39",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3887299616,
+       "hash_b": 125356579,
+       "name": "q50101010_00_1696",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2145843799,
+       "hash_b": 1353931676,
+       "name": "q50101010_00_1697",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 421938094,
+       "hash_b": 4286525147,
+       "name": "q50101010_00_1698",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Call of the Catacombs",
+      "竜の翼たる歴戦の覚者たちよ\r\n白竜の導きに従い、竜王の指輪を探し求め\r\n亡者が住まう地へ向かえ",
+      "制限時間内にダンジョンの奥に潜む敵を討伐する",
+      "扉を守る魔物を討伐する",
+      "発見したダンジョンの主を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

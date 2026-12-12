@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3dff26fc61a5ce7d722b1ed731a1bde6f5f0050c818d704dd0eb0542f3c794c7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1809366228,
+       "hash_b": 2407851459,
+       "name": "q21015014_00_602",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1809366228,
+       "hash_b": 2407851459,
+       "name": "q21015014_00_602",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1809366228,
+       "hash_b": 2407851459,
+       "name": "q21015014_00_602",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1809366228,
+       "hash_b": 2407851459,
+       "name": "q21015014_00_602",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2204042490,
+       "hash_b": 185275081,
+       "name": "q21015014_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 453673613,
+       "hash_b": 1556120438,
+       "name": "q21015014_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2110405492,
+       "hash_b": 4077712945,
+       "name": "q21015014_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3312748150,
+       "hash_b": 3860675340,
+       "name": "q21015014_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "消えた僚友",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "腕に自信がある戦士は、\r\n一人で洞窟や迷宮に籠って修行することがある\r\n稀にそのまま行方不明になる事があるから\r\n必ず居所を伝えてから行くんだけど\r\n誰もそれを聞いていないとなると――",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

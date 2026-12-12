@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c682bbc809b6b8190e65df57802c03dbaac5a8c8d49c55f617545714c77a6283"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3647757687,
+       "hash_b": 17739271,
+       "name": "TUTORIAL_STEP_163",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 358212121,
+       "hash_b": 1260001919,
+       "name": "TUTORIAL_STEP_313",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1779662302,
+       "hash_b": 924444675,
+       "name": "TUTORIAL_STEP_314",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>装備品に《クレスト装着》を行うことで、\r\n性能を高めたり、属性や追加効果を持たせる\r\nことができます</COL>\r\n\r\n特殊素材<COL ffdc78>《クレスト》</COL>は、一部のクエスト報酬や\r\n《ポーン郷》のアルヴァーからブラッドオーブと\r\n交換で入手可能です",
+      "《クレスト装着》が可能なのは、下記の装備品です\r\n\r\n武器用クレスト：\r\n　　メイン武器（最大スロット数４）\r\n\r\n防具用クレスト：\r\n　　胴アーマー（最大スロット数４）\r\n　　頭防具/腕防具/脚アーマー（最大スロット数３）",
+      "メイン武器、胴アーマーや一部の特殊装備は\r\nクレストスロットが最初から１つあります\r\n\r\n<COL ffdc78>他の防具や、同じ装備に２つ以上のクレストを\r\n装着したい場合、《アイテム生産》時に《精錬材》\r\nを合成することで、より多くのクレストが装着できる\r\n《高品質装備（＋１～＋３）》を製作できます</COL>\r\n\r\nまた、クレストを装着した装備品は\r\nクレストを破壊することで付け直し可能です"
+     ]
+    }
+   }
+  }
+ }
+}

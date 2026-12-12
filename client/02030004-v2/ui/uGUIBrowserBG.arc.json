@@ -1,0 +1,46 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\BrowserBG_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "ba14a712c4cf02b259a81641f753c57bf51d8eaacc12f45639aaaabbb137beab",
+    "zlib": "eJxz93VhYGJmZEAGrFDsDcTqQMwOxCGpFSXhqUlgefFvTMdTKpwuwNSDdB9O2xQ4lfneJQGoGBMQT5AMCl4s9rBcFirGDMRNFmpPQkNfiutAxViAuGG19KMjXV8f2DCMAnoCZobhC5gGyF5GBvoCFoaBB/+BgJrm+bk5xfsGu8eHeIb4uMa7wvlOjs7ecE6Qa0hokB+c6+gS5ujn7Iok7ePv6MIALLIUnIryy4tTixicEpOzGYJSS0qL8hjc8ovKE4tSgNyc/MQUBgD6FD+AAA=="
+   }
+  },
+  {
+   "path": "ui\\00_common\\pop_web_LIN_NOMIP",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 32992
+  },
+  {
+   "path": "ui\\00_common\\p_save0_001_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33024
+  },
+  {
+   "path": "ui\\00_common\\icon_load00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 51880
+  },
+  {
+   "path": "ui\\00_common\\load_icon",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 55784
+  },
+  {
+   "path": "ui\\00_common\\pop_web",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 57824
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "砦の各所に正体不明の敵が出現――！",
+      "呪われた魔鳥を討ち払った\r\n引き続き呪われた敵を捜索せよ",
+      "霊体騎士群を討ち払った\r\n引き続き呪われた敵を捜索せよ",
+      "呪われた巨鳥を討ち払った\r\n引き続き呪われた敵を捜索せよ"
+     ]
+    }
+   }
+  }
+ }
+}

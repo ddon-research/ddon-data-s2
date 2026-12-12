@@ -1,0 +1,176 @@
+{
+ "class": "rObjCollision",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "obj_collision": {
+    "V110": {
+     "dmy": 0,
+     "index": {
+      "V110": {
+       "records": [
+        {
+         "node": 0,
+         "attack": 0,
+         "link_id": 0,
+         "link_top": false
+        },
+        {
+         "node": 1,
+         "attack": -1,
+         "link_id": 0,
+         "link_top": false
+        }
+       ]
+      }
+     },
+     "nodes": {
+      "V110": {
+       "records": [
+        {
+         "geometry": {
+          "V110": {
+           "records": [
+            {
+             "shape": 1,
+             "option": 0,
+             "scale_option": 0,
+             "priority": 8,
+             "layer": 0,
+             "dmy0": 0,
+             "index": 0,
+             "jnt0": -1,
+             "jnt1": -1,
+             "region_no": 0,
+             "range_check_base_jnt": -1,
+             "radius": 89.0,
+             "angle0_x": -90.0,
+             "angle0_y": 90.0,
+             "angle1_x": -90.0,
+             "angle1_y": 90.0,
+             "offset0": [0.0, 384.0, 0.0],
+             "offset1": [0.0, 89.0, 0.0],
+             "extent": [185.0, 124.0, 102.0],
+             "is_use_data": true
+            }
+           ]
+          }
+         },
+         "attr": 1,
+         "node_id": 0,
+         "index": 0,
+         "col_node_flag": 1,
+         "hit_collision_flag": 0
+        }
+       ]
+      }
+     },
+     "attack": {
+      "V110": {
+       "records": [
+        {
+         "index": 0,
+         "phys_attack2": 25,
+         "phys_attack_rate": 0.0,
+         "attack_type2": 0,
+         "weapon_bad_status_rate": 0.0,
+         "is_phys_attack_only": false,
+         "mgc_attack2": 0,
+         "mgc_attack_rate": 0.0,
+         "element_type2": 1,
+         "element": 0.0,
+         "shrink_rate": 0.0,
+         "shrink_type2": 1,
+         "blow_rate": 0.0,
+         "blow_type2": 0,
+         "down_rate": 0.0,
+         "shakes_rate": 0.0,
+         "climb_attack_flag2": 0,
+         "climb_bonus_rate": 0.0,
+         "climb_bonus_rate_shrink": 0.0,
+         "climb_bonus_rate_blow": 0.0,
+         "climb_bonus_rate_shake": 0.0,
+         "climb_bonus_rate_down": 0.0,
+         "hp_up": 0.0,
+         "hp_up_rate": 0.0,
+         "stamina_up": 0.0,
+         "stamina_up_rate": 0.0,
+         "sp_reaction_type2": 0,
+         "wind_reaction_lv2": 0,
+         "wind_reaction_speed_z": 0.0,
+         "wind_reaction_accelerate_z": 0.0,
+         "wind_reaction_speed_y": 0.0,
+         "wind_reaction_gravity_y": 0.0,
+         "range_type2": 2,
+         "attack_id": 0,
+         "work2": 0,
+         "hit_stop_time": 0.0,
+         "hit_slow_rate": 0.0,
+         "hit_stop_flag2": 0,
+         "damage_angle": 0.0,
+         "damage_flag": 0,
+         "ground_shrink_lv2": 1,
+         "ground_shrink_speed_z": 0.0,
+         "ground_shrink_accelerate_z": 0.0,
+         "ground_shrink_speed_y": 0.0,
+         "ground_shrink_gravity_y": 0.0,
+         "air_shrink_lv2": 1,
+         "air_shrink_speed_z": 0.0,
+         "air_shrink_accelerate_z": 0.0,
+         "air_shrink_speed_y": 0.0,
+         "air_shrink_gravity_y": 0.0,
+         "ground_blow_lv2": 0,
+         "ground_blow_speed_z": 0.0,
+         "ground_blow_accelerate_z": 0.0,
+         "ground_blow_speed_y": 0.0,
+         "ground_blow_gravity_y": 0.0,
+         "air_blow_lv2": 0,
+         "air_blow_speed_z": 0.0,
+         "air_blow_accelerate_z": 0.0,
+         "air_blow_speed_y": 0.0,
+         "air_blow_gravity_y": 0.0,
+         "bad_ocd_uid_1": 0,
+         "ocd_endurance_1": 0,
+         "bad_ocd_uid_2": 0,
+         "ocd_endurance_2": 0,
+         "bad_ocd_uid_3": 0,
+         "ocd_endurance_3": 0,
+         "bad_ocd_uid_4": 0,
+         "ocd_endurance_4": 0,
+         "bad_ocd_uid_5": 0,
+         "ocd_endurance_5": 0,
+         "good_status_flag": 0,
+         "bad_status_flag2": 0,
+         "guard_angle": 2,
+         "guard_flag2": 0,
+         "guard_action_rate": 0.0,
+         "guard_defence2": 0,
+         "guard_attacker_reaction2": 0,
+         "multi_hit": true,
+         "multi_hit_reset_time2": 30,
+         "hit_collision_flag2": 0,
+         "effect_type2": 0,
+         "effect_angle2": 9,
+         "effect_flag2": 0,
+         "se_type2": 1,
+         "se_size2": 0,
+         "wep_category2": 1,
+         "se_flag2": 0,
+         "flag3": 136,
+         "catch_type": 0,
+         "catch_flag2": 1,
+         "core_point_disp_time2": 0,
+         "ability_attack_flag": 1024,
+         "free_bit": 0,
+         "damage_min2": 0
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "28ba9de0d00ba8356ceddb5b9effbd1f2d6e0c5a5e6dab1840fcc654212af84d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3965210999,
+       "hash_b": 1055550613,
+       "name": "EDIT_MSG_TITLE_JOB_SELECT",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1172627418,
+       "hash_b": 508891112,
+       "name": "EDIT_MSG_JOB_FIGHTER",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3686156119,
+       "hash_b": 1292451087,
+       "name": "EDIT_MSG_JOB_HUNTER",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1195591123,
+       "hash_b": 614979441,
+       "name": "EDIT_MSG_JOB_PRIEST",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 822042037,
+       "hash_b": 1252650094,
+       "name": "EDIT_MSG_JOB_SEALEDSAGE",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2081824201,
+       "hash_b": 3933115310,
+       "name": "EDIT_MSG_GUIDE_JOB_SELECT",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 55668326,
+       "hash_b": 2656845057,
+       "name": "EDIT_MSG_DIALOG_JOB_SELECT",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1347996403,
+       "hash_b": 4247364744,
+       "name": "EDIT_MSG_DIALOG_JOB_REPLY_YES",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3008856565,
+       "hash_b": 1714210188,
+       "name": "EDIT_MSG_DIALOG_JOB_REPLY_NO",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3325031796,
+       "hash_b": 993589006,
+       "name": "EDIT_MSG_DIALOG_JOB_REPLY_OK",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2194344825,
+       "hash_b": 3028022689,
+       "name": "EDIT_MSG_DIALOG_CARD_PL",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1925160765,
+       "hash_b": 2936227552,
+       "name": "EDIT_MSG_DIALOG_CARD_PAWN",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1256279621,
+       "hash_b": 4013729985,
+       "name": "EDIT_MSG_DIALOG_CARD_PAWNSEARCH",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 38321298,
+       "hash_b": 807760948,
+       "name": "EDIT_MSG_DIALOG_CARD_PULL_ALL",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3621394833,
+       "hash_b": 90225060,
+       "name": "EDIT_MSG_DIALOG_CARD_PULL_FRIEND_CLAN",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 374170298,
+       "hash_b": 3573480907,
+       "name": "EDIT_MSG_DIALOG_CARD_PULL_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 701054961,
+       "hash_b": 1277257849,
+       "name": "EDIT_MSG_DIALOG_CARD_PULL_CLAN",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 828771723,
+       "hash_b": 2875372324,
+       "name": "EDIT_MSG_DIALOG_CARD_PULL_NOT",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 81346546,
+       "hash_b": 910435645,
+       "name": "EDIT_MSG_DIALOG_ERROR_NAME_USED2",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Vocation Select",
+      "Fighter",
+      "Hunter",
+      "Priest",
+      "Shield Sage",
+      "ジョブの設定をします",
+      "Are you sure you want this vocation?\r\n(You can change vocations at anytime\r\nfrom the facility in the game)",
+      "Yes",
+      "No",
+      "OK",
+      "覚者プロフィールの公開範囲を設定してください\r\n(ゲーム設定の通知・公開設定でいつでも変更できます)",
+      "Please set the pawn's rental limitations.\r\n(This can be changed anytime from a Riftstone)",
+      "ポーン検索の公開範囲を設定してください",
+      "Anyone",
+      "Friends and Clan",
+      "Friends",
+      "Clan",
+      "Nobody",
+      "<NAME>は\r\nすでに使用されている名前です\r\n違う名前に変更してください"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "class": "rStatusCheck",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "status_check": {
+    "V4": {
+     "records": []
+    }
+   }
+  }
+ }
+}

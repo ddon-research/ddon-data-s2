@@ -1,0 +1,106 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [-19505.705, 15595.008, 53822.11],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-19241.26, 15604.555, 53668.008],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-19769.445, 15614.614, 53536.04],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-19009.227, 15606.082, 53645.234],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-19874.691, 15604.836, 53629.21],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [-55317.19, 5592.7246, 51474.1],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-55755.895, 5611.4673, 51517.05],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-55631.04, 5596.71, 51626.1],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [-55373.05, 5597.5576, 51832.508],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [-55219.35, 5608.0977, 51815.95],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 1,
+       "unique_id": 4
+      },
+      {
+       "pos": [-52100.887, 8254.579, 37186.4],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 3,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a60b1c9d7825bbc47d9b74be5f45f3f5dc9ae698d2ffa868cfb4d5f3f2889966"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1869556873,
+       "hash_b": 2567827882,
+       "name": "q50202002_00_62",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1869556873,
+       "hash_b": 2567827882,
+       "name": "q50202002_00_62",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2862279025,
+       "hash_b": 1782923966,
+       "name": "q50202002_00_2542",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 852455174,
+       "hash_b": 1032770305,
+       "name": "q50202002_00_2543",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1300623553,
+       "hash_b": 1099768189,
+       "name": "q50202002_00_2544",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "戦技闘会・竜伐戦",
+      "竜の翼たる歴戦の覚者たちよ\r\n研磨されし己が力をもって\r\n集う脅威を切り伏せよ",
+      "魔物の襲撃に備える",
+      "現れる魔物を殲滅する",
+      "最後の魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

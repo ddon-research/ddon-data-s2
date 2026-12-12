@@ -1,0 +1,6 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2631_ps.hlsl(2374,18-27): warning X4008: floating point division by zero
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2631_ps.hlsl(2375,16-40): warning X4008: floating point division by zero
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2631_ps.hlsl(2377,19-31): warning X4008: floating point division by zero
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2631_ps.hlsl(2392,5-13): warning X3554: unknown attribute isolate, or attribute invalid for this statement, valid attributes are: loop, fastopt, unroll, allow_uav_condition
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2631_ps.hlsl(2392,15-54): warning X3557: loop only executes for 0 iteration(s), forcing loop to unroll
+

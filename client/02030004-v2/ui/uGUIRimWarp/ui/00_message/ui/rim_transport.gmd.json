@@ -1,0 +1,316 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a7532156cc8ba0413808a66d6ae322e0a4ead0df54c45b48931f966cdab219dd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2757728601,
+       "hash_b": 718836631,
+       "name": "title_lost_city_foundation",
+       "link": 17
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3030860375,
+       "hash_b": 2260241768,
+       "name": "title_sub_dragon_foundation",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 747638602,
+       "hash_b": 2861580912,
+       "name": "title_sub_rim_transport",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 550004580,
+       "hash_b": 4280372815,
+       "name": "title_sub_transport_foundation",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 918879283,
+       "hash_b": 4257237334,
+       "name": "heading_current_place",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2341761034,
+       "hash_b": 1053183913,
+       "name": "option_transport_other",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3623802974,
+       "hash_b": 1709746349,
+       "name": "option_registration",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2023948191,
+       "hash_b": 2524560434,
+       "name": "title_choice",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3345223651,
+       "hash_b": 340305886,
+       "name": "heading_pay_rim",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 463219462,
+       "hash_b": 773120995,
+       "name": "dialog_transport_check",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1635403799,
+       "hash_b": 3027812609,
+       "name": "dialog_registration_check",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 616703677,
+       "hash_b": 1485167792,
+       "name": "dialog_overwrite_check",
+       "link": 30
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 740854647,
+       "hash_b": 571903374,
+       "name": "option_not_registration",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2499742484,
+       "hash_b": 4239773432,
+       "name": "heading_registered",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2857813123,
+       "hash_b": 2844809687,
+       "name": "option_transport_rim",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3789887091,
+       "hash_b": 4032864409,
+       "name": "diarog_transport_rim_check",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 4111972112,
+       "hash_b": 769989284,
+       "name": "announce_registration_myposition",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3488749679,
+       "hash_b": 3627284090,
+       "name": "announce_cannot_use",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3773596282,
+       "hash_b": 179216012,
+       "name": "notice_pt_warp_over",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 502533918,
+       "hash_b": 3641974632,
+       "name": "list_name_pt_warp",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 69984974,
+       "hash_b": 403882548,
+       "name": "dialog_pt_warp_check",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1305766765,
+       "hash_b": 2548740520,
+       "name": "notice_pt_warp_limit",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1581221847,
+       "hash_b": 3105030605,
+       "name": "error_warp_fail",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 630298190,
+       "hash_b": 110931512,
+       "name": "error_regist_fail",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2396615819,
+       "hash_b": 3202169703,
+       "name": "error_get_list_fail",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2646814138,
+       "hash_b": 1087799039,
+       "name": "title_rim_transport",
+       "link": 16
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1475955289,
+       "hash_b": 1762439860,
+       "name": "error_already_favorite",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3898717629,
+       "hash_b": 4252797872,
+       "name": "tab_sub_foundation",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 169255057,
+       "hash_b": 1523577117,
+       "name": "tab_favorite_foundation",
+       "link": 8
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3054511828,
+       "hash_b": 1399327550,
+       "name": "tab_all_foundation",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1240216043,
+       "hash_b": 2688835574,
+       "name": "tab_main_foundation",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3498443320,
+       "hash_b": 1969722185,
+       "name": "tab_lobby_foundation",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "亡都の礎",
+      "Dragon's Keystone",
+      "Teleport",
+      "Portcrystal",
+      "You are here.",
+      "Teleport to Portcrystal",
+      "Register as My Favorite",
+      "Select Portcrystal Destination",
+      "Rift Crystals Consumed",
+      "Are you sure you want to teleport to the\r\nselected Portcrystal?",
+      "Are you sure you want to register this\r\nPortcrystal as your favorite?",
+      "Are you sure you want to overwrite this\r\nPortcrystal as your favorite?",
+      "未登録",
+      "Registered Portcrystals",
+      "Teleport to Riftstone",
+      "Are you sure you want to teleport to the\r\nselected Riftstone?",
+      "<NAME SPOT> was registered as a favorite.",
+      "There is no possible place to teleport.",
+      "The time limit to teleport with the party has expired.",
+      "<COL ffdc78> Teleport with Party</COL>",
+      "Are you sure you want to teleport with\r\nthe party leader?",
+      "There are <VAL> seconds remaining to teleport with the party.",
+      "Failed to teleport.",
+      "Failed to register My Base.",
+      "Failed to get My Base list.",
+      "Teleport",
+      "すでにマイ拠点登録済みの礎です",
+      "Sub Portcrystals",
+      "Favorites",
+      "All",
+      "Portcrystals",
+      "Temple"
+     ]
+    }
+   }
+  }
+ }
+}

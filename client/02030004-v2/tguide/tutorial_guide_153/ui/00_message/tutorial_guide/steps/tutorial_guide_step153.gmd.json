@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f60c4bc740a2512be7e74701d8e4d2867e5b3a09326c1c739056118c357eca30"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3564967345,
+       "hash_b": 285481555,
+       "name": "TUTORIAL_STEP_27",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1646348465,
+       "hash_b": 2501526589,
+       "name": "TUTORIAL_STEP_194",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>The Newly Arisen of Lestania</COL>\r\n\r\nYour goals as an Arisen are marked on your\r\nmap with a <COL ffdc78>Red \"Main Quest Marker\" indication</COL>.\r\n\r\nFirst, head for the red marker on your\r\nminimap and use the strength given to you\r\nby the White Dragon!",
+      "While adventuring, the top left of your screen shows\r\n<COL ffdc78>Health (HP)</COL> and <COL ffdc78>Stamina (ST)</COL> bars.\r\n\r\nHealth is depleted when you are harmed by enemies,\r\nand can be regained with recovery items and magicks.\r\n\r\nStamina is depleted by using special actions\r\nand regenerates shortly after."
+     ]
+    }
+   }
+  }
+ }
+}

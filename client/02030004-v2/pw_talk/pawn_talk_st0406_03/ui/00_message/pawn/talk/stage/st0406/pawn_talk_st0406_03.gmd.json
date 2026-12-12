@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "おおお、感嘆ですね――この規模！！\r\nこの空洞に足場や滑車を取りつけたかと思うと\r\n職人たちの努力が偲ばれます",
+      "火薬樽があれば、邪魔な壁を\r\n木端微塵に吹っ飛ばせそうですね、マスター！！",
+      "上にも下にも坑道や足場が伸びてますね\r\nこれは、一通り探索するのも一筋縄では――\r\nうおお、燃えてきたぁッ――！！",
+      "どこから何が来ようが\r\nねじ伏せるのみっ！",
+      "坑道探検、望むところです！！",
+      "おお、鉱脈があるかもしれませんね！\r\nピッケルがあれば掘れそうです"
+     ]
+    }
+   }
+  }
+ }
+}

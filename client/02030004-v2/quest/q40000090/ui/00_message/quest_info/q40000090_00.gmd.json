@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "307606d180865e6403ba46607aa3d0c0b4e486d8db0be00c48af7b4f2ceb11fd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 556354435,
+       "hash_b": 1202674680,
+       "name": "q40000090_00_90",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 556354435,
+       "hash_b": 1202674680,
+       "name": "q40000090_00_90",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Volden Demon Extermination",
+      "ボルドのため、ぜひとも力をお借りしたい案件がありまして――\r\nそれがね、<LQEM>が近頃徘徊して温泉客や鉱員を狙ってるようなんです\r\n深刻な事態になる前に、<LQVA>体ばかり退治しちゃいただけませんかな"
+     ]
+    }
+   }
+  }
+ }
+}

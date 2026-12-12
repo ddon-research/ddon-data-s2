@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c1f9402daee905dbb17abc4bb4351d63175f27162e1397398479e2d26ce7cdc7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1489634533,
+       "hash_b": 3485928298,
+       "name": "q60215006_00_191",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1489634533,
+       "hash_b": 3485928298,
+       "name": "q60215006_00_191",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 710276551,
+       "hash_b": 663042352,
+       "name": "q60215006_00_2534",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2986374064,
+       "hash_b": 1884203151,
+       "name": "q60215006_00_2535",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3247439720,
+       "hash_b": 2282887758,
+       "name": "q60215006_00_2536",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1507490079,
+       "hash_b": 3755576305,
+       "name": "q60215006_00_2537",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1058717926,
+       "hash_b": 1880489654,
+       "name": "q60215006_00_2538",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Farana Plains Trial: 赤き妖光の謎",
+      "エリアマスターの依頼で\r\n赤き妖光の正体を調査する",
+      "<NPC 2509>から目撃情報を聞く",
+      "調査中の<NPC 531>から状況を聞く",
+      "赤い妖光の正体を調査する",
+      "<NPC 531>に発見した事を伝える",
+      "Report to the Area Master, <NPC 2501>"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9ed4791c96476d5611b0dbe0f7e01d9d4390784367f435bf477b1024b83a1bca"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2235453697,
+       "hash_b": 3201443838,
+       "name": "TUTORIAL_STEP_192",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "《ブラッドオーブ》は、白竜以外にも\r\nポーン郷のアルヴァーなど、貴重アイテムと\r\n交換してくれる者がいます\r\n\r\n彼らとのブラッドオーブの取引では\r\nクレストやレア素材などが得られます\r\n機会があれば訪ねてみましょう"
+     ]
+    }
+   }
+  }
+ }
+}

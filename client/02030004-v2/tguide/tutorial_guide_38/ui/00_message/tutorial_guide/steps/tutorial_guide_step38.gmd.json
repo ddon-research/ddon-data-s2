@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3df0eb4afac978ac02c25e2abaf52c6aa7201dda91d4bafbb4fef00610e1f3c8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1215486818,
+       "hash_b": 3769023185,
+       "name": "TUTORIAL_STEP_83",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3100844215,
+       "hash_b": 653644279,
+       "name": "TUTORIAL_STEP_82",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "このレスタニアには、覚者であるあなたのほかにも\r\n多くの人々（ＮＰＣ）が暮らしています\r\n彼らＮＰＣの中には\r\n\r\n　　　店や施設を開いている者\r\n　　　クエスト依頼者\r\n　　　地域問題やジョブの専門家\r\n\r\nなど、さまざまな役割を持つ者がいます",
+      "彼らに話しかけると、\r\n会話メニューに項目が表示されます\r\n\r\n利用したい機能、話したい内容を\r\n選びましょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d56b534c6d521846a5ae56cad8f745f06f64e6199ff0b879ff312489e2aca3d5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3217408433,
+       "hash_b": 252401379,
+       "name": "q40200100_00_438",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3217408433,
+       "hash_b": 252401379,
+       "name": "q40200100_00_438",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Morrow Resupply",
+      "族長ガラダよりモローのエリアマスターの任を預かる者として依頼します\r\nモルフォールにて管理する<LQIM>の補給が滞っています\r\n急ぎ、<LQVA>個の収集をお願いします\r\n報酬については私が保証しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

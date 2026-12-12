@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e05741a76cf9fc12f54738cb57687f555e2120beb7398e5fc8db118bd5495190"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4069966296,
+       "hash_b": 1617870031,
+       "name": "HISTORY_STEP_100",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　覚者たちは厳しい戦いの報償として、手に入れた竜\r\n力を使ってセシリーの治療を試みることに決め、実行\r\nした\r\n\r\n　竜力は本来大地を養生する癒しの力だ。その力を注\r\nぎ込まれたセシリーの傷は、驚くほどの早さで完全に\r\n回復した\r\n\r\n　治ったのは傷だけではなかった。セシリーの記憶が\r\n元に戻ったのだ。我々のかけがえのない友セシリーは\r\nフィンダムとともに生きる精霊竜ウィルミアの覚者だ\r\nった\r\n\r\n　我々はフィンダムの未来の竜を匿っていたことにな\r\nる。黒騎士の目的も見えてくるというものだ"
+     ]
+    }
+   }
+  }
+ }
+}

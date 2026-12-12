@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "オークの大将格がいるんですよね、ここ！\r\n出てきたらぶっ飛ばしてやりましょう！",
+      "地図で見たんですけど、北バートランドは\r\n大きな川が2つありました\r\n探検の時は目印になりそうです",
+      "櫓とかトゲの残骸とか、ずいぶん物騒だなぁ\r\n――あ、でもそうか\r\n敵の懐ですもんね、ここ",
+      "グリムワーグって、オークとちょっと似てません？\r\n魔物でも飼い主に似るんでしょうか",
+      "この土地にも大きな砦があるんですよね\r\nオークが根城にしてるっていう\r\n元は騎士団の大砦って聞きましたけど"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c19a939b8dc99a553fb750f2a54dc3ae52312f8648d5c4267c81faaaf91721d5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1316377143,
+       "hash_b": 1482732661,
+       "name": "q20030002_00_52",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1316377143,
+       "hash_b": 1482732661,
+       "name": "q20030002_00_52",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1316377143,
+       "hash_b": 1482732661,
+       "name": "q20030002_00_52",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1316377143,
+       "hash_b": 1482732661,
+       "name": "q20030002_00_52",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 525091537,
+       "hash_b": 2826742268,
+       "name": "q20030002_00_1126",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2312269654,
+       "hash_b": 2066082878,
+       "name": "q20030002_00_973",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3643825128,
+       "hash_b": 3204269275,
+       "name": "q20030002_00_1094",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1097194911,
+       "hash_b": 3912684900,
+       "name": "q20030002_00_1095",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1332473970,
+       "hash_b": 223355273,
+       "name": "q20030002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Historical Mementos",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "From <NAME AREA>,\r\nThere are reports of someone who is begging for help",
+      "まともな武装もしないで危険な場所に行くやつは\r\n魔物のエサになっても文句は言えんよな\r\n特に、研究者や学者にその傾向が強い\r\nやつらは自分たちがいかに騎士団や覚者たちに\r\n迷惑をかけているかの自覚が足りん",
+      "Retrieve the historical materials left in the castle (4 left)",
+      "Retrieve the historical materials left in the castle (3 left)",
+      "Retrieve the historical materials left in the castle (2 left)",
+      "Retrieve the historical materials left in the castle (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

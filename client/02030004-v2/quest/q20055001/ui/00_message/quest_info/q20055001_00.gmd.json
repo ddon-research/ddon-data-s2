@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6ff6e7db228172f1dd02856b63729514af8281d84ccc75eb4ed489bed283b126"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2275301805,
+       "hash_b": 1590084739,
+       "name": "q20055001_00_129",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2275301805,
+       "hash_b": 1590084739,
+       "name": "q20055001_00_129",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2275301805,
+       "hash_b": 1590084739,
+       "name": "q20055001_00_129",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2275301805,
+       "hash_b": 1590084739,
+       "name": "q20055001_00_129",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 936630458,
+       "hash_b": 1315709493,
+       "name": "q20055001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Strange Bird Dances in the Forest",
+      "Defeat the enemy encountered",
+      "<NAME AREA>付近で\r\n不気味な物音が周辺に響いているらしい",
+      "魔道研究にも資金が必要なので\r\n弟子を取って簡易な魔法を教えているのですが\r\n薬物調合のためこのミスリウの森に来て\r\n弟子とはぐれてしまいました\r\nここはいやな気配が漂っています\r\n彼の身になにかあっては大変だ――ああ誰か助けを！",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\GPConfirm_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "3a9ce7ee01418114c8465533af2a489559bab17c23d4c1d9497af56b363dd297",
+    "zlib": "eJxz93VhYGJmZEAGHFCcDcTcQCl2IB2SWlESnpoElj8vzFtpuFbsKkw9SLe+17c76nt2CHJAxZiA+H4os20vwxxvYagYMxBn9LndzTLSOygLFWMB4paMhQwMJtsstaBirEC8e6uqslLcqWO2UDE2ID6UyfK2OllN2gsqBnLX5nuXgmYd0KuLYRgYwMwwuMB/IMAnz8YweAArGp+dCD1MDAMDGBkGL2BhGAUw4B/sHJ9UWgmmkxPzklNzwMzMvJTUCgQrPjENzClPLMrLTAcqLCjJzM+DaY7PLEnNhXPS83NSikvy81KhZpaClManFzM4Aa1xhljhDlSTmqfgnpoLVlnM4JhWklqkEFBalJyRWJzKEJCTCqQUilITUxSSUtPyi1IVCiBymXnpegw2fo6+rgqeIa6+dlYKSBxersj8UoXyzJwcheKC1LwUBZswRx87BXTbFEryYcalKpRkZBbrMcD1wcXBWnm50uGagK4ACyo4OwbY6TE8atj9uKHn5e6Wl+0Tn8/f/Lih93Hj+mdzGp4uWf5+z9THjd3P5nQ8blz+vGXh066djxtXP25c9bip63HjvseNMxkA61y5GAAAAA=="
+   }
+  },
+  {
+   "path": "ui\\02_gpshop\\gpshop01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33224
+  },
+  {
+   "path": "ui\\02_gpshop\\gp_icon_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 44960
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 110944
+  },
+  {
+   "path": "ui\\00_common\\p_save0_001_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 136336
+  },
+  {
+   "path": "ui\\00_common\\icon_load00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 155192
+  },
+  {
+   "path": "ui\\00_common\\load_icon",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 159096
+  },
+  {
+   "path": "ui\\02_gpshop\\confirm",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 161136
+  }
+ ]
+}

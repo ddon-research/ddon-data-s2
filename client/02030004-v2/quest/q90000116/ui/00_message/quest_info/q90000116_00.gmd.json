@@ -1,0 +1,199 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ba3be79c690e07cc17e357924d4f519664075a7dd2e9cd9f01e468fb9bc634c2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 641367962,
+       "hash_b": 1754087328,
+       "name": "q90000116_00_41",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 641367962,
+       "hash_b": 1754087328,
+       "name": "q90000116_00_41",
+       "link": 17
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3321497914,
+       "hash_b": 1726305590,
+       "name": "q90000116_00_1331",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3061155298,
+       "hash_b": 2662983671,
+       "name": "q90000116_00_1332",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 773850005,
+       "hash_b": 3379721800,
+       "name": "q90000116_00_1333",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1365941330,
+       "hash_b": 3044115508,
+       "name": "q90000116_00_1334",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3376355877,
+       "hash_b": 3803846027,
+       "name": "q90000116_00_1335",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3132135165,
+       "hash_b": 451323722,
+       "name": "q90000116_00_1336",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 585437322,
+       "hash_b": 1294808821,
+       "name": "q90000116_00_1337",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1143318899,
+       "hash_b": 3806413746,
+       "name": "q90000116_00_1338",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3698339588,
+       "hash_b": 3039482381,
+       "name": "q90000116_00_1339",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1490064065,
+       "hash_b": 1759640172,
+       "name": "q90000116_00_1340",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3045021684,
+       "hash_b": 3494353845,
+       "name": "q90000116_00_1479",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 4037508540,
+       "hash_b": 3159659895,
+       "name": "q90000116_00_1480",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1760754635,
+       "hash_b": 3953067208,
+       "name": "q90000116_00_1481",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 461207315,
+       "hash_b": 331593225,
+       "name": "q90000116_00_1482",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2200498532,
+       "hash_b": 1141385142,
+       "name": "q90000116_00_1483",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 641367962,
+       "hash_b": 1754087328,
+       "name": "q90000116_00_41",
+       "link": 18
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 641367962,
+       "hash_b": 1754087328,
+       "name": "q90000116_00_41",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Battle for Gritten Fort: Fierce Battle",
+      "熟達した戦士が総力を結集する大規模戦闘になる\r\n圧倒的な狂暴さとタフさ、高度な戦術を持った敵が\r\n大挙して襲ってくるだろう\r\n戦闘巧者とてあっけなくやられる場合がある\r\nひとつの判断ミスが仲間の全滅につながると思え",
+      "Escort Vanessa and defeat the enemy at the target locations",
+      "Aim to aquire 11000pt or more",
+      "急襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "急襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "強襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した強襲部隊を撃破で戦功ボーナス",
+      "強襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した強襲部隊を撃破で戦功ボーナス",
+      "特攻部隊が出現、戦功ボーナスのチャンス",
+      "発見した特攻部隊を撃破で戦功ボーナス",
+      "特攻部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した特攻部隊を撃破で戦功ボーナス",
+      "大隊長を撃破し、防衛を完遂せよ",
+      "Battle for Gritten Fort: Fierce Battle (Result Reward)",
+      "熟達戦士による総力戦となるのは必至の\r\n苛烈な大規模戦闘だ\r\n判断ミスは仲間の全滅につながると心せよ"
+     ]
+    }
+   }
+  }
+ }
+}

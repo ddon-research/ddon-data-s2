@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7567352bb9d6af3ffb17fe914298bbdc67c798a1126393e286f4c1e5b7d07c78"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2576969219,
+       "hash_b": 3404092341,
+       "name": "q40000153_00_153",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2576969219,
+       "hash_b": 3404092341,
+       "name": "q40000153_00_153",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Aggression",
+      "今スグ<LQIM>ヨコセ！！\r\n<LQVA>コダ！！\r\nアレがナイと落ちつかナイ、歯がゾワゾワスル！！\r\n持っテ来タラ、ちゃんと礼ヤル！　齧らナイ！！"
+     ]
+    }
+   }
+  }
+ }
+}

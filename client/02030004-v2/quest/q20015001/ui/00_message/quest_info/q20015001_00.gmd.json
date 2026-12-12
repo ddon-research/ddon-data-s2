@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f4842fc2536be7ebf372238f86736715581a5bcca869161379e38da4ce797871"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4012324961,
+       "hash_b": 3378407467,
+       "name": "q20015001_00_74",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4012324961,
+       "hash_b": 3378407467,
+       "name": "q20015001_00_74",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4012324961,
+       "hash_b": 3378407467,
+       "name": "q20015001_00_74",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4012324961,
+       "hash_b": 3378407467,
+       "name": "q20015001_00_74",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 838997937,
+       "hash_b": 3810331830,
+       "name": "q20015001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "That Which Tramples the Ground",
+      "Defeat the enemy encountered",
+      "<NAME AREA>近くで\r\n途方に暮れた様子の者が見かけられた",
+      "正直に告白します\r\nついさっき、ブリア海岸周辺で\r\n魔物の痕跡を見つけたんですが――\r\n怖くなって撤退してしまいました\r\nこの小心を改善したいと覚者になったというのに\r\n情けない限りです",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

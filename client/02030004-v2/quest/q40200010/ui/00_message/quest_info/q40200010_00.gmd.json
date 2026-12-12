@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9e03ad62c7ab6c7d7b6ad6147ca7aa958c85108c0cd78d6729c63a178859309b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2511526710,
+       "hash_b": 1257903653,
+       "name": "q40200010_00_310",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2511526710,
+       "hash_b": 1257903653,
+       "name": "q40200010_00_310",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Bloodbane Isle Demon Extermination",
+      "よし、エリアマスターとして討伐の依頼だ！\r\n<LQEM>の群れが頻繁に目撃されている\r\n少しでも安全に調査を進めるべく、数を減らしておくに越したことはない\r\n念のため<LQVA>匹ほど討伐してくれ"
+     ]
+    }
+   }
+  }
+ }
+}

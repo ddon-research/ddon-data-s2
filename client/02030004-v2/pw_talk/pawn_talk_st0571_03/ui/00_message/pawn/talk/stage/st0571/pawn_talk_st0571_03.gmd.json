@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "テルの近くに落下したアークとは違いますね\r\n魔物の強さも、おそらくずっと上――！",
+      "異形の魔物が現れようとも、私がマスターを\r\nお守りいたします！",
+      "マスター、なにやら怪しげな文様が\r\nあちこちに描かれていますよ",
+      "うむ――！？\r\n今、不意に何者かの声が聞こえたような\r\n気のせいでしょうか",
+      "アーク、ですか\r\n現在のレスタニアには似つかわしくない\r\n建造物です"
+     ]
+    }
+   }
+  }
+ }
+}

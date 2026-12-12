@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "027d4d98e2fdc0e21cec71f31a30d7f8596a153fa8850451c7588284a8955aab"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3184399959,
+       "hash_b": 2293062795,
+       "name": "q21000073_00_392",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3184399959,
+       "hash_b": 2293062795,
+       "name": "q21000073_00_392",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3184399959,
+       "hash_b": 2293062795,
+       "name": "q21000073_00_392",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3184399959,
+       "hash_b": 2293062795,
+       "name": "q21000073_00_392",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3327019326,
+       "hash_b": 1024158377,
+       "name": "q21000073_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1578880841,
+       "hash_b": 1791032086,
+       "name": "q21000073_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 764691345,
+       "hash_b": 2459716055,
+       "name": "q21000073_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Secure the Outpost",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "そういえばクラリッサさん、頭を抱えていたな\r\nもう負傷した者を癒やすのに十分な場所がないとか\r\nだから俺は決めたんだ！　戦わないってな\r\n戦わなきゃケガもせんだろう？\r\nん？　何かおかしいか――？",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

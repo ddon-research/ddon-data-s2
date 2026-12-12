@@ -1,0 +1,757 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c3c5cddbc08f15dcf9e5b885240787a12a8b328dfa17bac09608901d44bbf28b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 326027527,
+       "hash_b": 1494815613,
+       "name": "chat_macro_help_5405",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4051245662,
+       "hash_b": 1481078662,
+       "name": "chat_macro_help_5406",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 430221654,
+       "hash_b": 1485657135,
+       "name": "chat_macro_help_5407",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3306044393,
+       "hash_b": 1554686776,
+       "name": "chat_macro_help_5408",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 768837857,
+       "hash_b": 1549828241,
+       "name": "chat_macro_help_5409",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3759468332,
+       "hash_b": 4126240543,
+       "name": "chat_macro_help_5410",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 147414052,
+       "hash_b": 4114304182,
+       "name": "chat_macro_help_5411",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3940454269,
+       "hash_b": 4100270157,
+       "name": "chat_macro_help_5412",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 33766517,
+       "hash_b": 4105112548,
+       "name": "chat_macro_help_5413",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4118818702,
+       "hash_b": 4141474235,
+       "name": "chat_macro_help_5414",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 492674182,
+       "hash_b": 4128490002,
+       "name": "chat_macro_help_5415",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4283060191,
+       "hash_b": 4149061353,
+       "name": "chat_macro_help_5416",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 395836631,
+       "hash_b": 4152853824,
+       "name": "chat_macro_help_5417",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3409800808,
+       "hash_b": 4087378519,
+       "name": "chat_macro_help_5418",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 601939296,
+       "hash_b": 4083831294,
+       "name": "chat_macro_help_5419",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 4064350639,
+       "hash_b": 3751746287,
+       "name": "chat_macro_help_5420",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 446472871,
+       "hash_b": 3746904390,
+       "name": "chat_macro_help_5421",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 4169888254,
+       "hash_b": 3725286845,
+       "name": "chat_macro_help_5422",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 274121462,
+       "hash_b": 3737222676,
+       "name": "chat_macro_help_5423",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3889549581,
+       "hash_b": 3703018571,
+       "name": "chat_macro_help_5424",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 252207621,
+       "hash_b": 3699226594,
+       "name": "chat_macro_help_5425",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3978277212,
+       "hash_b": 3710112537,
+       "name": "chat_macro_help_5426",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 96600660,
+       "hash_b": 3723096240,
+       "name": "chat_macro_help_5427",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3647508715,
+       "hash_b": 3654158247,
+       "name": "chat_macro_help_5428",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 833954787,
+       "hash_b": 3640927246,
+       "name": "chat_macro_help_5429",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 4235346990,
+       "hash_b": 1888865152,
+       "name": "chat_macro_help_5430",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 347076390,
+       "hash_b": 1885333545,
+       "name": "chat_macro_help_5431",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 4139263103,
+       "hash_b": 1895926994,
+       "name": "chat_macro_help_5432",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 509974391,
+       "hash_b": 1909174139,
+       "name": "chat_macro_help_5433",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3924198540,
+       "hash_b": 1941783844,
+       "name": "chat_macro_help_5434",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 20658052,
+       "hash_b": 1937204877,
+       "name": "chat_macro_help_5435",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3811370205,
+       "hash_b": 1915290230,
+       "name": "chat_macro_help_5436",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 200366037,
+       "hash_b": 1927487967,
+       "name": "chat_macro_help_5437",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3613115754,
+       "hash_b": 1992611528,
+       "name": "chat_macro_help_5438",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1065776738,
+       "hash_b": 1980691809,
+       "name": "chat_macro_help_5439",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3605720233,
+       "hash_b": 2336485647,
+       "name": "chat_macro_help_5440",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1043816353,
+       "hash_b": 2341065382,
+       "name": "chat_macro_help_5441",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3693120760,
+       "hash_b": 2329392733,
+       "name": "chat_macro_help_5442",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 889012208,
+       "hash_b": 2317194740,
+       "name": "chat_macro_help_5443",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3279825931,
+       "hash_b": 2288746411,
+       "name": "chat_macro_help_5444",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 732143363,
+       "hash_b": 2292276226,
+       "name": "chat_macro_help_5445",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3384036442,
+       "hash_b": 2315204857,
+       "name": "chat_macro_help_5446",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 560594770,
+       "hash_b": 2301958992,
+       "name": "chat_macro_help_5447",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 4257443309,
+       "hash_b": 2366827591,
+       "name": "chat_macro_help_5448",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 354344677,
+       "hash_b": 2379796462,
+       "name": "chat_macro_help_5449",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3638147368,
+       "hash_b": 608772192,
+       "name": "chat_macro_help_5450",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 805571104,
+       "hash_b": 612565961,
+       "name": "chat_macro_help_5451",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3524516217,
+       "hash_b": 635266866,
+       "name": "chat_macro_help_5452",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 986606193,
+       "hash_b": 622281883,
+       "name": "chat_macro_help_5453",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3444406666,
+       "hash_b": 660713156,
+       "name": "chat_macro_help_5454",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 630246018,
+       "hash_b": 665554285,
+       "name": "chat_macro_help_5455",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3347519963,
+       "hash_b": 653650326,
+       "name": "chat_macro_help_5456",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 794471123,
+       "hash_b": 641714751,
+       "name": "chat_macro_help_5457",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 4092606572,
+       "hash_b": 572013864,
+       "name": "chat_macro_help_5458",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 455969636,
+       "hash_b": 584195713,
+       "name": "chat_macro_help_5459",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 3398191019,
+       "hash_b": 237458832,
+       "name": "chat_macro_help_5460",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 575796387,
+       "hash_b": 250443321,
+       "name": "chat_macro_help_5461",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3225823226,
+       "hash_b": 263393986,
+       "name": "chat_macro_help_5462",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 681284850,
+       "hash_b": 259600747,
+       "name": "chat_macro_help_5463",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3742926601,
+       "hash_b": 219142964,
+       "name": "chat_macro_help_5464",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 935670785,
+       "hash_b": 231078045,
+       "name": "chat_macro_help_5465",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 3587368792,
+       "hash_b": 211524710,
+       "name": "chat_macro_help_5466",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 1024414800,
+       "hash_b": 206684111,
+       "name": "chat_macro_help_5467",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3785737967,
+       "hash_b": 141969624,
+       "name": "chat_macro_help_5468",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 158889447,
+       "hash_b": 146566001,
+       "name": "chat_macro_help_5469",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 3300856362,
+       "hash_b": 2704114943,
+       "name": "chat_macro_help_5470",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 744661282,
+       "hash_b": 2716313430,
+       "name": "chat_macro_help_5471",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3463803515,
+       "hash_b": 2696528813,
+       "name": "chat_macro_help_5472",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 648593779,
+       "hash_b": 2691948548,
+       "name": "chat_macro_help_5473",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 3509310088,
+       "hash_b": 2718239323,
+       "name": "chat_macro_help_5474",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 972448128,
+       "hash_b": 2731485682,
+       "name": "chat_macro_help_5475",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 3689001689,
+       "hash_b": 2744208649,
+       "name": "chat_macro_help_5476",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 859570641,
+       "hash_b": 2740678304,
+       "name": "chat_macro_help_5477",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 4019622766,
+       "hash_b": 2809960887,
+       "name": "chat_macro_help_5478",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 122364006,
+       "hash_b": 2813770270,
+       "name": "chat_macro_help_5479",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 2679969445,
+       "hash_b": 586819279,
+       "name": "chat_macro_help_5480",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2002822573,
+       "hash_b": 573572454,
+       "name": "chat_macro_help_5481",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 2507634420,
+       "hash_b": 594436509,
+       "name": "chat_macro_help_5482",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 2108343804,
+       "hash_b": 597967412,
+       "name": "chat_macro_help_5483",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 2317997575,
+       "hash_b": 567453803,
+       "name": "chat_macro_help_5484",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 1660183823,
+       "hash_b": 555256770,
+       "name": "chat_macro_help_5485",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

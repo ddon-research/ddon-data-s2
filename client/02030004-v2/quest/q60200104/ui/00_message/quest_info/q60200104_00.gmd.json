@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bb8da1bc6cdd7728df9c9c8bfceb0f365dc25c4c97c0feede5380c0ed4a2679c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1412514002,
+       "hash_b": 3945897283,
+       "name": "q60200104_00_91",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1412514002,
+       "hash_b": 3945897283,
+       "name": "q60200104_00_91",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1861173726,
+       "hash_b": 3535380885,
+       "name": "q60200104_00_1826",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3524169642,
+       "hash_b": 243690899,
+       "name": "q60200104_00_2006",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1247480285,
+       "hash_b": 1498283052,
+       "name": "q60200104_00_2007",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 748400676,
+       "hash_b": 4135684459,
+       "name": "q60200104_00_2008",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3033413203,
+       "hash_b": 2705987796,
+       "name": "q60200104_00_2009",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4139435945,
+       "hash_b": 2238853162,
+       "name": "q60200104_00_1827",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2423946832,
+       "hash_b": 717112685,
+       "name": "q60200104_00_1828",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 137361447,
+       "hash_b": 2104874194,
+       "name": "q60200104_00_1829",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Priest Trial 1",
+      "To learn new Priest tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"Small Cave Tombs\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

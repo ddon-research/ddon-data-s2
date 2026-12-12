@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 293,
+     "polygon_num": 301,
+     "texture_num": 0,
+     "bounding_sphere": [-0.25899506, 36.30685, 0.10815811, 111.91372],
+     "bounding_box": [-106.751915, 18.6768, -110.7596, 0.0, 106.233925, 53.9369, 110.975914, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.25899506, 36.30685, 0.10815811, 154.73596]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 293,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 903,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 292,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.25899506, 36.30685, 0.10815811, 111.91372],
+         "aabb": [-106.751915, 18.6768, -110.7596, 0.0, 106.233925, 53.9369, 110.975914, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.25899506, 36.30685, 0.10815811, 1.0, 106.49292, 17.63005, 110.86775, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:7032-bytes:sha256-of-text:e0fe11c6a12a4069",
+     "indices": "omitted:base64:1806-bytes:sha256-of-text:717b0521485bfc0e"
+    }
+   }
+  }
+ }
+}

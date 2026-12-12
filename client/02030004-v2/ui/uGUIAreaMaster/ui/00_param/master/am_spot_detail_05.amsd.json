@@ -1,0 +1,1640 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 463,
+       "spot_id_name": "Dowe Valley",
+       "item_array": [
+        {
+         "item_id": 8017,
+         "item_id_name": "Beautiful Conch Shell•8017",
+         "item_id_description": "雑多なクラフト用素材\r\nやや珍しい五段層が美しい巻き貝",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7848,
+         "item_id_name": "Blue Alluvial Gold•7848",
+         "item_id_description": "砂系のクラフト用素材\r\n青みがかった金属を含んだ細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7964,
+         "item_id_name": "White Wood•7964",
+         "item_id_description": "木材系のクラフト用素材\r\n白く非常に硬質で折れにくい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7968,
+         "item_id_name": "Pine Lumber•7968",
+         "item_id_description": "木材系のクラフト用素材\r\n上質で密度の高いマツの木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7979,
+         "item_id_name": "Blue Flower•7979",
+         "item_id_description": "草花系のクラフト用素材\r\n青い花弁とわずかな魔力を持つ草花",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7978,
+         "item_id_name": "Red Sage•7978",
+         "item_id_description": "草花系のクラフト用素材\r\n鮮やかな赤い葉と薬効をもつハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7977,
+         "item_id_name": "Yellow Thyme•7977",
+         "item_id_description": "草花系のクラフト用素材\r\n細かい葉と効能を持つ黄色のハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 1,
+         "enemy_group_id_name": "Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 27,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 6,
+         "enemy_group_id_name": "Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 29,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 8,
+         "enemy_group_id_name": "Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 29,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 31,
+         "enemy_group_id_name": "Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 40,
+         "enemy_group_id_name": "Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 29,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 27,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 27,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 54,
+         "enemy_group_id_name": "Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 53,
+         "enemy_group_id_name": "Stout Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 27,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 22,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 67,
+         "enemy_group_id_name": "Rogue Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 32,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 136,
+         "enemy_group_id_name": "Rogue Seeker",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 31,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 138,
+         "enemy_group_id_name": "Rogue Healer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 32,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 140,
+         "enemy_group_id_name": "Rogue Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 33,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 161,
+         "enemy_group_id_name": "Goblin Bomber",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 159,
+         "enemy_group_id_name": "Killer Bee",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 27,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 98,
+         "enemy_group_id_name": "Ogre",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 31,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 95,
+         "enemy_group_id_name": "Brute Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 113,
+         "enemy_group_id_name": "Buck",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 112,
+         "enemy_group_id_name": "Doe",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 111,
+         "enemy_group_id_name": "Ox",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 474,
+       "spot_id_name": "Dreed Castle",
+       "item_array": [
+        {
+         "item_id": 9062,
+         "item_id_name": "Cerussite•9062",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白くつるりとした特殊鉛を含む鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7904,
+         "item_id_name": "Topaz•7904",
+         "item_id_description": "宝石系のクラフト用素材\r\n橙色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7900,
+         "item_id_name": "Ruby•7900",
+         "item_id_description": "宝石系のクラフト用素材\r\n赤く輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7894,
+         "item_id_name": "Agate•7894",
+         "item_id_description": "宝石系のクラフト用素材\r\n不透明な朱の縞目模様がある宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7969,
+         "item_id_name": "Sequoia Wood•7969",
+         "item_id_description": "木材系のクラフト用素材\r\n非常に大きく育った巨木の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7964,
+         "item_id_name": "White Wood•7964",
+         "item_id_description": "木材系のクラフト用素材\r\n白く非常に硬質で折れにくい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7997,
+         "item_id_name": "Fiend's Perch•7997",
+         "item_id_description": "キノコ系のクラフト用素材\r\n深い森の奥地にのみ生育する大キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 5,
+         "enemy_group_id_name": "Goblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 40,
+         "enemy_group_id_name": "Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 32,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 161,
+         "enemy_group_id_name": "Goblin Bomber",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 98,
+         "enemy_group_id_name": "Ogre",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 492,
+       "spot_id_name": "Catacombs",
+       "item_array": [
+        {
+         "item_id": 10676,
+         "item_id_name": "Unspecified Jewelry",
+         "item_id_description": "何らかの「ジュエリー」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7868,
+         "item_id_name": "Phantom Ore•7868",
+         "item_id_description": "鉱石系のクラフト用素材\r\n蒼白い輝きを帯びた不思議な石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7902,
+         "item_id_name": "Lapis Lazuli•7902",
+         "item_id_description": "宝石系のクラフト用素材\r\n青に金の縞目がある魔力を宿す宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 37,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 33,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 331,
+         "enemy_named_id_name": "Catacombs Priest",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 542,
+       "spot_id_name": "Abandoned Underground Passage",
+       "item_array": [
+        {
+         "item_id": 7829,
+         "item_id_name": "Healing Drop•7829",
+         "item_id_description": "液体系のクラフト用素材\r\nわずかな生命力の宿る不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9062,
+         "item_id_name": "Cerussite•9062",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白くつるりとした特殊鉛を含む鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7868,
+         "item_id_name": "Phantom Ore•7868",
+         "item_id_description": "鉱石系のクラフト用素材\r\n蒼白い輝きを帯びた不思議な石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7990,
+         "item_id_name": "Bluecurrant•7990",
+         "item_id_description": "草花系のクラフト用素材\r\n青い果汁と効能の詰まった小果実",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7979,
+         "item_id_name": "Blue Flower•7979",
+         "item_id_description": "草花系のクラフト用素材\r\n青い花弁とわずかな魔力を持つ草花",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 40,
+         "enemy_group_id_name": "Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 54,
+         "enemy_group_id_name": "Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 36,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 68,
+         "enemy_group_id_name": "Leech",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 67,
+         "enemy_group_id_name": "Rogue Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 137,
+         "enemy_group_id_name": "Rogue Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 138,
+         "enemy_group_id_name": "Rogue Healer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 139,
+         "enemy_group_id_name": "Rogue Defender",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 140,
+         "enemy_group_id_name": "Rogue Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 98,
+         "enemy_group_id_name": "Ogre",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 95,
+         "enemy_group_id_name": "Brute Ape",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 38,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 548,
+       "spot_id_name": "Howling Wind Cave",
+       "item_array": [
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7829,
+         "item_id_name": "Healing Drop•7829",
+         "item_id_description": "液体系のクラフト用素材\r\nわずかな生命力の宿る不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7861,
+         "item_id_name": "Hematite•7861",
+         "item_id_description": "鉱石系のクラフト用素材\r\n赤みを帯びた金属を含む頑丈な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7863,
+         "item_id_name": "Drilled Ore•7863",
+         "item_id_description": "鉱石系のクラフト用素材\r\n幾何学模様の金属を含む不思議な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7894,
+         "item_id_name": "Agate•7894",
+         "item_id_description": "宝石系のクラフト用素材\r\n不透明な朱の縞目模様がある宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7903,
+         "item_id_name": "Onyx•7903",
+         "item_id_description": "宝石系のクラフト用素材\r\n黒く艶やかな魅力をもつ宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 31,
+         "enemy_group_id_name": "Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 32,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 31,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 31,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 75,
+         "enemy_group_id_name": "Colossus",
+         "enemy_named_id": 341,
+         "enemy_named_id_name": "Snoring ",
+         "level": 33,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 33,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 15,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 549,
+       "spot_id_name": "Cliff Tunnels",
+       "item_array": [
+        {
+         "item_id": 7846,
+         "item_id_name": "Forest Chernozem•7846",
+         "item_id_description": "砂系のクラフト用素材\r\n森の奥地で採れる柔らかい土",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7868,
+         "item_id_name": "Phantom Ore•7868",
+         "item_id_description": "鉱石系のクラフト用素材\r\n蒼白い輝きを帯びた不思議な石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7861,
+         "item_id_name": "Hematite•7861",
+         "item_id_description": "鉱石系のクラフト用素材\r\n赤みを帯びた金属を含む頑丈な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7894,
+         "item_id_name": "Agate•7894",
+         "item_id_description": "宝石系のクラフト用素材\r\n不透明な朱の縞目模様がある宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7995,
+         "item_id_name": "High Quality Gala Mushroom•7995",
+         "item_id_description": "キノコ系のクラフト用素材\r\n精力増進作用のある特上のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 53,
+         "enemy_group_id_name": "Stout Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 136,
+         "enemy_group_id_name": "Rogue Seeker",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 137,
+         "enemy_group_id_name": "Rogue Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 161,
+         "enemy_group_id_name": "Goblin Bomber",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 31,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 565,
+       "spot_id_name": "Dreed Waterway Ruins",
+       "item_array": [
+        {
+         "item_id": 7826,
+         "item_id_name": "Stagnant Water•7826",
+         "item_id_description": "液体系のクラフト用素材\r\n通常の水より比重の重い濁った水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7847,
+         "item_id_name": "Hematite Sand•7847",
+         "item_id_description": "砂系のクラフト用素材\r\n赤みのある鉄分を含んだ硬い砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7902,
+         "item_id_name": "Lapis Lazuli•7902",
+         "item_id_description": "宝石系のクラフト用素材\r\n青に金の縞目がある魔力を宿す宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7995,
+         "item_id_name": "High Quality Gala Mushroom•7995",
+         "item_id_description": "キノコ系のクラフト用素材\r\n精力増進作用のある特上のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 16,
+         "enemy_group_id_name": "Slime",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 33,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 17,
+         "enemy_group_id_name": "Deep Slime",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 570,
+       "spot_id_name": "Valley Chapel",
+       "item_array": [
+        {
+         "item_id": 7829,
+         "item_id_name": "Healing Drop•7829",
+         "item_id_description": "液体系のクラフト用素材\r\nわずかな生命力の宿る不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7828,
+         "item_id_name": "White Liquor•7828",
+         "item_id_description": "液体系のクラフト用素材\r\n穀物などから作られた酒種液。エールの元",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 40,
+         "enemy_group_id_name": "Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 32,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 32,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 15,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 32,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 588,
+       "spot_id_name": "Supply Store Ruins",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 54,
+         "enemy_group_id_name": "Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 53,
+         "enemy_group_id_name": "Stout Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 589,
+       "spot_id_name": "Wine Cellar Ruins",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 29,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 8,
+         "enemy_group_id_name": "Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 29,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 590,
+       "spot_id_name": "Sealed Old Well",
+       "item_array": [
+        {
+         "item_id": 7981,
+         "item_id_name": "Moonglow•7981",
+         "item_id_description": "草花系のクラフト用素材\r\n洞窟内など暗いところでのみ自生する",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 27,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 591,
+       "spot_id_name": "Knights' Old Guardhouse",
+       "item_array": [
+        {
+         "item_id": 7828,
+         "item_id_name": "White Liquor•7828",
+         "item_id_description": "液体系のクラフト用素材\r\n穀物などから作られた酒種液。エールの元",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7827,
+         "item_id_name": "Red Liquor•7827",
+         "item_id_description": "液体系のクラフト用素材\r\n果実から作られた酒種液。ワインの元",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7967,
+         "item_id_name": "Cedar Wood•7967",
+         "item_id_description": "木材系のクラフト用素材\r\n北部の頑丈な針葉樹の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 20,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 663,
+       "spot_id_name": "Partly-Dug Well",
+       "item_array": [
+        {
+         "item_id": 7829,
+         "item_id_name": "Healing Drop•7829",
+         "item_id_description": "液体系のクラフト用素材\r\nわずかな生命力の宿る不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7825,
+         "item_id_name": "Clear Spring Water•7825",
+         "item_id_description": "液体系のクラフト用素材\r\n特に純粋で清らかな水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7899,
+         "item_id_name": "Sapphire•7899",
+         "item_id_description": "宝石系のクラフト用素材\r\n青く輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7979,
+         "item_id_name": "Blue Flower•7979",
+         "item_id_description": "草花系のクラフト用素材\r\n青い花弁とわずかな魔力を持つ草花",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7981,
+         "item_id_name": "Moonglow•7981",
+         "item_id_description": "草花系のクラフト用素材\r\n洞窟内など暗いところでのみ自生する",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 53,
+         "enemy_group_id_name": "Stout Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 27,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 25,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 696,
+       "spot_id_name": "Dreed Connecting Passage",
+       "item_array": [
+        {
+         "item_id": 13479,
+         "item_id_name": "Unappraised Star Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7795,
+         "item_id_name": "Blood Orb",
+         "item_id_description": "かつての戦いで白竜の\r\n流した血液が結晶化したもの",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7826,
+         "item_id_name": "Stagnant Water•7826",
+         "item_id_description": "液体系のクラフト用素材\r\n通常の水より比重の重い濁った水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 833,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 833,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 115,
+         "enemy_group_id_name": "Skull Lord",
+         "enemy_named_id": 833,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 54,
+         "enemy_group_id_name": "Undead",
+         "enemy_named_id": 833,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 51,
+         "enemy_group_id_name": "Warrior Undead",
+         "enemy_named_id": 833,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 202,
+         "enemy_group_id_name": "Eliminator",
+         "enemy_named_id": 1090,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 833,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 48,
+         "enemy_group_id_name": "Frost Corpse Punisher",
+         "enemy_named_id": 833,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 1090,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 86,
+         "enemy_group_id_name": "Nightmare",
+         "enemy_named_id": 834,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 1090,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 100,
+         "enemy_group_id_name": "Witch",
+         "enemy_named_id": 1090,
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 698,
+       "spot_id_name": "Forsaken Well",
+       "item_array": [
+        {
+         "item_id": 11802,
+         "item_id_name": "Strong Adhesive Paste•11802",
+         "item_id_description": "液体系のクラフト用素材\r\n有機系の素材から取り出した強力な接着剤",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11801,
+         "item_id_name": "Viscous Meat•11801",
+         "item_id_description": "肉系のクラフト用素材\r\n腐敗するうちに強烈な粘り気をもった肉",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 847,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 43,
+         "enemy_group_id_name": "Giant Sulfur Saurian",
+         "enemy_named_id": 847,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 847,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 847,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 200,
+         "enemy_group_id_name": "Large Newt",
+         "enemy_named_id": 847,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 211,
+         "enemy_group_id_name": "Gargoyle",
+         "enemy_named_id": 847,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 17,
+         "enemy_group_id_name": "Deep Slime",
+         "enemy_named_id": 847,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 1079,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 251,
+         "enemy_group_id_name": "Medusa",
+         "enemy_named_id": 848,
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 826,
+       "spot_id_name": "Knights' Depot Ruins",
+       "item_array": [
+        {
+         "item_id": 9064,
+         "item_id_name": "Northern Oregano•9064",
+         "item_id_description": "草花系のクラフト用素材\r\n北部の荒れ地に根付いたハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7827,
+         "item_id_name": "Red Liquor•7827",
+         "item_id_description": "液体系のクラフト用素材\r\n果実から作られた酒種液。ワインの元",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 190,
+         "enemy_group_id_name": "Flame Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 195,
+         "enemy_group_id_name": "Flame Skeleton Brute",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 43,
+         "enemy_group_id_name": "Giant Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 203,
+         "enemy_group_id_name": "Flame Corpse Punisher",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 207,
+         "enemy_group_id_name": "Flame Corpse Torturer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 208,
+         "enemy_group_id_name": "Bolt Corpse Torturer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 76,
+         "enemy_group_id_name": "Armored Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 628,
+       "spot_id_name": "White Sands Riverbank",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 218,
+         "enemy_named_id_name": "Strange",
+         "level": 30,
+         "rank": 3
+        },
+        {
+         "enemy_group_id": 43,
+         "enemy_group_id_name": "Giant Sulfur Saurian",
+         "enemy_named_id": 219,
+         "enemy_named_id_name": "Sulfur Tiger-Tail",
+         "level": 32,
+         "rank": 3
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 629,
+       "spot_id_name": "Dreed Watchtower",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 220,
+         "enemy_named_id_name": "Snow Gura Harpy",
+         "level": 30,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 630,
+       "spot_id_name": "The Songstress' Cliff Perch",
+       "item_array": [
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 89,
+         "enemy_group_id_name": "Sphinx",
+         "enemy_named_id": 221,
+         "enemy_named_id_name": "Demon Songtress Lorelei",
+         "level": 40,
+         "rank": 9
+        }
+       ]
+      },
+      {
+       "spot_id": 813,
+       "spot_id_name": "Bowered Stone Statues",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 211,
+         "enemy_group_id_name": "Gargoyle",
+         "enemy_named_id": 897,
+         "enemy_named_id_name": "Grove Statue Demon",
+         "level": 68,
+         "rank": 12
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

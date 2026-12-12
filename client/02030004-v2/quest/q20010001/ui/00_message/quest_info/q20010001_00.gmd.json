@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "69c3aa243a8d09a5a7b1fd0cf2c4a5788c4bb0f2d71a0402abd9150aeefd57e8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1248846466,
+       "hash_b": 1461793519,
+       "name": "q20010001_00_31",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1248846466,
+       "hash_b": 1461793519,
+       "name": "q20010001_00_31",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1248846466,
+       "hash_b": 1461793519,
+       "name": "q20010001_00_31",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1248846466,
+       "hash_b": 1461793519,
+       "name": "q20010001_00_31",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2162408892,
+       "hash_b": 2562129213,
+       "name": "q20010001_00_814",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3722844007,
+       "hash_b": 521823913,
+       "name": "q20010001_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3911736065,
+       "hash_b": 2497921199,
+       "name": "q20010001_00_1134",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1990867484,
+       "hash_b": 1249717163,
+       "name": "q20010001_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Boat's Buddy",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "報告によると<NAME AREA>で\r\nトラブルに遭った者が協力者を求めているようだ",
+      "手持ちが尽きて宿に泊まれなくなったので\r\nやむなく海岸にある廃船で休もうとしたんです\r\nそしたら必死の形相の男性がやってきて\r\n「そこに入るな、危ないぞ！」って――\r\n何か大切なものでも隠してるんですかね？\r\nそれともまだあの船、使うつもりなんでしょうか",
+      "Defeat the beasts that appear along the beach",
+      "Defeat the enemy encountered",
+      "Defeat the newly appeared enemy",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5c9b7d79a25d12f6372605c56704d109836199304303738e0a5c4e9b6deef3f0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2828053208,
+       "hash_b": 608130332,
+       "name": "HISTORY_STEP_60",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　メルゴダへ乗り込んだ者たちからの報告が届く。デ\r\nィアマンテスは街の一角に封じられているが、その封\r\n印が、ほどなく内部から解かれそうな気配らしい\r\n\r\n　そこでテオドールたちが立案したのは、外から積極\r\n的に封印を解き、ディアマンテスに先制するという作\r\n戦だった\r\n\r\n　完全なる復活を遂げてしまえばディアマンテスの力\r\nは計り知れない。彼らの作戦には一理ある。問題は、\r\n事を一気に進めて、敵を圧倒することができるか否\r\nか\r\n\r\n　もし失敗した場合に予想される被害。判断を委ねら\r\nれたわたしは大会議を召集することにした。検討を要\r\n請するわけではない。覚悟を促すためだ"
+     ]
+    }
+   }
+  }
+ }
+}

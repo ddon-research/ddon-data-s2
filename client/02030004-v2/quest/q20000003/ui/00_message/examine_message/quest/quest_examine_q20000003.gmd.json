@@ -1,0 +1,30 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ナンシーに営業許可証を渡した",
+      "キトリッジに営業許可証を渡した",
+      "モーリスに営業許可証を渡した",
+      "ファーガソンに営業許可証を渡した",
+      "コレットに営業許可証を渡した",
+      "キャメロンに営業許可証を渡した",
+      "ヴァイスロットに営業許可証を渡した",
+      "トニオに営業許可証を渡した"
+     ]
+    }
+   }
+  }
+ }
+}

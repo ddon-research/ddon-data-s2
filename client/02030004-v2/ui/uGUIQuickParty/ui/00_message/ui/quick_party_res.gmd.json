@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7e5f72853e2460d04009aee6dc82bf1bc343e58f536d3164536df7628cf5c749"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1679208619,
+       "hash_b": 121773196,
+       "name": "quick_party_matching",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3240443145,
+       "hash_b": 79486266,
+       "name": "quick_party_ready",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Searching for a match...",
+      "一定時間内に準備完了してください"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d9f4fa9f92df4440c0ca5e92975b70fa8beab0cf25a3e4b0f3b37d23fae5a837"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2585877379,
+       "hash_b": 558015686,
+       "name": "AREA_RANK_REWARD_276",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1929177227,
+       "hash_b": 562595695,
+       "name": "AREA_RANK_REWARD_277",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2924902964,
+       "hash_b": 632254584,
+       "name": "AREA_RANK_REWARD_278",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1183566140,
+       "hash_b": 627397585,
+       "name": "AREA_RANK_REWARD_279",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3732799487,
+       "hash_b": 2687094528,
+       "name": "AREA_RANK_REWARD_280",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 916475127,
+       "hash_b": 2699291817,
+       "name": "AREA_RANK_REWARD_281",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3568803758,
+       "hash_b": 2713552978,
+       "name": "AREA_RANK_REWARD_282",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1013591206,
+       "hash_b": 2708974587,
+       "name": "AREA_RANK_REWARD_283",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3421060957,
+       "hash_b": 2734768548,
+       "name": "AREA_RANK_REWARD_284",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 590646357,
+       "hash_b": 2748015117,
+       "name": "AREA_RANK_REWARD_285",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3240320780,
+       "hash_b": 2727675638,
+       "name": "AREA_RANK_REWARD_286",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 704572420,
+       "hash_b": 2724144479,
+       "name": "AREA_RANK_REWARD_287",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4115955387,
+       "hash_b": 2792936008,
+       "name": "AREA_RANK_REWARD_288",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 495570355,
+       "hash_b": 2796745185,
+       "name": "AREA_RANK_REWARD_289",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3494816382,
+       "hash_b": 253959791,
+       "name": "AREA_RANK_REWARD_290",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods\r\nUnblock area \"<SPOT 893>\"",
+      "New powerful enemy at \"<SPOT 918>\"",
+      "New powerful enemy at \"<SPOT 919>\"",
+      "Unblock area \"<SPOT 894>\"",
+      "New powerful enemy at \"<SPOT 920>\"",
+      "New powerful enemy at \"<SPOT 921>\"\r\nRestore path \"bridge heading to the east area\"\r\n",
+      "Unblock area \"<SPOT 895>\"",
+      "New collectable item \"White Bone Rock\" appears",
+      "New powerful enemy at \"<SPOT 922>\"",
+      "Support goods rank up",
+      "封鎖エリアが開放《<SPOT 904>》\r\n封鎖エリアが開放《<SPOT 898>》\r\n封鎖交通路が復旧《ファーラナ高地の崖崩れ》",
+      "新たな強敵が出現《<SPOT 924>》\r\n封鎖エリアが開放《<SPOT 901>》",
+      "Unblock area \"<SPOT 900>\"",
+      "New powerful enemy at \"<SPOT 923>\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a5780b5ebb6f506c6dd3a05cad3fb5ba5deb3d2e6d913cfe8299879c2c0650b2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2486621522,
+       "hash_b": 579430061,
+       "name": "NORMAL_SKILL_INFO_07_103",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3288513625,
+       "hash_b": 1758973533,
+       "name": "NORMAL_SKILL_INFO_07_104",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 378412225,
+       "hash_b": 889405910,
+       "name": "NORMAL_SKILL_INFO_07_105",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3127573288,
+       "hash_b": 3548303691,
+       "name": "NORMAL_SKILL_INFO_07_106",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1759927216,
+       "hash_b": 2393530048,
+       "name": "NORMAL_SKILL_INFO_07_107",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 436349246,
+       "hash_b": 1203994795,
+       "name": "NORMAL_SKILL_INFO_07_108",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3364784550,
+       "hash_b": 437718816,
+       "name": "NORMAL_SKILL_INFO_07_109",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3335824749,
+       "hash_b": 3200481303,
+       "name": "NORMAL_SKILL_INFO_07_110",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 341313013,
+       "hash_b": 3809998748,
+       "name": "NORMAL_SKILL_INFO_07_111",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3099386396,
+       "hash_b": 90859265,
+       "name": "NORMAL_SKILL_INFO_07_112",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "大剣で斬りつける\r\n攻撃を当てることで連続斬りが可能",
+      "大剣で広範囲に対して斬撃を放つ\r\n攻撃を当てることで連続斬りが可能",
+      "振り上げた大剣に力を溜め、振り下ろす\r\n溜め満了の瞬間にボタンを離すと威力大幅上昇\r\nリベンジゲージ蓄積量に応じて、さらに威力が増加\r\n<COL ffdc78>LV UPでさらに攻撃威力が上昇する\r\n＜真・魔人斬り＞に進化</COL>",
+      "振り上げた大剣に力を溜め、渾身の力で振り下ろす\r\n溜め満了の瞬間にボタンを離すと威力大幅上昇\r\nリベンジゲージ蓄積量に応じて、さらに威力が増加",
+      "身を固め、敵の攻撃に耐える\r\n攻撃を受けとめるとリベンジゲージが増加する",
+      "腰を落とした姿勢で構え、\r\n近接してきた仲間を上方に放りあげる",
+      "空中で大剣の一撃を振るう",
+      "空中から多段ヒット性能を持つ振り下ろし攻撃を放つ\r\n高所から行うことで威力が上昇する",
+      "転倒を回避し体勢を立て直す",
+      "While clinging to an enemy, the user readies the\r\nblade briefly, and delivers a single devastating blow."
+     ]
+    }
+   }
+  }
+ }
+}

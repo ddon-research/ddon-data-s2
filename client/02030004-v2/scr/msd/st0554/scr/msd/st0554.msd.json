@@ -1,0 +1,23 @@
+{
+ "class": "rMapSpotData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "map_spot_data": {
+    "V0": {
+     "data": [
+      {
+       "pos": [0.0, -331.0, -11995.0],
+       "mess_id": 573,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

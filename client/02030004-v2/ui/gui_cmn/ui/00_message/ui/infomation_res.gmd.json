@@ -1,0 +1,577 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "26a8d995f1b06acc0a4570e5f50e864341e1fea55192084633a62d0aa43efb91"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3457147947,
+       "hash_b": 316393870,
+       "name": "info_party_invite",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 869504419,
+       "hash_b": 3670047578,
+       "name": "info_party_invite_list",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2395084491,
+       "hash_b": 3983553861,
+       "name": "info_friend_req",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3817162438,
+       "hash_b": 3857390290,
+       "name": "info_friend_req_list",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2123626728,
+       "hash_b": 1063408648,
+       "name": "info_clan_invite",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2276214627,
+       "hash_b": 3490706873,
+       "name": "info_clan_invite_list",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 622204566,
+       "hash_b": 560745677,
+       "name": "info_clan_mission",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2268439367,
+       "hash_b": 4151199513,
+       "name": "info_clan_mission_list",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1803953,
+       "hash_b": 8453120,
+       "name": "info_clan_levelup",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1988948667,
+       "hash_b": 3490495424,
+       "name": "info_clan_levelup_list",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3413556504,
+       "hash_b": 216858384,
+       "name": "info_group_invite",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1354319389,
+       "hash_b": 1666120699,
+       "name": "info_group_invite_list",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1278930573,
+       "hash_b": 2609744424,
+       "name": "info_mail",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2564743769,
+       "hash_b": 79243191,
+       "name": "info_mail_list",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2485565836,
+       "hash_b": 3253942612,
+       "name": "info_news",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3461277918,
+       "hash_b": 1546318890,
+       "name": "info_news_list",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3766644028,
+       "hash_b": 4246975202,
+       "name": "info_full_member",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1454454477,
+       "hash_b": 2251525073,
+       "name": "info_full_member_list",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3403379823,
+       "hash_b": 2466678390,
+       "name": "info_tutorial",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3184353870,
+       "hash_b": 353666197,
+       "name": "info_tutorial_list",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2111056581,
+       "hash_b": 3882600799,
+       "name": "info_wait_quest",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2122259255,
+       "hash_b": 3939308007,
+       "name": "info_wait_quest_list",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 432605670,
+       "hash_b": 2050786703,
+       "name": "info_achieve",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1818599294,
+       "hash_b": 2174914224,
+       "name": "info_achieve_list",
+       "link": 9
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3207660411,
+       "hash_b": 3528294815,
+       "name": "info_achieve_unlock",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 384777960,
+       "hash_b": 407396383,
+       "name": "info_achieve_unlock_list",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1858245184,
+       "hash_b": 271916371,
+       "name": "info_craft_finish",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3558952523,
+       "hash_b": 3639306986,
+       "name": "info_quest_end",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 4195206535,
+       "hash_b": 4160363548,
+       "name": "info_propose_quit_contents",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1241155232,
+       "hash_b": 1018698140,
+       "name": "info_propose_quit_contents_list",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 4163467890,
+       "hash_b": 2298908372,
+       "name": "info_quick_ready_wait_list",
+       "link": 18
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2958189783,
+       "hash_b": 1072517661,
+       "name": "info_entry_board_ready_wait_list",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3662181455,
+       "hash_b": 3217018476,
+       "name": "info_quest_end_list",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1994631681,
+       "hash_b": 2088544529,
+       "name": "info_entry_board_time_extension_list",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 397339166,
+       "hash_b": 3942609125,
+       "name": "info_party_entry_accepted_list",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1190118108,
+       "hash_b": 3649357453,
+       "name": "info_clan_req",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3498085595,
+       "hash_b": 2665510943,
+       "name": "info_clan_req_info",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 609568756,
+       "hash_b": 1292266461,
+       "name": "info_clan_join_other",
+       "link": 23
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2980254137,
+       "hash_b": 2856206985,
+       "name": "info_clan_join",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3962978268,
+       "hash_b": 1247421914,
+       "name": "info_clan_chg_master",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2405347279,
+       "hash_b": 2221474744,
+       "name": "info_clan_chg_leader",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1610538322,
+       "hash_b": 3008183281,
+       "name": "info_pt_leader_leave_list",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2646089946,
+       "hash_b": 594209941,
+       "name": "info_pt_leader_leave",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 2589182092,
+       "hash_b": 490247646,
+       "name": "info_bazzar_dealed",
+       "link": 34
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 571651616,
+       "hash_b": 1197374063,
+       "name": "info_party_invite_pop",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 4079073203,
+       "hash_b": 827331011,
+       "name": "info_caplink_chat",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1777087305,
+       "hash_b": 1288841796,
+       "name": "info_caplink_maintenance",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 2201627584,
+       "hash_b": 2899192630,
+       "name": "info_caplink_friend_online",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 1559050159,
+       "hash_b": 3396044150,
+       "name": "info_caplink_friend_request",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 2024378646,
+       "hash_b": 2009429638,
+       "name": "info_caplink_friend_consent",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1241843591,
+       "hash_b": 655541344,
+       "name": "info_caplink_invite",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 4090672195,
+       "hash_b": 345781666,
+       "name": "info_caplink_message",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 347232356,
+       "hash_b": 3080458755,
+       "name": "info_caplink_friend_modify",
+       "link": 10
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2585355779,
+       "hash_b": 1908830078,
+       "name": "info_caplink_invite_detail",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3525372843,
+       "hash_b": 2091851458,
+       "name": "info_caplink_friend_online_detail",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 4072652770,
+       "hash_b": 2364744241,
+       "name": "info_caplink_friend_content_detail",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 2743588643,
+       "hash_b": 2069467722,
+       "name": "info_entry_invitation",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 819837564,
+       "hash_b": 3250433365,
+       "name": "info_entry_invitation_list",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 3874615335,
+       "hash_b": 4213073880,
+       "name": "info_clan_invite_direct",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 775612635,
+       "hash_b": 2332701167,
+       "name": "info_clan_invite_list_direct",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 1130890309,
+       "hash_b": 3651627085,
+       "name": "info_dlc_station_not_receive",
+       "link": 13
+      }
+     ],
+     "messages": [
+      "<NAME TARGET> has invited you to join a party",
+      "<NAME TARGET> has invited you to join a party",
+      "<NAME TARGET> has sent you a friend request",
+      "There is a friend request",
+      "<NAME TARGET> has sent you a clan invite",
+      "There is a clan invitation",
+      "<NAME CLANMISSION> was achieved!",
+      "<NAME CLANMISSION> was achieved!",
+      "The clan level has reached <VAL>!",
+      "The clan history has been updated",
+      "<NAME TARGET> has invited you to a group chat",
+      "<NAME TARGET> has invited you to a group chat",
+      "New mail has arrived",
+      "There is unread / unclaimed mail",
+      "Lestania News has been updated",
+      "Lestania News has been updated",
+      "Entry members is now full",
+      "Entry members is now full",
+      "Tutorial: <NAME TUTORIAL>",
+      "Tutorial: <NAME TUTORIAL>",
+      "There are quest orders waiting",
+      "There are quest orders waiting for quest <VAL>",
+      "You have earned an achievement",
+      "<NAME ACHIEVE> has been earned",
+      "A new achievement has been unlocked",
+      "A new achievement has been unlocked",
+      "A craft has completed",
+      "A quest has been canceled because the delivery time period has ended",
+      "There is a proposal to withdraw from the content",
+      "A proposal to withdraw from the content has arrived",
+      "The quick party is ready",
+      "The entryboard is ready",
+      "A quest has been canceled because the delivery time period has ended",
+      "Entryboard recruitment time can be extended",
+      "The leader has accepted the party request",
+      "<NAME TARGET> has requested to join the clan",
+      "There is an application to join the clan",
+      "<NAME TARGET> has joined the clan",
+      "<NAME TARGET> has joined the clan",
+      "<NAME TARGET> has become the new clan master",
+      "<NAME TARGET> has become a new clan leader",
+      "The party leader is missing",
+      "The party leader is missing.\r\nPlease set the party leader in an inn, at the White Dragon Temple, or at a Riftstone",
+      "<NAME ITEM> has sold at the bazaar",
+      "There are party invitations",
+      "Caplink: There is a new chat",
+      "Caplink will enter maintenance at <VAL>",
+      "Caplink: A friend has come online",
+      "Caplink: A friend request has arrived",
+      "カプリンク：カプトモが増えました〈info_caplink_friend_consent〉",
+      "カプリンク：ゲーム招待メッセージが届いています〈info_caplink_invite〉",
+      "カプリンク：メッセージが届いています〈info_caplink_message〉",
+      "カプリンク：カプトモがプロフィールを変更しました〈info_caplink_friend_modify〉",
+      "カプリンク：%sからゲーム招待メッセージが届いています〈info_caplink_invite_detail〉",
+      "カプリンク：%sがオンラインになりました〈info_caplink_friend_online_detail〉",
+      "カプリンク：%sとカプトモになりました〈info_caplink_friend_content_detail〉",
+      "<NAME TARGET>からエントリーボードに招待されました〈info_entry_invitation〉",
+      "<NAME TARGET>からエントリーボードへの招待があります〈info_entry_invitation_list〉",
+      "<NAME TARGET>からクランへの直接招待があります〈info_clan_invite_direct〉",
+      "クランから直接招待があります〈info_clan_invite_list_direct〉",
+      "DLC Stationに未受け取りのダウンロードコンテンツがあります〈info_dlc_station_not_receive〉"
+     ]
+    }
+   }
+  }
+ }
+}

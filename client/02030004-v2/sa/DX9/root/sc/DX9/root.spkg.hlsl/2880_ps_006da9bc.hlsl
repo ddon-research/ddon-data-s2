@@ -1,0 +1,57 @@
+float4 CBGodRaysFilter__packed0 : register(c2);
+float4 CBGodRaysFilter__packed2 : register(c3);
+float4 CBGodRaysFilter__packed4 : register(c4);
+float4 CBHDRFactor__packed0 : register(c1);
+sampler2D SSBorderLinear__tBaseMap : register(s0);
+
+void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    r0 = tex2D(SSBorderLinear__tBaseMap, v0);
+    r0.xyz = r0.xyz * r0.xyz;
+    r0.w = 1.0 / r0.w;
+    r0.xyz = r0.www * r0.xyz;
+    r0.xyz = r0.xyz * CBHDRFactor__packed0.www;
+    r0.w = dot(r0.xyz, float3(0.299, 0.587, 0.114));
+    r1.x = -r0.w + CBGodRaysFilter__packed4.x;
+    r0.w = -r0.w + CBGodRaysFilter__packed2.y;
+    r0.xyz = (r0.www >= 0 ? float3(0.0, 0.0, 0.0) : r0.xyz);
+    oC0.w = (r1.x >= 0 ? 0.0 : 1.0);
+    r1.xy = CBGodRaysFilter__packed0.xy + -v0;
+    r0.w = 1.0 / r1.x;
+    r1.x = dot(r1.xy, r1.xy) + 0.0;
+    r1.x = rsqrt(r1.x);
+    r1.y = r0.w * -v0.x;
+    r2.y = lerp(v0.y, CBGodRaysFilter__packed0.y, r1.y);
+    r2.xz = float2(0.0, 1.0);
+    r1.yz = (CBGodRaysFilter__packed0.xx >= 0 ? CBGodRaysFilter__packed0.xy : r2.xy);
+    r1.w = -r1.y + 1.0;
+    r2.xy = float2(1.0, 1.0) + -v0;
+    r0.w = r0.w * r2.x;
+    r2.w = lerp(v0.y, CBGodRaysFilter__packed0.y, r0.w);
+    r1.yz = (r1.ww >= 0 ? r1.yz : r2.zw);
+    r0.w = r1.z + -v0.y;
+    r0.w = 1.0 / r0.w;
+    r1.w = r0.w * r2.y;
+    r0.w = r0.w * -v0.y;
+    r2.x = lerp(v0.x, r1.y, r0.w);
+    r2.z = lerp(v0.x, r1.y, r1.w);
+    r2.yw = float2(0.0, 1.0);
+    r1.yz = (r1.zz >= 0 ? r1.yz : r2.xy);
+    r0.w = -r1.z + 1.0;
+    r1.yz = (r0.ww >= 0 ? r1.yz : r2.zw);
+    r1.yz = r1.yz + -v0;
+    r0.w = dot(r1.yz, r1.yz) + 0.0;
+    r0.w = rsqrt(r0.w);
+    r0.w = 1.0 / r0.w;
+    r0.w = r1.x * r0.w;
+    r0.xyz = r0.www * r0.xyz;
+    r0.x = rsqrt(r0.x);
+    oC0.x = 1.0 / r0.x;
+    r0.x = rsqrt(r0.y);
+    r0.y = rsqrt(r0.z);
+    oC0.z = 1.0 / r0.y;
+    oC0.y = 1.0 / r0.x;
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 33,
+     "polygon_num": 39,
+     "texture_num": 0,
+     "bounding_sphere": [414.22583, 2606.0698, -6270.71, 13335.31],
+     "bounding_box": [-6324.382, -6800.001, -12900.0, 0.0, 7152.8335, 12012.141, 358.5798, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [414.22583, 2606.0698, -6270.71, 13335.31]
+      }
+     ],
+     "materials": [
+      "CollisionPl_wall_"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 33,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2815938614,
+       "index_ofs": 0,
+       "index_num": 117,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 32,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [414.22583, 2606.0698, -6270.71, 13335.31],
+         "aabb": [-6324.382, -6800.001, -12900.0, 0.0, 7152.8335, 12012.141, 358.5798, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 414.22583, 2606.0698, -6270.71, 1.0, 6738.6074, 9406.07, 6629.2896, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "ggwHRY+wO0Zdsa3Ff/5//wAAAACrht9Fj7A7RjRKgUPXiNn/AAAAALTImUSPsDtG2zDVxX/+f/8AAAAAHwYGRY+wO0ZTvsjFf/5//wAAAACbhiNFj7A7RgL7usV//n//AAAAABBLkEOPsDtGktroxX/+f/8AAAAAdGSQw4+wO0aS2ujFf/5//wAAAADrdPvEj7A7RjemrcV//n//AAAAACHyLMWQsDtGkGrKxX/+f/8AAAAAabhgxY+wO0aZ/sbFfv5//wAAAAAOo8XFj7A7Rk1MgUMmhtn/AAAAAPMnCcWPsDtGUt/VxX/+fv8AAAAADqPFxY+wO0YAkEnGBIlg/wAAAAAkRSzFj7A7Rga75cV//n//AAAAAMHCbsWPsDtGvtfVxX/+f/8AAAAADM+ZxI+wO0Ykz6HFf/5//wAAAAA+jU3Ej7A7RgoNlcV//n7/AAAAAHRkkMOPsDtGbiWOxX/+f/8AAAAAEEuQQ4+wO0ZuJY7Ff/5//wAAAACtyJlEj7A7RiPPocV//n7/AAAAAH+ATUSPsDtGCA2VxX/+fv8AAAAAjIBNRI+wO0b28uHFf/5//wAAAAAGz5nEjrA7Rt0w1cV//n//AAAAADGNTcSPsDtG+PLhxX7+f/8AAAAAq4bfRQKA1MU3SrND13/Z/wAAAAAOo8XFAoDUxTdKs0Mmf9n/AAAAAKL/x8P9/+BEAJBJxn9/AP8AAAAADqPFxeE81MUAkEnGA39g/wAAAABkAMhDAMBaRQCQScZ/fwD/AAAAAKL/x8MAwFpFAJBJxn9/AP8AAAAAq4bfRY+wO0YAkEnG+Y1f/wAAAACrht9FAoDUxQCQScb5f1//AAAAAIQByEMDAOFEAJBJxn9/AP8AAAAA",
+     "indices": "HwABABgAGAABAAoAGAAKABkAGQAKAAwAGQAMABsAGwAMABoAGwAaAB8AHwAaACAAHwAgAB4AHgAgABwAHgAcAB0AHgAdAAwADAAdABoAHwAeAAEAAQAeAAQABAAeAAMAAwAeAAIAAgAeABUAFQAeAAwAFQAMAAUABQAMAAYABgAMABcAFwAMABYAFgAMAAsACwAMAA0ADQAMAA4ADgAMAAoADgAKAAkACQAKAAgACAAKAAcABwAKAA8ADwAKABAAEAAKABEAEQAKABIAEgAKAAEAEgABABQAFAABABMAEwABAAAAAAABAAQA"
+    }
+   }
+  }
+ }
+}

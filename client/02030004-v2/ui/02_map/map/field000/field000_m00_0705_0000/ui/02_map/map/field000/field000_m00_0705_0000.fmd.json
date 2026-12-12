@@ -1,0 +1,29 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 11,
+       "mess_id": 456,
+       "id": 2,
+       "stage_no": 510,
+       "stage_no_name": "Hobolic Cave",
+       "stage_no_area_name": "Volden Mines",
+       "point": [29.201963, 55.391567],
+       "world_pos": [-7980.383, 15838.537, 53915.71],
+       "disp_wide_map": false,
+       "quest_id": 1,
+       "quest_id_name": "Resolutions and Omens"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

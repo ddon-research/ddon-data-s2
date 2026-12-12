@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ff55057623bd106110a1f84ca18cd00a3d5f340c39c2dc6c74a70175dc1bae98"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1634041146,
+       "hash_b": 4212410287,
+       "name": "TUTORIAL_STEP_100",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1824680581,
+       "hash_b": 3784636991,
+       "name": "TUTORIAL_STEP_99",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《レスタニアニュース》は、\r\n現在各地で起こっているさまざまなトピックが\r\n掲載される、この世界の冒険ガイドです</COL>\r\n\r\n神殿のセネカや、【<KC UI_GAME_MENU>】ゲームメニュー\r\n<COL ffdc78>《クエスト》</COL>から読むことができます\r\n\r\n配信中のワールドクエスト、グランドミッション\r\n開催情報はここをチェックしましょう",
+      "<COL ffdc78>掲載されているクエストを遊びたい人\r\n同士のクイックパーティーや、最寄り拠点への\r\nリム転移も可能です</COL>\r\n\r\nまた地域メニュー上の<COL ffdc78>《本日のパーティーボーナス》</COL>\r\n対象のクエストは、他のプレイヤーとパーティーを\r\n組んでクリアするとボーナス報酬が\r\n得られるもので、内容はデイリーで変化します\r\n\r\nレスタニアニュースは日々チェックしましょう"
+     ]
+    }
+   }
+  }
+ }
+}

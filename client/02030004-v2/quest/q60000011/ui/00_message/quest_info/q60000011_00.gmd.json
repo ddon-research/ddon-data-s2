@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e58bd005c901cfd33adba7ece21d0f3ca748aa728844ab16bd79aa91d2983b71"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3631329871,
+       "hash_b": 1608156709,
+       "name": "q60000011_00_77",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3631329871,
+       "hash_b": 1608156709,
+       "name": "q60000011_00_77",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1658270689,
+       "hash_b": 4204045898,
+       "name": "q60000011_00_1516",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4202870166,
+       "hash_b": 2908698613,
+       "name": "q60000011_00_1517",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2621574255,
+       "hash_b": 43205298,
+       "name": "q60000011_00_1518",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 68651544,
+       "hash_b": 1431884557,
+       "name": "q60000011_00_1519",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 229900091,
+       "hash_b": 1036479261,
+       "name": "q60000011_00_1520",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2514909516,
+       "hash_b": 1779235490,
+       "name": "q60000011_00_1521",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3865703828,
+       "hash_b": 2454734947,
+       "name": "q60000011_00_1522",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3937199755,
+       "hash_b": 370084062,
+       "name": "q60000011_00_1526",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2117891043,
+       "hash_b": 3315325404,
+       "name": "q60000011_00_1523",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 24570916,
+       "hash_b": 3113757600,
+       "name": "q60000011_00_1524",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2569235027,
+       "hash_b": 3998464543,
+       "name": "q60000011_00_1525",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Alchemist Tactics Trial: Alchemy",
+      "In order to learn the basic tactics of Alchemist,\r\nchallenge the trial of the Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "アルケムで錬成物質を付着させ、敵の注意を引け",
+      "クラスターで錬成物質を付着させ、敵の注意を引け",
+      "錬成物質をさらに付着させ、より敵の注意を引け",
+      "アルケム・フーガで敵の攻撃を避けろ",
+      "錬成物質を敵に2体以上付着させよ",
+      "敵に付着した錬成物質をエリクシルで解放せよ",
+      "最奥の敵にしがみつきコンクラスターで攻撃せよ",
+      "Defeat the Cyclops",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

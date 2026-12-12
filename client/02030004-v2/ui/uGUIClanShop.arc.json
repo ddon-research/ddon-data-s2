@@ -1,0 +1,65 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\clan_shop\\clan_shop_lineups",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_clan\\clanshopicon_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_clan\\clanshop",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\clan_kyoten",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "ccfbffe9ad0a0a6c743e7f997f218efde6f64c0263835c1bf13a8111bbdb8cdc",
+    "zlib": "eJy9VH1ME2cYP6AqiOL8xC/k/NgSN6dzMXMa5nZcD+gs165cQWJmU+AqnaWtbXFMl6XXjuksToMgFhRolImK8IeIKBWyZFumzmVblrkPFxOuPWDJZJlZXEyme+/uBWq9lqrb3uTXu/f3PO/z9f6u2blyJD4hDgldSyAOyhCkHmASeKfoCkcBXSTYk0tWXj04Y33riD9/+rWOPG3/zSvzF0EuHuBZC/7D8nMdppchlwAgv3vncu+BL3regBwIj/xuaivgCoovb4PcBIArc+6Znb3O7R9AbiLAioqTsl86K7t8kOPrenf1H3/Wf3od64NcIoBxZ1zBlRd3X/sZckkATaTtumHF3avxsNXJACm1eFpaScbw85BLBjise/pHWYuyQwO4KYiIU9N3DZnVL/1mhX5TAV5df+3StqJdZw5ALgUgfePqC/39GbLTkJvG13z+RP8zn61J/RpyT/F8acvEJWu3JN6B3HSAtbP7v713LGHdoniRmwEw9+a69W/etpfhkJsJcGtSbdlwRd13VsjNAujxL69e9c1XXYcgNxvge1NKYzaVVHkJcnMAfu3Yb2pLrnrrRrzYQypA461lgztrijrvQ7+5AKadK5aZlVvYpQkiN48/39Vj/olck7ARcvMBvNXLrHGy1/cYIbcAYNPmOp+y+NZzhyC3EGBzaumXky01xy9CLg1AsfsF8yruzns3IMfrptnUd68h7ZPrf0MuHeD2PjOXhGXMWioTORSATC/6y5lYtfwVmRhrMcDnviJt09U1U7ZCv2gLhhfuInRNRx5tpYxjnyHBJYftF0v48LOYKMGjyKOtVOTJV/wTnJ0Dn/PgMzHMPvMxYs5H/psVg2xG132wQvfT/qUaFoxjj4tiS5Lg0pH/d/H/qbND9gtD3meF+U4K288N2094wlpwJUbqNhaqKILU5eZl64hNlC5Pm6mjFJSSkLRGtigoIlfSoNYocOkjmSptdg4laZITFKZQSppwFSlXUAoVKWklCUKuU+ZHyafL0pK4jlRR0cvSqbECEuzVRJRsmdpCMRwoKkuhyY1cUsTxZGqzsnREVhaBS08CwylFPhExu3A8WnbYjeAXpWlCo9FhSg2ByQuj3QvvRqp0mJbKUWkUVGEUJ/Ak+UDjXFi4s3rc8qJOBHQZWaOCObrAQbG4gtBkEzH5xBgrauN4DkaCUOOPdKT/PEL6bnCMIrJVGlET0T3AJrrDiPilJalWKwsjKnJsOjHIcswZajNHbzKhRIVVb7YbLebw7egbqnDQZYjaZiymEXW5rbhUb6dLEDnt0BtN9lEG1dDby402uow2O+wIbtKb0Yx8TIkq8zegFhtaZrHRCE9sYF3Vg2f9wcoWlqljmV7ht2nqZK7NF2xoZJ0M6+pg3SdZ91nO0zzgusAy3YOtp1hXFfDivC6WOR3cv4873MwytQIJAnjHykLV+rfNfBN0idHB145bbFY7EuhpCXR7HsrsZZ0u1rWHde0TmPdZ5gRPMp5hP6iIdTo5jy/oPzfUXDnQ0D7srxfqFwxinECvj2v2QwOKqzeEFCL4InnlVqvF5kAJg4EudiBYscO4g378cmo6uP2dwb0XuMYjMZUzMvAB78WgpzZs4EfauDqQu511H2XdfjDwIaY52MsM1e8FJNfZO8Qck542ZrLR+pJ3UOuoGEbvjI/lOi68gD6qA5f6Bmpa+SZcHq715JD3AMtUBbo/Yhlg/VCI+LHQKIjbwLoOImIj3FFfoKcLuHIXnaDWkeQPukrnZKoGu86yrr0hfvwIwSBPi0MIdJ8B7YkzFAeMhGsGXlpEXhC3ymAAH4TtwU2eQ28wIIWWcrTEgpotDrRUv4NGrbStzGgXPiWHBQUjM2+lUaNj5Vhpg61ngu31D/XpRR6+G1EDSNhXIgpVyl00iAlA72MHg03ngx5vsP0wuKfg8Q+5hs6YdciCz9LVx7rdrLs2Jh1KJhXFCRT2QHJenMg/uiCXdw=="
+   }
+  }
+ ]
+}

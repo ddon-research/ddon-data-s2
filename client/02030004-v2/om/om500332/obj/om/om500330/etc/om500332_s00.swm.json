@@ -1,0 +1,151 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [0.0, 0.0, 0.0, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [56.6268, -109.92523, 0.1761985, 0.0],
+       "low": 28,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": [
+       {
+        "origin": [0, 0, 0],
+        "weight": 26
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 9
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 0
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 8
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 3
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 7
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 14
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 8
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 31
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 76
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 70
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 73
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 76
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 76
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 76
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 68
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 61
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 14
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 17
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 60
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 14
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 36
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 52
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 43
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 17
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 12
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 0
+       },
+       {
+        "origin": [0, 0, 0],
+        "weight": 6
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9e03ad62c7ab6c7d7b6ad6147ca7aa958c85108c0cd78d6729c63a178859309b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2351822396,
+       "hash_b": 2288073740,
+       "name": "q40000057_00_57",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2351822396,
+       "hash_b": 2288073740,
+       "name": "q40000057_00_57",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hidell Materials Request",
+      "行商をやってる者だが、ハイデル平原ではなかなか良質の<LQIM>が採れるのだ\r\n他方からも問い合わせが多くて品薄になっている\r\n<LQVA>個ほど納品してくれれば、相応の対価を支払おう"
+     ]
+    }
+   }
+  }
+ }
+}

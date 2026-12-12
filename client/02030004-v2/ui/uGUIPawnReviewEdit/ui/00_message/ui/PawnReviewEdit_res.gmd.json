@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8f452ef75b51779862734d152bf68232b1be7c350e99576f66d311b4ce4a8237"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2599576227,
+       "hash_b": 685383080,
+       "name": "pawnreviewedit_msg_looks_edit",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1593915067,
+       "hash_b": 2625148016,
+       "name": "pawnreviewedit_msg_battle_edit",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 377304748,
+       "hash_b": 1649589680,
+       "name": "pawnreviewedit_msg_craft_edit",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3162725828,
+       "hash_b": 3477856160,
+       "name": "pawnreviewedit_msg_decide",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1522660778,
+       "hash_b": 47505470,
+       "name": "pawnreviewedit_msg_cancel",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Edit Appearance Rating",
+      "Edit Combat Rating",
+      "Edit Craft Rating",
+      "OK",
+      "Cancel"
+     ]
+    }
+   }
+  }
+ }
+}

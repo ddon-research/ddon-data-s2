@@ -1,0 +1,1142 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 883,
+       "spot_id_name": "Morrow Forest",
+       "item_array": [
+        {
+         "item_id": 15952,
+         "item_id_name": "Wijnruit•15952",
+         "item_id_description": "草花系のクラフト用素材\r\n虫を寄せ付けない爽やかな香りを持つハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16003,
+         "item_id_name": "モローラワン材〈16003〉",
+         "item_id_description": "木材系のクラフト用素材\r\nモルフォール地方の特産である\r\n軽く軟らかな木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15951,
+         "item_id_name": "Crab Brittlegill•15951",
+         "item_id_description": "キノコ系のクラフト用素材\r\n良い香りはしないが栄養面では優れたキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7981,
+         "item_id_name": "Moonglow•7981",
+         "item_id_description": "草花系のクラフト用素材\r\n洞窟内など暗いところでのみ自生する",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7994,
+         "item_id_name": "Quality Gala Mushroom•7994",
+         "item_id_description": "キノコ系のクラフト用素材\r\n精力増進作用のある上質なキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 188,
+         "enemy_group_id_name": "Severely Infected Warg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 194,
+         "enemy_group_id_name": "Dark Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 199,
+         "enemy_group_id_name": "Dark Skeleton Brute",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 241,
+         "enemy_group_id_name": "Severely Infected Gorecyclops",
+         "enemy_named_id": 1295,
+         "enemy_named_id_name": "Mutated ",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 246,
+         "enemy_group_id_name": "Infected Griffin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 252,
+         "enemy_group_id_name": "Ghost",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 264,
+         "enemy_group_id_name": "Chicken",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 269,
+         "enemy_group_id_name": "Wild Boar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 906,
+       "spot_id_name": "Morrow Cavern",
+       "item_array": [
+        {
+         "item_id": 13483,
+         "item_id_name": "Unappraised Flower Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7795,
+         "item_id_name": "Blood Orb",
+         "item_id_description": "かつての戦いで白竜の\r\n流した血液が結晶化したもの",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15951,
+         "item_id_name": "Crab Brittlegill•15951",
+         "item_id_description": "キノコ系のクラフト用素材\r\n良い香りはしないが栄養面では優れたキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8009,
+         "item_id_name": "Scroll of Great Sorcery•8009",
+         "item_id_description": "魔道書系のクラフト用素材\r\n魔道力の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8010,
+         "item_id_name": "Scroll of Magickal Defense•8010",
+         "item_id_description": "魔道書系のクラフト用素材\r\n魔加護の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 1303,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 1303,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 1303,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1303,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 1303,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 188,
+         "enemy_group_id_name": "Severely Infected Warg",
+         "enemy_named_id": 1303,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 1303,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1303,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 241,
+         "enemy_group_id_name": "Severely Infected Gorecyclops",
+         "enemy_named_id": 1305,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 71,
+         "enemy_group_id_name": "Mole Troll",
+         "enemy_named_id": 1304,
+         "level": 73,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 907,
+       "spot_id_name": "侵鬼の洞穴〈907〉",
+       "item_array": [
+        {
+         "item_id": 15918,
+         "item_id_name": "Ancient Iron Ingot•15918",
+         "item_id_description": "金属系のクラフト用素材\r\n現代ではなかなか産出しない\r\n鉄によく似た金属の塊",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15917,
+         "item_id_name": "Ancient Iron Ore•15917",
+         "item_id_description": "鉱石系のクラフト用素材\r\n現代での産出はごく稀な\r\n鉄によく似た金属の元となる鉱石",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8009,
+         "item_id_name": "Scroll of Great Sorcery•8009",
+         "item_id_description": "魔道書系のクラフト用素材\r\n魔道力の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8010,
+         "item_id_name": "Scroll of Magickal Defense•8010",
+         "item_id_description": "魔道書系のクラフト用素材\r\n魔加護の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 1327,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 1327,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 1327,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1327,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 188,
+         "enemy_group_id_name": "Severely Infected Warg",
+         "enemy_named_id": 1327,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1327,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 217,
+         "enemy_group_id_name": "ヨロイムシ",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 1328,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 246,
+         "enemy_group_id_name": "Infected Griffin",
+         "enemy_named_id": 1329,
+         "level": 70,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 908,
+       "spot_id_name": "Sauzanel Infected Woods",
+       "item_array": [
+        {
+         "item_id": 15930,
+         "item_id_name": "Giant Carapace•15930",
+         "item_id_description": "雑多なクラフト用素材\r\n何らかの古代生物が遺したと思しき\r\n巨大な甲羅の一部",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15929,
+         "item_id_name": "Mysterious Shell Fragment•15929",
+         "item_id_description": "雑多なクラフト用素材\r\n何らかの生物から剥がれ落ちたらしき\r\n甲羅の一部",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15951,
+         "item_id_name": "Crab Brittlegill•15951",
+         "item_id_description": "キノコ系のクラフト用素材\r\n良い香りはしないが栄養面では優れたキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7875,
+         "item_id_name": "Silver Ingot•7875",
+         "item_id_description": "金属系のクラフト用素材\r\n銀鉱石から精製された銀の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 1331,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 1331,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1331,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 1331,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1331,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 227,
+         "enemy_group_id_name": "Finde Hunter",
+         "enemy_named_id": 1331,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 228,
+         "enemy_group_id_name": "Finde Priest",
+         "enemy_named_id": 1331,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 230,
+         "enemy_group_id_name": "Finde Warrior",
+         "enemy_named_id": 1331,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 1332,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 255,
+         "enemy_group_id_name": "Severely Infected Behemoth",
+         "enemy_named_id": 1333,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 909,
+       "spot_id_name": "ディプニエ大侵林〈909〉",
+       "item_array": [
+        {
+         "item_id": 15978,
+         "item_id_name": "病み枝のリース〈15978〉",
+         "item_id_description": "木材系のクラフト用素材\r\n侵食の作用により変形した\r\n木の枝で編まれたリース",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15977,
+         "item_id_name": "瘤だらけの枝〈15977〉",
+         "item_id_description": "木材系のクラフト用素材\r\n侵食の作用により瘤ができた小枝",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7883,
+         "item_id_name": "Bornite Ingot•7883",
+         "item_id_description": "金属系のクラフト用素材\r\nウロコ岩が含む緑銅を加えた金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 1353,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 1353,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1353,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1353,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 217,
+         "enemy_group_id_name": "ヨロイムシ",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 241,
+         "enemy_group_id_name": "Severely Infected Gorecyclops",
+         "enemy_named_id": 1355,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 254,
+         "enemy_group_id_name": "Infected Behemoth",
+         "enemy_named_id": 1354,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 261,
+         "enemy_group_id_name": "Severely Infected Demon",
+         "enemy_named_id": 1353,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 910,
+       "spot_id_name": "ノーザナス侵林〈910〉",
+       "item_array": [
+        {
+         "item_id": 15986,
+         "item_id_name": "奇妙な新芽〈15986〉",
+         "item_id_description": "雑多なクラフト用素材\r\n侵食の影響を受けた木の実から発芽した\r\n歪な色形の双葉",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15985,
+         "item_id_name": "いびつな木の実〈15985〉",
+         "item_id_description": "雑多なクラフト用素材\r\n侵食の影響を受けて変形した木の実",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7941,
+         "item_id_name": "Dragonleather•7941",
+         "item_id_description": "布系のクラフト用素材\r\n竜革から作られた非常に高級な革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7940,
+         "item_id_name": "Protective Cloth•7940",
+         "item_id_description": "布系のクラフト用素材\r\n強い加護力を秘めた特殊な布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 188,
+         "enemy_group_id_name": "Severely Infected Warg",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 225,
+         "enemy_group_id_name": "Finde Fighter",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 226,
+         "enemy_group_id_name": "Finde Seeker",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 227,
+         "enemy_group_id_name": "Finde Hunter",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 228,
+         "enemy_group_id_name": "Finde Priest",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 229,
+         "enemy_group_id_name": "Finde Defender",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 231,
+         "enemy_group_id_name": "Finde Sorcerer",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 230,
+         "enemy_group_id_name": "Finde Warrior",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 232,
+         "enemy_group_id_name": "Finde Element Archer",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 1374,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 245,
+         "enemy_group_id_name": "Severely Infected Griffin",
+         "enemy_named_id": 1375,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 261,
+         "enemy_group_id_name": "Severely Infected Demon",
+         "enemy_named_id": 1373,
+         "level": 78,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 936,
+       "spot_id_name": "賢者の墓標〈936〉",
+       "item_array": [
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16003,
+         "item_id_name": "モローラワン材〈16003〉",
+         "item_id_description": "木材系のクラフト用素材\r\nモルフォール地方の特産である\r\n軽く軟らかな木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 937,
+       "spot_id_name": "侵染の窪地〈937〉",
+       "item_array": [
+        {
+         "item_id": 16119,
+         "item_id_name": "蝕まれた背骨〈16119〉",
+         "item_id_description": "骨系のクラフト用素材\r\n侵食の影響により歪な形になった背骨",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15988,
+         "item_id_name": "侵食魔の骨片〈15988〉",
+         "item_id_description": "骨系のクラフト用素材\r\n何者かに潰されたらしき侵食魔の骨片",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16003,
+         "item_id_name": "モローラワン材〈16003〉",
+         "item_id_description": "木材系のクラフト用素材\r\nモルフォール地方の特産である\r\n軽く軟らかな木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 255,
+         "enemy_group_id_name": "Severely Infected Behemoth",
+         "enemy_named_id": 1379,
+         "level": 78,
+         "rank": 11
+        }
+       ]
+      },
+      {
+       "spot_id": 938,
+       "spot_id_name": "森精の隠れ家〈938〉",
+       "item_array": [
+        {
+         "item_id": 15952,
+         "item_id_name": "Wijnruit•15952",
+         "item_id_description": "草花系のクラフト用素材\r\n虫を寄せ付けない爽やかな香りを持つハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16003,
+         "item_id_name": "モローラワン材〈16003〉",
+         "item_id_description": "木材系のクラフト用素材\r\nモルフォール地方の特産である\r\n軽く軟らかな木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 939,
+       "spot_id_name": "欠緑の林〈939〉",
+       "item_array": [
+        {
+         "item_id": 15951,
+         "item_id_name": "Crab Brittlegill•15951",
+         "item_id_description": "キノコ系のクラフト用素材\r\n良い香りはしないが栄養面では優れたキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 940,
+       "spot_id_name": "Pixies' Camp",
+       "item_array": [
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16003,
+         "item_id_name": "モローラワン材〈16003〉",
+         "item_id_description": "木材系のクラフト用素材\r\nモルフォール地方の特産である\r\n軽く軟らかな木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 5
+        }
+       ]
+      },
+      {
+       "spot_id": 941,
+       "spot_id_name": "廃村エスリグ〈941〉",
+       "item_array": [
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16003,
+         "item_id_name": "モローラワン材〈16003〉",
+         "item_id_description": "木材系のクラフト用素材\r\nモルフォール地方の特産である\r\n軽く軟らかな木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15951,
+         "item_id_name": "Crab Brittlegill•15951",
+         "item_id_description": "キノコ系のクラフト用素材\r\n良い香りはしないが栄養面では優れたキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 225,
+         "enemy_group_id_name": "Finde Fighter",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 6
+        },
+        {
+         "enemy_group_id": 226,
+         "enemy_group_id_name": "Finde Seeker",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 6
+        }
+       ]
+      },
+      {
+       "spot_id": 942,
+       "spot_id_name": "モロー古跡〈942〉",
+       "item_array": [
+        {
+         "item_id": 16116,
+         "item_id_name": "Discolored Organs•16116",
+         "item_id_description": "肉系のクラフト用素材\r\n侵食の影響で変色した獣の臓器",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15926,
+         "item_id_name": "Demon Scraps•15926",
+         "item_id_description": "雑多なクラフト用素材\r\n侵食魔の犠牲となった獣の死骸",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15952,
+         "item_id_name": "Wijnruit•15952",
+         "item_id_description": "草花系のクラフト用素材\r\n虫を寄せ付けない爽やかな香りを持つハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1324,
+         "level": 73,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 241,
+         "enemy_group_id_name": "Severely Infected Gorecyclops",
+         "enemy_named_id": 1325,
+         "level": 73,
+         "rank": 7
+        }
+       ]
+      },
+      {
+       "spot_id": 943,
+       "spot_id_name": "立ち病みの森〈943〉",
+       "item_array": [
+        {
+         "item_id": 15951,
+         "item_id_name": "Crab Brittlegill•15951",
+         "item_id_description": "キノコ系のクラフト用素材\r\n良い香りはしないが栄養面では優れたキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 228,
+         "enemy_group_id_name": "Finde Priest",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 12
+        },
+        {
+         "enemy_group_id": 229,
+         "enemy_group_id_name": "Finde Defender",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 12
+        },
+        {
+         "enemy_group_id": 230,
+         "enemy_group_id_name": "Finde Warrior",
+         "enemy_named_id": 1505,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 12
+        }
+       ]
+      },
+      {
+       "spot_id": 944,
+       "spot_id_name": "暗樹の大淵〈944〉",
+       "item_array": [
+        {
+         "item_id": 16121,
+         "item_id_name": "穢れのグリフィンブラッド〈16121〉",
+         "item_id_description": "液体系のクラフト用素材\r\n微細な菌胞が漂う\r\n侵食グリフィンの体内を巡る血液",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15994,
+         "item_id_name": "穢れの小羽根〈15994〉",
+         "item_id_description": "羽根系のクラフト用素材\r\n侵食の影響を受けた鳥類が落とす小さな羽根",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16003,
+         "item_id_name": "モローラワン材〈16003〉",
+         "item_id_description": "木材系のクラフト用素材\r\nモルフォール地方の特産である\r\n軽く軟らかな木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1393,
+         "level": 80,
+         "rank": 14
+        },
+        {
+         "enemy_group_id": 245,
+         "enemy_group_id_name": "Severely Infected Griffin",
+         "enemy_named_id": 1395,
+         "level": 80,
+         "rank": 14
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

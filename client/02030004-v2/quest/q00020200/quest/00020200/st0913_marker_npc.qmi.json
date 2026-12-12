@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 913,
+     "stage_no_name": "ダナ族長の家〈434〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-68.808586, 2.011032, -594.38806],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-201.96188, 2.011047, -93.52855],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-425.75504, 2.011047, -249.89384],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-493.99286, 2.011047, -490.60883],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-463.81766, 2.011047, -218.42693],
+       "group_no": 0,
+       "unique_id": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

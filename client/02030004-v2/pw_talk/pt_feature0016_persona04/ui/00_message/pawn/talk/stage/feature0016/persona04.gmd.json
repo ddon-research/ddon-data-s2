@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "他の地域と比べ、侵食の勢いが激しい\r\nこの地に何が起こっているかを\r\nつぶさに観察することを進言する",
+      "樹林の奥地は非常に侵食が進んでいる様子\r\n木々の変色もそのせいかと推測する",
+      "侵食胞子を噴出する魔物は\r\n侵食が進んでいる証拠――\r\n対峙する際は十分な注意を",
+      "侵食の進んだ地を行く際は\r\n抗侵薬の手持ちを常に把握しておくことを勧める",
+      "侵食によって住処を追われる住人もいると聞く\r\n彼らのためにも、急ぎ侵食を食い止めるべきかと"
+     ]
+    }
+   }
+  }
+ }
+}

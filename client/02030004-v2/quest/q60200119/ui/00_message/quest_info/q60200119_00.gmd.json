@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "422845c0ed1058d34cadfb8cf0b8dad418e28b90d13fa84b61365366aaa01d23"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 65704906,
+       "hash_b": 1094824911,
+       "name": "q60200119_00_167",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 65704906,
+       "hash_b": 1094824911,
+       "name": "q60200119_00_167",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2594453752,
+       "hash_b": 1332278676,
+       "name": "q60200119_00_2299",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1885335380,
+       "hash_b": 3311986257,
+       "name": "q60200119_00_2300",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3892996387,
+       "hash_b": 2460186606,
+       "name": "q60200119_00_2301",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2609243643,
+       "hash_b": 1795147055,
+       "name": "q60200119_00_2302",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 63988620,
+       "hash_b": 1026839696,
+       "name": "q60200119_00_2303",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2090531915,
+       "hash_b": 1094166252,
+       "name": "q60200119_00_2304",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3838802492,
+       "hash_b": 385627987,
+       "name": "q60200119_00_2305",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 49397391,
+       "hash_b": 413361195,
+       "name": "q60200119_00_2298",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "戦技の継承　シーカー求道試練４",
+      "To learn new Seeker tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"<STG 807>\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

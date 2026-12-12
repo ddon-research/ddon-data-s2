@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2321da10aa81e78413d725b7fe115d5ee83130e85a9c27fc9d2c140bd4d3c627"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3776880700,
+       "hash_b": 3397214492,
+       "name": "q40000288_00_289",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3776880700,
+       "hash_b": 3397214492,
+       "name": "q40000288_00_289",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "禁域探訪者への連絡：敵遭遇に関して",
+      "ザンドラ禁域を訪れる者へ\r\n<LQEM>なる敵性存在と遭遇した場合は<LQVA>体討伐の上、神殿まで報告ください\r\n可能な限り対応のほどよろしくお願いします"
+     ]
+    }
+   }
+  }
+ }
+}

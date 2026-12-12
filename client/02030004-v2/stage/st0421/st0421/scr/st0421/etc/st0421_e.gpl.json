@@ -1,0 +1,638 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "c9ca24eecd34909d027380b3f7d8fdad88d97b78ddf6270f476555167be5b487"
+     },
+     "groups": [
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 421,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mergoda Ruins"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2176.6597,
+              "bottom": -268.0923,
+              "vertex": [-19541.531, -268.0923, -28695.092, 0.0, -13754.93, -268.0923, -28601.371, 0.0, -13744.313, -268.0923, -33847.21, 0.0, -19541.531, -268.0923, -33847.21, 0.0],
+              "concave_cross_pos": [-14848.58, -268.0923, -31101.93, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3320.911,
+            "bottom": -1228.0571,
+            "vertex": [-19574.572, -1228.0571, -27984.87, 0.0, -6938.198, -1228.0571, -28151.895, 0.0, -6920.4883, -1228.0571, -34290.79, 0.0, -19574.572, -1228.0571, -34290.79, 0.0],
+            "concave_cross_pos": [-14189.489, -1228.0571, -29263.225, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -24.550415,
+            "vertex": [-14131.389, -24.550415, -26718.875, 0.0, -14013.611, -24.550415, -28652.531, 0.0, -16010.143, -24.550415, -28702.072, 0.0, -16127.92, -24.550415, -26741.676, 0.0],
+            "concave_cross_pos": [-15120.766, -24.550415, -26953.959, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 421,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mergoda Ruins"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2198.3694,
+              "bottom": -41.519043,
+              "vertex": [-10001.534, -41.519043, -22588.63, 0.0, -10046.08, -41.519043, -23953.951, 0.0, -17754.002, -41.519043, -23880.105, 0.0, -17771.97, -41.519043, -21429.355, 0.0],
+              "concave_cross_pos": [-10049.169, -41.519043, -23953.91, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -25.168945,
+              "vertex": [-10018.564, -25.168945, -19910.43, 0.0, -10042.069, -25.168945, -23102.582, 0.0, -13870.987, -25.168945, -23033.088, 0.0, -13662.189, -25.168945, -19942.98, 0.0],
+              "concave_cross_pos": [-11925.57, -25.168945, -22018.438, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2270.6682,
+            "bottom": -88.65997,
+            "vertex": [-9862.873, -88.65997, -17764.314, 0.0, -9884.337, -88.65997, -26678.922, 0.0, -15846.636, -88.65997, -26675.8, 0.0, -15791.22, -88.65997, -17283.373, 0.0],
+            "concave_cross_pos": [-14942.73, -88.65997, -22958.229, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -42.388916,
+            "vertex": [-15486.377, -42.388916, -21994.879, 0.0, -15430.103, -42.388916, -23994.85, 0.0, -17730.871, -42.388916, -24006.113, 0.0, -17742.137, -42.388916, -22006.143, 0.0],
+            "concave_cross_pos": [-16786.516, -42.388916, -22950.496, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 421,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mergoda Ruins"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3919.0925,
+              "bottom": 2345.2551,
+              "vertex": [-22462.838, 2345.2551, -23121.316, 0.0, -18420.64, 2345.2551, -23147.373, 0.0, -16100.987, 2345.2551, -25000.361, 0.0, -19383.006, 2345.2551, -28519.451, 0.0],
+              "concave_cross_pos": [-19069.691, 2345.2551, -25091.793, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3925.0728,
+              "bottom": 2548.0447,
+              "vertex": [-18307.734, 2548.0447, -24899.264, 0.0, -7277.6416, 2548.0447, -23145.805, 0.0, -7277.6416, 2548.0447, -37799.84, 0.0, -18546.295, 2548.0447, -37798.555, 0.0],
+              "concave_cross_pos": [-17173.596, 2548.0447, -27441.225, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": 1915.001,
+              "vertex": [-18220.918, 1915.001, -26266.977, 0.0, -18065.998, 1915.001, -28589.18, 0.0, -20425.975, 1915.001, -28769.832, 0.0, -21018.666, 1915.001, -26859.67, 0.0],
+              "concave_cross_pos": [-19817.238, 1915.001, -27468.404, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4549.071,
+              "bottom": 1954.4102,
+              "vertex": [-15065.311, 1954.4102, -16901.594, 0.0, -18822.004, 1954.4102, -23747.291, 0.0, -26857.826, 1954.4102, -23655.768, 0.0, -27088.492, 1954.4102, -16805.404, 0.0],
+              "concave_cross_pos": [-22305.643, 1954.4102, -21001.883, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": 1966.8127,
+              "vertex": [-19051.293, 1966.8127, -33859.168, 0.0, -17979.346, 1966.8127, -33859.168, 0.0, -17979.346, 1966.8127, -35859.168, 0.0, -20091.406, 1966.8127, -36207.277, 0.0],
+              "concave_cross_pos": [-19029.346, 1966.8127, -34809.168, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7350.324,
+            "bottom": 2313.9763,
+            "vertex": [-32481.844, 2313.9763, -14530.879, 0.0, -8918.295, 2313.9763, -14903.678, 0.0, -8796.682, 2313.9763, -28651.844, 0.0, -32303.52, 2313.9763, -21051.318, 0.0],
+            "concave_cross_pos": [-19114.13, 2313.9763, -23246.6, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7575.9785,
+            "bottom": 2588.1248,
+            "vertex": [-21795.547, 2588.1248, -24530.777, 0.0, -6885.502, 2588.1248, -22809.594, 0.0, -6917.426, 2588.1248, -40280.867, 0.0, -21994.76, 2588.1248, -40280.867, 0.0],
+            "concave_cross_pos": [-16812.873, 2588.1248, -27740.85, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 421,
+         "group": 11,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Mergoda Ruins"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3919.0925,
+              "bottom": 2345.2551,
+              "vertex": [-22462.838, 2345.2551, -23121.316, 0.0, -18420.64, 2345.2551, -23147.373, 0.0, -16100.987, 2345.2551, -25000.361, 0.0, -19383.006, 2345.2551, -28519.451, 0.0],
+              "concave_cross_pos": [-19069.691, 2345.2551, -25091.793, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3925.0728,
+              "bottom": 2548.0447,
+              "vertex": [-19358.58, 2548.0447, -24899.264, 0.0, -7277.6416, 2548.0447, -23145.805, 0.0, -7277.6416, 2548.0447, -37799.84, 0.0, -20208.137, 2548.0447, -37798.555, 0.0],
+              "concave_cross_pos": [-17173.596, 2548.0447, -27441.225, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": 1915.001,
+              "vertex": [-19108.502, 1915.001, -26266.977, 0.0, -18515.81, 1915.001, -28177.139, 0.0, -20425.975, 1915.001, -28769.832, 0.0, -21018.666, 1915.001, -26859.67, 0.0],
+              "concave_cross_pos": [-19817.238, 1915.001, -27468.404, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4549.071,
+              "bottom": 1954.4102,
+              "vertex": [-15065.311, 1954.4102, -16901.594, 0.0, -18822.004, 1954.4102, -23747.291, 0.0, -26857.826, 1954.4102, -23655.768, 0.0, -27088.492, 1954.4102, -16805.404, 0.0],
+              "concave_cross_pos": [-22305.643, 1954.4102, -21001.883, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7350.324,
+            "bottom": 2313.9763,
+            "vertex": [-32481.844, 2313.9763, -14530.879, 0.0, -8918.295, 2313.9763, -14903.678, 0.0, -8796.682, 2313.9763, -28651.844, 0.0, -32303.52, 2313.9763, -21051.318, 0.0],
+            "concave_cross_pos": [-19114.13, 2313.9763, -23246.6, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 7575.9785,
+            "bottom": 2588.1248,
+            "vertex": [-21795.547, 2588.1248, -24530.777, 0.0, -6885.502, 2588.1248, -22809.594, 0.0, -6917.426, 2588.1248, -40280.867, 0.0, -21994.76, 2588.1248, -40280.867, 0.0],
+            "concave_cross_pos": [-16812.873, 2588.1248, -27740.85, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

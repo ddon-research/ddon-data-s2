@@ -1,0 +1,91 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [700.95166, 1524.8635, 650.9466, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-339.10193, 471.50443, -529.1313, 0.0],
+       "low": 152,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [749.6538, 2190.4292, 801.4367, 0.0],
+       "vertex_base": 608,
+       "quant_offset": [-383.91458, -194.06133, -563.9673, 0.0],
+       "low": 1700,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [749.6538, 2190.4292, 801.4367, 0.0],
+       "vertex_base": 7408,
+       "quant_offset": [-383.91458, -194.06133, -563.9673, 0.0],
+       "low": 567,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [749.6538, 2190.4292, 801.4367, 0.0],
+       "vertex_base": 9676,
+       "quant_offset": [-383.91458, -194.06133, -563.9673, 0.0],
+       "low": 465,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [0.0, 0.0, 0.0, 0.0],
+       "vertex_base": 11536,
+       "quant_offset": [0.0, 0.0, 0.0, 0.0],
+       "low": 15,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": true,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 2899,
+       "item_shape": "object origin,weight",
+       "sha256": "6ad1945da4e4f743d95d59991400ad447d6e24dd487e2b7935d850e97eca78b1"
+      }
+     }
+    }
+   }
+  }
+ }
+}

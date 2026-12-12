@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "61c983143cefb5d674fac83e6547df5fcc7b86383a8c22ea8b07308cd9a1f83d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2852835290,
+       "hash_b": 3292688789,
+       "name": "q00000005_00_1",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2852835290,
+       "hash_b": 3292688789,
+       "name": "q00000005_00_1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3351808427,
+       "hash_b": 3586398062,
+       "name": "q00000005_00_947",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1632918586,
+       "hash_b": 2844926220,
+       "name": "q00000005_00_949",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2144738358,
+       "hash_b": 4286034415,
+       "name": "q00000005_00_951",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Dull Grey Ark",
+      "アークへ向かい消息を絶った\r\n調査団の行方を追う",
+      "Look for the survey team of The Ark located near Tel village",
+      "Defeat the enemy that has appeared",
+      "Report back to the Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

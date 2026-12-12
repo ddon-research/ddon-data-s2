@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ee3372efaf4ef1b352b1e72a1c3586f69e0a45b996dd5dcd5be9c50f3b1f1a81"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 877735532,
+       "hash_b": 205653955,
+       "name": "q40000021_00_21",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 877735532,
+       "hash_b": 205653955,
+       "name": "q40000021_00_21",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Hunting Competition",
+      "よぉ！　砦内で剣を振ってても身体がなまるだろ？\r\nどうだい、<LQEM>を<LQVA>匹、どっちが先に倒せるか競争しないか？\r\n先に仕留めた者がこの報酬を総取りだ！"
+     ]
+    }
+   }
+  }
+ }
+}

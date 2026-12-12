@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5f925c296009e822c7291e19c34e0e7766b465eb3271a6e4b6ac14f98e21483f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 518393337,
+       "hash_b": 196051448,
+       "name": "q21000000_00_312",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 518393337,
+       "hash_b": 196051448,
+       "name": "q21000000_00_312",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 518393337,
+       "hash_b": 196051448,
+       "name": "q21000000_00_312",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 518393337,
+       "hash_b": 196051448,
+       "name": "q21000000_00_312",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1744101773,
+       "hash_b": 1361699014,
+       "name": "q21000000_00_1161",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 343633237,
+       "hash_b": 2843038215,
+       "name": "q21000000_00_1162",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2351885090,
+       "hash_b": 4273914808,
+       "name": "q21000000_00_1163",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4083447013,
+       "hash_b": 2193437124,
+       "name": "q21000000_00_1164",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4187639805,
+       "hash_b": 824396814,
+       "name": "q21000000_00_1184",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1641007498,
+       "hash_b": 1726537137,
+       "name": "q21000000_00_1185",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1798435474,
+       "hash_b": 3581321339,
+       "name": "q21000000_00_1165",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "High Difficulty: Lurking in the Shadows",
+      "【連続討伐クエスト】\r\nエリアマスターの願いを聞き入れ\r\nダンジョン付近にて起きている問題を調査する",
+      "<NAME AREA>のエリアマスターが\r\nダンジョン付近の不穏な空気を警戒しているようだ",
+      "見たのよ――暗闇にうごめく影を――\r\nこの世のものとは思えない、きっとあれこそが――\r\nもう、考えただけで身の毛がよだつわ！\r\nえ？　暗闇なのになんで影が見えたかって？\r\n確かに、言われてみればおかしな話だわ\r\n私は何を言っているのかしら？",
+      "Investigate the specified location",
+      "Defeat the monster encountered",
+      "Search within the specified dungeon",
+      "Defeat the monsters at locations in the dungeon (3 left)",
+      "Defeat the monsters at locations in the dungeon (2 left)",
+      "Defeat the monsters at locations in the dungeon (1 left)",
+      "Report to the Area Master"
+     ]
+    }
+   }
+  }
+ }
+}

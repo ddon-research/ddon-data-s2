@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "主――この塔は最近まで\r\n人が使用していた形跡がある",
+      "ピクシーの羽根は擬翼――\r\n本来は体温の調節のために\r\n有していると思われる",
+      "ピクシーはゴブリンよりも高度な\r\n社会序列を有している様子",
+      "こういった場所は魔物にとって\r\nかっこうの住処\r\n主よ、常に臨戦態勢を",
+      "有用なものがあれば、入手を"
+     ]
+    }
+   }
+  }
+ }
+}

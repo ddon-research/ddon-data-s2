@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "“グリッテン砦　記録史”",
+      "グリッテン砦はオーク勢力南下を防ぐため、\r\n防衛の要所として白竜神殿とほぼ同時期頃に\r\n着工された",
+      "現在の規模になるまで複数回に渡り拡張と\r\n補修が繰り返されているが、オーク勢力の\r\n増大に伴いその重要性はますます上がっている",
+      "ハイデルを守る盾として、白翼覚者隊の\r\n一層の活躍が期待される",
+      "グリッテン砦の正門は閉ざされている\r\n許可がなければ通行することはできない"
+     ]
+    }
+   }
+  }
+ }
+}

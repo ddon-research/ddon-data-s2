@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "海はやっぱいいモンですね\r\n小せぇ不安とか、どうでもよくなりますよ",
+      "灯台の上までいってみちゃどうです\r\n結構遠くまで見渡せそうですぜ",
+      "漂流船ってなぁ、どこから流れて\r\nくるんでしょうね\r\n港洞の洋撃船でもねぇようですし",
+      "海岸は見通しがききますねぇ\r\n谷以外はそれほど視界を遮るモンも\r\nありませんし",
+      "南の浜はリンドブルムやら\r\n厄介なヤツも出るようです\r\nローテス側たぁえらい差ですねぇ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0e8744769c1bcb39b9feda4b62626b63070c9e5a1836f907328e37e257694595"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2170866206,
+       "hash_b": 1634331159,
+       "name": "q20045007_00_423",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2170866206,
+       "hash_b": 1634331159,
+       "name": "q20045007_00_423",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2170866206,
+       "hash_b": 1634331159,
+       "name": "q20045007_00_423",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2170866206,
+       "hash_b": 1634331159,
+       "name": "q20045007_00_423",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2620177948,
+       "hash_b": 2018959285,
+       "name": "q20045007_00_1180",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 75053163,
+       "hash_b": 798838282,
+       "name": "q20045007_00_1181",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2012656819,
+       "hash_b": 3619814603,
+       "name": "q20045007_00_1182",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Urgent Inspection: Volden Mines Treasure Expedition",
+      "探索者から話を聞き\r\n探索の障害排除に協力する",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "貴重な財宝を探し求める者が\r\n様々な場所をうろついているようだ\r\n各地にて覚者の協力を求めているとの事",
+      "Investigate the specified location",
+      "Defeat the encountered dangerous enemy",
+      "Report back to the Seeker"
+     ]
+    }
+   }
+  }
+ }
+}

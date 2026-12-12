@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7ed85b8ce1f72f166b03e056c23efc7649a440d3ce43c53777ca3add7b203313"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1294605473,
+       "hash_b": 1767714461,
+       "name": "q60020001_00_55",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1294605473,
+       "hash_b": 1767714461,
+       "name": "q60020001_00_55",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2330996517,
+       "hash_b": 2639776870,
+       "name": "q60020001_00_1457",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3962607324,
+       "hash_b": 849066273,
+       "name": "q60020001_00_1458",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1952780459,
+       "hash_b": 1699752094,
+       "name": "q60020001_00_1459",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 317411023,
+       "hash_b": 3932955145,
+       "name": "q60020001_00_1389",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1573740447,
+       "hash_b": 903958785,
+       "name": "q60020001_00_1390",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Breya Coast Request: Troubled Shores 1",
+      "ブリア海岸の問題解決のため\r\nエリアマスター、オニールと会い\r\n海岸を悩ます問題に対処する",
+      "Speak with O'Neill in Rotes village",
+      "Raise your area rank in Breya Coast to 2",
+      "隠れ浜へ向かいならず者を探す",
+      "隠れ浜に現れたならず者を討伐する",
+      "Report to O'Neill in Rotes village"
+     ]
+    }
+   }
+  }
+ }
+}

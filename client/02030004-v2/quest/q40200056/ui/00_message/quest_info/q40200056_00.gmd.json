@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cbaa25002202bc5009538a4fb010c6882972a410faf699a709d16088613ee053"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3999030468,
+       "hash_b": 1450734332,
+       "name": "q40200056_00_394",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3999030468,
+       "hash_b": 1450734332,
+       "name": "q40200056_00_394",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "燻製の隠し味",
+      "意外かも知れんが、実は料理が好きでね！\r\n<LQIM>で燻したイノシシの肉なんて美味そうだと思わないか？\r\n<LQVA>個都合してくれれば、いつかとびっきりのを味見させてやるぞ"
+     ]
+    }
+   }
+  }
+ }
+}

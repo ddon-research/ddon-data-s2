@@ -1,0 +1,1553 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 683,
+       "spot_id_name": "Bloodbane Isle",
+       "item_array": [
+        {
+         "item_id": 9059,
+         "item_id_name": "Gold-Striped Hardwood•9059",
+         "item_id_description": "木材系のクラフト用素材\r\n錬成金属を取り込み成長した金模様の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8018,
+         "item_id_name": "Large Scallop Shell•8018",
+         "item_id_description": "雑多なクラフト用素材\r\n大きな波型の美しい二枚貝",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7831,
+         "item_id_name": "Blessed Drop•7831",
+         "item_id_description": "液体系のクラフト用素材\r\n豊かな生命力に満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7848,
+         "item_id_name": "Blue Alluvial Gold•7848",
+         "item_id_description": "砂系のクラフト用素材\r\n青みがかった金属を含んだ細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7901,
+         "item_id_name": "Crystal•7901",
+         "item_id_description": "宝石系のクラフト用素材\r\nさまざまな用途のある無色透明の宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7981,
+         "item_id_name": "Moonglow•7981",
+         "item_id_description": "草花系のクラフト用素材\r\n洞窟内など暗いところでのみ自生する",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7967,
+         "item_id_name": "Cedar Wood•7967",
+         "item_id_description": "木材系のクラフト用素材\r\n北部の頑丈な針葉樹の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7853,
+         "item_id_name": "Iron Ore Fragment•7853",
+         "item_id_description": "鉱石系のクラフト用素材\r\n鉄鉱石の小片",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7994,
+         "item_id_name": "Quality Gala Mushroom•7994",
+         "item_id_description": "キノコ系のクラフト用素材\r\n精力増進作用のある上質なキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 31,
+         "enemy_group_id_name": "Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 46,
+         "enemy_group_id_name": "Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 200,
+         "enemy_group_id_name": "Large Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 57,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 84,
+         "enemy_group_id_name": "Griffin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 88,
+         "enemy_group_id_name": "Black Griffin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 246,
+         "enemy_group_id_name": "Infected Griffin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 25,
+         "enemy_group_id_name": "Lindwurm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 684,
+       "spot_id_name": "Bloodbane Isle Precipice",
+       "item_array": [
+        {
+         "item_id": 9159,
+         "item_id_name": "Alchemic Wood•9159",
+         "item_id_description": "木材系のクラフト用素材\r\n錬金術により人工的に作られた超硬度木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7914,
+         "item_id_name": "Star Sphene•7914",
+         "item_id_description": "宝石系のクラフト用素材\r\n見る角度によりさまざまな色を放つ\r\n星のような煌めきを宿す宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9059,
+         "item_id_name": "Gold-Striped Hardwood•9059",
+         "item_id_description": "木材系のクラフト用素材\r\n錬成金属を取り込み成長した金模様の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7901,
+         "item_id_name": "Crystal•7901",
+         "item_id_description": "宝石系のクラフト用素材\r\nさまざまな用途のある無色透明の宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7967,
+         "item_id_name": "Cedar Wood•7967",
+         "item_id_description": "木材系のクラフト用素材\r\n北部の頑丈な針葉樹の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7981,
+         "item_id_name": "Moonglow•7981",
+         "item_id_description": "草花系のクラフト用素材\r\n洞窟内など暗いところでのみ自生する",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7853,
+         "item_id_name": "Iron Ore Fragment•7853",
+         "item_id_description": "鉱石系のクラフト用素材\r\n鉄鉱石の小片",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7991,
+         "item_id_name": "Green Seed•7991",
+         "item_id_description": "草花系のクラフト用素材\r\n栄養豊富で薬効もある緑の種",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 214,
+         "enemy_group_id_name": "Strix",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 88,
+         "enemy_group_id_name": "Black Griffin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 685,
+       "spot_id_name": "Bloodbane Isle Summit",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 64,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 64,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 704,
+       "spot_id_name": "Infected Den",
+       "item_array": [
+        {
+         "item_id": 7990,
+         "item_id_name": "Bluecurrant•7990",
+         "item_id_description": "草花系のクラフト用素材\r\n青い果汁と効能の詰まった小果実",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 98,
+         "enemy_group_id_name": "Ogre",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 56,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 705,
+       "spot_id_name": "Frigid Ancient Passage",
+       "item_array": [
+        {
+         "item_id": 11505,
+         "item_id_name": "Ice Cube•11505",
+         "item_id_description": "鉱石系のクラフト用素材\r\n角ばっていて割れやすい\r\n冷気を秘めた鉱石",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11504,
+         "item_id_name": "Ice Cube Fragment•11504",
+         "item_id_description": "鉱石系のクラフト用素材\r\n角ばっていて割れやすい\r\n冷気を秘めた鉱石の欠片",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7859,
+         "item_id_name": "Gold Ore•7859",
+         "item_id_description": "鉱石系のクラフト用素材\r\n金（ゴールド）を含んだ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7851,
+         "item_id_name": "White Shining Sand•7851",
+         "item_id_description": "砂系のクラフト用素材\r\n白く輝く非常にきめの細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7830,
+         "item_id_name": "Energy Liquid•7830",
+         "item_id_description": "液体系のクラフト用素材\r\nエネルギーに満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 191,
+         "enemy_group_id_name": "Frost Skeleton",
+         "enemy_named_id": 813,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 48,
+         "enemy_group_id_name": "Frost Corpse Punisher",
+         "enemy_named_id": 813,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 47,
+         "enemy_group_id_name": "Frost Corpse Torturer",
+         "enemy_named_id": 813,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 219,
+         "enemy_group_id_name": "Aqua Jelly",
+         "enemy_named_id": 813,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 1047,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 1047,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 259,
+         "enemy_group_id_name": "Frost Machina",
+         "enemy_named_id": 814,
+         "level": 60,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 706,
+       "spot_id_name": "Cesspool of Filth",
+       "item_array": [
+        {
+         "item_id": 11509,
+         "item_id_name": "Black Gunpowder•11509",
+         "item_id_description": "雑多なクラフト用素材\r\n広く使われている伝統的な火薬",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11508,
+         "item_id_name": "Saltpetre Chunk•11508",
+         "item_id_description": "鉱石系のクラフト用素材\r\n不衛生な環境で発見されることが多い鉱石",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7990,
+         "item_id_name": "Bluecurrant•7990",
+         "item_id_description": "草花系のクラフト用素材\r\n青い果汁と効能の詰まった小果実",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9064,
+         "item_id_name": "Northern Oregano•9064",
+         "item_id_description": "草花系のクラフト用素材\r\n北部の荒れ地に根付いたハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 192,
+         "enemy_group_id_name": "Bolt Skeleton",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 200,
+         "enemy_group_id_name": "Large Newt",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 222,
+         "enemy_group_id_name": "Electric Slime",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 817,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 818,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 1051,
+         "level": 60,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 707,
+       "spot_id_name": "Crypt of Murmurs",
+       "item_array": [
+        {
+         "item_id": 11765,
+         "item_id_name": "Foreign Scroll•11765",
+         "item_id_description": "魔導書系のクラフト用素材\r\n見慣れぬ印が付与されたスクロール",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11764,
+         "item_id_name": "Grimoire Scrap•11764",
+         "item_id_description": "雑多なクラフト用素材\r\n何らかのスペルが書き込まれた切れ端",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7855,
+         "item_id_name": "Iron Ore•7855",
+         "item_id_description": "鉱石系のクラフト用素材\r\n鉄（アイアン）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7916,
+         "item_id_name": "Apophyllite•7916",
+         "item_id_description": "宝石系のクラフト用素材\r\nリザード（ＬＶ．15～）の体内で生成される石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7996,
+         "item_id_name": "Stagnant Shroom•7996",
+         "item_id_description": "キノコ系のクラフト用素材\r\nじめっとした暗い場所に育つ毒キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 6,
+         "enemy_group_id_name": "Hobgoblin",
+         "enemy_named_id": 821,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 821,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 8,
+         "enemy_group_id_name": "Sling Hobgoblin",
+         "enemy_named_id": 1011,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 821,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 46,
+         "enemy_group_id_name": "Saurian",
+         "enemy_named_id": 821,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 821,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 202,
+         "enemy_group_id_name": "Eliminator",
+         "enemy_named_id": 1055,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 299,
+         "enemy_group_id_name": "Acid Blob",
+         "enemy_named_id": 821,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 821,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 1055,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 246,
+         "enemy_group_id_name": "Infected Griffin",
+         "enemy_named_id": 822,
+         "level": 63,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 708,
+       "spot_id_name": "Picturesque Grotto",
+       "item_array": [
+        {
+         "item_id": 11507,
+         "item_id_name": "Stone Arm•11507",
+         "item_id_description": "鉱石系のクラフト用素材\r\n腕のように見える奇妙な形の石",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11506,
+         "item_id_name": "Rock Finger•11506",
+         "item_id_description": "鉱石系のクラフト用素材\r\nまるで指のように見える小さな石",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7862,
+         "item_id_name": "Mithril Ore•7862",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白銀色の輝きを放つ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7829,
+         "item_id_name": "Healing Drop•7829",
+         "item_id_description": "液体系のクラフト用素材\r\nわずかな生命力の宿る不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 815,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 815,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 815,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 211,
+         "enemy_group_id_name": "Gargoyle",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 219,
+         "enemy_group_id_name": "Aqua Jelly",
+         "enemy_named_id": 815,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 83,
+         "enemy_group_id_name": "Golem",
+         "enemy_named_id": 816,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 85,
+         "enemy_group_id_name": "Cockatrice",
+         "enemy_named_id": 1049,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 709,
+       "spot_id_name": "Infected Den Depths",
+       "item_array": [
+        {
+         "item_id": 11776,
+         "item_id_name": "Luminescent Stalactite•11776",
+         "item_id_description": "鉱石系のクラフト用素材\r\n発光性微生物を内包しほの青く光る鍾乳石",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11775,
+         "item_id_name": "Stalactite Tip•11775",
+         "item_id_description": "鉱石系のクラフト用素材\r\n洞窟内で生成された鍾乳石の先端",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7795,
+         "item_id_name": "Blood Orb",
+         "item_id_description": "かつての戦いで白竜の\r\n流した血液が結晶化したもの",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 9059,
+         "item_id_name": "Gold-Striped Hardwood•9059",
+         "item_id_description": "木材系のクラフト用素材\r\n錬成金属を取り込み成長した金模様の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 46,
+         "enemy_group_id_name": "Saurian",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 45,
+         "enemy_group_id_name": "Giant Saurian",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 831,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 88,
+         "enemy_group_id_name": "Black Griffin",
+         "enemy_named_id": 1065,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 98,
+         "enemy_group_id_name": "Ogre",
+         "enemy_named_id": 1065,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 254,
+         "enemy_group_id_name": "Infected Behemoth",
+         "enemy_named_id": 832,
+         "level": 65,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 710,
+       "spot_id_name": "Waterfall Echo Cavern",
+       "item_array": [
+        {
+         "item_id": 11796,
+         "item_id_name": "Phindymer Resin•11796",
+         "item_id_description": "雑多なクラフト用素材\r\n生命力を濃縮したかのように輝く樹脂",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11795,
+         "item_id_name": "Phyton Liquid•11795",
+         "item_id_description": "液体系のクラフト用素材\r\n樹木の強い生命力を秘めた濃厚な液体",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7833,
+         "item_id_name": "Alkahest•7833",
+         "item_id_description": "液体系のクラフト用素材\r\n錬金術で生み出された謎の液体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7869,
+         "item_id_name": "Lava Rock•7869",
+         "item_id_description": "鉱石系のクラフト用素材\r\n溶熱でさまざまな金属が混ざった鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 841,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 841,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 841,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 841,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 841,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 299,
+         "enemy_group_id_name": "Acid Blob",
+         "enemy_named_id": 841,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 842,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 1073,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 1073,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 711,
+       "spot_id_name": "Dried Well by the Tower",
+       "item_array": [
+        {
+         "item_id": 11767,
+         "item_id_name": "Luminescent Silver Moss•11767",
+         "item_id_description": "キノコ系のクラフト用素材\r\n魔力を吸収し暗所で銀色に光る苔",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11766,
+         "item_id_name": "Silver Moss•11766",
+         "item_id_description": "キノコ系のクラフト用素材\r\n暗く湿った場所に生える\r\nほのかに銀色に輝く苔",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7902,
+         "item_id_name": "Lapis Lazuli•7902",
+         "item_id_description": "宝石系のクラフト用素材\r\n青に金の縞目がある魔力を宿す宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7848,
+         "item_id_name": "Blue Alluvial Gold•7848",
+         "item_id_description": "砂系のクラフト用素材\r\n青みがかった金属を含んだ細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7861,
+         "item_id_name": "Hematite•7861",
+         "item_id_description": "鉱石系のクラフト用素材\r\n赤みを帯びた金属を含む頑丈な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7897,
+         "item_id_name": "Amethyst•7897",
+         "item_id_description": "宝石系のクラフト用素材\r\n魔力を宿しやすい紫色の宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7899,
+         "item_id_name": "Sapphire•7899",
+         "item_id_description": "宝石系のクラフト用素材\r\n青く輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 823,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 1013,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 823,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 823,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 202,
+         "enemy_group_id_name": "Eliminator",
+         "enemy_named_id": 823,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 823,
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 824,
+         "level": 63,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 712,
+       "spot_id_name": "Sunlit Underground Cave",
+       "item_array": [
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7855,
+         "item_id_name": "Iron Ore•7855",
+         "item_id_description": "鉱石系のクラフト用素材\r\n鉄（アイアン）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7996,
+         "item_id_name": "Stagnant Shroom•7996",
+         "item_id_description": "キノコ系のクラフト用素材\r\nじめっとした暗い場所に育つ毒キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 299,
+         "enemy_group_id_name": "Acid Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 62,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 713,
+       "spot_id_name": "The Tunnel across the Bridge",
+       "item_array": [
+        {
+         "item_id": 11790,
+         "item_id_name": "Stone Bouquet•11790",
+         "item_id_description": "鉱石系のクラフト用素材\r\n花のような石を集めたブーケ",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11789,
+         "item_id_name": "Pebble Bud•11789",
+         "item_id_description": "鉱石系のクラフト用素材\r\n特定の洞窟内で発見される\r\nつぼみのように見える小さな小石",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 42,
+         "enemy_group_id_name": "Rock Saurian",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 171,
+         "enemy_group_id_name": "Rock Saurian Spinel",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 219,
+         "enemy_group_id_name": "Aqua Jelly",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 835,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 836,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 25,
+         "enemy_group_id_name": "Lindwurm",
+         "enemy_named_id": 1067,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 65,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 714,
+       "spot_id_name": "Fungal Colony Caves",
+       "item_array": [
+        {
+         "item_id": 11798,
+         "item_id_name": "Light Green Moss Paper•11798",
+         "item_id_description": "雑多なクラフト用素材\r\n苔から作ったきめの細かい紙",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11797,
+         "item_id_name": "Ball Moss•11797",
+         "item_id_description": "キノコ系のクラフト用素材\r\n球状に成長する密度の高い苔",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7914,
+         "item_id_name": "Star Sphene•7914",
+         "item_id_description": "宝石系のクラフト用素材\r\n見る角度によりさまざまな色を放つ\r\n星のような煌めきを宿す宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7991,
+         "item_id_name": "Green Seed•7991",
+         "item_id_description": "草花系のクラフト用素材\r\n栄養豊富で薬効もある緑の種",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 182,
+         "enemy_group_id_name": "Infected Hobgoblin",
+         "enemy_named_id": 843,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 843,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 843,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 843,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 1075,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 254,
+         "enemy_group_id_name": "Infected Behemoth",
+         "enemy_named_id": 844,
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 735,
+       "spot_id_name": "Corrupted Ground Facing the Waterfall",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 3
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 736,
+       "spot_id_name": "Predators' Lowland",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 86,
+         "enemy_group_id_name": "Nightmare",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 63,
+         "rank": 7
+        }
+       ]
+      },
+      {
+       "spot_id": 814,
+       "spot_id_name": "Wing Wind Plateau",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 240,
+         "enemy_group_id_name": "Infected Gorecyclops",
+         "enemy_named_id": 915,
+         "enemy_named_id_name": "Variant ",
+         "level": 65,
+         "rank": 9
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

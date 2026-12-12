@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1d743afe22223ee71fa3d44be8fdbebf370777d58147bae434f0703d5765369b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 799047517,
+       "hash_b": 995266623,
+       "name": "q21000036_00_348",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 799047517,
+       "hash_b": 995266623,
+       "name": "q21000036_00_348",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 799047517,
+       "hash_b": 995266623,
+       "name": "q21000036_00_348",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 799047517,
+       "hash_b": 995266623,
+       "name": "q21000036_00_348",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 704313095,
+       "hash_b": 4197588558,
+       "name": "q21000036_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2981065072,
+       "hash_b": 2918813681,
+       "name": "q21000036_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3256941992,
+       "hash_b": 1436892464,
+       "name": "q21000036_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "No Regrets",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "そういえば、見ましたよ\r\n駐屯地の前で膝をついて悔しがってる人\r\nなんだか自分を責めるようにして\r\nひどく落ち込んでいましたね\r\nきっと正義感の強い人なんでしょう\r\nああいう人が報われると、いいですが",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

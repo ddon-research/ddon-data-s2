@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0bcc496bd64787c44fb7bc65319df70f3d1354caa6aefc92e902cc541eaa17b9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1636966158,
+       "hash_b": 2647345043,
+       "name": "q21015011_00_599",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1636966158,
+       "hash_b": 2647345043,
+       "name": "q21015011_00_599",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1636966158,
+       "hash_b": 2647345043,
+       "name": "q21015011_00_599",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1636966158,
+       "hash_b": 2647345043,
+       "name": "q21015011_00_599",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 142893795,
+       "hash_b": 2288454692,
+       "name": "q21015011_00_1222",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2010053924,
+       "hash_b": 4100259416,
+       "name": "q21015011_00_1225",
+       "link": 7
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2429674644,
+       "hash_b": 3752631707,
+       "name": "q21015011_00_1223",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2010053924,
+       "hash_b": 4100259416,
+       "name": "q21015011_00_1225",
+       "link": 9
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4019944275,
+       "hash_b": 2746183655,
+       "name": "q21015011_00_1224",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2010053924,
+       "hash_b": 4100259416,
+       "name": "q21015011_00_1225",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1114305392,
+       "hash_b": 3777914204,
+       "name": "q21015011_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "寡黙な師弟愛",
+      "【敵群討伐クエスト】\r\n依頼者から話を聞き\r\n敵の群れを討伐する",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "この村では、年長の戦士が年少の戦士に\r\nその技や戦いを伝授することが多いの\r\nだから、戦士同士の強固な繋がりがあるし\r\nお互いを高め合って強くなれるってワケ\r\nでも最近は、よそ者から教えを乞うって話もあるよ",
+      "指定された場所で魔物の群れを探す(残り３)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り２)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り１)",
+      "遭遇した魔物群を討伐する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

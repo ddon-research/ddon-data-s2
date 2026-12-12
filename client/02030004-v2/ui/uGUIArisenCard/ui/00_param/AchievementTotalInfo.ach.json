@@ -1,0 +1,31 @@
+{
+ "class": "rAchievementHeader",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "achievement_header": {
+    "V3": {
+     "records": [
+      {
+       "num": 45
+      },
+      {
+       "num": 280
+      },
+      {
+       "num": 98
+      },
+      {
+       "num": 70
+      },
+      {
+       "num": 35
+      }
+     ]
+    }
+   }
+  }
+ }
+}

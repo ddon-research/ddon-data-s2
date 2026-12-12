@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ada8d82f8cc9909917b54f5782d40075e0d1fecbe673b0d64183adbac81554c8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1024239279,
+       "hash_b": 3776161440,
+       "name": "q20990004_00_270",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1024239279,
+       "hash_b": 3776161440,
+       "name": "q20990004_00_270",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1024239279,
+       "hash_b": 3776161440,
+       "name": "q20990004_00_270",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1024239279,
+       "hash_b": 3776161440,
+       "name": "q20990004_00_270",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 391090259,
+       "hash_b": 1968294320,
+       "name": "q20990004_00_1066",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1019767299,
+       "hash_b": 3031529199,
+       "name": "q20990004_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2542028664,
+       "hash_b": 3788913645,
+       "name": "q20990004_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lost Golden Child",
+      "メトロファネスの願いを聞き入れ\r\n対象の敵を討伐する",
+      "いま<NAME AREA>にいる何者かが\r\n心配事に胸を曇らせ、覚者の助力を求めているようだ",
+      "錬金術師達の話によれば\r\nメルゴダ王宮の方面から\r\n日増しに邪悪な気配が満ちてきているそうだ\r\n今、彼らは、一騎当千の戦士である\r\n覚者の力を必要としている",
+      "Defeat the powerful enemy within Mergoda Ruins",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

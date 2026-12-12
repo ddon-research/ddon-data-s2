@@ -1,0 +1,15 @@
+{
+ "class": "rEnemyLocalEst",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_local_est": {
+    "V259": {
+     "records": []
+    }
+   }
+  }
+ }
+}

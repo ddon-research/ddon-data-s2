@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f267d7c5cec6f95027e716811ca80cb689932ea1791afce3ecc91f7f4ad972d2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3147692822,
+       "hash_b": 984684568,
+       "name": "q00000003_00_4",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3147692822,
+       "hash_b": 984684568,
+       "name": "q00000003_00_4",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3077746185,
+       "hash_b": 3799486489,
+       "name": "q00000003_00_956",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1205032412,
+       "hash_b": 606403391,
+       "name": "q00000003_00_957",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 766867620,
+       "hash_b": 348326921,
+       "name": "q00000003_00_1527",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 300841880,
+       "hash_b": 2653005435,
+       "name": "q00000003_00_958",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3780083789,
+       "hash_b": 1483918685,
+       "name": "q00000003_00_959",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 948843157,
+       "hash_b": 3055721973,
+       "name": "q00000003_00_960",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3358574912,
+       "hash_b": 1886516947,
+       "name": "q00000003_00_961",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 45925246,
+       "hash_b": 3790949880,
+       "name": "q00000003_00_962",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Envoy of Reconciliation",
+      "Take up the mission to defeat the monsters\r\nSuppress the conflict between the Arisen and the White Dragon Knights",
+      "Go to the village of Tel",
+      "Talk to Alfred at the Black Grape",
+      "Register and set the Tel Village portcrystal",
+      "Investigate the Abandoned House Cellar",
+      "Defeat the enemy encountered",
+      "Report the result to Alfred",
+      "Return to the Knights' location",
+      "Return to the temple using portcrystal and report to Leo"
+     ]
+    }
+   }
+  }
+ }
+}

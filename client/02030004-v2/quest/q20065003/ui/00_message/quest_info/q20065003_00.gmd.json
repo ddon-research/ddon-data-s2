@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "100115bb22e0cd5f1346be4f66c3c14c7bb1938d5025894d8662bb4b96066e2c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 331256217,
+       "hash_b": 3717836966,
+       "name": "q20065003_00_142",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 331256217,
+       "hash_b": 3717836966,
+       "name": "q20065003_00_142",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 331256217,
+       "hash_b": 3717836966,
+       "name": "q20065003_00_142",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 331256217,
+       "hash_b": 3717836966,
+       "name": "q20065003_00_142",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3649947167,
+       "hash_b": 1538414329,
+       "name": "q20065003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Silver Fiend",
+      "Defeat the enemy encountered",
+      "<NAME AREA>で\r\n魔物のものと思われる徘徊痕跡が見つかった",
+      "あの魔物の肉は、強力な毒にも\r\n病気を治す妙薬にもなり得る貴重な物です\r\n多くの病で苦しんでいる、森の子供たちを救える\r\nなくてはならない材料です\r\nどうか、ご討伐願いたい",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

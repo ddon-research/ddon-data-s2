@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "276b022074ad8754e7efee0eee634f221a31d3f1abbbd73fd3be586187be3bfd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1498112138,
+       "hash_b": 2639102204,
+       "name": "HISTORY_STEP_93",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　セシリーとロイグが話し合えば事変の全容が明らか\r\nになると期待していたのだが、得られた情報は、ごく\r\n断片的なものであった\r\n\r\n　セシリーはフィンダムに生きる種族のひとつで、族\r\n長を務めるガラダなる男の娘であり、理由は不明なれ\r\nど、黒騎士の執拗な追撃を受けている\r\n\r\n　また、セシリーを追って現れ、覚者によって討伐さ\r\nれたズールが残した言葉によれば、この事変は全て黒\r\n騎士が関与したものであり、レスタニアへの攻撃はセ\r\nシリーを確保あるいは無き者にするまで続くとのこと\r\nだ\r\n\r\n　セシリーの保護は白竜をはじめとする神殿の総意、\r\nとなれば、黒騎士との総力戦は避けられぬさだめだ"
+     ]
+    }
+   }
+  }
+ }
+}

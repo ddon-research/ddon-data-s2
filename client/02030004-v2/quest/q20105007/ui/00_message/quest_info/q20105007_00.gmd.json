@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "88913154cc84bff8ac83e324f0f03c038b481bc3d6f142e42e2ea5950391e400"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3210243744,
+       "hash_b": 2154702816,
+       "name": "q20105007_00_169",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3210243744,
+       "hash_b": 2154702816,
+       "name": "q20105007_00_169",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3210243744,
+       "hash_b": 2154702816,
+       "name": "q20105007_00_169",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3210243744,
+       "hash_b": 2154702816,
+       "name": "q20105007_00_169",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1624374709,
+       "hash_b": 1829345164,
+       "name": "q20105007_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Sudden Urge to Kill",
+      "Defeat the enemy encountered",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "なんとも恥ずべき失態だが\r\n俺たちは、敵にまんまと一杯喰わされちまったんだ\r\n仲間は傷を負い\r\nほうほうの体で逃げ出すしかなかったよ\r\n仇を頼みたい、まだ敵はあのあたりにいるはずだ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

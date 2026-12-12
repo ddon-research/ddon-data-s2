@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "71886b25c24f5a0556cdbc8f0b17b9a04e05958a7cfa04308d192500c5126cfe"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2536822948,
+       "hash_b": 845827729,
+       "name": "q60000016_00_18",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2536822948,
+       "hash_b": 845827729,
+       "name": "q60000016_00_18",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3262735470,
+       "hash_b": 231183518,
+       "name": "q60000016_00_1193",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2265491673,
+       "hash_b": 1003518081,
+       "name": "q60000016_00_1205",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3174300585,
+       "hash_b": 1908696802,
+       "name": "q60000016_00_1194",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1621109798,
+       "hash_b": 4279451607,
+       "name": "q60000016_00_1121",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 168958863,
+       "hash_b": 998977208,
+       "name": "q60000016_00_1208",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2340038281,
+       "hash_b": 1350835369,
+       "name": "q60000016_00_1123",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 321888510,
+       "hash_b": 122653974,
+       "name": "q60000016_00_1122",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Crafted Token of the Heart",
+      "イリスの依頼を聞き入れ\r\nポーンのクラフト能力を用いアイテムを生産する",
+      "Go to the Craft Room in the Temple central square",
+      "Speak with Sonia in Craft Room",
+      "Obtain a Bronze Ore and a Baby Herb",
+      "Talk to Sonia to craft a Zephyr Ring",
+      "Talk to Sonia again",
+      "Deliver the Zephyr Ring to Mayleaf",
+      "Report back to Iris in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

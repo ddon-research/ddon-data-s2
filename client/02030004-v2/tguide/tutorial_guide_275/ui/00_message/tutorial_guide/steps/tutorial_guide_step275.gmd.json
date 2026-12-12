@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "38deba9fe66343b353cb917171cfed5945c58590fe48756d9113a92b450981e8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 641711768,
+       "hash_b": 2792023881,
+       "name": "TUTORIAL_STEP_446",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2653480293,
+       "hash_b": 3917465769,
+       "name": "TUTORIAL_STEP_468",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3194632431,
+       "hash_b": 4053890806,
+       "name": "TUTORIAL_STEP_447",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3635052822,
+       "hash_b": 1584202673,
+       "name": "TUTORIAL_STEP_448",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "大型の侵食魔には\r\nパーティで協力して戦いましょう\r\n\r\n大型の侵食魔は戦闘中に時間が経過することで\r\n角やトゲのようにも見える\r\n<COL ffdc78>《侵食核》</COL>が増えていきます\r\n\r\n侵食魔は《侵食核》の本数が増えるごとに\r\nより強力になっていく性質を持っているので\r\n注意が必要です",
+      "侵食核が存在しているときは\r\n通常攻撃でのダメージを与えにくくなります\r\n\r\nまずは侵食核を破壊することが\r\n効率的な討伐につながります\r\n\r\nすべての侵食核を破壊すると\r\n敵をダウンさせることができます\r\n安全に攻撃するチャンスとなるので\r\n積極的に破壊しましょう",
+      "侵食魔が放出する<COL ffdc78>《侵食胞子》</COL>は\r\n敵をのけぞらせることで\r\n一定時間放出を止めることが可能です\r\n\r\n侵食胞子の放出が止まっている間は\r\n侵食核を破壊するための最良のタイミングです\r\n\r\n<COL ffdc78>侵食核には打撃・斬撃が有効\r\nその他の部位は魔法・射撃が有効です</COL>",
+      "また、タンク職が侵食魔の注目を集めることで\r\nしがみついているプレイヤーへの攻撃頻度を\r\n下げることが可能です\r\n\r\nそれぞれのジョブの特性を活かし\r\n強敵に挑みましょう"
+     ]
+    }
+   }
+  }
+ }
+}

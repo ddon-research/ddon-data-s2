@@ -1,0 +1,1346 @@
+{
+ "class": "rTblMenuOption",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "tbl_menu_option": {
+    "V15": {
+     "minor_version": 4,
+     "objects": [
+      {
+       "dti": 414776196,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mCtgr",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1656857792,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSortId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mCtgrId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mTab",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1108326464,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSortId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mTabId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mCaption",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 478040343,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSortId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mCaptionId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mData",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 11206062,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSortId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mDataId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mCtrlType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mPulldown",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 93214394,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSortId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mPulldownId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rTblMenuOption",
+      "mCtgr": {
+       "$class": "MtArray",
+       "mAutoDelete": true,
+       "mpArray": [
+        {
+         "$class": "rTblMenuOption::cCtgr",
+         "mCtgrId": 0,
+         "mSortId": 0,
+         "mTab": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": {
+           "$class": "rTblMenuOption::cTab",
+           "mCaption": {
+            "$class": "MtArray",
+            "mAutoDelete": true,
+            "mpArray": {
+             "$class": "rTblMenuOption::cCaption",
+             "mCaptionId": 216,
+             "mData": {
+              "$class": "MtArray",
+              "mAutoDelete": true,
+              "mpArray": [
+               {
+                "$class": "rTblMenuOption::cData",
+                "mCtrlType": 2,
+                "mDataId": 207,
+                "mPulldown": {
+                 "$class": "MtArray",
+                 "mAutoDelete": true,
+                 "mpArray": [
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 322,
+                   "mSortId": 0
+                  },
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 323,
+                   "mSortId": 1
+                  },
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 324,
+                   "mSortId": 2
+                  }
+                 ]
+                },
+                "mSortId": 0
+               },
+               {
+                "$class": "rTblMenuOption::cData",
+                "mCtrlType": 2,
+                "mDataId": 208,
+                "mPulldown": {
+                 "$class": "MtArray",
+                 "mAutoDelete": true,
+                 "mpArray": [
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 218,
+                   "mSortId": 0
+                  },
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 219,
+                   "mSortId": 1
+                  },
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 220,
+                   "mSortId": 2
+                  },
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 221,
+                   "mSortId": 3
+                  },
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 222,
+                   "mSortId": 4
+                  },
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 223,
+                   "mSortId": 5
+                  }
+                 ]
+                },
+                "mSortId": 1
+               },
+               {
+                "$class": "rTblMenuOption::cData",
+                "mCtrlType": 2,
+                "mDataId": 224,
+                "mPulldown": {
+                 "$class": "MtArray",
+                 "mAutoDelete": true,
+                 "mpArray": [
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 225,
+                   "mSortId": 0
+                  },
+                  {
+                   "$class": "rTblMenuOption::cPulldown",
+                   "mPulldownId": 226,
+                   "mSortId": 1
+                  }
+                 ]
+                },
+                "mSortId": 2
+               },
+               {
+                "$class": "rTblMenuOption::cData",
+                "mCtrlType": 0,
+                "mDataId": 319,
+                "mPulldown": {
+                 "$class": "MtArray",
+                 "mAutoDelete": true,
+                 "mpArray": []
+                },
+                "mSortId": 3
+               },
+               {
+                "$class": "rTblMenuOption::cData",
+                "mCtrlType": 1,
+                "mDataId": 1,
+                "mPulldown": {
+                 "$class": "MtArray",
+                 "mAutoDelete": true,
+                 "mpArray": []
+                },
+                "mSortId": 4
+               },
+               {
+                "$class": "rTblMenuOption::cData",
+                "mCtrlType": 0,
+                "mDataId": 326,
+                "mPulldown": {
+                 "$class": "MtArray",
+                 "mAutoDelete": true,
+                 "mpArray": []
+                },
+                "mSortId": 5
+               }
+              ]
+             },
+             "mSortId": 0
+            }
+           },
+           "mSortId": 0,
+           "mTabId": 0
+          }
+         }
+        },
+        {
+         "$class": "rTblMenuOption::cCtgr",
+         "mCtgrId": 205,
+         "mSortId": 1,
+         "mTab": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rTblMenuOption::cTab",
+            "mCaption": {
+             "$class": "MtArray",
+             "mAutoDelete": true,
+             "mpArray": [
+              {
+               "$class": "rTblMenuOption::cCaption",
+               "mCaptionId": 229,
+               "mData": {
+                "$class": "MtArray",
+                "mAutoDelete": true,
+                "mpArray": {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 2,
+                 "mDataId": 233,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": [
+                   {
+                    "$class": "rTblMenuOption::cPulldown",
+                    "mPulldownId": 234,
+                    "mSortId": 0
+                   },
+                   {
+                    "$class": "rTblMenuOption::cPulldown",
+                    "mPulldownId": 235,
+                    "mSortId": 1
+                   }
+                  ]
+                 },
+                 "mSortId": 0
+                }
+               },
+               "mSortId": 0
+              },
+              {
+               "$class": "rTblMenuOption::cCaption",
+               "mCaptionId": 270,
+               "mData": {
+                "$class": "MtArray",
+                "mAutoDelete": true,
+                "mpArray": [
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 1,
+                  "mDataId": 271,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": []
+                  },
+                  "mSortId": 0
+                 },
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 272,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 273,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 274,
+                     "mSortId": 1
+                    }
+                   ]
+                  },
+                  "mSortId": 1
+                 },
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 275,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 276,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 277,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 278,
+                     "mSortId": 2
+                    }
+                   ]
+                  },
+                  "mSortId": 2
+                 }
+                ]
+               },
+               "mSortId": 1
+              }
+             ]
+            },
+            "mSortId": 0,
+            "mTabId": 228
+           },
+           {
+            "$class": "rTblMenuOption::cTab",
+            "mCaption": {
+             "$class": "MtArray",
+             "mAutoDelete": true,
+             "mpArray": [
+              {
+               "$class": "rTblMenuOption::cCaption",
+               "mCaptionId": 280,
+               "mData": {
+                "$class": "MtArray",
+                "mAutoDelete": true,
+                "mpArray": [
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 287,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 288,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 289,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 290,
+                     "mSortId": 2
+                    }
+                   ]
+                  },
+                  "mSortId": 0
+                 },
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 291,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 292,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 293,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 294,
+                     "mSortId": 2
+                    }
+                   ]
+                  },
+                  "mSortId": 1
+                 }
+                ]
+               },
+               "mSortId": 0
+              },
+              {
+               "$class": "rTblMenuOption::cCaption",
+               "mCaptionId": 295,
+               "mData": {
+                "$class": "MtArray",
+                "mAutoDelete": true,
+                "mpArray": [
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 296,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 297,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 298,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 299,
+                     "mSortId": 2
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 300,
+                     "mSortId": 3
+                    }
+                   ]
+                  },
+                  "mSortId": 0
+                 },
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 301,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 302,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 303,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 304,
+                     "mSortId": 2
+                    }
+                   ]
+                  },
+                  "mSortId": 1
+                 }
+                ]
+               },
+               "mSortId": 1
+              }
+             ]
+            },
+            "mSortId": 1,
+            "mTabId": 59
+           },
+           {
+            "$class": "rTblMenuOption::cTab",
+            "mCaption": {
+             "$class": "MtArray",
+             "mAutoDelete": true,
+             "mpArray": [
+              {
+               "$class": "rTblMenuOption::cCaption",
+               "mCaptionId": 306,
+               "mData": {
+                "$class": "MtArray",
+                "mAutoDelete": true,
+                "mpArray": [
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 307,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 308,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 309,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 310,
+                     "mSortId": 2
+                    }
+                   ]
+                  },
+                  "mSortId": 0
+                 },
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 311,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 312,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 313,
+                     "mSortId": 1
+                    }
+                   ]
+                  },
+                  "mSortId": 1
+                 },
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 314,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 315,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 316,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 317,
+                     "mSortId": 2
+                    }
+                   ]
+                  },
+                  "mSortId": 2
+                 },
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 329,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 330,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 331,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 337,
+                     "mSortId": 2
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 332,
+                     "mSortId": 3
+                    }
+                   ]
+                  },
+                  "mSortId": 3
+                 }
+                ]
+               },
+               "mSortId": 0
+              },
+              {
+               "$class": "rTblMenuOption::cCaption",
+               "mCaptionId": 338,
+               "mData": {
+                "$class": "MtArray",
+                "mAutoDelete": true,
+                "mpArray": [
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 238,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 239,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 240,
+                     "mSortId": 1
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 241,
+                     "mSortId": 2
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 242,
+                     "mSortId": 3
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 243,
+                     "mSortId": 4
+                    }
+                   ]
+                  },
+                  "mSortId": 0
+                 },
+                 {
+                  "$class": "rTblMenuOption::cData",
+                  "mCtrlType": 2,
+                  "mDataId": 333,
+                  "mPulldown": {
+                   "$class": "MtArray",
+                   "mAutoDelete": true,
+                   "mpArray": [
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 335,
+                     "mSortId": 0
+                    },
+                    {
+                     "$class": "rTblMenuOption::cPulldown",
+                     "mPulldownId": 336,
+                     "mSortId": 1
+                    }
+                   ]
+                  },
+                  "mSortId": 1
+                 }
+                ]
+               },
+               "mSortId": 1
+              }
+             ]
+            },
+            "mSortId": 2,
+            "mTabId": 305
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rTblMenuOption::cCtgr",
+         "mCtgrId": 2,
+         "mSortId": 2,
+         "mTab": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": {
+           "$class": "rTblMenuOption::cTab",
+           "mCaption": {
+            "$class": "MtArray",
+            "mAutoDelete": true,
+            "mpArray": [
+             {
+              "$class": "rTblMenuOption::cCaption",
+              "mCaptionId": 3,
+              "mData": {
+               "$class": "MtArray",
+               "mAutoDelete": true,
+               "mpArray": [
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 10,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 0
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 11,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 1
+                }
+               ]
+              },
+              "mSortId": 0
+             },
+             {
+              "$class": "rTblMenuOption::cCaption",
+              "mCaptionId": 6,
+              "mData": {
+               "$class": "MtArray",
+               "mAutoDelete": true,
+               "mpArray": [
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 17,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 0
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 13,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 1
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 12,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 2
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 14,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 3
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 16,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 4
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 15,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 5
+                }
+               ]
+              },
+              "mSortId": 1
+             },
+             {
+              "$class": "rTblMenuOption::cCaption",
+              "mCaptionId": 7,
+              "mData": {
+               "$class": "MtArray",
+               "mAutoDelete": true,
+               "mpArray": [
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 18,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 0
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 165,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 1
+                }
+               ]
+              },
+              "mSortId": 2
+             },
+             {
+              "$class": "rTblMenuOption::cCaption",
+              "mCaptionId": 8,
+              "mData": {
+               "$class": "MtArray",
+               "mAutoDelete": true,
+               "mpArray": [
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 19,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 0
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 20,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 1
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 21,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 2
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 22,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 3
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 166,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 4
+                }
+               ]
+              },
+              "mSortId": 3
+             }
+            ]
+           },
+           "mSortId": 0,
+           "mTabId": 2
+          }
+         }
+        },
+        {
+         "$class": "rTblMenuOption::cCtgr",
+         "mCtgrId": 206,
+         "mSortId": 3,
+         "mTab": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": {
+           "$class": "rTblMenuOption::cTab",
+           "mCaption": {
+            "$class": "MtArray",
+            "mAutoDelete": true,
+            "mpArray": [
+             {
+              "$class": "rTblMenuOption::cCaption",
+              "mCaptionId": 201,
+              "mData": {
+               "$class": "MtArray",
+               "mAutoDelete": true,
+               "mpArray": [
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 2,
+                 "mDataId": 201,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": [
+                   {
+                    "$class": "rTblMenuOption::cPulldown",
+                    "mPulldownId": 202,
+                    "mSortId": 0
+                   },
+                   {
+                    "$class": "rTblMenuOption::cPulldown",
+                    "mPulldownId": 203,
+                    "mSortId": 1
+                   }
+                  ]
+                 },
+                 "mSortId": 0
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 0,
+                 "mDataId": 77,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 1
+                }
+               ]
+              },
+              "mSortId": 0
+             },
+             {
+              "$class": "rTblMenuOption::cCaption",
+              "mCaptionId": 211,
+              "mData": {
+               "$class": "MtArray",
+               "mAutoDelete": true,
+               "mpArray": [
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 0,
+                 "mDataId": 68,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 0
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 0,
+                 "mDataId": 69,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 1
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 0,
+                 "mDataId": 23,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 2
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 72,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 3
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 3,
+                 "mDataId": 214,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 4
+                }
+               ]
+              },
+              "mSortId": 1
+             },
+             {
+              "$class": "rTblMenuOption::cCaption",
+              "mCaptionId": 210,
+              "mData": {
+               "$class": "MtArray",
+               "mAutoDelete": true,
+               "mpArray": [
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 0,
+                 "mDataId": 167,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 0
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 0,
+                 "mDataId": 168,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 1
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 1,
+                 "mDataId": 212,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 2
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 3,
+                 "mDataId": 342,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 3
+                },
+                {
+                 "$class": "rTblMenuOption::cData",
+                 "mCtrlType": 3,
+                 "mDataId": 344,
+                 "mPulldown": {
+                  "$class": "MtArray",
+                  "mAutoDelete": true,
+                  "mpArray": []
+                 },
+                 "mSortId": 4
+                }
+               ]
+              },
+              "mSortId": 2
+             }
+            ]
+           },
+           "mSortId": 0,
+           "mTabId": 206
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

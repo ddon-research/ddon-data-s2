@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c57c23acf05688016a806f216f6d31403d07d119d7f3e56a86b3c7c83c46c493"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2244698045,
+       "hash_b": 1409160795,
+       "name": "q21000075_00_394",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2244698045,
+       "hash_b": 1409160795,
+       "name": "q21000075_00_394",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2244698045,
+       "hash_b": 1409160795,
+       "name": "q21000075_00_394",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2244698045,
+       "hash_b": 1409160795,
+       "name": "q21000075_00_394",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 505051245,
+       "hash_b": 3946983371,
+       "name": "q21000075_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1838544053,
+       "hash_b": 320773386,
+       "name": "q21000075_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4123030210,
+       "hash_b": 1154813109,
+       "name": "q21000075_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1023601628,
+       "hash_b": 681399374,
+       "name": "q21000075_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "What Lies beneath the Waters",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "島に着いたばかりで興奮していたからね\r\n海岸沿いの洞窟に探検がてら入ってみたのさ\r\nそしたら何だいあの魔物の群れは！\r\n綺麗な所だからって油断していたよ\r\nかねがね聞いていた通り、恐ろしい場所だね",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

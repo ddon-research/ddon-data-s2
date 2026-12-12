@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "044a65dedee10a062fedee30530c6c44c74f871671aac1bf1a4ab61855939cbe"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2218861165,
+       "hash_b": 626107415,
+       "name": "q21000084_00_364",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2218861165,
+       "hash_b": 626107415,
+       "name": "q21000084_00_364",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2218861165,
+       "hash_b": 626107415,
+       "name": "q21000084_00_364",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2218861165,
+       "hash_b": 626107415,
+       "name": "q21000084_00_364",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3197317094,
+       "hash_b": 3322502122,
+       "name": "q21000084_00_1166",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 650553745,
+       "hash_b": 2445462101,
+       "name": "q21000084_00_1167",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1074139240,
+       "hash_b": 1041153810,
+       "name": "q21000084_00_1168",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3629356575,
+       "hash_b": 1774530221,
+       "name": "q21000084_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "水網の財宝",
+      "【納品討伐クエスト】\r\n依頼者に高価なアイテムを渡し\r\n珍しい敵の居場所を聞き出す",
+      "<NAME AREA>にいる何者かが\r\nエリア内で取得できる珍しいアイテムを求めている",
+      "一攫千金を狙う醜い連中に吉報だ！\r\nザンドラ禁域の地下水網に、小金を隠し持ってる\r\n魔物がいるって噂だ！　これはワクワクもんだな\r\nただし――その魔物はそんじょそこらの奴とは\r\nワケが違う――カビ臭え地下水路で死にたくねえなら\r\n行かないほうが身のためだぜ？",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)",
+      "指定された場所へ魔物を探しに行く",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

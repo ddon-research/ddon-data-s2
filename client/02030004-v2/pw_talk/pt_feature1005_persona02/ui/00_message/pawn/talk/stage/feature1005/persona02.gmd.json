@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "人々の暮らしを守る覚者さまのお手伝いが\r\nできること――\r\n本当に良かったと思います",
+      "うーん、エリアや村ごとに\r\n問題も状況もかなり違うんですね",
+      "覚者さま――あの\r\nもし戦力不足だと感じておられるなら、\r\nいつでもおっしゃってください\r\n――もっと強いお味方も、きっといますから"
+     ]
+    }
+   }
+  }
+ }
+}

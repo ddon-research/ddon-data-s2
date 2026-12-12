@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ad70cedbd85298abc8bc0bd46e147106e706ca0c4d572d37b33de7e72ea420b0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4065606605,
+       "hash_b": 2796339203,
+       "name": "q40200035_00_336",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4065606605,
+       "hash_b": 2796339203,
+       "name": "q40200035_00_336",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "湿布の代用品",
+      "最近、怪我をして帰ってくる隊員が多くて湿布が足りないわ\r\n軟膏に<LQIM>をすり潰したものを加えて代用品を作るから\r\n<LQVA>個ほど調達してきてもらえない？"
+     ]
+    }
+   }
+  }
+ }
+}

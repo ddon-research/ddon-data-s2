@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "65f4d35a8ef56fd6bf631e6ca66591b17273de7205f1d78a77c7a8c1b50ecc53"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2702006231,
+       "hash_b": 3518481476,
+       "name": "q20000006_00_215",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2702006231,
+       "hash_b": 3518481476,
+       "name": "q20000006_00_215",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2702006231,
+       "hash_b": 3518481476,
+       "name": "q20000006_00_215",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2702006231,
+       "hash_b": 3518481476,
+       "name": "q20000006_00_215",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3055122668,
+       "hash_b": 627433286,
+       "name": "q20000006_00_883",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3981788395,
+       "hash_b": 1819459471,
+       "name": "q20000006_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3613897984,
+       "hash_b": 1000697730,
+       "name": "q20000006_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Evil Lurking in the Tombs",
+      "廃教会の地下に侵入し異変の有無を調査する",
+      "<NAME AREA>には\r\n誰かの救援を待っている者がいるようだ",
+      "行商人から又聞きしたんだけどさ\r\n最近、騎士団がやけにはりきってるらしいね\r\n問題がありそうな場所に出向いて\r\n聞き込みしている団員をよく見かけるってさ\r\nあれって、覚者への対抗意識なのかな",
+      "Go to the depths of the Hidell Catacombs",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

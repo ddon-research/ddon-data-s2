@@ -1,0 +1,72 @@
+{
+ "class": "rRigidBody",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "rigid_body": {
+    "V77de39d8": {
+     "num_level": 0,
+     "model_scale": [1.0, 1.0, 1.0],
+     "start_show_bit": [4294967295, 4294967295, 4294967295, 4294967295],
+     "rigid_bodies": [
+      {
+       "joint_no": 1,
+       "state_bit": 134217728,
+       "collision_id": 1,
+       "collision_bit": 0,
+       "part_bit": [0, 0, 0, 0],
+       "center_offset": [-0.34544447, -0.8367729, 1.0361989],
+       "restitution": 0.0,
+       "static_friction": 2.0,
+       "kinetic_friction": 1.6,
+       "linear_damping": 0.0,
+       "angular_damping": 0.0,
+       "inertia_tensor": [228575.12, -46.06433, 190.57407, -46.06433, 181155.75, -11514.723, 190.57407, -11514.723, 224173.31],
+       "geometry": 0,
+       "num_geometry": 2,
+       "mass": 406.00818,
+       "linear_velocity": [0.0, 0.0, 0.0],
+       "max_linear_velocity": 27.777779,
+       "angular_velocity": [0.0, 0.0, 0.0],
+       "max_angular_velocity": 178.02359,
+       "reserve": 0,
+       "level_bit": 1,
+       "primary_filter": 4294967295,
+       "primary_attribute": 4294967295,
+       "secondary_filter": 4294967295,
+       "secondary_attribute": 4294967295,
+       "scroll_type": 2147483647,
+       "scroll_filter": 1073741823
+      }
+     ],
+     "geometries": [
+      {
+       "kind": 6,
+       "material_no": -1,
+       "parameter": 0,
+       "use_bit": 7,
+       "density": 1.0
+      },
+      {
+       "kind": 8,
+       "material_no": -1,
+       "parameter": 0,
+       "use_bit": 7,
+       "density": 1.0
+      }
+     ],
+     "parameters": [
+      {
+       "values": [0.34543607, -11.8253, -1.0300239, 0.34545192, 12.175218, -1.0417281, 33.0]
+      },
+      {
+       "values": [23.958597, 37.318535, 24.23739, 0.99999934, -1.2125463e-6, -0.001126435, 0.00029218366, 0.96605206, 0.25834766, 0.0010878809, -0.258348, 0.96605134, -0.4635599, -0.23477936, 1.3900678]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

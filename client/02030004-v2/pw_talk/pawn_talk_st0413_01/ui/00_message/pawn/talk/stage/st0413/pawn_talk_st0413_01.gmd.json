@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "古の祭祀場――とても開けた遺跡ですね\r\n何のための広場だったのでしょう",
+      "この床の模様、リムを模したものでしょうか",
+      "これだけの広さがあれば、\r\n間合いを十分とって戦えそうです"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "949629c507859a822e292490d562f385e36f08a2d6d2f71b1578dc691ad1a6c0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 349367503,
+       "hash_b": 3230956591,
+       "name": "q60030002_00_58",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 349367503,
+       "hash_b": 3230956591,
+       "name": "q60030002_00_58",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 145435624,
+       "hash_b": 3280165029,
+       "name": "q60030002_00_1397",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1852543505,
+       "hash_b": 1817128418,
+       "name": "q60030002_00_1398",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4131263590,
+       "hash_b": 998554717,
+       "name": "q60030002_00_1399",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mysree Forest Trial: Elimination - Singa, the Ensorcelled One",
+      "ミスリウ森林の問題解決のため\r\nミスリウ鍾乳洞へ向かい脅威を排除する",
+      "ミスリウ鍾乳洞へ向かい脅威を発見する",
+      "Defeat the enemy threat",
+      "Report to Patricia in Lynwood village"
+     ]
+    }
+   }
+  }
+ }
+}

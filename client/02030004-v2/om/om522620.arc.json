@@ -1,0 +1,41 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\om\\om522330\\om522330",
+   "type_id": 1285711912,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522330\\wave\\om522330_bell_dry_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522330\\wave\\om522330_bell_dry_r",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522330\\wave\\om522330_bell_rev_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522330\\wave\\om522330_bell_rev_r",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522330\\om522330",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522330\\om522330",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

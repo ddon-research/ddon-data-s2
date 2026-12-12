@@ -1,0 +1,1620 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "19bca38a8a872a732fd09a5ee7fc9f40fe463b2c6dd4682eaef6ae2d42fddc66"
+     },
+     "groups": [
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 565,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3209.8408,
+              "bottom": -1118.6465,
+              "vertex": [-2322.9673, -1118.6465, -8732.203, 0.0, 922.25256, -1118.6465, -8732.203, 0.0, 669.1583, -1118.6465, -11939.519, 0.0, -2322.9673, -1118.6465, -11922.084, 0.0],
+              "concave_cross_pos": [-750.3573, -1118.6465, -10304.816, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4420.9644,
+            "bottom": -1556.5499,
+            "vertex": [-2754.5205, -1556.5499, -2816.884, 0.0, 1206.6235, -1556.5499, -2853.5347, 0.0, 1550.236, -1556.5499, -12505.162, 0.0, -2754.5205, -1556.5499, -12514.952, 0.0],
+            "concave_cross_pos": [-823.9486, -1556.5499, -10801.674, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 565,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3674.4478,
+              "bottom": -2590.3838,
+              "vertex": [-1818.3427, -2590.3838, -11937.785, 0.0, 2723.2852, -2590.3838, -11945.225, 0.0, 2757.4683, -2590.3838, -13166.767, 0.0, -1822.2974, -2590.3838, -13298.937, 0.0],
+              "concave_cross_pos": [-868.3427, -2590.3838, -12832.082, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5834.8115,
+            "bottom": -3573.0537,
+            "vertex": [-1854.339, -3573.0537, -11439.035, 0.0, 5854.467, -3573.0537, -11180.176, 0.0, 5919.239, -3573.0537, -14052.09, 0.0, -1854.339, -3573.0537, -14247.197, 0.0],
+            "concave_cross_pos": [-868.3427, -3573.0537, -12832.082, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 565,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2577.8833,
+              "bottom": -4233.5127,
+              "vertex": [-536.11865, -4233.5127, -17022.486, 0.0, 5004.4443, -4233.5127, -16952.852, 0.0, 5100.408, -4233.5127, -20893.793, 0.0, 1084.2494, -4233.5127, -21488.145, 0.0],
+              "concave_cross_pos": [2284.114, -4233.5127, -20044.25, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -3981.1255,
+              "vertex": [1208.6338, -3981.1255, -15082.178, 0.0, 3208.6338, -3981.1255, -15082.178, 0.0, 4111.0806, -3981.1255, -17405.854, 0.0, 562.39075, -3981.1255, -17407.488, 0.0],
+              "concave_cross_pos": [2158.6338, -3981.1255, -16376.77, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2745.8723,
+            "bottom": -4233.5127,
+            "vertex": [-813.15015, -4233.5127, -14301.978, 0.0, 5172.8784, -4233.5127, -14157.962, 0.0, 5356.843, -4233.5127, -20988.715, 0.0, -802.1079, -4233.5127, -21825.434, 0.0],
+            "concave_cross_pos": [2284.114, -4233.5127, -20044.25, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -3147.9292,
+            "vertex": [4035.4473, -3147.9292, -17725.232, 0.0, 8062.3525, -3147.9292, -17725.232, 0.0, 8062.3525, -3147.9292, -19725.232, 0.0, 4035.4473, -3147.9292, -19725.232, 0.0],
+            "concave_cross_pos": [6230.803, -3147.9292, -18675.232, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 565,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3858.6743,
+              "bottom": -3076.841,
+              "vertex": [3787.297, -3076.841, -20993.865, 0.0, 7937.3677, -3076.841, -20947.242, 0.0, 7935.5566, -3076.841, -25900.146, 0.0, 3785.486, -3076.841, -25900.146, 0.0],
+              "concave_cross_pos": [6298.249, -3076.841, -24262.832, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5979.629,
+            "bottom": -3983.012,
+            "vertex": [1831.186, -3983.012, -21635.082, 0.0, 9056.586, -3983.012, -20729.887, 0.0, 8556.732, -3983.012, -26521.32, 0.0, 1859.1621, -3983.012, -26521.32, 0.0],
+            "concave_cross_pos": [6298.249, -3983.012, -24262.832, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -2567.4482,
+            "vertex": [5521.2056, -2567.4482, -19750.54, 0.0, 7521.2056, -2567.4482, -19750.54, 0.0, 7521.2056, -2567.4482, -23597.244, 0.0, 5521.2056, -2567.4482, -23597.244, 0.0],
+            "concave_cross_pos": [6471.2056, -2567.4482, -19503.5, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 565,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": true,
+       "area_hit_shapes": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4242.373,
+            "bottom": -273.31348,
+            "vertex": [-2087.208, -273.31348, -18678.229, 0.0, 2155.1655, -273.31348, -18810.346, 0.0, 2155.1655, -273.31348, -21349.457, 0.0, -2087.208, -273.31348, -21102.938, 0.0],
+            "concave_cross_pos": [-16.021221, -273.31348, -20146.158, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4123.1973,
+              "bottom": -620.0825,
+              "vertex": [-1306.1478, -620.0825, -16725.646, 0.0, 1560.8391, -620.0825, -16725.646, 0.0, 1560.8391, -620.0825, -22703.678, 0.0, -1306.1478, -620.0825, -22703.678, 0.0],
+              "concave_cross_pos": [58.44452, -620.0825, -20225.545, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4861.7036,
+            "bottom": -620.0825,
+            "vertex": [-1427.5739, -620.0825, -14330.918, 0.0, 1644.4633, -620.0825, -14325.449, 0.0, 1644.4633, -620.0825, -26449.82, 0.0, -1427.5739, -620.0825, -26449.82, 0.0],
+            "concave_cross_pos": [58.44452, -620.0825, -20158.312, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 565,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2769.0674,
+              "bottom": 128.77856,
+              "vertex": [-2502.1213, 128.77856, -32515.07, 0.0, 1332.9207, 128.77856, -32544.668, 0.0, 1332.8264, 128.77856, -38005.137, 0.0, -2502.2156, 128.77856, -37975.54, 0.0],
+              "concave_cross_pos": [-452.33356, 128.77856, -34229.934, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3836.9216,
+            "bottom": 128.77856,
+            "vertex": [-5506.99, 128.77856, -26985.037, 0.0, 4968.266, 128.77856, -27026.05, 0.0, 4968.135, 128.77856, -39063.72, 0.0, -5507.1206, 128.77856, -39022.71, 0.0],
+            "concave_cross_pos": [-452.33356, 128.77856, -34229.934, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 565,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2601.0894,
+              "bottom": -573.239,
+              "vertex": [-1146.2942, -573.239, -101910.914, 0.0, 3314.6523, -573.239, -101910.914, 0.0, 3314.6523, -573.239, -106229.516, 0.0, -1146.2942, -573.239, -106229.516, 0.0],
+              "concave_cross_pos": [1964.1069, -573.239, -103161.45, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5916.842,
+            "bottom": -3221.3323,
+            "vertex": [-2452.516, -3221.3323, -101345.086, 0.0, 4620.873, -3221.3323, -101345.086, 0.0, 4618.1963, -3221.3323, -111329.34, 0.0, -2455.193, -3221.3323, -111329.34, 0.0],
+            "concave_cross_pos": [1964.1069, -3221.3323, -103161.45, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 565,
+         "group": 11,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2335.1577,
+              "bottom": -4069.1646,
+              "vertex": [1079.4661, -4069.1646, -95123.05, 0.0, 7604.6514, -4069.1646, -95565.49, 0.0, 3087.7705, -4069.1646, -100597.36, 0.0, 1087.7705, -4069.1646, -100597.36, 0.0],
+              "concave_cross_pos": [2034.23, -4069.1646, -97467.65, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -3848.0671,
+              "vertex": [-1103.4768, -3848.0671, -94037.6, 0.0, 2046.3326, -3848.0671, -95122.27, 0.0, 1138.634, -3848.0671, -97597.7, 0.0, -1091.4888, -3848.0671, -94467.02, 0.0],
+              "concave_cross_pos": [-153.47684, -3848.0671, -94987.6, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -3999.6748,
+              "vertex": [-5004.9395, -3999.6748, -91095.77, 0.0, -166.87537, -3999.6748, -91593.56, 0.0, 896.95654, -3999.6748, -96698.81, 0.0, -4723.0674, -3999.6748, -97407.64, 0.0],
+              "concave_cross_pos": [-1216.8754, -3999.6748, -94702.54, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2337.8198,
+              "bottom": -3812.1108,
+              "vertex": [5275.8755, -3812.1108, -96610.734, 0.0, 7271.561, -3812.1108, -97828.35, 0.0, 6053.905, -3812.1108, -99824.05, 0.0, 4058.2183, -3812.1108, -98606.43, 0.0],
+              "concave_cross_pos": [5614.8896, -3812.1108, -98167.39, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3590.847,
+            "bottom": -4321.942,
+            "vertex": [943.56177, -4321.942, -91180.766, 0.0, 8735.793, -4321.942, -93112.945, 0.0, 5440.3384, -4321.942, -101313.945, 0.0, 492.0288, -4321.942, -101278.875, 0.0],
+            "concave_cross_pos": [2034.23, -4321.942, -97467.65, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4765.9355,
+            "bottom": -5895.512,
+            "vertex": [-7778.0977, -5895.512, -90770.52, 0.0, 1889.0662, -5895.512, -91504.195, 0.0, 1180.9607, -5895.512, -101094.73, 0.0, -8149.4893, -5895.512, -101114.414, 0.0],
+            "concave_cross_pos": [-153.47684, -5895.512, -94987.6, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 12,
+       "ids": [
+        {
+         "area": 565,
+         "group": 12,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1725.5859,
+              "bottom": -3004.9277,
+              "vertex": [4117.8047, -3004.9277, -89140.5, 0.0, 5926.5347, -3004.9277, -89994.01, 0.0, 5073.0146, -3004.9277, -91802.734, 0.0, 3264.2832, -3004.9277, -90949.23, 0.0],
+              "concave_cross_pos": [4545.4106, -3004.9277, -90421.62, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3599.649,
+            "bottom": -4228.659,
+            "vertex": [3988.9375, -4228.659, -88781.336, 0.0, 6285.6978, -4228.659, -89865.14, 0.0, 6256.147, -4228.659, -92354.5, 0.0, 2203.3967, -4228.659, -91352.695, 0.0],
+            "concave_cross_pos": [4545.4106, -4228.659, -90421.62, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 13,
+       "ids": [
+        {
+         "area": 565,
+         "group": 13,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -2038.5569,
+              "vertex": [-10186.675, -2038.5569, -87030.0, 0.0, -7676.119, -2038.5569, -89994.6, 0.0, -9188.268, -2038.5569, -92417.77, 0.0, -11188.268, -2038.5569, -92417.77, 0.0],
+              "concave_cross_pos": [-10238.268, -2038.5569, -91367.77, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1609.8462,
+              "vertex": [-9722.239, -1609.8462, -87747.516, 0.0, -7722.2373, -1609.8462, -87747.516, 0.0, -7722.2373, -1609.8462, -89747.516, 0.0, -9722.239, -1609.8462, -89747.516, 0.0],
+              "concave_cross_pos": [-8772.237, -1609.8462, -88697.516, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2194.198,
+            "bottom": -2038.5569,
+            "vertex": [-10247.539, -2038.5569, -86696.45, 0.0, -7493.213, -2038.5569, -89948.94, 0.0, -9152.1875, -2038.5569, -92607.39, 0.0, -11346.384, -2038.5569, -92607.39, 0.0],
+            "concave_cross_pos": [-10238.268, -2038.5569, -91367.77, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5104.998,
+            "bottom": -4036.593,
+            "vertex": [-11384.092, -4036.593, -86819.63, 0.0, -3841.801, -4036.593, -86819.63, 0.0, -3841.801, -4036.593, -90675.4, 0.0, -11384.092, -4036.593, -90675.4, 0.0],
+            "concave_cross_pos": [-8772.237, -4036.593, -88697.516, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 14,
+       "ids": [
+        {
+         "area": 565,
+         "group": 14,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2424.7393,
+              "bottom": -323.99927,
+              "vertex": [-916.6489, -323.99927, -90006.17, 0.0, 1508.0906, -323.99927, -90006.17, 0.0, 1505.0001, -323.99927, -96270.46, 0.0, -916.6489, -323.99927, -96304.45, 0.0],
+              "concave_cross_pos": [245.72064, -323.99927, -92724.16, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -585.7427,
+              "vertex": [1216.1621, -585.7427, -91886.71, 0.0, 5241.4263, -585.7427, -91886.71, 0.0, 5244.29, -585.7427, -93930.95, 0.0, 1216.1621, -585.7427, -93886.71, 0.0],
+              "concave_cross_pos": [2166.162, -585.7427, -92836.71, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2622.6592,
+            "bottom": -751.52057,
+            "vertex": [-3113.898, -751.52057, -85740.734, 0.0, 1607.1143, -751.52057, -85740.734, 0.0, 1603.7703, -751.52057, -98206.34, 0.0, -2544.337, -751.52057, -98243.164, 0.0],
+            "concave_cross_pos": [245.72064, -751.52057, -92724.16, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2967.036,
+            "bottom": -585.7427,
+            "vertex": [242.67236, -585.7427, -89530.78, 0.0, 6214.2236, -585.7427, -89132.66, 0.0, 6218.4727, -585.7427, -94430.51, 0.0, 242.67236, -585.7427, -94364.9, 0.0],
+            "concave_cross_pos": [2166.162, -585.7427, -92836.71, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 15,
+       "ids": [
+        {
+         "area": 565,
+         "group": 15,
+         "split_x": 0,
+         "split_z": 8
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -2038.5569,
+              "vertex": [-10186.675, -2038.5569, -87030.0, 0.0, -7676.119, -2038.5569, -89994.6, 0.0, -9188.268, -2038.5569, -92417.77, 0.0, -11188.268, -2038.5569, -92417.77, 0.0],
+              "concave_cross_pos": [-9609.832, -2038.5569, -90415.04, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1609.8462,
+              "vertex": [-9722.239, -1609.8462, -87747.516, 0.0, -7722.2373, -1609.8462, -87747.516, 0.0, -7722.2373, -1609.8462, -89747.516, 0.0, -9722.239, -1609.8462, -89747.516, 0.0],
+              "concave_cross_pos": [-8772.238, -1609.8462, -88697.516, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2194.198,
+            "bottom": -2038.5569,
+            "vertex": [-10247.539, -2038.5569, -86696.45, 0.0, -7493.213, -2038.5569, -89948.94, 0.0, -9152.1875, -2038.5569, -92607.39, 0.0, -11346.384, -2038.5569, -92607.39, 0.0],
+            "concave_cross_pos": [-9609.831, -1941.4579, -90415.05, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5104.998,
+            "bottom": -4036.593,
+            "vertex": [-11384.092, -4036.593, -86819.63, 0.0, -3841.801, -4036.593, -86819.63, 0.0, -3841.801, -4036.593, -90675.4, 0.0, -11384.092, -4036.593, -90675.4, 0.0],
+            "concave_cross_pos": [-7662.9463, -2484.094, -88697.516, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 16,
+       "ids": [
+        {
+         "area": 565,
+         "group": 16,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3744.3274,
+              "bottom": -1584.5747,
+              "vertex": [-4195.716, -1584.5747, -49611.246, 0.0, 4328.4297, -1584.5747, -49611.246, 0.0, 4328.4297, -1584.5747, -57223.973, 0.0, -4195.716, -1584.5747, -57223.973, 0.0],
+              "concave_cross_pos": [252.60223, -1584.5747, -53041.41, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4298.0503,
+            "bottom": -1584.5747,
+            "vertex": [-4826.004, -1584.5747, -44668.85, 0.0, 4958.718, -1584.5747, -44668.85, 0.0, 4958.718, -1584.5747, -60312.72, 0.0, -4826.004, -1584.5747, -60312.72, 0.0],
+            "concave_cross_pos": [252.60223, -1584.5747, -53041.41, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 17,
+       "ids": [
+        {
+         "area": 565,
+         "group": 17,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3818.8506,
+              "bottom": -1777.2725,
+              "vertex": [-5861.606, -1777.2725, -71611.164, 0.0, 3370.0286, -1777.2725, -71436.16, 0.0, 3546.4812, -1777.2725, -75676.19, 0.0, -5677.264, -1777.2725, -75771.88, 0.0],
+              "concave_cross_pos": [45.633392, -1777.2725, -69972.11, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4212.294,
+            "bottom": -1777.2725,
+            "vertex": [-6347.8896, -1777.2725, -70447.805, 0.0, 3834.8513, -1777.2725, -70249.9, 0.0, 4029.7075, -1777.2725, -79323.41, 0.0, -6153.0347, -1777.2725, -79468.97, 0.0],
+            "concave_cross_pos": [45.633392, -1777.2725, -69972.11, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 18,
+       "ids": [
+        {
+         "area": 565,
+         "group": 18,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Mysree Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2441.769,
+              "bottom": -1022.50977,
+              "vertex": [-1265.3384, -1022.50977, -66601.11, 0.0, 1176.4307, -1022.50977, -66601.11, 0.0, 1176.4307, -1022.50977, -70281.69, 0.0, -1265.3384, -1022.50977, -70281.69, 0.0],
+              "concave_cross_pos": [-94.45398, -1022.50977, -67772.016, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3589.7522,
+            "bottom": -1022.50977,
+            "vertex": [-4363.5, -1022.50977, -64839.39, 0.0, 3311.5215, -1022.50977, -64848.49, 0.0, 3460.497, -1022.50977, -70259.44, 0.0, -4363.5, -1022.50977, -70250.36, 0.0],
+            "concave_cross_pos": [-1149.0596, -1022.50977, -66875.49, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

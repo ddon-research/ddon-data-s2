@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8ff3eb2d50492beafc9c4b6cdbaf04182c322475881c0b9114cfa08d2d73e0ff"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2954183948,
+       "hash_b": 3969641244,
+       "name": "NORMAL_SKILL_NAME_07_103",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3760270343,
+       "hash_b": 2797945836,
+       "name": "NORMAL_SKILL_NAME_07_104",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 850234527,
+       "hash_b": 4212247655,
+       "name": "NORMAL_SKILL_NAME_07_105",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2655611766,
+       "hash_b": 493640954,
+       "name": "NORMAL_SKILL_NAME_07_106",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1288031214,
+       "hash_b": 1085854577,
+       "name": "NORMAL_SKILL_NAME_07_107",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1042397536,
+       "hash_b": 2312178970,
+       "name": "NORMAL_SKILL_NAME_07_108",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3970767352,
+       "hash_b": 3557130897,
+       "name": "NORMAL_SKILL_NAME_07_109",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3807851827,
+       "hash_b": 1892808102,
+       "name": "NORMAL_SKILL_NAME_07_110",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 813405611,
+       "hash_b": 755333677,
+       "name": "NORMAL_SKILL_NAME_07_111",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2627695170,
+       "hash_b": 3413699248,
+       "name": "NORMAL_SKILL_NAME_07_112",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hack",
+      "Devastate",
+      "Savage Lash",
+      "Indomitable Lash",
+      "Brace",
+      "Linking Throw",
+      "Aerial Hack",
+      "Sever",
+      "Controlled Fall",
+      "Inverse Slash"
+     ]
+    }
+   }
+  }
+ }
+}

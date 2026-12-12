@@ -1,0 +1,295 @@
+{
+ "class": "rChildRegionStatusParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "child_region_status_param_list": {
+    "V65": {
+     "records": [
+      {
+       "mp_child_region": {
+        "V65": {
+         "records": [
+          {
+           "no": 0,
+           "parent_no": [0, 0],
+           "attack_tolerance": [0.75, 1.0, 0.75, 0.4],
+           "magic_tolerance_1_7": [0.75, 0.75, 0.4, 0.75, 0.5, 1.1],
+           "shrink_adj": 0.75,
+           "blow_adj": 0.75,
+           "down_adj": 0.75,
+           "ocd_adj": 0.75,
+           "rage_shrink_adj": 1.0,
+           "shrink_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "shrink_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "blow_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "blow_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "shake_adj_phys": [0.0, 0.0, 0.0, 0.0],
+           "shake_adj_magic": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+           "shake_adj_shake": 0.0,
+           "hit_stop_adj": 1.0,
+           "hit_slow_adj": 1.0,
+           "hit_stop_defence_attr": 0,
+           "surface": 1,
+           "is_climb_bonus": true,
+           "is_down_weak_region": false,
+           "core_point_type": 0,
+           "core_point_id": -1,
+           "core_joint_no": -1,
+           "core_joint_offset": [0.0, 0.0, 0.0],
+           "core_epv_index": -1,
+           "core_epv_element_no": -1,
+           "attack_reaction_type": [1, 0, 1, 1],
+           "is_element_weak_region_1_7": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+           ]
+          },
+          {
+           "no": 1,
+           "parent_no": [0, 0],
+           "attack_tolerance": [1.0, 1.25, 1.25, 0.65],
+           "magic_tolerance_1_7": [1.0, 1.0, 0.65, 1.0, 0.75, 1.35],
+           "shrink_adj": 1.0,
+           "blow_adj": 1.0,
+           "down_adj": 1.0,
+           "ocd_adj": 1.0,
+           "rage_shrink_adj": 1.0,
+           "shrink_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "shrink_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "blow_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "blow_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "shake_adj_phys": [0.0, 0.0, 0.0, 0.0],
+           "shake_adj_magic": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+           "shake_adj_shake": 0.0,
+           "hit_stop_adj": 1.5,
+           "hit_slow_adj": 1.0,
+           "hit_stop_defence_attr": 0,
+           "surface": 1,
+           "is_climb_bonus": true,
+           "is_down_weak_region": true,
+           "core_point_type": 0,
+           "core_point_id": -1,
+           "core_joint_no": -1,
+           "core_joint_offset": [0.0, 0.0, 0.0],
+           "core_epv_index": -1,
+           "core_epv_element_no": -1,
+           "attack_reaction_type": [0, 0, 0, 1],
+           "is_element_weak_region_1_7": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+           ]
+          }
+         ]
+        }
+       },
+       "status_no": 1,
+       "status_type": 2,
+       "status_prio": 0
+      },
+      {
+       "mp_child_region": {
+        "V65": {
+         "records": [
+          {
+           "no": 0,
+           "parent_no": [0, 0],
+           "attack_tolerance": [0.3, 0.4, 0.3, 0.15],
+           "magic_tolerance_1_7": [0.3, 0.3, 0.15, 0.3, 0.2, 1.0],
+           "shrink_adj": 1.0,
+           "blow_adj": 1.0,
+           "down_adj": 0.0,
+           "ocd_adj": 0.75,
+           "rage_shrink_adj": 1.0,
+           "shrink_damage_rate_phys": [0.225, 0.225, 0.375, 0.225],
+           "shrink_damage_rate_magic": [1.0, 0.375, 0.375, 0.375, 0.375, 0.375, 0.45],
+           "blow_damage_rate_phys": [0.225, 0.225, 0.375, 0.225],
+           "blow_damage_rate_magic": [1.0, 0.375, 0.375, 0.375, 0.375, 0.375, 0.45],
+           "down_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "shake_adj_phys": [0.0, 0.0, 0.0, 0.0],
+           "shake_adj_magic": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+           "shake_adj_shake": 0.0,
+           "hit_stop_adj": 1.0,
+           "hit_slow_adj": 1.0,
+           "hit_stop_defence_attr": 0,
+           "surface": 1,
+           "is_climb_bonus": true,
+           "is_down_weak_region": false,
+           "core_point_type": 0,
+           "core_point_id": -1,
+           "core_joint_no": -1,
+           "core_joint_offset": [0.0, 0.0, 0.0],
+           "core_epv_index": -1,
+           "core_epv_element_no": -1,
+           "attack_reaction_type": [2, 2, 1, 2],
+           "is_element_weak_region_1_7": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+           ]
+          },
+          {
+           "no": 1,
+           "parent_no": [0, 0],
+           "attack_tolerance": [0.4, 0.5, 0.5, 0.25],
+           "magic_tolerance_1_7": [0.4, 0.4, 0.25, 0.4, 0.3, 1.1],
+           "shrink_adj": 1.0,
+           "blow_adj": 1.0,
+           "down_adj": 0.0,
+           "ocd_adj": 1.0,
+           "rage_shrink_adj": 1.0,
+           "shrink_damage_rate_phys": [0.3, 0.3, 0.5, 0.3],
+           "shrink_damage_rate_magic": [1.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.6],
+           "blow_damage_rate_phys": [0.3, 0.3, 0.5, 0.3],
+           "blow_damage_rate_magic": [1.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.6],
+           "down_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "shake_adj_phys": [0.0, 0.0, 0.0, 0.0],
+           "shake_adj_magic": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+           "shake_adj_shake": 0.0,
+           "hit_stop_adj": 1.0,
+           "hit_slow_adj": 1.0,
+           "hit_stop_defence_attr": 0,
+           "surface": 1,
+           "is_climb_bonus": true,
+           "is_down_weak_region": false,
+           "core_point_type": 0,
+           "core_point_id": -1,
+           "core_joint_no": -1,
+           "core_joint_offset": [0.0, 0.0, 0.0],
+           "core_epv_index": -1,
+           "core_epv_element_no": -1,
+           "attack_reaction_type": [1, 1, 1, 2],
+           "is_element_weak_region_1_7": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+           ]
+          }
+         ]
+        }
+       },
+       "status_no": 2,
+       "status_type": 2,
+       "status_prio": 0
+      },
+      {
+       "mp_child_region": {
+        "V65": {
+         "records": [
+          {
+           "no": 0,
+           "parent_no": [0, 0],
+           "attack_tolerance": [1.0125, 1.35, 1.0125, 0.54],
+           "magic_tolerance_1_7": [1.0125, 1.0125, 0.54, 1.0125, 0.675, 1.485],
+           "shrink_adj": 0.0,
+           "blow_adj": 0.0,
+           "down_adj": 0.0,
+           "ocd_adj": 0.75,
+           "rage_shrink_adj": 1.0,
+           "shrink_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "shrink_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "blow_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "blow_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "shake_adj_phys": [0.0, 0.0, 0.0, 0.0],
+           "shake_adj_magic": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+           "shake_adj_shake": 0.0,
+           "hit_stop_adj": 1.5,
+           "hit_slow_adj": 1.0,
+           "hit_stop_defence_attr": 0,
+           "surface": 1,
+           "is_climb_bonus": true,
+           "is_down_weak_region": true,
+           "core_point_type": 0,
+           "core_point_id": -1,
+           "core_joint_no": -1,
+           "core_joint_offset": [0.0, 0.0, 0.0],
+           "core_epv_index": -1,
+           "core_epv_element_no": -1,
+           "attack_reaction_type": [0, 0, 0, 0],
+           "is_element_weak_region_1_7": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+           ]
+          },
+          {
+           "no": 1,
+           "parent_no": [0, 0],
+           "attack_tolerance": [1.35, 1.6875, 1.6875, 0.8775],
+           "magic_tolerance_1_7": [1.35, 1.35, 0.8775, 1.35, 1.0125, 1.8225],
+           "shrink_adj": 0.0,
+           "blow_adj": 0.0,
+           "down_adj": 0.0,
+           "ocd_adj": 1.0,
+           "rage_shrink_adj": 1.0,
+           "shrink_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "shrink_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "blow_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "blow_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_phys": [1.0, 1.0, 1.0, 1.0],
+           "down_damage_rate_magic": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+           "shake_adj_phys": [0.0, 0.0, 0.0, 0.0],
+           "shake_adj_magic": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+           "shake_adj_shake": 0.0,
+           "hit_stop_adj": 1.5,
+           "hit_slow_adj": 1.0,
+           "hit_stop_defence_attr": 0,
+           "surface": 1,
+           "is_climb_bonus": true,
+           "is_down_weak_region": true,
+           "core_point_type": 0,
+           "core_point_id": -1,
+           "core_joint_no": -1,
+           "core_joint_offset": [0.0, 0.0, 0.0],
+           "core_epv_index": -1,
+           "core_epv_element_no": -1,
+           "attack_reaction_type": [0, 0, 0, 0],
+           "is_element_weak_region_1_7": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+           ]
+          }
+         ]
+        }
+       },
+       "status_no": 3,
+       "status_type": 2,
+       "status_prio": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

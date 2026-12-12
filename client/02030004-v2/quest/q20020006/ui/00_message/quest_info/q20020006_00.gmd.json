@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c0eac5850b936b92f1a19dfe22468ac6ab045724181a5466b8db4c8f3c90630e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2042575475,
+       "hash_b": 340884296,
+       "name": "q20020006_00_235",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2042575475,
+       "hash_b": 340884296,
+       "name": "q20020006_00_235",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2042575475,
+       "hash_b": 340884296,
+       "name": "q20020006_00_235",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2042575475,
+       "hash_b": 340884296,
+       "name": "q20020006_00_235",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 612643316,
+       "hash_b": 144653679,
+       "name": "q20020006_00_907",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2091002615,
+       "hash_b": 2343878872,
+       "name": "q20020006_00_967",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 715064499,
+       "hash_b": 833723804,
+       "name": "q20020006_00_968",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2474376414,
+       "hash_b": 3586275041,
+       "name": "q20020006_00_828",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2182669413,
+       "hash_b": 1959332621,
+       "name": "q20020006_00_909",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Urgent Directive! Eliminate the Demons to the North",
+      "ヴァネッサの依頼を聞き\r\n対象の敵を討伐する",
+      "切迫した事情を抱えた人物がいると連絡があった\r\n速やかに<NAME AREA>に向かって欲しい",
+      "あの女隊長さん、かなりの信頼を集めておられますね\r\nそれだけに、一人で問題を抱え込む傾向があると\r\n私なんぞは想像します\r\nうまいタイミングで悩みを解決して差し上げたら\r\nグッと心をつかむ――なんてことも\r\nあるやも知れませんね、へへ",
+      "Seek out and defeat the enemies in Betland Plains (3 left)",
+      "Seek out and defeat the enemies in Betland Plains (2 left)",
+      "Seek out and defeat the enemies in Betland Plains (1 left)",
+      "Defeat the enemy encountered",
+      "Report to Vanessa"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2321da10aa81e78413d725b7fe115d5ee83130e85a9c27fc9d2c140bd4d3c627"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 4
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 6
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 7
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 8
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 9
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 10
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 11
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 12
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 13
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 14
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 15
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 16
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 17
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 18
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 19
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 20
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 21
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 22
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 23
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "フィンダム大陸中部に広がる平原\r\n起伏が多いフィンダムにおいて、ファーラナ平原は\r\nなだらかで活用しやすい地形をしている\r\nまた、他の地域と比較すると侵食の度合は\r\n緩やかなようで侵食魔の数も少ない",
+      "フィンダム大陸の中央部\r\n精霊竜がねぐらとしている《芯なる樹》が\r\n青々と生い茂る様は、フィンダム大陸の\r\nどの拠点からでも眺めることができる\r\n人々はその壮大さに確かな加護を感じて過ごしていた",
+      "ファーラナ平原に位置する戦士の村\r\n武勇を最も尊ぶ部族が住まい、住人たちは\r\n日々鍛錬と戦いに明け暮れている\r\n力に裏付けされてか、地理的な理由に寄るものか\r\n比較的侵食の影響を受けずに生活している",
+      "ダナの村の近くに佇む庵\r\n《スピリットランサー》のジョブマスターである\r\n勇壮な槍士アデルドナハが住んでいる\r\n見込みのある者に対しては、自身のもつ\r\n技術を伝授することもあるという",
+      "ファーラナ平原の片隅、大岩の割れ目に\r\n隠れるようにして作られた小さな集落\r\n一切の外部との交流を断った結果、非常に独特な\r\n文化を形成するにいたった一族が住んでいる",
+      "精霊竜が棲む《始まりの洞》下層に位置する拠点\r\n精霊竜の守りをする者たちや訪れた人々が\r\n暫しの休息を得るための場となっている",
+      "《芯なる樹》の最深部\r\n侵食による影響が出るまでは、精霊竜との\r\n謁見などはこの場所で行われていた\r\n精霊竜の守りとして選ばれた者たちが控えていた\r\n集いの間と隣接している",
+      "ファーラナ平原にぽつりと佇む住居の遺跡\r\n古くはこの場所にダナの村があったのだが\r\n拓けた場という防御面の弱さが問題視され\r\n地形が入り組み敵の進入を妨げる現在の\r\n場に移り住んだ",
+      "ファーラナ遺跡の周辺にある円形遺跡\r\n在りし日は戦士たちが武を競う闘技場として\r\n使用されていたらしいが、当時の柱などは\r\nほとんど倒壊してしまっているため\r\n現在は特に注目されることもない",
+      "ファーラナ平原の山肌にあるニュートの巣穴\r\nそう深さは無く、食糧を貯蓄している様子も無いので\r\n恐らく休息を得る目的で作られたのだろう\r\n見張りを立てて交替で使用しているのか、入口\r\n付近では常にニュートが目を光らせている",
+      "ファーラナ平原の《マグサス古水路》入口付近、岩が\r\n立ち並ぶ周辺。巨大な岩が数個露出している以外は\r\n特に目立つものも無い場所であるが、鎧の擦れる音が\r\n聞こえたり、視界の端に巨大な剣が見えたという\r\n報告が絶えない",
+      "ファーラナ平原奥地にある湿地帯\r\n霧が発生しやすく視界が悪いことが多い\r\n甲竜が棲息しており、目を凝らせば霧の\r\n奥でゆっくりと動く巨影を確認することができる",
+      "ファーラナ平原とエラン水林を繋ぐ谷あい\r\nの道、中ほどにある少し拓けた場所\r\n周囲を崖に囲まれているため、大型の魔物が\r\n身を隠して羽根を休めるための巣として\r\n利用している",
+      "ファーラナ平原の川中に浮かぶ陸地\r\n周辺は水深が浅く、水没してはいるものの\r\n歩き回ることが可能。ただし、汚泥が流れ着く\r\nことも多いらしく、不浄の魔物がさ迷っている\r\nこともある",
+      "戦士の村であるダナ付近にある廟堂\r\nダナには、自らの武勇の証を立てるため\r\nこの廟堂に巣食う魔物を倒してみせるという\r\n文化が存在する。ただし、かつては頻繁に行われて\r\nいたらしいが、現代において使用されることはごく稀",
+      "古代に住居として使用されていたらしき洞窟\r\n最近はピクシーが棲みつき、人間が足を\r\n踏み入れることは難しい状況にある。奥は猛獣が\r\n縄張りとしているとの情報もあったが\r\nピクシーたちが必死に通路を塞いだようだ",
+      "<COL ffdc78>【昌石】の扉あり</COL>\r\nファーラナ平原中で最大規模の遺跡\r\n多少崩壊している箇所もあるが全体の作りは堅固\r\nであり、魔物に侵入されるまでは過去の貴重な\r\n文献などを保管する書庫として活用されてきた",
+      "古将マグサスを始めとした歴戦の猛者たちが\r\n眠る墓所。水路も兼ねていたが、いつの頃からか\r\nウィルムが棲みつき、慰霊のために訪れる者は\r\nいなくなった。まれに、副葬品狙いの墓荒らしが\r\n命知らずにも入り込むことがあるらしい",
+      "芯なる樹と聖塔が融合した《始まりの洞》内部\r\nへと続く回廊。塔自体は数千年前から存在する\r\nものであるが、芯なる樹に支えられていることで\r\n非常に良い状態で保たれている",
+      "《精霊竜のねどこ》へと続くらせん状の階段を\r\n有した空間。空気中に満ちた竜力の加護か、\r\nこれだけの長い階段を上ってもまるで足の痛みを\r\n感じることが無いという",
+      "<COL ffdc78>【財宝】の扉あり</COL>\r\n大量の水を湛えた自然の地下洞窟を元に作られた\r\n集水路。今まで水が枯れたことは無く、手入れが\r\n必要無かったことから最低限しか手が入れられて\r\nいない。最近は水竜が棲みついているとの噂もある",
+      "精霊竜が棲む、《芯なる樹》の頂上部\r\nフィンダム大陸中で最も竜力に満ちた\r\n清浄な空間であったが、精霊竜が毒に\r\n侵されたことにより、苦痛と禍々しさに\r\n溢れる場所となった",
+      "《芯なる樹》の太い根が伸び、聖域の影響が\r\n色濃く出た遺跡。入口が崩落してはいるが\r\nそのせいもあってか人が入った形跡は最小限に\r\n保たれている",
+      "かつてはフィンダム中から学者たちが集う学研の場で\r\nあった小塔。魔物の襲撃を受けて放棄されたのち\r\nピクシーの大きな群れが移住した。位の高い\r\nピクシーは高所を好むため、小塔の上階には群れ\r\nの長もしくは準ずる個体が生息していると思われる"
+     ]
+    }
+   }
+  }
+ }
+}

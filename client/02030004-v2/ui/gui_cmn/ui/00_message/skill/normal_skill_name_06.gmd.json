@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "00bcc949f7f5953f6ec66c35e9baaf00be5c7dd5970673762bce97fd81e84948"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3131614239,
+       "hash_b": 447355187,
+       "name": "NORMAL_SKILL_NAME_06_92",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1284174254,
+       "hash_b": 2247182311,
+       "name": "NORMAL_SKILL_NAME_06_93",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3824571258,
+       "hash_b": 4019442505,
+       "name": "NORMAL_SKILL_NAME_06_94",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 366216907,
+       "hash_b": 1892191645,
+       "name": "NORMAL_SKILL_NAME_06_95",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3569614425,
+       "hash_b": 173303968,
+       "name": "NORMAL_SKILL_NAME_06_96",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2417685225,
+       "hash_b": 2005775583,
+       "name": "NORMAL_SKILL_NAME_06_101",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1023284480,
+       "hash_b": 2448434242,
+       "name": "NORMAL_SKILL_NAME_06_102",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Magick Bolts",
+      "Magick Trap",
+      "Magick Boost",
+      "Chanting",
+      "Back Move",
+      "Floating",
+      "Magick Cracker"
+     ]
+    }
+   }
+  }
+ }
+}

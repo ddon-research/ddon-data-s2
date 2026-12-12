@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "259d3aeed7f7c64dc4b70879ea6b79f73eca780173212afe1afd773e9db8781d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 160033251,
+       "hash_b": 2733712087,
+       "name": "q90000415_00_66",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 160033251,
+       "hash_b": 2733712087,
+       "name": "q90000415_00_66",
+       "link": 4
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 265964235,
+       "hash_b": 1667810117,
+       "name": "q90000415_00_1294",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3436793470,
+       "hash_b": 740692103,
+       "name": "q90000415_00_1356",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 160033251,
+       "hash_b": 2733712087,
+       "name": "q90000415_00_66",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 160033251,
+       "hash_b": 2733712087,
+       "name": "q90000415_00_66",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Dazzling Gold",
+      "決戦の地では激しい戦いが展開されている\r\n黄金竜の勢いは衰えを知らず、数で有利な我々も\r\n一瞬たりとも気を抜けない状況だ\r\n白竜との因縁深きやつの接近をこれ以上許せば\r\nレスタニアの地が危ない\r\n勇士よ集え、さらなる覚者の応援を請う",
+      "錬魔具と溶命石を攻撃し、黄金竜を撃退せよ",
+      "迅速に撃退し、100000pt以上獲得を目指せ",
+      "The Dazzling Gold (Result Reward)",
+      "黄金竜との決戦が展開中だ、こちらは数で\r\n優位にあるが、奴の勢いは衰えを知らない\r\nさらなる覚者の応援を請う"
+     ]
+    }
+   }
+  }
+ }
+}

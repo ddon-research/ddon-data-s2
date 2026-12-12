@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bf7f8ea740fdf28caff501c0ca0c300dad52d791a1996ae97c53bdc39866c953"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4101946797,
+       "hash_b": 1962279295,
+       "name": "HISTORY_STEP_111",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　精霊竜は覚者を指名した時点で、自らの命は捨てた\r\nはずだ。また、覚者となったセシリーも竜を倒した先\r\nにある自らの未来を知っていただろう。そして我々も\r\n知っていたはずだ\r\n\r\n　しかし、知っていること、想像することと実際に目\r\nの当たりにすることはまったく次元の異なる話だ\r\n\r\n　セシリーが竜となったことは本来は喜ばしいことだ\r\nそれなのに、我々の胸にある湿った塊はなんだろう。\r\nセシリーの太陽のような笑顔を思い出していれば、渇\r\nいて消えるのだろうか"
+     ]
+    }
+   }
+  }
+ }
+}

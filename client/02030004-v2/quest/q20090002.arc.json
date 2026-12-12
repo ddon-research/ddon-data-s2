@@ -1,0 +1,64 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q20090002",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20090002",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33360
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20090002",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33400
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20090002",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33464
+  },
+  {
+   "path": "quest\\20090002\\st0710_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34216
+  },
+  {
+   "path": "quest\\20090002\\q20090002_st0710",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 34256
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20090002_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 35608
+  },
+  {
+   "path": "quest\\20090002\\st0710_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 35648
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20090002_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 35824,
+   "stream": {
+    "sha256": "e82489e876fb52999adbb7c855a467e4833597f5c3decbff028c9f6452267a09",
+    "zlib": "eJztUU1rU1EQvU2/JJBF14IE/4AvtdIIRQi0uJC4CKIIQlF4UBAaG6No3WSe1jZ5qaWNITFpTGJJ2jQmkVgw1Icg/Q3u2tXkfWRjfoLOvX3Br41QEYoOnLzhzJkzdyYX/ZPM0d/Hvo8TNlTCfQdjw/S9Ij8IX5NviXpFGQl+ntUDPO+z0eNGKHfY6HGnKe+30ePO2rMGCNXKTUT/qduTNjdI2D8z9ujG/qeJqzY3RDi5+fbg0sPrzRmb4+/66ExXG7N74/Psf/xOfKFgxyQG7e8wO94xxP7tGPiLs+ZGJem8JEmj05I07fGOH52Qzkm/MJ6fGI/k/ZHxSmPMLANCGpUoKnGElJkvWbU0a3/IdQqaFVlAqHeKaYQnqKxZ8BJhWV8okdTlNOKLej1DdTNa0RNA9U72KSqUqGziss8/5fYFpnwXEKoIjfb7mMtplTOHjnqsgrBKHcbrJsIL6hB8XIxR+VsgRTlDUFBJIGzrhR0jGiErc2VZ1FYwAu3d3W89sGVEcggbCGWEpMuJULFbSzsIvG6V6bdqFeNClacpXLUtVAWSWI+LRnLDWqyRo/n8nSAPhUtcqPCUj26Y2ZYRVcVeKW7A3YWQrxTng6FG5yEJnazZEgsqIkkKOb1X6W2W59dQc8IvybraupHa1NfftFuqXs93thK0dVejq1c7mQLv5/55+suMbIuf79krcu9qS0adhsW6WqKrRY/usvZHXFa5S0C+EwyF3eGgOzwju0Py3D35blgOsa+VIeDrAAAA"
+   }
+  }
+ ]
+}

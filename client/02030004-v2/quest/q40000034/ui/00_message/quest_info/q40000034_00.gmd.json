@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "19fa8ca1ba90faafc0ccaebae51ec6b7eb435c9746fd7d4713a2b1b2280717fb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4005023706,
+       "hash_b": 1898779656,
+       "name": "q40000034_00_34",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4005023706,
+       "hash_b": 1898779656,
+       "name": "q40000034_00_34",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "From an Acquaintance",
+      "知り合いに頼まれたんだけど、<LQIM>を<LQVA>個、持ってるやつはいないか？\r\nクラフトに要るそうなんだ\r\n多少の礼金は預かってるから、送ってくれたら渡すよ"
+     ]
+    }
+   }
+  }
+ }
+}

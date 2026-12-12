@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "アルヴァーさまもご健在で何より！\r\nあの方はポーンではありますが、我らとは\r\n異なる使命をお持ちなのです",
+      "おお、マスター！\r\n余分なブラッドオーブがあれば《クレスト》と\r\n交換してはどうでしょう\r\n私がしっかり装備にはめ込みますから！",
+      "ここは、我らポーンにとって\r\nレスタニアにおける故郷のようなもの\r\nそして何より、マスターとの契約の地です"
+     ]
+    }
+   }
+  }
+ }
+}

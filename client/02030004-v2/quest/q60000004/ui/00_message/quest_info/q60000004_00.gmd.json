@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5923ad62171d25957c03297b0ec4c715d98c3321be6aa13be53cf88ecd619dcc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2771539066,
+       "hash_b": 3887247668,
+       "name": "q60000004_00_21",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2771539066,
+       "hash_b": 3887247668,
+       "name": "q60000004_00_21",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3772707215,
+       "hash_b": 1156694819,
+       "name": "q60000004_00_1192",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1179058936,
+       "hash_b": 2138218620,
+       "name": "q60000004_00_1086",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3725755535,
+       "hash_b": 683225539,
+       "name": "q60000004_00_1087",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 220309655,
+       "hash_b": 1772624738,
+       "name": "q60000004_00_1139",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1529116934,
+       "hash_b": 1072565644,
+       "name": "q60000004_00_1247",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4195260810,
+       "hash_b": 1279230402,
+       "name": "q60000004_00_1143",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2235827789,
+       "hash_b": 809268158,
+       "name": "q60000004_00_1144",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3100786038,
+       "hash_b": 2272609412,
+       "name": "q60000004_00_1088",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Priest Tactics Trial: Purification",
+      "In order to learn the basic tactics of Priest,\r\nchallenge the trial of the Training Chapel",
+      "Speak with White Knight at the base of the cliff before Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "Attack the enemy 3 times with Blast Bits",
+      "Heal by using Heal Aura",
+      "Attack the enemy with Holy Aura",
+      "Defeat the remaining Goblins in the inner sanctum",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "オマイ！　またオマイか！",
+      "あの時はよくもやってくれたなあ！\r\nああ、覚えているとも！",
+      "踏んづけて地面にめり込ませてやりたいが\r\n今は忙しい",
+      "――オレは、特別な女を探している",
+      "オマイ、オレの手先になって、女を\r\n探さないか？",
+      "――ふん、また邪魔する気だな！\r\nつくづく、面倒な奴め！"
+     ]
+    }
+   }
+  }
+ }
+}

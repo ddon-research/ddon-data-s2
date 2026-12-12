@@ -1,0 +1,36 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\wp\\wp313\\000\\wave\\wp313_000_start",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp313\\000\\wave\\wp313_000_rewire",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp313\\000\\wave\\wp313_000_shot",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp313\\000\\wave\\wp313_000_catch",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp313\\000\\wp313_000",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\wp\\wp313\\000\\wp313_000",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

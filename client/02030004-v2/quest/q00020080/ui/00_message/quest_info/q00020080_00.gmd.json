@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a7ae328e8c7a2b29bbc32906d0c1ae7c02818813bd5674166eeb4071b35738f7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1657112250,
+       "hash_b": 1515831055,
+       "name": "q00020080_00_43",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1657112250,
+       "hash_b": 1515831055,
+       "name": "q00020080_00_43",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3285079528,
+       "hash_b": 1625439464,
+       "name": "q00020080_00_1735",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1536938911,
+       "hash_b": 925478231,
+       "name": "q00020080_00_1734",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 617696344,
+       "hash_b": 1261068075,
+       "name": "q00020080_00_1733",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3162819119,
+       "hash_b": 484560532,
+       "name": "q00020080_00_1732",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Fresh Incident",
+      "Go to the aid of Gurdolin, who has been attacked\r\nby strange new demons at Bloodbane Isle",
+      "Speak to Klaus",
+      "Go to Bloodbane Isle and find Gurdolin",
+      "Defeat the enemy encountered",
+      "Report to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

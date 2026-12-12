@@ -1,0 +1,1554 @@
+{
+ "class": "rCameraParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "camera_param_list": {
+    "V15": {
+     "minor_version": 6,
+     "objects": [
+      {
+       "dti": 314818471,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mParamList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mCameraListPath",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 815613055,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mPriority",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mConditionFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mConditionPlDist",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mConditionCamDist",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mQuakeNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsWaitCameraEnd",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mEnableFrame",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mCantReqFrame",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mRequestGroup",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mCantReqGroupBit",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mCangReqFrameGroup",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsKeepAngle",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mKeepAngleType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mKeepTargetPos",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mCameraTarget",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mGroup",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mTargetJoint",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDistance",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mHeight",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mOffsetX",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mOffsetZ",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mFov",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRoll",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mInterCamRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mMargin",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mMarginAdjPow",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mCtrlOption",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mAngLimitXMin",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mAngLimitXMax",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 64
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 57,
+         "name": "mCtrlCurve",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mStartInterType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mStartFrameType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mStartInterFrame",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 64
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 57,
+         "name": "mStartInterCurve",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mEndInterType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mEndFrameType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mEndInterFrame",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 64
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 57,
+         "name": "mEndInterCurve",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mScrAdjustType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mScrAdjustFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mScrAdjustHeight",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mDofFilterFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDOFFilterNearBlurLimit",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDOFFilterFarBlurLimit",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDOFFilterNear",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDOFFilterFar",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDOFFilterFocal",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mDOFFilterGradateColor",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSysFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mOptionFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mCameraInfoList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1201359740,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mCameraPos",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mTargetPos",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mRoll",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mFov",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mTime",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "Frame",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mRate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 9,
+         "name": "mQuake",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mNearBlurLimit",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mFarBlurLimit",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mNear",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mFar",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mFocal",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mMotionBlur",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mInvalidAdjust",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rCameraParamList",
+      "mCameraListPath": "",
+      "mParamList": {
+       "$class": "MtArray",
+       "mAutoDelete": true,
+       "mpArray": {
+        "$class": "cCamExParamAnim",
+        "mAngLimitXMax": 30.0,
+        "mAngLimitXMin": -45.0,
+        "mCameraInfoList": {
+         "$class": "MtArray",
+         "mAutoDelete": true,
+         "mpArray": [
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 0.0,
+           "mCameraPos": [-2009.8433, 297.02835, -264.91013, 0.0],
+           "mFar": 200.0,
+           "mFarBlurLimit": 0.5,
+           "mFocal": 100.0,
+           "mFov": 30.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 50.0,
+           "mNearBlurLimit": 0.0,
+           "mQuake": 68,
+           "mRate": 10,
+           "mRoll": 0.0,
+           "mTargetPos": [-2010.4834, 116.86838, -274.79126, 0.0],
+           "mTime": 0.0,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 300.00003,
+           "mCameraPos": [-1954.5262, 165.9036, -263.40225, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 30.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 68,
+           "mRate": 10,
+           "mRoll": 90.0,
+           "mTargetPos": [-1956.8558, -5.476952, -287.64706, 0.0],
+           "mTime": 10.000001,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 300.00003,
+           "mCameraPos": [-2043.9243, 74.87227, -489.6371, 0.0],
+           "mFar": 800.0,
+           "mFarBlurLimit": 0.0,
+           "mFocal": 400.0,
+           "mFov": 25.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 250.0,
+           "mNearBlurLimit": 1.0,
+           "mQuake": -1,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-2003.9868, 125.94577, -187.24165, 0.0],
+           "mTime": 10.000001,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 369.0,
+           "mCameraPos": [-2043.9243, 74.87227, -489.6371, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": 0.0,
+           "mFocal": -1.0,
+           "mFov": 25.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": 1.0,
+           "mQuake": -1,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-2003.9868, 125.94577, -187.24165, 0.0],
+           "mTime": 12.3,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 369.0,
+           "mCameraPos": [-2260.861, 156.74207, -285.80515, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": 0.5,
+           "mFocal": -1.0,
+           "mFov": 18.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 5,
+           "mRoll": 0.0,
+           "mTargetPos": [-2153.8733, 139.4815, -273.70776, 0.0],
+           "mTime": 12.3,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 396.00003,
+           "mCameraPos": [-2260.861, 156.74207, -285.80515, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 18.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 5,
+           "mRoll": 0.0,
+           "mTargetPos": [-2153.8733, 139.4815, -273.70776, 0.0],
+           "mTime": 13.200001,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 402.00003,
+           "mCameraPos": [-2262.4705, 167.33665, -218.37985, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 17.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 10,
+           "mRoll": 0.0,
+           "mTargetPos": [-2144.1663, 139.16924, -208.45781, 0.0],
+           "mTime": 13.400001,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 402.00003,
+           "mCameraPos": [-2292.04, 48.595726, 120.16, 0.0],
+           "mFar": 600.0,
+           "mFarBlurLimit": 0.6,
+           "mFocal": 400.0,
+           "mFov": 5.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 200.0,
+           "mNearBlurLimit": 0.3,
+           "mQuake": 70,
+           "mRate": 10,
+           "mRoll": 0.0,
+           "mTargetPos": [-2055.7488, 128.74825, -123.73598, 0.0],
+           "mTime": 13.400001,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 417.00003,
+           "mCameraPos": [-2242.5732, 118.212456, 74.706085, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 40.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 10,
+           "mRoll": 0.0,
+           "mTargetPos": [-2025.0927, 109.62704, -104.682236, 0.0],
+           "mTime": 13.900001,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 450.00003,
+           "mCameraPos": [-2195.5037, 118.212456, 183.46992, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 40.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 10,
+           "mRoll": 0.0,
+           "mTargetPos": [-2030.7488, 117.748245, -114.73598, 0.0],
+           "mTime": 15.000001,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 450.00003,
+           "mCameraPos": [-2175.7952, 80.770386, 76.20444, 0.0],
+           "mFar": 300.0,
+           "mFarBlurLimit": 1.0,
+           "mFocal": 200.0,
+           "mFov": 15.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 0.0,
+           "mNearBlurLimit": 0.0,
+           "mQuake": -1,
+           "mRate": 100,
+           "mRoll": 0.0,
+           "mTargetPos": [-2045.2446, 158.1866, -103.16089, 0.0],
+           "mTime": 15.000001,
+           "mType": 0
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 510.0,
+           "mCameraPos": [-2144.2356, 80.25208, 82.72563, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": 1.0,
+           "mFocal": -1.0,
+           "mFov": 15.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 5,
+           "mRoll": 0.0,
+           "mTargetPos": [-2048.17, 163.44804, -114.90344, 0.0],
+           "mTime": 17.0,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 510.0,
+           "mCameraPos": [-2207.9023, 108.578, -222.26907, 0.0],
+           "mFar": 400.0,
+           "mFarBlurLimit": 0.1,
+           "mFocal": 250.0,
+           "mFov": 30.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 150.0,
+           "mNearBlurLimit": 0.8,
+           "mQuake": 70,
+           "mRate": 10,
+           "mRoll": 0.0,
+           "mTargetPos": [-2026.9087, 141.18185, -64.95449, 0.0],
+           "mTime": 17.0,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 555.00006,
+           "mCameraPos": [-2207.9023, 105.578, -222.26907, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 30.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 5,
+           "mRoll": 0.0,
+           "mTargetPos": [-2026.9087, 143.18185, -64.95449, 0.0],
+           "mTime": 18.500002,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 555.00006,
+           "mCameraPos": [-1999.8965, 111.4435, -27.071049, 0.0],
+           "mFar": 150.0,
+           "mFarBlurLimit": 1.0,
+           "mFocal": 100.0,
+           "mFov": 38.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 0.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 5,
+           "mRoll": 0.0,
+           "mTargetPos": [-2056.0488, 141.57951, -77.433426, 0.0],
+           "mTime": 18.500002,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 675.00006,
+           "mCameraPos": [-1997.5737, 110.79649, -30.296646, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 35.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 5,
+           "mRoll": 0.0,
+           "mTargetPos": [-2055.1257, 142.5664, -77.49485, 0.0],
+           "mTime": 22.500002,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 675.00006,
+           "mCameraPos": [-1883.7717, 74.40072, 112.323456, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": 0.5,
+           "mFocal": -1.0,
+           "mFov": 55.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 50.0,
+           "mNearBlurLimit": 0.5,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-1994.0487, 119.27457, -43.67541, 0.0],
+           "mTime": 22.500002,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 900.00006,
+           "mCameraPos": [-1860.8763, 75.744514, 83.6842, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 55.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-1998.3547, 119.50587, -49.33596, 0.0],
+           "mTime": 30.000002,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 900.00006,
+           "mCameraPos": [-2240.3704, 134.01567, 34.408478, 0.0],
+           "mFar": 500.0,
+           "mFarBlurLimit": 0.5,
+           "mFocal": 350.0,
+           "mFov": 40.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 100.0,
+           "mNearBlurLimit": 0.1,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-2046.4752, 145.16374, -71.6824, 0.0],
+           "mTime": 30.000002,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 1410.0001,
+           "mCameraPos": [-2200.2058, 165.96217, -2.623871, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": 0.75,
+           "mFocal": -1.0,
+           "mFov": 40.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-2066.5808, 161.86122, -55.740154, 0.0],
+           "mTime": 47.000004,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 1410.0001,
+           "mCameraPos": [-2033.4396, 167.65094, -15.779984, 0.0],
+           "mFar": 250.0,
+           "mFarBlurLimit": 1.0,
+           "mFocal": 150.0,
+           "mFov": 33.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 0.0,
+           "mNearBlurLimit": 0.0,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-2093.3396, 160.39835, -105.94338, 0.0],
+           "mTime": 47.000004,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 1560.0001,
+           "mCameraPos": [-2033.4266, 166.85083, -16.07766, 0.0],
+           "mFar": 250.0,
+           "mFarBlurLimit": 1.0,
+           "mFocal": 150.0,
+           "mFov": 33.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 0.0,
+           "mNearBlurLimit": 0.0,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-2093.3267, 164.99823, -106.241066, 0.0],
+           "mTime": 52.000004,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 1980.0,
+           "mCameraPos": [-2038.132, 167.8003, -14.889488, 0.0],
+           "mFar": 250.0,
+           "mFarBlurLimit": 1.0,
+           "mFocal": 150.0,
+           "mFov": 33.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 0.0,
+           "mNearBlurLimit": 0.0,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-2087.632, 165.9477, -105.0529, 0.0],
+           "mTime": 66.0,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 1980.0,
+           "mCameraPos": [-2185.7668, 163.2095, 543.26685, 0.0],
+           "mFar": 900.0,
+           "mFarBlurLimit": 0.0,
+           "mFocal": 500.0,
+           "mFov": 55.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": 200.0,
+           "mNearBlurLimit": 0.5,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-1994.2501, 180.07281, -30.807236, 0.0],
+           "mTime": 66.0,
+           "mType": 1
+          },
+          {
+           "$class": "cCameraSeqInfo",
+           "Frame": 2250.0002,
+           "mCameraPos": [-2259.2576, 152.64297, 513.76373, 0.0],
+           "mFar": -1.0,
+           "mFarBlurLimit": -1.0,
+           "mFocal": -1.0,
+           "mFov": 55.0,
+           "mInvalidAdjust": true,
+           "mMotionBlur": false,
+           "mNear": -1.0,
+           "mNearBlurLimit": -1.0,
+           "mQuake": 70,
+           "mRate": 20,
+           "mRoll": 0.0,
+           "mTargetPos": [-1994.2501, 198.07281, -30.807236, 0.0],
+           "mTime": 75.00001,
+           "mType": 1
+          }
+         ]
+        },
+        "mCameraTarget": 2,
+        "mCangReqFrameGroup": 0.0,
+        "mCantReqFrame": -1.0,
+        "mCantReqGroupBit": 0,
+        "mConditionCamDist": 0.0,
+        "mConditionFlag": 0,
+        "mConditionPlDist": 0.0,
+        "mCtrlCurve": {
+         "x": [0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+         "y": [0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+        },
+        "mCtrlOption": 0,
+        "mDOFFilterFar": 200000.0,
+        "mDOFFilterFarBlurLimit": 0.0,
+        "mDOFFilterFocal": 1000.0,
+        "mDOFFilterGradateColor": [1.0, 1.0, 1.0, 0.0],
+        "mDOFFilterNear": 0.0,
+        "mDOFFilterNearBlurLimit": 0.0,
+        "mDistance": 350.0,
+        "mDofFilterFlag": 0,
+        "mEnableFrame": -1.0,
+        "mEndFrameType": 0,
+        "mEndInterCurve": {
+         "x": [0.0, 0.25, 0.5, 0.75, 1.0, 1.0, 1.0, 1.0],
+         "y": [0.0, 0.15625, 0.5, 0.84375, 1.0, 1.0, 1.0, 1.0]
+        },
+        "mEndInterFrame": 0.0,
+        "mEndInterType": 3,
+        "mFov": 50.0,
+        "mGroup": 0,
+        "mHeight": 120.0,
+        "mId": 0,
+        "mInterCamRate": 0.3,
+        "mIsKeepAngle": true,
+        "mIsWaitCameraEnd": false,
+        "mKeepAngleType": 0,
+        "mKeepTargetPos": [0.0, 0.0, 0.0, 0.0],
+        "mMargin": [5.0, 5.0, 5.0, 0.0],
+        "mMarginAdjPow": 0.4,
+        "mOffsetX": 0.0,
+        "mOffsetZ": 0.0,
+        "mOptionFlag": 16,
+        "mPriority": 1,
+        "mQuakeNo": -1,
+        "mRequestGroup": -1,
+        "mRoll": 0.0,
+        "mScrAdjustFlag": 248,
+        "mScrAdjustHeight": 0.0,
+        "mScrAdjustType": 0,
+        "mStartFrameType": 0,
+        "mStartInterCurve": {
+         "x": [0.0, 0.25, 0.5, 0.75, 1.0, 1.0, 1.0, 1.0],
+         "y": [0.0, 0.15625, 0.5, 0.84375, 1.0, 1.0, 1.0, 1.0]
+        },
+        "mStartInterFrame": 0.0,
+        "mStartInterType": 3,
+        "mSysFlag": 0,
+        "mTargetJoint": -1,
+        "mType": 7
+       }
+      },
+      "mQuality": 2
+     }
+    }
+   }
+  }
+ }
+}

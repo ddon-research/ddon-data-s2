@@ -1,0 +1,49 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 430,
+     "stage_no_name": "Vortex of Stagnation",
+     "stage_no_area_name": "Betland Plains",
+     "info_list": [
+      {
+       "pos": [0.83519, 100.0, -10132.776],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [0.83519, 100.0, -10132.776],
+       "group_no": 3,
+       "unique_id": 2
+      },
+      {
+       "pos": [0.0, 0.0, -88.29852],
+       "group_no": 3,
+       "unique_id": 3
+      },
+      {
+       "pos": [0.0, 0.0, -88.29852],
+       "group_no": 3,
+       "unique_id": 4
+      },
+      {
+       "pos": [0.0, 0.0, -88.29852],
+       "group_no": 5,
+       "unique_id": 1
+      },
+      {
+       "pos": [0.0, 0.0, -88.29852],
+       "group_no": 5,
+       "unique_id": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

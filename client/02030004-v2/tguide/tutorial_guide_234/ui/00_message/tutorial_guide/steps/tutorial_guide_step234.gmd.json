@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "68bf515641468a3c627d04041d98cb018e1ccb3fb46e1fb0c6b1d55f4937cfc8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 717740835,
+       "hash_b": 4000960902,
+       "name": "TUTORIAL_STEP_49",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1183500539,
+       "hash_b": 513265833,
+       "name": "TUTORIAL_STEP_372",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《オーブエネミー》</COL>と呼ばれる魔物を討伐\r\nすると、その敵の強さに応じた数の\r\n《ブラッドオーブ》が入手できます\r\n\r\n<COL ffdc78>《オーブエネミー》は通常の敵と異なり\r\nＨＰゲージが紫色をしています</COL>\r\n\r\n周囲の敵と比べてやや強い難敵ですが\r\n発見したら果敢に挑みましょう",
+      "オーブエネミーは、フィールド上では\r\n滅多に遭遇することがありません\r\n\r\n討伐を狙うのであれば\r\n<COL ffdc78>エリアマスターが管理する封鎖ダンジョン</COL>に\r\n多く潜んでいるため、そういったスポットに\r\n足を運ぶとよいでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

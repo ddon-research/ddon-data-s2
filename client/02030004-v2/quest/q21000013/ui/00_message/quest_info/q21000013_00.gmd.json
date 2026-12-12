@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1168090d49429f9e1c615bde59f308b7f3a45e31bad55e474284f7a80155f95d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 98189366,
+       "hash_b": 1063513501,
+       "name": "q21000013_00_325",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 98189366,
+       "hash_b": 1063513501,
+       "name": "q21000013_00_325",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 98189366,
+       "hash_b": 1063513501,
+       "name": "q21000013_00_325",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 98189366,
+       "hash_b": 1063513501,
+       "name": "q21000013_00_325",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3818516950,
+       "hash_b": 2737309543,
+       "name": "q21000013_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2417392910,
+       "hash_b": 1534375334,
+       "name": "q21000013_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 138673017,
+       "hash_b": 213853209,
+       "name": "q21000013_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3229704807,
+       "hash_b": 1626832098,
+       "name": "q21000013_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Forgotten Evil Image",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "だからほっとくなって言っただろう？\r\nああいう廃屋を放置しておくと、物の怪の類が\r\nうようよ湧いちまう\r\n定期的に見回りに行くか、潰すかしねえと――\r\nしかし今回はなんだ？　随分と立派なのが\r\n湧いちまったようだな、こんなの、始末できるのか？",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "04d472a229cce31c4501e46f3afa50ef7c612fa56685b455c789a419e719b968"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1942546807,
+       "hash_b": 1315666503,
+       "name": "ACHIEVEMENT_CATEGORY_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2619638256,
+       "hash_b": 2655808597,
+       "name": "ACHIEVEMENT_CATEGORY_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1884314546,
+       "hash_b": 3517881947,
+       "name": "ACHIEVEMENT_CATEGORY_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2559399615,
+       "hash_b": 3849537072,
+       "name": "ACHIEVEMENT_CATEGORY_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1962511613,
+       "hash_b": 2861675582,
+       "name": "ACHIEVEMENT_CATEGORY_5",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Adventure",
+      "Combat",
+      "Growth",
+      "Collecting",
+      "Other"
+     ]
+    }
+   }
+  }
+ }
+}

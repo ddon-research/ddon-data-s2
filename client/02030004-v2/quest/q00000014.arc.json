@@ -1,0 +1,172 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "quest\\00000014\\fa001_marker_om",
+   "type_id": 447335827,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "quest\\00000014\\npc\\n0007",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 32880
+  },
+  {
+   "path": "quest\\00000014\\npc\\n0008",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 34968
+  },
+  {
+   "path": "quest\\00000014\\npc\\n0015",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 36352
+  },
+  {
+   "path": "quest\\00000014\\npc\\n0504",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 37144
+  },
+  {
+   "path": "quest\\00000014\\npc\\n0505",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 38528
+  },
+  {
+   "path": "quest\\00000014\\npc\\n0506",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 39912
+  },
+  {
+   "path": "quest\\00000014\\q00000014_st0100",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 41296
+  },
+  {
+   "path": "quest\\00000014\\q00000014_st0201",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 43184
+  },
+  {
+   "path": "quest\\00000014\\st0100_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 43968
+  },
+  {
+   "path": "quest\\00000014\\st0100_marker_om",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 44176
+  },
+  {
+   "path": "quest\\00000014\\st0201_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 44296
+  },
+  {
+   "path": "quest\\00000014\\fa001_marker_npc",
+   "type_id": 447335827,
+   "quality": 2,
+   "offset": 44368
+  },
+  {
+   "path": "quest\\00000014\\npc\\battle2_03",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 44584
+  },
+  {
+   "path": "ui\\00_message\\quest\\q00000014",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 45976
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q00000014",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 46672
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q00000014",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 46776
+  },
+  {
+   "path": "sound\\stream\\quest\\di\\jp\\q00000014\\q00000014_n0007",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 46824
+  },
+  {
+   "path": "sound\\stream\\quest\\di\\jp\\q00000014\\q00000014_n0008",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 47048
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q00000014_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 47280,
+   "stream": {
+    "sha256": "6e354cf8b06b5502d81d0f300f286c4f0bb614913afcb17ee03d97706300ad17",
+    "zlib": "eJztjs0rRFEYxs98YIqFjWyos7LDHcbHkhCJTEyUzXTm3jPu5c6c6947GLOZGRuFQlaKopSksZAVjZSlyGb+getz4z8Q74yLqatQlIWnns45v+fteU9nbzuyO2woXy7T8+BqiIrg9NEpfYgGcvmJ8+y++HygKnu3mX5lpWaHHbwb80/u9Gw+YpM5wGNXZa5MeiNRZzInuCLQsijVjmbaTVYAPn24MLbXGmsGTVYI3hdXY+Ulj1HRZNl/dV8OV3qj7sw0+hk5P8mfQN/ttKPfUyH611fkQH9LBXn3IvSvn9I4l5Pb4+c4v9vzyZvj6i3EOtNgIY0W0mQhzcgnUtzPiKphFsQE+0QW0UhYQEZyx5g5MpJ7d4cLRiJ1lT64WTk0ksv38biRWLrdWr9JHcPzOjVrJOdQFyUCZhEd6wx3SQKVZeyViRTWMHThoDQiQgSb+lQeB5nKUw11yFJIChOdvgVEmCBhnmKFqHr0g1yLKApToUhlTNFedsK+SZGq70Mh2PqyAksalhkPDcIHZe9zqJ/magOEH8v2dTONKiKGuDUiSDT7ozaRhAJURc/kecFv"
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q00000014_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 47720
+  },
+  {
+   "path": "quest\\00000014\\npc\\battle1_00",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 47760
+  },
+  {
+   "path": "quest\\00000014\\npc\\battle1_01",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 49152
+  },
+  {
+   "path": "quest\\00000014\\npc\\battle2_00",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 50544
+  },
+  {
+   "path": "quest\\00000014\\npc\\battle2_01",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 51936
+  },
+  {
+   "path": "quest\\00000014\\npc\\battle2_02",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 53328
+  },
+  {
+   "path": "ui\\00_message\\quest\\q00000014",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 54720
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 861,
+     "stage_no_name": "聖河の遺跡〈367〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [492.04797, 0.0, -20266.453],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1357.331, 0.0, -20630.555],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-1357.331, 0.0, -20630.555],
+       "group_no": 2,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

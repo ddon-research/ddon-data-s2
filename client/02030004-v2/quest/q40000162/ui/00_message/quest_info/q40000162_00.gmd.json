@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5f352b0b400dd313a47bf54b9cd8bcc6ae5f641858147dbb447f36659881742e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3917280344,
+       "hash_b": 2910490530,
+       "name": "q40000162_00_162",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3917280344,
+       "hash_b": 2910490530,
+       "name": "q40000162_00_162",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Wasteland Mystery",
+      "周囲で見かける魔物の中でも特に<LQEM>は厄介だ\r\n戦える者は<LQVA>体ほど退治に協力してもらえるとありがたい\r\nだが自信が無い者はやめておいた方がいい"
+     ]
+    }
+   }
+  }
+ }
+}

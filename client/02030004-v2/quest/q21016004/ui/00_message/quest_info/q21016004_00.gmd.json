@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cf18e15950882ea83c319a5249c1d381c7d54ceca932080216512516bf93d46b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2286171358,
+       "hash_b": 3802999858,
+       "name": "q21016004_00_576",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2286171358,
+       "hash_b": 3802999858,
+       "name": "q21016004_00_576",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2286171358,
+       "hash_b": 3802999858,
+       "name": "q21016004_00_576",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2286171358,
+       "hash_b": 3802999858,
+       "name": "q21016004_00_576",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1482030732,
+       "hash_b": 1144914868,
+       "name": "q21016004_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Young Custodian",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "族長はお忙しい方なので客人の対応は\r\n族長補佐のモードレッドが行っていたけれど\r\n最近は彼も侵食騒ぎで忙しいようだわ――\r\nそうなると、一体誰が依頼の取りまとめをするの？\r\n魔物も客人も、増える一方だというのに！",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

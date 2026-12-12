@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c3aff00722c2253f8a951fbcf1162bf04469635a7728e153bc182cd9b5c77f55"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3908182808,
+       "hash_b": 2957348956,
+       "name": "q20990003_00_269",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3908182808,
+       "hash_b": 2957348956,
+       "name": "q20990003_00_269",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3908182808,
+       "hash_b": 2957348956,
+       "name": "q20990003_00_269",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3908182808,
+       "hash_b": 2957348956,
+       "name": "q20990003_00_269",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1077382163,
+       "hash_b": 1752054401,
+       "name": "q20990003_00_1064",
+       "link": 6
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2523629821,
+       "hash_b": 2011244249,
+       "name": "q20990003_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1077382163,
+       "hash_b": 1752054401,
+       "name": "q20990003_00_1064",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2891544854,
+       "hash_b": 540473044,
+       "name": "q20990003_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Inherited Experience",
+      "アリアドネの願いを聞き入れ\r\nメルゴダ廃墟に残る遺品を回収する",
+      "詳細ははっきりしないが、何らかの助けを欲する者が\r\n<NAME AREA>にいるらしい",
+      "メルゴダが地上から切り離されてから\r\nこの地はご加護も無く、見放された地となりました\r\nですが、今は廃墟となった地域にも\r\n元は日々の暮らしを営む人々がいたのです\r\nあそこには、亡き住民たちの遺した品が\r\n今もそのままになっているはずなのです――",
+      "Search for the relic within the Mergodan Residence",
+      "Defeat the enemy encountered",
+      "Search for the relic within the Mergodan Residence",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

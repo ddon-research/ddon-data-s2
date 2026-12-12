@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cb30f2b4999582c545cfa462a7cc3e7358b89c313b16103ad8824981ff27346d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3112822480,
+       "hash_b": 3791044617,
+       "name": "HISTORY_STEP_52",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　ミシアルが覚者のひとりと散歩に出たようだ。かつ\r\nて少年だったわたしも彼女と歩いたことがある\r\n\r\n　気の利いた行き先など知るはずもなく、バザーをひ\r\nやかす恋人たちを眺めて過ごしたものだ\r\n\r\n　大会議では古文書の査読が続いている。嵐の前の静\r\nけさとはこのことだろうか。願わくは、嵐など起こら\r\nないことを"
+     ]
+    }
+   }
+  }
+ }
+}

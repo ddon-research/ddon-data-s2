@@ -1,0 +1,820 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b095744d98e10a6ae1c1e9f00856fddebec4a2deb60e27e6c8bcc2a900812ec9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2209015714,
+       "hash_b": 1840319432,
+       "name": "ARISEN_CARD_TEXT_ARISENCARD",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4126744897,
+       "hash_b": 1053462540,
+       "name": "ARISEN_CARD_TEXT_ARISENCARDJP",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 605125517,
+       "hash_b": 2766262992,
+       "name": "ARISEN_CARD_TEXT_PAWNCARD",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 604375726,
+       "hash_b": 392343215,
+       "name": "ARISEN_CARD_TEXT_PAWNCARDJP",
+       "link": 11
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3653782798,
+       "hash_b": 1276769305,
+       "name": "ARISEN_CARD_TEXT_CARDMENU",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3454736962,
+       "hash_b": 2809350951,
+       "name": "ARISEN_CARD_TEXT_CLAN",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 543100229,
+       "hash_b": 606991030,
+       "name": "ARISEN_CARD_TEXT_RANK",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3679432162,
+       "hash_b": 2520535182,
+       "name": "ARISEN_CARD_TEXT_MEMBER",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2659485930,
+       "hash_b": 1163233580,
+       "name": "ARISEN_CARD_TEXT_JOBLV",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1650401086,
+       "hash_b": 2345875881,
+       "name": "ARISEN_CARD_TEXT_PROFILE",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3397774812,
+       "hash_b": 1121704548,
+       "name": "ARISEN_CARD_TEXT_LV",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3646597565,
+       "hash_b": 3787904668,
+       "name": "ARISEN_CARD_TEXT_LGOAL",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1976144567,
+       "hash_b": 1852284174,
+       "name": "ARISEN_CARD_TEXT_SGOAL",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 697426065,
+       "hash_b": 940823915,
+       "name": "ARISEN_CARD_TEXT_STYLE",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 989252782,
+       "hash_b": 3423144222,
+       "name": "ARISEN_CARD_TEXT_TABPROFILE",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1172288605,
+       "hash_b": 2077981468,
+       "name": "ARISEN_CARD_TEXT_TABSTATUS",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1318689320,
+       "hash_b": 2485451083,
+       "name": "ARISEN_CARD_TEXT_TABSKILLABI",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 4103188641,
+       "hash_b": 676674658,
+       "name": "ARISEN_CARD_TEXT_TABHISTORY",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 436133061,
+       "hash_b": 1775925920,
+       "name": "ARISEN_CARD_TEXT_TABPLAYER",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 4086019973,
+       "hash_b": 2657929514,
+       "name": "ARISEN_CARD_TEXT_TABPAWN",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2622095162,
+       "hash_b": 4247093909,
+       "name": "ARISEN_CARD_TEXT_STATUS",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1674792747,
+       "hash_b": 3811016396,
+       "name": "ARISEN_CARD_TEXT_PHYSICALATK",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2558929146,
+       "hash_b": 1227606146,
+       "name": "ARISEN_CARD_TEXT_MAGICALATK",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2872129701,
+       "hash_b": 3188651719,
+       "name": "ARISEN_CARD_TEXT_PHYSICALDEF",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2445569844,
+       "hash_b": 1153228239,
+       "name": "ARISEN_CARD_TEXT_MAGICALDEF",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1449107057,
+       "hash_b": 2223720593,
+       "name": "ARISEN_CARD_TEXT_OFFENCE",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3258058283,
+       "hash_b": 1908652329,
+       "name": "ARISEN_CARD_TEXT_STRENGTH",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 4216959349,
+       "hash_b": 4086511924,
+       "name": "ARISEN_CARD_TEXT_CHANCEATK",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 1564417256,
+       "hash_b": 2039941224,
+       "name": "ARISEN_CARD_TEXT_TIREDATK",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1869832881,
+       "hash_b": 482004707,
+       "name": "ARISEN_CARD_TEXT_KNOCKEDATK",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 4068139718,
+       "hash_b": 2401797389,
+       "name": "ARISEN_CARD_TEXT_DEFENCE",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2276690445,
+       "hash_b": 3185839418,
+       "name": "ARISEN_CARD_TEXT_DEFPWR",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2776452320,
+       "hash_b": 2116948025,
+       "name": "ARISEN_CARD_TEXT_CUREPWR",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2485230683,
+       "hash_b": 3393936400,
+       "name": "ARISEN_CARD_TEXT_ELEMENT",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2104022527,
+       "hash_b": 3134389230,
+       "name": "ARISEN_CARD_TEXT_PARCENT",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2439881090,
+       "hash_b": 648523178,
+       "name": "ARISEN_CARD_TEXT_SLASH",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1507428236,
+       "hash_b": 2822711034,
+       "name": "ARISEN_CARD_TEXT_CM",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 53628370,
+       "hash_b": 208547202,
+       "name": "ARISEN_CARD_TEXT_KG",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2691973106,
+       "hash_b": 3300195585,
+       "name": "ARISEN_CARD_TEXT_SKILL",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2848802915,
+       "hash_b": 2116526543,
+       "name": "ARISEN_CARD_TEXT_ABILITY",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2461909627,
+       "hash_b": 182302102,
+       "name": "ARISEN_CARD_TEXT_CUSTOMSKILL",
+       "link": 23
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1418466023,
+       "hash_b": 156755806,
+       "name": "ARISEN_CARD_TEXT_NORMALSKILL",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3223680254,
+       "hash_b": 2131004914,
+       "name": "ARISEN_CARD_TEXT_COST",
+       "link": 21
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1794198635,
+       "hash_b": 2667601317,
+       "name": "ARISEN_CARD_TEXT_CRAFT",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 1331174952,
+       "hash_b": 3189236823,
+       "name": "ARISEN_CARD_TEXT_PHARMACY",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 4032709079,
+       "hash_b": 1770674702,
+       "name": "ARISEN_CARD_TEXT_FORGING",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2382371253,
+       "hash_b": 341656115,
+       "name": "ARISEN_CARD_TEXT_SEWING",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 4182397490,
+       "hash_b": 2616561294,
+       "name": "ARISEN_CARD_TEXT_CHASING",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2939759563,
+       "hash_b": 2760024230,
+       "name": "ARISEN_CARD_TEXT_HERMETIC",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1745410392,
+       "hash_b": 1617132772,
+       "name": "ARISEN_CARD_TEXT_OWNER",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3166843588,
+       "hash_b": 911835589,
+       "name": "ARISEN_CARD_TEXT_CHARACTER",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3511686275,
+       "hash_b": 4123549523,
+       "name": "ARISEN_CARD_TEXT_HP",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 619604256,
+       "hash_b": 1158363292,
+       "name": "ARISEN_CARD_TEXT_ST",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 3367983385,
+       "hash_b": 2706207156,
+       "name": "ARISEN_CARD_TEXT_NOJOIN",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 2814942383,
+       "hash_b": 1602426321,
+       "name": "ARISEN_CARD_TEXT_ADV",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1113248609,
+       "hash_b": 501785198,
+       "name": "ARISEN_CARD_TEXT_BATTLE",
+       "link": 54
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1942959700,
+       "hash_b": 3207354845,
+       "name": "ARISEN_CARD_TEXT_GATHER",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 2731599060,
+       "hash_b": 2019932084,
+       "name": "ARISEN_CARD_TEXT_GROW",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 2986420049,
+       "hash_b": 1602243951,
+       "name": "ARISEN_CARD_TEXT_OHTER",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3243594058,
+       "hash_b": 2525299256,
+       "name": "ARISEN_CARD_TEXT_ORBTITLE",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 1387440366,
+       "hash_b": 1730606279,
+       "name": "ARISEN_CARD_TEXT_CLASS",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1154586125,
+       "hash_b": 789147370,
+       "name": "ARISEN_CARD_TEXT_TOTALVALUE",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 1757266299,
+       "hash_b": 3264283853,
+       "name": "ARISEN_CARD_TEXT_RENTALNUM",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 1164482113,
+       "hash_b": 2180858555,
+       "name": "ARISEN_CARD_TEXT_BATTLENUM",
+       "link": 33
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 784859265,
+       "hash_b": 3961655858,
+       "name": "ARISEN_CARD_TEXT_CRAFTNUM",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 887874263,
+       "hash_b": 701915190,
+       "name": "ARISEN_CARD_TEXT_LOOKSVALUE",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 3714045069,
+       "hash_b": 931193294,
+       "name": "ARISEN_CARD_TEXT_BATTLEVALUE",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3938809687,
+       "hash_b": 3336733003,
+       "name": "ARISEN_CARD_TEXT_CRAFTVALUE",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2241584070,
+       "hash_b": 2009060950,
+       "name": "ARISEN_CARD_TEXT_EDITPROFILE",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 1748253143,
+       "hash_b": 1538577138,
+       "name": "ARISEN_CARD_TEXT_CHANGEBG",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 45019844,
+       "hash_b": 1805230312,
+       "name": "ARISEN_CARD_TEXT_CHANGEPOSE",
+       "link": 12
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 3021386003,
+       "hash_b": 2683069489,
+       "name": "ARISEN_CARD_TEXT_CHANGEMYTITLE",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 3319464181,
+       "hash_b": 1693108364,
+       "name": "ARISEN_CARD_TEXT_HISTORY",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 1316006785,
+       "hash_b": 24285706,
+       "name": "ARISEN_CARD_TEXT_MAGIC",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 3085354786,
+       "hash_b": 1847283767,
+       "name": "ARISEN_CARD_TEXT_KNOCKBACK",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 34590473,
+       "hash_b": 2462437126,
+       "name": "ARISEN_CARD_TEXT_NOSKILL",
+       "link": 41
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2734713305,
+       "hash_b": 3529118861,
+       "name": "ARISEN_CARD_TEXT_TITLE",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 2628955888,
+       "hash_b": 4105547797,
+       "name": "ARISEN_CARD_TEXT_NOTITLE",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 1146883300,
+       "hash_b": 2506258990,
+       "name": "ARISEN_CARD_TEXT_INVITEPARTY",
+       "link": 43
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 610572457,
+       "hash_b": 1338824455,
+       "name": "ARISEN_CARD_TEXT_HISTORYGETACHIEVE",
+       "link": 72
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 1852793913,
+       "hash_b": 1860031757,
+       "name": "ARISEN_CARD_TEXT_ACHIEVEMENT",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 2805867743,
+       "hash_b": 581269177,
+       "name": "ARISEN_CARD_TEXT_RENTAL",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 10147625,
+       "hash_b": 906793917,
+       "name": "ARISEN_CARD_TEXT_BATTLEUSENUM",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 2962136566,
+       "hash_b": 474600265,
+       "name": "ARISEN_CARD_TEXT_CRAFTUSENUM",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 1608120466,
+       "hash_b": 2989448910,
+       "name": "ARISEN_CARD_TEXT_RENTALVALUE",
+       "link": 0
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 798475888,
+       "hash_b": 3314978807,
+       "name": "ARISEN_CARD_TEXT_NOWRENTAL",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 2054526664,
+       "hash_b": 663341585,
+       "name": "ARISEN_CARD_TEXT_SENID",
+       "link": 71
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 4048387158,
+       "hash_b": 568393550,
+       "name": "ARISEN_CARD_TEXT_PLAYABLEJOB",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Arisen Profile",
+      "Arisen Profile",
+      "Pawn Profile",
+      "Pawn Profile",
+      "Edit Profile",
+      "Clan",
+      "RANK.",
+      "Members",
+      "Job LV",
+      "Profile",
+      "LV.",
+      "Adventure Goal",
+      "Activity Location",
+      "Play Style",
+      "Profile",
+      "Status",
+      "Skills / Augments",
+      "History",
+      "功績・覚者力",
+      "評価・オーブ",
+      "Status",
+      "Physical Attack",
+      "Magick Attack",
+      "Physical Defense",
+      "Magick Defense",
+      "Offence",
+      "Strength",
+      "Chance Attack",
+      "Exhaust Attack",
+      "Knockout Power",
+      "Defense",
+      "Endurance",
+      "Healing Power",
+      "Element",
+      "<VAL> %",
+      "/ <VAL>",
+      "<VAL> cm",
+      "<VAL> ",
+      "Skill",
+      "Ability",
+      "Custom Skill",
+      "Core Skill",
+      "Cost",
+      "Craft",
+      "Production Speed",
+      "Equipment Enhancement",
+      "Equipment Quality",
+      "Consumable Quantity",
+      "Cost Performance",
+      "Arisen: ",
+      "Personality: ",
+      "HP",
+      "ST",
+      "Does not belong to a clan.",
+      "冒険",
+      "戦闘",
+      "収集",
+      "成長",
+      "その他",
+      "- Dedication Orb -",
+      "Class <VAL>",
+      "Comprehensive Evaluation",
+      "Rental Total",
+      "戦闘回数",
+      "Craft Total",
+      "外見評価",
+      "戦闘評価",
+      "クラフト評価",
+      "Edit Profile",
+      "Change Background",
+      "Change Pose",
+      "Change Title",
+      "History",
+      "Magick",
+      "Blow Power",
+      "None",
+      "Title",
+      "No Title Set",
+      "Party Setting",
+      "Earned achievement <VAL>",
+      "Achievement",
+      "Rental",
+      "戦闘使用数",
+      "クラフト使用数",
+      "Rental Cost",
+      "Currently Renting",
+      "SEN ID :",
+      "Preferred Job"
+     ]
+    }
+   }
+  }
+ }
+}

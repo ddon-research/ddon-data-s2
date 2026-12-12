@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "88b215f754766e5e4e03bea65553383898156ba41fa2573ed36d7d993e3b8c28"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2404318946,
+       "hash_b": 4158423137,
+       "name": "q60110001_00_73",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2404318946,
+       "hash_b": 4158423137,
+       "name": "q60110001_00_73",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3122285349,
+       "hash_b": 4193503722,
+       "name": "q60110001_00_1442",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 575655250,
+       "hash_b": 2922928213,
+       "name": "q60110001_00_1443",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1560629909,
+       "hash_b": 3527125545,
+       "name": "q60110001_00_1444",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Eastern Zandora Trial: The Scorching Menace",
+      "ザンドラ東部の問題解決のため\r\n東ザンドラ廃墟群に現れた\r\nジオゴーレムを破壊する",
+      "東ザンドラ廃墟群のジオゴーレムを発見する",
+      "ジオゴーレムを破壊する",
+      "Report to Nadia in Zoma village"
+     ]
+    }
+   }
+  }
+ }
+}

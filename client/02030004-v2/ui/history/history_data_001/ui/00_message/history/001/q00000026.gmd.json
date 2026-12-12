@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "217f877c3e8c4d940756f601b998032ad57d3532b39aa77c5f4997e71729eba3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 84313282,
+       "hash_b": 3732083658,
+       "name": "HISTORY_STEP_26",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　覚者とポーンによる契約の儀式は何度見ても慣れる\r\nということがない\r\n\r\n　ポーンはどこから来るのだろうか。こことは異なる\r\n別の世界の存在を思わずにはいられない\r\n\r\n　幾つもの世界がポーンによって繋がっているのかも\r\nしれないと想像しては、その途方もない無限に、わた\r\nしは憧れ、怯えるのだ\r\n\r\n　ともあれ、ポーンは現れ、契約は無事に交わされ\r\nた。おめでとうと言わせてもらおう"
+     ]
+    }
+   }
+  }
+ }
+}

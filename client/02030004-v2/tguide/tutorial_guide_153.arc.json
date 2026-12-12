@@ -1,0 +1,22 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\tutorial_guide\\steps\\tutorial_guide_step153",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "5bb8ab6a007be04dbfc305a55166a99dc5e33e01366cc68ad98ef2263e20e028",
+    "zlib": "eJztUsFq20AQVdJCQKBDDr3kNEkvKZiUlkASSAMhbuuC3aSxQsgpjKSRtETaNbOruD70M/oh+Zf+Tzu7jkH03kPBDy2SVm/mvTerz5NhtPliI+pj83m9lnUhD1tyT+m7u6UsfH969ePXdOfl9orvq59Gu9mH4c7P7ejfYCNa47cgWmON/wDpTXp5/eV8fD9NP17dvz/6a+PdyWF0enE5hrIs8qPjs7Qm+ErzZgHnrCxpMCWMyTrUCk/fCvEsiZP4znQMlcHGAsqlV2Rkghb5gQowGhbCSuIWZzBXrgaEvtC1cPYmqDR866Q/THwZ74HShcrRKaOXcgde75Ni6wZQExZQGgYnLlkaBC3uaSmtvB7qAjpLgWcdk65Ev1KPYtEZz03ibBG+3tbKEQwZK6N3I3lrCLAQoutY6WoQSM7MoKHS+WF4IbA5k/SytZnbJO7HGhE2orU/unqz9B+89BlTh2ITYX+arigZsg05n6uVhYJmDTmJOK8ppAuzrZFb2RPvpKlVZAdJ7PvncgSZH0klA/VFft5MuXkkXoAkbG3w0WKl8oel1spHX0wad1Zig51RrrABzP1J2KWKtBdZRkfWR2cnfwmWjvgg+gMhSti5AAA="
+   }
+  },
+  {
+   "path": "ui\\00_param\\tutorial_guide\\tutorial_guide_153",
+   "type_id": 2106523837,
+   "quality": 2,
+   "offset": 33328
+  }
+ ]
+}

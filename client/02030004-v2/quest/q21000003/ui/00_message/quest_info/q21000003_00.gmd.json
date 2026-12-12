@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dfedb2ee4e816bd04b466e8c3c8d1e6548ceed14b0e3fc15d8540317bbac1cee"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1988184794,
+       "hash_b": 3383329930,
+       "name": "q21000003_00_315",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1988184794,
+       "hash_b": 3383329930,
+       "name": "q21000003_00_315",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1988184794,
+       "hash_b": 3383329930,
+       "name": "q21000003_00_315",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1988184794,
+       "hash_b": 3383329930,
+       "name": "q21000003_00_315",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1658290601,
+       "hash_b": 139349882,
+       "name": "q21000003_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 290983281,
+       "hash_b": 4027776443,
+       "name": "q21000003_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2299366150,
+       "hash_b": 2816044036,
+       "name": "q21000003_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1104089624,
+       "hash_b": 3415291135,
+       "name": "q21000003_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Monstrous Rampage",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "地下深くに潜む怪物の噂は知っているか？\r\n訪れる旅人を容赦なく食い散らかしているらしい\r\nこのままだと、ブリアはやばいかもな\r\nいつかそいつに、海岸や灯台ごと\r\n飲み込まれちまうぜ\r\n――なあに、噂に過ぎないよ",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

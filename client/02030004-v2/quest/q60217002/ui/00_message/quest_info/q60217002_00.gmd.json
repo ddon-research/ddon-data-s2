@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d6fa39141aebd3336ea0cb27f6dad6ed3ebe4d363677e414c9a7a45ebe87b0dc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2939558013,
+       "hash_b": 417644980,
+       "name": "q60217002_00_178",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2939558013,
+       "hash_b": 417644980,
+       "name": "q60217002_00_178",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2718916973,
+       "hash_b": 2176575776,
+       "name": "q60217002_00_2423",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3712351914,
+       "hash_b": 4256701276,
+       "name": "q60217002_00_2424",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1158707421,
+       "hash_b": 2859698915,
+       "name": "q60217002_00_2425",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 979035930,
+       "hash_b": 3597695135,
+       "name": "q60217002_00_2422",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Kingal Canyon Trial: 閉ざされし扉の向こう",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm details from <NPC 2706> in <SPOT 879>",
+      "問題となる場所を調査する",
+      "諸悪の根源となる魔物を討伐する",
+      "Report to <NPC 2706> in <SPOT 879>"
+     ]
+    }
+   }
+  }
+ }
+}

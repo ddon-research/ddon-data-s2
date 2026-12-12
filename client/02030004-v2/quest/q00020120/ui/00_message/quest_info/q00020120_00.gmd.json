@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6e2b9f7091c2a83b36d0e280f9f850b228bd5f95c5765404f34dc6464fceb99e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3886518613,
+       "hash_b": 1579595471,
+       "name": "q00020120_00_33",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3886518613,
+       "hash_b": 1579595471,
+       "name": "q00020120_00_33",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2143683992,
+       "hash_b": 2324859496,
+       "name": "q00020120_00_1604",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3885204463,
+       "hash_b": 3713604567,
+       "name": "q00020120_00_1605",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2484866871,
+       "hash_b": 621127958,
+       "name": "q00020120_00_1606",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 206145856,
+       "hash_b": 1926117545,
+       "name": "q00020120_00_1607",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1525005870,
+       "hash_b": 2123156634,
+       "name": "q00020120_00_1616",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3266328665,
+       "hash_b": 692542757,
+       "name": "q00020120_00_1617",
+       "link": -1
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2758836640,
+       "hash_b": 2257266786,
+       "name": "q00020120_00_1618",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1009059799,
+       "hash_b": 3510680029,
+       "name": "q00020120_00_1619",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2916414595,
+       "hash_b": 3994325106,
+       "name": "q00020120_00_1621",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 897676020,
+       "hash_b": 3118399949,
+       "name": "q00020120_00_1620",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3730536539,
+       "hash_b": 373826227,
+       "name": "q00020120_00_1622",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1787375801,
+       "hash_b": 3707915758,
+       "name": "q00020120_00_1608",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4074550990,
+       "hash_b": 2328484945,
+       "name": "q00020120_00_1609",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lone Arisen",
+      "Go and meet Leo who is waiting at the Temple of Purification\r\nnear the banks of Lake Cera, and discuss a way to resolve\r\nthe current situation",
+      "Listen to what Loeg has to say at Mayleaf's home",
+      "Go meet Leo, who is waiting outside the Temple of Purification near the banks of Cera Lake",
+      "Confirm with Leo on how to unlock the stagnant Dragon Force",
+      "Go to the Pawn Cathedral and enter the Rift's Inner Depths",
+      "Search for five Dragon Tears",
+      "Search for the second Dragon Tear",
+      "Search for the third Dragon Tear",
+      "Search for the fourth Dragon Tear",
+      "Defeat the enemy barring your path",
+      "Search for the fifth Dragon Tear",
+      "Defeat the enemy barring your path",
+      "Give Leo the Dragon's Tears you have gathered",
+      "Report to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

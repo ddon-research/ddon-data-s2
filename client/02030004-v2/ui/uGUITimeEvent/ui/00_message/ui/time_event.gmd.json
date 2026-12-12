@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6a782576b566c94b540789d6670e478f2fa536ad2aa738a0c5c12333e522eed9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2697386618,
+       "hash_b": 2965036199,
+       "name": "time_event_backup_title_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4099457141,
+       "hash_b": 4038845251,
+       "name": "time_event_backup_title_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2718331276,
+       "hash_b": 87318181,
+       "name": "time_event_msg_01",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3515481428,
+       "hash_b": 4251511908,
+       "name": "time_event_msg_02",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1239186211,
+       "hash_b": 2862841307,
+       "name": "time_event_msg_03",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 915858660,
+       "hash_b": 3600846759,
+       "name": "time_event_msg_04",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2932040339,
+       "hash_b": 2171280920,
+       "name": "time_event_msg_05",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Time Event",
+      "Time Event",
+      "There are no items",
+      "条件",
+      "Progress",
+      "Rewards",
+      "無制限"
+     ]
+    }
+   }
+  }
+ }
+}

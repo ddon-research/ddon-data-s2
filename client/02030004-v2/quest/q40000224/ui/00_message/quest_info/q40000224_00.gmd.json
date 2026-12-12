@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6f64b1309c37579f9af5d351466789a5dd77a42fc04f80b891e4264aefe3a52b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2694634060,
+       "hash_b": 814816568,
+       "name": "q40000224_00_224",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2694634060,
+       "hash_b": 814816568,
+       "name": "q40000224_00_224",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "That's Enough!",
+      "またポーンを異界の狭間に送ってしまったぁ――！\r\nそれもこれも、<LQVA>匹の<LQEM>のせいだ！！\r\n弱化になったところを狙うとは、卑劣な奴らめ！\r\n誰か仕返ししといてくれよ！　くそ！！"
+     ]
+    }
+   }
+  }
+ }
+}

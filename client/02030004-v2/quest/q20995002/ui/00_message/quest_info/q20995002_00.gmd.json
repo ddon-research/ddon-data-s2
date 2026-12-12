@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f6f01bd263bb2d67a4ed6210869f55c0f4e0f5c8323e96c11ef1232c85f827ac"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4283902720,
+       "hash_b": 2903232604,
+       "name": "q20995002_00_273",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4283902720,
+       "hash_b": 2903232604,
+       "name": "q20995002_00_273",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4283902720,
+       "hash_b": 2903232604,
+       "name": "q20995002_00_273",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4283902720,
+       "hash_b": 2903232604,
+       "name": "q20995002_00_273",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1052559136,
+       "hash_b": 2064174243,
+       "name": "q20995002_00_1144",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2776510722,
+       "hash_b": 1805461047,
+       "name": "q20995002_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2672607465,
+       "hash_b": 1011545658,
+       "name": "q20995002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Blue Dragon's Shadow",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>で\r\n魔物のものと思われる徘徊痕跡が見つかった",
+      "今、あの場所は危険な状態にある\r\n恐ろしい魔物が居座ってしまっているのだ\r\nよほど腕に覚えがある者でない限り\r\n立ち入らないことだ",
+      "Search for the blue dragon",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

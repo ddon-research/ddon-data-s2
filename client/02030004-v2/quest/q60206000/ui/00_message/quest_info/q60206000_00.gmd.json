@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ee2c675714d46c6335cc75db7f43c025e55ae01450f2b4e4906259c1712b3f29"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2983688787,
+       "hash_b": 1496197281,
+       "name": "q60206000_00_110",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2983688787,
+       "hash_b": 1496197281,
+       "name": "q60206000_00_110",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 275164353,
+       "hash_b": 26146790,
+       "name": "q60206000_00_1898",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2285054646,
+       "hash_b": 1447388761,
+       "name": "q60206000_00_1899",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1990595896,
+       "hash_b": 2923594401,
+       "name": "q60206000_00_1897",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mysree Grove Trial: The Long-Forgotten Memory",
+      "ミスリウ森林深部の問題解決のため\r\nイニアス湖に現れる人影を発見し\r\n討伐する",
+      "イニアス湖に現れる人影を調査する",
+      "Defeat the demonic threat",
+      "Report to Christine in the shrine"
+     ]
+    }
+   }
+  }
+ }
+}

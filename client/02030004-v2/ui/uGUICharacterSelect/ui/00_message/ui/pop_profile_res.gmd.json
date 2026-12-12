@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "daeb7bab82b2390fbd91d01c314362d75b3653e6df0f6d72e35a522952fdb925"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4067766758,
+       "hash_b": 750107303,
+       "name": "popp_mokuteki_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1119147182,
+       "hash_b": 2405197468,
+       "name": "popp_mokuteki_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1921708372,
+       "hash_b": 119421121,
+       "name": "popp_playstyle",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1076154140,
+       "hash_b": 3354726745,
+       "name": "popp_comment",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 341173397,
+       "hash_b": 1238065084,
+       "name": "popp_party",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3830515307,
+       "hash_b": 882251184,
+       "name": "popp_maching_profile_en",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1724274955,
+       "hash_b": 1082290117,
+       "name": "popp_maching_profile_jp",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3453752418,
+       "hash_b": 4070969074,
+       "name": "popp_decide",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 549858747,
+       "hash_b": 1154927607,
+       "name": "popp_cancel",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2228969771,
+       "hash_b": 1368557614,
+       "name": "popp_pt_ok",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 97108713,
+       "hash_b": 4037231329,
+       "name": "popp_pt_ng",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3399050387,
+       "hash_b": 1502740748,
+       "name": "popp_main_purpose",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2680639500,
+       "hash_b": 3336418041,
+       "name": "popp_sub_purpose",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2420888990,
+       "hash_b": 3284218130,
+       "name": "popp_job",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "冒険目的",
+      "活動場所",
+      "Play Style",
+      "Comment",
+      "Party Invites",
+      "Matching Profile",
+      "Matching Profile",
+      "OK",
+      "Cancel",
+      "Accept",
+      "Decline",
+      "Adventure Purpose",
+      "Activity Location",
+      "Preferred Job"
+     ]
+    }
+   }
+  }
+ }
+}

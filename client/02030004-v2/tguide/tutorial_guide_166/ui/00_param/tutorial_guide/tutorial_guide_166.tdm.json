@@ -1,0 +1,31 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 166,
+     "title_gmd_idx_text": "Stamp Bonus",
+     "category_gmd_idx": 311,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 54
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 54
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 54
+      }
+     ]
+    }
+   }
+  }
+ }
+}

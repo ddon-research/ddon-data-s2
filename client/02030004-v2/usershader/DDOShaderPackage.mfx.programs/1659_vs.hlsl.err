@@ -1,0 +1,5 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1659_vs.hlsl(2243,12-28): warning X3206: implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1659_vs.hlsl(1116,22-31): error X4502: invalid vs_3_0 output semantic 'Velocity'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1659_vs.hlsl(1117,22-32): error X4502: invalid vs_3_0 output semantic 'Velocity1'
+
+compilation failed; no code produced

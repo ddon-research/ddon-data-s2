@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "白竜神殿！！　やはりここは違いますねっ！\r\n覚者さまは数いれど、マスターに呼んでいただけて\r\n奮いたちますっ！",
+      "グランドミッションの発布があれば、ぜひご参加を！\r\nマスターの武勇、広く轟かせましょう\r\n微力なれど、全力で熱血応援します！！",
+      "おお！　そうです、マスター\r\nクラフトの必要があればぜひ私めに！",
+      "買い物や戦いの準備はお済みですか？\r\n商店区、宿場区にも行きましょう！\r\nせっかくです、バザーも眺めていきましょう！",
+      "さて！　今日はどこへ行きましょう！"
+     ]
+    }
+   }
+  }
+ }
+}

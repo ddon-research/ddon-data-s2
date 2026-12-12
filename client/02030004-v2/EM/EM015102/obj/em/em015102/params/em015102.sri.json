@@ -1,0 +1,196 @@
+{
+ "class": "rShotReqInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "shot_req_info": {
+    "V9": {
+     "records": [
+      {
+       "shot_group": 0,
+       "shot_index": 0,
+       "set_target": 0,
+       "joint_no": 255,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 1,
+       "set_target": 0,
+       "joint_no": 2,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 2,
+       "set_target": 0,
+       "joint_no": 2,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 11,
+       "set_target": 0,
+       "joint_no": 4,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 50.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 12,
+       "set_target": 0,
+       "joint_no": 4,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 21,
+       "set_target": 0,
+       "joint_no": 13,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 22,
+       "set_target": 0,
+       "joint_no": 13,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 49,
+       "set_target": 0,
+       "joint_no": 255,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 50,
+       "set_target": 0,
+       "joint_no": 255,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 31,
+       "set_target": 0,
+       "joint_no": 8,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 32,
+       "set_target": 0,
+       "joint_no": 8,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 36,
+       "set_target": 0,
+       "joint_no": 12,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 37,
+       "set_target": 0,
+       "joint_no": 12,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 47,
+       "set_target": 0,
+       "joint_no": 255,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 46,
+       "set_target": 0,
+       "joint_no": 4,
+       "is_const": true,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [-80.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 61,
+       "set_target": 0,
+       "joint_no": 4,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 16,
+       "set_target": 0,
+       "joint_no": 4,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 50.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      },
+      {
+       "shot_group": 0,
+       "shot_index": 48,
+       "set_target": 0,
+       "joint_no": 255,
+       "is_const": false,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "offset_dir": [0.0, 0.0, 0.0],
+       "is_lock_on_target": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

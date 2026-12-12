@@ -1,0 +1,22 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\ArisenCard_pop_pawn",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "5f2a17c659860d0ee049c4d3fd5e331634aa1e542cc80c048b4911ee7ffd485a",
+    "zlib": "eJxz93VhYGJmZEAGzFDsAsQqQMwOxCGpFSXhqUlg+ZYVRc35bRe3wdSDdL/aNWvdFP8/n8WhYkxAfNJzOY9Y+01FPYZRwMQwCkYCYGQYBdjAfyBILMosTs0ryC+IL0gsz4tPzs/NTc0rYUATTklNzkxJTUEXTk7MS07NYXjctPlx88LHzUCy43Hjuhcr1j5dN4vh2cZdIMoZogYArUBGZQ=="
+   }
+  },
+  {
+   "path": "ui\\02_character\\pop_pawn_profile",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 32944
+  }
+ ]
+}

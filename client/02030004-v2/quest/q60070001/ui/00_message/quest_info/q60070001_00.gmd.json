@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6d0a70b731e38cb84421a1f875e694f820f15e236408f4b4bb17e61343dbc90b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2302904557,
+       "hash_b": 2592107721,
+       "name": "q60070001_00_65",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2302904557,
+       "hash_b": 2592107721,
+       "name": "q60070001_00_65",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2985853441,
+       "hash_b": 1089459675,
+       "name": "q60070001_00_1418",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 699204726,
+       "hash_b": 388252772,
+       "name": "q60070001_00_1419",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 537489749,
+       "hash_b": 2143026292,
+       "name": "q60070001_00_1420",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Deenan Woods Trial: The Stone Fowl in the Ruins",
+      "ディナン深層林の問題解決のため\r\n神花のテラスを荒らすコカトリスを\r\n討伐する",
+      "Search for the Cockatrice in the Divine Blossom Terrace",
+      "Defeat the Cockatrice",
+      "Report to Rondejeel in Secret Bowmaker's Home"
+     ]
+    }
+   }
+  }
+ }
+}

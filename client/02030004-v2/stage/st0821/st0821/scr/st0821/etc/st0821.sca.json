@@ -1,0 +1,68 @@
+{
+ "class": "rStageCustom",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_custom": {
+    "V9": {
+     "parts": {
+      "class": "rStageCustomPartsEx",
+      "path": "scr\\pd\\pd003\\etc\\pd003_ver2"
+     },
+     "areas": [
+      {
+       "area_no": 20,
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 14,
+       "area_no_name": "Elan Water Grove",
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 7,
+       "area_no_name": "Deenan Woods",
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 4,
+       "area_no_name": "Volden Mines",
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 31,
+       "filter_no": 0,
+       "group_no": 0
+      },
+      {
+       "area_no": 0,
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 28,
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 31,
+       "filter_no": 0,
+       "group_no": 1
+      },
+      {
+       "area_no": 25,
+       "filter_no": 0,
+       "group_no": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

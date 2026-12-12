@@ -1,0 +1,37 @@
+{
+ "class": "rRageTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "rage_table": {
+    "V257": {
+     "records": [
+      {
+       "status_start_hp_per": 75,
+       "status_end_hp_per": 75,
+       "mind_status": 1,
+       "mind_status_name": "MIND_ANGER",
+       "mind_status_frame_max": 7200.0
+      },
+      {
+       "status_start_hp_per": 35,
+       "status_end_hp_per": 35,
+       "mind_status": 1,
+       "mind_status_name": "MIND_ANGER",
+       "mind_status_frame_max": 7200.0
+      },
+      {
+       "status_start_hp_per": 5,
+       "status_end_hp_per": 0,
+       "mind_status": 1,
+       "mind_status_name": "MIND_ANGER",
+       "mind_status_frame_max": 0.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0026dd9f94f16f542dac64b14ff05bf2a9f2def6b9f69f6f22de70c20fa2a6ab"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 41349324,
+       "hash_b": 2767633208,
+       "name": "q20105006_00_168",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 41349324,
+       "hash_b": 2767633208,
+       "name": "q20105006_00_168",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 41349324,
+       "hash_b": 2767633208,
+       "name": "q20105006_00_168",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 41349324,
+       "hash_b": 2767633208,
+       "name": "q20105006_00_168",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 761174028,
+       "hash_b": 2411880562,
+       "name": "q20105006_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Old Witch of the Woods",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "夜間、<NAME AREA>で発生する問題に対し\r\n助力を求める人物がいるようだ",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\nほんとあの時はたまげたね、何がだって！？\r\nあんな奥深い森の廃墟で、夜な夜な艶やかな\r\n女の声が聞こえてくるんだから\r\nえ！？猿か魔物の声だろうって\r\n僕がそんなに酔っぱらって見えるのかい！？",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

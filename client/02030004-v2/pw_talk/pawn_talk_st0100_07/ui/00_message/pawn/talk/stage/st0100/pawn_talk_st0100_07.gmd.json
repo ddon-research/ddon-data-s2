@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "魔物討伐ってんなら、時間帯と天気も\r\n関係してきますねぇ\r\n今のタイミングに出てくる奴は――っと",
+      "行き先が決まってんでしたら\r\n念のため地図も見ておきましょう\r\n近場に転移できりゃ一番なんですがね",
+      "そういや、魔物警戒スポットが\r\n近くにあったんじゃねぇかと思います\r\n寄り道がてら、討伐していきますか",
+      "覚者さま\r\n行く先々、景色が変わるなぁいいもんですね",
+      "拠点に立ち寄ったらエリアマスターのとこへも\r\n顔出ししときましょう\r\n何かと世話にゃなってますからね"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 883,
+     "stage_no_name": "Vegasa Corridor",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-669.9606, 1813.9355, -13172.427],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [398.05695, 1811.6061, -13648.686],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1018.6802, 7200.0, -47486.65],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-1342.1554, 7200.0, -45371.133],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [1472.4117, 7200.0, -45383.54],
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [2457.5107, 7200.0, -47216.53],
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [2063.376, 4800.078, -36452.08],
+       "group_no": 0,
+       "unique_id": 6
+      },
+      {
+       "pos": [859.3088, 4835.1553, -37328.504],
+       "group_no": 0,
+       "unique_id": 7
+      },
+      {
+       "pos": [-1.727539, 4800.0, -36109.562],
+       "group_no": 0,
+       "unique_id": 8
+      },
+      {
+       "pos": [-1780.8262, 4793.7793, -36986.94],
+       "group_no": 0,
+       "unique_id": 9
+      }
+     ]
+    }
+   }
+  }
+ }
+}

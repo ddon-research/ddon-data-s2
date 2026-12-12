@@ -1,0 +1,26 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\07_localize\\jpn\\word_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_cndtn",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\icon_shortcut",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_gamemenu\\gamemenu",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c4698a502c8e40d52a87bb86566d23ab9739189385c6f48a5c134e6cb52ac7c9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 391258175,
+       "hash_b": 21217555,
+       "name": "CUSTOM_SKILL_NAME_07_80",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 543657244,
+       "hash_b": 3833887482,
+       "name": "CUSTOM_SKILL_NAME_07_82",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3782243726,
+       "hash_b": 2652413895,
+       "name": "CUSTOM_SKILL_NAME_07_81",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3594901677,
+       "hash_b": 2078221358,
+       "name": "CUSTOM_SKILL_NAME_07_83",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2033810041,
+       "hash_b": 297644160,
+       "name": "CUSTOM_SKILL_NAME_07_84",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2400923592,
+       "hash_b": 2397498964,
+       "name": "CUSTOM_SKILL_NAME_07_85",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3090055915,
+       "hash_b": 1797346749,
+       "name": "CUSTOM_SKILL_NAME_07_87",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1309464410,
+       "hash_b": 4101639017,
+       "name": "CUSTOM_SKILL_NAME_07_86",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2881651056,
+       "hash_b": 2153942144,
+       "name": "CUSTOM_SKILL_NAME_07_90",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1034338562,
+       "hash_b": 3219422433,
+       "name": "CUSTOM_SKILL_NAME_07_89",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1575015617,
+       "hash_b": 523883092,
+       "name": "CUSTOM_SKILL_NAME_07_91",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3414463667,
+       "hash_b": 549397045,
+       "name": "CUSTOM_SKILL_NAME_07_88",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4035540437,
+       "hash_b": 1783031727,
+       "name": "CUSTOM_SKILL_NAME_07_139",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2539070249,
+       "hash_b": 156414475,
+       "name": "CUSTOM_SKILL_NAME_07_140",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Upward Strike",
+      "Savage Lunge",
+      "Pommel Strike",
+      "Escape Slash",
+      "Spark Slash",
+      "Devil Burst",
+      "Heaven Thrust",
+      "Clarity",
+      "Defensive Stance",
+      "Large Windmill",
+      "Flying Dragon Crash",
+      "Annihilator's Wind Slash",
+      "Great Gouging Fang",
+      "地衝牙"
+     ]
+    }
+   }
+  }
+ }
+}

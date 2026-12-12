@@ -1,0 +1,29 @@
+{
+ "class": "rCatchInfoParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "catch_info_param": {
+    "V18": {
+     "records": [
+      {
+       "catch_type": 7,
+       "catch_type_name": "CATCH_TYPE_HARPY",
+       "catch_action_tbl_no": 3,
+       "is_const": true,
+       "rev_adjust": true,
+       "const_scale_off": false,
+       "const_joint_no": 255,
+       "loop_timer": 150.0,
+       "lever_gacha_point": 100,
+       "is_check_slave_dist": false,
+       "check_slave_dist": 200.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

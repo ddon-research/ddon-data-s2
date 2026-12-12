@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c7b7831d49a9ea909bff4f818b6f3376d492c1a461284f8fdf193b5e7d57b810"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4099964765,
+       "hash_b": 3421734704,
+       "name": "q21014024_00_611",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4099964765,
+       "hash_b": 3421734704,
+       "name": "q21014024_00_611",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4099964765,
+       "hash_b": 3421734704,
+       "name": "q21014024_00_611",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4099964765,
+       "hash_b": 3421734704,
+       "name": "q21014024_00_611",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 710120621,
+       "hash_b": 2552273082,
+       "name": "q21014024_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Gemstones: 野獣たちの咆哮",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "最近開いた休憩所に、変な魔物が棲みついたらしい\r\nなんでも、綺麗な石だとか光物が好きなんだって\r\n魔物のくせに、生意気だよ\r\n相当凶暴だって話だけど\r\n倒せたら、相当良い物が手に入るかも？",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

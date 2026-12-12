@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "41e87ce2aeb913bb6aeffebb9b252c25dc533f5a4c1ca42393ae7e4ccb3056dd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2368172144,
+       "hash_b": 404477938,
+       "name": "q80201019_00_26",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2368172144,
+       "hash_b": 404477938,
+       "name": "q80201019_00_26",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3699751902,
+       "hash_b": 1295579094,
+       "name": "q80201019_00_2572",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2467575745,
+       "hash_b": 2109644875,
+       "name": "q80201019_00_2649",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Hidden Chamber",
+      "",
+      "Take a picture with your pawn at the specified location using Photo Mode",
+      "Return to your room and reminiscence with your pawn"
+     ]
+    }
+   }
+  }
+ }
+}

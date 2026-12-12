@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "海、きれいですね\r\n明るくって見晴らしもよくて",
+      "少しだけ風がねばった感じがします\r\n潮のせいでしょうか",
+      "あの――、浜には漂流船とか\r\n流れ着いたりもするそうです\r\nどこから来るんでしょう",
+      "貝殻や羽根がたくさんありそうです\r\n――ちょっとした小物を作れるかも",
+      "ローテスから離れた南の浜辺は\r\n危ない所みたいです――"
+     ]
+    }
+   }
+  }
+ }
+}

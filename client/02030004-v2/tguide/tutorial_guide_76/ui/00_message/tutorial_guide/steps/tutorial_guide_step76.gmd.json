@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3feb60d6517359d1f0f17cf5f4afc880ea61d0ec5369fb6d4671e2e1082be7e5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3010956321,
+       "hash_b": 2677169589,
+       "name": "TUTORIAL_STEP_125",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "シールドセージは、大盾で受けた敵の力を自身の\r\n力に変えて最前線で仲間を守る、パーティーの\r\n砦役です。属性魔法の使い手でもあります\r\n\r\n＜基本操作＞\r\n　【<KC WEAPON_SUB>】シールドロック（ガード）\r\n　【<KC ATTACK1>】シールドブロウ（盾連撃）\r\n　【<KC WEAPON_MAIN>】アトラクト（敵の注目を集める）\r\n　※抜刀中は戦闘行動中とスキ以外はオートガード"
+     ]
+    }
+   }
+  }
+ }
+}

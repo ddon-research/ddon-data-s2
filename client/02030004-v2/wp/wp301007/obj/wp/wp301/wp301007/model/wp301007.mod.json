@@ -1,0 +1,136 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1072,
+     "polygon_num": 1120,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, 1.3323364, -4.9379005, 38.863316],
+     "bounding_box": [-25.0, -9.048558, -43.091736, 0.0, 25.0, 11.713231, 33.215935, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 16,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [
+      {
+       "no": 0,
+       "parent": 255,
+       "symmetry": 0,
+       "reserved": 0,
+       "radius": 0.0,
+       "length": 0.0,
+       "offset": [0.0, 0.0, 0.0],
+       "local": [1.0, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0],
+       "inverse": [76.30767, 0.0, 0.0, 0.0, 0.0, 76.30767, 0.0, 0.0, 0.0, 0.0, 76.30767, 0.0, -25.0, -9.048558, -43.091736, 1.0]
+      },
+      {
+       "no": 1,
+       "parent": 0,
+       "symmetry": 1,
+       "reserved": 0,
+       "radius": 43.92695,
+       "length": 0.0,
+       "offset": [0.0, 0.0, 0.0],
+       "local": [1.0, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0],
+       "inverse": [76.30767, 0.0, 0.0, 0.0, 0.0, 76.30767, 0.0, 0.0, 0.0, 0.0, 76.30767, 0.0, -25.0, -9.048558, -43.091736, 1.0]
+      }
+     ],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, 1.3323364, -4.9379005, 46.78117]
+      }
+     ],
+     "materials": [
+      "OBJ_WPC_Mid__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 967,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 1,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2835001368,
+       "index_ofs": 0,
+       "index_num": 3030,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 966,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 1,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 1.3323364, -4.9379005, 38.863316],
+         "aabb": [-25.0, -9.048558, -43.091736, 0.0, 25.0, 11.713231, 33.215935, 0.0],
+         "obb": [-0.00039895086, 0.007593539, 0.9999711, 0.0, 0.99999994, 0.00018747903, 0.00039753868, 0.0, -0.0001844549, 0.99997115, -0.0075936136, 0.0, 0.0091245435, 1.2467707, -4.8887515, 1.0, 38.158855, 25.000149, 10.337205, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 59080,
+       "vertex_num": 105,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 1,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 19340,
+       "inputlayout": 2835001368,
+       "index_ofs": 3030,
+       "index_num": 330,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 2,
+       "min_index": 0,
+       "max_index": 104,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 1,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 1.2301888, -4.9022923, 38.399776],
+         "aabb": [-24.819712, -8.936129, -42.78098, 0.0, 24.819712, 11.396506, 32.976395, 0.0],
+         "obb": [0.00007744964, 0.035700556, 0.9993625, 0.0, 0.9999912, 0.004197437, -0.00022744479, 0.0, -0.0042028814, 0.9993537, -0.035699915, 0.0, 0.022920093, 1.0140442, -4.669351, 1.0, 37.854538, 24.819492, 10.1260195, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:21440-bytes:sha256-of-text:23eec2d48bc15d21",
+     "indices": "omitted:base64:6720-bytes:sha256-of-text:b98150003ac1da20"
+    }
+   }
+  }
+ }
+}

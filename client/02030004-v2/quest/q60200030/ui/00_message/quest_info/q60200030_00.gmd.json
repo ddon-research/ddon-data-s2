@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e5622443ed867b06099ddc4de8dc034deee2b5c2ae8ae70c4ed9d37d844a6f29"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3016892667,
+       "hash_b": 2060130645,
+       "name": "q60200030_00_222",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3016892667,
+       "hash_b": 2060130645,
+       "name": "q60200030_00_222",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2783438532,
+       "hash_b": 2547909206,
+       "name": "q60200030_00_2930",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1035100339,
+       "hash_b": 3222639593,
+       "name": "q60200030_00_2931",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1312681067,
+       "hash_b": 944316712,
+       "name": "q60200030_00_2932",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "White Day Gift Return: Elliot and Gurdolin",
+      "Receive a gift in return from Elliot and Gurdolin",
+      "Listen to details from Gurdolin",
+      "Find the special flowers near Rotes and take a commemorative photo",
+      "Report to Elliot in Tavern"
+     ]
+    }
+   }
+  }
+ }
+}

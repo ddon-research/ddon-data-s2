@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "亡都メルゴダ、錬金術の都――\r\nこうして実際に伝承の地を\r\n踏みしめることができるとはッ！",
+      "マスター、奇妙な場所ですね！\r\n我々が渡る異界と現世\r\nどちらにも似ているような、違うような",
+      "さすがは黄金郷！\r\nこれらの金は錬金術で――？\r\nそ、そんなことができるのでしょうか！？",
+      "周りを探せばアイテムや使えるものが\r\n落ちてるかもしれませんよ！",
+      "どこから何が来ようが\r\nねじ伏せるのみっ！",
+      "錬金の魔物どもに加え、亡都の術師が\r\nまだまだ潜んでいるようです！\r\n油断なさらぬよう"
+     ]
+    }
+   }
+  }
+ }
+}

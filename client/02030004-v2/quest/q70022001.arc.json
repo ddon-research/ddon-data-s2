@@ -1,0 +1,86 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "quest\\70022001\\st0121_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\st0201_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\st0120_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\st0121_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\fa005_marker_npc",
+   "type_id": 447335827,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\fa005_marker_om",
+   "type_id": 447335827,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\st0914_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\fa004_marker_om",
+   "type_id": 447335827,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\q70022001_st0120",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\q70022001_st0121",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\npc\\n0023",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\q70022001_st0112",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\st0112_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\st0112_marker_om",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\q70022001_st0201",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\70022001\\q70022001_st0914",
+   "type_id": 1921309429,
+   "quality": 2
+  }
+ ]
+}

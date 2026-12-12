@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2827fd0960aa41158b77159f680462d3465f73e23ce626766be0b73c24d7387d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2875976275,
+       "hash_b": 2260848288,
+       "name": "TUTORIAL_STEP_394",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>死亡後《拠点に戻る》を選択して復活すると\r\n最大体力ほか各能力値が大幅にダウンする\r\n《弱化》状態になってしまいます</COL>\r\n\r\n《弱化》は一定時間経過で解消しますが\r\n治療したい場合は<COL ffdc78>《宿屋》にて《弱化の治療》</COL>\r\nを行いましょう\r\nなお、《黄金石》を使い復活すれば、弱化に\r\nかかっていても《強化》が反映されます"
+     ]
+    }
+   }
+  }
+ }
+}

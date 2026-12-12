@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8c1f1475dcf3917d5a4f47529fe7beb4defe827005beb729e34bfb028df6542e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1242256973,
+       "hash_b": 660147170,
+       "name": "q60216001_00_174",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1242256973,
+       "hash_b": 660147170,
+       "name": "q60216001_00_174",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2348273971,
+       "hash_b": 2567952049,
+       "name": "q60216001_00_2360",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 329406276,
+       "hash_b": 3468969742,
+       "name": "q60216001_00_2361",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1613618076,
+       "hash_b": 915994063,
+       "name": "q60216001_00_2362",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4168637931,
+       "hash_b": 1632855152,
+       "name": "q60216001_00_2363",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2268250668,
+       "hash_b": 491820556,
+       "name": "q60216001_00_2364",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 526861403,
+       "hash_b": 1251674035,
+       "name": "q60216001_00_2365",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Morrow Forest Trial: 変わり果てた同胞に宛てて",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm with <NPC 2606> in <SPOT 878>",
+      "事件の調査を行う",
+      "魔物を討伐する",
+      "フィンバーのメモを探す（残り２）",
+      "フィンバーのメモを探す（残り１）",
+      "Report to <NPC 2606> in <SPOT 878>"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a54049828d6030121b9426425f09d0b36592c982a45aab290cf8a7fe1ee502cf"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2382804600,
+       "hash_b": 1378875266,
+       "name": "TUTORIAL_STEP_459",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1623055083,
+       "hash_b": 293088337,
+       "name": "TUTORIAL_STEP_466",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>侵食の大災 序節：「レスタニアの命運」到達！</COL>\r\n\r\n　“嵐と共に訪れた異変にも\r\n　　騎士団と覚者は怯まず\r\n　　白竜の加護は彼らに勝利をもたらした――\r\n\r\n　　されど蝕まれた災厄は未だ祓われず\r\n　　真実への鍵は\r\n　　大海原に浮かぶ孤島に眠る――”",
+      "レオの後任としての重責を\r\n見事果たしつつあるあなたは\r\n島の調査に向かうこととなります\r\n\r\n何もかもが未知となる新たな地への冒険に備え\r\n戦技や技能に磨きをかけましょう\r\n\r\n白竜の元で《戦技の継承》のためのクエストを\r\n受注できるようになりました\r\n新たな戦技を身に付けることができますので\r\n各ジョブで挑戦してみてください"
+     ]
+    }
+   }
+  }
+ }
+}

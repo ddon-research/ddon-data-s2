@@ -1,0 +1,63 @@
+{
+ "class": "rEffectAnim",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect_anim": {
+    "V20120224": {
+     "option_flag": 0,
+     "sequences": [
+      {
+       "index": {
+        "default_anim_flag": 0,
+        "default_pat_center": [64, 64],
+        "con_pat_base_point": [0, 0],
+        "con_pat_col_num": 1,
+        "con_pat_total_num": 1,
+        "con_pat_size_w": 128,
+        "con_pat_size_h": 128
+       },
+       "pats": [
+        {
+         "u": 0,
+         "v": 0,
+         "w": 128,
+         "h": 128,
+         "u0": 0.0,
+         "v0": 0.0,
+         "u1": 0.5,
+         "v1": 1.0
+        }
+       ]
+      },
+      {
+       "index": {
+        "default_anim_flag": 0,
+        "default_pat_center": [64, 64],
+        "con_pat_base_point": [128, 0],
+        "con_pat_col_num": 1,
+        "con_pat_total_num": 1,
+        "con_pat_size_w": 128,
+        "con_pat_size_h": 128
+       },
+       "pats": [
+        {
+         "u": 128,
+         "v": 0,
+         "w": 128,
+         "h": 128,
+         "u0": 0.5,
+         "v0": 0.0,
+         "u1": 1.0,
+         "v1": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

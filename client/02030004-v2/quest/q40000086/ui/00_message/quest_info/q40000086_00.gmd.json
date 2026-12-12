@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "115c3a510dfa7b69c0ba9b5ce73032517b152a3641c7b69ddca29835569e1864"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1134491808,
+       "hash_b": 3419937973,
+       "name": "q40000086_00_86",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1134491808,
+       "hash_b": 3419937973,
+       "name": "q40000086_00_86",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Shining Skill",
+      "武具職人としてやはり気持ちが滾るのは、勇士に振るわれる武具の姿を想像することだ！\r\n手強いと噂の<LQEM>、<LQVA>体を相手に戦い、その勝利の報告をくれないだろうか\r\nその様を想像するだけで飯も鍛冶も進むというものだ"
+     ]
+    }
+   }
+  }
+ }
+}

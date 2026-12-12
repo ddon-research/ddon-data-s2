@@ -1,0 +1,34 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "神殿の奥で――",
+      "一体、何が！？",
+      "命に代えてもここから出すなッ！",
+      "ハアッ――！！",
+      "残った者はこれだけか――",
+      "クッ――",
+      "よく持ち堪えてくれた――",
+      "アデルドナハよ",
+      "貴様たち――",
+      "手を貸してくれるのか、我らに――",
+      "あとは",
+      "彼らの力を信じよう！"
+     ]
+    }
+   }
+  }
+ }
+}

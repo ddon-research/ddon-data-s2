@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8d6f95ff849721470968f30b4c9c0598e4e8b5831bdfdada05eb3bc3c76c48b0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 355446562,
+       "hash_b": 4061128572,
+       "name": "NORMAL_SKILL_NAME_10_149",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 460686313,
+       "hash_b": 1457229899,
+       "name": "NORMAL_SKILL_NAME_10_150",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 967153772,
+       "hash_b": 3589072592,
+       "name": "NORMAL_SKILL_NAME_10_158",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3945347316,
+       "hash_b": 2285398363,
+       "name": "NORMAL_SKILL_NAME_10_159",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3388547953,
+       "hash_b": 185540544,
+       "name": "NORMAL_SKILL_NAME_10_151",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1696449688,
+       "hash_b": 3983707997,
+       "name": "NORMAL_SKILL_NAME_10_152",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 277060938,
+       "hash_b": 2237107625,
+       "name": "NORMAL_SKILL_NAME_10_161",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3079758848,
+       "hash_b": 2963669206,
+       "name": "NORMAL_SKILL_NAME_10_153",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 891923859,
+       "hash_b": 2804688813,
+       "name": "NORMAL_SKILL_NAME_10_155",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2580367994,
+       "hash_b": 1095874352,
+       "name": "NORMAL_SKILL_NAME_10_156",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3160898211,
+       "hash_b": 1663704372,
+       "name": "NORMAL_SKILL_NAME_10_162",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3255778770,
+       "hash_b": 3632464418,
+       "name": "NORMAL_SKILL_NAME_10_160",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1860950587,
+       "hash_b": 1056871103,
+       "name": "NORMAL_SKILL_NAME_10_163",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Thrust",
+      "Thrust More",
+      "Fall Thrust",
+      "Air Thrust",
+      "Aid",
+      "Aid More",
+      "Fall Move",
+      "Scar Move",
+      "Attack Boost",
+      "Heal Boost",
+      "Boost Cancel",
+      "Irah Thrust",
+      "Boost Cancel"
+     ]
+    }
+   }
+  }
+ }
+}

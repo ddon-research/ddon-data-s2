@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "44e62939a756e6ee0ae4dbe90a12747c1e63784e54bf7173daeccdacbca4b15e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1898581389,
+       "hash_b": 2102261666,
+       "name": "TUTORIAL_STEP_64",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3487360101,
+       "hash_b": 1130818707,
+       "name": "TUTORIAL_STEP_63",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《ポーン》契約／雇用が解放されました！</COL>\r\n\r\n<COL ffdc78>《ポーン》</COL>とは、覚者であるあなたの\r\n忠実な従者であり、異界から現れた\r\n人ならざる存在です\r\n\r\nメインポーンは、ゲームメニュー《パーティー》の\r\n<COL ffdc78>《パーティー管理》</COL>、<COL ffdc78>《メインポーン》</COL>から\r\n呼び出せます",
+      "ポーン達は冒険のなかで自律的に行動しますが\r\n覚者が命令を与えれば、実行可能な時は\r\n優先的に遂行します\r\n\r\n<COL ffdc78>また、ポーンがいればクラフトによる\r\nアイテムの作成、強化が可能です</COL>\r\n\r\nポーン達は常に寄りそう冒険パートナーとして、\r\nいつでもあなたの力となってくれるでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

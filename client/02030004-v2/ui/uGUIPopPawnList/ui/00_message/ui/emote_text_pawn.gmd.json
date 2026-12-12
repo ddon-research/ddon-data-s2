@@ -1,0 +1,397 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "01f0e68202451bbf9edac8aa3d76b9e014a4f417825ff3b1a0a97ac485f3d733"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3201044913,
+       "hash_b": 3958125950,
+       "name": "emote_text_pawn_7506",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1443996345,
+       "hash_b": 3945141975,
+       "name": "emote_text_pawn_7507",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2327523334,
+       "hash_b": 4009877952,
+       "name": "emote_text_pawn_7508",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1650885390,
+       "hash_b": 4023108201,
+       "name": "emote_text_pawn_7509",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2946622659,
+       "hash_b": 1180315111,
+       "name": "emote_text_pawn_7510",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1199331275,
+       "hash_b": 1183845966,
+       "name": "emote_text_pawn_7511",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2775286930,
+       "hash_b": 1204710069,
+       "name": "emote_text_pawn_7512",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1303787418,
+       "hash_b": 1191463196,
+       "name": "emote_text_pawn_7513",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3124044897,
+       "hash_b": 1165140803,
+       "name": "emote_text_pawn_7514",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1390974825,
+       "hash_b": 1169719530,
+       "name": "emote_text_pawn_7515",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2969519152,
+       "hash_b": 1155982353,
+       "name": "emote_text_pawn_7516",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1478686520,
+       "hash_b": 1143785400,
+       "name": "emote_text_pawn_7517",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2223531399,
+       "hash_b": 1074475183,
+       "name": "emote_text_pawn_7518",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1817564815,
+       "hash_b": 1086395142,
+       "name": "emote_text_pawn_7519",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3186891328,
+       "hash_b": 1815369751,
+       "name": "emote_text_pawn_7520",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1428793672,
+       "hash_b": 1828617150,
+       "name": "emote_text_pawn_7521",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3074325009,
+       "hash_b": 1839210309,
+       "name": "emote_text_pawn_7522",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1608763673,
+       "hash_b": 1835678956,
+       "name": "emote_text_pawn_7523",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2824919778,
+       "hash_b": 1864160947,
+       "name": "emote_text_pawn_7524",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1086155242,
+       "hash_b": 1876358426,
+       "name": "emote_text_pawn_7525",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2729097907,
+       "hash_b": 1854444001,
+       "name": "emote_text_pawn_7526",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1249315259,
+       "hash_b": 1849864776,
+       "name": "emote_text_pawn_7527",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2531105540,
+       "hash_b": 1785021791,
+       "name": "emote_text_pawn_7528",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2113939468,
+       "hash_b": 1789880054,
+       "name": "emote_text_pawn_7529",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3016183745,
+       "hash_b": 3275655544,
+       "name": "emote_text_pawn_7530",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1528495305,
+       "hash_b": 3287591633,
+       "name": "emote_text_pawn_7531",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3104649104,
+       "hash_b": 3265973802,
+       "name": "emote_text_pawn_7532",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1372626072,
+       "hash_b": 3261132163,
+       "name": "emote_text_pawn_7533",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2790494051,
+       "hash_b": 3222669276,
+       "name": "emote_text_pawn_7534",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1317944427,
+       "hash_b": 3235652725,
+       "name": "emote_text_pawn_7535",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2895769394,
+       "hash_b": 3246538894,
+       "name": "emote_text_pawn_7536",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1145330746,
+       "hash_b": 3242746663,
+       "name": "emote_text_pawn_7537",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2565787269,
+       "hash_b": 3312423984,
+       "name": "emote_text_pawn_7538",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1882422669,
+       "hash_b": 3315971993,
+       "name": "emote_text_pawn_7539",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2573199174,
+       "hash_b": 954774519,
+       "name": "emote_text_pawn_7540",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1904366670,
+       "hash_b": 941789278,
+       "name": "emote_text_pawn_7541",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2476050199,
+       "hash_b": 964490405,
+       "name": "emote_text_pawn_7542",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2068329503,
+       "hash_b": 968283916,
+       "name": "emote_text_pawn_7543",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1041598771,
+       "hash_b": 3517065051,
+       "name": "emote_text_pawn_9715",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3691141738,
+       "hash_b": 3506193312,
+       "name": "emote_text_pawn_9716",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 887089506,
+       "hash_b": 3493224457,
+       "name": "emote_text_pawn_9717",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Greet 1",
+      "Bow",
+      "Salute",
+      "Welcome",
+      "Nod",
+      "Shake Head",
+      "Rejoice",
+      "Anger",
+      "Cry",
+      "Laugh",
+      "Glum",
+      "Embarassment",
+      "Surprise",
+      "Shock",
+      "Ponder",
+      "Disappointment",
+      "Sulk",
+      "Wave Hands",
+      "Beckon",
+      "Praise",
+      "Applaud",
+      "Cheer",
+      "Intimidate",
+      "Blow Kiss",
+      "Survey",
+      "Point",
+      "Fighting Spirit",
+      "War Cry",
+      "Clench Fist",
+      "Pray",
+      "Kneel",
+      "Fall",
+      "Stretch",
+      "Relax",
+      "Sleep",
+      "Sit",
+      "Dance",
+      "Train",
+      "Greet 2",
+      "Delight",
+      "Snooze"
+     ]
+    }
+   }
+  }
+ }
+}

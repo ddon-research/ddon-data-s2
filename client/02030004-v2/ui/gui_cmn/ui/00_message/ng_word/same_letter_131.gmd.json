@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f0ed4a7bd977dd06ae9c382b5d5e061e68f9b5c0451b3a5be21181aea7e70974"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3139244992,
+       "hash_b": 4058136577,
+       "name": "SAME_LETTER_131_133",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3292340464,
+       "hash_b": 3154921263,
+       "name": "SAME_LETTER_131_134",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3596430112,
+       "hash_b": 3773122390,
+       "name": "SAME_LETTER_131_135",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3774691152,
+       "hash_b": 98453469,
+       "name": "SAME_LETTER_131_136",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4070390912,
+       "hash_b": 1496795044,
+       "name": "SAME_LETTER_131_137",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 515723568,
+       "hash_b": 2650950017,
+       "name": "SAME_LETTER_131_138",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 215833312,
+       "hash_b": 3270199800,
+       "name": "SAME_LETTER_131_139",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2870681391,
+       "hash_b": 3359810370,
+       "name": "SAME_LETTER_131_140",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3111851263,
+       "hash_b": 2494276411,
+       "name": "SAME_LETTER_131_141",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2413496463,
+       "hash_b": 1905304496,
+       "name": "SAME_LETTER_131_142",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ﾁﾞ",
+      "ﾁ゛",
+      "ちﾞ",
+      "ち゛",
+      "ぢ",
+      "チﾞ",
+      "チ゛",
+      "ヂ",
+      "千ﾞ",
+      "千゛"
+     ]
+    }
+   }
+  }
+ }
+}

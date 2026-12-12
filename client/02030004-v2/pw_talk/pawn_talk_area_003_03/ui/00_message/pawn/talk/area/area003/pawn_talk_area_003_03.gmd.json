@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ミスリウ森林は豊かですね！\r\nキノコに木材、獣に木の実！\r\n採取だけで生きていけそうです",
+      "マスター、ポーン郷やリンウッドなど、\r\n休める場所がたくさんありますね\r\n探索し甲斐があるというもの！",
+      "ガラキノコはガラエキスの原料になります\r\nたくさん収穫して、たっぷり絞り上げましょう！",
+      "太い樹木は登れますよ\r\nツタが絡んでいるくらいがよいようです！",
+      "廃屋周辺、臭いは気になりますが\r\n様子を見てみませんか？\r\n危険な所にこそ、チャンスもあるかと！"
+     ]
+    }
+   }
+  }
+ }
+}

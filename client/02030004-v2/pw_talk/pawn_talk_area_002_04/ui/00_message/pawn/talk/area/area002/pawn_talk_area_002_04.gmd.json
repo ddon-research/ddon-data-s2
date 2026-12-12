@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "海岸は植生、魔物の種類とも平原とは異なる\r\n特に多いのはハーピー、\r\nそしてリザードマンなど水棲型",
+      "ブリア海岸南部は北部とは異なり\r\n危険度が高い\r\n水竜の目撃例も、多々",
+      "漂流船の発見時は、速やかに検分を",
+      "波音は、精神衛生にも効果的――",
+      "海岸部の情報収集であれば、\r\nローテスへの立ち寄りを勧める"
+     ]
+    }
+   }
+  }
+ }
+}

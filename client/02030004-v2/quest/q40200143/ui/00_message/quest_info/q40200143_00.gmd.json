@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fb992a57384f637f0cace88e0ba34113bd1512806502190f847744d5926743e7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3377259089,
+       "hash_b": 2372986380,
+       "name": "q40200143_00_481",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3377259089,
+       "hash_b": 2372986380,
+       "name": "q40200143_00_481",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "収穫量減少の訳",
+      "ここのところ木の実が手に入りにくいのは\r\n<LQEM>が荒らしているせいなんじゃないか？\r\n<LQVA>体くらい懲らしめれば、もう少し手に入りやすくなるように思う"
+     ]
+    }
+   }
+  }
+ }
+}

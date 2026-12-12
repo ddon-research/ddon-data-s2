@@ -1,0 +1,1000 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "827e388889e8da29f73a76dda8bc3462f1d3f603c8b4c83ffff8f540bf8d3bba"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 602741862,
+       "hash_b": 3028393894,
+       "name": "entry_board_title_jp",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 449526742,
+       "hash_b": 1058657208,
+       "name": "entry_board_title_en",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2510397888,
+       "hash_b": 777641173,
+       "name": "entry_board_comment",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 603022375,
+       "hash_b": 3562540508,
+       "name": "entry_board_leader",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 948807725,
+       "hash_b": 2801152052,
+       "name": "entry_board_entry",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 902721269,
+       "hash_b": 3174474921,
+       "name": "entry_board_recruit",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2838596386,
+       "hash_b": 626091227,
+       "name": "entry_board_search",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1796931815,
+       "hash_b": 3067167425,
+       "name": "entry_board_param1",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1363466228,
+       "hash_b": 3606031026,
+       "name": "entry_board_param2",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 593815383,
+       "hash_b": 3029734817,
+       "name": "entry_board_search_search_job",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2533778360,
+       "hash_b": 3918239882,
+       "name": "entry_board_search_search",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1667175940,
+       "hash_b": 3547238708,
+       "name": "entry_board_search_search_friend_friend",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3861234882,
+       "hash_b": 1043320726,
+       "name": "entry_board_search_search_name",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1674556703,
+       "hash_b": 2173199284,
+       "name": "entry_board_search_search_friend",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 737636771,
+       "hash_b": 3100638932,
+       "name": "entry_board_search_search_password",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 684473066,
+       "hash_b": 747271069,
+       "name": "entry_board_search_search_clanmember",
+       "link": 26
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3397158373,
+       "hash_b": 2044639451,
+       "name": "entry_board_search_all",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3267503644,
+       "hash_b": 903179946,
+       "name": "entry_board_search_init",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3417634612,
+       "hash_b": 3243123141,
+       "name": "entry_board_search_word1",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1846416241,
+       "hash_b": 1654843945,
+       "name": "entry_board_search_exec_search",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3128973206,
+       "hash_b": 2284006291,
+       "name": "entry_board_search_cancel",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 322826768,
+       "hash_b": 2930448776,
+       "name": "entry_board_search_serach_level",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 158120191,
+       "hash_b": 1065786675,
+       "name": "entry_board_pop_reqruit_all",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3832431108,
+       "hash_b": 2080920954,
+       "name": "entry_board_pop_reqruit_reqruit",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 84086651,
+       "hash_b": 2447254550,
+       "name": "entry_board_pop_reqruit_cancel",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 4108445146,
+       "hash_b": 914525932,
+       "name": "entry_board_reqruit_entry",
+       "link": 19
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3096486938,
+       "hash_b": 4177385763,
+       "name": "entry_board_reqruit_comment",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2734267302,
+       "hash_b": 3594065912,
+       "name": "entry_board_reqruit_level",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3966331156,
+       "hash_b": 3219249674,
+       "name": "entry_board_reqruit_job",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3560787743,
+       "hash_b": 1858226700,
+       "name": "entry_board_reqruit_password",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 724031471,
+       "hash_b": 165657216,
+       "name": "entry_board_reqruit_word1",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 991277774,
+       "hash_b": 2251511738,
+       "name": "entry_board_reqruit_osusume",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2585842902,
+       "hash_b": 2050475501,
+       "name": "entry_board_reqruit_reqruit",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 4098328594,
+       "hash_b": 3303674172,
+       "name": "entry_board_reqruit_cancel",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1081699245,
+       "hash_b": 3887273014,
+       "name": "entry_board_reqruit_word2",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 439173468,
+       "hash_b": 1531852602,
+       "name": "entry_board_info_memberlist",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3115904219,
+       "hash_b": 1107053737,
+       "name": "entry_board_info_option",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1728417770,
+       "hash_b": 1697441585,
+       "name": "entry_board_info_password_on",
+       "link": 24
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2159369518,
+       "hash_b": 3809068015,
+       "name": "entry_board_info_job_on",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2953612697,
+       "hash_b": 2225397813,
+       "name": "entry_board_info_word1",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 1615800895,
+       "hash_b": 2875866785,
+       "name": "entry_board_pop_event_top_entry",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3721292055,
+       "hash_b": 1854997908,
+       "name": "entry_board_mission_info_reward",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3829639691,
+       "hash_b": 4054918890,
+       "name": "entry_board_mission_info_entry_num",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 3166715292,
+       "hash_b": 3576793345,
+       "name": "entry_board_mission_info_recommand",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 954724425,
+       "hash_b": 2356839779,
+       "name": "entry_board_mission_info_war_situation",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3262464759,
+       "hash_b": 774205020,
+       "name": "entry_board_mission_info_decide",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2796706006,
+       "hash_b": 1409836601,
+       "name": "entry_board_mission_info_cancel",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 2998946476,
+       "hash_b": 2406393134,
+       "name": "entry_board_search_designate_lv",
+       "link": 43
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3568578986,
+       "hash_b": 4189625648,
+       "name": "entry_board_or_more",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 2064639795,
+       "hash_b": 833189550,
+       "name": "entry_board_or_less",
+       "link": 104
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1651493606,
+       "hash_b": 1190999589,
+       "name": "entry_board_info_no",
+       "link": 23
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 91326842,
+       "hash_b": 3724904800,
+       "name": "entry_board_info_member_check",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2262232643,
+       "hash_b": 2642658434,
+       "name": "entry_board_info_limit_lv",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2926114428,
+       "hash_b": 2367393790,
+       "name": "entry_board_contents_title_e",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1651320818,
+       "hash_b": 3474780780,
+       "name": "entry_board_contents_title_j",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 2310790731,
+       "hash_b": 2804309747,
+       "name": "entry_board_contents_event",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 3854055599,
+       "hash_b": 475416586,
+       "name": "entry_board_mission_info_condition",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3846195581,
+       "hash_b": 2684589195,
+       "name": "entry_board_info_no_designate_job",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1068754018,
+       "hash_b": 756846374,
+       "name": "entry_borad_contents_num",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 622175417,
+       "hash_b": 2049243149,
+       "name": "entry_board_info_memberlist_j",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 3112517758,
+       "hash_b": 3905568927,
+       "name": "entry_board_enter_password",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1523977540,
+       "hash_b": 3157953955,
+       "name": "entry_board_btn_searth_another",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 1491388157,
+       "hash_b": 1707469185,
+       "name": "entry_board_set",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3295953529,
+       "hash_b": 1832630515,
+       "name": "entry_board_unset",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 3201718528,
+       "hash_b": 3962646774,
+       "name": "entry_board_level_band",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 3973914194,
+       "hash_b": 2699016506,
+       "name": "entry_board_unsatisfied",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 2042137752,
+       "hash_b": 1291009078,
+       "name": "entry_board_lv_limit1",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3653857378,
+       "hash_b": 632740801,
+       "name": "entry_board_lv_limit2",
+       "link": 56
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2415779149,
+       "hash_b": 2176463264,
+       "name": "entry_board_job_limit1",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 1611773386,
+       "hash_b": 1369253810,
+       "name": "entry_board_job_limit2",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 1375772216,
+       "hash_b": 1046114847,
+       "name": "entry_board_pass_limit1",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 2467784362,
+       "hash_b": 1153865506,
+       "name": "entry_board_pass_limit2",
+       "link": 51
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 4096975804,
+       "hash_b": 1443371249,
+       "name": "entry_board_time_gather",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 1986981653,
+       "hash_b": 1053769151,
+       "name": "entry_board_num_menber",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 2657461959,
+       "hash_b": 2236443248,
+       "name": "entry_board_is_cancel_make",
+       "link": 28
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 2852208964,
+       "hash_b": 901690049,
+       "name": "entry_board_buttonguid_membercheck",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2553232842,
+       "hash_b": 1377415820,
+       "name": "entry_board_fail_search",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 4284970695,
+       "hash_b": 3775746867,
+       "name": "entry_board_search_search_party",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 1206711079,
+       "hash_b": 411220208,
+       "name": "entry_board_search_search_groupchat",
+       "link": 86
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 35526829,
+       "hash_b": 1027599958,
+       "name": "entry_board_info_comment",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 3983470323,
+       "hash_b": 1558424299,
+       "name": "entry_board_pop_event_info_ranking",
+       "link": 52
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 1274757206,
+       "hash_b": 1558866955,
+       "name": "entry_board_pop_event_info_score_technical",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 2516996957,
+       "hash_b": 2044875061,
+       "name": "entry_board_pop_event_info_score_total",
+       "link": 41
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 2216046885,
+       "hash_b": 2761822176,
+       "name": "entry_board_pop_event_info_ranking_unit",
+       "link": 55
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 3275108662,
+       "hash_b": 275629686,
+       "name": "entry_board_num_sortie_possible",
+       "link": 0
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 668425974,
+       "hash_b": 3971459010,
+       "name": "entry_board_mission_info_required",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 1233385016,
+       "hash_b": 2163307845,
+       "name": "entry_board_mission_info_ir_condition",
+       "link": 0
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 493709580,
+       "hash_b": 318004589,
+       "name": "entry_board_reqruit_ir",
+       "link": 37
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 270163903,
+       "hash_b": 1650129335,
+       "name": "entry_board_reqruit_ir_normal",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 1574250855,
+       "hash_b": 1348834083,
+       "name": "entry_board_reqruit_ir_mainwp",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 2566198039,
+       "hash_b": 1308021850,
+       "name": "entry_board_reqruit_ir_jobrole",
+       "link": 31
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 3212009244,
+       "hash_b": 1291280625,
+       "name": "entry_board_reqruit_ir_jobrole_attacker",
+       "link": 65
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 4135796159,
+       "hash_b": 3135826000,
+       "name": "entry_board_reqruit_ir_jobrole_healer",
+       "link": 38
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 593385615,
+       "hash_b": 1242491879,
+       "name": "entry_board_reqruit_ir_jobrole_tank",
+       "link": 14
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 4154311845,
+       "hash_b": 2424797828,
+       "name": "entry_board_info_ir_limit",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 1965756087,
+       "hash_b": 502101796,
+       "name": "entry_board_info_ir_num",
+       "link": 0
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 2947170135,
+       "hash_b": 20488681,
+       "name": "entry_board_info_ir_jobrole",
+       "link": 0
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 90656410,
+       "hash_b": 3507421202,
+       "name": "entry_board_set_ir_normal",
+       "link": 69
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 2870499884,
+       "hash_b": 559184295,
+       "name": "entry_board_set_ir_mainwp",
+       "link": 77
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 4010609369,
+       "hash_b": 1162134184,
+       "name": "entry_board_ir_band",
+       "link": 5
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 1003955200,
+       "hash_b": 1621637305,
+       "name": "entry_board_search_tab_acquaintance",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 571123635,
+       "hash_b": 2717518196,
+       "name": "entry_board_search_tab_status",
+       "link": 0
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 3015991815,
+       "hash_b": 3372386166,
+       "name": "entry_board_search_serach_ir",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 1416147941,
+       "hash_b": 772300884,
+       "name": "entry_board_search_designate_ir",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 2532877686,
+       "hash_b": 872172237,
+       "name": "entry_board_mission_info_bt_multi",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 1310212435,
+       "hash_b": 952220370,
+       "name": "entry_board_mission_info_bt_solo",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 497151859,
+       "hash_b": 4045524679,
+       "name": "entry_board_mission_info_attention",
+       "link": 102
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 3301843076,
+       "hash_b": 2332146351,
+       "name": "entry_board_mission_info_attention_clan",
+       "link": 10
+      }
+     ],
+     "messages": [
+      "Entry Board",
+      "Entry Board",
+      "Comment",
+      "Leader",
+      "Participants",
+      "Recruit Members",
+      "Search",
+      "<VAL> <VAL>",
+      "<VAL>/<VAL>",
+      "Search Jobs Allowed",
+      "Set Search Conditions",
+      "Look for entries where friends are participating",
+      "Search by Name",
+      "Friends",
+      "No Password Set",
+      "Clan Members",
+      "All",
+      "Reset Search",
+      "～",
+      "Search",
+      "Cancel",
+      "Search by Level",
+      "All",
+      "Recruit",
+      "Cancel",
+      "Please setup your entry",
+      "Comment",
+      "Level Restriction",
+      "Job Restriction",
+      "Set Password",
+      "<VAL>.",
+      "Recommended",
+      "Recruit",
+      "Cancel",
+      "～",
+      "Member List",
+      "Option",
+      "Password:",
+      "Set Jobs:",
+      "<VAL>/<VAL>",
+      "Participating",
+      "Reward",
+      "<VAL>人専用コンテンツ",
+      "Recommended",
+      "戦況",
+      "OK",
+      "Cancel",
+      "Specify Level",
+      "or more",
+      "or less",
+      "戻る",
+      "Check Members",
+      "Level Limit:",
+      "Contents",
+      "Contents",
+      "View Lestania News",
+      "受注条件",
+      "Any Job",
+      "<VAL>",
+      "Member List",
+      "Please enter your password.",
+      "Search Again",
+      "Yes",
+      "None",
+      "<VAL>～<VAL>",
+      "You do not meet the recruitment conditions",
+      "Level Limit: ",
+      "Level Limit",
+      "Job Specified",
+      "Job Specified:",
+      "Password:",
+      "Password Setting",
+      "Time:",
+      "Members:",
+      "Do you want to cancel recruitment?",
+      "Confirm Party Members",
+      "There was 0 search results.",
+      "Party Members",
+      "Group Chat",
+      "Comment:",
+      "Ranking",
+      "Technical Score",
+      "Total Score",
+      "Rank",
+      "Sortie Minimum:",
+      "Req",
+      "Item Rank <VAL> or more (Current IR. <VAL>)",
+      "IR Limit",
+      "Equipment Average",
+      "Main Weapon Only",
+      "Target Job Roles for IR Limit",
+      "Attacker",
+      "Healer",
+      "Tank",
+      "IR Lmt:",
+      "IR Num: ",
+      "IR Tgt:",
+      "Yes (Equip Avg)",
+      "Yes (Main Weap Only)",
+      "min<VAL>～",
+      "Acquaintance Search",
+      "Advanced Search",
+      "Search by IR",
+      "Specify IR",
+      "Multi Play",
+      "Solo Play",
+      "注意事項",
+      "マルチプレイでのエントリーボード検索はできません\r\nエントリーボード招待やパーティー招待などの機能を\r\n使用して、他のプレイヤーを募集することが可能です"
+     ]
+    }
+   }
+  }
+ }
+}

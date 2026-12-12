@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b9e5708f90ae6305f7439cd34531a3b892e0159058ba98b639633ea7115b06a7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2343603941,
+       "hash_b": 2936326465,
+       "name": "q60000101_00_83",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2343603941,
+       "hash_b": 2936326465,
+       "name": "q60000101_00_83",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3813854514,
+       "hash_b": 4229173251,
+       "name": "q60000101_00_1762",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2064075589,
+       "hash_b": 2883551676,
+       "name": "q60000101_00_1763",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Dragon Force's Whirl",
+      "ジョゼフの懸念を解消するため\r\n竜力の渦へ向かう準備を行う",
+      "謁見の間のジョゼフに会う",
+      "セネカの所に戻り説明を聞く"
+     ]
+    }
+   }
+  }
+ }
+}

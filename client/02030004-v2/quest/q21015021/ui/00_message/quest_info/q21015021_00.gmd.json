@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "507052f54bb85b0415c87b1a71da345a20d715290ded5ab0a41c33ab9e850ce5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1924509225,
+       "hash_b": 3156812178,
+       "name": "q21015021_00_636",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1924509225,
+       "hash_b": 3156812178,
+       "name": "q21015021_00_636",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1924509225,
+       "hash_b": 3156812178,
+       "name": "q21015021_00_636",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1924509225,
+       "hash_b": 3156812178,
+       "name": "q21015021_00_636",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1495951359,
+       "hash_b": 2619836559,
+       "name": "q21015021_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3246383496,
+       "hash_b": 3421247792,
+       "name": "q21015021_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3002101072,
+       "hash_b": 867216369,
+       "name": "q21015021_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "小妖精の王",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "この地に生息している《ピクシー》\r\nレスタニアで我々を困らせたゴブリン共と似ているが\r\n奴らより高度な指揮系統を持っているようだな\r\nだが、所詮子鬼は子鬼――\r\n立派な塔なんて持ちやがって、生意気だぜ",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

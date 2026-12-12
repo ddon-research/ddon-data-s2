@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5af4e08063180e64605830ff6141370acece75a0c02f80a5ed30b22da5e72027"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 904690019,
+       "hash_b": 2517646053,
+       "name": "q40000207_00_207",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 904690019,
+       "hash_b": 2517646053,
+       "name": "q40000207_00_207",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking Vengeance!",
+      "前にここを通りかかった時、<LQEM>ってのに突然襲われたんだ！　どうなったって？\r\n持ってた商品をぶちまけて池ポチャだよ、台無しだ！\r\n悔しいから<LQVA>匹くらいやっつけてやってよ、相棒！！"
+     ]
+    }
+   }
+  }
+ }
+}

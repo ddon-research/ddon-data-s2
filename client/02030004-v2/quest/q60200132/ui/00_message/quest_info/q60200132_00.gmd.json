@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fd0811dcf91eaa7935dfa1ba23dc52bc5d37643403def97ade1f7b489abc3123"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 135790137,
+       "hash_b": 2814709530,
+       "name": "q60200132_00_105",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 135790137,
+       "hash_b": 2814709530,
+       "name": "q60200132_00_105",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4055339972,
+       "hash_b": 1932150421,
+       "name": "q60200132_00_1882",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 19530459,
+       "hash_b": 2878946369,
+       "name": "q60200132_00_2062",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2575271084,
+       "hash_b": 4233276926,
+       "name": "q60200132_00_2063",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3862240107,
+       "hash_b": 2152816514,
+       "name": "q60200132_00_2064",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2120260892,
+       "hash_b": 3617246781,
+       "name": "q60200132_00_2065",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1776424371,
+       "hash_b": 618780458,
+       "name": "q60200132_00_1883",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 380144244,
+       "hash_b": 1491215702,
+       "name": "q60200132_00_1884",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2398948355,
+       "hash_b": 254391529,
+       "name": "q60200132_00_1885",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Skill Augmentation: Alchemist Trial 1",
+      "To learn new Alchemist tactics,\r\nchallenge the trial of the Job Master",
+      "Go to \"The Ark\"",
+      "Go to location of the first test",
+      "Defeat the enemies of the first test",
+      "Go to location of the second test",
+      "Defeat the enemies of the second test",
+      "Go to location of the final test",
+      "Defeat the enemies of the final test",
+      "Receive teachings at the home of the master"
+     ]
+    }
+   }
+  }
+ }
+}

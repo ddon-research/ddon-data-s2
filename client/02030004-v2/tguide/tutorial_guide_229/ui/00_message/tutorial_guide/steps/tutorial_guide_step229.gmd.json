@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "32e9beb626a68a963b91c359f54098f07ef42a7c2a54a57bb93a7ef0941ab2ac"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 270991253,
+       "hash_b": 315958426,
+       "name": "TUTORIAL_STEP_363",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1869373522,
+       "hash_b": 1859573478,
+       "name": "TUTORIAL_STEP_364",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ポーンがロストしてポーン郷にある\r\n《異界の狭間》へ送られてしまった場合は\r\nその深部、<COL ffdc78>《囚われし戦徒の間》</COL>へ向かいましょう\r\n\r\n<COL ffdc78>そこであなたのポーンは《ポーンクラッシャー》\r\nという敵に襲われています\r\nその敵を倒し救出することで\r\nポーンは自由を取り戻すことができます</COL>",
+      "救出に成功したポーンは奥の<COL ffdc78>《リムの淵辺》</COL>\r\nで話しかけると復活し、再呼び出し可能になります\r\n\r\n救出に失敗した場合や、助けず通り過ぎた場合、\r\nまた複数のメインポーンがロストしている時は\r\nポーン達は呪縛された状態で《リムの淵辺》に\r\n囚われています\r\n\r\n<COL ffdc78>呪縛状態でも《復活力》や《黄金石》を与える\r\nことで復活し、再呼び出し可能になります</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

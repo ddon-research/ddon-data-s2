@@ -1,0 +1,478 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ae6651f66dc2ab14b67aa3ed261a97f2a0ddc49beb8d149d731b070e14736663"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4254132437,
+       "hash_b": 4201011064,
+       "name": "RELEASE_CONTENT_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2384421901,
+       "hash_b": 37414329,
+       "name": "RELEASE_CONTENT_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 374006394,
+       "hash_b": 1441887238,
+       "name": "RELEASE_CONTENT_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1761639869,
+       "hash_b": 703759994,
+       "name": "RELEASE_CONTENT_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4048944074,
+       "hash_b": 2117670853,
+       "name": "RELEASE_CONTENT_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2195355410,
+       "hash_b": 2254808324,
+       "name": "RELEASE_CONTENT_6",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 445641061,
+       "hash_b": 3517854907,
+       "name": "RELEASE_CONTENT_7",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2085570716,
+       "hash_b": 2120368636,
+       "name": "RELEASE_CONTENT_8",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3826962155,
+       "hash_b": 698994755,
+       "name": "RELEASE_CONTENT_9",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1906914951,
+       "hash_b": 2141795739,
+       "name": "RELEASE_CONTENT_10",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3511453257,
+       "hash_b": 1606193738,
+       "name": "RELEASE_CONTENT_11",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3943911770,
+       "hash_b": 1065515577,
+       "name": "RELEASE_CONTENT_12",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1274470804,
+       "hash_b": 530046440,
+       "name": "RELEASE_CONTENT_13",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1061769138,
+       "hash_b": 3756657934,
+       "name": "RELEASE_CONTENT_15",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 85366945,
+       "hash_b": 3218400637,
+       "name": "RELEASE_CONTENT_16",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2784176239,
+       "hash_b": 2680242860,
+       "name": "RELEASE_CONTENT_17",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1993581360,
+       "hash_b": 2759134546,
+       "name": "RELEASE_CONTENT_18",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3593868286,
+       "hash_b": 2220927619,
+       "name": "RELEASE_CONTENT_19",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 4113377422,
+       "hash_b": 3066375157,
+       "name": "RELEASE_CONTENT_20",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1439209536,
+       "hash_b": 2530249764,
+       "name": "RELEASE_CONTENT_21",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1872187219,
+       "hash_b": 4142818391,
+       "name": "RELEASE_CONTENT_22",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3480420253,
+       "hash_b": 3606823814,
+       "name": "RELEASE_CONTENT_23",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 455663989,
+       "hash_b": 915649713,
+       "name": "RELEASE_CONTENT_24",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3150795195,
+       "hash_b": 377885536,
+       "name": "RELEASE_CONTENT_25",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2173863592,
+       "hash_b": 1991834387,
+       "name": "RELEASE_CONTENT_26",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 561460838,
+       "hash_b": 1454202050,
+       "name": "RELEASE_CONTENT_27",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1387400695,
+       "hash_b": 1292678381,
+       "name": "RELEASE_CONTENT_29",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 334185812,
+       "hash_b": 119182258,
+       "name": "RELEASE_CONTENT_32",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3004102042,
+       "hash_b": 655307875,
+       "name": "RELEASE_CONTENT_33",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1733618546,
+       "hash_b": 3345433428,
+       "name": "RELEASE_CONTENT_34",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1561017441,
+       "hash_b": 2807671591,
+       "name": "RELEASE_CONTENT_37",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2385229630,
+       "hash_b": 2632836313,
+       "name": "RELEASE_CONTENT_38",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 785254384,
+       "hash_b": 3170386696,
+       "name": "RELEASE_CONTENT_39",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 659821277,
+       "hash_b": 4285272424,
+       "name": "RELEASE_CONTENT_40",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2276565523,
+       "hash_b": 3749295801,
+       "name": "RELEASE_CONTENT_41",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3186521344,
+       "hash_b": 3209125578,
+       "name": "RELEASE_CONTENT_42",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 487310798,
+       "hash_b": 2673015067,
+       "name": "RELEASE_CONTENT_43",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3377584934,
+       "hash_b": 2134543916,
+       "name": "RELEASE_CONTENT_44",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1773431784,
+       "hash_b": 1596926461,
+       "name": "RELEASE_CONTENT_45",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1407958267,
+       "hash_b": 1058128270,
+       "name": "RELEASE_CONTENT_46",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 4077784117,
+       "hash_b": 520382047,
+       "name": "RELEASE_CONTENT_47",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 2160801700,
+       "hash_b": 77958768,
+       "name": "RELEASE_CONTENT_49",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 4224559124,
+       "hash_b": 781009244,
+       "name": "RELEASE_CONTENT_51",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 3247603463,
+       "hash_b": 1320397103,
+       "name": "RELEASE_CONTENT_52",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 1635241929,
+       "hash_b": 1856376574,
+       "name": "RELEASE_CONTENT_53",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3039678753,
+       "hash_b": 2395896265,
+       "name": "RELEASE_CONTENT_54",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 365453807,
+       "hash_b": 2933644824,
+       "name": "RELEASE_CONTENT_55",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 798471932,
+       "hash_b": 3471128171,
+       "name": "RELEASE_CONTENT_56",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2406614578,
+       "hash_b": 4008743354,
+       "name": "RELEASE_CONTENT_57",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1548914029,
+       "hash_b": 3578060356,
+       "name": "RELEASE_CONTENT_58",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Party Play (With Other Players)",
+      "Pawn and Party Play",
+      "World Quests",
+      "Grand Missions",
+      "Extreme Missions",
+      "Dress Equipment",
+      "Lestania News",
+      "Job Training Log",
+      "Rift Teleport",
+      "Dragon Force Augmentation",
+      "Craft",
+      "Riftstone",
+      "Quest Board",
+      "Area Master",
+      "Area Master World Quest",
+      "Fighter Job Training",
+      "Hunter Job Training",
+      "Priest Job Training",
+      "Shield Sage Job Training",
+      "Seeker Job Training",
+      "Sorcerer Job Training",
+      "Warrior Job Training",
+      "Element Archer Job Training",
+      "Alchemist Job Training",
+      "Change Vocations",
+      "Create and Join Clans",
+      "戦徒の契り",
+      "冒険仲介係",
+      "Matching Profile",
+      "Quick Party",
+      "Job Orb Tree",
+      "Fighter Job Orb Tree",
+      "Hunter Job Orb Tree",
+      "Priest Job Orb Tree",
+      "Shield Sage Job Orb Tree",
+      "Seeker Job Orb Tree",
+      "Sorcerer Job Orb Tree",
+      "Warrior Job Orb Tree",
+      "Element Archer Job Orb Tree",
+      "Alchemist Job Orb Tree",
+      "Bloodbane Isle World Quests",
+      "My Room",
+      "スピリットランサーのジョブ修練",
+      "スピリットランサーのジョブオーブツリー",
+      "モロー樹林ワールドクエスト",
+      "エラン水林ワールドクエスト",
+      "ファーラナ平原ワールドクエスト",
+      "キンガル峡谷ワールドクエスト",
+      "Play Points",
+      "エリア目視調査"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2321da10aa81e78413d725b7fe115d5ee83130e85a9c27fc9d2c140bd4d3c627"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 4
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 6
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 7
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 8
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 9
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 10
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 11
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 12
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "白竜により、かつて大地から切り離された都\r\nレスタニアとは隔てられた異界に漂い、時の流れも\r\n異なっている。現在は地上で見られなくなった\r\n錬金技術が随所にほどこされ、秘術で生み出された\r\n錬魔は今も亡都を守護している",
+      "300年の昔に地上から失われた都\r\n旧王都として錬金術師により統治され、栄華を\r\n極めた。だが、白竜によりレスタニアから\r\n切り離されて後、異界を漂い続けている\r\n今なお僅かな民が生存している",
+      "錬金術師テオドールの工房\r\n錬金術に関する様々な書物や研究資材が並ぶ\r\nディアマンテスに抵抗する者、そして\r\n《アルケミスト》を志す者にとっては重要な\r\n場所である",
+      "ディアマンテスが封じられた元・王の間\r\nレスタニアからメルゴダが切り離されて後も\r\nその影響力は大きく、力までも完全に\r\n封じることはできなかった",
+      "未完成状態の素材錬魔が暴走し、研究室に踏み\r\n入った者に攻撃を加えるようになった\r\n完成前とはいえ、監視索敵用に特別開発されるはず\r\nだった魔物のようだ\r\n小型の未完成品と侮ってはいけない",
+      "護政区の研究者であった錬金術師の家\r\nすでに主は不在だが、研究成果や遺物は\r\n遺されているかもしれない\r\nそれが、どういった内容であるかは不明",
+      "メルガン技師の研究室\r\n技師の中にも、竜を排すという異端思想に傾倒\r\nした者が少なからずいた。そういった思想の信徒が\r\n使っていた研究室は封鎖、監視対象となっている\r\nここも、何らかの研究のため使われていたようだ",
+      "宮殿前広場に、ディアマンテス派メルガン技師が\r\n魔道兵器ギガン・マキナを改造し配置している\r\nこの兵器はあまりに危険なため、広場を通る\r\n際は周到な戦闘準備が必要となる",
+      "亡都メルゴダ　王宮層にある廃墟\r\n元の住民のものと思しき大量の書籍もそのままに\r\n打ち捨てられている。すっかり荒れ果ててはいるが\r\n異端思想に傾倒する者たちが未だに集会所として\r\nいるとの噂がある",
+      "王宮内研究室、メルガン・アルケミデアで\r\nあのズールと思しき魔物が目撃された\r\nどうやら、錬金術師が複製体の創造\r\nに成功したらしい。複製体が意思を持つ前に\r\nどうにか食い止めなければならない",
+      "亡都メルゴダの元は市街地であった区画\r\n整理され美しかったであろう街並みの\r\n様子は、遺跡群からも見てとれる\r\n今なおメルゴダの民が暮らす地でもある",
+      "亡都メルゴダの王ゴルゴラン、そして政権を握る\r\nディアマンテスら特別な錬金術師たちが集った\r\n壮麗なる王宮\r\n広い研究所や宮殿は現在も巨人兵が護りつづけ\r\nており、支配者の影響力を強く残している",
+      "<COL ffdc78>【昌石】の扉あり</COL>\r\n女性錬金術師ペトラネアが、自宅の地下に密かに\r\n併設した実験場。秘術によって錬魔や不死者に\r\n特殊なエレメントを付与する研究や、人間を\r\n魔物に変える残酷な実験がここで繰り返し行われた"
+     ]
+    }
+   }
+  }
+ }
+}

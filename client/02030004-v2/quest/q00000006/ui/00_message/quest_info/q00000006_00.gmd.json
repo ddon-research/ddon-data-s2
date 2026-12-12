@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9e20c57ea5e5b9ecc28238286ee26addab8355acaf66f123f1d1f50427917ba4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2253548039,
+       "hash_b": 2012884655,
+       "name": "q00000006_00_6",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2253548039,
+       "hash_b": 2012884655,
+       "name": "q00000006_00_6",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 649801313,
+       "hash_b": 1460642368,
+       "name": "q00000006_00_967",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1887830053,
+       "hash_b": 3976920836,
+       "name": "q00000006_00_968",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2150104048,
+       "hash_b": 727290914,
+       "name": "q00000006_00_969",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1845772329,
+       "hash_b": 3153031143,
+       "name": "q00000006_00_970",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2661661692,
+       "hash_b": 2109473985,
+       "name": "q00000006_00_971",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1412870594,
+       "hash_b": 3963142122,
+       "name": "q00000006_00_972",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Girl in the Forest",
+      "姿を消したメイリーフを捜索し保護する",
+      "Head to Mysree Forest and search for Mayleaf",
+      "Enter Glowworm Cave and look for Mayleaf",
+      "Defeat the Troll in the cave",
+      "Talk to Mayleaf",
+      "Head to Mayleaf's meeting place",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

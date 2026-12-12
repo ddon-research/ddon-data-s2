@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b5e0eb0d5f7d9f26399e7562e188aef48d41926aee92f37a08ddf1214ec17e2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2263052147,
+       "hash_b": 2843344363,
+       "name": "q40000005_00_5",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2263052147,
+       "hash_b": 2843344363,
+       "name": "q40000005_00_5",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "White Knights: Protection of Travelers",
+      "先日、旅人らしき者の遺体が発見された\r\n近くにあった痕跡から、どうやら被害は<LQEM>によるものとのことだ。これを<LQVA>体討伐し、白騎団の誇りに懸けて往来の安全を確保せよ"
+     ]
+    }
+   }
+  }
+ }
+}

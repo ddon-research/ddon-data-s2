@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1220,
+     "polygon_num": 792,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, 37.136936, 13.333542, 255.76086],
+     "bounding_box": [-172.1615, -3e-6, -172.1622, 0.0, 172.1615, 74.27387, 198.82928, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, 37.136936, 13.333542, 255.78781]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__om503080_00"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 1220,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 2376,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 1219,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 37.136936, 13.333542, 255.76086],
+         "aabb": [-172.1615, -3e-6, -172.1622, 0.0, 172.1615, 74.27387, 198.82928, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 37.136936, 13.333542, 1.0, 172.1615, 37.136936, 185.49574, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:29280-bytes:sha256-of-text:f2ae2a0e8c5d94c0",
+     "indices": "omitted:base64:4752-bytes:sha256-of-text:2a28fdd0a31ee9c5"
+    }
+   }
+  }
+ }
+}

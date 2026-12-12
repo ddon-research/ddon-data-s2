@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "432fcd3b05e6172af99d44a17260c72407816a29a93ebff9701c9094d608d658"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 686820572,
+       "hash_b": 2741510252,
+       "name": "q60202000_00_107",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 686820572,
+       "hash_b": 2741510252,
+       "name": "q60202000_00_107",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3394270130,
+       "hash_b": 535073774,
+       "name": "q60202000_00_1801",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3118464874,
+       "hash_b": 3887604015,
+       "name": "q60202000_00_1802",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1376122309,
+       "hash_b": 1211040337,
+       "name": "q60202000_00_1800",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Breya Coast Trial: A Bright Blue Glow",
+      "ブリア海岸の問題解決のため\r\n灯台下の古井戸を調査し\r\n青い光の正体を突き止める",
+      "灯台下の古井戸へ向かい青い光を調査する",
+      "Defeat the demonic threat",
+      "Report to O'Neill in Rotes village"
+     ]
+    }
+   }
+  }
+ }
+}

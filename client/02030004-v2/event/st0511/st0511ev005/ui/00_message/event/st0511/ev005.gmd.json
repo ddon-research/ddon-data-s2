@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "とんだ強敵でしたね、隊長！\r\n俺たちじゃなかったら危なかったですよ",
+      "さて、盗品を拾い集めて帰りましょうか",
+      "ふふふ――",
+      "ははは――\r\nこれで俺が一番って証明された訳だ",
+      "いやだな、つい笑顔が――",
+      "なんでしょう、これ、とても嬉しいです"
+     ]
+    }
+   }
+  }
+ }
+}

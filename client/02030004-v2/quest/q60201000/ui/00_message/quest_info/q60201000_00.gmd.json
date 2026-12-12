@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "19d64d7b1b960cdc0bc72a03df01df7ad1f9f492e9ad7a1848ed72100d991bba"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4062690507,
+       "hash_b": 2256083845,
+       "name": "q60201000_00_106",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4062690507,
+       "hash_b": 2256083845,
+       "name": "q60201000_00_106",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1816250553,
+       "hash_b": 3161552616,
+       "name": "q60201000_00_1795",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 533611617,
+       "hash_b": 1143850025,
+       "name": "q60201000_00_1796",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4094971598,
+       "hash_b": 3954894679,
+       "name": "q60201000_00_1794",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hidell Plains Trial: A Gush of Misfortune",
+      "ハイデル平原の問題解決のため\r\n刃擦れの細道へ向かい\r\n脅威となる魔物を排除する",
+      "刃擦れの細道へ向かい魔物の調査を行う",
+      "Defeat the demonic threat",
+      "Report to Alfred in Tel village"
+     ]
+    }
+   }
+  }
+ }
+}

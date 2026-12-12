@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ゾマの町ってなんだか賑やかですよね！\r\n辺境なのにみんなギラギラしてて\r\nあの感じ、嫌いじゃないなぁ",
+      "うーん？\r\nなんか風に乗って変なニオイが――\r\n不死者のだったらいやだなぁ",
+      "ザンドラ東部は遺跡や古い地下墓地が\r\nたくさんありますよ\r\n覚者さま、どこから行きますか！？",
+      "さっき、ぼろぼろの大きな鳥羽根が\r\n落ちてました\r\nでっかい鳥が多いのかなぁ？",
+      "あとで、ゾマの酒場に行ってみましょうよ！\r\n怖い噂話とかが聞けるかもしれません"
+     ]
+    }
+   }
+  }
+ }
+}

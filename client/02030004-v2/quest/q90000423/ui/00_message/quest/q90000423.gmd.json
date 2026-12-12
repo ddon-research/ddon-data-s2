@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "何とか退けることができたようだな\r\nさすがだ、覚者よ",
+      "戦果を集計しているところだ\r\n報酬支給はもう少し時間をくれ",
+      "ただいま魔物と交戦した方々の戦果を\r\n集計しています",
+      "発表まで今しばらくお待ちください"
+     ]
+    }
+   }
+  }
+ }
+}

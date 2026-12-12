@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "魔赤島にアルタード・ズールが現れた",
+      "こんなことを覚者に頼むのも癪だが――\r\nかなり切迫した状況だ",
+      "駐屯地が危険にさらされている――\r\nすぐに準備を整え、ミッションエントリーを\r\nして欲しい\r\n――食い止めてくれ",
+      "――貴君は他のミッションの元に\r\nパーティを組んでいるな",
+      "先にそちらのミッションの参加予定を\r\n取り消し、あらためてここに来てくれ"
+     ]
+    }
+   }
+  }
+ }
+}

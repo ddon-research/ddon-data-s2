@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2f44ed804b7da4dae59ce2d7a285b3af0e96465c55d22cb9a3061f020f54a3ac"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1271727525,
+       "hash_b": 119139498,
+       "name": "q60209000_00_136",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1271727525,
+       "hash_b": 119139498,
+       "name": "q60209000_00_136",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 113222312,
+       "hash_b": 2559213501,
+       "name": "q60209000_00_1969",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1234809848,
+       "hash_b": 1191644341,
+       "name": "q60209000_00_1970",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2666144991,
+       "hash_b": 3477204482,
+       "name": "q60209000_00_1968",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Northern Betland Plains Trial: The Turmoil in the Fort",
+      "バートランド平原北部の問題解決のため\r\nガルドノック砦に侵入し\r\n内部を調査する",
+      "ガルドノック砦へ向かい中の様子を確認する",
+      "Defeat the demonic threat",
+      "Report to Sunny in Drawan village"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6eee60e22d60f58f80b1dfdab936e11157c5d5848712e0a80dee86c0bff35ae8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 558125094,
+       "hash_b": 1577207029,
+       "name": "q20095002_00_201",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 558125094,
+       "hash_b": 1577207029,
+       "name": "q20095002_00_201",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 558125094,
+       "hash_b": 1577207029,
+       "name": "q20095002_00_201",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 558125094,
+       "hash_b": 1577207029,
+       "name": "q20095002_00_201",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4177706644,
+       "hash_b": 2845239460,
+       "name": "q20095002_00_1138",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4012910444,
+       "hash_b": 2661501362,
+       "name": "q20095002_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3573732999,
+       "hash_b": 3379861951,
+       "name": "q20095002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Dark Shadow Covering the Sky",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "あの岩山にはね\r\n父さんを攫った、黒い魔物の住処がある\r\n母さんは決して行ってはいけないと言うけれど\r\n毎晩一人で泣いているのを知っている\r\n今は奴が山に戻ってきていると\r\n昨日ツグミが教えてくれた、そう、今がその時だ",
+      "Uncover the identity of the large black shadow",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

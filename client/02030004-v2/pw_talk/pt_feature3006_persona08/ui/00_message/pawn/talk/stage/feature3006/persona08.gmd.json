@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "こんなに侵食が進んじゃあ\r\nフィンダムのきれいなお花も\r\nもう咲いてないわよね――残念だわ",
+      "この木――元から赤っぽい色だったと\r\nいうわけではなさそうよ、マスター\r\n侵食されて、そして枯れてしまっているわ",
+      "赤みがかった侵食魔は\r\n侵食の度合が進んだ個体みたいよ\r\nマスター、特に注意してね",
+      "マスター、注意してね\r\n敵がどこから来るか分からないし"
+     ]
+    }
+   }
+  }
+ }
+}

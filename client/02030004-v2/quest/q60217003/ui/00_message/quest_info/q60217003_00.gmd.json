@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "05be24dcce3c35beff89c561592067223a35fcffa560bde1d5e9e4a81b1216a1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 901910770,
+       "hash_b": 4151476476,
+       "name": "q60217003_00_186",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 901910770,
+       "hash_b": 4151476476,
+       "name": "q60217003_00_186",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1029538638,
+       "hash_b": 1684199872,
+       "name": "q60217003_00_2387",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 63007331,
+       "hash_b": 2648019640,
+       "name": "q60217003_00_2500",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1540611370,
+       "hash_b": 3948860247,
+       "name": "q60217003_00_2457",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3284712640,
+       "hash_b": 2623880504,
+       "name": "q60217003_00_2389",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Kingal Canyon Trial: 置き去りの記憶",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "<NPC 2708>から詳細を確認する",
+      "<STG 863>に向かい<NPC 4758>を探す",
+      "仲間を拘束した魔物を討伐する",
+      "Report to <NPC 2708> in <SPOT 879>"
+     ]
+    }
+   }
+  }
+ }
+}

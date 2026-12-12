@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ee9eaf0ab9309a5deece7c6e0abd2cd7c2a4908bf73ee3c2b4c8f34a92d008fc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1094310656,
+       "hash_b": 1455767480,
+       "name": "TUTORIAL_STEP_162",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4270057654,
+       "hash_b": 3834460417,
+       "name": "TUTORIAL_STEP_311",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2366399598,
+       "hash_b": 483494848,
+       "name": "TUTORIAL_STEP_312",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《スタンプボーナス》</COL>とは、あなたがログインで\r\nこの世界を訪れるたびに送られる証印です\r\n\r\n１日１回、神殿の《復活力／ログインスタンプ》\r\n係官オフィリアから、訪れた証《スタンプ》と共に\r\nリムやシルバーチケットなどの報酬がもらえます\r\n\r\nスタンプは日ごとにリセットされ、\r\n新たに受け取れるようになります",
+      "スタンプボーナスには２種類あります\r\n\r\n＜連続スタンプボーナス＞\r\n　　毎日連続ログインすることで得られる証\r\n　　連続日数により報酬が変わり、途切れると\r\n　　１日目からスタートしなおします\r\n\r\n＜累計スタンプボーナス＞\r\n　　累計ログイン日数によるボーナスです\r\n　　累計日数により報酬が変わります",
+      "スタンプボーナスでもらえる\r\nリムやシルバーチケットは冒険で非常に有用です\r\n\r\n受け取り忘れてしまった日は、\r\n日数カウントが抜けてしまうため\r\n必ず忘れず受け取りましょう"
+     ]
+    }
+   }
+  }
+ }
+}

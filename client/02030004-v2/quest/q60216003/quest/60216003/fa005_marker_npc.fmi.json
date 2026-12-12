@@ -1,0 +1,26 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [-69542.91, 2812.1477, -65902.93],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 3,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

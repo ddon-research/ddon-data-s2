@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e5fffdd62c753a7436c18ae84ab3d1d461a7c8df67f26b77a51e430f93b20057"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 666375912,
+       "hash_b": 4218949385,
+       "name": "q21015012_00_600",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 666375912,
+       "hash_b": 4218949385,
+       "name": "q21015012_00_600",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 666375912,
+       "hash_b": 4218949385,
+       "name": "q21015012_00_600",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 666375912,
+       "hash_b": 4218949385,
+       "name": "q21015012_00_600",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3483082945,
+       "hash_b": 248940201,
+       "name": "q21015012_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1473128118,
+       "hash_b": 1495078678,
+       "name": "q21015012_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 823041871,
+       "hash_b": 4140917329,
+       "name": "q21015012_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2310021709,
+       "hash_b": 3821055852,
+       "name": "q21015012_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Foreign Investigation",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "あの子は仕事柄、色んな冒険者のことを\r\n気にかけていて大変そうね\r\nさっきも、どこから来たか分からない怪しげな\r\nフィンダム人の心配をしていたわ\r\nだれか、話を聞いてあげたらどう？",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

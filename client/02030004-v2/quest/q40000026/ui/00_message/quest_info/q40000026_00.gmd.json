@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "68ecf4c61b0e7a9d87b3c395e278ad496e4a5e80c66b0422299f74ee07e399be"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4155655028,
+       "hash_b": 3542391091,
+       "name": "q40000026_00_26",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4155655028,
+       "hash_b": 3542391091,
+       "name": "q40000026_00_26",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Hidden Land",
+      "昨日の巡回時、<LQEM>が妙な動きをしていた。この砦を回避し、ダウ渓谷の方から他地区へ侵入しようとしていたのかもしれん\r\n――私も警戒を続けるが、対象と遭遇したら<LQVA>体の討伐を頼む"
+     ]
+    }
+   }
+  }
+ }
+}

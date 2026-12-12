@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a02c3ecd522e4fd359e707efdef63fd02842c557690b927008dda12e01adc11a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3749081458,
+       "hash_b": 2259617715,
+       "name": "q29999996_00_298",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3749081458,
+       "hash_b": 2259617715,
+       "name": "q29999996_00_298",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3749081458,
+       "hash_b": 2259617715,
+       "name": "q29999996_00_298",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3749081458,
+       "hash_b": 2259617715,
+       "name": "q29999996_00_298",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3932635618,
+       "hash_b": 371709594,
+       "name": "q29999996_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2582170938,
+       "hash_b": 4001064027,
+       "name": "q29999996_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 29182797,
+       "hash_b": 3115382244,
+       "name": "q29999996_00_1173",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クエスト検証用ID８",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７\r\n１２３４５６７８９０１２３４５６７８９０１２３４５６７",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

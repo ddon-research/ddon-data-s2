@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "麗しき葉露が伝う翠の園――\r\nこの凛とした空気、実に引き締まる",
+      "ふむ――エルフ族の建造物が点在しています\r\n後ほど遺跡巡りと洒落こむのもよいかと",
+      "ふふ――！\r\n珍しい植物や鉱物を見ると\r\n創作意欲が疼きますね",
+      "南の秘境には白き魔獣たちが棲むとか\r\n――と、話している間に遭遇するかもしれませんね",
+      "本日は森林浴日和ですね、覚者さま"
+     ]
+    }
+   }
+  }
+ }
+}

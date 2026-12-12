@@ -1,0 +1,298 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0f5498772b75e48bf586bd59994428c487f584df6e847a8fd5c3f4eeb298793a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2976397371,
+       "hash_b": 2985175398,
+       "name": "CLAN_SCOUT_MSG_RANK",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 293154951,
+       "hash_b": 282622175,
+       "name": "CLAN_SCOUT_MSG_MEMBER",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3039286723,
+       "hash_b": 1545848111,
+       "name": "CLAN_SCOUT_MSG_MOTTO",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3865322809,
+       "hash_b": 698302678,
+       "name": "CLAN_SCOUT_MSG_ATIME",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 659722325,
+       "hash_b": 1176043253,
+       "name": "CLAN_SCOUT_MSG_STYLE",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 71500709,
+       "hash_b": 3091042030,
+       "name": "CLAN_SCOUT_MSG_NAME",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1678052153,
+       "hash_b": 3438161729,
+       "name": "CLAN_SCOUT_MSG_JOB",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3551997949,
+       "hash_b": 3156356453,
+       "name": "CLAN_SCOUT_MSG_COMMENT_E",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2706595187,
+       "hash_b": 1967911694,
+       "name": "CLAN_SCOUT_MSG_COMMENT_J",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 634143603,
+       "hash_b": 3361241049,
+       "name": "CLAN_SCOUT_MSG_SUBMENU",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 842262449,
+       "hash_b": 1401482484,
+       "name": "CLAN_SCOUT_MSG_INFO",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 274504771,
+       "hash_b": 2194739612,
+       "name": "CLAN_SCOUT_MSG_OK",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3041523627,
+       "hash_b": 3840404928,
+       "name": "CLAN_SCOUT_MSG_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1990489218,
+       "hash_b": 1110873168,
+       "name": "CLAN_SCOUT_MSG_DECIDE",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4184347508,
+       "hash_b": 3731803794,
+       "name": "CLAN_SCOUT_MSG_VAL",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 589345232,
+       "hash_b": 843719459,
+       "name": "CLAN_SCOUT_MSG_VAL_MD",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2560036844,
+       "hash_b": 3511985346,
+       "name": "CLAN_SCOUT_MSG_ORLESS",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1005227197,
+       "hash_b": 3386450778,
+       "name": "CLAN_SCOUT_MSG_ORLESS_P",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2042537269,
+       "hash_b": 2368264602,
+       "name": "CLAN_SCOUT_RANK_LIMIT",
+       "link": 6
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 57850373,
+       "hash_b": 2385218763,
+       "name": "CLAN_SCOUT_MEMBER_LIMIT",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1688267347,
+       "hash_b": 327637229,
+       "name": "CLAN_SCOUT_MEMBER_NUM",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2642123915,
+       "hash_b": 3598062320,
+       "name": "CLAN_SCOUT_INDEX_EN",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1439158859,
+       "hash_b": 3366906290,
+       "name": "CLAN_SCOUT_INDEX_JP",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3070383253,
+       "hash_b": 1923645400,
+       "name": "CLAN_SCOUT_COMMENT_EN",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3738212464,
+       "hash_b": 4053674036,
+       "name": "CLAN_SCOUT_COMMENT_JP",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 510520512,
+       "hash_b": 3448150083,
+       "name": "CLAN_SCOUT_JOB_LV",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2911418154,
+       "hash_b": 211106277,
+       "name": "CLAN_SCOUT_NAME",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 527235298,
+       "hash_b": 1972135936,
+       "name": "CLAN_SCOUT_ANNOUNCE",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 98573889,
+       "hash_b": 2703283191,
+       "name": "CLAN_SCOUT_NOENTRY",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1540000379,
+       "hash_b": 243937919,
+       "name": "CLAN_SCOUT_NO_SPECIFIED",
+       "link": 12
+      }
+     ],
+     "messages": [
+      "Rank",
+      "Members Count",
+      "Motto",
+      "活動時間帯",
+      "特徴",
+      "Name",
+      "Job",
+      "Comment",
+      "Comment",
+      "Submenu",
+      "スカウト申請のメッセージを入力してください",
+      "Complete",
+      "Cancel",
+      "決定",
+      "<VAL>",
+      "<VAL>/<VAL MAX>",
+      "<VAL>以下",
+      "%d名以下",
+      "%d～%dまで",
+      "%d～%d人まで",
+      "<VAL>名",
+      "Scout Entry",
+      "Scout Entry",
+      "コメント",
+      "Comment",
+      "Job",
+      "Name",
+      "スカウト申請のメッセージを入力してください",
+      "スカウトエントリーがありません",
+      "指定なし"
+     ]
+    }
+   }
+  }
+ }
+}

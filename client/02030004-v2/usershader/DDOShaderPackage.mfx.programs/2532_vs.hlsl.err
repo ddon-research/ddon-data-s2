@@ -1,0 +1,4 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2532_vs.hlsl(2241,13-28): warning X3206: 'FViewProj': implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2532_vs.hlsl(2246,5-13): error X4000: variable 'O' used without having been completely initialized
+
+compilation failed; no code produced

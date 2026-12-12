@@ -1,0 +1,27 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 35,
+     "title_gmd_idx_text": "The White Dragon Temple",
+     "category_gmd_idx": 300,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 41
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 43
+      }
+     ]
+    }
+   }
+  }
+ }
+}

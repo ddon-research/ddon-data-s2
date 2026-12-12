@@ -1,0 +1,89 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 404,
+     "stage_no_name": "Erte Deenan",
+     "stage_no_area_name": "Deenan Woods",
+     "info_list": [
+      {
+       "pos": [2242.4807, 1414.6616, -6707.5063],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-4222.8735, 1560.035, -14570.779],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [-8286.398, 2261.926, -6395.305],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [-3678.826, 2250.0017, -9857.021],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [-13577.305, 1875.0015, -6949.8154],
+       "group_no": 5,
+       "unique_id": 1
+      },
+      {
+       "pos": [-17932.61, 1935.0431, -8480.884],
+       "group_no": 6,
+       "unique_id": 1
+      },
+      {
+       "pos": [-11643.841, 1500.0002, -14038.205],
+       "group_no": 7,
+       "unique_id": 1
+      },
+      {
+       "pos": [-12645.996, 1500.0002, -15810.973],
+       "group_no": 8,
+       "unique_id": 1
+      },
+      {
+       "pos": [-13122.909, 1499.9996, -22527.459],
+       "group_no": 9,
+       "unique_id": 1
+      },
+      {
+       "pos": [-4248.757, 2999.9998, -22847.041],
+       "group_no": 10,
+       "unique_id": 1
+      },
+      {
+       "pos": [8435.283, 2624.9924, -25418.178],
+       "group_no": 11,
+       "unique_id": 1
+      },
+      {
+       "pos": [10955.465, 2624.9944, -18198.496],
+       "group_no": 12,
+       "unique_id": 1
+      },
+      {
+       "pos": [3399.6826, 2625.0054, -8730.961],
+       "group_no": 13,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1758.4808, 2625.0022, -15892.577],
+       "group_no": 14,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

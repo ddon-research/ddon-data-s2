@@ -1,0 +1,847 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "d6d4c3495e31655c4bd4f1defb3d7a3499f54e294d7b715783284688656f11de"
+     },
+     "groups": [
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 815,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4550.701,
+              "bottom": -2356.3586,
+              "vertex": [-4856.083, -2356.3586, -56.71106, 0.0, -1057.4391, -2356.3586, -56.71106, 0.0, -1057.4391, -2356.3586, -4083.8206, 0.0, -4856.083, -2356.3586, -4083.8206, 0.0],
+              "concave_cross_pos": [-2107.439, -2356.3586, -1006.71106, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4339.9697,
+              "bottom": -2498.7954,
+              "vertex": [-6625.887, -2498.7954, -1036.0176, 0.0, -2241.349, -2498.7954, -1036.0176, 0.0, -2241.349, -2498.7954, -7227.5957, 0.0, -6625.887, -2498.7954, -7227.5957, 0.0],
+              "concave_cross_pos": [-6433.8887, -2498.7954, -2999.5723, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5447.4014,
+            "bottom": -2356.3586,
+            "vertex": [-4856.083, -2356.3586, -56.71106, 0.0, -1057.4391, -2356.3586, -56.71106, 0.0, -1057.4391, -2356.3586, -4083.8206, 0.0, -4856.083, -2356.3586, -4083.8206, 0.0],
+            "concave_cross_pos": [-3006.761, -1081.008, -2020.2659, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5493.885,
+            "bottom": -2356.3586,
+            "vertex": [-6625.887, -2356.3586, -1036.0176, 0.0, -2241.349, -2356.3586, -1036.0176, 0.0, -2241.349, -2356.3586, -7227.5957, 0.0, -6625.887, -2356.3586, -7227.5957, 0.0],
+            "concave_cross_pos": [-4483.618, -1186.3738, -4081.8066, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4215.0986,
+            "bottom": -1463.4077,
+            "vertex": [-2483.6946, -1463.4077, -3004.755, 0.0, 561.28613, -1463.4077, -3004.755, 0.0, 561.28613, -1463.4077, -7280.1265, 0.0, -2483.6946, -1463.4077, -7280.1265, 0.0],
+            "concave_cross_pos": [-488.7139, -1463.4077, -5037.61, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 815,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -850.8613,
+              "vertex": [4223.0283, -850.8613, -9713.345, 0.0, 9417.225, -850.8613, -9252.928, 0.0, 9417.225, -850.8613, -13432.428, 0.0, 4223.0283, -850.8613, -13432.428, 0.0],
+              "concave_cross_pos": [5173.0283, -850.8613, -10663.345, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -110.36389,
+              "vertex": [2914.645, -110.36389, -8260.08, 0.0, 6447.334, -110.36389, -8260.08, 0.0, 6447.334, -110.36389, -13411.504, 0.0, 2276.2314, -110.36389, -13411.504, 0.0],
+              "concave_cross_pos": [3226.2314, -110.36389, -9210.08, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2291.1077,
+            "bottom": -850.8613,
+            "vertex": [3845.011, -850.8613, -9459.437, 0.0, 9795.242, -850.8613, -8932.002, 0.0, 9795.242, -850.8613, -13719.846, 0.0, 3845.011, -850.8613, -13719.846, 0.0],
+            "concave_cross_pos": [5173.0283, -850.8613, -10663.345, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2033.509,
+            "bottom": -110.36389,
+            "vertex": [2887.7246, -110.36389, -8216.926, 0.0, 6479.6016, -110.36389, -8216.926, 0.0, 6479.6016, -110.36389, -13454.658, 0.0, 2238.6147, -110.36389, -13454.658, 0.0],
+            "concave_cross_pos": [3226.2314, -110.36389, -9210.08, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3240.9346,
+            "bottom": -2612.8057,
+            "vertex": [-4541.507, -2612.8057, -7443.2285, 0.0, 4926.775, -2612.8057, -7238.738, 0.0, 3675.209, -2612.8057, -11522.093, 0.0, -2544.6152, -2612.8057, -10909.039, 0.0],
+            "concave_cross_pos": [1630.4795, -2612.8057, -9377.365, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 815,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 5336.3433,
+              "bottom": -759.1839,
+              "vertex": [-1938.2742, -759.1839, -35313.42, 0.0, 2127.204, -759.1839, -35313.42, 0.0, 2791.7444, -759.1839, -44276.36, 0.0, -1938.2742, -759.1839, -44276.36, 0.0],
+              "concave_cross_pos": [31.996933, -759.1839, -43226.36, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -500.55707,
+              "vertex": [-2391.317, -500.55707, -36193.113, 0.0, -1241.19, -500.55707, -34994.83, 0.0, -1211.7148, -500.55707, -38425.277, 0.0, -3211.7148, -500.55707, -38425.277, 0.0],
+              "concave_cross_pos": [-2261.7148, -500.55707, -35248.043, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6798.331,
+            "bottom": -759.1839,
+            "vertex": [-4678.8354, -759.1839, -32322.627, 0.0, 6117.491, -759.1839, -34978.508, 0.0, 6010.7676, -759.1839, -46294.62, 0.0, -3836.8408, -759.1839, -46294.62, 0.0],
+            "concave_cross_pos": [210.59991, 908.9878, -39744.89, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -197.09229,
+            "vertex": [-1395.9232, -197.09229, -45586.684, 0.0, 604.0768, -197.09229, -45586.684, 0.0, 604.0768, -197.09229, -47763.32, 0.0, -1395.9232, -197.09229, -47210.445, 0.0],
+            "concave_cross_pos": [-445.92328, -197.09229, -46536.684, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 815,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 8455.406,
+              "bottom": -2599.13,
+              "vertex": [-3920.4238, -2599.13, -48093.574, 0.0, 2591.107, -2599.13, -48087.066, 0.0, 4101.6484, -2599.13, -54621.098, 0.0, -3920.4238, -2599.13, -54627.605, 0.0],
+              "concave_cross_pos": [-2970.4238, -2599.13, -50792.387, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10395.055,
+            "bottom": -2599.13,
+            "vertex": [-3920.4238, -2599.13, -48093.574, 0.0, 2591.107, -2599.13, -48087.066, 0.0, 4101.6484, -2599.13, -54621.098, 0.0, -3920.4238, -2599.13, -54627.605, 0.0],
+            "concave_cross_pos": [-337.02313, 628.57324, -51307.336, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10456.328,
+            "bottom": -2720.7405,
+            "vertex": [678.45044, -2720.7405, -46188.188, 0.0, 8005.0723, -2720.7405, -46188.188, 0.0, 8005.0723, -2720.7405, -53408.504, 0.0, 678.45044, -2720.7405, -53408.504, 0.0],
+            "concave_cross_pos": [1628.4504, -2720.7405, -47138.188, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 815,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1697.166,
+              "bottom": -164.0437,
+              "vertex": [-2601.2278, -164.0437, -26506.223, 0.0, 1921.635, -164.0437, -26506.223, 0.0, 1921.635, -164.0437, -30117.08, 0.0, -2601.2278, -164.0437, -30117.08, 0.0],
+              "concave_cross_pos": [-389.7962, -164.0437, -28717.648, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2564.5713,
+            "bottom": -164.0437,
+            "vertex": [-5101.8345, -164.0437, -23993.12, 0.0, 3077.4314, -164.0437, -25583.482, 0.0, 2879.7388, -164.0437, -34045.152, 0.0, -3999.9604, -164.0437, -32354.977, 0.0],
+            "concave_cross_pos": [-389.7962, -164.0437, -28717.648, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 815,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -60.319992,
+              "vertex": [-1853.3318, -60.319992, -13473.116, 0.0, 2133.992, -60.319992, -13184.2295, 0.0, 2137.4822, -60.319992, -17524.465, 0.0, -1853.3318, -60.319992, -17524.465, 0.0],
+              "concave_cross_pos": [91.202576, -60.320007, -15211.247, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2501.1921,
+            "bottom": -60.319992,
+            "vertex": [-2580.5461, -60.319992, -11426.957, 0.0, 2633.3748, -60.319992, -12622.314, 0.0, 2637.7415, -60.319992, -18050.186, 0.0, -2353.152, -60.319992, -18050.186, 0.0],
+            "concave_cross_pos": [91.202576, -60.320007, -15211.247, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -463.43677,
+            "vertex": [-3194.2393, -463.43677, -10938.747, 0.0, 2232.6213, -463.43677, -11439.586, 0.0, 1775.2529, -463.43677, -12900.63, 0.0, -3078.5557, -463.43677, -13472.652, 0.0],
+            "concave_cross_pos": [725.2529, -463.43677, -11850.63, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 815,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Elan Water Grove"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -110.69452,
+              "vertex": [-908.4999, -110.69452, -15322.399, 0.0, 2674.121, -110.69452, -15737.263, 0.0, 2487.539, -110.69452, -18650.324, 0.0, 487.5376, -110.69452, -18650.324, 0.0],
+              "concave_cross_pos": [1437.5376, -110.69452, -17600.324, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2510.1245,
+            "bottom": -240.95459,
+            "vertex": [-1337.3901, -240.95459, -13829.932, 0.0, 2781.2087, -240.95459, -14071.48, 0.0, 2781.2087, -240.95459, -19063.883, 0.0, -3269.3638, -240.95459, -19063.883, 0.0],
+            "concave_cross_pos": [1134.2036, -240.95459, -17416.877, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

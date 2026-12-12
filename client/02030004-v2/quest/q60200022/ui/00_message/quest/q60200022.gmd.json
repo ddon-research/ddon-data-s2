@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "メリークリスマス！\r\n良い思い出を！",
+      "メリークリスマス、覚者様\r\n教えていただいたレスタニアワイン\r\n主がとても気に入りまして、旅立つ前に\r\n買いだめをしておこうと申しておりました",
+      "メリークリスマス！　覚者さま！\r\nリトル・フロストはお部屋に飾りましたか？",
+      "ホッホッホ、メリークリスマス",
+      "メリークリスマスでございます",
+      "メリークリスマース！"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9741c3f80ba1b9c106ff5b332b160be68198d0759c75180622534d12280d1371"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3919593977,
+       "hash_b": 1640570421,
+       "name": "CLAN_SEARCH_MSG_NAME",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 288205622,
+       "hash_b": 2087002810,
+       "name": "CLAN_SEARCH_MSG_RANK",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2499188746,
+       "hash_b": 2463837980,
+       "name": "CLAN_SEARCH_MSG_MEMBER",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 484265785,
+       "hash_b": 1146510882,
+       "name": "CLAN_SEARCH_MSG_MOTTO",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1203553198,
+       "hash_b": 343220794,
+       "name": "CLAN_SEARCH_MSG_ATIME",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 60887171,
+       "hash_b": 2958808548,
+       "name": "CLAN_SEARCH_MSG_STYLE",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3219047058,
+       "hash_b": 3755241233,
+       "name": "CLAN_SEARCH_MSG_OK",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1619779589,
+       "hash_b": 396907252,
+       "name": "CLAN_SEARCH_MSG_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4223961188,
+       "hash_b": 1906772081,
+       "name": "CLAN_SEARCH_MSG_SEARCH_BACK",
+       "link": 2
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 364315777,
+       "hash_b": 3430972813,
+       "name": "CLAN_SEARCH_MSG_MEMBER_LIST",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 297267381,
+       "hash_b": 4230661083,
+       "name": "CLAN_SEARCH_MSG_DATE",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 791678045,
+       "hash_b": 1769709211,
+       "name": "CLAN_SEARCH_MSG_ORLESS",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3214840261,
+       "hash_b": 3614621409,
+       "name": "CLAN_SEARCH_MSG_ORLESS_P",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2226174432,
+       "hash_b": 4174673934,
+       "name": "CLAN_SEARCH_RANK_LIMIT",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2350234981,
+       "hash_b": 694966560,
+       "name": "CLAN_SEARCH_MEMBER_LIMIT",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2954497427,
+       "hash_b": 432421561,
+       "name": "CLAN_SEARCH_MEMBER_LIST_NUM",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2750138416,
+       "hash_b": 4035593928,
+       "name": "CLAN_SEARCH_MEMBER_NUM",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3168742146,
+       "hash_b": 1928979700,
+       "name": "CLAN_SEARCH_INDEX_EN",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2247691442,
+       "hash_b": 4183927018,
+       "name": "CLAN_SEARCH_INDEX_JP",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3476644912,
+       "hash_b": 793705258,
+       "name": "CLAN_SEARCH_SHORT_NAME",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 4084803005,
+       "hash_b": 4084858424,
+       "name": "CLAN_SEARCH_MSG_RANK_EN",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 511240188,
+       "hash_b": 2349141311,
+       "name": "CLAN_SEARCH_MSG_NOT_FOUND",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3647409174,
+       "hash_b": 2076110557,
+       "name": "CLAN_SEARCH_MSG_NAME_FORMAT",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Clan Name",
+      "Rank",
+      "メンバー数",
+      "Motto",
+      "Activity Time",
+      "Style",
+      "Search",
+      "Cancel",
+      "Back",
+      "Members",
+      "Founded",
+      "<VAL>以下",
+      "<VAL>名以下",
+      "%d～%dまで",
+      "%d～%d人まで",
+      "<VAL> / <VAL>",
+      "<VAL>",
+      "Clan Search",
+      "Clan Search",
+      "Search Tags",
+      "Rank",
+      "Clan was not found.",
+      "<NAME CLAN> <NAME CLAN_S>"
+     ]
+    }
+   }
+  }
+ }
+}

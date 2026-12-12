@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0810d2ff65bd3d40607eddeac966fec535cd1e1ee29919c3178535d08756f9d8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2072878391,
+       "hash_b": 1442804734,
+       "name": "q60200014_00_188",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2072878391,
+       "hash_b": 1442804734,
+       "name": "q60200014_00_188",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2099753209,
+       "hash_b": 4293814721,
+       "name": "q60200014_00_2489",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3575560217,
+       "hash_b": 195787018,
+       "name": "q60200014_00_2496",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 838967721,
+       "hash_b": 543365833,
+       "name": "q60200014_00_2490",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2857641950,
+       "hash_b": 2007534454,
+       "name": "q60200014_00_2491",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3655052038,
+       "hash_b": 2415147447,
+       "name": "q60200014_00_2492",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1099836785,
+       "hash_b": 3628050440,
+       "name": "q60200014_00_2493",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1053078198,
+       "hash_b": 2755418740,
+       "name": "q60200014_00_2494",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2794534081,
+       "hash_b": 4093103051,
+       "name": "q60200014_00_2495",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Road to Mastery",
+      "新たな成長要素であるプレイポイントについて\r\n白竜神殿のアーチボルトから話を聞く",
+      "ジョブ転職画面でプレイポイント入手モードに切替える",
+      "Report to Archibald in the White Dragon Temple",
+      "プレイポイントを獲得するため<STG 870>へ向かう",
+      "敵を倒してプレイポイントを1以上獲得する",
+      "Report to Archibald in the White Dragon Temple",
+      "レンテンからプレイポイントショップについて聞く",
+      "プレイポイントショップのラインナップを確認する",
+      "Report to Renton"
+     ]
+    }
+   }
+  }
+ }
+}

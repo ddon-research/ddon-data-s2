@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4470b35d6c5ad3eecea4721d71e0390f6b84331c2b9b0a3e31a1cc81fc26200e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2967549121,
+       "hash_b": 2654701903,
+       "name": "q40201002_00_342",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2967549121,
+       "hash_b": 2654701903,
+       "name": "q40201002_00_342",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ハイデル平原：物資供給",
+      "ハイデル平原エリアに長期滞在予定の覚者達への依頼だ\r\n<LQIM>の流通量を安定させるべく<LQVA>個の備蓄を目指している\r\n急ぎではないので、気が向いた時に協力を頼む"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b987ce72843d0b3e728485ebe11659a48ea9db6d8281ee71d8b485bcb736a48d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3395006939,
+       "hash_b": 3766656324,
+       "name": "q40200053_00_391",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3395006939,
+       "hash_b": 3766656324,
+       "name": "q40200053_00_391",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "困らせたくないのに",
+      "ミューセルお姉様に手配を頼まれた\r\n<LQIM>が中々手に入らないの\r\nいつもなら<LQVA>個くらいすぐに手配できるのに――"
+     ]
+    }
+   }
+  }
+ }
+}

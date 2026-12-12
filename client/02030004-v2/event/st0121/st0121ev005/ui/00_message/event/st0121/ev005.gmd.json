@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "やはり以前より状況は悪化しているようだ\r\n魔物がより凶暴になっている",
+      "この森のどこかに、礎があるはずなんだ",
+      "レスタニアの礎と同じ力を持つものだ\r\n手分けして探そう"
+     ]
+    }
+   }
+  }
+ }
+}

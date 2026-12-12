@@ -1,0 +1,46 @@
+{
+ "class": "rWeatherStageInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "weather_stage_info": {
+    "V7": {
+     "mp_sky_res": {
+      "class": "rSky",
+      "path": "scr\\sky\\st_all_sky_F"
+     },
+     "mp_ref_sky_res": {
+      "class": "rSky",
+      "path": "scr\\sky\\st_all_sky_F"
+     },
+     "mp_model_scheduler": {
+      "class": "rScheduler",
+      "path": "scr\\sky\\st_model_ce_sdl"
+     },
+     "mp_star_model": {
+      "class": "rModel",
+      "path": "scr\\sky\\star_all"
+     },
+     "mp_star_tex": {
+      "class": "rTexture",
+      "path": "scr\\sky\\hoshi2_BM"
+     },
+     "mp_star_catalog": {
+      "class": "rStarCatalog",
+      "path": "scr\\sky\\ddstar"
+     },
+     "star_size": 4.5,
+     "starry_sky_intensity": 3.0,
+     "star_twinkle_amplitude": 0.3,
+     "env_map_base_color": [
+      [0.3, 0.3, 0.3],
+      [1.0, 1.0, 1.0]
+     ],
+     "env_map_blend_color_scale": [0.8, 0.05]
+    }
+   }
+  }
+ }
+}

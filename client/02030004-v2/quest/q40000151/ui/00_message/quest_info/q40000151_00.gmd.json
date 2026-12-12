@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a5f28ff558e85b4299674d448404432005a783978faa8aa495bdb01ea07de69c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 951407770,
+       "hash_b": 2211932677,
+       "name": "q40000151_00_151",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 951407770,
+       "hash_b": 2211932677,
+       "name": "q40000151_00_151",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The King's Favorite",
+      "王、食事、<LQIM>ヲブタ肉と一緒に食ゥお気に入リラシイ\r\n切れるト機嫌悪くナル。アト<LQVA>コ、急イでアツメロ！"
+     ]
+    }
+   }
+  }
+ }
+}

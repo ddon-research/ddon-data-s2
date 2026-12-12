@@ -1,0 +1,136 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1684,
+     "polygon_num": 1995,
+     "texture_num": 0,
+     "bounding_sphere": [-2.4342394, -0.00396204, 68.29059, 105.096535],
+     "bounding_box": [-30.185114, -9.451885, -36.777737, 0.0, 25.316635, 9.443961, 173.35892, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 16,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [
+      {
+       "no": 0,
+       "parent": 255,
+       "symmetry": 0,
+       "reserved": 0,
+       "radius": 0.0,
+       "length": 0.0,
+       "offset": [0.0, 0.0, 0.0],
+       "local": [1.0, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0],
+       "inverse": [210.13666, 0.0, 0.0, 0.0, 0.0, 210.13666, 0.0, 0.0, 0.0, 0.0, 210.13666, 0.0, -30.185114, -9.451885, -36.777737, 1.0]
+      },
+      {
+       "no": 1,
+       "parent": 0,
+       "symmetry": 1,
+       "reserved": 0,
+       "radius": 100.62615,
+       "length": 72.732765,
+       "offset": [0.0, 0.0, 72.732765],
+       "local": [1.0, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, -0.0, 1.0, 0.0, 0.0, 0.0, 72.732765, 1.0],
+       "inverse": [210.13666, 0.0, 0.0, 0.0, 0.0, 210.13666, 0.0, 0.0, 0.0, 0.0, 210.13666, 0.0, -30.185114, -9.451885, -109.5105, 1.0]
+      }
+     ],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-2.4342394, -0.00396204, -4.442173, 109.08129]
+      }
+     ],
+     "materials": [
+      "OBJ_WPC_High__3"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 1636,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 1,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2835001368,
+       "index_ofs": 0,
+       "index_num": 5796,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 1635,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 1,
+         "reserved": [0, 0, 0],
+         "sphere": [-2.4342394, -0.00396204, -4.442173, 105.096535],
+         "aabb": [-30.185114, -9.451885, -109.5105, 0.0, 25.316635, 9.443961, 100.62615, 0.0],
+         "obb": [0.043465517, 0.00011055902, 0.9990549, 0.0, 0.9990547, -0.000656909, -0.043465436, 0.0, 0.00065148267, 0.99999976, -0.00013900739, 0.0, -5.511273, -0.011515783, -4.2026906, 1.0, 104.9687, 27.650318, 9.447922, 0.0]
+        }
+       ]
+      },
+      {
+       "draw_mode": 59080,
+       "vertex_num": 48,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 1,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 32720,
+       "inputlayout": 2835001368,
+       "index_ofs": 5796,
+       "index_num": 189,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 2,
+       "min_index": 0,
+       "max_index": 47,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 1,
+         "reserved": [0, 0, 0],
+         "sphere": [-3.9141035, -0.023815632, -4.5084457, 104.13948],
+         "aabb": [-29.171612, -7.171688, -108.503334, 0.0, 21.343405, 7.124057, 99.48644, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -3.9141035, -0.023815632, -4.5084457, 1.0, 25.257507, 7.1478724, 103.99489, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:33680-bytes:sha256-of-text:81e9a4a673c5c2b2",
+     "indices": "omitted:base64:11970-bytes:sha256-of-text:8d5a85ac94c2f443"
+    }
+   }
+  }
+ }
+}

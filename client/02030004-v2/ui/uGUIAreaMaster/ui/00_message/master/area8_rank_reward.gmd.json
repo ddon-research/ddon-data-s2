@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3b3e65da72da39266ea3da213500e1b30a3e7685067488b3c948dbbd1b74c644"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1034564122,
+       "hash_b": 3397335312,
+       "name": "AREA_RANK_REWARD_111",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3753763139,
+       "hash_b": 3407961579,
+       "name": "AREA_RANK_REWARD_112",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 929059403,
+       "hash_b": 3421208130,
+       "name": "AREA_RANK_REWARD_113",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3236118960,
+       "hash_b": 3382547485,
+       "name": "AREA_RANK_REWARD_114",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 675214008,
+       "hash_b": 3377969076,
+       "name": "AREA_RANK_REWARD_115",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3391693281,
+       "hash_b": 3356087119,
+       "name": "AREA_RANK_REWARD_116",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 586453737,
+       "hash_b": 3368284390,
+       "name": "AREA_RANK_REWARD_117",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4267573334,
+       "hash_b": 3437496305,
+       "name": "AREA_RANK_REWARD_118",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 377729886,
+       "hash_b": 3425576024,
+       "name": "AREA_RANK_REWARD_119",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3340926865,
+       "hash_b": 3772477257,
+       "name": "AREA_RANK_REWARD_120",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3196757637,
+       "hash_b": 1973309222,
+       "name": "AREA_RANK_REWARD_216",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1448547725,
+       "hash_b": 1968467087,
+       "name": "AREA_RANK_REWARD_217",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2331871026,
+       "hash_b": 1903401880,
+       "name": "AREA_RANK_REWARD_218",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1646277690,
+       "hash_b": 1907996721,
+       "name": "AREA_RANK_REWARD_219",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3487473311,
+       "hash_b": 791574526,
+       "name": "AREA_RANK_REWARD_331",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"Lakeside Ruins\"",
+      "New powerful enemy at \"Betland Bridge\"",
+      "Unblock area \"Betland Cemetery\"",
+      "Support goods rank up",
+      "Restore path \"Betland Mountain Road\" to \"Northern Betland Plains\"",
+      "Unblock area \"Foul Water Channel\"",
+      "New powerful enemy at \"Lake Cera Ship Graveyard\"",
+      "Unblock area \"War Demons' Hideout\"",
+      "Support goods rank up",
+      "Release \"Betland Plains\" Portcrystals",
+      "New powerful enemy at \"Wispy Wasteland\"",
+      "Unblock area \"Penitentiary\"",
+      "New powerful enemy at \"Penitentiary\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

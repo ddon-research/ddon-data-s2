@@ -1,0 +1,74 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [-11167.602, 133.98462, -1387.4408],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-17093.643, -621.6763, 4145.8354],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-8845.42, -454.81506, 6708.2803],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-11167.602, 133.98462, -1387.4408],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [-17093.643, -621.6763, 4145.8354],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [-15466.109, -522.8223, 9960.739],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 2,
+       "unique_id": 2
+      },
+      {
+       "pos": [-8845.42, -454.81506, 6708.2803],
+       "stage_no": 124,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 2,
+       "unique_id": 3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

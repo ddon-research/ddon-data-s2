@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "16e6be9219760e1252aef87ac431b52f8ae5836e651dd609439d7584bb30fc00"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3770342771,
+       "hash_b": 2131775787,
+       "name": "TUTORIAL_STEP_109",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2028952324,
+       "hash_b": 685490324,
+       "name": "TUTORIAL_STEP_108",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《エリアマスター》情報が解放されました！</COL>\r\n\r\n<COL ffdc78>《エリアマスター》</COL>とは、地域の事情に\r\n精通した人物です\r\n\r\n各エリアに１人ずつ存在し、その地域の\r\nクエストや注意すべき魔物の存在、冒険スポット\r\nについての情報を与えてくれます",
+      "彼らと交流し地域のクエストに\r\n取り組むことで、エリアにさまざまな変化が\r\n起こるほか、訪れた覚者への支援品を\r\n受け取ることもできます\r\n\r\n<COL ffdc78>エリアを探索する際は、まず彼らの元へ\r\n立ち寄るといいでしょう</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

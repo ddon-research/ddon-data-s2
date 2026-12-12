@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "baf9036bac18ce7685073c77784eafa2625748705179a415f892a0ea20b8bc0b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4216726207,
+       "hash_b": 1447141738,
+       "name": "q40200106_00_444",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4216726207,
+       "hash_b": 1447141738,
+       "name": "q40200106_00_444",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "何かの呪い？",
+      "大変だ！　<LQEM>に追っかけられた！\r\nまさか<LQVA>匹も一斉に出てくるなんて\r\nこれはきっと何かの呪いに違いない！"
+     ]
+    }
+   }
+  }
+ }
+}

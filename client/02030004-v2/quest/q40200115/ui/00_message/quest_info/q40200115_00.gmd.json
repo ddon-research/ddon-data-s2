@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "72016089bd05c45573cb66387f740a6d487ee4c059ff787530afc9fb52c7366f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3616040561,
+       "hash_b": 476800610,
+       "name": "q40200115_00_453",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3616040561,
+       "hash_b": 476800610,
+       "name": "q40200115_00_453",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "みんな大好きミートパイ！",
+      "明日は食べると力が湧いてくるミートパイを作ろうかね！\r\n誰かさんが隠し味に使う<LQIM>を\r\n<LQVA>つ用意してくれればの話だけど！\r\nさぁ、一番に持ってきてくれるのは誰だい？"
+     ]
+    }
+   }
+  }
+ }
+}

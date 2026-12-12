@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f28a865000a05be25e2aa602ffc800e83c9755e0e63b792b452d544565512945"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3293187799,
+       "hash_b": 1876748023,
+       "name": "SAME_LETTER_123_57",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 392856968,
+       "hash_b": 1416145161,
+       "name": "SAME_LETTER_123_58",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3079615814,
+       "hash_b": 1954352856,
+       "name": "SAME_LETTER_123_59",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2492730934,
+       "hash_b": 1188597678,
+       "name": "SAME_LETTER_123_60",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 879869688,
+       "hash_b": 1724721279,
+       "name": "SAME_LETTER_123_61",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 237922795,
+       "hash_b": 116637708,
+       "name": "SAME_LETTER_123_62",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2932594981,
+       "hash_b": 652634077,
+       "name": "SAME_LETTER_123_63",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2056374221,
+       "hash_b": 3331199210,
+       "name": "SAME_LETTER_123_64",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3665065731,
+       "hash_b": 3868964667,
+       "name": "SAME_LETTER_123_65",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3760955408,
+       "hash_b": 2258984776,
+       "name": "SAME_LETTER_123_66",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ｹﾞ",
+      "ｹ゛",
+      "けﾞ",
+      "け゛",
+      "げ",
+      "ケﾞ",
+      "ケ゛",
+      "ゲ",
+      "ヶﾞ",
+      "ヶ゛"
+     ]
+    }
+   }
+  }
+ }
+}

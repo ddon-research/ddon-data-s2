@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f38f8d8b1494726eeb8333f7c5c042b12150a0e2d59d1ee7d4acd2df009318c1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 860908690,
+       "hash_b": 971948447,
+       "name": "q20050005_00_57",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 860908690,
+       "hash_b": 971948447,
+       "name": "q20050005_00_57",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 860908690,
+       "hash_b": 971948447,
+       "name": "q20050005_00_57",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 860908690,
+       "hash_b": 971948447,
+       "name": "q20050005_00_57",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 809202342,
+       "hash_b": 2610482568,
+       "name": "q20050005_00_1007",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 897272009,
+       "hash_b": 2410060624,
+       "name": "q20050005_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2654430642,
+       "hash_b": 3670136402,
+       "name": "q20050005_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Echoing Footsteps in the Cave",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "From <NAME AREA>,\r\nThere are reports of someone who is begging for help",
+      "あのミスリウにある洞窟はきれいよね\r\n凶悪な魔物の存在を一瞬忘れて\r\n見とれてしまいそうになるわ\r\nでもここ数日、その魔物の数がやけに増えて\r\n洞窟の外にあふれそうな勢いらしいの\r\n誰か、様子を見にいける人はいない？",
+      "Defeat the enemies in \"Glowworm Cave\"",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

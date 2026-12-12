@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 611,
+     "stage_no_name": "Mergodan Residence",
+     "stage_no_area_name": "Mergoda Ruins",
+     "info_list": [
+      {
+       "pos": [973.63293, -922.20056, 694.51245],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [904.70154, -922.20056, 734.847],
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d0a73632f334e018667ab33adcbe13eda7148afa545aa1a7d6f8320fee42c76c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 124337073,
+       "hash_b": 3783610934,
+       "name": "q60214006_00_190",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 124337073,
+       "hash_b": 3783610934,
+       "name": "q60214006_00_190",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1665420882,
+       "hash_b": 2271518744,
+       "name": "q60214006_00_2523",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 470733205,
+       "hash_b": 4217852516,
+       "name": "q60214006_00_2524",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2220578786,
+       "hash_b": 2897003483,
+       "name": "q60214006_00_2525",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4157922106,
+       "hash_b": 1425043738,
+       "name": "q60214006_00_2526",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1870749005,
+       "hash_b": 54255781,
+       "name": "q60214006_00_2527",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 155313332,
+       "hash_b": 2901906914,
+       "name": "q60214006_00_2528",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Elan Water Grove Trial: 無秩序なる訪れ",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "救援場所へ向かい情報を聞き出す",
+      "襲撃場所を調査する",
+      "乱戦中の魔物を掃討する",
+      "襲撃してきた未知なる魔物を討伐する",
+      "<NPC 4758>に調査隊の立て直しを伝える",
+      "Report to the Area Master"
+     ]
+    }
+   }
+  }
+ }
+}

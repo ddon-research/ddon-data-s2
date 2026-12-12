@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c022e70faad2ef90e13565c6b71ed16a01d6f1701c20bcd28f08ba58360d2eb2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2843355074,
+       "hash_b": 1941651688,
+       "name": "JEWELRY_CTGR_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 554572801,
+       "hash_b": 1590104135,
+       "name": "JEWELRY_CTGR_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4025677695,
+       "hash_b": 4080804381,
+       "name": "JEWELRY_CTGR_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3935792582,
+       "hash_b": 71282969,
+       "name": "JEWELRY_CTGR_4",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Common",
+      "High Grade Ring",
+      "High Grade Bracelet",
+      "High Grade Earrings"
+     ]
+    }
+   }
+  }
+ }
+}

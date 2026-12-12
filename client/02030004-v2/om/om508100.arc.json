@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "effect\\efl\\om\\om508100\\l_om508100_00",
+   "type_id": 1834674260,
+   "quality": 2
+  },
+  {
+   "path": "effect\\epv\\om\\p_om508100",
+   "type_id": 303635361,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,1209 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 884,
+       "spot_id_name": "Kingal Canyon",
+       "item_array": [
+        {
+         "item_id": 15953,
+         "item_id_name": "Ringing Ore•15953",
+         "item_id_description": "鉱石系のクラフト用素材\r\n複数個を接触させることで音が鳴る\r\nごくわずかに振動している石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16004,
+         "item_id_name": "アダマス鉱〈16004〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に硬く、磁力を帯びた鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15955,
+         "item_id_name": "Kingalite•15955",
+         "item_id_description": "宝石系のクラフト用素材\r\nキンガル峡谷に特有の\r\n縞模様が浮かび上がる宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15954,
+         "item_id_name": "Valley Spring Water•15954",
+         "item_id_description": "液体系のクラフト用素材\r\n渓谷に磨かれたミネラル分の多い天然水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7901,
+         "item_id_name": "Crystal•7901",
+         "item_id_description": "宝石系のクラフト用素材\r\nさまざまな用途のある無色透明の宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8018,
+         "item_id_name": "Large Scallop Shell•8018",
+         "item_id_description": "雑多なクラフト用素材\r\n大きな波型の美しい二枚貝",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 181,
+         "enemy_group_id_name": "Pixie Jabber",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 294,
+         "enemy_group_id_name": "High Pixie Biff",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 295,
+         "enemy_group_id_name": "High Pixie Zolda",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 296,
+         "enemy_group_id_name": "High Pixie Pow",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 29,
+         "enemy_group_id_name": "Shadow Wolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 191,
+         "enemy_group_id_name": "Frost Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 196,
+         "enemy_group_id_name": "Frost Skeleton Brute",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 42,
+         "enemy_group_id_name": "Rock Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 53,
+         "enemy_group_id_name": "Stout Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 211,
+         "enemy_group_id_name": "Gargoyle",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 212,
+         "enemy_group_id_name": "Siren",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 55,
+         "enemy_group_id_name": "Shadow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 164,
+         "enemy_group_id_name": "Shadow Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 163,
+         "enemy_group_id_name": "Shadow Sling Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 160,
+         "enemy_group_id_name": "Shadow Goblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 239,
+         "enemy_group_id_name": "Gorecyclops",
+         "enemy_named_id": 1294,
+         "enemy_named_id_name": "Highly Mutated ",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 252,
+         "enemy_group_id_name": "Ghost",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 260,
+         "enemy_group_id_name": "Grigori",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 287,
+         "enemy_group_id_name": "Bearded Grigori",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 108,
+         "enemy_group_id_name": "Pig",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 71,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 172,
+         "enemy_group_id_name": "Piglet",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 267,
+         "enemy_group_id_name": "Frog",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 269,
+         "enemy_group_id_name": "Wild Boar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 911,
+       "spot_id_name": "Nebula Temple",
+       "item_array": [
+        {
+         "item_id": 13484,
+         "item_id_name": "Unappraised Flower Trinket (General)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 13483,
+         "item_id_name": "Unappraised Flower Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7937,
+         "item_id_name": "Hard Leather Cloth•7937",
+         "item_id_description": "布系のクラフト用素材\r\n丈夫な獣革をさらに合わせた強い革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7939,
+         "item_id_name": "Courtly Cloth•7939",
+         "item_id_description": "布系のクラフト用素材\r\nすべらかな肌触りの高級革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 29,
+         "enemy_group_id_name": "Shadow Wolf",
+         "enemy_named_id": 1307,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 211,
+         "enemy_group_id_name": "Gargoyle",
+         "enemy_named_id": 1307,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 55,
+         "enemy_group_id_name": "Shadow Harpy",
+         "enemy_named_id": 1307,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 165,
+         "enemy_group_id_name": "Shadow Goblin",
+         "enemy_named_id": 1307,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 164,
+         "enemy_group_id_name": "Shadow Goblin Fighter",
+         "enemy_named_id": 1307,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 239,
+         "enemy_group_id_name": "Gorecyclops",
+         "enemy_named_id": 1308,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 260,
+         "enemy_group_id_name": "Grigori",
+         "enemy_named_id": 1307,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 287,
+         "enemy_group_id_name": "Bearded Grigori",
+         "enemy_named_id": 1307,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 242,
+         "enemy_group_id_name": "Manticore",
+         "enemy_named_id": 1309,
+         "level": 70,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 912,
+       "spot_id_name": "Shadolean Great Temple",
+       "item_array": [
+        {
+         "item_id": 13484,
+         "item_id_name": "Unappraised Flower Trinket (General)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 13483,
+         "item_id_name": "Unappraised Flower Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7875,
+         "item_id_name": "Silver Ingot•7875",
+         "item_id_description": "金属系のクラフト用素材\r\n銀鉱石から精製された銀の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7883,
+         "item_id_name": "Bornite Ingot•7883",
+         "item_id_description": "金属系のクラフト用素材\r\nウロコ岩が含む緑銅を加えた金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7879,
+         "item_id_name": "Red Chromium•7879",
+         "item_id_description": "金属系のクラフト用素材\r\n赤鋼石をベースに強化された金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 1319,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 29,
+         "enemy_group_id_name": "Shadow Wolf",
+         "enemy_named_id": 1319,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 42,
+         "enemy_group_id_name": "Rock Saurian",
+         "enemy_named_id": 1319,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 171,
+         "enemy_group_id_name": "Rock Saurian Spinel",
+         "enemy_named_id": 1319,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 211,
+         "enemy_group_id_name": "Gargoyle",
+         "enemy_named_id": 1319,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 55,
+         "enemy_group_id_name": "Shadow Harpy",
+         "enemy_named_id": 1319,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 239,
+         "enemy_group_id_name": "Gorecyclops",
+         "enemy_named_id": 1320,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 244,
+         "enemy_group_id_name": "Gorechimera",
+         "enemy_named_id": 1320,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 23,
+         "enemy_group_id_name": "Behemoth",
+         "enemy_named_id": 1321,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 260,
+         "enemy_group_id_name": "Grigori",
+         "enemy_named_id": 1319,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 287,
+         "enemy_group_id_name": "Bearded Grigori",
+         "enemy_named_id": 1319,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 913,
+       "spot_id_name": "Grinmel Ruins",
+       "item_array": [
+        {
+         "item_id": 15924,
+         "item_id_name": "Foreign Goddess Idol•15924",
+         "item_id_description": "雑多なクラフト用素材\r\n遺跡内に安置されていた聖なる女神像",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15923,
+         "item_id_name": "Icon Fragment•15923",
+         "item_id_description": "雑多なクラフト用素材\r\n遺跡内に散らばる何らかの像の破片",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7937,
+         "item_id_name": "Hard Leather Cloth•7937",
+         "item_id_description": "布系のクラフト用素材\r\n丈夫な獣革をさらに合わせた強い革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7939,
+         "item_id_name": "Courtly Cloth•7939",
+         "item_id_description": "布系のクラフト用素材\r\nすべらかな肌触りの高級革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 1341,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 29,
+         "enemy_group_id_name": "Shadow Wolf",
+         "enemy_named_id": 1341,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 203,
+         "enemy_group_id_name": "Flame Corpse Punisher",
+         "enemy_named_id": 1341,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 55,
+         "enemy_group_id_name": "Shadow Harpy",
+         "enemy_named_id": 1341,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 99,
+         "enemy_group_id_name": "Empress Ghost",
+         "enemy_named_id": 1342,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 287,
+         "enemy_group_id_name": "Bearded Grigori",
+         "enemy_named_id": 1341,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 27,
+         "enemy_group_id_name": "Drake",
+         "enemy_named_id": 1343,
+         "level": 73,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 914,
+       "spot_id_name": "アンビュロス大遺跡〈914〉",
+       "item_array": [
+        {
+         "item_id": 15980,
+         "item_id_name": "スピリッツタペストリー〈15980〉",
+         "item_id_description": "布系のクラフト用素材\r\n竜力を帯びた樹液で描かれたタペストリー",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15979,
+         "item_id_name": "図入りの古布〈15979〉",
+         "item_id_description": "布系のクラフト用素材\r\n青い塗料で何らかの図が描かれた古びた布",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7879,
+         "item_id_name": "Red Chromium•7879",
+         "item_id_description": "金属系のクラフト用素材\r\n赤鋼石をベースに強化された金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 181,
+         "enemy_group_id_name": "Pixie Jabber",
+         "enemy_named_id": 1357,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 294,
+         "enemy_group_id_name": "High Pixie Biff",
+         "enemy_named_id": 1357,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 312,
+         "enemy_group_id_name": "Eliminator Slay",
+         "enemy_named_id": 1357,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 212,
+         "enemy_group_id_name": "Siren",
+         "enemy_named_id": 1357,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 300,
+         "enemy_group_id_name": "Oil Jelly",
+         "enemy_named_id": 1357,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 100,
+         "enemy_group_id_name": "Witch",
+         "enemy_named_id": 1358,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 10,
+         "enemy_group_id_name": "Gigant Machina",
+         "enemy_named_id": 1359,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 915,
+       "spot_id_name": "ハディン地下古道〈915〉",
+       "item_array": [
+        {
+         "item_id": 13487,
+         "item_id_name": "Unappraised Wind Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7795,
+         "item_id_name": "Blood Orb",
+         "item_id_description": "かつての戦いで白竜の\r\n流した血液が結晶化したもの",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 8007,
+         "item_id_name": "Scroll of Great Strength•8007",
+         "item_id_description": "魔道書系のクラフト用素材\r\n剛力の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8008,
+         "item_id_name": "Scroll of Defense•8008",
+         "item_id_description": "魔道書系のクラフト用素材\r\n守護の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 294,
+         "enemy_group_id_name": "High Pixie Biff",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 295,
+         "enemy_group_id_name": "High Pixie Zolda",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 296,
+         "enemy_group_id_name": "High Pixie Pow",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 189,
+         "enemy_group_id_name": "Skeleton Brute",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 252,
+         "enemy_group_id_name": "Ghost",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 260,
+         "enemy_group_id_name": "Grigori",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 261,
+         "enemy_group_id_name": "Severely Infected Demon",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 287,
+         "enemy_group_id_name": "Bearded Grigori",
+         "enemy_named_id": 1381,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 242,
+         "enemy_group_id_name": "Manticore",
+         "enemy_named_id": 1383,
+         "level": 78,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 916,
+       "spot_id_name": "古代地下宮〈916〉",
+       "item_array": [
+        {
+         "item_id": 15992,
+         "item_id_name": "肉が抜けた獣皮〈15992〉",
+         "item_id_description": "皮革系のクラフト用素材\r\n一切の傷が無いままに\r\n皮一枚となった奇妙な獣皮",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15991,
+         "item_id_name": "怪しげな獣皮〈15991〉",
+         "item_id_description": "皮革系のクラフト用素材\r\n怪しいまでに傷が少ない\r\nどこか異様さを感じる獣皮",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7884,
+         "item_id_name": "Spirit Silver Ingot•7884",
+         "item_id_description": "金属系のクラフト用素材\r\n銀塊に幽幻石を合成した神秘的な金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7888,
+         "item_id_name": "Red Alloy Ingot•7888",
+         "item_id_description": "金属系のクラフト用素材\r\nレッドクロムに灼溶岩を合成した紅色の金属塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 278,
+         "enemy_group_id_name": "Infected Hobgoblin Fighter",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 279,
+         "enemy_group_id_name": "Infected Sling Hobgoblin",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 188,
+         "enemy_group_id_name": "Severely Infected Warg",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 202,
+         "enemy_group_id_name": "Eliminator",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 312,
+         "enemy_group_id_name": "Eliminator Slay",
+         "enemy_named_id": 1390,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 212,
+         "enemy_group_id_name": "Siren",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 215,
+         "enemy_group_id_name": "Infected Snow Harpy",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 261,
+         "enemy_group_id_name": "Severely Infected Demon",
+         "enemy_named_id": 1389,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 272,
+         "enemy_group_id_name": "Scourge",
+         "enemy_named_id": 1391,
+         "level": 80,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 945,
+       "spot_id_name": "キンガル西岸〈945〉",
+       "item_array": [
+        {
+         "item_id": 15953,
+         "item_id_name": "Ringing Ore•15953",
+         "item_id_description": "鉱石系のクラフト用素材\r\n複数個を接触させることで音が鳴る\r\nごくわずかに振動している石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16004,
+         "item_id_name": "アダマス鉱〈16004〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に硬く、磁力を帯びた鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 84,
+         "enemy_group_id_name": "Griffin",
+         "enemy_named_id": 1504,
+         "enemy_named_id_name": "Highly Mutated ",
+         "level": 70,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 946,
+       "spot_id_name": "Crushing Rock Riverbank",
+       "item_array": [
+        {
+         "item_id": 15954,
+         "item_id_name": "Valley Spring Water•15954",
+         "item_id_description": "液体系のクラフト用素材\r\n渓谷に磨かれたミネラル分の多い天然水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 55,
+         "enemy_group_id_name": "Shadow Harpy",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 947,
+       "spot_id_name": "腐肉のほとり〈947〉",
+       "item_array": [
+        {
+         "item_id": 15953,
+         "item_id_name": "Ringing Ore•15953",
+         "item_id_description": "鉱石系のクラフト用素材\r\n複数個を接触させることで音が鳴る\r\nごくわずかに振動している石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16004,
+         "item_id_name": "アダマス鉱〈16004〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に硬く、磁力を帯びた鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15954,
+         "item_id_name": "Valley Spring Water•15954",
+         "item_id_description": "液体系のクラフト用素材\r\n渓谷に磨かれたミネラル分の多い天然水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 42,
+         "enemy_group_id_name": "Rock Saurian",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 5
+        },
+        {
+         "enemy_group_id": 171,
+         "enemy_group_id_name": "Rock Saurian Spinel",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 5
+        }
+       ]
+      },
+      {
+       "spot_id": 948,
+       "spot_id_name": "大神殿前広場〈948〉",
+       "item_array": [
+        {
+         "item_id": 15953,
+         "item_id_name": "Ringing Ore•15953",
+         "item_id_description": "鉱石系のクラフト用素材\r\n複数個を接触させることで音が鳴る\r\nごくわずかに振動している石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16004,
+         "item_id_name": "アダマス鉱〈16004〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に硬く、磁力を帯びた鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 260,
+         "enemy_group_id_name": "Grigori",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 6
+        }
+       ]
+      },
+      {
+       "spot_id": 949,
+       "spot_id_name": "水底の古道〈949〉",
+       "item_array": [
+        {
+         "item_id": 15954,
+         "item_id_name": "Valley Spring Water•15954",
+         "item_id_description": "液体系のクラフト用素材\r\n渓谷に磨かれたミネラル分の多い天然水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 260,
+         "enemy_group_id_name": "Grigori",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 8
+        },
+        {
+         "enemy_group_id": 287,
+         "enemy_group_id_name": "Bearded Grigori",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 8
+        }
+       ]
+      },
+      {
+       "spot_id": 950,
+       "spot_id_name": "廃村クラーハ〈950〉",
+       "item_array": [
+        {
+         "item_id": 15953,
+         "item_id_name": "Ringing Ore•15953",
+         "item_id_description": "鉱石系のクラフト用素材\r\n複数個を接触させることで音が鳴る\r\nごくわずかに振動している石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16004,
+         "item_id_name": "アダマス鉱〈16004〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に硬く、磁力を帯びた鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15955,
+         "item_id_name": "Kingalite•15955",
+         "item_id_description": "宝石系のクラフト用素材\r\nキンガル峡谷に特有の\r\n縞模様が浮かび上がる宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 225,
+         "enemy_group_id_name": "Finde Fighter",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 11
+        },
+        {
+         "enemy_group_id": 231,
+         "enemy_group_id_name": "Finde Sorcerer",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 11
+        },
+        {
+         "enemy_group_id": 232,
+         "enemy_group_id_name": "Finde Element Archer",
+         "enemy_named_id": 1502,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 11
+        }
+       ]
+      },
+      {
+       "spot_id": 953,
+       "spot_id_name": "円形舞踊場〈953〉",
+       "item_array": [
+        {
+         "item_id": 16118,
+         "item_id_name": "漆黒の毛皮〈16118〉",
+         "item_id_description": "皮革系のクラフト用素材\r\nあまりにも深く黒い呪われた毛皮",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15987,
+         "item_id_name": "漆黒の獣毛〈15987〉",
+         "item_id_description": "毛系のクラフト用素材\r\n闇夜のごとく深い黒色の獣毛",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15955,
+         "item_id_name": "Kingalite•15955",
+         "item_id_description": "宝石系のクラフト用素材\r\nキンガル峡谷に特有の\r\n縞模様が浮かび上がる宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 261,
+         "enemy_group_id_name": "Severely Infected Demon",
+         "enemy_named_id": 1376,
+         "level": 78,
+         "rank": 13
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

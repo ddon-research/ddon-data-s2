@@ -1,0 +1,172 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e367759e5c26145790e5b1f41403dd428a57a53b1e5ba2664dc7645ca07b8ff7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2982948196,
+       "hash_b": 790778778,
+       "name": "map_menumap_titlee",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1659676219,
+       "hash_b": 345381988,
+       "name": "map_menumap_titlej",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4227179396,
+       "hash_b": 2640820617,
+       "name": "map_menumap_maptypes",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2580644027,
+       "hash_b": 2502449063,
+       "name": "map_menumap_maptypem",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1896625075,
+       "hash_b": 2514646030,
+       "name": "map_menumap_maptypel",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4033307261,
+       "hash_b": 4183498877,
+       "name": "map_menumap_guide_zoom",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1437730748,
+       "hash_b": 3299706187,
+       "name": "map_menumap_guide_filter",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3023107114,
+       "hash_b": 3378090361,
+       "name": "map_menumap_guide_movecursor",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3703256525,
+       "hash_b": 2443359823,
+       "name": "map_menumap_guide_moveplayer",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3114860409,
+       "hash_b": 1227381875,
+       "name": "map_menumap_guide_backgm",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 208634888,
+       "hash_b": 3005802713,
+       "name": "map_menumap_guide_chat",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1951645633,
+       "hash_b": 722990787,
+       "name": "map_menumap_guide_freemarker",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3192603945,
+       "hash_b": 3723556796,
+       "name": "map_menumap_guide_close",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3415602146,
+       "hash_b": 3757334568,
+       "name": "map_menumap_guide_transparent",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 959100772,
+       "hash_b": 1950753202,
+       "name": "map_menumap_guide_change_freemarker",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 682501832,
+       "hash_b": 1909431108,
+       "name": "map_menumap_guide_change_land",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Map",
+      "Map",
+      "Local",
+      "Field",
+      "Global",
+      "Zoom",
+      "マーカーフィルター変更",
+      "Cursor",
+      "プレイヤー移動",
+      "ゲームメニューに戻る",
+      "Chat",
+      "Waypoint (Hold to Remove)",
+      "Close",
+      "Opacity",
+      "Change Free Marker",
+      "Continent"
+     ]
+    }
+   }
+  }
+ }
+}

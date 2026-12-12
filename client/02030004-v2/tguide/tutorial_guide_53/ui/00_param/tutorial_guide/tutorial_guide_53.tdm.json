@@ -1,0 +1,23 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 53,
+     "title_gmd_idx_text": "Climbing",
+     "category_gmd_idx": 8,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 93
+      }
+     ]
+    }
+   }
+  }
+ }
+}

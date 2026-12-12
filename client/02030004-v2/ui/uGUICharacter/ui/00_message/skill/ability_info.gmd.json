@@ -1,0 +1,4096 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5baae1d7e1c3c13eb01273759a1e494b6973bd334357fd96e288276a9346a246"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 857027836,
+       "hash_b": 608729666,
+       "name": "ABILITY_INFO_27",
+       "link": 303
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 776142766,
+       "hash_b": 2112741551,
+       "name": "ABILITY_INFO_62",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4058327734,
+       "hash_b": 135337692,
+       "name": "ABILITY_INFO_82",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2448649541,
+       "hash_b": 2439369827,
+       "name": "ABILITY_INFO_111",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4004383244,
+       "hash_b": 56865449,
+       "name": "ABILITY_INFO_126",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 385661163,
+       "hash_b": 3901146316,
+       "name": "ABILITY_INFO_159",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3090337505,
+       "hash_b": 1665509632,
+       "name": "ABILITY_INFO_181",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2999923139,
+       "hash_b": 3334644742,
+       "name": "ABILITY_INFO_205",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 117529780,
+       "hash_b": 3309337063,
+       "name": "ABILITY_INFO_231",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 731792994,
+       "hash_b": 2470750676,
+       "name": "ABILITY_INFO_405",
+       "link": 50
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3063258512,
+       "hash_b": 1096994242,
+       "name": "ABILITY_INFO_4",
+       "link": 317
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 493431734,
+       "hash_b": 3905313233,
+       "name": "ABILITY_INFO_34",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 611440183,
+       "hash_b": 1118208675,
+       "name": "ABILITY_INFO_67",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2457356128,
+       "hash_b": 1127997757,
+       "name": "ABILITY_INFO_85",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 788890797,
+       "hash_b": 2941177682,
+       "name": "ABILITY_INFO_116",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3270374105,
+       "hash_b": 803729156,
+       "name": "ABILITY_INFO_142",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2171213838,
+       "hash_b": 4272874611,
+       "name": "ABILITY_INFO_166",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1316702529,
+       "hash_b": 2978906006,
+       "name": "ABILITY_INFO_191",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2019310589,
+       "hash_b": 1464213293,
+       "name": "ABILITY_INFO_206",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3448919690,
+       "hash_b": 1422181068,
+       "name": "ABILITY_INFO_232",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3721904578,
+       "hash_b": 1099923266,
+       "name": "ABILITY_INFO_415",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 571242740,
+       "hash_b": 3783389015,
+       "name": "ABILITY_INFO_15",
+       "link": 161
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3360165355,
+       "hash_b": 2736922623,
+       "name": "ABILITY_INFO_42",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1556536944,
+       "hash_b": 4077814363,
+       "name": "ABILITY_INFO_57",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2113337241,
+       "hash_b": 3147076297,
+       "name": "ABILITY_INFO_79",
+       "link": 257
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2406559049,
+       "hash_b": 3347072128,
+       "name": "ABILITY_INFO_109",
+       "link": 398
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3896931961,
+       "hash_b": 402329369,
+       "name": "ABILITY_INFO_137",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2062772036,
+       "hash_b": 89409925,
+       "name": "ABILITY_INFO_154",
+       "link": 228
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 1217606964,
+       "hash_b": 2769732134,
+       "name": "ABILITY_INFO_180",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3022474678,
+       "hash_b": 3529120182,
+       "name": "ABILITY_INFO_214",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 3120018780,
+       "hash_b": 4218118870,
+       "name": "ABILITY_INFO_236",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2983730797,
+       "hash_b": 2891837963,
+       "name": "ABILITY_INFO_418",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2020177646,
+       "hash_b": 3969515416,
+       "name": "ABILITY_INFO_5",
+       "link": 13
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3933902331,
+       "hash_b": 4089459604,
+       "name": "ABILITY_INFO_26",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1458960361,
+       "hash_b": 3427131479,
+       "name": "ABILITY_INFO_52",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1092931582,
+       "hash_b": 2885208807,
+       "name": "ABILITY_INFO_81",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1740303077,
+       "hash_b": 1135477493,
+       "name": "ABILITY_INFO_101",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3096650824,
+       "hash_b": 3110531053,
+       "name": "ABILITY_INFO_129",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1909187547,
+       "hash_b": 956141397,
+       "name": "ABILITY_INFO_167",
+       "link": 20
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2229814143,
+       "hash_b": 537576637,
+       "name": "ABILITY_INFO_192",
+       "link": 404
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 680094156,
+       "hash_b": 4191944665,
+       "name": "ABILITY_INFO_218",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3911378797,
+       "hash_b": 1442218530,
+       "name": "ABILITY_INFO_228",
+       "link": 11
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3775745116,
+       "hash_b": 46142207,
+       "name": "ABILITY_INFO_406",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 4118337428,
+       "hash_b": 921058355,
+       "name": "ABILITY_INFO_1",
+       "link": 35
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3459621672,
+       "hash_b": 356875,
+       "name": "ABILITY_INFO_30",
+       "link": 291
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 4146945705,
+       "hash_b": 2858789241,
+       "name": "ABILITY_INFO_63",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1022154883,
+       "hash_b": 2702154514,
+       "name": "ABILITY_INFO_89",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1785336335,
+       "hash_b": 1788836245,
+       "name": "ABILITY_INFO_123",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 1454415761,
+       "hash_b": 701502504,
+       "name": "ABILITY_INFO_130",
+       "link": 433
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 670485919,
+       "hash_b": 2197344785,
+       "name": "ABILITY_INFO_168",
+       "link": 309
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 2273469563,
+       "hash_b": 3929430467,
+       "name": "ABILITY_INFO_177",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 4237829118,
+       "hash_b": 1052431377,
+       "name": "ABILITY_INFO_203",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1935982434,
+       "hash_b": 1794103805,
+       "name": "ABILITY_INFO_235",
+       "link": 132
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 3678387639,
+       "hash_b": 1427620594,
+       "name": "ABILITY_INFO_404",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 875205409,
+       "hash_b": 1500036388,
+       "name": "ABILITY_INFO_9",
+       "link": 46
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1959227385,
+       "hash_b": 2628242492,
+       "name": "ABILITY_INFO_36",
+       "link": 357
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 975482012,
+       "hash_b": 58401975,
+       "name": "ABILITY_INFO_68",
+       "link": 416
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3057086899,
+       "hash_b": 2969477282,
+       "name": "ABILITY_INFO_93",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 3567057895,
+       "hash_b": 1421107876,
+       "name": "ABILITY_INFO_124",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 2786157636,
+       "hash_b": 4018372366,
+       "name": "ABILITY_INFO_131",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 3476884019,
+       "hash_b": 114725988,
+       "name": "ABILITY_INFO_160",
+       "link": 427
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1022809826,
+       "hash_b": 179921468,
+       "name": "ABILITY_INFO_184",
+       "link": 89
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 3737185900,
+       "hash_b": 722479439,
+       "name": "ABILITY_INFO_208",
+       "link": 261
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 1230392969,
+       "hash_b": 1027082736,
+       "name": "ABILITY_INFO_237",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 2847023636,
+       "hash_b": 3995131736,
+       "name": "ABILITY_INFO_411",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 2462948796,
+       "hash_b": 1114125164,
+       "name": "ABILITY_INFO_16",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 2129938016,
+       "hash_b": 2750197296,
+       "name": "ABILITY_INFO_33",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 1116972251,
+       "hash_b": 3000181839,
+       "name": "ABILITY_INFO_58",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2723226241,
+       "hash_b": 3462948026,
+       "name": "ABILITY_INFO_99",
+       "link": 42
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 3645637389,
+       "hash_b": 2105874884,
+       "name": "ABILITY_INFO_106",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 1820487290,
+       "hash_b": 2114438181,
+       "name": "ABILITY_INFO_132",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 1067250150,
+       "hash_b": 3230007106,
+       "name": "ABILITY_INFO_161",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 2690183832,
+       "hash_b": 557352019,
+       "name": "ABILITY_INFO_188",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 3626537497,
+       "hash_b": 1065915647,
+       "name": "ABILITY_INFO_219",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 1506753474,
+       "hash_b": 1391671776,
+       "name": "ABILITY_INFO_240",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 3890556969,
+       "hash_b": 374910799,
+       "name": "ABILITY_INFO_417",
+       "link": 186
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 4028452141,
+       "hash_b": 3253055287,
+       "name": "ABILITY_INFO_6",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 1062974374,
+       "hash_b": 3089397178,
+       "name": "ABILITY_INFO_50",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 2494575487,
+       "hash_b": 3780075160,
+       "name": "ABILITY_INFO_64",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 1259857511,
+       "hash_b": 2494802155,
+       "name": "ABILITY_INFO_84",
+       "link": 10
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 2905202907,
+       "hash_b": 3526015454,
+       "name": "ABILITY_INFO_102",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 3062370575,
+       "hash_b": 2152222494,
+       "name": "ABILITY_INFO_146",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 3612816970,
+       "hash_b": 1152104759,
+       "name": "ABILITY_INFO_169",
+       "link": 79
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 3518974527,
+       "hash_b": 1345520775,
+       "name": "ABILITY_INFO_178",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 1114556950,
+       "hash_b": 9555744,
+       "name": "ABILITY_INFO_204",
+       "link": 197
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 2842607639,
+       "hash_b": 2493534918,
+       "name": "ABILITY_INFO_241",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 2474693631,
+       "hash_b": 3119976277,
+       "name": "ABILITY_INFO_413",
+       "link": 71
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 1522233523,
+       "hash_b": 1344925615,
+       "name": "ABILITY_INFO_25",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 3694026457,
+       "hash_b": 3719617511,
+       "name": "ABILITY_INFO_48",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 3813346715,
+       "hash_b": 3572723041,
+       "name": "ABILITY_INFO_69",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 4225106735,
+       "hash_b": 928675024,
+       "name": "ABILITY_INFO_87",
+       "link": 31
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 607977522,
+       "hash_b": 2464614786,
+       "name": "ABILITY_INFO_125",
+       "link": 400
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 269796510,
+       "hash_b": 4229855612,
+       "name": "ABILITY_INFO_148",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 4092037037,
+       "hash_b": 1167718873,
+       "name": "ABILITY_INFO_173",
+       "link": 0
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 3428265271,
+       "hash_b": 3437889818,
+       "name": "ABILITY_INFO_185",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 820204981,
+       "hash_b": 3148272266,
+       "name": "ABILITY_INFO_211",
+       "link": 0
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 766171156,
+       "hash_b": 4250704378,
+       "name": "ABILITY_INFO_244",
+       "link": 67
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 1200724429,
+       "hash_b": 2123768989,
+       "name": "ABILITY_INFO_408",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 3762928738,
+       "hash_b": 3431682456,
+       "name": "ABILITY_INFO_23",
+       "link": 0
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 88211422,
+       "hash_b": 171741745,
+       "name": "ABILITY_INFO_49",
+       "link": 316
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 3546441850,
+       "hash_b": 1503717606,
+       "name": "ABILITY_INFO_75",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 582591016,
+       "hash_b": 3771874566,
+       "name": "ABILITY_INFO_86",
+       "link": 76
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 2700679217,
+       "hash_b": 4212900542,
+       "name": "ABILITY_INFO_120",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 2082151217,
+       "hash_b": 298644533,
+       "name": "ABILITY_INFO_145",
+       "link": 392
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 3182466448,
+       "hash_b": 3185674702,
+       "name": "ABILITY_INFO_175",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 906701248,
+       "hash_b": 2940104506,
+       "name": "ABILITY_INFO_200",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 1004261674,
+       "hash_b": 2249135194,
+       "name": "ABILITY_INFO_222",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 3708494785,
+       "hash_b": 990900956,
+       "name": "ABILITY_INFO_245",
+       "link": 0
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 390384636,
+       "hash_b": 3490432105,
+       "name": "ABILITY_INFO_416",
+       "link": 54
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 2211762612,
+       "hash_b": 2275518073,
+       "name": "ABILITY_INFO_24",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 3262850162,
+       "hash_b": 2624159219,
+       "name": "ABILITY_INFO_47",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 1771087019,
+       "hash_b": 3305264849,
+       "name": "ABILITY_INFO_73",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 3850598788,
+       "hash_b": 1988612804,
+       "name": "ABILITY_INFO_88",
+       "link": 75
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 1348002788,
+       "hash_b": 1028172184,
+       "name": "ABILITY_INFO_121",
+       "link": 444
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 1177152218,
+       "hash_b": 1176183864,
+       "name": "ABILITY_INFO_147",
+       "link": 0
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 1274614320,
+       "hash_b": 1865047896,
+       "name": "ABILITY_INFO_165",
+       "link": 430
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 1358498125,
+       "hash_b": 3882610549,
+       "name": "ABILITY_INFO_189",
+       "link": 78
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 2298331176,
+       "hash_b": 2434102283,
+       "name": "ABILITY_INFO_207",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 428022968,
+       "hash_b": 2477123844,
+       "name": "ABILITY_INFO_229",
+       "link": 0
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 3073401368,
+       "hash_b": 3099938747,
+       "name": "ABILITY_INFO_409",
+       "link": 0
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 958799205,
+       "hash_b": 453187662,
+       "name": "ABILITY_INFO_22",
+       "link": 0
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 391774767,
+       "hash_b": 3616357341,
+       "name": "ABILITY_INFO_31",
+       "link": 0
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 168675709,
+       "hash_b": 2385027376,
+       "name": "ABILITY_INFO_74",
+       "link": 0
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 3133942837,
+       "hash_b": 767655179,
+       "name": "ABILITY_INFO_77",
+       "link": 0
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 3752099704,
+       "hash_b": 1763550324,
+       "name": "ABILITY_INFO_117",
+       "link": 0
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 504361433,
+       "hash_b": 3308312975,
+       "name": "ABILITY_INFO_127",
+       "link": 0
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 54951032,
+       "hash_b": 2211091199,
+       "name": "ABILITY_INFO_172",
+       "link": 380
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 1950988458,
+       "hash_b": 3864637339,
+       "name": "ABILITY_INFO_193",
+       "link": 0
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 2383789149,
+       "hash_b": 2240661947,
+       "name": "ABILITY_INFO_216",
+       "link": 0
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 4154500961,
+       "hash_b": 51581633,
+       "name": "ABILITY_INFO_230",
+       "link": 0
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 762722839,
+       "hash_b": 2279347300,
+       "name": "ABILITY_INFO_414",
+       "link": 16
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 675238253,
+       "hash_b": 3737816411,
+       "name": "ABILITY_INFO_10",
+       "link": 0
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 4096782160,
+       "hash_b": 2988283264,
+       "name": "ABILITY_INFO_29",
+       "link": 0
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 2969503148,
+       "hash_b": 311041799,
+       "name": "ABILITY_INFO_72",
+       "link": 0
+      },
+      {
+       "index": 134,
+       "same_hash_different_name": false,
+       "hash_a": 2555080441,
+       "hash_b": 2087748401,
+       "name": "ABILITY_INFO_80",
+       "link": 396
+      },
+      {
+       "index": 135,
+       "same_hash_different_name": false,
+       "hash_a": 3816747750,
+       "hash_b": 710068681,
+       "name": "ABILITY_INFO_104",
+       "link": 0
+      },
+      {
+       "index": 136,
+       "same_hash_different_name": false,
+       "hash_a": 1211293597,
+       "hash_b": 2134213835,
+       "name": "ABILITY_INFO_128",
+       "link": 0
+      },
+      {
+       "index": 137,
+       "same_hash_different_name": false,
+       "hash_a": 1292987973,
+       "hash_b": 2075321064,
+       "name": "ABILITY_INFO_174",
+       "link": 68
+      },
+      {
+       "index": 138,
+       "same_hash_different_name": false,
+       "hash_a": 2796588781,
+       "hash_b": 899693027,
+       "name": "ABILITY_INFO_199",
+       "link": 122
+      },
+      {
+       "index": 139,
+       "same_hash_different_name": false,
+       "hash_a": 3413781247,
+       "hash_b": 1079803772,
+       "name": "ABILITY_INFO_223",
+       "link": 0
+      },
+      {
+       "index": 140,
+       "same_hash_different_name": false,
+       "hash_a": 1026796895,
+       "hash_b": 2459412970,
+       "name": "ABILITY_INFO_233",
+       "link": 0
+      },
+      {
+       "index": 141,
+       "same_hash_different_name": false,
+       "hash_a": 1494473153,
+       "hash_b": 678671486,
+       "name": "ABILITY_INFO_410",
+       "link": 429
+      },
+      {
+       "index": 142,
+       "same_hash_different_name": false,
+       "hash_a": 2097998935,
+       "hash_b": 463105180,
+       "name": "ABILITY_INFO_2",
+       "link": 287
+      },
+      {
+       "index": 143,
+       "same_hash_different_name": false,
+       "hash_a": 3288763057,
+       "hash_b": 1062080519,
+       "name": "ABILITY_INFO_35",
+       "link": 118
+      },
+      {
+       "index": 144,
+       "same_hash_different_name": false,
+       "hash_a": 3862172321,
+       "hash_b": 1873558636,
+       "name": "ABILITY_INFO_51",
+       "link": 0
+      },
+      {
+       "index": 145,
+       "same_hash_different_name": false,
+       "hash_a": 214285666,
+       "hash_b": 744234645,
+       "name": "ABILITY_INFO_95",
+       "link": 319
+      },
+      {
+       "index": 146,
+       "same_hash_different_name": false,
+       "hash_a": 1533044603,
+       "hash_b": 14774088,
+       "name": "ABILITY_INFO_112",
+       "link": 451
+      },
+      {
+       "index": 147,
+       "same_hash_different_name": false,
+       "hash_a": 584416327,
+       "hash_b": 2256516146,
+       "name": "ABILITY_INFO_134",
+       "link": 279
+      },
+      {
+       "index": 148,
+       "same_hash_different_name": false,
+       "hash_a": 1086428847,
+       "hash_b": 1384356232,
+       "name": "ABILITY_INFO_156",
+       "link": 0
+      },
+      {
+       "index": 149,
+       "same_hash_different_name": false,
+       "hash_a": 1998823342,
+       "hash_b": 744829669,
+       "name": "ABILITY_INFO_176",
+       "link": 53
+      },
+      {
+       "index": 150,
+       "same_hash_different_name": false,
+       "hash_a": 205117483,
+       "hash_b": 4176068407,
+       "name": "ABILITY_INFO_202",
+       "link": 0
+      },
+      {
+       "index": 151,
+       "same_hash_different_name": false,
+       "hash_a": 1677576745,
+       "hash_b": 86305261,
+       "name": "ABILITY_INFO_242",
+       "link": 0
+      },
+      {
+       "index": 152,
+       "same_hash_different_name": false,
+       "hash_a": 2757942014,
+       "hash_b": 3339822136,
+       "name": "ABILITY_INFO_433",
+       "link": 0
+      },
+      {
+       "index": 153,
+       "same_hash_different_name": false,
+       "hash_a": 1100027170,
+       "hash_b": 2863339702,
+       "name": "ABILITY_INFO_12",
+       "link": 0
+      },
+      {
+       "index": 154,
+       "same_hash_different_name": false,
+       "hash_a": 1787958610,
+       "hash_b": 3715787304,
+       "name": "ABILITY_INFO_39",
+       "link": 0
+      },
+      {
+       "index": 155,
+       "same_hash_different_name": false,
+       "hash_a": 2659392230,
+       "hash_b": 3724819604,
+       "name": "ABILITY_INFO_61",
+       "link": 0
+      },
+      {
+       "index": 156,
+       "same_hash_different_name": false,
+       "hash_a": 3154401322,
+       "hash_b": 2411053742,
+       "name": "ABILITY_INFO_96",
+       "link": 119
+      },
+      {
+       "index": 157,
+       "same_hash_different_name": false,
+       "hash_a": 2033756905,
+       "hash_b": 357274134,
+       "name": "ABILITY_INFO_119",
+       "link": 0
+      },
+      {
+       "index": 158,
+       "same_hash_different_name": false,
+       "hash_a": 3195754557,
+       "hash_b": 2919125597,
+       "name": "ABILITY_INFO_138",
+       "link": 0
+      },
+      {
+       "index": 159,
+       "same_hash_different_name": false,
+       "hash_a": 963939731,
+       "hash_b": 3558687474,
+       "name": "ABILITY_INFO_170",
+       "link": 0
+      },
+      {
+       "index": 160,
+       "same_hash_different_name": false,
+       "hash_a": 1923204319,
+       "hash_b": 4072739371,
+       "name": "ABILITY_INFO_182",
+       "link": 0
+      },
+      {
+       "index": 161,
+       "same_hash_different_name": false,
+       "hash_a": 778114489,
+       "hash_b": 3980608105,
+       "name": "ABILITY_INFO_209",
+       "link": 0
+      },
+      {
+       "index": 162,
+       "same_hash_different_name": false,
+       "hash_a": 2472292860,
+       "hash_b": 3279389387,
+       "name": "ABILITY_INFO_243",
+       "link": 0
+      },
+      {
+       "index": 163,
+       "same_hash_different_name": false,
+       "hash_a": 2726995595,
+       "hash_b": 3548977544,
+       "name": "ABILITY_INFO_422",
+       "link": 0
+      },
+      {
+       "index": 164,
+       "same_hash_different_name": false,
+       "hash_a": 1268923579,
+       "hash_b": 2514516666,
+       "name": "ABILITY_INFO_17",
+       "link": 0
+      },
+      {
+       "index": 165,
+       "same_hash_different_name": false,
+       "hash_a": 2882887741,
+       "hash_b": 3892897822,
+       "name": "ABILITY_INFO_45",
+       "link": 0
+      },
+      {
+       "index": 166,
+       "same_hash_different_name": false,
+       "hash_a": 1306497656,
+       "hash_b": 919017294,
+       "name": "ABILITY_INFO_65",
+       "link": 421
+      },
+      {
+       "index": 167,
+       "same_hash_different_name": false,
+       "hash_a": 1701574957,
+       "hash_b": 1480428408,
+       "name": "ABILITY_INFO_97",
+       "link": 97
+      },
+      {
+       "index": 168,
+       "same_hash_different_name": false,
+       "hash_a": 2597054938,
+       "hash_b": 2899055283,
+       "name": "ABILITY_INFO_122",
+       "link": 0
+      },
+      {
+       "index": 169,
+       "same_hash_different_name": false,
+       "hash_a": 843843852,
+       "hash_b": 3920921634,
+       "name": "ABILITY_INFO_143",
+       "link": 0
+      },
+      {
+       "index": 170,
+       "same_hash_different_name": false,
+       "hash_a": 3386209862,
+       "hash_b": 307112404,
+       "name": "ABILITY_INFO_171",
+       "link": 422
+      },
+      {
+       "index": 171,
+       "same_hash_different_name": false,
+       "hash_a": 2181054218,
+       "hash_b": 882014477,
+       "name": "ABILITY_INFO_183",
+       "link": 414
+      },
+      {
+       "index": 172,
+       "same_hash_different_name": false,
+       "hash_a": 4201668491,
+       "hash_b": 706898337,
+       "name": "ABILITY_INFO_212",
+       "link": 0
+      },
+      {
+       "index": 173,
+       "same_hash_different_name": false,
+       "hash_a": 1337864956,
+       "hash_b": 698397760,
+       "name": "ABILITY_INFO_226",
+       "link": 0
+      },
+      {
+       "index": 174,
+       "same_hash_different_name": false,
+       "hash_a": 1378573662,
+       "hash_b": 366637742,
+       "name": "ABILITY_INFO_423",
+       "link": 181
+      },
+      {
+       "index": 175,
+       "same_hash_different_name": false,
+       "hash_a": 2358830871,
+       "hash_b": 62231928,
+       "name": "ABILITY_INFO_19",
+       "link": 7
+      },
+      {
+       "index": 176,
+       "same_hash_different_name": false,
+       "hash_a": 2022303907,
+       "hash_b": 13353924,
+       "name": "ABILITY_INFO_41",
+       "link": 0
+      },
+      {
+       "index": 177,
+       "same_hash_different_name": false,
+       "hash_a": 4246632240,
+       "hash_b": 2502871925,
+       "name": "ABILITY_INFO_66",
+       "link": 0
+      },
+      {
+       "index": 178,
+       "same_hash_different_name": false,
+       "hash_a": 1868091572,
+       "hash_b": 1735846260,
+       "name": "ABILITY_INFO_92",
+       "link": 0
+      },
+      {
+       "index": 179,
+       "same_hash_different_name": false,
+       "hash_a": 333383987,
+       "hash_b": 3959530223,
+       "name": "ABILITY_INFO_105",
+       "link": 0
+      },
+      {
+       "index": 180,
+       "same_hash_different_name": false,
+       "hash_a": 3769974603,
+       "hash_b": 978129498,
+       "name": "ABILITY_INFO_149",
+       "link": 0
+      },
+      {
+       "index": 181,
+       "same_hash_different_name": false,
+       "hash_a": 4265049927,
+       "hash_b": 1822982841,
+       "name": "ABILITY_INFO_151",
+       "link": 0
+      },
+      {
+       "index": 182,
+       "same_hash_different_name": false,
+       "hash_a": 4133870812,
+       "hash_b": 2604521751,
+       "name": "ABILITY_INFO_187",
+       "link": 0
+      },
+      {
+       "index": 183,
+       "same_hash_different_name": false,
+       "hash_a": 3225595488,
+       "hash_b": 2113255852,
+       "name": "ABILITY_INFO_210",
+       "link": 0
+      },
+      {
+       "index": 184,
+       "same_hash_different_name": false,
+       "hash_a": 3206531369,
+       "hash_b": 4025737062,
+       "name": "ABILITY_INFO_227",
+       "link": 0
+      },
+      {
+       "index": 185,
+       "same_hash_different_name": false,
+       "hash_a": 3973952694,
+       "hash_b": 737241503,
+       "name": "ABILITY_INFO_424",
+       "link": 148
+      },
+      {
+       "index": 186,
+       "same_hash_different_name": false,
+       "hash_a": 4208359519,
+       "hash_b": 4103311230,
+       "name": "ABILITY_INFO_8",
+       "link": 0
+      },
+      {
+       "index": 187,
+       "same_hash_different_name": false,
+       "hash_a": 2812012391,
+       "hash_b": 1952770022,
+       "name": "ABILITY_INFO_32",
+       "link": 0
+      },
+      {
+       "index": 188,
+       "same_hash_different_name": false,
+       "hash_a": 896047679,
+       "hash_b": 2272204726,
+       "name": "ABILITY_INFO_55",
+       "link": 0
+      },
+      {
+       "index": 189,
+       "same_hash_different_name": false,
+       "hash_a": 1671662898,
+       "hash_b": 4199101661,
+       "name": "ABILITY_INFO_76",
+       "link": 0
+      },
+      {
+       "index": 190,
+       "same_hash_different_name": false,
+       "hash_a": 1569200910,
+       "hash_b": 343528184,
+       "name": "ABILITY_INFO_103",
+       "link": 0
+      },
+      {
+       "index": 191,
+       "same_hash_different_name": false,
+       "hash_a": 2619577775,
+       "hash_b": 3092557571,
+       "name": "ABILITY_INFO_133",
+       "link": 0
+      },
+      {
+       "index": 192,
+       "same_hash_different_name": false,
+       "hash_a": 3288698540,
+       "hash_b": 998199988,
+       "name": "ABILITY_INFO_153",
+       "link": 0
+      },
+      {
+       "index": 193,
+       "same_hash_different_name": false,
+       "hash_a": 113518345,
+       "hash_b": 1567535665,
+       "name": "ABILITY_INFO_186",
+       "link": 419
+      },
+      {
+       "index": 194,
+       "same_hash_different_name": false,
+       "hash_a": 2125744008,
+       "hash_b": 1138664093,
+       "name": "ABILITY_INFO_217",
+       "link": 0
+      },
+      {
+       "index": 195,
+       "same_hash_different_name": false,
+       "hash_a": 527130829,
+       "hash_b": 2268943540,
+       "name": "ABILITY_INFO_238",
+       "link": 109
+      },
+      {
+       "index": 196,
+       "same_hash_different_name": false,
+       "hash_a": 642694792,
+       "hash_b": 3128283828,
+       "name": "ABILITY_INFO_427",
+       "link": 256
+      },
+      {
+       "index": 197,
+       "same_hash_different_name": false,
+       "hash_a": 1442268688,
+       "hash_b": 3560823982,
+       "name": "ABILITY_INFO_18",
+       "link": 0
+      },
+      {
+       "index": 198,
+       "same_hash_different_name": false,
+       "hash_a": 287812844,
+       "hash_b": 1957320233,
+       "name": "ABILITY_INFO_43",
+       "link": 0
+      },
+      {
+       "index": 199,
+       "same_hash_different_name": false,
+       "hash_a": 2242477943,
+       "hash_b": 612813709,
+       "name": "ABILITY_INFO_56",
+       "link": 0
+      },
+      {
+       "index": 200,
+       "same_hash_different_name": false,
+       "hash_a": 680168369,
+       "hash_b": 3751370506,
+       "name": "ABILITY_INFO_83",
+       "link": 0
+      },
+      {
+       "index": 201,
+       "same_hash_different_name": false,
+       "hash_a": 2881592494,
+       "hash_b": 3333555310,
+       "name": "ABILITY_INFO_113",
+       "link": 0
+      },
+      {
+       "index": 202,
+       "same_hash_different_name": false,
+       "hash_a": 417828268,
+       "hash_b": 3517473855,
+       "name": "ABILITY_INFO_136",
+       "link": 0
+      },
+      {
+       "index": 203,
+       "same_hash_different_name": false,
+       "hash_a": 95289357,
+       "hash_b": 2538745679,
+       "name": "ABILITY_INFO_163",
+       "link": 64
+      },
+      {
+       "index": 204,
+       "same_hash_different_name": false,
+       "hash_a": 975088279,
+       "hash_b": 505536396,
+       "name": "ABILITY_INFO_195",
+       "link": 253
+      },
+      {
+       "index": 205,
+       "same_hash_different_name": false,
+       "hash_a": 32055489,
+       "hash_b": 3520644183,
+       "name": "ABILITY_INFO_220",
+       "link": 0
+      },
+      {
+       "index": 206,
+       "same_hash_different_name": false,
+       "hash_a": 4023032600,
+       "hash_b": 1097744274,
+       "name": "ABILITY_INFO_239",
+       "link": 87
+      },
+      {
+       "index": 207,
+       "same_hash_different_name": false,
+       "hash_a": 1663117354,
+       "hash_b": 2141480051,
+       "name": "ABILITY_INFO_412",
+       "link": 60
+      },
+      {
+       "index": 208,
+       "same_hash_different_name": false,
+       "hash_a": 3018852137,
+       "hash_b": 3059834566,
+       "name": "ABILITY_INFO_3",
+       "link": 200
+      },
+      {
+       "index": 209,
+       "same_hash_different_name": false,
+       "hash_a": 759189079,
+       "hash_b": 1704320086,
+       "name": "ABILITY_INFO_28",
+       "link": 217
+      },
+      {
+       "index": 210,
+       "same_hash_different_name": false,
+       "hash_a": 3645981155,
+       "hash_b": 1726712554,
+       "name": "ABILITY_INFO_70",
+       "link": 0
+      },
+      {
+       "index": 211,
+       "same_hash_different_name": false,
+       "hash_a": 116823291,
+       "hash_b": 320306329,
+       "name": "ABILITY_INFO_90",
+       "link": 0
+      },
+      {
+       "index": 212,
+       "same_hash_different_name": false,
+       "hash_a": 1632802448,
+       "hash_b": 1463205701,
+       "name": "ABILITY_INFO_110",
+       "link": 0
+      },
+      {
+       "index": 213,
+       "same_hash_different_name": false,
+       "hash_a": 4175364914,
+       "hash_b": 2016427785,
+       "name": "ABILITY_INFO_140",
+       "link": 0
+      },
+      {
+       "index": 214,
+       "same_hash_different_name": false,
+       "hash_a": 2959109498,
+       "hash_b": 2496721582,
+       "name": "ABILITY_INFO_157",
+       "link": 0
+      },
+      {
+       "index": 215,
+       "same_hash_different_name": false,
+       "hash_a": 4035813545,
+       "hash_b": 2409981095,
+       "name": "ABILITY_INFO_196",
+       "link": 0
+      },
+      {
+       "index": 216,
+       "same_hash_different_name": false,
+       "hash_a": 3333083669,
+       "hash_b": 1768752156,
+       "name": "ABILITY_INFO_201",
+       "link": 0
+      },
+      {
+       "index": 217,
+       "same_hash_different_name": false,
+       "hash_a": 2210743479,
+       "hash_b": 2898047707,
+       "name": "ABILITY_INFO_234",
+       "link": 0
+      },
+      {
+       "index": 218,
+       "same_hash_different_name": false,
+       "hash_a": 477908835,
+       "hash_b": 3986817721,
+       "name": "ABILITY_INFO_425",
+       "link": 214
+      },
+      {
+       "index": 219,
+       "same_hash_different_name": false,
+       "hash_a": 2566829093,
+       "hash_b": 2099466592,
+       "name": "ABILITY_INFO_13",
+       "link": 0
+      },
+      {
+       "index": 220,
+       "same_hash_different_name": false,
+       "hash_a": 454329717,
+       "hash_b": 1273050149,
+       "name": "ABILITY_INFO_46",
+       "link": 0
+      },
+      {
+       "index": 221,
+       "same_hash_different_name": false,
+       "hash_a": 4120804,
+       "hash_b": 2976105276,
+       "name": "ABILITY_INFO_71",
+       "link": 0
+      },
+      {
+       "index": 222,
+       "same_hash_different_name": false,
+       "hash_a": 3584695397,
+       "hash_b": 4224997187,
+       "name": "ABILITY_INFO_94",
+       "link": 0
+      },
+      {
+       "index": 223,
+       "same_hash_different_name": false,
+       "hash_a": 3851849363,
+       "hash_b": 1053455481,
+       "name": "ABILITY_INFO_115",
+       "link": 0
+      },
+      {
+       "index": 224,
+       "same_hash_different_name": false,
+       "hash_a": 2361057508,
+       "hash_b": 3617562387,
+       "name": "ABILITY_INFO_144",
+       "link": 384
+      },
+      {
+       "index": 225,
+       "same_hash_different_name": false,
+       "hash_a": 3143166437,
+       "hash_b": 2843292798,
+       "name": "ABILITY_INFO_164",
+       "link": 108
+      },
+      {
+       "index": 226,
+       "same_hash_different_name": false,
+       "hash_a": 2907004,
+       "hash_b": 1240862593,
+       "name": "ABILITY_INFO_197",
+       "link": 408
+      },
+      {
+       "index": 227,
+       "same_hash_different_name": false,
+       "hash_a": 181511262,
+       "hash_b": 3966829191,
+       "name": "ABILITY_INFO_213",
+       "link": 0
+      },
+      {
+       "index": 228,
+       "same_hash_different_name": false,
+       "hash_a": 3606005085,
+       "hash_b": 2082912658,
+       "name": "ABILITY_INFO_426",
+       "link": 0
+      },
+      {
+       "index": 229,
+       "same_hash_different_name": false,
+       "hash_a": 2313680941,
+       "hash_b": 3102393461,
+       "name": "ABILITY_INFO_21",
+       "link": 0
+      },
+      {
+       "index": 230,
+       "same_hash_different_name": false,
+       "hash_a": 3019748437,
+       "hash_b": 183641086,
+       "name": "ABILITY_INFO_38",
+       "link": 0
+      },
+      {
+       "index": 231,
+       "same_hash_different_name": false,
+       "hash_a": 2409256686,
+       "hash_b": 466463105,
+       "name": "ABILITY_INFO_53",
+       "link": 0
+      },
+      {
+       "index": 232,
+       "same_hash_different_name": false,
+       "hash_a": 2067694470,
+       "hash_b": 434122092,
+       "name": "ABILITY_INFO_98",
+       "link": 104
+      },
+      {
+       "index": 233,
+       "same_hash_different_name": false,
+       "hash_a": 2308526396,
+       "hash_b": 3541629232,
+       "name": "ABILITY_INFO_118",
+       "link": 277
+      },
+      {
+       "index": 234,
+       "same_hash_different_name": false,
+       "hash_a": 142538983,
+       "hash_b": 3194180655,
+       "name": "ABILITY_INFO_141",
+       "link": 152
+      },
+      {
+       "index": 235,
+       "same_hash_different_name": false,
+       "hash_a": 883193209,
+       "hash_b": 4247533970,
+       "name": "ABILITY_INFO_152",
+       "link": 0
+      },
+      {
+       "index": 236,
+       "same_hash_different_name": false,
+       "hash_a": 3202003604,
+       "hash_b": 2010977456,
+       "name": "ABILITY_INFO_190",
+       "link": 0
+      },
+      {
+       "index": 237,
+       "same_hash_different_name": false,
+       "hash_a": 1972159255,
+       "hash_b": 2121753677,
+       "name": "ABILITY_INFO_224",
+       "link": 230
+      },
+      {
+       "index": 238,
+       "same_hash_different_name": false,
+       "hash_a": 296531849,
+       "hash_b": 3297999321,
+       "name": "ABILITY_INFO_407",
+       "link": 232
+      },
+      {
+       "index": 239,
+       "same_hash_different_name": false,
+       "hash_a": 4048613482,
+       "hash_b": 155370637,
+       "name": "ABILITY_INFO_11",
+       "link": 0
+      },
+      {
+       "index": 240,
+       "same_hash_different_name": false,
+       "hash_a": 2913521406,
+       "hash_b": 1261405674,
+       "name": "ABILITY_INFO_37",
+       "link": 0
+      },
+      {
+       "index": 241,
+       "same_hash_different_name": false,
+       "hash_a": 1206696929,
+       "hash_b": 160200002,
+       "name": "ABILITY_INFO_60",
+       "link": 0
+      },
+      {
+       "index": 242,
+       "same_hash_different_name": false,
+       "hash_a": 3751359996,
+       "hash_b": 3298768207,
+       "name": "ABILITY_INFO_91",
+       "link": 0
+      },
+      {
+       "index": 243,
+       "same_hash_different_name": false,
+       "hash_a": 703461592,
+       "hash_b": 3151393506,
+       "name": "ABILITY_INFO_107",
+       "link": 0
+      },
+      {
+       "index": 244,
+       "same_hash_different_name": false,
+       "hash_a": 3530852242,
+       "hash_b": 1076682516,
+       "name": "ABILITY_INFO_135",
+       "link": 0
+      },
+      {
+       "index": 245,
+       "same_hash_different_name": false,
+       "hash_a": 4111465432,
+       "hash_b": 1359037545,
+       "name": "ABILITY_INFO_162",
+       "link": 0
+      },
+      {
+       "index": 246,
+       "same_hash_different_name": false,
+       "hash_a": 555659754,
+       "hash_b": 2522902433,
+       "name": "ABILITY_INFO_179",
+       "link": 330
+      },
+      {
+       "index": 247,
+       "same_hash_different_name": false,
+       "hash_a": 1149679203,
+       "hash_b": 336163472,
+       "name": "ABILITY_INFO_215",
+       "link": 0
+      },
+      {
+       "index": 248,
+       "same_hash_different_name": false,
+       "hash_a": 2969893998,
+       "hash_b": 3604840341,
+       "name": "ABILITY_INFO_248",
+       "link": 0
+      },
+      {
+       "index": 249,
+       "same_hash_different_name": false,
+       "hash_a": 2562217824,
+       "hash_b": 2220804485,
+       "name": "ABILITY_INFO_420",
+       "link": 235
+      },
+      {
+       "index": 250,
+       "same_hash_different_name": false,
+       "hash_a": 1054975571,
+       "hash_b": 1813945709,
+       "name": "ABILITY_INFO_7",
+       "link": 298
+      },
+      {
+       "index": 251,
+       "same_hash_different_name": false,
+       "hash_a": 2716223908,
+       "hash_b": 3611527698,
+       "name": "ABILITY_INFO_40",
+       "link": 0
+      },
+      {
+       "index": 252,
+       "same_hash_different_name": false,
+       "hash_a": 3959896888,
+       "hash_b": 1357340256,
+       "name": "ABILITY_INFO_54",
+       "link": 248
+      },
+      {
+       "index": 253,
+       "same_hash_different_name": false,
+       "hash_a": 2761512606,
+       "hash_b": 1813830431,
+       "name": "ABILITY_INFO_78",
+       "link": 0
+      },
+      {
+       "index": 254,
+       "same_hash_different_name": false,
+       "hash_a": 2144392860,
+       "hash_b": 30617510,
+       "name": "ABILITY_INFO_108",
+       "link": 0
+      },
+      {
+       "index": 255,
+       "same_hash_different_name": false,
+       "hash_a": 1322951656,
+       "hash_b": 1806514555,
+       "name": "ABILITY_INFO_139",
+       "link": 0
+      },
+      {
+       "index": 256,
+       "same_hash_different_name": false,
+       "hash_a": 2320669841,
+       "hash_b": 3272024739,
+       "name": "ABILITY_INFO_155",
+       "link": 285
+      },
+      {
+       "index": 257,
+       "same_hash_different_name": false,
+       "hash_a": 3401535810,
+       "hash_b": 3631396010,
+       "name": "ABILITY_INFO_194",
+       "link": 0
+      },
+      {
+       "index": 258,
+       "same_hash_different_name": false,
+       "hash_a": 4048083732,
+       "hash_b": 395030385,
+       "name": "ABILITY_INFO_221",
+       "link": 0
+      },
+      {
+       "index": 259,
+       "same_hash_different_name": false,
+       "hash_a": 1101334459,
+       "hash_b": 277746867,
+       "name": "ABILITY_INFO_249",
+       "link": 188
+      },
+      {
+       "index": 260,
+       "same_hash_different_name": false,
+       "hash_a": 1746513077,
+       "hash_b": 1108189859,
+       "name": "ABILITY_INFO_421",
+       "link": 192
+      },
+      {
+       "index": 261,
+       "same_hash_different_name": false,
+       "hash_a": 4217625075,
+       "hash_b": 906602113,
+       "name": "ABILITY_INFO_14",
+       "link": 0
+      },
+      {
+       "index": 262,
+       "same_hash_different_name": false,
+       "hash_a": 1924841786,
+       "hash_b": 1065394632,
+       "name": "ABILITY_INFO_44",
+       "link": 0
+      },
+      {
+       "index": 263,
+       "same_hash_different_name": false,
+       "hash_a": 2616985052,
+       "hash_b": 1700490649,
+       "name": "ABILITY_INFO_59",
+       "link": 107
+      },
+      {
+       "index": 264,
+       "same_hash_different_name": false,
+       "hash_a": 2535133488,
+       "hash_b": 2247977427,
+       "name": "ABILITY_INFO_100",
+       "link": 0
+      },
+      {
+       "index": 265,
+       "same_hash_different_name": false,
+       "hash_a": 355956038,
+       "hash_b": 4170784607,
+       "name": "ABILITY_INFO_114",
+       "link": 0
+      },
+      {
+       "index": 266,
+       "same_hash_different_name": false,
+       "hash_a": 244745362,
+       "hash_b": 2868636063,
+       "name": "ABILITY_INFO_150",
+       "link": 163
+      },
+      {
+       "index": 267,
+       "same_hash_different_name": false,
+       "hash_a": 3864871742,
+       "hash_b": 785756138,
+       "name": "ABILITY_INFO_158",
+       "link": 0
+      },
+      {
+       "index": 268,
+       "same_hash_different_name": false,
+       "hash_a": 1443984696,
+       "hash_b": 4092809925,
+       "name": "ABILITY_INFO_198",
+       "link": 100
+      },
+      {
+       "index": 269,
+       "same_hash_different_name": false,
+       "hash_a": 2234333378,
+       "hash_b": 3089370987,
+       "name": "ABILITY_INFO_225",
+       "link": 154
+      },
+      {
+       "index": 270,
+       "same_hash_different_name": false,
+       "hash_a": 2944842850,
+       "hash_b": 2151214966,
+       "name": "ABILITY_INFO_250",
+       "link": 0
+      },
+      {
+       "index": 271,
+       "same_hash_different_name": false,
+       "hash_a": 1886621900,
+       "hash_b": 7376880,
+       "name": "ABILITY_INFO_428",
+       "link": 394
+      },
+      {
+       "index": 272,
+       "same_hash_different_name": false,
+       "hash_a": 1351113002,
+       "hash_b": 1868729763,
+       "name": "ABILITY_INFO_20",
+       "link": 0
+      },
+      {
+       "index": 273,
+       "same_hash_different_name": false,
+       "hash_a": 1596409783,
+       "hash_b": 1181451344,
+       "name": "ABILITY_INFO_251",
+       "link": 0
+      },
+      {
+       "index": 274,
+       "same_hash_different_name": false,
+       "hash_a": 148898819,
+       "hash_b": 850318568,
+       "name": "ABILITY_INFO_308",
+       "link": 27
+      },
+      {
+       "index": 275,
+       "same_hash_different_name": false,
+       "hash_a": 3620326062,
+       "hash_b": 3362142704,
+       "name": "ABILITY_INFO_320",
+       "link": 242
+      },
+      {
+       "index": 276,
+       "same_hash_different_name": false,
+       "hash_a": 464698597,
+       "hash_b": 1299857259,
+       "name": "ABILITY_INFO_332",
+       "link": 208
+      },
+      {
+       "index": 277,
+       "same_hash_different_name": false,
+       "hash_a": 4220138107,
+       "hash_b": 3840042077,
+       "name": "ABILITY_INFO_344",
+       "link": 0
+      },
+      {
+       "index": 278,
+       "same_hash_different_name": false,
+       "hash_a": 938558512,
+       "hash_b": 1644061382,
+       "name": "ABILITY_INFO_356",
+       "link": 0
+      },
+      {
+       "index": 279,
+       "same_hash_different_name": false,
+       "hash_a": 1355161344,
+       "hash_b": 2978294111,
+       "name": "ABILITY_INFO_368",
+       "link": 437
+      },
+      {
+       "index": 280,
+       "same_hash_different_name": false,
+       "hash_a": 1067706283,
+       "hash_b": 2523609448,
+       "name": "ABILITY_INFO_380",
+       "link": 121
+      },
+      {
+       "index": 281,
+       "same_hash_different_name": false,
+       "hash_a": 4091056608,
+       "hash_b": 326582259,
+       "name": "ABILITY_INFO_392",
+       "link": 98
+      },
+      {
+       "index": 282,
+       "same_hash_different_name": false,
+       "hash_a": 2161273625,
+       "hash_b": 3324241110,
+       "name": "ABILITY_INFO_429",
+       "link": 0
+      },
+      {
+       "index": 283,
+       "same_hash_different_name": false,
+       "hash_a": 2511621513,
+       "hash_b": 3622780795,
+       "name": "ABILITY_INFO_252",
+       "link": 0
+      },
+      {
+       "index": 284,
+       "same_hash_different_name": false,
+       "hash_a": 1369282649,
+       "hash_b": 2774950478,
+       "name": "ABILITY_INFO_296",
+       "link": 38
+      },
+      {
+       "index": 285,
+       "same_hash_different_name": false,
+       "hash_a": 4165074902,
+       "hash_b": 4110270414,
+       "name": "ABILITY_INFO_309",
+       "link": 0
+      },
+      {
+       "index": 286,
+       "same_hash_different_name": false,
+       "hash_a": 661139835,
+       "hash_b": 238375638,
+       "name": "ABILITY_INFO_321",
+       "link": 211
+      },
+      {
+       "index": 287,
+       "same_hash_different_name": false,
+       "hash_a": 3943909168,
+       "hash_b": 2334741581,
+       "name": "ABILITY_INFO_333",
+       "link": 2
+      },
+      {
+       "index": 288,
+       "same_hash_different_name": false,
+       "hash_a": 187419054,
+       "hash_b": 582029179,
+       "name": "ABILITY_INFO_345",
+       "link": 157
+      },
+      {
+       "index": 289,
+       "same_hash_different_name": false,
+       "hash_a": 3343957989,
+       "hash_b": 2813135328,
+       "name": "ABILITY_INFO_357",
+       "link": 0
+      },
+      {
+       "index": 290,
+       "same_hash_different_name": false,
+       "hash_a": 2691163349,
+       "hash_b": 2010530425,
+       "name": "ABILITY_INFO_369",
+       "link": 244
+      },
+      {
+       "index": 291,
+       "same_hash_different_name": false,
+       "hash_a": 3473022078,
+       "hash_b": 1345868366,
+       "name": "ABILITY_INFO_381",
+       "link": 0
+      },
+      {
+       "index": 292,
+       "same_hash_different_name": false,
+       "hash_a": 58288693,
+       "hash_b": 3575928021,
+       "name": "ABILITY_INFO_393",
+       "link": 120
+      },
+      {
+       "index": 293,
+       "same_hash_different_name": false,
+       "hash_a": 1861341376,
+       "hash_b": 1452613395,
+       "name": "ABILITY_INFO_430",
+       "link": 15
+      },
+      {
+       "index": 294,
+       "same_hash_different_name": false,
+       "hash_a": 1695921756,
+       "hash_b": 297555037,
+       "name": "ABILITY_INFO_253",
+       "link": 0
+      },
+      {
+       "index": 295,
+       "same_hash_different_name": false,
+       "hash_a": 2705089420,
+       "hash_b": 1664420200,
+       "name": "ABILITY_INFO_297",
+       "link": 130
+      },
+      {
+       "index": 296,
+       "same_hash_different_name": false,
+       "hash_a": 3871588314,
+       "hash_b": 2719493933,
+       "name": "ABILITY_INFO_311",
+       "link": 0
+      },
+      {
+       "index": 297,
+       "same_hash_different_name": false,
+       "hash_a": 492486800,
+       "hash_b": 1508016859,
+       "name": "ABILITY_INFO_323",
+       "link": 178
+      },
+      {
+       "index": 298,
+       "same_hash_different_name": false,
+       "hash_a": 1876385587,
+       "hash_b": 3805650801,
+       "name": "ABILITY_INFO_336",
+       "link": 90
+      },
+      {
+       "index": 299,
+       "same_hash_different_name": false,
+       "hash_a": 1730418177,
+       "hash_b": 3479405106,
+       "name": "ABILITY_INFO_348",
+       "link": 265
+      },
+      {
+       "index": 300,
+       "same_hash_different_name": false,
+       "hash_a": 1923011218,
+       "hash_b": 2754597889,
+       "name": "ABILITY_INFO_363",
+       "link": 0
+      },
+      {
+       "index": 301,
+       "same_hash_different_name": false,
+       "hash_a": 3202720985,
+       "hash_b": 557044378,
+       "name": "ABILITY_INFO_371",
+       "link": 0
+      },
+      {
+       "index": 302,
+       "same_hash_different_name": false,
+       "hash_a": 1271268477,
+       "hash_b": 969185650,
+       "name": "ABILITY_INFO_384",
+       "link": 143
+      },
+      {
+       "index": 303,
+       "same_hash_different_name": false,
+       "hash_a": 2277339702,
+       "hash_b": 3168313321,
+       "name": "ABILITY_INFO_396",
+       "link": 0
+      },
+      {
+       "index": 304,
+       "same_hash_different_name": false,
+       "hash_a": 1422074155,
+       "hash_b": 21155614,
+       "name": "ABILITY_INFO_432",
+       "link": 213
+      },
+      {
+       "index": 305,
+       "same_hash_different_name": false,
+       "hash_a": 3689111476,
+       "hash_b": 798445420,
+       "name": "ABILITY_INFO_254",
+       "link": 88
+      },
+      {
+       "index": 306,
+       "same_hash_different_name": false,
+       "hash_a": 127972893,
+       "hash_b": 526597898,
+       "name": "ABILITY_INFO_299",
+       "link": 49
+      },
+      {
+       "index": 307,
+       "same_hash_different_name": false,
+       "hash_a": 375538703,
+       "hash_b": 1682654219,
+       "name": "ABILITY_INFO_310",
+       "link": 0
+      },
+      {
+       "index": 308,
+       "same_hash_different_name": false,
+       "hash_a": 3992664901,
+       "hash_b": 2679237117,
+       "name": "ABILITY_INFO_322",
+       "link": 57
+      },
+      {
+       "index": 309,
+       "same_hash_different_name": false,
+       "hash_a": 1441115864,
+       "hash_b": 3036827516,
+       "name": "ABILITY_INFO_334",
+       "link": 32
+      },
+      {
+       "index": 310,
+       "same_hash_different_name": false,
+       "hash_a": 3250111376,
+       "hash_b": 3006641232,
+       "name": "ABILITY_INFO_346",
+       "link": 0
+      },
+      {
+       "index": 311,
+       "same_hash_different_name": false,
+       "hash_a": 2439877025,
+       "hash_b": 497570980,
+       "name": "ABILITY_INFO_358",
+       "link": 135
+      },
+      {
+       "index": 312,
+       "same_hash_different_name": false,
+       "hash_a": 1313103628,
+       "hash_b": 3881875900,
+       "name": "ABILITY_INFO_370",
+       "link": 0
+      },
+      {
+       "index": 313,
+       "same_hash_different_name": false,
+       "hash_a": 93394496,
+       "hash_b": 3250383205,
+       "name": "ABILITY_INFO_382",
+       "link": 66
+      },
+      {
+       "index": 314,
+       "same_hash_different_name": false,
+       "hash_a": 3180299229,
+       "hash_b": 3943649252,
+       "name": "ABILITY_INFO_394",
+       "link": 206
+      },
+      {
+       "index": 315,
+       "same_hash_different_name": false,
+       "hash_a": 445920022,
+       "hash_b": 4181376777,
+       "name": "ABILITY_INFO_434",
+       "link": 81
+      },
+      {
+       "index": 316,
+       "same_hash_different_name": false,
+       "hash_a": 725787745,
+       "hash_b": 3921945674,
+       "name": "ABILITY_INFO_255",
+       "link": 0
+      },
+      {
+       "index": 317,
+       "same_hash_different_name": false,
+       "hash_a": 4144057800,
+       "hash_b": 3643823148,
+       "name": "ABILITY_INFO_298",
+       "link": 0
+      },
+      {
+       "index": 318,
+       "same_hash_different_name": false,
+       "hash_a": 743486948,
+       "hash_b": 865899526,
+       "name": "ABILITY_INFO_312",
+       "link": 0
+      },
+      {
+       "index": 319,
+       "same_hash_different_name": false,
+       "hash_a": 2745969016,
+       "hash_b": 1741265386,
+       "name": "ABILITY_INFO_324",
+       "link": 83
+      },
+      {
+       "index": 320,
+       "same_hash_different_name": false,
+       "hash_a": 2772718861,
+       "hash_b": 1934697562,
+       "name": "ABILITY_INFO_335",
+       "link": 82
+      },
+      {
+       "index": 321,
+       "same_hash_different_name": false,
+       "hash_a": 823736389,
+       "hash_b": 1969676150,
+       "name": "ABILITY_INFO_347",
+       "link": 0
+      },
+      {
+       "index": 322,
+       "same_hash_different_name": false,
+       "hash_a": 3087915180,
+       "hash_b": 900427562,
+       "name": "ABILITY_INFO_360",
+       "link": 0
+      },
+      {
+       "index": 323,
+       "same_hash_different_name": false,
+       "hash_a": 1953935079,
+       "hash_b": 2964810161,
+       "name": "ABILITY_INFO_372",
+       "link": 0
+      },
+      {
+       "index": 324,
+       "same_hash_different_name": false,
+       "hash_a": 4113624469,
+       "hash_b": 133136963,
+       "name": "ABILITY_INFO_383",
+       "link": 187
+      },
+      {
+       "index": 325,
+       "same_hash_different_name": false,
+       "hash_a": 1294891016,
+       "hash_b": 761013442,
+       "name": "ABILITY_INFO_395",
+       "link": 195
+      },
+      {
+       "index": 326,
+       "same_hash_different_name": false,
+       "hash_a": 2656054037,
+       "hash_b": 2428924981,
+       "name": "ABILITY_INFO_431",
+       "link": 169
+      },
+      {
+       "index": 327,
+       "same_hash_different_name": false,
+       "hash_a": 3788615263,
+       "hash_b": 2017501025,
+       "name": "ABILITY_INFO_256",
+       "link": 0
+      },
+      {
+       "index": 328,
+       "same_hash_different_name": false,
+       "hash_a": 3760964527,
+       "hash_b": 3061879453,
+       "name": "ABILITY_INFO_300",
+       "link": 0
+      },
+      {
+       "index": 329,
+       "same_hash_different_name": false,
+       "hash_a": 3706801713,
+       "hash_b": 4124049184,
+       "name": "ABILITY_INFO_313",
+       "link": 0
+      },
+      {
+       "index": 330,
+       "same_hash_different_name": false,
+       "hash_a": 1393414829,
+       "hash_b": 2711286476,
+       "name": "ABILITY_INFO_325",
+       "link": 222
+      },
+      {
+       "index": 331,
+       "same_hash_different_name": false,
+       "hash_a": 2675352806,
+       "hash_b": 612824151,
+       "name": "ABILITY_INFO_337",
+       "link": 101
+      },
+      {
+       "index": 332,
+       "same_hash_different_name": false,
+       "hash_a": 2542136788,
+       "hash_b": 154200340,
+       "name": "ABILITY_INFO_349",
+       "link": 223
+      },
+      {
+       "index": 333,
+       "same_hash_different_name": false,
+       "hash_a": 1219240825,
+       "hash_b": 4093117452,
+       "name": "ABILITY_INFO_361",
+       "link": 0
+      },
+      {
+       "index": 334,
+       "same_hash_different_name": false,
+       "hash_a": 2228704562,
+       "hash_b": 1994654359,
+       "name": "ABILITY_INFO_373",
+       "link": 0
+      },
+      {
+       "index": 335,
+       "same_hash_different_name": false,
+       "hash_a": 3144155048,
+       "hash_b": 4288148052,
+       "name": "ABILITY_INFO_385",
+       "link": 41
+      },
+      {
+       "index": 336,
+       "same_hash_different_name": false,
+       "hash_a": 1998359011,
+       "hash_b": 2055992527,
+       "name": "ABILITY_INFO_397",
+       "link": 33
+      },
+      {
+       "index": 337,
+       "same_hash_different_name": false,
+       "hash_a": 1989930169,
+       "hash_b": 350761536,
+       "name": "ABILITY_INFO_439",
+       "link": 362
+      },
+      {
+       "index": 338,
+       "same_hash_different_name": false,
+       "hash_a": 292574602,
+       "hash_b": 3188978759,
+       "name": "ABILITY_INFO_257",
+       "link": 0
+      },
+      {
+       "index": 339,
+       "same_hash_different_name": false,
+       "hash_a": 277493882,
+       "hash_b": 1892940219,
+       "name": "ABILITY_INFO_301",
+       "link": 0
+      },
+      {
+       "index": 340,
+       "same_hash_different_name": false,
+       "hash_a": 1644668889,
+       "hash_b": 3420775441,
+       "name": "ABILITY_INFO_314",
+       "link": 92
+      },
+      {
+       "index": 341,
+       "same_hash_different_name": false,
+       "hash_a": 2577324179,
+       "hash_b": 807291367,
+       "name": "ABILITY_INFO_326",
+       "link": 167
+      },
+      {
+       "index": 342,
+       "same_hash_different_name": false,
+       "hash_a": 3377171106,
+       "hash_b": 2659428627,
+       "name": "ABILITY_INFO_338",
+       "link": 225
+      },
+      {
+       "index": 343,
+       "same_hash_different_name": false,
+       "hash_a": 2040944141,
+       "hash_b": 2575700689,
+       "name": "ABILITY_INFO_350",
+       "link": 0
+      },
+      {
+       "index": 344,
+       "same_hash_different_name": false,
+       "hash_a": 1640786548,
+       "hash_b": 3690676098,
+       "name": "ABILITY_INFO_359",
+       "link": 179
+      },
+      {
+       "index": 345,
+       "same_hash_different_name": false,
+       "hash_a": 975289562,
+       "hash_b": 1221532070,
+       "name": "ABILITY_INFO_374",
+       "link": 136
+      },
+      {
+       "index": 346,
+       "same_hash_different_name": false,
+       "hash_a": 1911879062,
+       "hash_b": 1846757759,
+       "name": "ABILITY_INFO_386",
+       "link": 240
+      },
+      {
+       "index": 347,
+       "same_hash_different_name": false,
+       "hash_a": 555853735,
+       "hash_b": 3230574987,
+       "name": "ABILITY_INFO_398",
+       "link": 52
+      },
+      {
+       "index": 348,
+       "same_hash_different_name": false,
+       "hash_a": 3929393347,
+       "hash_b": 1063900207,
+       "name": "ABILITY_INFO_435",
+       "link": 114
+      },
+      {
+       "index": 349,
+       "same_hash_different_name": false,
+       "hash_a": 1196260302,
+       "hash_b": 68593923,
+       "name": "ABILITY_INFO_258",
+       "link": 262
+      },
+      {
+       "index": 350,
+       "same_hash_different_name": false,
+       "hash_a": 3659084356,
+       "hash_b": 3780592272,
+       "name": "ABILITY_INFO_302",
+       "link": 0
+      },
+      {
+       "index": 351,
+       "same_hash_different_name": false,
+       "hash_a": 2460376076,
+       "hash_b": 230133559,
+       "name": "ABILITY_INFO_315",
+       "link": 180
+      },
+      {
+       "index": 352,
+       "same_hash_different_name": false,
+       "hash_a": 1765745478,
+       "hash_b": 4132250305,
+       "name": "ABILITY_INFO_327",
+       "link": 156
+      },
+      {
+       "index": 353,
+       "same_hash_different_name": false,
+       "hash_a": 971665783,
+       "hash_b": 1490076213,
+       "name": "ABILITY_INFO_339",
+       "link": 115
+      },
+      {
+       "index": 354,
+       "same_hash_different_name": false,
+       "hash_a": 2298981848,
+       "hash_b": 1607825911,
+       "name": "ABILITY_INFO_351",
+       "link": 0
+      },
+      {
+       "index": 355,
+       "same_hash_different_name": false,
+       "hash_a": 2185177415,
+       "hash_b": 1652342567,
+       "name": "ABILITY_INFO_362",
+       "link": 0
+      },
+      {
+       "index": 356,
+       "same_hash_different_name": false,
+       "hash_a": 3397404431,
+       "hash_b": 2392617600,
+       "name": "ABILITY_INFO_375",
+       "link": 37
+      },
+      {
+       "index": 357,
+       "same_hash_different_name": false,
+       "hash_a": 2169835075,
+       "hash_b": 2822775385,
+       "name": "ABILITY_INFO_387",
+       "link": 0
+      },
+      {
+       "index": 358,
+       "same_hash_different_name": false,
+       "hash_a": 3514850418,
+       "hash_b": 115196589,
+       "name": "ABILITY_INFO_399",
+       "link": 209
+      },
+      {
+       "index": 359,
+       "same_hash_different_name": false,
+       "hash_a": 547799805,
+       "hash_b": 2934796036,
+       "name": "ABILITY_INFO_436",
+       "link": 224
+      },
+      {
+       "index": 360,
+       "same_hash_different_name": false,
+       "hash_a": 3085729819,
+       "hash_b": 3259351589,
+       "name": "ABILITY_INFO_259",
+       "link": 165
+      },
+      {
+       "index": 361,
+       "same_hash_different_name": false,
+       "hash_a": 716753297,
+       "hash_b": 654584246,
+       "name": "ABILITY_INFO_303",
+       "link": 0
+      },
+      {
+       "index": 362,
+       "same_hash_different_name": false,
+       "hash_a": 2828316135,
+       "hash_b": 1516265274,
+       "name": "ABILITY_INFO_317",
+       "link": 0
+      },
+      {
+       "index": 363,
+       "same_hash_different_name": false,
+       "hash_a": 3483629271,
+       "hash_b": 2317030563,
+       "name": "ABILITY_INFO_329",
+       "link": 238
+      },
+      {
+       "index": 364,
+       "same_hash_different_name": false,
+       "hash_a": 3051167814,
+       "hash_b": 479859786,
+       "name": "ABILITY_INFO_342",
+       "link": 0
+      },
+      {
+       "index": 365,
+       "same_hash_different_name": false,
+       "hash_a": 230929883,
+       "hash_b": 908702411,
+       "name": "ABILITY_INFO_354",
+       "link": 254
+      },
+      {
+       "index": 366,
+       "same_hash_different_name": false,
+       "hash_a": 4133145233,
+       "hash_b": 3453165373,
+       "name": "ABILITY_INFO_366",
+       "link": 0
+      },
+      {
+       "index": 367,
+       "same_hash_different_name": false,
+       "hash_a": 4038244068,
+       "hash_b": 3645612685,
+       "name": "ABILITY_INFO_377",
+       "link": 0
+      },
+      {
+       "index": 368,
+       "same_hash_different_name": false,
+       "hash_a": 3387580427,
+       "hash_b": 1151397886,
+       "name": "ABILITY_INFO_390",
+       "link": 229
+      },
+      {
+       "index": 369,
+       "same_hash_different_name": false,
+       "hash_a": 2506665866,
+       "hash_b": 2909778661,
+       "name": "ABILITY_INFO_402",
+       "link": 159
+      },
+      {
+       "index": 370,
+       "same_hash_different_name": false,
+       "hash_a": 2251954028,
+       "hash_b": 3535493478,
+       "name": "ABILITY_INFO_438",
+       "link": 0
+      },
+      {
+       "index": 371,
+       "same_hash_different_name": false,
+       "hash_a": 1848455875,
+       "hash_b": 739611277,
+       "name": "ABILITY_INFO_260",
+       "link": 17
+      },
+      {
+       "index": 372,
+       "same_hash_different_name": false,
+       "hash_a": 1693440940,
+       "hash_b": 3749468577,
+       "name": "ABILITY_INFO_305",
+       "link": 5
+      },
+      {
+       "index": 373,
+       "same_hash_different_name": false,
+       "hash_a": 1479890482,
+       "hash_b": 2620601372,
+       "name": "ABILITY_INFO_316",
+       "link": 370
+      },
+      {
+       "index": 374,
+       "same_hash_different_name": false,
+       "hash_a": 1057099010,
+       "hash_b": 1279819653,
+       "name": "ABILITY_INFO_328",
+       "link": 137
+      },
+      {
+       "index": 375,
+       "same_hash_different_name": false,
+       "hash_a": 2414858669,
+       "hash_b": 1263387719,
+       "name": "ABILITY_INFO_340",
+       "link": 0
+      },
+      {
+       "index": 376,
+       "same_hash_different_name": false,
+       "hash_a": 1133815782,
+       "hash_b": 3461464796,
+       "name": "ABILITY_INFO_352",
+       "link": 0
+      },
+      {
+       "index": 377,
+       "same_hash_different_name": false,
+       "hash_a": 3429383034,
+       "hash_b": 2584006448,
+       "name": "ABILITY_INFO_364",
+       "link": 158
+      },
+      {
+       "index": 378,
+       "same_hash_different_name": false,
+       "hash_a": 1264945,
+       "hash_b": 521718187,
+       "name": "ABILITY_INFO_376",
+       "link": 449
+      },
+      {
+       "index": 379,
+       "same_hash_different_name": false,
+       "hash_a": 3613925383,
+       "hash_b": 306544413,
+       "name": "ABILITY_INFO_388",
+       "link": 269
+      },
+      {
+       "index": 380,
+       "same_hash_different_name": false,
+       "hash_a": 2941935201,
+       "hash_b": 4206387944,
+       "name": "ABILITY_INFO_400",
+       "link": 0
+      },
+      {
+       "index": 381,
+       "same_hash_different_name": false,
+       "hash_a": 1098507704,
+       "hash_b": 1779341613,
+       "name": "ABILITY_INFO_419",
+       "link": 331
+      },
+      {
+       "index": 382,
+       "same_hash_different_name": false,
+       "hash_a": 2660026646,
+       "hash_b": 3930519979,
+       "name": "ABILITY_INFO_261",
+       "link": 236
+      },
+      {
+       "index": 383,
+       "same_hash_different_name": false,
+       "hash_a": 2488148089,
+       "hash_b": 422523527,
+       "name": "ABILITY_INFO_304",
+       "link": 267
+      },
+      {
+       "index": 384,
+       "same_hash_different_name": false,
+       "hash_a": 4272522147,
+       "hash_b": 3764716158,
+       "name": "ABILITY_INFO_318",
+       "link": 0
+      },
+      {
+       "index": 385,
+       "same_hash_different_name": false,
+       "hash_a": 562056462,
+       "hash_b": 447606630,
+       "name": "ABILITY_INFO_330",
+       "link": 43
+      },
+      {
+       "index": 386,
+       "same_hash_different_name": false,
+       "hash_a": 2135829112,
+       "hash_b": 2367598433,
+       "name": "ABILITY_INFO_341",
+       "link": 0
+      },
+      {
+       "index": 387,
+       "same_hash_different_name": false,
+       "hash_a": 3006618675,
+       "hash_b": 134392314,
+       "name": "ABILITY_INFO_353",
+       "link": 0
+      },
+      {
+       "index": 388,
+       "same_hash_different_name": false,
+       "hash_a": 1019855023,
+       "hash_b": 1549247510,
+       "name": "ABILITY_INFO_365",
+       "link": 255
+      },
+      {
+       "index": 389,
+       "same_hash_different_name": false,
+       "hash_a": 2794428576,
+       "hash_b": 1666121673,
+       "name": "ABILITY_INFO_378",
+       "link": 58
+      },
+      {
+       "index": 390,
+       "same_hash_different_name": false,
+       "hash_a": 667540434,
+       "hash_b": 3558216763,
+       "name": "ABILITY_INFO_389",
+       "link": 237
+      },
+      {
+       "index": 391,
+       "same_hash_different_name": false,
+       "hash_a": 1610327476,
+       "hash_b": 1022036430,
+       "name": "ABILITY_INFO_401",
+       "link": 424
+      },
+      {
+       "index": 392,
+       "same_hash_different_name": false,
+       "hash_a": 3490134312,
+       "hash_b": 1757283362,
+       "name": "ABILITY_INFO_437",
+       "link": 0
+      },
+      {
+       "index": 393,
+       "same_hash_different_name": false,
+       "hash_a": 1411367720,
+       "hash_b": 2076328576,
+       "name": "ABILITY_INFO_262",
+       "link": 127
+      },
+      {
+       "index": 394,
+       "same_hash_different_name": false,
+       "hash_a": 2927415698,
+       "hash_b": 1324933770,
+       "name": "ABILITY_INFO_306",
+       "link": 0
+      },
+      {
+       "index": 395,
+       "same_hash_different_name": false,
+       "hash_a": 235436150,
+       "hash_b": 641100120,
+       "name": "ABILITY_INFO_319",
+       "link": 103
+      },
+      {
+       "index": 396,
+       "same_hash_different_name": false,
+       "hash_a": 3508647643,
+       "hash_b": 3707667520,
+       "name": "ABILITY_INFO_331",
+       "link": 0
+      },
+      {
+       "index": 397,
+       "same_hash_different_name": false,
+       "hash_a": 1165810579,
+       "hash_b": 3670638444,
+       "name": "ABILITY_INFO_343",
+       "link": 0
+      },
+      {
+       "index": 398,
+       "same_hash_different_name": false,
+       "hash_a": 4251078158,
+       "hash_b": 4034583021,
+       "name": "ABILITY_INFO_355",
+       "link": 0
+      },
+      {
+       "index": 399,
+       "same_hash_different_name": false,
+       "hash_a": 117125444,
+       "hash_b": 192967707,
+       "name": "ABILITY_INFO_367",
+       "link": 440
+      },
+      {
+       "index": 400,
+       "same_hash_different_name": false,
+       "hash_a": 1445880693,
+       "hash_b": 2770179311,
+       "name": "ABILITY_INFO_379",
+       "link": 448
+      },
+      {
+       "index": 401,
+       "same_hash_different_name": false,
+       "hash_a": 961256414,
+       "hash_b": 2196997336,
+       "name": "ABILITY_INFO_391",
+       "link": 272
+      },
+      {
+       "index": 402,
+       "same_hash_different_name": false,
+       "hash_a": 1707693151,
+       "hash_b": 1799150019,
+       "name": "ABILITY_INFO_403",
+       "link": 170
+      },
+      {
+       "index": 403,
+       "same_hash_different_name": false,
+       "hash_a": 3231599715,
+       "hash_b": 125121586,
+       "name": "ABILITY_INFO_440",
+       "link": 70
+      },
+      {
+       "index": 404,
+       "same_hash_different_name": false,
+       "hash_a": 2763929853,
+       "hash_b": 3180407206,
+       "name": "ABILITY_INFO_263",
+       "link": 0
+      },
+      {
+       "index": 405,
+       "same_hash_different_name": false,
+       "hash_a": 1591552583,
+       "hash_b": 2292943276,
+       "name": "ABILITY_INFO_307",
+       "link": 282
+      },
+      {
+       "index": 406,
+       "same_hash_different_name": false,
+       "hash_a": 440979733,
+       "hash_b": 2210017943,
+       "name": "ABILITY_INFO_264",
+       "link": 204
+      },
+      {
+       "index": 407,
+       "same_hash_different_name": false,
+       "hash_a": 3941149376,
+       "hash_b": 1172920753,
+       "name": "ABILITY_INFO_265",
+       "link": 24
+      },
+      {
+       "index": 408,
+       "same_hash_different_name": false,
+       "hash_a": 544874750,
+       "hash_b": 3563971226,
+       "name": "ABILITY_INFO_266",
+       "link": 0
+      },
+      {
+       "index": 409,
+       "same_hash_different_name": false,
+       "hash_a": 3504069419,
+       "hash_b": 306088380,
+       "name": "ABILITY_INFO_267",
+       "link": 215
+      },
+      {
+       "index": 410,
+       "same_hash_different_name": false,
+       "hash_a": 2263283055,
+       "hash_b": 2822493432,
+       "name": "ABILITY_INFO_268",
+       "link": 138
+      },
+      {
+       "index": 411,
+       "same_hash_different_name": false,
+       "hash_a": 1984368314,
+       "hash_b": 1852358622,
+       "name": "ABILITY_INFO_269",
+       "link": 268
+      },
+      {
+       "index": 412,
+       "same_hash_different_name": false,
+       "hash_a": 2556736867,
+       "hash_b": 4275979291,
+       "name": "ABILITY_INFO_270",
+       "link": 6
+      },
+      {
+       "index": 413,
+       "same_hash_different_name": false,
+       "hash_a": 1757761206,
+       "hash_b": 948776765,
+       "name": "ABILITY_INFO_271",
+       "link": 28
+      },
+      {
+       "index": 414,
+       "same_hash_different_name": false,
+       "hash_a": 2723562632,
+       "hash_b": 2835977238,
+       "name": "ABILITY_INFO_272",
+       "link": 0
+      },
+      {
+       "index": 415,
+       "same_hash_different_name": false,
+       "hash_a": 1391968093,
+       "hash_b": 1868234544,
+       "name": "ABILITY_INFO_273",
+       "link": 160
+      },
+      {
+       "index": 416,
+       "same_hash_different_name": false,
+       "hash_a": 3959510709,
+       "hash_b": 1366418433,
+       "name": "ABILITY_INFO_274",
+       "link": 94
+      },
+      {
+       "index": 417,
+       "same_hash_different_name": false,
+       "hash_a": 480292192,
+       "hash_b": 2535624487,
+       "name": "ABILITY_INFO_275",
+       "link": 61
+      },
+      {
+       "index": 418,
+       "same_hash_different_name": false,
+       "hash_a": 3593709406,
+       "hash_b": 111555596,
+       "name": "ABILITY_INFO_276",
+       "link": 182
+      },
+      {
+       "index": 419,
+       "same_hash_different_name": false,
+       "hash_a": 647126155,
+       "hash_b": 3237306154,
+       "name": "ABILITY_INFO_277",
+       "link": 0
+      },
+      {
+       "index": 420,
+       "same_hash_different_name": false,
+       "hash_a": 1890546383,
+       "hash_b": 2062549614,
+       "name": "ABILITY_INFO_278",
+       "link": 116
+      },
+      {
+       "index": 421,
+       "same_hash_different_name": false,
+       "hash_a": 2148436250,
+       "hash_b": 3164825928,
+       "name": "ABILITY_INFO_279",
+       "link": 72
+      },
+      {
+       "index": 422,
+       "same_hash_different_name": false,
+       "hash_a": 3917680068,
+       "hash_b": 2413151439,
+       "name": "ABILITY_INFO_280",
+       "link": 0
+      },
+      {
+       "index": 423,
+       "same_hash_different_name": false,
+       "hash_a": 421721617,
+       "hash_b": 1233563625,
+       "name": "ABILITY_INFO_281",
+       "link": 369
+      },
+      {
+       "index": 424,
+       "same_hash_different_name": false,
+       "hash_a": 3551657007,
+       "hash_b": 3624015042,
+       "name": "ABILITY_INFO_282",
+       "link": 93
+      },
+      {
+       "index": 425,
+       "same_hash_different_name": false,
+       "hash_a": 588253178,
+       "hash_b": 508657636,
+       "name": "ABILITY_INFO_283",
+       "link": 126
+      },
+      {
+       "index": 426,
+       "same_hash_different_name": false,
+       "hash_a": 2649157138,
+       "hash_b": 544892117,
+       "name": "ABILITY_INFO_284",
+       "link": 363
+      },
+      {
+       "index": 427,
+       "same_hash_different_name": false,
+       "hash_a": 4016796081,
+       "hash_b": 2605545855,
+       "name": "ABILITY_INFO_291",
+       "link": 0
+      },
+      {
+       "index": 428,
+       "same_hash_different_name": false,
+       "hash_a": 637041551,
+       "hash_b": 180994644,
+       "name": "ABILITY_INFO_292",
+       "link": 203
+      },
+      {
+       "index": 429,
+       "same_hash_different_name": false,
+       "hash_a": 3579412570,
+       "hash_b": 3432687986,
+       "name": "ABILITY_INFO_293",
+       "link": 245
+      },
+      {
+       "index": 430,
+       "same_hash_different_name": false,
+       "hash_a": 1806657970,
+       "hash_b": 4071731779,
+       "name": "ABILITY_INFO_294",
+       "link": 112
+      },
+      {
+       "index": 431,
+       "same_hash_different_name": false,
+       "hash_a": 2601423463,
+       "hash_b": 887282021,
+       "name": "ABILITY_INFO_295",
+       "link": 342
+      },
+      {
+       "index": 432,
+       "same_hash_different_name": false,
+       "hash_a": 809482166,
+       "hash_b": 3240517396,
+       "name": "ABILITY_INFO_441",
+       "link": 191
+      },
+      {
+       "index": 433,
+       "same_hash_different_name": false,
+       "hash_a": 4205624712,
+       "hash_b": 1352852543,
+       "name": "ABILITY_INFO_442",
+       "link": 0
+      },
+      {
+       "index": 434,
+       "same_hash_different_name": false,
+       "hash_a": 168642141,
+       "hash_b": 2532413209,
+       "name": "ABILITY_INFO_443",
+       "link": 59
+      },
+      {
+       "index": 435,
+       "same_hash_different_name": false,
+       "hash_a": 3036393397,
+       "hash_b": 2832897064,
+       "name": "ABILITY_INFO_444",
+       "link": 202
+      },
+      {
+       "index": 436,
+       "same_hash_different_name": false,
+       "hash_a": 1146770528,
+       "hash_b": 1854537486,
+       "name": "ABILITY_INFO_445",
+       "link": 26
+      },
+      {
+       "index": 437,
+       "same_hash_different_name": false,
+       "hash_a": 2395561566,
+       "hash_b": 4279059493,
+       "name": "ABILITY_INFO_446",
+       "link": 0
+      },
+      {
+       "index": 438,
+       "same_hash_different_name": false,
+       "hash_a": 2120787339,
+       "hash_b": 962473731,
+       "name": "ABILITY_INFO_447",
+       "link": 290
+      },
+      {
+       "index": 439,
+       "same_hash_different_name": false,
+       "hash_a": 676694991,
+       "hash_b": 2203808327,
+       "name": "ABILITY_INFO_448",
+       "link": 366
+      },
+      {
+       "index": 440,
+       "same_hash_different_name": false,
+       "hash_a": 3639898138,
+       "hash_b": 1158158689,
+       "name": "ABILITY_INFO_449",
+       "link": 0
+      },
+      {
+       "index": 441,
+       "same_hash_different_name": false,
+       "hash_a": 920112067,
+       "hash_b": 3586056868,
+       "name": "ABILITY_INFO_450",
+       "link": 168
+      },
+      {
+       "index": 442,
+       "same_hash_different_name": false,
+       "hash_a": 3329634326,
+       "hash_b": 334334338,
+       "name": "ABILITY_INFO_451",
+       "link": 47
+      },
+      {
+       "index": 443,
+       "same_hash_different_name": false,
+       "hash_a": 216349224,
+       "hash_b": 2187932329,
+       "name": "ABILITY_INFO_452",
+       "link": 102
+      },
+      {
+       "index": 444,
+       "same_hash_different_name": false,
+       "hash_a": 4232364541,
+       "hash_b": 1144674703,
+       "name": "ABILITY_INFO_453",
+       "link": 0
+      },
+      {
+       "index": 445,
+       "same_hash_different_name": false,
+       "hash_a": 1118971925,
+       "hash_b": 2047951550,
+       "name": "ABILITY_INFO_454",
+       "link": 4
+      },
+      {
+       "index": 446,
+       "same_hash_different_name": false,
+       "hash_a": 2987643840,
+       "hash_b": 3158452632,
+       "name": "ABILITY_INFO_455",
+       "link": 125
+      },
+      {
+       "index": 447,
+       "same_hash_different_name": false,
+       "hash_a": 2021710334,
+       "hash_b": 767988403,
+       "name": "ABILITY_INFO_456",
+       "link": 389
+      },
+      {
+       "index": 448,
+       "same_hash_different_name": false,
+       "hash_a": 2283872811,
+       "hash_b": 3952474517,
+       "name": "ABILITY_INFO_457",
+       "link": 0
+      },
+      {
+       "index": 449,
+       "same_hash_different_name": false,
+       "hash_a": 3726380143,
+       "hash_b": 1368433873,
+       "name": "ABILITY_INFO_458",
+       "link": 0
+      },
+      {
+       "index": 450,
+       "same_hash_different_name": false,
+       "hash_a": 784201658,
+       "hash_b": 2546192375,
+       "name": "ABILITY_INFO_459",
+       "link": 367
+      },
+      {
+       "index": 451,
+       "same_hash_different_name": false,
+       "hash_a": 4152116578,
+       "hash_b": 2039717727,
+       "name": "ABILITY_INFO_460",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Keeps your arrows from flying off mark\r\nwhen you loose them whilst in motion.\r\n<COL ffdc78>LV UP: Further decreases deviation.</COL>",
+      "Decreases damage received from\r\nFire attribute attacks.\r\n<COL ffdc78>LV UP: Further decreases damage.</COL>",
+      "Increases Force Gauge when a blocked attack\r\nmatches the element enchanted to your rod.\r\n<COL ffdc78>LV UP: Further increases Force Gauge.</COL>",
+      "Makes it harder for an enemy to throw\r\nyou off whilst you're clinging to it.\r\n<COL ffdc78>LV UP: Further decreases likelihood of stagger.</COL>",
+      "Increases the Blow Power of Magic Trap,\r\nallowing it to break enemy posture more easily.\r\n<COL ffdc78>LV UP: Further increases Blow Power.</COL>",
+      "While in a near-death state, increases\r\nhealth recovery speed when affected by healing spells.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "When your Revenge Gauge is consumed,\r\nyour Demon Slayer and True Demon Slayer's intial\r\nquake has increased Blow Power.\r\n<COL ffdc78>LV UP: Further increases Blow Power.</COL>",
+      "Recovers your stamina upon a successful Alchem\r\nFuga.\r\n<COL ffdc78>LV UP: Further increases stamina recovery.</COL>",
+      "Reduces damage from hazards such as spikes\r\nor stalactites.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "通常状態でのスピリットゲージの減少速度が低下する\r\n<COL ffdc78>LV UP毎により減少速度がさらに低下</COL>",
+      "Increases the Knockout Power of perfect blocks.\r\n<COL ffdc78>LV UP: Further increases Knockout Power.</COL>",
+      "Extends the time period that explosive\r\narrows will linger before exploding.\r\n<COL ffdc78>LV UP: Further extends time.</COL>",
+      "Decreases the rate at which you receive\r\nthe debilitation \"Catching Fire\" when\r\nstruck by Fire attribute attacks.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Decreases the Stamina consumed when\r\nyou block attacks with your shield.\r\n<COL ffdc78>LV UP: Further decreases Stamina consumption.</COL>",
+      "Decreases likelihood of being\r\nstaggered while rolling.\r\n<COL ffdc78>LV UP: Further decreases likelihood.</COL>",
+      "Decreases Stamina consumption while using Levitate.\r\n<COL ffdc78>LV UP: Further decreases Stamina consumption.</COL>",
+      "While in a near-death state, increases\r\nhealth and decreases the likelihood of\r\nmaximum recoverable health lowering.\r\n<COL ffdc78>LV UP: Further increases health recovery.</COL>",
+      "When your health is above a certain amount,\r\nincreases your poise and makes you\r\nharder to stagger.\r\n<COL ffdc78>LV UP: Further increases poise.</COL>",
+      "Increases threat generation when attacking.\r\n<COL ffdc78>LV UP: Further increases threat generation.</COL>",
+      "Increases the effect length of mineral\r\nspring baths.\r\n<COL ffdc78>LV UP: Further increases effect length.</COL>",
+      "Health recovers when collecting items\r\n(Item drops from enemies and treasure chests are excluded)\r\n<COL ffdc78>LV UP: Recovered amount increases.</COL>",
+      "Decreases the Stamina consumed when\r\nyou grapple-hold opponents.\r\n<COL ffdc78>LV UP: Further decreases Stamina consumption.</COL>",
+      "Increases your Blow Power\r\nwhen you stand at death's door.\r\n<COL ffdc78>LV UP: Further increases Blow Power.</COL>",
+      "Provides allies with increased Defense\r\nafter picking them up from incapacitation.\r\n<COL ffdc78>LV UP: Further increases duration of the effect.</COL>",
+      "Increases the rate at which Attract\r\ngenerates enemy attention.\r\n<COL ffdc78>LV UP: Further increases attention.</COL>",
+      "Decreases Stamina consumed by the \"Shake\" action.\r\n<COL ffdc78>LV UP: Further decreases Stamina consumption.</COL>",
+      "Amplifies your Magick when you stand at\r\ndeath's door.\r\n<COL ffdc78>LV UP: Further increases Magick.</COL>",
+      "Extends the flight distance of True Aid Arrow.\r\n<COL ffdc78>LV UP: Further extends flight distance.</COL>",
+      "Extends the just timing window for\r\nDemon Slash and True Demon Slash.\r\n<COL ffdc78>LV UP: Further extends window.</COL>",
+      "Increases stamina recovery when you\r\nstand at death's door.\r\n<COL ffdc78>LV UP: Further increases stamina recovery.</COL>",
+      "Increases the damage of thrown items.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "After using the Touch action\r\nto assist a party member out of a status abnormality.\r\nTheir maximum stamina is increased for a certain period of time.\r\n<COL ffdc78>LV UP: Increases duration further.</COL>",
+      "Extends the attack range of\r\nperfect block counters.\r\n<COL ffdc78>LV UP: Extends the range further.</COL>",
+      "Decreases recoil after firing your bow.\r\n<COL ffdc78>LV UP: Decreases recoil further.</COL>",
+      "Decreases the attention of\r\nenemies while using Field Shift.\r\n<COL ffdc78>LV UP: Decreases attention further.</COL>",
+      "Increases the effect duration\r\nof Force Enchantment.\r\n<COL ffdc78>LV UP: Increases duration further.</COL>",
+      "Extends the flying distance of the Seeker Rope.\r\n<COL ffdc78>LV UP: Extends the distance further.</COL>",
+      "Allows use of Back Move while charging magic.\r\nThe charge will continue, but you will suffer\r\na penalty to the chant gauge.\r\n<COL ffdc78>LV UP: Decreases penalty to the\r\nchant gauge further.</COL>",
+      "Increases chance to cause burning when\r\nattacking enemies with fire element attacks.\r\n<COL ffdc78>LV UP: Further increases burning chance.</COL>",
+      "Increases poise and reduces your chance to be\r\nstaggered when you stand at death's door.\r\n<COL ffdc78>LV UP: Further increases poise.</COL>",
+      "Decreases the time in which you are\r\ndefenseless after your stamina is depleted.\r\n<COL ffdc78>LV UP: Further decreases defenseless duration.</COL>",
+      "Increases the range at which gathering points\r\nwill display on the map.",
+      "Increases swirling speed of Scar Move.\r\n<COL ffdc78>LV UP: Further increases speed.</COL>",
+      "Decreases the charge time of Guard Break,\r\nallowing you to swing the sword more quickly.\r\n<COL ffdc78>LV UP: Decreases charge time further.</COL>",
+      "Extends the time period for active reload.\r\n<COL ffdc78>LV UP: Extends time further.</COL>",
+      "Decreases damage received from\r\nIce attribute attacks.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Decreases damage received when staggering\r\nafter your guard is broken.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases jump height when assisted\r\nby another person.\r\n<COL ffdc78>LV UP: Increases jump height further.</COL>",
+      "Increases damage dealt with the Fire attribute.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Increases chance to cause freezing when attacking\r\nenemies with ice element attacks.\r\n<COL ffdc78>LV UP: Further increases freezing chance.</COL>",
+      "Your revenge gauge fills more easily when you\r\nstand at death's door.\r\n<COL ffdc78>LV UP: Gauge fills even faster.</COL>",
+      "Extends the duration of the catalyst left by\r\nAlchem Fuga.\r\n<COL ffdc78>LV UP: Further extends duration.</COL>",
+      "Increases the effect of healing items.\r\n<COL ffdc78>LV UP: Further increases effect.</COL>",
+      "Increases amount of spirit gained from attacks\r\nwhen you stand at death's door.\r\n<COL ffdc78>LV UP: Further increases gained amount.</COL>",
+      "Provides a surge in strength\r\nwhen you stand at death's door.\r\n<COL ffdc78>LV UP: Increases Strength further.</COL>",
+      "Increases Stamina recovery speed while\r\nyour bow is ready to fire.\r\n<COL ffdc78>LV UP: Increases Stamina recovery further.</COL>",
+      "Decreases the rate at which you receive\r\nthe debilitation \"Frozen Solid\" when\r\nstruck by Ice attribute attacks.\r\n<COL ffdc78>LV UP: Increases resistance further.</COL>",
+      "Improves your Defense and Magick Defense\r\nwhen you stand at death's door.\r\n<COL ffdc78>LV UP: Increases Defense and\r\nMagick Defense further.</COL>",
+      "Decrease damage received from\r\nGiant enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases damage dealt with the Ice attribute.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Slows the rate at which your maximum\r\nrecoverable health decreases from attacks.\r\n<COL ffdc78>LV UP: Further slows rate of decrease.</COL>",
+      "Increases your stun power when you stand at\r\ndeath's door, allowing you to more easily\r\nstun enemies.\r\n<COL ffdc78>LV UP: Further inreases stun power.</COL>",
+      "Decreases your threat generation even\r\nwhen attacking enemies.\r\n<COL ffdc78>LV UP: Further decreases threat generation.</COL>",
+      "For a certain period, extends the\r\nduration of effects granted by items.\r\n<COL ffdc78>LV UP: Further extends duration.</COL>",
+      "Gain a portion of spirit when collecting items\r\n(Item drops from enemies and treasure chests are excluded)\r\n<COL ffdc78>LV UP: Further increases gained amount.</COL>",
+      "Facilitates easier escapes from\r\nenemy grapple-holds.\r\n<COL ffdc78>LV UP: Increases escape ease further.</COL>",
+      "Extends the time window for a master\r\nreload, making it easier to perform.\r\n<COL ffdc78>LV UP: Extends time window further.</COL>",
+      "Provides allies with increased Magick Defense\r\nafter picking them up from incapacitation.\r\n<COL ffdc78>LV UP: Increases duration of the effect.</COL>",
+      "Increases your Strength after leaving\r\nWhite Dragon Temple for a period of time.\r\n<COL ffdc78>LV UP: Increases Strength further.</COL>",
+      "Decreases Stamina consumption when resisting\r\nan enemy's attempt to shake you off.\r\n<COL ffdc78>LV UP: Decreases Stamina consumption further.</COL>",
+      "Increases damage dealt with the Thunder attribute.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Slows the rate at which your maximum recoverable\r\nhealth decreases from damage when you stand\r\nat death's door.\r\n<COL ffdc78>LV UP: Further slows rate of decrease.</COL>",
+      "Increases your chance attack power when you stand\r\nat death's door, allowing you to down enraged\r\nenemies more easily.\r\n<COL ffdc78>LV UP: Further increases chance attack power.</COL>",
+      "Greatly recovers your stamina when you land\r\nthe finishing blow on an enemy.\r\n<COL ffdc78>LV UP: Further increases stamina recovered.</COL>",
+      "Increases your magical and physical power\r\nduring a new moon.\r\n<COL ffdc78>LV UP: Further increases physical/magical power.</COL>",
+      "After using the Touch action\r\nto assist a party member out of a status abnormality.\r\nTheir Physical and Magick Defense is increased for a period of time.\r\n<COL ffdc78>LV UP: Increases effect duration.</COL>",
+      "Relax your blocking, allowing recovery\r\nof Stamina upon performing perfect blocks.\r\n<COL ffdc78>LV UP: Increases Stamina recovery further.</COL>",
+      "Increases damage dealt to Ogre enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Decreases damage received from\r\nThunder attribute attacks.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Allows some Force Gauge to remain after\r\nyour gauge is consumed.\r\n<COL ffdc78>LV UP: Increases the amount further.</COL>",
+      "Increases the Blow Power of your Seeker Rope,\r\nincreasing the likelihood it will break enemy posture.\r\n<COL ffdc78>LV UP: Increases Blow Power further.</COL>",
+      "Increases damage dealt to Demon enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Increases chance to cause shock when attacking\r\nenemies with thunder element attacks.\r\n<COL ffdc78>LV UP: Further increases shock chance.</COL>",
+      "At max revenge gauge, your defense increases\r\nand you do not stagger from enemy attacks.\r\n<COL ffdc78>LV UP: Further increases defense and poise.</COL>",
+      "Decreases the time required to prepare your\r\nelixer.\r\n<COL ffdc78>LV UP: Further decreases preparation time.</COL>",
+      "Increases your physical and magic defense\r\nduring a new moon.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "When a boost is activated\r\nPhysical and Magick Defense are increased for a period of time.\r\n<COL ffdc78>LV UP: Increases effect duration.</COL>",
+      "Increases damage dealt to Soft enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Increases damage dealt to Winged enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Decreases the rate at which you receive\r\nthe debilitation \"Shock\" when\r\nstruck by Thunder attribute attacks.\r\n<COL ffdc78>LV UP: Increases resistance further.</COL>",
+      "Allows you to more easily perform\r\nperfect blocks, just as foes strike.\r\n<COL ffdc78>LV UP: Extends the perfect block\r\ntime window further.</COL>",
+      "Increases damage dealt to Giant enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Increases damage dealt to Cursed enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Increases the damage you deal towards\r\nspirit-type enemies.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases your stun power when your stamina\r\nis above a certain amount, making enemies easier\r\nto stun.\r\n<COL ffdc78>LV UP: Further increases stun power.</COL>",
+      "Reduces loss of enemy attention from over time.\r\n<COL ffdc78>LV UP: Further reduces loss of enemy attention.</COL>",
+      "Increases your physical and magic power\r\nduring rainy weather.\r\n<COL ffdc78>LV UP: Further increases physical/magic power.</COL>",
+      "When a boost is activated, Stamina will recover.\r\n<COL ffdc78>LV UP: Increases amount of stamina recovered.</COL>",
+      "Increases damage dealt to Demihuman enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Decreases damage received from\r\nOgre enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases damage dealt to Skeleton enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Decreases damage received from overblocking.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Decreases likelihood of being staggered\r\nwhen damaged in the air.\r\n<COL ffdc78>LV UP: Decreases likelihood further.</COL>",
+      "Decrease damage received from\r\nDemon enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases the damage you deal towards\r\nconstruct-type enemies.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "Increases the damage you deal towards\r\nbeast-type enemies.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "Decrease damage received from\r\nalchemy-enhanced enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases your phyiscal and magic defense\r\nduring rainy weather.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "After using the Touch action\r\nto assist a party member out of a status abnormality.\r\nTheir Physical and Magick Attack is increased for a period of time.\r\n<COL ffdc78>LV UP: Increases effect duration.</COL>",
+      "Decreases damage received from\r\nSoft enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Decreases damage received from\r\nWinged enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases damage dealt to Undead enemies.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Improves the effectiveness of your shield,\r\nallowing you to easily prevent stronger attacks.\r\n<COL ffdc78>LV UP: Increases Guard Power further.</COL>",
+      "Decreases Stamina consumption while in the air.\r\n<COL ffdc78>LV UP: Decreases Stamina consumption further.</COL>",
+      "Decrease damage received from\r\nCursed enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases your recovery power, and slows the rate\r\nat which your maximum recoverable health decreases.\r\n<COL ffdc78>LV UP: Further increases recovery power.</COL>",
+      "Increases your chance attack power when your\r\nstamina is above a certain amount, making\r\nenraged enemies easier to down.\r\n<COL ffdc78>LV UP: Further increases chance attack power.</COL>",
+      "Increases the threat generation of healing\r\nactions.\r\n<COL ffdc78>LV UP: Further increases threat generation.</COL>",
+      "Decreases the chance of gathering items\r\nbreaking on use.\r\n<COL ffdc78>LV UP: Further decreases chance to break.</COL>",
+      "Recover stamina when avoiding enemy attacks\r\nwith Scar Move.\r\n<COL ffdc78>LV UP: Increases recovered Stamina further.</COL>",
+      "Decreases damage received from\r\nDemihuman enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Recover Stamina when performing a master reload.\r\n<COL ffdc78>LV UP: Increases recovered Stamina further.</COL>",
+      "Decreases damage received from\r\nSkeleton enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases the rate at which you\r\ngain Force Gauge.\r\n<COL ffdc78>LV UP: Increases gain further.</COL>",
+      "Increases the damage of aerial attacks.\r\n<COL ffdc78>LV UP: Increases damage further.</COL>",
+      "Restores Stamina upon successful spell inputs.\r\n<COL ffdc78>LV UP: Increases Stamina restored further.</COL>",
+      "Decrease damage received from\r\nspirit-type enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases your poise when you stamina is above a\r\ncertain amount, making you harder to stagger.\r\n<COL ffdc78>LV UP: Further increases poise.</COL>",
+      "Decreases the amount of stamina consumed by\r\ncustom skills when you stand at death's door.\r\n<COL ffdc78>LV UP: Further decreases stamina consumed.</COL>",
+      "Lowers the movement speed penalty when in\r\nwater or poison pools.\r\n<COL ffdc78>LV UP: Further decreases movement penalty.</COL>",
+      "Gain a portion of spirit when avoiding\r\nenemy attacks with Scar Move.\r\n<COL ffdc78>LV UP: Increase gained amount further.</COL>",
+      "Increases Strength when your Stamina\r\nis above a certain amount.\r\n<COL ffdc78>LV UP: Increases Strength further.</COL>",
+      "Increases the number of arrows that can\r\nbe loaded into the quiver at a time.\r\n<COL ffdc78>LV UP: Increases arrow count further.</COL>",
+      "Decreases damage received from\r\nUndead enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases the rate at which Force Burst\r\napplies elemental debilitations.\r\n<COL ffdc78>LV UP: Increases debilitation rate further.</COL>",
+      "Increases the jump height of your Double Jump.\r\n<COL ffdc78>LV UP: Increases jump height further.</COL>",
+      "Decreases the difficulty of doing Chanting inputs,\r\nmaking it easier to increase the magic's power.\r\n<COL ffdc78>LV UP: Decreases difficulty further.</COL>",
+      "Decrease damage received from\r\nconstruct-type enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Decrease damage received from\r\nbeast-type enemies.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Increases the damage you deal towards\r\nalchemy-enhanced enemies.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "Decreases fall damage taken when falling from\r\nhigh places.\r\n<COL ffdc78>LV UP: Decreases damage further.</COL>",
+      "Extends the duration of Aid/Aid More.\r\n<COL ffdc78>LV UP: Increases effect duration further.</COL>",
+      "Increases attack speed when using Gouge.\r\n<COL ffdc78>LV UP: Increases attack speed further.</COL>",
+      "Decreases chance to be staggered when aiming with\r\nthe bow.\r\n<COL ffdc78>LV UP: Further decreases stagger chance.</COL>",
+      "Decreases Stamina consumption while\r\nchanneling Heal Aura and Holy Aura.\r\n<COL ffdc78>LV UP: Decreases Stamina consumption further.</COL>",
+      "Increases resistance to Lowered Magic\r\nDefense.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Reduces stamina drain from enemies trying to\r\nshake you off.\r\n<COL ffdc78>LV UP: Further decreases stamina drain.</COL>",
+      "Increases the damage dealt by dark attribute\r\nattacks.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "Increases the duration of the spheres left by\r\nmagic arrows with healing or recovery properties.\r\n<COL ffdc78>LV UP: Further increases sphere duration.</COL>",
+      "Increases revenge gauge gains from counter\r\nattacks.\r\n<COL ffdc78>LV UP: Further increases revenge gauge gains.</COL>",
+      "Increases the effectiveness of your chosen status\r\nwhen activating Elixer.\r\n<COL ffdc78>LV UP: Further increases status effectiveness.</COL>",
+      "Increases your physical and magic power\r\nduring full moons.\r\n<COL ffdc78>LV UP: Further increases physical/magic power.</COL>",
+      "When rescuing an incapacitated party member\r\nboth you and the member will receive increased Physical Attack\r\npower for a period of time.\r\n<COL ffdc78>LV UP: Increases effect duration further.</COL>",
+      "Your shield attacks are more likely to stagger\r\nenemies.\r\n<COL ffdc78>LV UP: Further increases stagger rate.</COL>",
+      "Increases the stagger power of your arrows when\r\nstanding at the perfect range.\r\n<COL ffdc78>LV UP: Further increases stagger power.</COL>",
+      "Decreases damage taken while out of stamina.\r\n<COL ffdc78>LV UP: Further decreases damage taken.</COL>",
+      "Increases resistance to Physical\r\nDefense Down.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Decreases the damage you take while airborne.\r\n<COL ffdc78>LV UP: Further decreases damage taken.</COL>",
+      "Increases your magic power when your stamina is\r\nabove a certain amount.\r\n<COL ffdc78>LV UP: Further increases magic power.</COL>",
+      "Increases the chance of causing Holy Drain when\r\nattacking with holy element attacks.\r\n<COL ffdc78>LV UP: Further increases Holy Drain chance.</COL>",
+      "Increases your stun power, making it easier to\r\nstun enemies.\r\n<COL ffdc78>LV UP: Further stun power.</COL>",
+      "Decreases the threat generation of healing\r\nactions.\r\n<COL ffdc78>LV UP: Further decreases threat generation.</COL>",
+      "Increases physical and magic defense\r\nduring full moons.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "When receiving an enchantment,\r\ndamage received by an attack of the same element will be decreased.\r\n<COL ffdc78>LV UP: Further decrease damage taken.</COL>",
+      "Decreases damage taken when grabbed by enemies.\r\n<COL ffdc78>LV UP: Further decreases damage taken.</COL>",
+      "Increases your damage dealt towards parts weak\r\nagainst missile attacks, but reduces\r\nyour damage to parts strong against them.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "Decreases damage taken from holy attacks.\r\n<COL ffdc78>LV UP: Further decreases damage taken.</COL>",
+      "Increases resistance to Curse.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Decreases the chance of staggering from running\r\njumps.\r\n<COL ffdc78>LV UP: Further decreases stagger chance.</COL>",
+      "Increases the duration of levitation.\r\n<COL ffdc78>LV UP: Further increases duration.</COL>",
+      "Increases the chance of causing Darkness when\r\nattacking with dark element attacks.\r\n<COL ffdc78>LV UP: Further increases Darkness chance.</COL>",
+      "Increases your stun power when your health is\r\nabove a certain amount, making it easier to\r\nstun enemies.\r\n<COL ffdc78>LV UP: Further increases stun power.</COL>",
+      "Increases loss of enemy attention from time\r\nelapsing.\r\n<COL ffdc78>LV UP: Further increases loss of enemy attention.</COL>",
+      "Increases the range in which treasure will\r\nappear on your map.\r\n<COL ffdc78>LV UP: Further increases range.</COL>",
+      "Increases endurance while reviving a party member.\r\n<COL ffdc78>LV UP: Further increases amount of endurance.</COL>",
+      "Increases the invulnerability period when you\r\nquick-recover from a knockdown.\r\n<COL ffdc78>LV UP: Further increases invulnerability period.</COL>",
+      "Increases your stagger power when your health is\r\nabove a certain amount, making it\r\neasier to stagger enemies.\r\n<COL ffdc78>LV UP: Further increases stagger power.</COL>",
+      "Decreases the damage you take from dark element\r\nmagic.\r\n<COL ffdc78>LV UP: Further decreases damage taken.</COL>",
+      "Increases your physical/magic defense when your\r\nhealth is above a certain amount.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "Decreases stamina consumption while grabbing onto\r\nenemies.\r\n<COL ffdc78>LV UP: Further decreases stamina consumption.</COL>",
+      "Decreases damage taken from humanoid-type enemies.\r\n<COL ffdc78>LV UP: Further decreases damage taken.</COL>",
+      "Increases the rate at which your magic power\r\nincrease from targeting multiple enemies with Magic Eye.\r\n<COL ffdc78>LV UP: Further increases magic power increase rate.</COL>",
+      "Increases your chance attack power when your\r\nhealth is above a certain amount, increasing your\r\nchance to down enraged enemies.\r\n<COL ffdc78>LV UP: Further increases chance attack power.</COL>",
+      "Decreases threat generation while grabbing onto\r\nenemies.\r\n<COL ffdc78>LV UP: Further decreases threat generation.</COL>",
+      "Allows you to survive an attack with 1 HP\r\nremaining when struck by an attack that would\r\nkill you while below a certain amount of health.\r\nEffect resets on logging out or resting at\r\nan inn.\r\n<COL ffdc78>LV UP: Increases health threshold for effect to trigger.</COL>",
+      "Party members you revive will have increased\r\nmaximum stamina for a period of time.\r\n<COL ffdc78>LV UP: Increases effect duration further.</COL>",
+      "Increases your physical strength when your health\r\nis above a certain amount.\r\n<COL ffdc78>LV UP: Further increases physical strength.</COL>",
+      "Increases the effectiveness of status\r\neffect-inducing arrows.\r\n<COL ffdc78>LV UP: Further increases status effectiveness.</COL>",
+      "Temporarily increases the physical attack power\r\nof allies you revive.\r\n<COL ffdc78>LV UP: Further increases effect duration.</COL>",
+      "Increases the attack power drain of Force Guard.\r\n<COL ffdc78>LV UP: Further increases attack power drain.</COL>",
+      "Increases the speed of your dodge roll.\r\n<COL ffdc78>LV UP: Further increases speed.</COL>",
+      "Increases the damage you deal with holy element\r\nattacks.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases the flight speed of your magic arrows.\r\n<COL ffdc78>LV UP: Further increases flight speed.</COL>",
+      "Increases your chance attack power, making it\r\neasier to down enraged enemies.\r\n<COL ffdc78>LV UP: Further increases chance attack power.</COL>",
+      "Increases stamina recovery while grabbing onto\r\nenemies.\r\n<COL ffdc78>LV UP: Further increases stamina recovery.</COL>",
+      "Increases your maximum health at night.\r\n<COL ffdc78>LV UP: Further increases maximum health.</COL>",
+      "Decreases damage taken from Infected enemies.\r\n<COL ffdc78>LV UP: Further decreases damage taken.</COL>",
+      "Reduces damage taken and makes you harder to\r\nstagger while in the stance for an assisted jump.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Increases your stagger power while above a\r\ncertain amount of stamina, making enemies\r\neasier to stagger.\r\n<COL ffdc78>LV UP: Further increases stagger power.</COL>",
+      "Temporarily increases the magic attack power of\r\nallies you revive.\r\n<COL ffdc78>LV UP: Further increases effect duration.</COL>",
+      "Recovers your stamina after executing Shield\r\nSequence.\r\n<COL ffdc78>LV UP: Further increases stamina recovered.</COL>",
+      "Increases the distance of evasion actions.\r\n<COL ffdc78>LV UP: Further increases distance.</COL>",
+      "Increases magic power when your health is above a\r\ncertain amount.\r\n<COL ffdc78>LV UP: Further increases magic power.</COL>",
+      "Recovers health while you stand at death's door,\r\nbut taking damage will temporarily cancel the\r\neffect.\r\n<COL ffdc78>LV UP: Further increases health recovered.</COL>",
+      "Reduces damage taken while charging attacks.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Increases your maximum stamina.\r\n<COL ffdc78>LV UP: Further increases maximum stamina.</COL>",
+      "Increases your maximum stamina at night.\r\n<COL ffdc78>LV UP: Further increases maximum stamina.</COL>",
+      "Prolongs the duration that infected sprouts are sealed.\r\n<COL ffdc78>LV UP: Increases duration of sealing further.</COL>",
+      "Increases the stagger power of your shield\r\ncounters.\r\n<COL ffdc78>LV UP: Further increases stagger power.</COL>",
+      "Reduces damage taken while reloading arrows.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Reduces the chance of being afflicted with Holy\r\nDrain from holy element attacks.\r\n<COL ffdc78>LV UP: Further reduces affliction chance.</COL>",
+      "Reduces time of vulnerability when staggered\r\nwhile blocking or hitting an enemy.\r\n<COL ffdc78>LV UP: Further reduces vulnerability time.</COL>",
+      "Reduces damage taken while grabbing onto an enemy.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Reduces chance of being staggered by attacks\r\nwhile casting spells.\r\n<COL ffdc78>LV UP: Further reduces chance of being staggered.</COL>",
+      "Increases the amount healed by your Healing Dress.\r\n<COL ffdc78>LV UP: Further healing power.</COL>",
+      "Reduces chance of being staggered by attacks\r\nwhile charging attacks.\r\n<COL ffdc78>LV UP: Further reduces chance of being staggered.</COL>",
+      "Increases the rate at which you alchemize enemies\r\nwith your attacks.\r\n<COL ffdc78>LV UP: Further increases alchemize rate.</COL>",
+      "Increases the height from which you can\r\nsafely fall.\r\n<COL ffdc78>LV UP: Further increases safe fall height.</COL>",
+      "Increases resistance to the corruption status.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases the stun power of your shield attacks.\r\n<COL ffdc78>LV UP: Further increases stun power.</COL>",
+      "Increases the damage you deal towards enemies\r\nnot in combat stance.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Reduces chance of being afflicted by Darkness\r\nfrom dark element attacks.\r\n<COL ffdc78>LV UP: Further reduces chance status affliction.</COL>",
+      "Increases your physical and magic defense when\r\nyour stamina is above a certain amount.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "Reduces damage taken while performing evasive\r\nactions.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Increases resistance to Magic\r\nAttack Down.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Recovers health when you deal the finishing\r\nblow to an enemy.\r\n<COL ffdc78>LV UP: Further increases health recovered.</COL>",
+      "You are no longer affected by wind pressure.",
+      "Increases stamina recovery rate.\r\n<COL ffdc78>LV UP: Further increases stamina recovery rate.</COL>",
+      "Increases damage to infected enemy's growths.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "Increases resistance to Physical\r\nAttack Down.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases attack power when standing at the\r\nperfect range.\r\n<COL ffdc78>LV UP: Further increases attack power.</COL>",
+      "Reduces threat generation from deploying Heal\r\nAura.\r\n<COL ffdc78>LV UP: Further reduces threat generation.</COL>",
+      "Increases maximum health.\r\n<COL ffdc78>LV UP: Further increases maximum health.</COL>",
+      "Increases the damage of drop attacks\r\nperformed from high places.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "Recovers stamina while casting spells.\r\n<COL ffdc78>LV UP: Further increases stamina recovery.</COL>",
+      "Increases the just timing window of tracking\r\ntargets a second time with Magic Eye to\r\nfire a stronger magic arrow.\r\n<COL ffdc78>LV UP: Further increases timing window.</COL>",
+      "Increases poise, making you harder to stagger.\r\n<COL ffdc78>LV UP: Further increases poise.</COL>",
+      "Reduces damage taken from dragon-type enemies.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Decreases the rate at which the spirit gauge drops\r\nduring boost mode.\r\n<COL ffdc78>LV UP: Further decreases reduction rate.</COL>",
+      "Increases damage caused by shield attacks.\r\n<COL ffdc78>LV UP: Further increases damage.</COL>",
+      "Increases the range in which arrows will deal the\r\ngreatest amount of damage.\r\n<COL ffdc78>LV UP: Further increases range.</COL>",
+      "Reduces damage taken.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Increases physical and magic defense.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "Increases damage dealt while grabbing\r\nonto enemies.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases magic power.\r\n<COL ffdc78>LV UP: Further increases magic power.</COL>",
+      "Recovers health when damaging enemies.\r\n<COL ffdc78>LV UP: Further increases health recovered.</COL>",
+      "Slows rate at which your revenge gauge depletes.\r\n<COL ffdc78>LV UP: Further slows depletion.</COL>",
+      "Reduces stamina consumed by custom skills.\r\n<COL ffdc78>LV UP: Further reduces stamina consumption.</COL>",
+      "Increases resistance to Poison.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "When receiving an enchantment,\r\nthe damage dealt to an enemy currently affected by the same\r\nelement's affliction increases.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases physical power.\r\n<COL ffdc78>LV UP: Further increases physical power.</COL>",
+      "Increases stagger power, making it easier to\r\nstagger enemies.\r\n<COL ffdc78>LV UP: Further increases stagger power.</COL>",
+      "Increases the duration of secret cores.\r\n<COL ffdc78>LV UP: Further increses duration.</COL>",
+      "Recovers stamina on a successful Force Gain.\r\n<COL ffdc78>LV UP: Further increases stamina recovered.</COL>",
+      "Increases the rate at which shaking an enraged\r\nenemy drains their stamina.\r\n<COL ffdc78>LV UP: Further increases stamina drain.</COL>",
+      "Reduces damage taken while casting spells.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Increases the tracking power on magic arrows and\r\nallows them to more accurately follow targets.\r\n<COL ffdc78>LV UP: Further increases tracking power.</COL>",
+      "Increases the stagger power of your charged\r\nattacks.\r\n<COL ffdc78>LV UP: Further increases stagger power.</COL>",
+      "Recovers your stamina when using a fully\r\nalchemized Elixer.\r\n<COL ffdc78>LV UP: Further increases stamina recovered.</COL>",
+      "Increases resistance to Slow.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "When receiving an enchantment,\r\nthe chance to apply an elemental affliction is increased.\r\n<COL ffdc78>LV UP: Further increases affliction chance.</COL>",
+      "Increases the duration of holding enemies.\r\n<COL ffdc78>LV UP: Further increases duration.</COL>",
+      "Reduces the damage you take from missile attacks.\r\n<COL ffdc78>LV UP: Further reduces chance of being staggered.</COL>",
+      "Temporarily increases the maximum health of\r\nallies you revive.\r\n<COL ffdc78>LV UP: Further increases effect duration.</COL>",
+      "Reduces damage taken from slash attacks.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Increases time in which you can successfully\r\nescape when grabbed.\r\n<COL ffdc78>LV UP: Further increases escape window.</COL>",
+      "Increases the damage you deal toward\r\nhumanoid-type enemies.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases recovery speed when affected by healing\r\nmagic.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "You are no longer affected by tremors.",
+      "Increases damage dealt toward dragon-type enemies.\r\n<COL ffdc78>LV UP: Further increases damage done.</COL>",
+      "Increases resistance to Sleep.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases damage dealt toward infected enemies.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Reduces damage taken from striking attacks.\r\n<COL ffdc78>LV UP: Further reduces damage taken.</COL>",
+      "Increases resistance to Stun.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases the damage of your basic arrow attacks.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the healing done by Heal Aura, \r\nGreater Heal Aura, and Ride Heal Aura.\r\n<COL ffdc78>LV UP: Further increases resistance.\r\nLV5~6: Increases cast speed.</COL>",
+      "Increases the damage of Shield Blow.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Carve.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Magick Bolt.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Seeker.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Hack.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Alchem.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases damage of Thrust.\r\n<COL ffdc78>LV UP: Increases damage further.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases resistance to Drench.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases the damage of Onslaught.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Explosive Arrows.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases status effect rate.</COL>",
+      "Increases the damage of Blast Bit.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Weaklight.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases status effect rate.</COL>",
+      "Increases the damage of Scarlet Kisses/Biting\r\nWind.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Magick Trap.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases chance attack and exhaust attack power.</COL>",
+      "Increases the healing of True Aid Arrow.\r\n<COL ffdc78>LV UP: Further increases healing.\r\nLV5~6: Increases cast speed.</COL>",
+      "Increases the damage of Demon Slayer.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases chance attack and exhaust\r\nattack power.</COL>",
+      "Increases the damage of Alchem Fuga.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases damage of Air Thrust.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases resistance to Oil Doused.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases the damage of Guard Break/Strong Guard\r\nBreak.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Arrowhead Strike.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases status effect rate.</COL>",
+      "Increases the damage of Saint Aura, \r\nGreater Saint Aura, and Ride Saint Aura.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Force Burst.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases chance attack and exhaust attack power.</COL>",
+      "Increases the damage of Chaotic Strike/Great\r\nChaotic Strike.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases chance attack and exhaust attack power.</COL>",
+      "Increases the damage of Magick Cracker.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of Forward Kick.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases the damage of\r\nDemon Slash/True Demon Slash.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stun power.</COL>",
+      "Increases the damage of Elixer.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increases damage of Fall Thrust.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases resistance to Skill Stifling.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases the damage of Gouge.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stun power.</COL>",
+      "Increases physical and magic defense while aiming\r\nyour bow.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "Decreases damage from magic attacks temporarily\r\nafter reviving a party member.\r\n<COL ffdc78>LV UP: Further extends effect duration.</COL>",
+      "Slows rate at which maximum recoverable health\r\ndecreases from attacks while guarding.\r\n<COL ffdc78>LV UP: Further slows rate of decrease.</COL>",
+      "Increases physical and magic defense and makes\r\nyou harder to stagger while dashing/dash jumping.\r\n<COL ffdc78>LV UP: Further increases defense/stagger resist.</COL>",
+      "Increases physical and magic defense while\r\nLevitating.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "Increases maximum stamina temporarily after\r\nleaving the White Dragon Temple.\r\n<COL ffdc78>LV UP: Further increases maximum stamina.</COL>",
+      "Recovers stamina when just timing a charge\r\nattack. Reduces stamina consumption for just\r\ntimed custom skills.\r\n<COL ffdc78>LV UP: Further increases stamina recovered.</COL>",
+      "Increases physical and magic defense when\r\nattracting enemy attention as a Tank.\r\n<COL ffdc78>LV UP: Further increases defenses.</COL>",
+      "Increases maximum health.\r\n<COL ffdc78>LV UP: Further Increases maximum health.</COL>",
+      "Increases resistance to Subdued.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases physical attack temporarily after\r\nbreaking enemy guard.\r\n<COL ffdc78>LV UP: Further increases effect duration.</COL>",
+      "Increases damage of Keensight shots.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases damage dealt by the shockwave\r\ncreated when cancelling Field Shift.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases the damage of Shield Counter.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases chance of inflicting status abnormalities.</COL>",
+      "Increases the damage of Roundhouse Kick.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases the damage of Magick Cracker.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases stagger power.</COL>",
+      "Increased Stamina recovery amount\r\non targets hit by or around recovery field.\r\n<COL ffdc78>LV UP: Further increases recovered amount.\r\nLV5~6: Increases effect duration.</COL>",
+      "Increases the damage of Devastate.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases the damage of Alchemical Radius.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases the damage of Thrust More.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases resistance to Petrify.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases the damage of Dire Onslaught.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases blow power.</COL>",
+      "When you revive a party member they will\r\nhave increased Physical Defense for a period of time.\r\n<COL ffdc78>LV UP: Increases effect duration further.</COL>",
+      "When landing the finishing blow on an enemy,\r\nyour Stamina recovers.\r\n<COL ffdc78>LV UP: Further increase recovered Stamina.</COL>",
+      "When attacking, attacks draw more enemy attention.\r\n<COL ffdc78>LV UP: Further increase threat generation.</COL>",
+      "Chance attack power increases, and\r\nit becomes easier to down enraged enemies.\r\n<COL ffdc78>LV UP: Increases chance attack.</COL>",
+      "Blow power increases, making it\r\neasier to stagger enemies.\r\n<COL ffdc78>LV UP: Increases blow power.</COL>",
+      "Increases Magick Defense power.\r\n<COL ffdc78>LV UP: Further increases Magick Defense.</COL>",
+      "Increases Physical Defense power.\r\n<COL ffdc78>LV UP: Further increases Physical Defense.</COL>",
+      "Endurance rises, and it becomes more\r\ndifficult for enemies to stagger you.\r\n<COL ffdc78>LV UP: Increases endurance further.</COL>",
+      "Reduces the damage of elemental attacks\r\n(Fire/Ice/Lightning/Holy/Darkness).\r\n<COL ffdc78>LV UP: Further decreases damage received.</COL>",
+      "Increases resistance to Goldify.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases the guard power of the shield\r\nmaking it easier to withstand stronger attacks.\r\n<COL ffdc78>LV UP: Further increases guard power.</COL>",
+      "Increases the damage of basic arrow attacks.\r\n<COL ffdc78>LV UP: Further increases damage.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases the recovery amount of\r\nHeal Aura / Greater Heal Aura / Ride Heal Aura.\r\n<COL ffdc78>LV UP: Further increases recovery amount.\r\nLV5~6: Increases endurance while aura is deployed.</COL>",
+      "Increases the amount of damage dealt by shield blow.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases the amount of damage dealt by Scarlet Kisses.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Magick Bolts.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Seeker Arrows.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases the damage gained upon a successful Just Release.</COL>",
+      "Increases damage of Hack.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Alchemy.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Thrust.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases resistance to Fire Defense Down.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases damage of Onslaught.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Exploding Arrows.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Blast Bits.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Weak Light.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increase chance and exhaust attack.</COL>",
+      "Increases damage of Hundred Kisses and Helm Splitter.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increase chance and exhaust attack.</COL>",
+      "Increases damage of Magick Trap.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases duration of Magick Trap.</COL>",
+      "Increases recovery amount of True Aid Arrow.\r\n<COL ffdc78>LV UP: Further increases recovery amount.\r\nLV5~6: Increases recovery amount bonus gained upon a successful \r\nJust Release</COL>",
+      "Increases damage of Inverse Slash.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases stun power.</COL>",
+      "Increases damage of Alchemical Fuga.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Air Thrust.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases resistance to Ice Defense Down.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases damage of Guard Break/Strong Guard Break.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases stun power.</COL>",
+      "Increases the damage of Arrowhead Strike.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of the following:\r\nHoly Aura/Greater Holy Aura/Ride Holy Aura.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases status affliction accumulation.</COL>",
+      "Increases the damage of Force Burst.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases blow power.</COL>",
+      "Increases the damage of Carve/Triple Cut.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases stun power.</COL>",
+      "Increases the damage of Magick Cracker.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases casting speed.</COL>",
+      "Increases the damage of Front Kick.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases the damage of Demon Slash/True Demon Slash.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases damage of Elixir.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases the damage of Fall Thrust.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.</COL>",
+      "Increases resistance to Thunder Defense Down.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases the damage of Gouge.\r\n<COL ffdc78>LV UP: Further increases damage dealt.\r\nLV5~6: Increases chance and exhaust attack.",
+      "Increases maximum Stamina.\r\n<COL ffdc78>LV UP: Further increases maximum Stamina.</COL>",
+      "Increases Magick power.\r\n<COL ffdc78>LV UP: Further increases Magick power.</COL>",
+      "Enemies are staggered more easily when\r\nattacking with the shield.\r\n<COL ffdc78>LV UP: Further increases blow power.</COL>",
+      "Increases strength.\r\n<COL ffdc78>LV UP: Further increases strength.</COL>",
+      "Increases resistance against\r\nBurn/Freeze/Electrify/Holy Drain/Blind.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Increases Magickal Attack power for a\r\nperiod of time when assisting and reviving party members.\r\n<COL ffdc78>LV UP: Increases effect duration further.</COL>",
+      "Increases the damage of attacks while climbing.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases damage of aerial attacks.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases damage dealt to enemies when\r\nthe weapon is enchanted.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases resistance to Holy Defense Down.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "Reduces damage taken while charging an attack.\r\n<COL ffdc78>LV UP: Further decreases damage received.</COL>",
+      "しじま射ちのダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加\r\nLV5～6でチャンス攻力と疲労攻力が増加</COL>",
+      "フィールドシフト解除時の衝撃波のダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加\r\nLV5～6でチャンス攻力と疲労攻力が増加</COL>",
+      "シールドシーケンスのダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加\r\nLV5～6でチャンス攻力と疲労攻力が増加</COL>",
+      "回し蹴りのダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加\r\nLV5～6でチャンス攻力と疲労攻力が増加</COL>",
+      "マジックトラップのダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加\r\nLV5～6で詠唱速度が上昇</COL>",
+      "奮わせ直魔矢の回復量が増加する\r\n<COL ffdc78>LV UP毎に回復量がより増加\r\nLV5～6で効果範囲が拡大</COL>",
+      "広角斬のダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加\r\nLV5～6でチャンス攻力と疲労攻力が増加</COL>",
+      "アルケム・ラディウスのダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加\r\nLV5～6でチャンス攻力と疲労攻力が増加</COL>",
+      "スラスト・モールのダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加\r\nLV5～6でチャンス攻力と疲労攻力が増加</COL>",
+      "Increases resistance to Dark Defense Down.\r\n<COL ffdc78>LV UP: Further increases resistance.</COL>",
+      "強連撃のダメージ量が増加する\r\n<COL ffdc78>LV UP毎にダメージがさらに増加\r\nLV5～6でチャンス攻力と疲労攻力が増加</COL>",
+      "達人装填成功時に増加する弓射ちの矢の威力が増加する\r\n<COL ffdc78>LV UP毎にダメージがより増加</COL>",
+      "ヒールオーラまたはセイントオーラ展開中\r\n自身の物理防御力と魔法防御力が増加する\r\n<COL ffdc78>LV UP毎に物理/魔法防御力がより増加</COL>",
+      "アトラクト/モアアトラクトの\r\nスタミナ消費量が軽減される\r\n<COL ffdc78>LV UP毎にスタミナ消費量がさらに減少</COL>",
+      "転身のスタミナ消費量が軽減される\r\n<COL ffdc78>LV UP毎にスタミナ消費量がさらに減少</COL>",
+      "バックムーブのスタミナ消費量が軽減される\r\n<COL ffdc78>LV UP毎にスタミナ消費量がさらに減少</COL>",
+      "助真の魔眼、弱体魔弓による\r\nシークレットコア出現時間が大幅に延長される\r\n<COL ffdc78>LV UP毎に出現時間がより延長</COL>",
+      "魔人斬り、真・魔人斬りによる\r\nリベンジゲージ消費時に少しゲージが残る\r\n<COL ffdc78>LV UP毎にゲージ残量が増加</COL>",
+      "錬成値が最大の状態でエリクシルを発動すると、\r\n一定時間、物理防御力と魔法防御力が上昇する\r\n<COL ffdc78>LV UP毎に効果時間がより上昇</COL>",
+      "攻撃時のスピリットゲージの蓄積量が増加\r\n<COL ffdc78>LV UP毎にゲージ蓄積量がより増加</COL>",
+      "Increases recovery speed from Poison.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "えぐり突きのスタミナ消費量が軽減される\r\n<COL ffdc78>LV UP毎に軽減量がより増加</COL>",
+      "Increases recovery speed from Slow.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Sleep.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Stun.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Drenched.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Oil Doused.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Seal.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Subdued.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases time to full petrification when\r\nafflicted with Petrify.\r\n<COL ffdc78>LV UP: Further increases time to petrification.</COL>",
+      "Increases time to full petrification when\r\nafflicted with Goldify.\r\n<COL ffdc78>LV UP: Further increases time to petrification.</COL>",
+      "Increases recovery speed from Burning.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Freeze.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Darkness.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Fire Defense Down.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Ice Defense Down.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Thunder Defense\r\nDown.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Holy Defense Down.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Dark Defense Down.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Physical Attack\r\nDown.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Physical Defense\r\nDown.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Magic Attack Down.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Increases recovery speed from Magic Defense Down.\r\n<COL ffdc78>LV UP: Further increases recovery speed.</COL>",
+      "Sets Battle BGM to \"Proof of a Hero\"\r\n(Monster Hunter).",
+      "Sets Battle BGM to \"Devils Never Cry\"\r\n(Devil May Cry).",
+      "Sets Battle BGM to \"Japan (Ryu)\"\r\n(Street Fighter).",
+      "Sets Battle BGM to \"Dr. Wily Stage 1\" (Megaman).",
+      "Sets Battle BGM to \"Plains BGM\"\r\n(Ghosts 'n Goblins).",
+      "Increases maximum health of pawns in your party.\r\n<COL ffdc78>LV UP: Further increases maximum health.</COL>",
+      "Increases maximum stamina of pawns in your party.\r\n<COL ffdc78>LV UP: Further increases maximum stamina.</COL>",
+      "Increases physical power of pawns in your party.\r\n<COL ffdc78>LV UP: Further increases physical power.</COL>",
+      "Increases magic power of pawns in your party.\r\n<COL ffdc78>LV UP: Further increases magic power.</COL>",
+      "Increases physical defense of pawns in your party.\r\n<COL ffdc78>LV UP: Further increases physical defense.</COL>",
+      "Increases magic defense of pawns in your party.\r\n<COL ffdc78>LV UP: Further increases magic defense.</COL>",
+      "Increases damage dealt toward held-down enemies.\r\n<COL ffdc78>LV UP: Further increases damage dealt.</COL>",
+      "Increases maximum recoverable health of pawns in\r\nyour party when an enemy is slain.\r\n<COL ffdc78>LV UP: Further increases maximum recoverable health.</COL>",
+      "You are unaffected by wind pressure.",
+      "You are unaffected by tremors.",
+      "Increases the duration of mineral bath effects.\r\n<COL ffdc78>LV UP: Further increases duration.</COL>",
+      "Increases the range in which gathering points\r\nappear on your map.",
+      "Increases the efficacy of healing items.\r\n<COL ffdc78>LV UP: Further increases efficacy.</COL>",
+      "Increases the effect duration of items granting\r\nbuffs.\r\n<COL ffdc78>LV UP: Further increases effect duration.</COL>",
+      "Decreases the chance that gathering items will\r\nbreak on use.\r\n<COL ffdc78>LV UP: Further decreases break chance.</COL>",
+      "Lowers the movement speed penalty when in\r\nwater or poison pools.\r\n<COL ffdc78>LV UP: Further decreases movement penalty.</COL>",
+      "Increases the range in which treasure will\r\nappear on your map.",
+      "Allows you to survive an attack with 1 HP\r\nremaining when struck by an attack that would\r\nkill you while below a certain amount of health.\r\nEffect resets on logging out or resting at\r\nan inn.\r\n<COL ffdc78>LV UP: Increases health threshold for effect to trigger.</COL>",
+      "Increases the height from which you can\r\nsafely fall.\r\n<COL ffdc78>LV UP: Further increases safe fall height.</COL>",
+      "Decreases the weight of equipped items.\r\n<COL ffdc78>LV UP: Further decreases item weight.</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

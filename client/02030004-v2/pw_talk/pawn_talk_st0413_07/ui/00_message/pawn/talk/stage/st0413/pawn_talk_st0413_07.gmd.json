@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "だだっ広い遺跡ですねぇ\r\nこりゃあデカイ魔物も十分くつろげますよ",
+      "――ん？　この感じ――\r\nここは少々竜力が溜まってやがるようです",
+      "床に描かれた模様から察するに\r\n覚者さまと関係がある場所じゃねぇでしょうか\r\nいつの時代の覚者さまかは知りませんが"
+     ]
+    }
+   }
+  }
+ }
+}

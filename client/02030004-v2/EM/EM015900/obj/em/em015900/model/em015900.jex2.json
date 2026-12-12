@@ -1,0 +1,192 @@
+{
+ "class": "rJointEx2",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "joint_ex2": {
+    "V3": {
+     "records": [
+      {
+       "jnt_no": 54,
+       "ref_jnt_no": 5,
+       "axis": 5,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 55,
+       "ref_jnt_no": 6,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 56,
+       "ref_jnt_no": 7,
+       "axis": 2,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 57,
+       "ref_jnt_no": 8,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 58,
+       "ref_jnt_no": 9,
+       "axis": 5,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 59,
+       "ref_jnt_no": 10,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 60,
+       "ref_jnt_no": 11,
+       "axis": 2,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 61,
+       "ref_jnt_no": 12,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 62,
+       "ref_jnt_no": 14,
+       "axis": 5,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.25,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 63,
+       "ref_jnt_no": 15,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 64,
+       "ref_jnt_no": 18,
+       "axis": 5,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.25,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 65,
+       "ref_jnt_no": 19,
+       "axis": 1,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 66,
+       "ref_jnt_no": 16,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 67,
+       "ref_jnt_no": 17,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 68,
+       "ref_jnt_no": 20,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      },
+      {
+       "jnt_no": 69,
+       "ref_jnt_no": 21,
+       "axis": 7,
+       "limit_axis": 0,
+       "rate": 0.5,
+       "twist_rate": 0.0,
+       "rot_add": [0.0, 0.0, 0.0],
+       "limit_min": 0.0,
+       "limit_max": 0.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

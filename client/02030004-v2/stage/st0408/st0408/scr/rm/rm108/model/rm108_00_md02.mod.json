@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 643,
+     "polygon_num": 680,
+     "texture_num": 0,
+     "bounding_sphere": [3.5391846, 3064.2544, -11488.514, 11895.63],
+     "bounding_box": [-3626.5002, 2317.363, -22792.098, 0.0, 3633.5786, 3811.1458, -184.93042, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [3.5391846, 3064.2544, -11488.514, 11895.632]
+      }
+     ],
+     "materials": [
+      "SCR002_Albd__31"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 643,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2815938614,
+       "index_ofs": 0,
+       "index_num": 2040,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 642,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [3.5391846, 3064.2544, -11488.514, 11895.63],
+         "aabb": [-3626.5002, 2317.363, -22792.098, 0.0, 3633.5786, 3811.1458, -184.93042, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.5391846, 3064.2544, -11488.514, 1.0, 3630.0396, 746.89136, 11303.583, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:12860-bytes:sha256-of-text:e0b08adc3758733d",
+     "indices": "omitted:base64:4080-bytes:sha256-of-text:529dcf56a475e909"
+    }
+   }
+  }
+ }
+}

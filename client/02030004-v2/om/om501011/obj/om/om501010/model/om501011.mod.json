@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 219,
+     "polygon_num": 266,
+     "texture_num": 0,
+     "bounding_sphere": [8.302437, 52.05429, 42.267944, 149.89749],
+     "bounding_box": [-92.5596, -8.211641, -69.18414, 0.0, 109.164474, 112.32022, 153.72003, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [8.302437, 52.05429, 42.267944, 161.9466]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__4"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 219,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 798,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 218,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [8.302437, 52.05429, 42.267944, 149.89749],
+         "aabb": [-92.5596, -8.211641, -69.18414, 0.0, 109.164474, 112.32022, 153.72003, 0.0],
+         "obb": [0.8025825, 0.24075541, -0.5458004, 0.0, 0.4870182, 0.2639206, 0.83256185, 0.0, -0.34449175, 0.93401426, -0.094565794, 0.0, -17.98954, 26.24369, 16.037632, 1.0, 129.84694, 82.64644, 60.2595, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:5256-bytes:sha256-of-text:b4d9aa78699d7217",
+     "indices": "omitted:base64:1596-bytes:sha256-of-text:891e050a2c5bac20"
+    }
+   }
+  }
+ }
+}

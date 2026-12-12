@@ -1,0 +1,994 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "cb4995482b5199cfade63bdad90048bdaa7bdf1e0798245a5156706dea30c783"
+     },
+     "groups": [
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 10
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1759.9023,
+              "bottom": -231.5852,
+              "vertex": [414.70984, -231.5852, -61458.945, 0.0, 3169.0703, -231.5852, -61458.945, 0.0, 3169.0703, -231.5852, -66013.375, 0.0, 414.70984, -231.5852, -66013.375, 0.0],
+              "concave_cross_pos": [1741.8901, -231.5852, -64586.2, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1569.6875,
+              "bottom": -428.55566,
+              "vertex": [-1086.9382, -428.55566, -61241.6, 0.0, 913.06177, -428.55566, -61241.6, 0.0, 913.06177, -428.55566, -63241.6, 0.0, -1086.9382, -428.55566, -63241.6, 0.0],
+              "concave_cross_pos": [-136.9383, -428.55566, -62191.6, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1921.4434,
+            "bottom": -231.5852,
+            "vertex": [-1693.5431, -231.5852, -56860.47, 0.0, 3295.481, -231.5852, -56856.902, 0.0, 3295.481, -231.5852, -66734.44, 0.0, -1704.1702, -231.5852, -66748.73, 0.0],
+            "concave_cross_pos": [1741.8901, -231.5852, -64586.2, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1569.6875,
+            "bottom": -428.55566,
+            "vertex": [-1086.9382, -428.55566, -61241.6, 0.0, 913.06177, -428.55566, -61241.6, 0.0, 913.06177, -428.55566, -63241.6, 0.0, -1086.9382, -428.55566, -63241.6, 0.0],
+            "concave_cross_pos": [-136.9383, -428.55566, -62191.6, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -523.76904,
+              "vertex": [-2382.9434, -523.76904, -68798.79, 0.0, 3347.911, -523.76904, -68764.27, 0.0, 5883.749, -523.76904, -71816.73, 0.0, -2323.9626, -523.76904, -70909.94, 0.0],
+              "concave_cross_pos": [34.085876, -523.76904, -69859.94, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -63.944336,
+              "vertex": [2682.3296, -63.944336, -71318.31, 0.0, 6031.989, -63.944336, -70631.78, 0.0, 6431.341, -63.944336, -72780.6, 0.0, 2682.3296, -63.944336, -73318.31, 0.0],
+              "concave_cross_pos": [3632.3296, -63.944336, -72268.31, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2968.4736,
+            "bottom": -523.76904,
+            "vertex": [-4500.3115, -523.76904, -66983.29, 0.0, 4005.6328, -523.76904, -66932.0, 0.0, 8106.327, -523.76904, -73985.484, 0.0, -4234.592, -523.76904, -73050.38, 0.0],
+            "concave_cross_pos": [-385.71686, -523.76904, -69859.94, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -63.944336,
+            "vertex": [2682.3296, -63.944336, -71318.31, 0.0, 6031.989, -63.944336, -70631.78, 0.0, 6431.341, -63.944336, -72780.6, 0.0, 2682.3296, -63.944336, -73318.31, 0.0],
+            "concave_cross_pos": [3632.3296, -63.944336, -72268.31, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2117.5935,
+              "bottom": -176.12451,
+              "vertex": [709.7604, -176.12451, -73655.51, 0.0, 2827.354, -176.12451, -73655.51, 0.0, 2827.354, -176.12451, -81879.37, 0.0, 709.7604, -176.12451, -81879.37, 0.0],
+              "concave_cross_pos": [1718.557, -176.12451, -74664.33, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2117.5935,
+            "bottom": -176.12451,
+            "vertex": [-708.9719, -176.12451, -73405.62, 0.0, 2827.354, -176.12451, -73655.51, 0.0, 2827.354, -176.12451, -83251.31, 0.0, -1203.042, -176.12451, -82825.484, 0.0],
+            "concave_cross_pos": [1718.557, -176.12451, -74664.33, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870916,
+       "ids": [
+        {
+         "area": 824,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -589.16504,
+              "vertex": [-2454.5327, -589.16504, -34017.527, 0.0, 3276.3218, -589.16504, -33983.01, 0.0, 4193.912, -589.16504, -37116.848, 0.0, -2395.5518, -589.16504, -36128.676, 0.0],
+              "concave_cross_pos": [1009.6001, -589.16504, -35241.168, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -26.69812,
+              "vertex": [2199.1543, -26.69812, -36550.48, 0.0, 3749.3433, -26.69812, -36540.945, 0.0, 4155.888, -26.69812, -38203.953, 0.0, 2751.7776, -26.69812, -38689.08, 0.0],
+              "concave_cross_pos": [3149.1543, -26.69812, -37500.48, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2910.7927,
+            "bottom": -589.16504,
+            "vertex": [-4054.8542, -589.16504, -28931.633, 0.0, 4285.8086, -589.16504, -28881.422, 0.0, 8065.1826, -589.16504, -39236.4, 0.0, -3921.013, -589.16504, -37388.887, 0.0],
+            "concave_cross_pos": [1009.6001, -589.16504, -35241.168, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2495.4883,
+            "bottom": 147.11133,
+            "vertex": [2045.3276, 147.11133, -36389.117, 0.0, 6224.8467, 147.11133, -35192.164, 0.0, 6723.1357, 147.11133, -38213.676, 0.0, 2045.3276, 147.11133, -38884.61, 0.0],
+            "concave_cross_pos": [4209.66, 147.11133, -37188.086, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 824,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 6
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 1318.8125,
+              "bottom": -205.80469,
+              "vertex": [-2459.9526, -205.80469, -39419.92, 0.0, 2232.4536, -205.80469, -39419.92, 0.0, 2232.4536, -205.80469, -42513.42, 0.0, -2459.9526, -205.80469, -42513.42, 0.0],
+              "concave_cross_pos": [635.6984, -205.80469, -40916.67, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 1726.1866,
+            "bottom": -205.80469,
+            "vertex": [-3184.6821, -205.80469, -38942.145, 0.0, 2957.183, -205.80469, -38942.145, 0.0, 2954.9187, -205.80469, -43269.273, 0.0, -3189.4077, -205.80469, -43258.543, 0.0],
+            "concave_cross_pos": [635.6984, -205.80469, -40916.67, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -160.16211,
+            "vertex": [-981.7922, -160.16211, -37890.883, 0.0, 1039.513, -160.16211, -38218.67, 0.0, 1020.14246, -160.16211, -40038.688, 0.0, -979.85767, -160.16211, -40038.688, 0.0],
+            "concave_cross_pos": [-29.857773, -160.16211, -38988.688, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 824,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 7
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3626.0986,
+              "bottom": -888.8408,
+              "vertex": [396.21448, -888.8408, -45611.11, 0.0, 9362.889, -888.8408, -45611.11, 0.0, 9362.889, -888.8408, -51914.96, 0.0, 396.21448, -888.8408, -51914.96, 0.0],
+              "concave_cross_pos": [678.3117, -888.8408, -46561.11, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3626.0986,
+            "bottom": -888.8408,
+            "vertex": [-1525.4229, -888.8408, -43462.973, 0.0, 9362.889, -888.8408, -43458.285, 0.0, 9369.355, -888.8408, -54377.883, 0.0, -1515.6626, -888.8408, -54377.883, 0.0],
+            "concave_cross_pos": [678.3117, -888.8408, -46561.11, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 824,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2396.7268,
+              "bottom": -627.8215,
+              "vertex": [-3884.562, -627.8215, -17229.75, 0.0, 3651.7866, -627.8215, -19571.99, 0.0, 3586.874, -627.8215, -25003.924, 0.0, -3884.562, -627.8215, -25003.924, 0.0],
+              "concave_cross_pos": [-779.24286, -627.8215, -21199.36, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3244.517,
+            "bottom": -627.8215,
+            "vertex": [-5211.732, -627.8215, -15753.633, 0.0, 4990.4385, -627.8215, -16127.175, 0.0, 4902.562, -627.8215, -26382.709, 0.0, -5211.732, -627.8215, -26382.709, 0.0],
+            "concave_cross_pos": [-779.24286, -627.8215, -21199.36, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870920,
+       "ids": [
+        {
+         "area": 824,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 14
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3407.6963,
+              "bottom": -155.47498,
+              "vertex": [-1299.9486, -155.47498, -84246.65, 0.0, 1079.9858, -155.47498, -84199.86, 0.0, 1221.1489, -155.47498, -91379.61, 0.0, -1158.7861, -155.47498, -91426.41, 0.0],
+              "concave_cross_pos": [-279.59668, -155.47498, -89078.4, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3407.6963,
+            "bottom": -155.47498,
+            "vertex": [-1299.9486, -155.47498, -84246.65, 0.0, 1079.9858, -155.47498, -84199.86, 0.0, 1221.1489, -155.47498, -91379.61, 0.0, -1158.7861, -155.47498, -91426.41, 0.0],
+            "concave_cross_pos": [-89.400024, 548.37317, -87763.125, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 536870921,
+       "ids": [
+        {
+         "area": 824,
+         "group": 9,
+         "split_x": 0,
+         "split_z": 5
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -589.16504,
+              "vertex": [-2454.5327, -589.16504, -34017.527, 0.0, 3276.3218, -589.16504, -33983.01, 0.0, 4193.912, -589.16504, -37116.848, 0.0, -2395.5518, -589.16504, -36128.676, 0.0],
+              "concave_cross_pos": [605.03754, -589.16504, -35261.516, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -26.69812,
+              "vertex": [2199.1543, -26.69812, -36550.48, 0.0, 3802.652, -26.69812, -36558.668, 0.0, 4219.504, -26.69812, -38141.336, 0.0, 2751.7776, -26.69812, -38689.08, 0.0],
+              "concave_cross_pos": [3193.2717, -26.69812, -37434.89, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2910.7927,
+            "bottom": -589.16504,
+            "vertex": [-4054.8542, -589.16504, -28931.633, 0.0, 4285.8086, -589.16504, -28881.422, 0.0, 8065.1826, -589.16504, -39236.4, 0.0, -3921.013, -589.16504, -37388.887, 0.0],
+            "concave_cross_pos": [1043.781, -133.76868, -33559.586, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2495.4883,
+            "bottom": 147.11133,
+            "vertex": [2045.3276, 147.11133, -36389.117, 0.0, 6224.8467, 147.11133, -35192.164, 0.0, 6723.1357, 147.11133, -38213.676, 0.0, 2045.3276, 147.11133, -38884.61, 0.0],
+            "concave_cross_pos": [4209.659, 394.85547, -37119.89, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

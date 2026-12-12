@@ -1,0 +1,181 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0201\\ev135\\fsm\\st0201ev135",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0531",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0506",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0021",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0504",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0503",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0501",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0505",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0020",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0013",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0012",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0003",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0008",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0007",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0004",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0011",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\em021000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0532",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0201\\ev135\\st0201_ev135_n0501",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0201\\ev135\\st0201_ev135_n0004",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0201\\ev135\\st0201_ev135_n0020",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0201\\ev135\\st0201_ev135_n0013",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0201\\ev135\\st0201_ev135_n0007",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0201\\ev135\\st0201_ev135_n0021",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_ingamedemo\\bgm_st0201_ev135",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0201\\ev135",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0201\\ev135",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0535",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\sdl\\st0201ev135_day",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\st0201ev135",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n6000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\sdl\\st0201ev135_night",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0534",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0201\\ev135\\fsm\\n0533",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0201\\ev135\\st0201_ev135_n5002",
+   "type_id": 377338879,
+   "quality": 2
+  }
+ ]
+}

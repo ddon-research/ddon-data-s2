@@ -1,0 +1,166 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "33d54a5e09abd0dcb85e4c634471b446d03fffe7776c4b2c415b004112ac1ead"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3923420956,
+       "hash_b": 49811019,
+       "name": "CYCLE_QUEST_INFO_31",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3633103395,
+       "hash_b": 164608994,
+       "name": "CYCLE_QUEST_INFO_31ex1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 929082020,
+       "hash_b": 3655904752,
+       "name": "CYCLE_QUEST_INFO_31ex2",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3749362540,
+       "hash_b": 3888320192,
+       "name": "CYCLE_QUEST_INFO_32",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 946765877,
+       "hash_b": 2952776848,
+       "name": "CYCLE_QUEST_INFO_32ex1",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3615680690,
+       "hash_b": 2144918146,
+       "name": "CYCLE_QUEST_INFO_32ex2",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3441078460,
+       "hash_b": 3140095673,
+       "name": "CYCLE_QUEST_INFO_33",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1741636039,
+       "hash_b": 3455050174,
+       "name": "CYCLE_QUEST_INFO_33ex1",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2284005696,
+       "hash_b": 499709868,
+       "name": "CYCLE_QUEST_INFO_33ex2",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2990179212,
+       "hash_b": 4140042647,
+       "name": "CYCLE_QUEST_INFO_34",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 584778328,
+       "hash_b": 955130933,
+       "name": "CYCLE_QUEST_INFO_34ex1",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3442961119,
+       "hash_b": 3905499687,
+       "name": "CYCLE_QUEST_INFO_34ex2",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2690287708,
+       "hash_b": 2855078382,
+       "name": "CYCLE_QUEST_INFO_35",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2105197482,
+       "hash_b": 1526597915,
+       "name": "CYCLE_QUEST_INFO_35ex1",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2459347757,
+       "hash_b": 2329485065,
+       "name": "CYCLE_QUEST_INFO_35ex2",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lost Order",
+      "アーク目撃の影響を受けてか、レスタニアにて\r\nこれまでにない異質な気配が感じられるようになった\r\n騎士団は異質な気配を警戒している\r\nしばらくの間、特別迎撃態勢をとることにした\r\n覚者諸君においては、各自充分な備えをもって\r\nこれに対処してほしい",
+      "白竜神殿・商店区付近のコーネリアを訪ね\r\n異形な魔物の気配について尋ねよ",
+      "特別迎撃態勢宣告",
+      "謎の敵の出現の兆しがある、今より迎撃態勢を\r\n告知する、協力を申し出た覚者は最優先で\r\n対処に応じてくれ、騎士団も協力を惜しまない",
+      "",
+      "迎撃態勢進行中",
+      "レスタニアで謎の敵が目撃されている\r\n覚者は異質な魔物に対して\r\n十分な警戒と備えを持って対処せよ",
+      "レスタニアで謎の敵影が目撃され\r\n襲撃報告も入ってきている\r\n各自、最悪の状況を想定して行動せよ\r\n白竜は言う「覚者とは抜き身の刃、研がねば腐る」\r\nいまこそその力、研ぎ澄ますのだ",
+      "迎撃態勢進行中",
+      "レスタニアで謎の敵が目撃されている\r\n強敵ではあるが、手負いの状態との報告もある\r\nチャンスを逃さず対処せよ",
+      "レスタニア全土で謎の敵影が目撃され\r\n襲撃報告も入ってきている\r\nなお一部の遭遇者によれば、敵の動きに怯みのような\r\n違和感を感じたとある\r\nこれは千載一遇のチャンスかも知れない\r\n相手が弱っているなら、容赦なく対処し排除せよ",
+      "迎撃態勢解除　戦況分析中",
+      "事態は一定の収束をみた、迎撃態勢は解除する\r\n覚者の協力については報酬を用意している\r\n集計結果を待ってほしい",
+      "",
+      "戦果報酬配分中",
+      "覚者への報酬が確定した\r\n白竜の盾としての充分な活躍に感謝する\r\n有事の際はまた協力を請う",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "083c30a97c81cc8e3af17e60ddbde52c55c5fedb5cec2793506c7206cc022d60"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4003087647,
+       "hash_b": 68582209,
+       "name": "q40000041_00_41",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4003087647,
+       "hash_b": 68582209,
+       "name": "q40000041_00_41",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Suspicious Glance",
+      "この間、野良仕事中に視線を感じてハッと振り返ったんだ\r\nすると、<LQEM>が<LQVA>体、じっとこっちの様子を伺ってるじゃないか！\r\nもう肝が冷えて仕事どころじゃなかったよ\r\n頼む、何とかしてくれ！"
+     ]
+    }
+   }
+  }
+ }
+}

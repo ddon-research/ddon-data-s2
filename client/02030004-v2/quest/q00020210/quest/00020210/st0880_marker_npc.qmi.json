@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 880,
+     "stage_no_name": "始まりの洞〈382〉",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-6.460308, 1522.0571, -19695.156],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [342.8251, 1522.274, -19774.691],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-220.64482, 1522.109, -19705.744],
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [-407.404, 1521.3915, -19559.36],
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [-7.825248, 1521.5493, -19961.367],
+       "group_no": 2,
+       "unique_id": 0
+      },
+      {
+       "pos": [744.30634, 1521.4717, -20134.434],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [-566.5856, 1521.4935, -20105.6],
+       "group_no": 2,
+       "unique_id": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

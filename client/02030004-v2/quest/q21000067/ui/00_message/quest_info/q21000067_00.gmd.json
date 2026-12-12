@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9fdfcd7b6d45d686224d1dc038680b82661615ea5da591fea54292c4630c43fe"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1616799433,
+       "hash_b": 2464411025,
+       "name": "q21000067_00_386",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1616799433,
+       "hash_b": 2464411025,
+       "name": "q21000067_00_386",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1616799433,
+       "hash_b": 2464411025,
+       "name": "q21000067_00_386",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1616799433,
+       "hash_b": 2464411025,
+       "name": "q21000067_00_386",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 358303013,
+       "hash_b": 3526721081,
+       "name": "q21000067_00_1166",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2366554962,
+       "hash_b": 2248077190,
+       "name": "q21000067_00_1167",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3956177579,
+       "hash_b": 707959489,
+       "name": "q21000067_00_1168",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1939602652,
+       "hash_b": 2113473406,
+       "name": "q21000067_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Guardian of Ancient Remains",
+      "【納品討伐クエスト】\r\n依頼者に高価なアイテムを渡し\r\n珍しい敵の居場所を聞き出す",
+      "<NAME AREA>にいる何者かが\r\nエリア内で取得できる珍しいアイテムを求めている",
+      "興味半分で森の遺跡に近づいちゃいけないぜ\r\n滅多に人の手が入らないからな\r\n魔物が好き放題できる場所なんだよ\r\n見た目が美しいだけに、もったいない話だね\r\nどこかに遺跡を守っている\r\n兄妹がいるって話を聞いたけどな――",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)",
+      "指定された場所へ魔物を探しに行く",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 126,
+     "polygon_num": 200,
+     "texture_num": 0,
+     "bounding_sphere": [0.000015258789, 27.065186, -3.8146973e-6, 130.63934],
+     "bounding_box": [-127.925446, 0.575439, -127.92545, 0.0, 127.925476, 53.55493, 127.925446, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.000015258789, 27.065186, -3.8146973e-6, 182.84297]
+      }
+     ],
+     "materials": [
+      "VFX004M_AlTp_D__12"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 126,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 545087543,
+       "index_ofs": 0,
+       "index_num": 600,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 125,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.000015258789, 27.065186, -3.8146973e-6, 130.63934],
+         "aabb": [-127.925446, 0.575439, -127.92545, 0.0, 127.925476, 53.55493, 127.925446, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.000015258789, 27.065186, -3.8146973e-6, 1.0, 127.92546, 26.489746, 127.925446, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:3024-bytes:sha256-of-text:c20d193f8e80e0ab",
+     "indices": "omitted:base64:1200-bytes:sha256-of-text:4773b3038886e6d6"
+    }
+   }
+  }
+ }
+}

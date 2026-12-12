@@ -1,0 +1,244 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "366fca726f554dba996c1c3809f431702454dff0584d95145bf8c2c7976b37a8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3143842111,
+       "hash_b": 1431739979,
+       "name": "mr_msg_score",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3417664093,
+       "hash_b": 578370861,
+       "name": "mr_msg_total",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 414376481,
+       "hash_b": 1396222845,
+       "name": "mr_msg_element",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2571486709,
+       "hash_b": 1282463024,
+       "name": "mr_msg_finish",
+       "link": 18
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 504367463,
+       "hash_b": 2136599442,
+       "name": "mr_msg_get",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2280551352,
+       "hash_b": 1349356190,
+       "name": "mr_msg_lobby",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2156021536,
+       "hash_b": 4158902047,
+       "name": "mr_msg_no_reward",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2708531675,
+       "hash_b": 1549139257,
+       "name": "mr_msg_no_element",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4279728319,
+       "hash_b": 1908775344,
+       "name": "mr_msg_times",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2257281956,
+       "hash_b": 3201791179,
+       "name": "mr_msg_sum",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2268325500,
+       "hash_b": 1086603143,
+       "name": "mr_msg_deathpenalty",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 660420203,
+       "hash_b": 2448906672,
+       "name": "mr_msg_tec_score",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1971899464,
+       "hash_b": 1019395673,
+       "name": "mr_msg_tec_score_best",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2144630176,
+       "hash_b": 2741680829,
+       "name": "mr_msg_tab_reward",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4145366958,
+       "hash_b": 3753336835,
+       "name": "mr_msg_tab_score",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3598085067,
+       "hash_b": 2224116832,
+       "name": "mr_msg_head_timebonus",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2034660557,
+       "hash_b": 2134132279,
+       "name": "mr_msg_head_timebonus_powered",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1209485755,
+       "hash_b": 2099795139,
+       "name": "mr_msg_head_reward_normal",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 4281801193,
+       "hash_b": 4088372372,
+       "name": "mr_msg_head_reward_parts",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1324975777,
+       "hash_b": 269283618,
+       "name": "mr_msg_head_reward_opcs",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2701167111,
+       "hash_b": 3740096043,
+       "name": "mr_msg_title_en",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3702542411,
+       "hash_b": 1204622296,
+       "name": "mr_msg_title_jp",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1350178641,
+       "hash_b": 3266789924,
+       "name": "mr_msg_parts_break",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3750020899,
+       "hash_b": 3602483022,
+       "name": "mr_msg_result_reward",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Total Score",
+      "Grand Total Score",
+      "項目",
+      "Complete",
+      "を獲得！",
+      " seconds left until you return",
+      "報酬はありません",
+      "項目はありません",
+      "回数",
+      "小計",
+      "死亡ペナルティ",
+      "Technical Score",
+      "Best Technical Score",
+      "報酬",
+      "スコア詳細",
+      "残タイムスコア",
+      "タイムボーナス",
+      "基本報酬",
+      "部位破壊報酬",
+      "<OPCS>報酬",
+      "Mission Result",
+      "ミッションリザルト",
+      "部位破壊",
+      "リザルト報酬を獲得！"
+     ]
+    }
+   }
+  }
+ }
+}

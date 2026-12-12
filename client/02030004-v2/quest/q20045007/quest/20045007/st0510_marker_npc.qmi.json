@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 510,
+     "stage_no_name": "Hobolic Cave",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [941.2822, 765.6988, -19170.562],
+       "group_no": 1,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

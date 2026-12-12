@@ -1,0 +1,62 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\photo",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "fe1ce90a9dd200d288f9d2adefc79b3a93e2775515acc82d1ec3d1e56a03d9d5",
+    "zlib": "eJzVk19IFFEUxu/u+l/TxQehHuJCRWQhmmwQRrXs+q/cdttdNvLB6e54d3dyZu46e0eySEifliiiECotJZLMzKLAhx6MrKDXHrIIpHDN3hSix6Du6JUcXcGwID/4mDO/c+bewwdT63EDq80ClsrO3cRwKXM2q4P4DD2Bw/N9x+eJTltkaGxx3vj6x+y2yosvkyeLObMyj1bFpp40DlzbzpmNeRIfrxp+drdvP2cZzNr3959CyeKKY5xlMo/YDuWcutTaizjLYh7ufBuxJEucOmfGXj0O+2zvgQ/2JGc5zEecl7ccLg6d7+Msl/nFI09JpvvqwChneQbbHJwD78qn3nCWz9x6UJvYemNQmuSsgHmustv5sepV6Btnm5jvdeTaLzTtOlfEoytknu737agJlQ7t5qyIOXX09XgH3DdWa/m9y5/qJxP4yyoC/0b5a5zLWccd2fxpSdOzpmGZYOMpY41zeeD/UiHY+DL+74JlzLakzlrH2fEYoUSI6lIzFuKapFIzkUkkYiIiUgSFtOEVUCOybIJnCVEkdQUiuvkKkSiKkBBNDMlhXRFUXVk2GW8XNCkaMx9AJSovrhPRkMKJcDqeBuLFhRKoDTcjioS4JFJd43eu1lTZCav1JDVCTAvJhLSwRLCGQBC1YOgzeqCOtaBPRu1YAx4jQD+hiGLQyDKB9erC08vCcbFAdFUSEZWICgMxolGR4VTnnVTXg1TXlVRX//TzW18eXp+5fXOm+zEYv+9y+lxeD3R5y/bAhqC7DO4tr3BAZ0MD9NfX1gUD0F8dqPaHqt1lwK2hKFF3JqCbRBUEvaosqbgUzK8Ia4ygQADLWKT8Je18egoDoobx/MYULNQJVkLKMlBhuB2mP2vm6eDXnhHwCxBXQ84AAAAA"
+   }
+  },
+  {
+   "path": "ui\\00_message\\ui\\photo_frame",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33440,
+   "stream": {
+    "sha256": "9f62c0197301ec319be696e76cd3895c4bb0428bc01d36429af3fb8c2a9e6911",
+    "zlib": "eJxz93VhYGJmZEAG3FC8G4h7gJgdiENSK0rCU5PA8m/if6hbchREwdSDdFsuibwun6w8RxAqxgTEF33XZ+pVcCxSgooxAzHLNr6ZHMLRKcZQMRYgttozN1h5xf2vLlAxViB+726zmPVwj3EoVIwNiFdnMn51nNfZmQYVA7mrbtIC1vSvt/zLoWIcQLxcs/n1Ir6c+x1QMU4gLrqkJN2Sai85EyrGBcR+k9b2b1wjPWsVA30AMw3MZMQhDgobVhLN4mQYWoCLYXAAJiqbx4LEZmOgDfgPBAx0AhwMQwMUZOSX5MenFSXmpsabGZoYoQsYowuYoAuYoguYoQuYowtYoAtYogmYGqALGKIIWBqbGzD45eelMvjkp+cruIEEGTxSE4tKoGzPvJLUvOJUBZ/MvFSoUHBBYlF2TmZeOpTvl1peDJPKyE/OhrLdcoAklO0M1J2bWJKZDJfLL08tgnKc8kvzSiqhHABmPqQeAAAAAAA="
+   }
+  },
+  {
+   "path": "ui\\04_photo\\finder_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33928
+  },
+  {
+   "path": "ui\\04_photo\\photo_samnail",
+   "type_id": 2013850128,
+   "quality": 2,
+   "offset": 36728
+  },
+  {
+   "path": "ui\\04_photo\\frame\\frameblank_AM_NOMIP",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 36752
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 36792
+  },
+  {
+   "path": "ui\\00_common\\numpager",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 62184
+  },
+  {
+   "path": "ui\\04_photo\\photo",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 63504
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c25cc163139a48fa569c7e517249c06a6033f59be2dfd5caa3feaf55763ea058"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2591109805,
+       "hash_b": 318542327,
+       "name": "q00020230_00_55",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2591109805,
+       "hash_b": 318542327,
+       "name": "q00020230_00_55",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3198600452,
+       "hash_b": 3358858014,
+       "name": "q00020230_00_2158",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 653476723,
+       "hash_b": 2684324513,
+       "name": "q00020230_00_2159",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3630595325,
+       "hash_b": 1744334425,
+       "name": "q00020230_00_2157",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 794244688,
+       "hash_b": 4150276785,
+       "name": "q00020230_00_2160",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3297590527,
+       "hash_b": 1492586959,
+       "name": "q00020230_00_2162",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1557707400,
+       "hash_b": 255623280,
+       "name": "q00020230_00_2163",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3070406695,
+       "hash_b": 2695602958,
+       "name": "q00020230_00_2161",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3150422840,
+       "hash_b": 620028851,
+       "name": "q00020230_00_2165",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 596780367,
+       "hash_b": 1933537804,
+       "name": "q00020230_00_2164",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Restoration Requirements",
+      "原始の雫を探し求め、峡谷の奥地へ向かう",
+      "始まりの洞へ向かう",
+      "Speak with Garada",
+      "＜原始の雫＞を探すためキンガル峡谷の奥地へ向かう",
+      "魔物を討伐する",
+      "開いた洞窟の奥へ向かう",
+      "＜原始の雫＞を入手する",
+      "始まりの洞へ戻る",
+      "ロイグに憑依した黒騎士を倒す",
+      "Return to Audience Chamber and speak with The White Dragon"
+     ]
+    }
+   }
+  }
+ }
+}

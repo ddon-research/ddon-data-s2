@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "水の音が聞こえますね――\r\n地上に比べるとひんやりします",
+      "近くに鉱石を採掘できる場所が\r\nあるかもしれません\r\nピッケルの予備はお持ちですか？",
+      "侵食の度合は洞窟によって違うのでしょうか\r\n棲みつく魔物の数や種類、地質、構造――\r\n一体何の要素が影響しているのか――",
+      "突然魔物が飛びだしてくるかもしれませんよ\r\nほら、その岩の後とか――！",
+      "はやく洞窟から抜けたいですね"
+     ]
+    }
+   }
+  }
+ }
+}

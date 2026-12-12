@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "53082e219f9538c8c4e3cb9e77b204d5be6f84a0ef5533227d6168029923b8df"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3154941962,
+       "hash_b": 1438795112,
+       "name": "PAWNREACTION_MSG_IF_PARTY",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 810355184,
+       "hash_b": 1463353642,
+       "name": "PAWNREACTION_MSG_IF_QCLEAR",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3704546911,
+       "hash_b": 512317195,
+       "name": "PAWNREACTION_MSG_IF_LVUP",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 170448801,
+       "hash_b": 148712140,
+       "name": "PAWNREACTION_MSG_IF_ADEATH",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1329277585,
+       "hash_b": 3122779583,
+       "name": "PAWNREACTION_MSG_IF_WAIT_LOBBY",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 193988065,
+       "hash_b": 239969716,
+       "name": "PAWNREACTION_MSG_IF_WAIT_FIELD",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1996317968,
+       "hash_b": 136090119,
+       "name": "PAWNREACTION_MSG_IF_WAIT_LAB",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1849016676,
+       "hash_b": 596283801,
+       "name": "PAWNREACTION_MSG_IF_ENDBATTLE",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2919697102,
+       "hash_b": 3635279063,
+       "name": "PAWNREACTION_MSG_TITLE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4036057080,
+       "hash_b": 174753479,
+       "name": "PAWNREACTION_MSG_CAPTION_CHARACTAR",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1557359061,
+       "hash_b": 355204947,
+       "name": "PAWNREACTION_MSG_BUTTON_DECIDE",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1068288603,
+       "hash_b": 2555310360,
+       "name": "PAWNREACTION_MSG_BUTTON_CANCEL",
+       "link": 2
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2987068094,
+       "hash_b": 2824457067,
+       "name": "PAWNREACTION_MSG_NONE",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Met Party Members",
+      "Quest Clear",
+      "Level Up",
+      "Player Death",
+      "Waiting on Lobby",
+      "Waiting on Adventure",
+      "Waiting on Craft",
+      "End of Combat",
+      "Customize Pawn Reactions",
+      "Personality：",
+      "OK",
+      "Cancel",
+      "None"
+     ]
+    }
+   }
+  }
+ }
+}

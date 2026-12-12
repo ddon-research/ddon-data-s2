@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c670fbaa1499e422f969a8f114cb76e28a00c67bc067e7779f0193a1d3555587"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3538430614,
+       "hash_b": 3097301452,
+       "name": "q20105008_00_429",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3538430614,
+       "hash_b": 3097301452,
+       "name": "q20105008_00_429",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3538430614,
+       "hash_b": 3097301452,
+       "name": "q20105008_00_429",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3538430614,
+       "hash_b": 3097301452,
+       "name": "q20105008_00_429",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 522339486,
+       "hash_b": 1755948956,
+       "name": "q20105008_00_1183",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Urgent Inspection: Deenan Woods Treasure Expedition",
+      "探索者の障害となる\r\n魔物の討伐に協力する",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "貴重な財宝を探し求める者が\r\n様々な場所をうろついているようだ\r\n各地にて覚者の協力を求めているとの事",
+      "Defeat the encountered dangerous enemy"
+     ]
+    }
+   }
+  }
+ }
+}

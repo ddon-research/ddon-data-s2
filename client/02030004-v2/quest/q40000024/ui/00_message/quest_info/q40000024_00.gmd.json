@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5af4e08063180e64605830ff6141370acece75a0c02f80a5ed30b22da5e72027"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 668196754,
+       "hash_b": 3290168328,
+       "name": "q40000024_00_24",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 668196754,
+       "hash_b": 3290168328,
+       "name": "q40000024_00_24",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Rags to Riches",
+      "<LQEM>に襲われて怪我をした知人に討伐を頼まれてさ\r\nそれを引き受けてほしいってわけだ。倒して連絡くれたら謝礼の半分を渡すよ\r\n俺がもう２体倒したから残り<LQVA>体をよろしく"
+     ]
+    }
+   }
+  }
+ }
+}

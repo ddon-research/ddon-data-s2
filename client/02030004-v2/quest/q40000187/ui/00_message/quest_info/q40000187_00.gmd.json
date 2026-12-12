@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8f11a6c51bbfb4da2f1caa4c8430ead245be94f3650f97b4fca03903987d9e45"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3318153923,
+       "hash_b": 130607058,
+       "name": "q40000187_00_187",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3318153923,
+       "hash_b": 130607058,
+       "name": "q40000187_00_187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ゾマに安全を！",
+      "ゾマはまぁ、フロンティアだけあって危険も多いですな！\r\nそこで、恐ろしい<LQEM>を<LQVA>体やっつけてはくれませんかな\r\nもちろん、戦ってくれた戦士様にはゾマを代表して礼をいたしますぞ"
+     ]
+    }
+   }
+  }
+ }
+}

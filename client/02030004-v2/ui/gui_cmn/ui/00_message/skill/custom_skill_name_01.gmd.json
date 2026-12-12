@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "90d72e3e2daa61b20fad638b39120a8dbdf372591a326d463809e590e51a8beb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3162108978,
+       "hash_b": 3478421533,
+       "name": "CUSTOM_SKILL_NAME_01_8",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3776395255,
+       "hash_b": 2164200648,
+       "name": "CUSTOM_SKILL_NAME_01_12",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3592592084,
+       "hash_b": 1698213665,
+       "name": "CUSTOM_SKILL_NAME_01_10",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 389374534,
+       "hash_b": 530860572,
+       "name": "CUSTOM_SKILL_NAME_01_13",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1315673379,
+       "hash_b": 3936190566,
+       "name": "CUSTOM_SKILL_NAME_01_15",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1343041136,
+       "hash_b": 2159440403,
+       "name": "CUSTOM_SKILL_NAME_01_9",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 536924005,
+       "hash_b": 4200854005,
+       "name": "CUSTOM_SKILL_NAME_01_11",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3091841170,
+       "hash_b": 1975967410,
+       "name": "CUSTOM_SKILL_NAME_01_14",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 183774808,
+       "hash_b": 1153715207,
+       "name": "CUSTOM_SKILL_NAME_01_18",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2407296433,
+       "hash_b": 2416010587,
+       "name": "CUSTOM_SKILL_NAME_01_16",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4241914857,
+       "hash_b": 3684635347,
+       "name": "CUSTOM_SKILL_NAME_01_19",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2036217856,
+       "hash_b": 257571727,
+       "name": "CUSTOM_SKILL_NAME_01_17",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3773987879,
+       "hash_b": 219222630,
+       "name": "CUSTOM_SKILL_NAME_01_120",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 847174847,
+       "hash_b": 1355128301,
+       "name": "CUSTOM_SKILL_NAME_01_121",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Blink Strike",
+      "Tusk Toss",
+      "Cymbal Attack",
+      "Skyward Lash",
+      "Hindsight Slash",
+      "Downthrust",
+      "Sheltered Spike",
+      "Compass Slash",
+      "Moving Castle",
+      "Intimate Strike",
+      "Flowing Sword Flash",
+      "Brave's Raid",
+      "Pierce Slash",
+      "Flowing Shield Spiral"
+     ]
+    }
+   }
+  }
+ }
+}

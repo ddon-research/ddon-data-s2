@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8004f29d5f2c599ba7ad4113dcb9d28d9e9e56a630dd57f5eaab5eefcc5e4919"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1083835614,
+       "hash_b": 856561027,
+       "name": "CUSTOM_SKILL_COMMAND_06_68",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2809905556,
+       "hash_b": 1759287159,
+       "name": "CUSTOM_SKILL_COMMAND_06_72",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4064360806,
+       "hash_b": 3762604098,
+       "name": "CUSTOM_SKILL_COMMAND_06_74",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2380709357,
+       "hash_b": 3240639437,
+       "name": "CUSTOM_SKILL_COMMAND_06_71",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1494298377,
+       "hash_b": 1415417365,
+       "name": "CUSTOM_SKILL_COMMAND_06_69",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3203459651,
+       "hash_b": 261033185,
+       "name": "CUSTOM_SKILL_COMMAND_06_73",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3955888817,
+       "hash_b": 2266452948,
+       "name": "CUSTOM_SKILL_COMMAND_06_75",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2490209850,
+       "hash_b": 2793119835,
+       "name": "CUSTOM_SKILL_COMMAND_06_70",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3243732680,
+       "hash_b": 786693998,
+       "name": "CUSTOM_SKILL_COMMAND_06_76",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1479854210,
+       "hash_b": 704999529,
+       "name": "CUSTOM_SKILL_COMMAND_06_78",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3638314271,
+       "hash_b": 1236296952,
+       "name": "CUSTOM_SKILL_COMMAND_06_77",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1103094613,
+       "hash_b": 1297542143,
+       "name": "CUSTOM_SKILL_COMMAND_06_79",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1196011512,
+       "hash_b": 448727377,
+       "name": "CUSTOM_SKILL_COMMAND_06_137",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3729828306,
+       "hash_b": 2797635786,
+       "name": "CUSTOM_SKILL_COMMAND_06_138",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "Charge. Press the assigned button and wait for the\r\ncharge to finish.",
+      "セットボタンを押して詠唱、詠唱完了で発動\r\n発動後、爆発が出るまでに<PADM>左スティック上下<KEYM>移動キー<KC MOVE_FORWARD><KC MOVE_BACKWARD></KEYM>で攻撃範囲調整",
+      "セットボタンを押して詠唱、詠唱完了で氷塊発現\r\n発現後、<KC ATTACK1><PADM>または<ICON PAD_L2>か<ICON PAD_R2></PADM>を押すと射出\r\n<KC TOUCH>を押すと氷塊解除",
+      "セットボタンを押して詠唱、詠唱完了で魔法杭発現\r\n発現後、再度セットボタンを押すと放電開始"
+     ]
+    }
+   }
+  }
+ }
+}

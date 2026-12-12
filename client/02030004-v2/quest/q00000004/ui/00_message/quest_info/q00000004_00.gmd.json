@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ba4c2ac23d08deb320f44e84035f899d10b90cb3516ac4627104409ae3167577"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2300610115,
+       "hash_b": 2491681771,
+       "name": "q00000004_00_5",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2300610115,
+       "hash_b": 2491681771,
+       "name": "q00000004_00_5",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3384805061,
+       "hash_b": 3863407591,
+       "name": "q00000004_00_963",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2000088877,
+       "hash_b": 3631083734,
+       "name": "q00000004_00_964",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2274825464,
+       "hash_b": 507419632,
+       "name": "q00000004_00_965",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2709250268,
+       "hash_b": 98917682,
+       "name": "q00000004_00_1539",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1292115654,
+       "hash_b": 2411339995,
+       "name": "q00000004_00_966",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1609490258,
+       "hash_b": 4259494346,
+       "name": "q00000004_00_1537",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Soldiers of the Rift",
+      "In order to acquire a pawn, head to\r\nthe Pawn Settlement and complete the challenge",
+      "Go to the village of Tel using the\r\nPortcrystal and hear what Alfred has to say",
+      "Check the area information with Alfred",
+      "Go through the Hunters' Secret Passage and head to the Pawn Settlement",
+      "Get information in the Pawn Settlement",
+      "Register and set the Pawn Cathedral Portcrystal",
+      "Speak with Alvar"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "class": "rEmEffectTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_effect_table": {
+    "V258": {
+     "head": {
+      "dmy": 0
+     },
+     "records": []
+    }
+   }
+  }
+ }
+}

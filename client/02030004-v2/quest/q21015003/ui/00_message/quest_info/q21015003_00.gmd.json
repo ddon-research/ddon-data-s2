@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "925a7e94904fc585100a9acd54e18b165fd1910de0e5b933aad1f0d291c2b64a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2696386461,
+       "hash_b": 1575287991,
+       "name": "q21015003_00_591",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2696386461,
+       "hash_b": 1575287991,
+       "name": "q21015003_00_591",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2696386461,
+       "hash_b": 1575287991,
+       "name": "q21015003_00_591",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2696386461,
+       "hash_b": 1575287991,
+       "name": "q21015003_00_591",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 912347647,
+       "hash_b": 2757412562,
+       "name": "q21015003_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "To the Faraway Child",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "ダナの人々は粗雑で荒々しいばかりと\r\n思われているかもしれないが、\r\n繊細で優しい村人もいる――数は少ないが\r\n彼らのか細い声に、耳を傾けられるのは\r\nおそらく、よそ者くらいのものだろう",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

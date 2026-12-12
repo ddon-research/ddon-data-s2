@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ad64b3c26407b3cfbbd1f2eb2635bc04fbc63a3a8f58f0122297b24a9833e1c2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 89124443,
+       "hash_b": 3538048952,
+       "name": "TUTORIAL_STEP_60",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1893559915,
+       "hash_b": 2329439402,
+       "name": "TUTORIAL_STEP_388",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4126021006,
+       "hash_b": 347159710,
+       "name": "TUTORIAL_STEP_61",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3901286428,
+       "hash_b": 3709074709,
+       "name": "TUTORIAL_STEP_389",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1707263847,
+       "hash_b": 1219957428,
+       "name": "TUTORIAL_STEP_416",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1860459438,
+       "hash_b": 289735808,
+       "name": "TUTORIAL_STEP_190",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 469309838,
+       "hash_b": 2229037547,
+       "name": "TUTORIAL_STEP_218",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>他覚者との《パーティープレイ》が解放されました！</COL>\r\n\r\n他の覚者とパーティーを組むには\r\n３通りの方法があります\r\n\r\nあなた自身がパーティーリーダーとなって\r\n他のプレイヤーに参加要請を出す場合と\r\nゲストとして他のパーティーに参加する場合、\r\nそして自動マッチング機能《クイックパーティー》を\r\n使う場合です",
+      "<COL ffdc78>【自分がリーダーとなってパーティーを作る場合】</COL>\r\n\r\n拠点にいる<COL ffdc78>《冒険仲介係》</COL>か\r\nゲームメニュー《パーティー》の<COL ffdc78>《パーティー管理》</COL>\r\nから行います\r\n\r\n《プレイヤー検索》で参加してほしいプレイヤーに\r\n<COL ffdc78>《パーティー要請》</COL>を出してください\r\n\r\nジョブ、レベルなど細かい設定での検索も可能です",
+      "また、下記の方法でもパーティーに誘えます\r\n\r\n＜プレイヤーキャラクターに話しかける＞\r\n　【<KC TOUCH>】で選択し会話メニューから誘う\r\n\r\n＜チャットログから誘う＞\r\n　チャットログを【<KC UI_RT>】で拡大後【<KC KEY_UP>／<KC KEY_DOWN>】で\r\n　発言者名を選択して誘う",
+      "<COL ffdc78>【誰かのパーティーに参加したい場合】</COL>\r\n\r\n他のプレイヤーから<COL ffdc78>《パーティー要請》</COL>を\r\n出してもらう必要があります\r\n\r\nパーティー要請を受けると画面中央にアナウンスが\r\n表示されるので、操作に従いパーティーに\r\n参加しましょう",
+      "<COL ffdc78>【クイックパーティーを利用する場合】</COL>\r\n\r\nゲームメニュー<COL ffdc78>《クイックパーティー》</COL>の利用で\r\n同じ目的のプレイヤーと簡単にパーティーを\r\n組むことができます\r\n\r\n遊びたいクエストやエリアを指定し、待つだけで\r\n自動的にマッチングされるため、ぜひ活用ください",
+      "パーティーが編成されると\r\n必ずパーティーリーダーが設定されます\r\n\r\n<COL ffdc78>体力ゲージに【Ｌ】マークが\r\nついている人がリーダーです</COL>\r\n\r\nリーダーには、パーティークエストの進行度や\r\nレスタニアの世界状況など、ゲーム進行に\r\n関わるさまざまな決定権があります",
+      "パーティーリーダーが誰なのか\r\n冒険時は必ず確認しましょう\r\n\r\n<COL ffdc78>リーダーが不在の場合は冒険が進行できません</COL>\r\n\r\n白竜神殿かリムストーンのある拠点施設内\r\nに戻り、《パーティー管理》から\r\n新しいリーダーを決めてください"
+     ]
+    }
+   }
+  }
+ }
+}

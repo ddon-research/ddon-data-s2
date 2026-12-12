@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f4a67b6d5ebdfc2071a7b186bfa4da276982c7123ec7b96c86a3f3c438d00235"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2461271710,
+       "hash_b": 2052333163,
+       "name": "q60217000_00_176",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2461271710,
+       "hash_b": 2052333163,
+       "name": "q60217000_00_176",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3818453887,
+       "hash_b": 2766368238,
+       "name": "q60217000_00_2419",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3929837148,
+       "hash_b": 3430733310,
+       "name": "q60217000_00_2420",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1919485995,
+       "hash_b": 2612479041,
+       "name": "q60217000_00_2421",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2077064456,
+       "hash_b": 4079549521,
+       "name": "q60217000_00_2418",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Kingal Canyon Trial: 水面を舞う影",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm details from <NPC 2705> in <SPOT 879>",
+      "問題となる場所を調査する",
+      "諸悪の根源となる魔物を討伐する",
+      "Report to <NPC 2705> in <SPOT 879>"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4cc7583961deaaffb7f31d638ce8c1ee566961a515b70dd29ba14c2346261591"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2818148441,
+       "hash_b": 576228091,
+       "name": "AREA_RANK_REWARD_9",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2031447740,
+       "hash_b": 3846942017,
+       "name": "AREA_RANK_REWARD_68",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1802855788,
+       "hash_b": 3114446136,
+       "name": "AREA_RANK_REWARD_69",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1825866467,
+       "hash_b": 1175815378,
+       "name": "AREA_RANK_REWARD_70",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2125760819,
+       "hash_b": 452756651,
+       "name": "AREA_RANK_REWARD_71",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1209308483,
+       "hash_b": 4291265568,
+       "name": "AREA_RANK_REWARD_72",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1517592211,
+       "hash_b": 2737734745,
+       "name": "AREA_RANK_REWARD_73",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 626306467,
+       "hash_b": 4005593975,
+       "name": "AREA_RANK_REWARD_74",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 926197363,
+       "hash_b": 2989064974,
+       "name": "AREA_RANK_REWARD_75",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 26524163,
+       "hash_b": 1460831109,
+       "name": "AREA_RANK_REWARD_76",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1195041023,
+       "hash_b": 3638719510,
+       "name": "AREA_RANK_REWARD_201",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2771202982,
+       "hash_b": 3652980973,
+       "name": "AREA_RANK_REWARD_202",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1307607214,
+       "hash_b": 3648402244,
+       "name": "AREA_RANK_REWARD_203",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3128136533,
+       "hash_b": 3674265883,
+       "name": "AREA_RANK_REWARD_204",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 35256658,
+       "hash_b": 2260703344,
+       "name": "AREA_RANK_REWARD_328",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"Dreed Watchtower\"",
+      "New powerful enemy at \"White Sands Riverbank\"",
+      "Unblock area \"Howling Wind Cave\"",
+      "Introduction to \"Seeker\" Job Master",
+      "Support goods rank up",
+      "Unblock area \"Catacombs\"",
+      "Open \"Betland East Side\" and \"West Gritten Passage\"",
+      "New powerful enemy at \"The Songstress' Cliff Perch\"",
+      "Support goods rank up",
+      "Release \"Dowe Valley\" Portcrystals",
+      "New powerful enemy at \"Bowered Stone Statues\"",
+      "Unblock area \"Forsaken Well\"",
+      "New powerful enemy at \"Forsaken Well\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

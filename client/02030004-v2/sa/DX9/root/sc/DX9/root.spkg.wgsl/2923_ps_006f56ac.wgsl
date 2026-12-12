@@ -1,0 +1,208 @@
+struct Output {
+    @location(0) out_8_0_: vec4<f32>,
+}
+
+var<private> v0_: vec4<f32>;
+var<private> v1_: vec4<f32>;
+var<private> v2_: vec4<f32>;
+var<private> v3_: vec4<f32>;
+var<private> v4_: vec4<f32>;
+var<private> v5_: vec4<f32>;
+var<private> v6_: vec4<f32>;
+var<private> v7_: vec4<f32>;
+@group(1) @binding(0) 
+var t0_: texture_2d<f32>;
+@group(1) @binding(1) 
+var s0_: sampler;
+var<private> r0_: vec4<f32>;
+@group(0) @binding(0) 
+var<uniform> c: array<vec4<f32>, 256>;
+var<private> r1_: vec4<f32>;
+@group(1) @binding(2) 
+var t1_: texture_2d<f32>;
+@group(1) @binding(3) 
+var s1_: sampler;
+var<private> r2_: vec4<f32>;
+@group(1) @binding(4) 
+var t2_: texture_2d<f32>;
+@group(1) @binding(5) 
+var s2_: sampler;
+var<private> r3_: vec4<f32>;
+@group(1) @binding(6) 
+var t3_: texture_cube<f32>;
+@group(1) @binding(7) 
+var s3_: sampler;
+var<private> oC0_: vec4<f32>;
+
+@fragment 
+fn main(@location(2) in_v0_: vec4<f32>, @location(3) in_v1_: vec4<f32>, @location(4) in_v2_: vec4<f32>, @location(5) in_v3_: vec4<f32>, @location(6) in_v4_: vec4<f32>, @location(7) in_v5_: vec4<f32>, @location(8) in_v6_: vec4<f32>, @location(9) in_v7_: vec4<f32>) -> Output {
+    v0_ = in_v0_;
+    v1_ = in_v1_;
+    v2_ = in_v2_;
+    v3_ = in_v3_;
+    v4_ = in_v4_;
+    v5_ = in_v5_;
+    v6_ = in_v6_;
+    v7_ = in_v7_;
+    let _e17 = v7_;
+    let _e22 = textureSample(t0_, s0_, _e17.xy);
+    r0_ = _e22;
+    let _e25 = r0_;
+    let _e28 = v0_;
+    r0_.x = (_e25.wwww * _e28.wwww).x;
+    let _e35 = v0_;
+    let _e38 = r0_;
+    let _e43 = c[2];
+    r0_.y = ((_e35.wwww * -(_e38.wwww)) + _e43.xxxx).y;
+    let _e51 = r0_;
+    r1_ = select(vec4<f32>(-1f, -0f, -0.49803922f, 1f).yyyy, vec4<f32>(-1f, -0f, -0.49803922f, 1f).xxxx, (_e51.yyyy >= vec4(0f)));
+    let _e71 = r1_;
+    if ((((_e71.x < 0f) || (_e71.y < 0f)) || (_e71.z < 0f)) || (_e71.w < 0f)) {
+        discard;
+    }
+    let _e86 = c[3];
+    let _e90 = v6_;
+    let _e92 = (-(_e86.xxyz) + _e90.xxyz);
+    r0_.y = _e92.y;
+    r0_.z = _e92.z;
+    r0_.w = _e92.w;
+    let _e101 = r0_;
+    let _e102 = _e101.yzww;
+    let _e109 = _e102.xyz;
+    let _e113 = (_e102 * vec4(inverseSqrt(dot(_e109, _e109))));
+    r1_.x = _e113.x;
+    r1_.y = _e113.y;
+    r1_.z = _e113.z;
+    let _e122 = v7_;
+    let _e127 = textureSample(t1_, s1_, _e122.xy);
+    r2_ = _e127;
+    let _e130 = v7_;
+    let _e135 = textureSample(t2_, s2_, _e130.xy);
+    r3_ = _e135;
+    let _e138 = r3_;
+    let _e146 = (_e138.xwyw + vec4<f32>(-1f, -0f, -0.49803922f, 1f).zzzz);
+    r0_.y = _e146.y;
+    r0_.z = _e146.z;
+    let _e153 = r0_;
+    let _e155 = r0_;
+    let _e156 = (_e153 + _e155);
+    r0_.y = _e156.y;
+    r0_.z = _e156.z;
+    let _e163 = r0_;
+    let _e166 = r0_;
+    r0_.w = ((_e163.yyyy * -(_e166.yyyy)) + vec4<f32>(-1f, -0f, -0.49803922f, 1f).wwww).w;
+    let _e181 = r0_;
+    let _e184 = r0_;
+    let _e188 = r0_;
+    r0_.w = ((_e181.zzzz * -(_e184.zzzz)) + _e188.wwww).w;
+    let _e196 = r0_;
+    r1_.w = (-(_e196.wwww) + vec4<f32>(0.0001f, 0.01f, 0f, 0f).xxxx).w;
+    let _e210 = r0_;
+    r0_.w = vec4(inverseSqrt(abs(_e210.wwww.w))).w;
+    let _e220 = r0_;
+    r0_.w = vec4((1f / _e220.wwww.w)).w;
+    let _e230 = r1_;
+    let _e239 = r0_;
+    r0_.w = select(_e239.wwww, vec4<f32>(0.0001f, 0.01f, 0f, 0f).yyyy, (_e230.wwww >= vec4(0f))).w;
+    let _e249 = r0_;
+    let _e252 = v4_;
+    let _e254 = (_e249.zzzz * _e252.xyyz);
+    r2_.x = _e254.x;
+    r2_.z = _e254.z;
+    r2_.w = _e254.w;
+    let _e263 = r0_;
+    let _e266 = v3_;
+    let _e269 = r2_;
+    let _e271 = ((_e263.yyyy * _e266.xyyz) + _e269);
+    r2_.x = _e271.x;
+    r2_.z = _e271.z;
+    r2_.w = _e271.w;
+    let _e280 = r0_;
+    let _e283 = v5_;
+    let _e286 = r2_;
+    let _e289 = ((_e280.wwww * _e283.xxyz) + _e286.xxzw);
+    r0_.y = _e289.y;
+    r0_.z = _e289.z;
+    r0_.w = _e289.w;
+    let _e298 = r0_;
+    let _e299 = _e298.yzww;
+    let _e306 = _e299.xyz;
+    let _e310 = (_e299 * vec4(inverseSqrt(dot(_e306, _e306))));
+    r3_.x = _e310.x;
+    r3_.y = _e310.y;
+    r3_.z = _e310.z;
+    let _e319 = r1_;
+    let _e321 = r3_;
+    r0_.y = vec4(dot(_e319.xyz, _e321.xyz)).y;
+    let _e330 = r0_;
+    let _e333 = r0_;
+    r0_.y = (_e330.yyyy + _e333.yyyy).y;
+    let _e340 = r3_;
+    let _e342 = r0_;
+    let _e346 = r1_;
+    let _e348 = ((_e340 * -(_e342.yyyy)) + _e346);
+    r1_.x = _e348.x;
+    r1_.y = _e348.y;
+    r1_.z = _e348.z;
+    r1_.w = -(vec4<f32>(-1f, -0f, -0.49803922f, 1f).yyyy).w;
+    let _e367 = r1_;
+    let _e372 = textureSampleLevel(t3_, s3_, _e367.xyz, _e367.w);
+    r1_ = _e372;
+    let _e375 = r1_;
+    let _e378 = r1_;
+    let _e380 = (_e375.xxyz * _e378.xxyz);
+    r0_.y = _e380.y;
+    r0_.z = _e380.z;
+    r0_.w = _e380.w;
+    let _e389 = r1_;
+    r1_.x = vec4((1f / _e389.wwww.w)).x;
+    let _e399 = r0_;
+    let _e401 = r1_;
+    let _e403 = (_e399 * _e401.xxxx);
+    r0_.y = _e403.y;
+    r0_.z = _e403.z;
+    r0_.w = _e403.w;
+    let _e412 = r2_;
+    let _e415 = v4_;
+    r1_.x = (_e412.yyyy * _e415.wwww).x;
+    let _e422 = r0_;
+    let _e424 = r1_;
+    let _e426 = (_e422 * _e424.xxxx);
+    r0_.y = _e426.y;
+    r0_.z = _e426.z;
+    r0_.w = _e426.w;
+    let _e435 = v2_;
+    let _e442 = min(_e435, vec4<f32>(-1f, -0f, -0.49803922f, 1f).wwww);
+    r1_.x = _e442.x;
+    r1_.y = _e442.y;
+    r1_.z = _e442.z;
+    let _e451 = r0_;
+    let _e453 = r1_;
+    let _e456 = v1_;
+    let _e459 = ((_e451 * _e453.xxyz) + _e456.xxyz);
+    r0_.y = _e459.y;
+    r0_.z = _e459.z;
+    r0_.w = _e459.w;
+    let _e468 = r0_;
+    let _e471 = c[1];
+    let _e473 = (_e468 * _e471.xxxx);
+    r0_.y = _e473.y;
+    r0_.z = _e473.z;
+    r0_.w = _e473.w;
+    let _e482 = r0_;
+    r0_.y = vec4(inverseSqrt(abs(_e482.yyyy.w))).y;
+    let _e492 = r0_;
+    r0_.z = vec4(inverseSqrt(abs(_e492.zzzz.w))).z;
+    let _e502 = r0_;
+    r0_.w = vec4(inverseSqrt(abs(_e502.wwww.w))).w;
+    let _e512 = r0_;
+    oC0_.x = vec4((1f / _e512.yyyy.w)).x;
+    let _e522 = r0_;
+    oC0_.y = vec4((1f / _e522.zzzz.w)).y;
+    let _e532 = r0_;
+    oC0_.z = vec4((1f / _e532.wwww.w)).z;
+    let _e542 = r0_;
+    oC0_.w = _e542.xxxx.w;
+    let _e548 = oC0_;
+    return Output(_e548);
+}

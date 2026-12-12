@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c53c6d12d054bc37e55633aae2f3bafa343a65b038c57854d4b45db07af431a0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 313674089,
+       "hash_b": 3053896942,
+       "name": "q60200015_00_192",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 313674089,
+       "hash_b": 3053896942,
+       "name": "q60200015_00_192",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2078673100,
+       "hash_b": 312436008,
+       "name": "q60200015_00_2607",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 489074997,
+       "hash_b": 3176337519,
+       "name": "q60200015_00_2608",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2238920514,
+       "hash_b": 3935863248,
+       "name": "q60200015_00_2609",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3394577938,
+       "hash_b": 890630872,
+       "name": "q60200015_00_2610",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1375772773,
+       "hash_b": 1658741607,
+       "name": "q60200015_00_2611",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 563031229,
+       "hash_b": 2592264614,
+       "name": "q60200015_00_2612",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3820195515,
+       "hash_b": 1163195543,
+       "name": "q60200015_00_2606",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Light a Pumpkin Lantern?",
+      "依頼人の求める物を探して手に入れる",
+      "Head to Tel's Withered Well",
+      "Find the ghost",
+      "Defeat the ghost",
+      "Find the candy the requester dropped",
+      "Report to the requester",
+      "Consult Gregory in the Shopping District",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

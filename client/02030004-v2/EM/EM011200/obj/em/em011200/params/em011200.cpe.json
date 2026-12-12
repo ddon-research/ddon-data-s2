@@ -1,0 +1,138 @@
+{
+ "class": "rCharParamEnemy",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "char_param_enemy": {
+    "V10": {
+     "enemy": {
+      "attack_base_phys": 40.0,
+      "attack_base_magic": 40.0,
+      "attack_wep_phys": 120.0,
+      "attack_wep_magic": 120.0,
+      "defence_base_phys": 90.0,
+      "defence_base_magic": 90.0,
+      "defence_wep_phys": 0.0,
+      "defence_wep_magic": 0.0,
+      "power": 50.0,
+      "weight": 10.0,
+      "guard_attack_base": 50.0,
+      "guard_defence_base": 100.0,
+      "guard_defence_wep": 0.0,
+      "weapon_type_se": 0,
+      "enemy_body_size_se": 0,
+      "push_group": 0,
+      "scr_adjust_type": 3,
+      "scr_adjust_size": 0,
+      "shake_cure_rate_rage": 1.0,
+      "jump_attack_speed": [
+       {
+        "is_valid": false,
+        "speed_z": 10.0,
+        "speed_y": 35.0,
+        "gravity": -3.0
+       },
+       {
+        "is_valid": false,
+        "speed_z": 10.0,
+        "speed_y": 35.0,
+        "gravity": -3.0
+       },
+       {
+        "is_valid": false,
+        "speed_z": 10.0,
+        "speed_y": 35.0,
+        "gravity": -3.0
+       },
+       {
+        "is_valid": false,
+        "speed_z": 10.0,
+        "speed_y": 35.0,
+        "gravity": -3.0
+       }
+      ],
+      "fall_damage_check_height": 9999.0,
+      "use_motion_blend_num": 1,
+      "use_motion_history": false,
+      "use_motion_history_num": 0,
+      "return_territory_cont_time": 5400.0,
+      "beardown_effective": 0,
+      "guard_counter": [
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       },
+       {
+        "times": 0,
+        "percent": 0
+       }
+      ],
+      "guard_reaction_check_type": 0,
+      "enemy_scale_base": 1.0,
+      "enemy_scale_think_table": 1.0,
+      "is_shaked_action_enemy": false,
+      "hangd_type": 0,
+      "think_mgr_scale_param": 1.0,
+      "enemy_link_radius_a": 1000.0,
+      "enemy_link_radius_b_on": false,
+      "enemy_link_radius_b": 1000.0,
+      "evaluation_pl_jobs": [1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 1.0, 1.0, 1.0, 1.0],
+      "evaluation_pl_sex": [1.0, 1.0],
+      "down_performance_off": false,
+      "is_disp_down_guage": false,
+      "is_none_adbantage_bgm": false,
+      "is_use_enchant": false,
+      "enchant_type": 1,
+      "damage_special_adj_type": 0,
+      "damage_bounis_flag": 0,
+      "shrink_bounis_shake_rate": 0.0,
+      "shake_rate_sequence": 1.0
+     },
+     "fly": {
+      "hover_speed": 0.0,
+      "hover_altitude": [75.0, 175.0, 300.0, 0.0],
+      "hover_level_max": 3,
+      "hover_level_range": 25,
+      "fly_speed": 0.0,
+      "fly_altitude": 150.0
+     },
+     "scale_disp_gui": 1.0
+    }
+   }
+  }
+ }
+}

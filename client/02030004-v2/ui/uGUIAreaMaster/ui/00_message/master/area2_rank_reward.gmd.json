@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ff3886334875c61ba82e4f49a717b1ce614aaffd2b2772b80acddacc36fb13d5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3091260963,
+       "hash_b": 1884694232,
+       "name": "AREA_RANK_REWARD_22",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2854284787,
+       "hash_b": 750724769,
+       "name": "AREA_RANK_REWARD_23",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3573604035,
+       "hash_b": 1632706959,
+       "name": "AREA_RANK_REWARD_24",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3345011987,
+       "hash_b": 1035477494,
+       "name": "AREA_RANK_REWARD_25",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4055943523,
+       "hash_b": 3632472445,
+       "name": "AREA_RANK_REWARD_26",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3818963635,
+       "hash_b": 2221547780,
+       "name": "AREA_RANK_REWARD_27",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 260091651,
+       "hash_b": 1130311457,
+       "name": "AREA_RANK_REWARD_28",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 501261523,
+       "hash_b": 532033368,
+       "name": "AREA_RANK_REWARD_29",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 440484700,
+       "hash_b": 3758163634,
+       "name": "AREA_RANK_REWARD_30",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 136398988,
+       "hash_b": 3169322699,
+       "name": "AREA_RANK_REWARD_31",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3045120104,
+       "hash_b": 520264351,
+       "name": "AREA_RANK_REWARD_186",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1566403424,
+       "hash_b": 533248310,
+       "name": "AREA_RANK_REWARD_187",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2180512223,
+       "hash_b": 468667937,
+       "name": "AREA_RANK_REWARD_188",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1764379351,
+       "hash_b": 455437704,
+       "name": "AREA_RANK_REWARD_189",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 603592775,
+       "hash_b": 2172306026,
+       "name": "AREA_RANK_REWARD_322",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"Hidden Beach\"",
+      "New powerful enemy at \"Birdcall Rock\"",
+      "Unblock area \"Seaside Cellar\"",
+      "New powerful enemy at \"Goblin Camp\"",
+      "Support goods rank up",
+      "New powerful enemy at \"Deserted Village of Ruflow\"",
+      "New powerful enemy at \"Blue Claw Beach\"",
+      "Unblock area \"Roaring Tide Cave\"",
+      "Support goods rank up",
+      "Release \"Breya Coast\" Portcrystals",
+      "New powerful enemy at \"腐臭の溜まり場\"",
+      "Unblock area \"Moltova Ruins\"",
+      "New powerful enemy at \"Moltova Ruins\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

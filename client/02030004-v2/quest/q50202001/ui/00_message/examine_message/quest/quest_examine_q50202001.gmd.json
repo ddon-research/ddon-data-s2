@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "竜力が霧散した――",
+      "竜力が満ち 新たな竜の姿となる――！",
+      "消えた竜力を求め 魔物が集う――",
+      "淀みの影から 魔物が生み出された――"
+     ]
+    }
+   }
+  }
+ }
+}

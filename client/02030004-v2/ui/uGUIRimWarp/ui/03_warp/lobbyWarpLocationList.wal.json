@@ -1,0 +1,142 @@
+{
+ "class": "rWarpLocation",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "warp_location": {
+    "V352": {
+     "records": [
+      {
+       "id": 1,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 1026,
+       "spot_id_name": "Outside the Audience Chamber",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 18,
+       "map_pos_x": 69,
+       "map_pos_y": 207,
+       "icon_type": 0
+      },
+      {
+       "id": 2,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 535,
+       "spot_id_name": "Shopping District",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 15,
+       "map_pos_x": 269,
+       "map_pos_y": 381,
+       "icon_type": 0
+      },
+      {
+       "id": 3,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 536,
+       "spot_id_name": "Relay Station District",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 12,
+       "map_pos_x": 227,
+       "map_pos_y": 115,
+       "icon_type": 0
+      },
+      {
+       "id": 4,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 537,
+       "spot_id_name": "Craft Room",
+       "stage_no": 202,
+       "stage_no_name": "Craft Room",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 2,
+       "map_pos_x": 151,
+       "map_pos_y": 208,
+       "icon_type": 0
+      },
+      {
+       "id": 5,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 538,
+       "spot_id_name": "Cave Harbor",
+       "stage_no": 203,
+       "stage_no_name": "Cave Harbor",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 2,
+       "map_pos_x": 207,
+       "map_pos_y": 75,
+       "icon_type": 0
+      },
+      {
+       "id": 6,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 539,
+       "spot_id_name": "Front Gate",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 21,
+       "map_pos_x": 309,
+       "map_pos_y": 207,
+       "icon_type": 0
+      },
+      {
+       "id": 7,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 819,
+       "spot_id_name": "Beauty Salon",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 64,
+       "map_pos_x": 172,
+       "map_pos_y": 421,
+       "icon_type": 0
+      },
+      {
+       "id": 8,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 818,
+       "spot_id_name": "Tavern",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 67,
+       "map_pos_x": 157,
+       "map_pos_y": 50,
+       "icon_type": 0
+      },
+      {
+       "id": 9,
+       "sort_no": 0,
+       "area_id": 0,
+       "spot_id": 1025,
+       "spot_id_name": "Shopping District Alley",
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "pos_no": 72,
+       "map_pos_x": 150,
+       "map_pos_y": 320,
+       "icon_type": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

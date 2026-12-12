@@ -1,0 +1,31 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "Pheeeew!",
+      "... Well, we've still aught to do.",
+      "Hm? What is it?\r\nAh, reached your limit, have you?",
+      "This is where your first battle ends.\r\nThe dragon's protection has worn off.",
+      "You must become stronger.\r\nStronger still than you were today.",
+      "That's harsh!",
+      "Furthermore... --no, we'll talk at the temple.",
+      "Hmm-hm-hm...",
+      "That was awfully strict.\r\nI think he's taken a liking to you!"
+     ]
+    }
+   }
+  }
+ }
+}

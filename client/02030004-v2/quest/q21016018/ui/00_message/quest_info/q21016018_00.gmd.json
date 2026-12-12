@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f6fbce7851fcafd415d2e1da2b09db8fae98155a3b2384107544d41accc76cf6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3569310596,
+       "hash_b": 2886605816,
+       "name": "q21016018_00_624",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3569310596,
+       "hash_b": 2886605816,
+       "name": "q21016018_00_624",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3569310596,
+       "hash_b": 2886605816,
+       "name": "q21016018_00_624",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3569310596,
+       "hash_b": 2886605816,
+       "name": "q21016018_00_624",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1494802619,
+       "hash_b": 925688914,
+       "name": "q21016018_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 714566755,
+       "hash_b": 3480245907,
+       "name": "q21016018_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2999118356,
+       "hash_b": 2562443052,
+       "name": "q21016018_00_1173",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "異形の二本足",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "侵食されちまったら人は、\r\n意識や恐怖心が消えちまうのかね\r\nあんな恐ろしい魔物たちと一緒に行動して\r\n恐ろしくはないのかね\r\n俺たちのことを――もう覚えてはないのかね",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

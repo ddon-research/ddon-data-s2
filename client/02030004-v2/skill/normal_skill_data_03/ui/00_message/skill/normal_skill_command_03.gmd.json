@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "79efbf269201a0a4f37463219a32221ef063b72bedf042f83bdd0d6b424bd0fd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3291440236,
+       "hash_b": 1308005589,
+       "name": "NORMAL_SKILL_COMMAND_03_40",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3718533051,
+       "hash_b": 715460419,
+       "name": "NORMAL_SKILL_COMMAND_03_41",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4147721154,
+       "hash_b": 2203165689,
+       "name": "NORMAL_SKILL_COMMAND_03_42",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2434112670,
+       "hash_b": 3312372704,
+       "name": "NORMAL_SKILL_COMMAND_03_46",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4004648981,
+       "hash_b": 3825350767,
+       "name": "NORMAL_SKILL_COMMAND_03_43",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2718157616,
+       "hash_b": 197786828,
+       "name": "NORMAL_SKILL_COMMAND_03_44",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3146309863,
+       "hash_b": 1822058330,
+       "name": "NORMAL_SKILL_COMMAND_03_45",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2292102985,
+       "hash_b": 2721927286,
+       "name": "NORMAL_SKILL_COMMAND_03_47",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 141966036,
+       "hash_b": 3246933223,
+       "name": "NORMAL_SKILL_COMMAND_03_48",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 301797635,
+       "hash_b": 2799427441,
+       "name": "NORMAL_SKILL_COMMAND_03_49",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3699484720,
+       "hash_b": 1425928511,
+       "name": "NORMAL_SKILL_COMMAND_03_50",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4117953748,
+       "hash_b": 2145410817,
+       "name": "NORMAL_SKILL_COMMAND_03_60",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<KC HOLD_BOW>を押す",
+      "弓構え中に<KC SHOOT>を押す",
+      "<KC HOLD_BOW>を押す",
+      "弓構え中に<KC CHANGE_MODE>を押す",
+      "<PADM><KC WEAPON_MAIN>を押す<KEYM>構え中に<ICON MOUSE_WHL_4>前後で選択（初期設定の場合）",
+      "<PADM><KC WEAPON_MAIN>を押しながら<KC SHOOT>を押す<KEYM>爆矢構え中に<KC SHOOT>を押す",
+      "<PADM><KC WEAPON_MAIN>を押す<KEYM>構え中に<ICON MOUSE_WHL_4>前後で選択（初期設定の場合）",
+      "<KC ATTACK1>を押す",
+      "<KC RELOAD>を押す",
+      "<PADM>矢の装填中、特定のタイミングで<KC TOUCH>を押す<KEYM>矢の装填中、特定のタイミングで<KC RELOAD>を押す",
+      "<KC CHANGE_ARROW>を押す",
+      "しがみつき中に<KC ATTACK1>を押す"
+     ]
+    }
+   }
+  }
+ }
+}

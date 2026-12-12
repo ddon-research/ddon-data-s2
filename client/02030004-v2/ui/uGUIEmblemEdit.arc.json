@@ -1,0 +1,75 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn",
+   "type_id": 759571968,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\clan_emblembase00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\clan_emblembase01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\clanemblem\\emblem00_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\clanemblem",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_clan\\emblemedit",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\clan_emblem_edit",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "949be9b3e7837391827d1b407205a8337993483ee812b3f4be9f32f7ef378922",
+    "zlib": "eJxz93VhYGJmZEAGnFC8E4ibgJgdiENSK0rCU5PA8k3V36WV3PyNYepBupmctk8IU157VxgqxgTEmnzLtvgsXdepBhVjBmKOy9O3u+/fescKKsYCxKvX+PbHno9y9YOKsQKx1cbFj860iogmQsXYgDigOvnMjyfXT5dBxUDuYlktEeEya6FxN1SMA4gLzWZrBcjYfl/EQFvAREWzOBgGHrAyDB3ATKF+doaRBxgZKAP/gYAYdWwM9AEsRKpz9nH0i3f1dY0PcY0Iifd1DPJGE3JyDHZFE3L294n3xSIWjCYWEOQahibk4urs6YJhnqOfs6sPmmCIZ4iPazyw3MMm7BXA8Lh53uPmPY+b1gNZM8GsnQjW46bVj5tXAtkaz2fufTpngyZWqcYNYKmAotSyzNRyhmcbdz1dN4vBOTEvOTWHwTU3KSc1V8E1JbOE4XHTisfNmx83T3vcvOZx84Ln21e8nN3GAABNk68VAAAAAAA="
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ほら見て、天井も丸くて素敵ですよ\r\n天窓からも光が入るようになってるのね",
+      "もう、マスターったら！\r\nそんなにフィンダムの方の服装がお好みなの？",
+      "マスター、彼らの悩み事を解決してあげましょう\r\nそうすれば、きっともっと仲良くなれるはずよ",
+      "マスター、フィンダムの方ともたくさんお話して\r\n情報をいただきましょうよ",
+      "ねぇ、外には侵食魔がうようよしているでしょう\r\n対策は万全にしていきましょ\r\n回復薬だけじゃなく、抗侵薬も持っていかなきゃ"
+     ]
+    }
+   }
+  }
+ }
+}

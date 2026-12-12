@@ -1,0 +1,2241 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "30802d38fb3fb162d8d182c70e971fb359aa56cfed7e48e2f877bf08642c91ad"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 123,
+         "group": 0,
+         "split_x": 16,
+         "split_z": 17
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 123,
+         "group": 1,
+         "split_x": 17,
+         "split_z": 16
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 2,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 3,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 4,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 5,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 123,
+         "group": 6,
+         "split_x": 19,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 6,
+         "split_x": 19,
+         "split_z": 14
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 7,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 123,
+         "group": 8,
+         "split_x": 16,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 9,
+       "ids": [
+        {
+         "area": 123,
+         "group": 9,
+         "split_x": 18,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 9,
+         "split_x": 19,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 10,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 123,
+         "group": 11,
+         "split_x": 18,
+         "split_z": 11
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217740,
+       "ids": [
+        {
+         "area": 123,
+         "group": 12,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 13,
+       "ids": [
+        {
+         "area": 123,
+         "group": 13,
+         "split_x": 18,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 13,
+         "split_x": 18,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 13,
+         "split_x": 19,
+         "split_z": 16
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217742,
+       "ids": [
+        {
+         "area": 123,
+         "group": 14,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 16,
+       "ids": [
+        {
+         "area": 123,
+         "group": 16,
+         "split_x": 16,
+         "split_z": 18
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217748,
+       "ids": [
+        {
+         "area": 123,
+         "group": 20,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 21,
+       "ids": [
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 15,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 19,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 15,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 17,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 21,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 14,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 18,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 19,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 15,
+         "split_z": 17
+        },
+        {
+         "area": 123,
+         "group": 21,
+         "split_x": 16,
+         "split_z": 17
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 22,
+       "ids": [
+        {
+         "area": 123,
+         "group": 22,
+         "split_x": 14,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 22,
+         "split_x": 18,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 22,
+         "split_x": 18,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 27,
+       "ids": [
+        {
+         "area": 123,
+         "group": 27,
+         "split_x": 18,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 30,
+       "ids": [
+        {
+         "area": 123,
+         "group": 30,
+         "split_x": 18,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 30,
+         "split_x": 18,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 50,
+       "ids": [
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 19,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 17,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 19,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 20,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 21,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 16,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 19,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 18,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 16,
+         "split_z": 17
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 17,
+         "split_z": 17
+        },
+        {
+         "area": 123,
+         "group": 50,
+         "split_x": 16,
+         "split_z": 18
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 32143.336,
+            "bottom": -7500.0,
+            "vertex": [-65362.676, -7500.0, -1446.2244, 0.0, -51991.19, -7500.0, -94361.61, 0.0, -110041.69, -7500.0, -86551.7, 0.0, -115097.58, -7500.0, -21678.979, 0.0],
+            "concave_cross_pos": [-86238.07, -7500.0, -56800.188, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 32143.336,
+            "bottom": -7500.0,
+            "vertex": [-64187.156, -7500.0, -75643.45, 0.0, -71026.65, -7500.0, -11580.208, 0.0, -60812.918, -7500.0, -22408.69, 0.0, -26436.555, -7500.0, -54623.395, 0.0],
+            "concave_cross_pos": [-48377.49, 7571.668, -27847.123, 0.0],
+            "flg_convex": 0,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 51,
+       "ids": [
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 19,
+         "split_z": 10
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 15,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 19,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 14,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 15,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 17,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 18,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 18,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 20,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 16,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 18,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 17,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 51,
+         "split_x": 15,
+         "split_z": 17
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 32143.336,
+            "bottom": -7500.0,
+            "vertex": [-70148.42, -7500.0, -10715.195, 0.0, -51991.19, -7500.0, -94361.61, 0.0, -110041.69, -7500.0, -86551.7, 0.0, -107901.25, -7500.0, -28974.781, 0.0],
+            "concave_cross_pos": [-85070.64, 7571.668, -55100.82, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 32143.336,
+            "bottom": -7500.0,
+            "vertex": [-64187.156, -7500.0, -75643.45, 0.0, -71026.65, -7500.0, -11580.208, 0.0, -60812.918, -7500.0, -22408.69, 0.0, -26436.555, -7500.0, -54623.395, 0.0],
+            "concave_cross_pos": [-55665.82, 7571.668, -41013.938, 0.0],
+            "flg_convex": 0,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3201.8638,
+            "bottom": -736.8578,
+            "vertex": [-60722.266, -736.8578, -92444.91, 0.0, -56801.746, -736.8578, -92752.07, 0.0, -57685.176, -736.8578, -97215.516, 0.0, -61059.57, -736.8578, -96577.7, 0.0],
+            "concave_cross_pos": [-59281.98, -736.8578, -94578.79, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 200,
+       "ids": [
+        {
+         "area": 123,
+         "group": 200,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 205,
+       "ids": [
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 15,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 16,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 14,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 15,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 16,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 17,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 15,
+         "split_z": 17
+        },
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 16,
+         "split_z": 17
+        },
+        {
+         "area": 123,
+         "group": 205,
+         "split_x": 17,
+         "split_z": 17
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 9117.426,
+            "bottom": -1973.0624,
+            "vertex": [-96498.08, -1973.0624, -7877.635, 0.0, -66818.62, -1973.0624, -29896.578, 0.0, -61283.383, -1973.0624, -44834.367, 0.0, -108477.58, -1973.0624, -47557.766, 0.0],
+            "concave_cross_pos": [-73035.88, -1973.0624, -36498.133, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 206,
+       "ids": [
+        {
+         "area": 123,
+         "group": 206,
+         "split_x": 18,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 206,
+         "split_x": 19,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 206,
+         "split_x": 17,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 206,
+         "split_x": 18,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 206,
+         "split_x": 19,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 206,
+         "split_x": 18,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8483.879,
+            "bottom": -2306.5586,
+            "vertex": [-58983.11, -2306.5586, -45061.47, 0.0, -50474.95, -2306.5586, -58827.914, 0.0, -59475.234, -2306.5586, -73446.99, 0.0, -82112.625, -2306.5586, -50343.07, 0.0],
+            "concave_cross_pos": [-51134.875, -2306.5586, -48322.41, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 207,
+       "ids": [
+        {
+         "area": 123,
+         "group": 207,
+         "split_x": 19,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 207,
+         "split_x": 20,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 207,
+         "split_x": 19,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 207,
+         "split_x": 20,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 207,
+         "split_x": 19,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 207,
+         "split_x": 20,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6803.0645,
+            "bottom": -1649.5078,
+            "vertex": [-59759.18, -1649.5078, -43527.766, 0.0, -39446.355, -1649.5078, -5451.3535, 0.0, -33876.523, -1649.5078, -57720.13, 0.0, -55228.98, -1649.5078, -65839.734, 0.0],
+            "concave_cross_pos": [-52052.29, -1649.5078, -52783.535, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 208,
+       "ids": [
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 18,
+         "split_z": 10
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 16,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 17,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 18,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 19,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 15,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 16,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 17,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 18,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 19,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 16,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 208,
+         "split_x": 17,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 15582.963,
+            "bottom": -2216.1055,
+            "vertex": [-113483.61, -2216.1055, -65847.734, 0.0, -68540.83, -2216.1055, -58599.58, 0.0, -42599.855, -2216.1055, -89063.27, 0.0, -101672.05, -2216.1055, -98504.31, 0.0],
+            "concave_cross_pos": [-78750.76, -2216.1055, -79649.06, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 220,
+       "ids": [
+        {
+         "area": 123,
+         "group": 220,
+         "split_x": 16,
+         "split_z": 15
+        },
+        {
+         "area": 123,
+         "group": 220,
+         "split_x": 15,
+         "split_z": 16
+        },
+        {
+         "area": 123,
+         "group": 220,
+         "split_x": 16,
+         "split_z": 16
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016005,
+       "quest_no_name": "Time Restriction: 夕暮の採木道",
+       "layout_flag_no": 4324,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 9117.426,
+            "bottom": -1973.0624,
+            "vertex": [-96498.08, -1973.0624, -7877.635, 0.0, -77110.266, -1973.0624, -30074.879, 0.0, -77404.445, -1973.0624, -44583.3, 0.0, -108477.58, -1973.0624, -47557.766, 0.0],
+            "concave_cross_pos": [-83319.41, 1585.6504, -32491.586, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 221,
+       "ids": [
+        {
+         "area": 123,
+         "group": 221,
+         "split_x": 17,
+         "split_z": 16
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016005,
+       "quest_no_name": "Time Restriction: 夕暮の採木道",
+       "layout_flag_no": 4324,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 9794.996,
+            "bottom": -5959.0117,
+            "vertex": [-83127.68, -5959.0117, -33386.812, 0.0, -75296.63, -5959.0117, -32872.96, 0.0, -74043.53, -5959.0117, -40312.957, 0.0, -80761.0, -5959.0117, -41424.977, 0.0],
+            "concave_cross_pos": [-69993.64, -2400.2988, -39352.22, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 222,
+       "ids": [
+        {
+         "area": 123,
+         "group": 222,
+         "split_x": 19,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016006,
+       "quest_no_name": "Time Restriction: Fine Weather Harvest",
+       "layout_flag_no": 4325,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6803.0645,
+            "bottom": -1649.5078,
+            "vertex": [-59759.18, -1649.5078, -43527.766, 0.0, -49865.297, -1649.5078, -37220.67, 0.0, -46733.918, -1649.5078, -58311.273, 0.0, -55228.98, -1649.5078, -65839.734, 0.0],
+            "concave_cross_pos": [-47127.76, 752.0244, -43084.746, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 223,
+       "ids": [
+        {
+         "area": 123,
+         "group": 223,
+         "split_x": 18,
+         "split_z": 14
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016006,
+       "quest_no_name": "Time Restriction: Fine Weather Harvest",
+       "layout_flag_no": 4325,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 8483.879,
+            "bottom": -2306.5586,
+            "vertex": [-58983.11, -2306.5586, -45061.47, 0.0, -50474.95, -2306.5586, -58827.914, 0.0, -59475.234, -2306.5586, -73446.99, 0.0, -82112.625, -2306.5586, -50343.07, 0.0],
+            "concave_cross_pos": [-62811.48, 935.38086, -56869.86, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 224,
+       "ids": [
+        {
+         "area": 123,
+         "group": 224,
+         "split_x": 19,
+         "split_z": 13
+        },
+        {
+         "area": 123,
+         "group": 224,
+         "split_x": 20,
+         "split_z": 14
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016006,
+       "quest_no_name": "Time Restriction: Fine Weather Harvest",
+       "layout_flag_no": 4325,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6803.0645,
+            "bottom": -1649.5078,
+            "vertex": [-59759.18, -1649.5078, -43527.766, 0.0, -39446.355, -1649.5078, -5451.3535, 0.0, -33876.523, -1649.5078, -57720.13, 0.0, -55228.98, -1649.5078, -65839.734, 0.0],
+            "concave_cross_pos": [-47127.76, 752.0244, -43084.746, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 225,
+       "ids": [
+        {
+         "area": 123,
+         "group": 225,
+         "split_x": 18,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 225,
+         "split_x": 19,
+         "split_z": 11
+        },
+        {
+         "area": 123,
+         "group": 225,
+         "split_x": 18,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016023,
+       "quest_no_name": "Time Restriction: 雨天の採木道",
+       "layout_flag_no": 4687,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 2000.0,
+            "bottom": -2117.3174,
+            "vertex": [-55775.594, -2117.3174, -78063.23, 0.0, -57424.805, -2117.3174, -88769.875, 0.0, -70272.95, -2117.3174, -85088.945, 0.0, -69031.09, -2117.3174, -76037.586, 0.0],
+            "concave_cross_pos": [-61949.63, -2117.3174, -82248.64, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 226,
+       "ids": [
+        {
+         "area": 123,
+         "group": 226,
+         "split_x": 17,
+         "split_z": 12
+        },
+        {
+         "area": 123,
+         "group": 226,
+         "split_x": 18,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016023,
+       "quest_no_name": "Time Restriction: 雨天の採木道",
+       "layout_flag_no": 4687,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3429.7954,
+            "bottom": 2378.874,
+            "vertex": [-74255.74, 2378.874, -65953.984, 0.0, -65816.76, 2378.874, -67535.41, 0.0, -65636.76, 2378.874, -77072.08, 0.0, -75609.7, 2378.874, -75609.22, 0.0],
+            "concave_cross_pos": [-70768.63, 2378.874, -71403.23, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 227,
+       "ids": [
+        {
+         "area": 123,
+         "group": 227,
+         "split_x": 16,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016023,
+       "quest_no_name": "Time Restriction: 雨天の採木道",
+       "layout_flag_no": 4687,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4291.575,
+            "bottom": 1422.6055,
+            "vertex": [-90997.97, 1422.6055, -64665.926, 0.0, -83129.38, 1422.6055, -61260.85, 0.0, -83934.26, 1422.6055, -71177.8, 0.0, -90926.234, 1422.6055, -71269.83, 0.0],
+            "concave_cross_pos": [-87756.9, 1422.6055, -66807.805, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 228,
+       "ids": [
+        {
+         "area": 123,
+         "group": 228,
+         "split_x": 19,
+         "split_z": 14
+        },
+        {
+         "area": 123,
+         "group": 228,
+         "split_x": 19,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest",
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016005,
+       "quest_no_name": "Time Restriction: 夕暮の採木道",
+       "layout_flag_no": 4324,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 15562.953,
+            "bottom": -2535.1758,
+            "vertex": [-56016.605, -2535.1758, -40013.1, 0.0, -44947.3, -2535.1758, -42756.234, 0.0, -52695.41, -2535.1758, -55942.688, 0.0, -67584.516, -2535.1758, -56717.586, 0.0],
+            "concave_cross_pos": [-52908.27, 1023.5371, -44222.562, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 229,
+       "ids": [
+        {
+         "area": 123,
+         "group": 229,
+         "split_x": 17,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016016,
+       "quest_no_name": "侵鬼の手招き",
+       "layout_flag_no": 4642,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 230,
+       "ids": [
+        {
+         "area": 123,
+         "group": 230,
+         "split_x": 17,
+         "split_z": 13
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016016,
+       "quest_no_name": "侵鬼の手招き",
+       "layout_flag_no": 4645,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 231,
+       "ids": [
+        {
+         "area": 123,
+         "group": 231,
+         "split_x": 19,
+         "split_z": 15
+        }
+       ],
+       "ids_area_name": [
+        "Morrow Forest"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21016016,
+       "quest_no_name": "侵鬼の手招き",
+       "layout_flag_no": 4646,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

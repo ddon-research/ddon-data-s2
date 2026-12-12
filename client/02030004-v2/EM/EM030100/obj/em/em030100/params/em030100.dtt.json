@@ -1,0 +1,21 @@
+{
+ "class": "rEmDmgTimerTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_dmg_timer_tbl": {
+    "V2": {
+     "records": [
+      {
+       "type_": 1,
+       "type__name": "DTT_FROM_BLOW",
+       "timer": 60.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

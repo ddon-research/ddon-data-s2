@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f5b247b92120927731f3df17413d25158af18521c81cc7870410e3b583424910"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1685077594,
+       "hash_b": 2490003581,
+       "name": "q40200090_00_428",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1685077594,
+       "hash_b": 2490003581,
+       "name": "q40200090_00_428",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Morrow Demon Extermination",
+      "周辺に<LQEM>が出没する頻度が増え\r\nエリアマスターとして看過できない状況になってきました\r\nこれを機に<LQVA>体の討伐を要請することとします\r\n報酬については私が保証しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

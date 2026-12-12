@@ -1,0 +1,26 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 4,
+     "field_area_id_name": "Bloodbane Isle",
+     "marker_info_list": [
+      {
+       "pos": [23815.355, 17901.64, -34811.953],
+       "stage_no": 112,
+       "stage_no_name": "Bloodbane Isle Summit",
+       "stage_no_area_name": "Bloodbane Isle",
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

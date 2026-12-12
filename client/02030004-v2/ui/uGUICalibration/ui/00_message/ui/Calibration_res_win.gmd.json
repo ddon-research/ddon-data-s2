@@ -1,0 +1,244 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8ea9afd697a21c6edc5619e8601f12e1b329007012599516af7c06674e844847"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2102559739,
+       "hash_b": 4216694817,
+       "name": "CALI_MSG_CAPTION",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3145906982,
+       "hash_b": 2280632883,
+       "name": "CALI_MSG_GUID_CHECK",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3881679244,
+       "hash_b": 886552675,
+       "name": "CALI_MSG_GUID_END",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1853516398,
+       "hash_b": 1916169509,
+       "name": "CALI_MSG_BUTTON_EDIT",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 49213416,
+       "hash_b": 3099478933,
+       "name": "CALI_MSG_BUTTON_END",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1188097829,
+       "hash_b": 2453535454,
+       "name": "CALI_MSG_GUID_RL",
+       "link": -1
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2921015433,
+       "hash_b": 370392235,
+       "name": "CALI_MSG_GUID_RD",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3937055661,
+       "hash_b": 1028015639,
+       "name": "CALI_MSG_GUID_RR",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1415338565,
+       "hash_b": 57498918,
+       "name": "CALI_MSG_GUID_RU",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2770312811,
+       "hash_b": 1881865078,
+       "name": "CALI_MSG_GUID_LL",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1305762247,
+       "hash_b": 4093951235,
+       "name": "CALI_MSG_GUID_LD",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 157663971,
+       "hash_b": 3746645951,
+       "name": "CALI_MSG_GUID_LR",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3079875339,
+       "hash_b": 3782892686,
+       "name": "CALI_MSG_GUID_LU",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2049365638,
+       "hash_b": 4033925450,
+       "name": "CALI_MSG_GUID_INPUT",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2674662879,
+       "hash_b": 3440788628,
+       "name": "CALI_MSG_GUID_STEP",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3200607575,
+       "hash_b": 2909056409,
+       "name": "CALI_MSG_GUID_KUGIRI",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2181582461,
+       "hash_b": 3952673485,
+       "name": "CALI_MSG_BUTTONGUID_END",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 824668341,
+       "hash_b": 513817877,
+       "name": "CALI_MSG_BUTTON_RETRY",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 554230645,
+       "hash_b": 1519422047,
+       "name": "CALI_MSG_DIALOG_XINPUT",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 705066083,
+       "hash_b": 2263638736,
+       "name": "CALI_MSG_DIALOG_NOSAVE",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1452847831,
+       "hash_b": 4278162214,
+       "name": "CALI_MSG_DETECTED_PAD",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 200179508,
+       "hash_b": 2028017781,
+       "name": "CALI_MSG_TITLE_J",
+       "link": 16
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1574130032,
+       "hash_b": 3269739825,
+       "name": "CALI_MSG_TITLE_E",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1423067268,
+       "hash_b": 1011530232,
+       "name": "CALI_MSG_DIALOG_END",
+       "link": 22
+      }
+     ],
+     "messages": [
+      "<PFWD 0> Calibration",
+      "Check Buttons",
+      "Confirm Exit",
+      "Calibrate",
+      "Exit",
+      "Right Stick Left",
+      "Right Stick Down",
+      "Right Stick Right",
+      "Right Stick Up",
+      "Left Stick Left",
+      "Left Stick Down",
+      "Left Stick Right",
+      "Left Stick Up",
+      " Input (press button)",
+      "Step ",
+      "/24",
+      "Exit",
+      "Restart",
+      "You cannot change the layout of your <PFWD 0>",
+      "Are you sure you want to exit without saving?",
+      "Detected <PFWD 0>",
+      "Button Calibration",
+      "Button Calibration",
+      "Calibration is complete."
+     ]
+    }
+   }
+  }
+ }
+}

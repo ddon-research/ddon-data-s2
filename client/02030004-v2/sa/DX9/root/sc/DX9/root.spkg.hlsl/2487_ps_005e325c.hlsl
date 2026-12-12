@@ -1,0 +1,57 @@
+float4 CBGodRaysFilter__packed0 : register(c1);
+sampler2D SSP2O__tBaseMap : register(s0);
+float4 fGodRaysColor : register(c2);
+
+void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    r0.xy = -CBGodRaysFilter__packed0.xy + v0;
+    r0.zw = -abs(r0.xy) + abs(r0.yx);
+    r1.xy = (r0.zz >= 0 ? abs(r0.xy) : abs(r0.yx));
+    r0.z = (r0.w >= 0 ? 0.0 : 1.0);
+    r0.w = 1.0 / r1.y;
+    r0.w = r0.w * r1.x;
+    r1.x = r0.w * r0.w;
+    r1.y = r1.x * 0.0208351 + -0.085133;
+    r1.y = r1.x * r1.y + 0.180141;
+    r1.y = r1.x * r1.y + -0.3302995;
+    r1.x = r1.x * r1.y + 0.999866;
+    r0.w = r0.w * r1.x;
+    r1.x = r0.w * -2.0 + 1.5707964;
+    r0.z = r1.x * r0.z + r0.w;
+    r0.w = (r0.x >= 0 ? -0.0 : -3.1415927);
+    r0.z = r0.w + r0.z;
+    r0.w = r0.z + r0.z;
+    r1.x = -r0.x + r0.y;
+    r1.xy = (r1.xx >= 0 ? r0.xy : r0.yx);
+    r0.x = dot(r0.xy, r0.xy) + 0.0;
+    r0.x = rsqrt(r0.x);
+    r0.x = 1.0 / r0.x;
+    r0.y = r0.x * -0.5 + 1.0;
+    r1.y = (r1.y >= 0 ? 1.0 : 0.0);
+    r1.x = (r1.x >= 0 ? 0.0 : r1.y);
+    r0.z = r1.x * -r0.w + r0.z;
+    r0.x = r0.z * 0.15915492;
+    r1 = tex2D(SSP2O__tBaseMap, r0.xy);
+    r0.xzw = r1.xyz * r1.xyz;
+    r1.x = 1.0 / r1.w;
+    r0.xzw = r0.xzw * r1.xxx;
+    r0.xzw = r0.xzw * fGodRaysColor.xyz;
+    r0.xyz = r0.yyy * r0.xzw;
+    r1.x = max(r0.x, r0.y);
+    r2.x = max(r1.x, r0.z);
+    r0.w = r2.x + -1.0;
+    r1.x = 1.0 / r2.x;
+    r0.w = (r0.w >= 0 ? r1.x : 1.0);
+    r1.x = max(r0.w, 0.01);
+    r0.xyz = r0.xyz * r1.xxx;
+    oC0.w = r1.x;
+    r0.x = rsqrt(r0.x);
+    oC0.x = 1.0 / r0.x;
+    r0.x = rsqrt(r0.y);
+    r0.y = rsqrt(r0.z);
+    oC0.z = 1.0 / r0.y;
+    oC0.y = 1.0 / r0.x;
+}

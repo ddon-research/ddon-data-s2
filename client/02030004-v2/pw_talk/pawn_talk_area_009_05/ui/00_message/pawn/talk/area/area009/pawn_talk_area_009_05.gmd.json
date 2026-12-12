@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この荒廃ぶりは、すべて戦鬼どもの所業\r\nまのあたりにすると怒りが湧きますね――",
+      "神殿も、そして我々も――\r\nかような地にて日々を営む者たちにこそ\r\n協力し、力を尽くすべきなのでしょう",
+      "覚者さま、怪我をなさらぬようご注意を\r\n野蛮な木製の棘がそこかしこに\r\nありますよ",
+      "おお、いやだいやだ\r\nときどき風に乗ってオーク臭が――！",
+      "ガルドノック砦にフロックヴァルト大橋\r\nいずれも正しき世であれば\r\n勇壮な遺構なのですが"
+     ]
+    }
+   }
+  }
+ }
+}

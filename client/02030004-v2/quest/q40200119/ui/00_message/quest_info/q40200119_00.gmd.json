@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "276019524c15b7f1eb7219af467ef99dfb2e151ae88d48cca448e5a04d5f72af"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1330197001,
+       "hash_b": 4120032246,
+       "name": "q40200119_00_457",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1330197001,
+       "hash_b": 4120032246,
+       "name": "q40200119_00_457",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "シェナのキッチン事情",
+      "たくさんあったはずの<LQIM>が\r\nいつの間にか底をつきかけてるじゃないか！\r\n手が空いてる人がいたら、<LQVA>つくらい採取を頼めないかねぇ"
+     ]
+    }
+   }
+  }
+ }
+}

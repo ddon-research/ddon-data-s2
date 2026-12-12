@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e67309ca4ed4a4ef34aef58c0293b1b6c6e076c0298b2911e862f2c049abc8ef"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3507418165,
+       "hash_b": 921877409,
+       "name": "TUTORIAL_STEP_471",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2726394093,
+       "hash_b": 3467512160,
+       "name": "TUTORIAL_STEP_472",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "戦技補佐画面から<COL ffdc78>《カスタムスキルパレット》</COL>を\r\n２つ登録できるようになりました\r\n\r\n＜戦技補佐画面でのパレットの切り替え方法＞\r\n戦技補佐画面のスキル登録時に\r\n【<KC UI_X>】でパレットを切替え可能",
+      "セットした２つのパレットは\r\nいつでも切り替える事が可能です\r\n\r\n＜通常時のパレットの切り替え方法＞\r\n【<KC CHANGE_SKILLSET>】長押し\r\n\r\n※パレットが切り替わるまでは無防備になるため\r\n　戦闘中は注意しましょう\r\n\r\n※戦闘エリアでのパレット切り替えには\r\n　スタミナが消費されます"
+     ]
+    }
+   }
+  }
+ }
+}

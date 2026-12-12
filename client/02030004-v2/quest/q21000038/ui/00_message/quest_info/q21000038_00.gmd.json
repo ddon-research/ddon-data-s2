@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a94b1d33ba17bf6ade5e41b3d634dc7d4bff90c4edae83b868005c35cfe8e042"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1184383885,
+       "hash_b": 889691375,
+       "name": "q21000038_00_350",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1184383885,
+       "hash_b": 889691375,
+       "name": "q21000038_00_350",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1184383885,
+       "hash_b": 889691375,
+       "name": "q21000038_00_350",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1184383885,
+       "hash_b": 889691375,
+       "name": "q21000038_00_350",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "一人の戦士として",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "最近――副隊長の顔が浮かないんです\r\nいつもうつむいているというか――\r\nなんでも戦場以外の事務仕事が多くて\r\n嫌になってるらしいんです\r\n加えて、使えない部下が多くて大変だとか\r\nえ、僕？　僕は違いますよ――アハハ"
+     ]
+    }
+   }
+  }
+ }
+}

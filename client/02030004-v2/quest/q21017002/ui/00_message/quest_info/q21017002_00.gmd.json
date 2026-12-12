@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "53e9d2d0d158e6cc544e5666e5c05dd64c43f5dc24751c35f4e81857ac35effa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3228202776,
+       "hash_b": 724023680,
+       "name": "q21017002_00_558",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3228202776,
+       "hash_b": 724023680,
+       "name": "q21017002_00_558",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3228202776,
+       "hash_b": 724023680,
+       "name": "q21017002_00_558",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3228202776,
+       "hash_b": 724023680,
+       "name": "q21017002_00_558",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 994072795,
+       "hash_b": 1322154939,
+       "name": "q21017002_00_1161",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1221579779,
+       "hash_b": 3063073146,
+       "name": "q21017002_00_1162",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3499774580,
+       "hash_b": 3780729029,
+       "name": "q21017002_00_1163",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2949696947,
+       "hash_b": 2639964857,
+       "name": "q21017002_00_1164",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2771318443,
+       "hash_b": 784652147,
+       "name": "q21017002_00_1184",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1031499996,
+       "hash_b": 2031044300,
+       "name": "q21017002_00_1185",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 931482564,
+       "hash_b": 3398515462,
+       "name": "q21017002_00_1165",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "High Difficulty: 深淵の伏魔殿",
+      "【連続討伐クエスト】\r\nエリアマスターの願いを聞き入れ\r\nダンジョン付近にて起きている問題を調査する",
+      "<NAME AREA>のエリアマスターが\r\nダンジョン付近の不穏な空気を警戒しているようだ",
+      "キンガルの魔物は、他の地域に生息している\r\n魔物と少し性質が異なるんだ\r\n古代の思念体や闇の異形――\r\nだから、もし徒党を組んだり襲ってくるとなると\r\nどこよりも危険で、恐ろしいのさ",
+      "Investigate the specified location",
+      "Defeat the monster encountered",
+      "Search within the specified dungeon",
+      "Defeat the monsters at locations in the dungeon (3 left)",
+      "Defeat the monsters at locations in the dungeon (2 left)",
+      "Defeat the monsters at locations in the dungeon (1 left)",
+      "Report to the Area Master"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4478ef65e59920f05b67494a2f8de7b2ebbe819542ffe549b949149c03dafb10"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1152702737,
+       "hash_b": 1562574370,
+       "name": "q60200009_00_144",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1152702737,
+       "hash_b": 1562574370,
+       "name": "q60200009_00_144",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1475065846,
+       "hash_b": 387571455,
+       "name": "q60200009_00_1985",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 610548526,
+       "hash_b": 4014304318,
+       "name": "q60200009_00_1986",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Treasure Lying in the Frontier 4",
+      "アイザックの依頼で、「滝鳴洞穴」「菌糸の襲窟」\r\n「飛天のテラス」「見捨てられた井戸」\r\n「秘匿の実験場」\r\nのどれか1か所へ向かい、最奥の宝箱を調べてくる",
+      "指定されたダンジョンのうち1か所で、最奥の宝箱を調べる",
+      "Report to Isaac"
+     ]
+    }
+   }
+  }
+ }
+}

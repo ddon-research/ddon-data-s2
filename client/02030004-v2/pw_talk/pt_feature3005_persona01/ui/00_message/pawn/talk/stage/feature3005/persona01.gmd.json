@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ここは埃っぽい上、いやな臭いがしますね――\r\n息が詰まります",
+      "こういった死者にまつわる場所には、\r\n瘴気のせいで亡者化した遺体や\r\n死肉を貪る魔物の類が棲みついています\r\n十分警戒してください",
+      "覚者さま。あちこちに骨の欠片が落ちています\r\n全部が人のものではないようですが",
+      "我々ポーンには墓地という概念がありません\r\n滅びてなお、居場所があるというのは\r\n良いことかもしれませんね",
+      "かなり古い人骨もあるようです\r\n１００年、いや、もっとでしょうか"
+     ]
+    }
+   }
+  }
+ }
+}

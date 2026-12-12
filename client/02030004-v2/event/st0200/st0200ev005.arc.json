@@ -1,0 +1,82 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0200\\ev005\\fsm\\n0012",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "event\\st0200\\ev005\\fsm\\st0200ev005",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 35784
+  },
+  {
+   "path": "event\\st0200\\ev005\\fsm\\n6000",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 39672
+  },
+  {
+   "path": "event\\st0200\\ev005\\fsm\\n1013",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 41744
+  },
+  {
+   "path": "event\\st0200\\ev005\\fsm\\n0521",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 42992
+  },
+  {
+   "path": "event\\st0200\\ev005\\sdl\\st0200ev005_day",
+   "type_id": 1275967545,
+   "quality": 2,
+   "offset": 45008
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0200\\ev005\\st0200_ev005_n0012",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 45352
+  },
+  {
+   "path": "ui\\00_message\\event\\st0200\\ev005",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 45760
+  },
+  {
+   "path": "ui\\00_message\\event\\st0200\\ev005",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 45912,
+   "stream": {
+    "sha256": "0eeb897f69230f267ca2b517262b4ac85a27b4a4ade1f0086158b7acd923170b",
+    "zlib": "eJxtUsGK20AMnW4PhZT8g3LKxetfCIGlJYVSaAN7lm05FhnPeEdyXP9sv6WayS6Fsr6MPJLevPekr9+f3MPHD+7/7/Pr+efBuU92num3PlPjjkNcd1DXNTxxB2ucoY/pQnrYbr5gw7ECobSDk+4FysXOPQ+o0MVSrAOHK8TeAgKcO6bQErQDjg0lMZD9mQVeZlZLB0Ado0wDJarA7lkhRD24U1/AFgwKGqEn8jDGZC0KhELVdmP5vfcw4I1yidI4UcpdCRZWAZSMf0wsFGp3FJC5HSo45SYeJ0x6f4J1AIkjWSRdHHcmk5OoXytoyJpSgb8STcDBQkO5N2WBPrbopXa/Jmq5Z/vJfTnDIUjhZXGIyQ4UrV1Rv2S9Rq0duEHfGc8OflLQGCCRcEd1tmmJs+WaQqxwwPZlRg6FdxLy/RuPmPOLDeI80AqtydZkhUWfHXJl76UCG5ZnZRJz72bElWOw61wV0Axg41cQRlyBbhTu5uJ8GbRoNymLpWy4lyjCk9F8T8TjYxfDXl/3Zud+mO3Y6lzM2W6WYc1DNgwYifQff0icXwpxKTt2cN9myQ9rit1sS/Qm29BWsk069kppwdSZiIXyXBX9FfBi2mtXBp3dQ9McLpA9r91f4Y4AswAA"
+   }
+  },
+  {
+   "path": "event\\st0200\\ev005\\sdl\\st0200ev005_night",
+   "type_id": 1275967545,
+   "quality": 2,
+   "offset": 46464
+  },
+  {
+   "path": "sound\\se\\ev\\st0200ev005\\ev_st0200ev005",
+   "type_id": 366445307,
+   "quality": 2,
+   "offset": 46808
+  },
+  {
+   "path": "sound\\se\\ev\\st0200ev005\\ev_st0200ev005",
+   "type_id": 466372966,
+   "quality": 2,
+   "offset": 46840
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d80eaad13a6a4e790b4ce361b76a42204f8324d019a6519e37b4da00e5491a0a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 942159996,
+       "hash_b": 1029911774,
+       "name": "q40200008_00_308",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 942159996,
+       "hash_b": 1029911774,
+       "name": "q40200008_00_308",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "討伐協力依頼",
+      "<LQEM>は倒しても倒してもキリが無い\r\n恐らく討伐を上回る早さで襲来しているのだろう\r\nそちらの方でも<LQVA>体倒しておいてくれないか\r\n白騎団の我が部下たちがいれば、この程度の討伐すぐにカタがつくのだが――"
+     ]
+    }
+   }
+  }
+ }
+}

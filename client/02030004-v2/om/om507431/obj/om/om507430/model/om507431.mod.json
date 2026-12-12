@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1410,
+     "polygon_num": 2147,
+     "texture_num": 0,
+     "bounding_sphere": [-8.557217, 273.10327, -17.040867, 299.27124],
+     "bounding_box": [-110.73532, -11.286236, -91.17115, 0.0, 93.62089, 557.4928, 57.089417, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-8.557217, 273.10327, -17.040867, 311.14798]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__6"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 1410,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 6441,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 1409,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-8.557217, 273.10327, -17.040867, 299.27124],
+         "aabb": [-110.73532, -11.286236, -91.17115, 0.0, 93.62089, 557.4928, 57.089417, 0.0],
+         "obb": [-0.14598557, 0.98520565, 0.08976705, 0.0, 0.9708825, 0.16009991, -0.17819996, 0.0, 0.18993528, -0.06113863, 0.9798912, 0.0, -12.398159, 264.1998, -6.7057076, 1.0, 287.96146, 111.20151, 66.54091, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:33840-bytes:sha256-of-text:c55b62c3ae1d4db0",
+     "indices": "omitted:base64:12882-bytes:sha256-of-text:6c6357e402c7d66e"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6bca18709cd69abbb6b25f408fef8c81834ef725313a4322701ad4613f0200ec"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4278152958,
+       "hash_b": 679362256,
+       "name": "q60080001_00_67",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4278152958,
+       "hash_b": 679362256,
+       "name": "q60080001_00_67",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2263351366,
+       "hash_b": 1777647381,
+       "name": "q60080001_00_1424",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 515737137,
+       "hash_b": 1044328106,
+       "name": "q60080001_00_1425",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1831996137,
+       "hash_b": 3328416875,
+       "name": "q60080001_00_1426",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Betland Plains Trial: The Shadowy Survey Mission",
+      "バートランド平原の問題解決のため\r\nバートランド地下墓地に向かい\r\n脅威の有無を調査する",
+      "バートランド墓地にて脅威がないか調べる",
+      "脅威となる敵を討伐する",
+      "Report to Scherzo in Gritten Fort"
+     ]
+    }
+   }
+  }
+ }
+}

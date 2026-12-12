@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "谷あいの景色、木々とすごく調和しています\r\n空気も澄んでいるようです",
+      "ドリード城は昔、騎士団の城だったそうです\r\nあれだけ立派なお城なのに\r\n捨てられてしまうだなんて――",
+      "かなり坂が多いですね\r\nボルドと同じくらい、大変かも――",
+      "遺構を探索するなら\r\n渓谷の村ジンゲンを足がかりすれば――",
+      "川と滝、流れる水の音が爽やかです"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "class": "rTbl2ChatMacro",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "tbl2_chat_macro": {
+    "V256": {
+     "records": []
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e02e56c2d5a6c2a6b5afb74a23fb0aa6927b016a85fcb1c265f671b986e605cc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3228934438,
+       "hash_b": 594289666,
+       "name": "CUSTOM_SKILL_COMMAND_10_143",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1511573462,
+       "hash_b": 1460362114,
+       "name": "CUSTOM_SKILL_COMMAND_10_144",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3078446272,
+       "hash_b": 4268336820,
+       "name": "CUSTOM_SKILL_COMMAND_10_146",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 778328810,
+       "hash_b": 1108748079,
+       "name": "CUSTOM_SKILL_COMMAND_10_149",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 749341277,
+       "hash_b": 62530841,
+       "name": "CUSTOM_SKILL_COMMAND_10_145",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3251605835,
+       "hash_b": 2866337839,
+       "name": "CUSTOM_SKILL_COMMAND_10_147",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 566108126,
+       "hash_b": 3107347485,
+       "name": "CUSTOM_SKILL_COMMAND_10_150",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1490458465,
+       "hash_b": 380066228,
+       "name": "CUSTOM_SKILL_COMMAND_10_148",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Press the set button.\r\nPressing it again at LV.6 inverts slash direction.\r\nFurther enhanced in Attack Boost mode.",
+      "Press the set button.\r\nFurther enhanced in Attack Boost mode.",
+      "Press the set button.\r\nFurther enhanced in Attack Boost mode.",
+      "Press the set button.\r\nFurther enhanced in Heal Boost mode.",
+      "Repeatedly press the set button.\r\nFurther enhanced in Attack Boost mode.",
+      "Press the set button.\r\nAfter conjuring the sphere, pressing the set button\r\nagain will detonate it.\r\nFurther enhanced in Attack Boost mode.",
+      "Press the set button.\r\nDuration of field is extended while staying in place\r\nafter deployment.\r\nFurther enhanced in Heal Boost mode.",
+      "Press the set button.\r\nAfter forming the barrier, press the set button\r\nto release energy.\r\nFurther enhanced in Attack Boost mode."
+     ]
+    }
+   }
+  }
+ }
+}

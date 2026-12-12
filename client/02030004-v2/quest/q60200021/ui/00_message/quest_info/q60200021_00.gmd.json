@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "aa4a7b749c40bae4a13eaebee527140fe03fe796d94ef95a15145b29a4401f47"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2847342153,
+       "hash_b": 1878574930,
+       "name": "q60200021_00_208",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2847342153,
+       "hash_b": 1878574930,
+       "name": "q60200021_00_208",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2491050208,
+       "hash_b": 2772595041,
+       "name": "q60200021_00_2751",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 93035444,
+       "hash_b": 2585155790,
+       "name": "q60200021_00_2769",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1252887268,
+       "hash_b": 1167797190,
+       "name": "q60200021_00_2770",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3891651640,
+       "hash_b": 1562297248,
+       "name": "q60200021_00_2752",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2141217359,
+       "hash_b": 181752351,
+       "name": "q60200021_00_2753",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "With Great Desire to Gift (Lower)",
+      "Grant Mia's request",
+      "Take a photo of Little Frost in the Temple (3 left)",
+      "Take a photo of Little Frost in the Temple (2 left)",
+      "Take a photo of Little Frost in the Temple (1 left)",
+      "Report to Mia",
+      "Speak to Nicholas"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 2273,
+     "polygon_num": 2882,
+     "texture_num": 0,
+     "bounding_sphere": [3.9910927, 124.07922, 0.09034729, 128.46315],
+     "bounding_box": [-28.83067, 0.0, -29.151962, 0.0, 36.812855, 248.15845, 29.332657, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [3.9910927, 124.07922, 0.09034729, 131.636]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__3"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 2273,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 8646,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 2272,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [3.9910927, 124.07922, 0.09034729, 128.46315],
+         "aabb": [-28.83067, 0.0, -29.151962, 0.0, 36.812855, 248.15845, 29.332657, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.9910927, 124.07922, 0.09034729, 1.0, 32.821762, 124.07922, 29.24231, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:54552-bytes:sha256-of-text:7ee993e63e9ff285",
+     "indices": "omitted:base64:17292-bytes:sha256-of-text:1ed2af2a958786a4"
+    }
+   }
+  }
+ }
+}

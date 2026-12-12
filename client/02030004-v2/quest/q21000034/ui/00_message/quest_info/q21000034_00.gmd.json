@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2865d250260ba9593c52b8c09e3b3456910d4abb44d8870467a2ea8b94e42b1a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 304243134,
+       "hash_b": 1508003808,
+       "name": "q21000034_00_346",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 304243134,
+       "hash_b": 1508003808,
+       "name": "q21000034_00_346",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 304243134,
+       "hash_b": 1508003808,
+       "name": "q21000034_00_346",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 304243134,
+       "hash_b": 1508003808,
+       "name": "q21000034_00_346",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2673616824,
+       "hash_b": 1341310568,
+       "name": "q21000034_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "小童との取引",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "ゴブリン相手の商売？\r\nああ――悪くないよ、稼げるね\r\nでもあまり癒着しすぎるのはオススメしない\r\n相手はゴブリンだよ？　いつ狡猾な要求をしてくるか\r\nわからない――何事もほどほどが一番だね",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

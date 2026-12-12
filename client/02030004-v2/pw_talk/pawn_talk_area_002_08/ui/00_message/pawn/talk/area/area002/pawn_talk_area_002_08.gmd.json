@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ブリアの浜辺をマスターと並んで歩くのって\r\nなんだか素敵――ふふ",
+      "難破船があったら乗り込んでみない？\r\nちょっとしたモノが見つかるかも――",
+      "潮風が強いと少し髪がねとつくわ\r\n日陰が少ないから肌も焼けちゃうし",
+      "たまには海岸で貝殻拾いや\r\nただのお散歩もいいですね\r\n冒険にも多少のゆとりがなくっちゃ",
+      "灯台があると、船にも人にも\r\n旅する者にとってはよき標になりますね"
+     ]
+    }
+   }
+  }
+ }
+}

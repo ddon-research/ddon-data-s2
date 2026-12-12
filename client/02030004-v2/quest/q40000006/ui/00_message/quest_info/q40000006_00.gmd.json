@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bfdf647221cb120765f0c6879eded1056cda45df2c8895827d607978d2bb5f6e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 665480148,
+       "hash_b": 3233702266,
+       "name": "q40000006_00_6",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 665480148,
+       "hash_b": 3233702266,
+       "name": "q40000006_00_6",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "White Knights: Elimination",
+      "<LQEM>・<LQVA>体が確認されたと報告があった\r\n神殿や村への接近も懸念されるため、白騎団の誇りにかけ危機となる前に見つけ出し、これを討伐せよ"
+     ]
+    }
+   }
+  }
+ }
+}

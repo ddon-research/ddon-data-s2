@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 213,
+     "stage_no_name": "Mayleaf's Bedroom",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-2333.3203, -76.38813, -1528.3889],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-2550.545, -77.59128, -1569.3601],
+       "group_no": 0,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

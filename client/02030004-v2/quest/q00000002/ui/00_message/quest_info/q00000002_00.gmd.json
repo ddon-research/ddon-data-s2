@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f14b4ba0ca061ca2d33c2da0a88640b6fe780dd9ee960cb82725f107467cac6d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 281250124,
+       "hash_b": 1191916233,
+       "name": "q00000002_00_3",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 281250124,
+       "hash_b": 1191916233,
+       "name": "q00000002_00_3",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3234806363,
+       "hash_b": 1466677226,
+       "name": "q00000002_00_954",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 812564878,
+       "hash_b": 2436422860,
+       "name": "q00000002_00_955",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2214221118,
+       "hash_b": 3808179390,
+       "name": "q00000002_00_1494",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Slumbering God",
+      "Talk to the important people in the Audience Chamber\r\nLearn about your position and mission as an Arisen",
+      "Head to Audience Chamber and speak with Leo",
+      "Talk to Leo and Mysial",
+      "Talk to the White Dragon"
+     ]
+    }
+   }
+  }
+ }
+}

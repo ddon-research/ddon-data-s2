@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4cb5ee6251b689744254e017cd74fe3ff842c14cfe59083bca8c2fe431d9d817"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4065886233,
+       "hash_b": 3588079604,
+       "name": "TUTORIAL_STEP_358",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4004363179,
+       "hash_b": 1608320554,
+       "name": "TUTORIAL_STEP_320",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1995980252,
+       "hash_b": 135698325,
+       "name": "TUTORIAL_STEP_321",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 91730180,
+       "hash_b": 4031391060,
+       "name": "TUTORIAL_STEP_322",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>パーティーでクエストを進行する際は\r\n優先クエストの表示はパーティーリーダーの\r\n進行状態に切り替わります</COL>\r\n\r\nソロやポーンのみを連れて冒険に出た時は\r\n自分の進行ログが画面右に表示されます\r\n\r\n他のプレイヤーがリーダーの場合、その人の\r\nログを共有して進めることになりますので\r\n自分の進行度を確認しつつ進めましょう",
+      "またソロでもパーティーでもイベント進行時は\r\n確認を求められることがあります\r\n\r\n＜進行マーカー＞\r\nクエスト進行の局所でパーティー状態を確認\r\nする機能です。進行判断はリーダーのみ可能です\r\n\r\n＜会話を聞く＞\r\nクエストの進行に関わる会話は重要な情報です\r\n個人でもパーティーでも必ず聞くようにしましょう",
+      "<COL ffdc78>またパーティークエストにおいては\r\n自分とパーティーリーダーの進行状態によって\r\nクリアした時の報酬が変化します</COL>\r\n\r\n＜進行が同じ場合＞\r\nリーダーと同じく正規の報酬が得られます\r\n\r\n＜進行が違う場合＞\r\n正規報酬ではなく協力とみなされ、アシスト報酬\r\nパーティーリワードが獲得できます",
+      "パーティー内のレベル差や\r\nどこまで一緒に進行したかによって受け取る\r\nことができる報酬も変わることがあります\r\n\r\nなるべく一から同じクエストを\r\n一緒にクリアしましょう"
+     ]
+    }
+   }
+  }
+ }
+}

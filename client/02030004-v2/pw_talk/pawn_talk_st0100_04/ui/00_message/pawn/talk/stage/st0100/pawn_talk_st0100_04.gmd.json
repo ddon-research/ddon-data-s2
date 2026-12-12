@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "夜間、雨天にのみ出現する魔物も存在する\r\n討伐対象の捜索時は、時間帯確認を",
+      "目的地はまず、広域マップでの確認を\r\n最短ルートやリム転移を使えば到着も早まる",
+      "魔物警戒地点は、定期的な見回りを\r\nターゲットの討伐は我々にとっても有益",
+      "周辺状況に注意を\r\n特に、大型の魔物との遭遇が懸念される",
+      "エリアに関する情報は、エリアマスターに\r\n彼らへの定期的な訪問を勧める"
+     ]
+    }
+   }
+  }
+ }
+}

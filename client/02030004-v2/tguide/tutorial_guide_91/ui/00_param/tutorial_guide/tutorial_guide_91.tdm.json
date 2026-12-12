@@ -1,0 +1,27 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 91,
+     "title_gmd_idx_text": "Dragon's Keystone and Rift Teleport",
+     "category_gmd_idx": 302,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 127
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 131
+      }
+     ]
+    }
+   }
+  }
+ }
+}

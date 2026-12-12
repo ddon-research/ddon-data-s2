@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "887e2c33c3bd3739329f38f82b059728c6f665bae017a9a07072f5f03df8452c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 817636203,
+       "hash_b": 3632303565,
+       "name": "q20045006_00_306",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 817636203,
+       "hash_b": 3632303565,
+       "name": "q20045006_00_306",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 817636203,
+       "hash_b": 3632303565,
+       "name": "q20045006_00_306",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 817636203,
+       "hash_b": 3632303565,
+       "name": "q20045006_00_306",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2638245474,
+       "hash_b": 1752889861,
+       "name": "q20045006_00_1153",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4006601402,
+       "hash_b": 2418428100,
+       "name": "q20045006_00_1150",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2888607309,
+       "hash_b": 1751365137,
+       "name": "q20045006_00_804",
+       "link": 9
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3792368037,
+       "hash_b": 343476345,
+       "name": "q20045006_00_1154",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 85321749,
+       "hash_b": 1068592058,
+       "name": "q20045006_00_1152",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2888607309,
+       "hash_b": 1751365137,
+       "name": "q20045006_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking Riese Extract",
+      "依頼者の願いを聞き入れ\r\n力を貸す",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "穴ぐらの連中が、どうも最近騒いでましてねぇ\r\nなんでも、ハイデルから来た魔物がどうとかで\r\nまともに話もできないんですよ\r\nそれとは別に、《南壁谷》も近頃なにやら不穏でね\r\nいやはや、ダウとの行き来がまた遮断されちゃあ\r\nたまりませんな",
+      "＜ハイデル地下霊廟＞で邪悪な気配の源を探る",
+      "Defeat the enemy encountered",
+      "Report to the requester",
+      "指定場所でさらなる邪悪な気配の源を探る",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

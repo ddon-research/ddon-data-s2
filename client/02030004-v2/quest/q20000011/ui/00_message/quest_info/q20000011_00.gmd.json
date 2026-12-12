@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ee9358d80e1aecea2d66c28f87c427ebe06f5b7e1923d38d2b4f588ba5c32a27"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1833925462,
+       "hash_b": 2405542742,
+       "name": "q20000011_00_220",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1833925462,
+       "hash_b": 2405542742,
+       "name": "q20000011_00_220",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1833925462,
+       "hash_b": 2405542742,
+       "name": "q20000011_00_220",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1833925462,
+       "hash_b": 2405542742,
+       "name": "q20000011_00_220",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3712464293,
+       "hash_b": 1172191240,
+       "name": "q20000011_00_1067",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 55551480,
+       "hash_b": 655240643,
+       "name": "q20000011_00_838",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4110819928,
+       "hash_b": 4123392853,
+       "name": "q20000011_00_828",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3146189916,
+       "hash_b": 3927067983,
+       "name": "q20000011_00_1068",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1581911843,
+       "hash_b": 2695018071,
+       "name": "q20000011_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Concern for Artifacts",
+      "クラウスの依頼を聞き\r\n該当の物品を集める",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "ここのところクラウス殿は、まつりごとより\r\n己の知の探求に執心しておられるように感じる\r\n今日も、お目当ての資料が遺跡で見つかったとかで\r\n気もそぞろなご様子だった\r\nジョゼフ殿はどう感じておられるのだろうか？\r\n私のような一介の騎士には、過ぎた心配かも知れぬが",
+      "ゾマ村に向かい、情報を知る男を探す",
+      "Search for the specified enemy",
+      "Defeat the enemy encountered",
+      "ゾマ村の盗賊に話しかける",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

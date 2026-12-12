@@ -1,0 +1,235 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dddd4131a7ba9aa3cb777ae4e3a3d594c669e208939932fa476ad12f5c8d9bcd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4238462009,
+       "hash_b": 450748237,
+       "name": "JMMH_MSG_ALLTASK_CLEAR_STR",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4017335355,
+       "hash_b": 2281726451,
+       "name": "JMMH_MSG_LV_STR",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3927508304,
+       "hash_b": 1399076659,
+       "name": "JMMH_MSG_TASK_STR",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2147607807,
+       "hash_b": 3940364673,
+       "name": "JMMH_MSG_SLASH_STR",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3413075999,
+       "hash_b": 1850967616,
+       "name": "JMMH_MSG_BEAT_STR",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3754568177,
+       "hash_b": 2917491576,
+       "name": "JMMH_MSG_EQUIP_STR",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2048764340,
+       "hash_b": 495625745,
+       "name": "JMMH_MSG_MAX_STR",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3021505883,
+       "hash_b": 2360954192,
+       "name": "JMMH_MSG_JOB_MASTER_STR",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3131779043,
+       "hash_b": 1269510323,
+       "name": "JMMH_MSG_JOB_MASTER_STR_JP",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 429184470,
+       "hash_b": 2234485376,
+       "name": "JMMH_MSG_MASTER_HB_STR_JP",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3831518683,
+       "hash_b": 2105440677,
+       "name": "JMMH_MSG_LV_STR_2",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1296485343,
+       "hash_b": 2735256902,
+       "name": "JMMH_MSG_CUSTOM_SKILL_STR",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2703904988,
+       "hash_b": 1952030249,
+       "name": "JMMH_MSG_ABILITY_STR",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 4111980785,
+       "hash_b": 2434075428,
+       "name": "JMMH_MSG_NEXT_STR",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 39580811,
+       "hash_b": 2744762079,
+       "name": "JOBEXAM_MSG_DECIDE_STR",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1815573296,
+       "hash_b": 2830337814,
+       "name": "JOBEXAM_MSG_SKILLGET_STR",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 639421851,
+       "hash_b": 416983979,
+       "name": "JOBEXAM_MSG_ABILITYGET_STR",
+       "link": 21
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2398988005,
+       "hash_b": 2844292477,
+       "name": "JMMH_MSG_ENEMY_LEVEL_STR",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3831181709,
+       "hash_b": 437879474,
+       "name": "JMMH_MSG_MASTER_HB_STR",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2375480954,
+       "hash_b": 3816214297,
+       "name": "JMMH_MSG_TASK_EXAM_STR",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2553907104,
+       "hash_b": 2245697535,
+       "name": "JMMH_MSG_JOB_STR",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1705730647,
+       "hash_b": 2965427476,
+       "name": "JMMH_MSG_NO_ORDER_STR",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1677734943,
+       "hash_b": 1519186915,
+       "name": "JMMH_MSG_JOB_CHANGE_ENABLE",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Challenge finished and reported to the Job Master.",
+      "LV.",
+      "Report to the <VAL> Job Master to finish training.",
+      "/",
+      "Defeat <VAL LV>～ <NAME ENEMY>!",
+      "を装備しろ！",
+      "MAX",
+      "Job Master",
+      "Job Master",
+      "Job Training Log",
+      "Level",
+      "Custom Skills",
+      "Augments",
+      "Next",
+      "OK",
+      "<NAME SKILL> is ready to learn",
+      "<NAME ABILITY> is ready to learn",
+      " Defeat blood orb enemies!",
+      "Training Note",
+      "Report to the Job Master to finish training.",
+      "Vocations",
+      "No orders",
+      "転職できるようになりました"
+     ]
+    }
+   }
+  }
+ }
+}

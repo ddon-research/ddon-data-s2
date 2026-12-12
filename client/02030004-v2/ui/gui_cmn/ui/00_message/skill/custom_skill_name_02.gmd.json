@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1923fae5ae31a2d0ef3d74a0c0f028593c8ef2e8b839a2b88470b03996cf04b4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1774452073,
+       "hash_b": 3408515498,
+       "name": "CUSTOM_SKILL_NAME_02_20",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2682366168,
+       "hash_b": 1416793982,
+       "name": "CUSTOM_SKILL_NAME_02_21",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 128493359,
+       "hash_b": 3688341561,
+       "name": "CUSTOM_SKILL_NAME_02_24",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1593200714,
+       "hash_b": 787376707,
+       "name": "CUSTOM_SKILL_NAME_02_22",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1127685204,
+       "hash_b": 1972268120,
+       "name": "CUSTOM_SKILL_NAME_02_29",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2832467451,
+       "hash_b": 2981442711,
+       "name": "CUSTOM_SKILL_NAME_02_23",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4052415134,
+       "hash_b": 1150090989,
+       "name": "CUSTOM_SKILL_NAME_02_25",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 815598092,
+       "hash_b": 1041243088,
+       "name": "CUSTOM_SKILL_NAME_02_26",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3579010086,
+       "hash_b": 1242078265,
+       "name": "CUSTOM_SKILL_NAME_02_30",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 594610583,
+       "hash_b": 3579036397,
+       "name": "CUSTOM_SKILL_NAME_02_31",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3334430653,
+       "hash_b": 2706064644,
+       "name": "CUSTOM_SKILL_NAME_02_27",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3038071269,
+       "hash_b": 3939840652,
+       "name": "CUSTOM_SKILL_NAME_02_28",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4060534406,
+       "hash_b": 2989697545,
+       "name": "CUSTOM_SKILL_NAME_02_129",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 4233951821,
+       "hash_b": 384261438,
+       "name": "CUSTOM_SKILL_NAME_02_130",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Biting Wind",
+      "Toss and Trigger",
+      "Back Kick",
+      "Ensnare",
+      "Falcon Kick",
+      "Stepping Stone",
+      "Reset",
+      "Powder Charge",
+      "Whirlwind Blade",
+      "Sliding Rope",
+      "Backfire",
+      "Easy Kill",
+      "Explosive Flame Blade",
+      "跳鷹斬"
+     ]
+    }
+   }
+  }
+ }
+}

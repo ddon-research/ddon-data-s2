@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "48d4fcc7d1281ba2b3995b5ae054687c8a49bdf85d34f8ed7c86bc87440ef35f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1078857069,
+       "hash_b": 85448281,
+       "name": "q20995005_00_276",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1078857069,
+       "hash_b": 85448281,
+       "name": "q20995005_00_276",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1078857069,
+       "hash_b": 85448281,
+       "name": "q20995005_00_276",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1078857069,
+       "hash_b": 85448281,
+       "name": "q20995005_00_276",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1774508896,
+       "hash_b": 1714896786,
+       "name": "q20995005_00_1146",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 266195964,
+       "hash_b": 2832037377,
+       "name": "q20995005_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2761031303,
+       "hash_b": 4255791875,
+       "name": "q20995005_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "An Altered Beast Attacks!",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "大変だ！\r\nメルゴダで空飛ぶ魔物に\r\n襲われるという事件が頻発し、既に幾人かは\r\n行方が分からなくなってしまっている\r\n魔物の出没するおおよその場所は掴めている\r\n腕に覚えのある者は、魔物を討伐願いたい！",
+      "魔獣の正体を暴く",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

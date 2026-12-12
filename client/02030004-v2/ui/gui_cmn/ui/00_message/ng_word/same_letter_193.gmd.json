@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a37932813d1141598a25fd3259833683897809e282295c17c5290b26259e0183"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 364375565,
+       "hash_b": 1386892691,
+       "name": "SAME_LETTER_193_305",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 588771965,
+       "hash_b": 3079752984,
+       "name": "SAME_LETTER_193_306",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 829946285,
+       "hash_b": 3950529889,
+       "name": "SAME_LETTER_193_307",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3713504285,
+       "hash_b": 743260996,
+       "name": "SAME_LETTER_193_308",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3476529101,
+       "hash_b": 1889813309,
+       "name": "SAME_LETTER_193_309",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3365304386,
+       "hash_b": 2400414423,
+       "name": "SAME_LETTER_193_310",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3673584530,
+       "hash_b": 3556403886,
+       "name": "SAME_LETTER_193_311",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3965087714,
+       "hash_b": 918645285,
+       "name": "SAME_LETTER_193_312",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4264977458,
+       "hash_b": 1781033564,
+       "name": "SAME_LETTER_193_313",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2165724930,
+       "hash_b": 667315570,
+       "name": "SAME_LETTER_193_314",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2474007762,
+       "hash_b": 2066705675,
+       "name": "SAME_LETTER_193_315",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2782281890,
+       "hash_b": 2652138880,
+       "name": "SAME_LETTER_193_316",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3082177394,
+       "hash_b": 3271388665,
+       "name": "SAME_LETTER_193_317",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "0",
+      "O",
+      "o",
+      "〇",
+      "○",
+      "◯",
+      "0",
+      "Ｏ",
+      "ｏ",
+      "Ο",
+      "ο",
+      "О",
+      "о"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fadf660676c7e5cb6ed7bfbfa06226a27e1ccb54abb697e50d40d020868dcf7c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2015531375,
+       "hash_b": 3156322556,
+       "name": "q60100002_00_72",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2015531375,
+       "hash_b": 3156322556,
+       "name": "q60100002_00_72",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4283176959,
+       "hash_b": 30292269,
+       "name": "q60100002_00_1439",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2079107642,
+       "hash_b": 3691319628,
+       "name": "q60100002_00_1440",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3820563533,
+       "hash_b": 2345566451,
+       "name": "q60100002_00_1441",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Zandora Wastelands Trial: The Song for Death",
+      "ザンドラ禁域の問題解決のため\r\n黒淵谷に現れたナイトメア\r\n嘆きのモーラを討伐する",
+      "黒淵谷に向かい嘆きのモーラを発見する",
+      "ナイトメア、嘆きのモーラを討伐する",
+      "Report to Dian in the shrine"
+     ]
+    }
+   }
+  }
+ }
+}

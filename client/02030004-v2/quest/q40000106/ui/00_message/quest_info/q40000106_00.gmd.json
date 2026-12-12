@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f473a2be30ec52677a145720e29512fa6fd02846e7a65bba5a141a0467216b8b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 817006852,
+       "hash_b": 3104865628,
+       "name": "q40000106_00_106",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 817006852,
+       "hash_b": 3104865628,
+       "name": "q40000106_00_106",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Barrier Defense",
+      "北の関所からジンゲン方面に、<LQEM>、<LQVA>体が向かうのを目撃\r\n滞在中の覚者、騎士の対応を求む"
+     ]
+    }
+   }
+  }
+ }
+}

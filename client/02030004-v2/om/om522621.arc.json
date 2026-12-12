@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\se\\om\\om_bonfire_l\\wave\\om_bonfire_l_lp",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om_bonfire_l\\om_bonfire_l",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\om\\om522621\\om522621",
+   "type_id": 466372966,
+   "quality": 2
+  }
+ ]
+}

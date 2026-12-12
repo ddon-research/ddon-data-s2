@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3dc9b59a3b841a4caa1d87b89f1aa378d5bd8b601a2dce0e25b2e8fe35af30c8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2362443343,
+       "hash_b": 2204987426,
+       "name": "q40200041_00_379",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2362443343,
+       "hash_b": 2204987426,
+       "name": "q40200041_00_379",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "旅人たちへの注意勧告",
+      "最近<LQEM>が増えている気がします\r\nまた<LQVA>体ほど見かけました\r\nこれ以上増えるなら、旅人たちへも注意するよう言わなくちゃいけませんね"
+     ]
+    }
+   }
+  }
+ }
+}

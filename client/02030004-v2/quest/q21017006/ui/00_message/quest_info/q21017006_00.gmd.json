@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5c14154a327239070be8f1b1db1dfba353af5d3ea714409ae5fa9e297d8c2dc5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1047813979,
+       "hash_b": 1765704057,
+       "name": "q21017006_00_562",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1047813979,
+       "hash_b": 1765704057,
+       "name": "q21017006_00_562",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1047813979,
+       "hash_b": 1765704057,
+       "name": "q21017006_00_562",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1047813979,
+       "hash_b": 1765704057,
+       "name": "q21017006_00_562",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 438514984,
+       "hash_b": 499233122,
+       "name": "q21017006_00_1252",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3147838299,
+       "hash_b": 873783281,
+       "name": "q21017006_00_1239",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3625948974,
+       "hash_b": 3256325203,
+       "name": "q21017006_00_1246",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1240473546,
+       "hash_b": 1212971956,
+       "name": "q21017006_00_1233",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Time Restriction: Fine Weather Treasure Hunt",
+      "【時限採取クエスト：晴天】\r\nエリアマスターから話を聞き\r\n特定条件の間に採取を行い納品する",
+      "<NAME AREA>のエリアマスターは\r\n覚者へ相談したい事があるらしい",
+      "この土地の宝石は本当に見事だな！\r\nさっき掘ろうとしたら、\r\nそれを見て怒ったフィンダム人に\r\n槍で突かれそうになったが――\r\n地元へ戻ってこれを売れば、相当儲かりそうだぜ",
+      "Gather party members in the camp during \"Fine\" weather",
+      "Listen to details from the requester during \"Fine\" weather",
+      "Obtain <SQDI NAME> x<SQDI NUM> at <AREA 17> during \"Fine\" weather",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the Area Master"
+     ]
+    }
+   }
+  }
+ }
+}

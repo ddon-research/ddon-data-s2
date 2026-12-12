@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "作戦の概要はジョゼフ殿から聞いた",
+      "我々騎士団はメルゴダ周辺を\r\n跋扈する魔物を引き受ける",
+      "貴殿らが背後を気にすることなく\r\nディアマンテスに向かえるようにな",
+      "さあ、いざ、メルゴダへ！",
+      "わたしからはもう何も言うことはない\r\n無事の帰還を祈る",
+      "行ってらっしゃい！\r\nわたしは白竜様にお祈りします"
+     ]
+    }
+   }
+  }
+ }
+}

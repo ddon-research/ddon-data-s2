@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e6535b02342e321a7313ccb7e925ae3b3fa43cc6d0149c530622a86124cff318"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 873498209,
+       "hash_b": 779657416,
+       "name": "q30200036_00_534",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 873498209,
+       "hash_b": 779657416,
+       "name": "q30200036_00_534",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "High Difficulty: 必要な物資",
+      "<LQIM>を<LQVA>個集めよとの命令よ\r\nあなたに任せたいのだけれど、いいかしら"
+     ]
+    }
+   }
+  }
+ }
+}

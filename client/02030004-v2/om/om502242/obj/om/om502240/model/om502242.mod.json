@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 605,
+     "polygon_num": 704,
+     "texture_num": 0,
+     "bounding_sphere": [-6.2771816, 23.988352, 3.9966621, 63.141964],
+     "bounding_box": [-63.921253, -3.005606, -23.418562, 0.0, 51.36689, 50.98231, 31.411886, 0.0],
+     "model_info": {
+      "middist": 4000,
+      "lowdist": 8000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-6.2771816, 23.988352, 3.9966621, 69.30445]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_m00_139"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 605,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 2112,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 604,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-6.2771816, 23.988352, 3.9966621, 63.141964],
+         "aabb": [-63.921253, -3.005606, -23.418562, 0.0, 51.36689, 50.98231, 31.411886, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -6.2771816, 23.988352, 3.9966621, 1.0, 57.644073, 26.99396, 27.415224, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:14520-bytes:sha256-of-text:3976709183ef7822",
+     "indices": "omitted:base64:4224-bytes:sha256-of-text:e7fec066d37afe04"
+    }
+   }
+  }
+ }
+}

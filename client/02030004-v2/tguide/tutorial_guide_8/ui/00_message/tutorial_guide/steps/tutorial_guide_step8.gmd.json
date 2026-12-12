@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "70e568c5ebffc506649d6d9fa3e814de355ec12d2e1c22682876c9bf7f488d42"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3681599076,
+       "hash_b": 3312595503,
+       "name": "TUTORIAL_STEP_6",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3903297583,
+       "hash_b": 1380677614,
+       "name": "TUTORIAL_STEP_34",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4201959110,
+       "hash_b": 3268531586,
+       "name": "TUTORIAL_STEP_195",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《メインクエスト》</COL>は\r\n覚者としてあなたが紡ぐ、この地レスタニアと\r\nそこで生きる人々の物語を体験するクエストです",
+      "進行中のクエスト詳細は、いつでも【<KC UI_GAME_MENU>】\r\nゲームメニュー《クエスト》の<COL ffdc78>《クエストログ》</COL>\r\nで見ることができます\r\n\r\n概要、現在の目的、成功報酬などを\r\n知りたい場合はここで確認しましょう",
+      "<COL ffdc78>メインクエストで指定の魔物討伐が目的の\r\n場合、対象敵はミニマップに赤の丸で示されます</COL>\r\n\r\nまた過去のクエスト経緯は\r\n《謁見の間》にいる神官ジョゼフが\r\n報告書形式で管理しています\r\n\r\nこれまでの出来事を振り返りたい場合は\r\n彼を訪ねましょう"
+     ]
+    }
+   }
+  }
+ }
+}

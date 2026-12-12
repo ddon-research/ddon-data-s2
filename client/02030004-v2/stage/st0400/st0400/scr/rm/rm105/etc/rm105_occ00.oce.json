@@ -1,0 +1,546 @@
+{
+ "class": "rOccluderEx",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "occluder_ex": {
+    "V15": {
+     "minor_version": 1,
+     "objects": [
+      {
+       "dti": 354119962,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mAreaList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 84623586,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mAreaName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mPrio",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mbOCC",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mShapeList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 128,
+         "name": "mprOCC",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 34465046,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mbEnable",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 132,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpZShape",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 481148020,
+       "init": false,
+       "properties": [
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsNativeData",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDecay",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsEnableExtendedDecay",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDecayY",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDecayZ",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 32
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 47,
+         "name": "mAABB",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 84517711,
+       "init": false,
+       "properties": [
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsNativeData",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDecay",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsEnableExtendedDecay",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDecayY",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "mDecayZ",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mOBB.extent",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 64
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 19,
+         "name": "mOBB.coord",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rOccluderEx",
+      "mAreaList": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "sOccluderEx::Area",
+         "mAreaName": "GBL",
+         "mPrio": 512,
+         "mShapeList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": []
+         },
+         "mbOCC": true,
+         "mprOCC": {
+          "$custom": [
+           [
+            "rOccluder",
+            "scr\\rm\\rm105\\etc\\rm105_occ00_0"
+           ]
+          ]
+         }
+        },
+        {
+         "$class": "sOccluderEx::Area",
+         "mAreaName": "ROOM00",
+         "mPrio": 512,
+         "mShapeList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "sOccluderEx::Shape",
+           "mType": 2,
+           "mbEnable": true,
+           "mpZShape": {
+            "$class": "nZone::ShapeInfoAABB",
+            "mAABB": {
+             "maxpos": [-2412.4824, 1591.1265, 623.4475],
+             "maxpos_pad": 0.0,
+             "minpos": [-4482.9214, 0.0, -985.64795],
+             "minpos_pad": 0.0
+            },
+            "mDecay": 1.0,
+            "mDecayY": 1.0,
+            "mDecayZ": 1.0,
+            "mIsEnableExtendedDecay": false,
+            "mIsNativeData": false
+           }
+          }
+         },
+         "mbOCC": true,
+         "mprOCC": {
+          "$custom": [
+           [
+            "rOccluder",
+            "scr\\rm\\rm105\\etc\\rm105_occ00_1"
+           ]
+          ]
+         }
+        },
+        {
+         "$class": "sOccluderEx::Area",
+         "mAreaName": "ROOM01",
+         "mPrio": 512,
+         "mShapeList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "sOccluderEx::Shape",
+           "mType": 2,
+           "mbEnable": true,
+           "mpZShape": {
+            "$class": "nZone::ShapeInfoAABB",
+            "mAABB": {
+             "maxpos": [5246.3877, 1237.7981, -1010.42395],
+             "maxpos_pad": 0.0,
+             "minpos": [2613.102, 0.0, -2542.7502],
+             "minpos_pad": 0.0
+            },
+            "mDecay": 1.0,
+            "mDecayY": 1.0,
+            "mDecayZ": 1.0,
+            "mIsEnableExtendedDecay": false,
+            "mIsNativeData": false
+           }
+          }
+         },
+         "mbOCC": true,
+         "mprOCC": {
+          "$custom": [
+           [
+            "rOccluder",
+            "scr\\rm\\rm105\\etc\\rm105_occ00_2"
+           ]
+          ]
+         }
+        },
+        {
+         "$class": "sOccluderEx::Area",
+         "mAreaName": "ROOM02",
+         "mPrio": 512,
+         "mShapeList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "sOccluderEx::Shape",
+           "mType": 3,
+           "mbEnable": true,
+           "mpZShape": {
+            "$class": "nZone::ShapeInfoOBB",
+            "mDecay": 1.0,
+            "mDecayY": 1.0,
+            "mDecayZ": 1.0,
+            "mIsEnableExtendedDecay": false,
+            "mIsNativeData": false,
+            "mOBB.coord": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 7387.5586, 267.37842, -442.75626, 1.0],
+            "mOBB.extent": [716.32715, 308.23517, 906.7837, 0.0]
+           }
+          }
+         },
+         "mbOCC": true,
+         "mprOCC": {
+          "$custom": [
+           [
+            "rOccluder",
+            "scr\\rm\\rm105\\etc\\rm105_occ00_3"
+           ]
+          ]
+         }
+        },
+        {
+         "$class": "sOccluderEx::Area",
+         "mAreaName": "OpenSpacea",
+         "mPrio": 512,
+         "mShapeList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": {
+           "$class": "sOccluderEx::Shape",
+           "mType": 2,
+           "mbEnable": true,
+           "mpZShape": {
+            "$class": "nZone::ShapeInfoAABB",
+            "mAABB": {
+             "maxpos": [2713.7332, 846.48096, -8207.911],
+             "maxpos_pad": 0.0,
+             "minpos": [-2712.3752, -921.8219, -15082.8],
+             "minpos_pad": 0.0
+            },
+            "mDecay": 1.0,
+            "mDecayY": 1.0,
+            "mDecayZ": 1.0,
+            "mIsEnableExtendedDecay": false,
+            "mIsNativeData": false
+           }
+          }
+         },
+         "mbOCC": true,
+         "mprOCC": {
+          "$custom": [
+           [
+            "rOccluder",
+            "scr\\rm\\rm105\\etc\\rm105_occ00_4"
+           ]
+          ]
+         }
+        }
+       ]
+      },
+      "mQuality": 2
+     }
+    }
+   }
+  }
+ }
+}

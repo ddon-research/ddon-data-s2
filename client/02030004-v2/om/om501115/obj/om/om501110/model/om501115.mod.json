@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 427,
+     "polygon_num": 177,
+     "texture_num": 0,
+     "bounding_sphere": [-56.41211, 782.14404, 9.4262085, 840.2093],
+     "bounding_box": [-459.35068, -12.144014, -312.31982, 0.0, 346.52646, 1576.4321, 331.17224, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-56.41211, 782.14404, 9.4262085, 946.98126]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 427,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 531,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 426,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-56.41211, 782.14404, 9.4262085, 840.2093],
+         "aabb": [-459.35068, -12.144014, -312.31982, 0.0, 346.52646, 1576.4321, 331.17224, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -56.41211, 782.14404, 9.4262085, 1.0, 402.93857, 794.2881, 321.74603, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:10248-bytes:sha256-of-text:e4eda90be0a7420c",
+     "indices": "omitted:base64:1062-bytes:sha256-of-text:25c2eec7c66eea2a"
+    }
+   }
+  }
+ }
+}

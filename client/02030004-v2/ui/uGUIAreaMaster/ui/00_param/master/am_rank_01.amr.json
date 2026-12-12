@@ -1,0 +1,91 @@
+{
+ "class": "rAreaMasterRankData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_rank_data": {
+    "V4": {
+     "records": [
+      {
+       "msg_group_serial": 13816,
+       "point": 100,
+       "bonus_type": 3
+      },
+      {
+       "msg_group_serial": 13814,
+       "point": 200,
+       "bonus_type": 1
+      },
+      {
+       "msg_group_serial": 13817,
+       "point": 350,
+       "bonus_type": 2
+      },
+      {
+       "msg_group_serial": 13823,
+       "point": 0,
+       "bonus_type": 1
+      },
+      {
+       "msg_group_serial": 13819,
+       "point": 500,
+       "bonus_type": 1
+      },
+      {
+       "msg_group_serial": 13821,
+       "point": 1000,
+       "bonus_type": 1
+      },
+      {
+       "msg_group_serial": 13822,
+       "point": 1500,
+       "bonus_type": 2
+      },
+      {
+       "msg_group_serial": 13825,
+       "point": 2000,
+       "bonus_type": 2
+      },
+      {
+       "msg_group_serial": 13820,
+       "point": 0,
+       "bonus_type": 1
+      },
+      {
+       "msg_group_serial": 13824,
+       "point": 0,
+       "bonus_type": 3
+      },
+      {
+       "msg_group_serial": 16454,
+       "point": 0,
+       "bonus_type": 1
+      },
+      {
+       "msg_group_serial": 16455,
+       "point": 0,
+       "bonus_type": 2
+      },
+      {
+       "msg_group_serial": 16456,
+       "point": 12000,
+       "bonus_type": 1
+      },
+      {
+       "msg_group_serial": 16457,
+       "point": 0,
+       "bonus_type": 2
+      },
+      {
+       "msg_group_serial": 16458,
+       "point": 0,
+       "bonus_type": 3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

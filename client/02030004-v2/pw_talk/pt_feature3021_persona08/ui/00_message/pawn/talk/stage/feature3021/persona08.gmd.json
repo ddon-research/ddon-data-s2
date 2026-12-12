@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "もう、聖域だっていうのに魔物はやりたい放題ね\r\nあたしたちが追い払ってやりましょ、マスター！",
+      "竜力の恩恵で常に青く茂る“芯なる樹”――\r\nフィンダムの人のため、枯らすわけには\r\nいかないものね",
+      "あのね、マスター\r\nさっき、すごく混乱した波動を感じたの\r\nきっと精霊竜の竜力だと思うわ"
+     ]
+    }
+   }
+  }
+ }
+}

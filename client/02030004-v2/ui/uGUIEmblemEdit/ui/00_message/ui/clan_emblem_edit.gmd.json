@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b7ab276282d13844b988d82bc76f9596507689a105c972f18675080316ad8058"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 469203842,
+       "hash_b": 860833314,
+       "name": "CLAN_EME_TEXT_MARK",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2427929090,
+       "hash_b": 3719111510,
+       "name": "CLAN_EME_TEXT_BASE",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3030781481,
+       "hash_b": 2309924172,
+       "name": "CLAN_EME_TEXT_COL_M",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3080180488,
+       "hash_b": 3702898503,
+       "name": "CLAN_EME_TEXT_COL_S",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2404232363,
+       "hash_b": 1163579229,
+       "name": "CLAN_EME_TEXT_PREV",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3802378554,
+       "hash_b": 353666508,
+       "name": "CLAN_EME_TEXT_DECIDE",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3429071696,
+       "hash_b": 3419923704,
+       "name": "CLAN_EME_TEXT_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1478011652,
+       "hash_b": 866228804,
+       "name": "CLAN_EME_TEXT_TITLE_EN",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 714815089,
+       "hash_b": 4147977296,
+       "name": "CLAN_EME_TEXT_TITLE_JP",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "マーク",
+      "ベース",
+      "ベースカラー(白地)",
+      "ベースカラー(灰地)",
+      "Preview",
+      "決定",
+      "Cancel",
+      "Emblem Edit",
+      "エンブレム編集"
+     ]
+    }
+   }
+  }
+ }
+}

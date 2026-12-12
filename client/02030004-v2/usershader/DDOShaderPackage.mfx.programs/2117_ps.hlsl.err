@@ -1,0 +1,5 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2117_ps.hlsl(2234,16-71): warning X3206: 'dot': implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2117_ps.hlsl(2235,16-71): warning X3206: 'dot': implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2117_ps.hlsl(2236,16-71): warning X3206: 'dot': implicit truncation of vector type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2117_ps.hlsl(2237,16-71): warning X3206: 'dot': implicit truncation of vector type
+

@@ -1,0 +1,31 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 306,
+     "title_gmd_idx_text": "大型敵との戦い：ブレイクアイコン",
+     "category_gmd_idx": 272,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 242
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 243
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 243
+      }
+     ]
+    }
+   }
+  }
+ }
+}

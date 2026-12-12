@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d7ae1675a82bce23faf5de08c36516259469b8dbe19a4d9a2dd73a8b9a586e51"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 192851052,
+       "hash_b": 1703457821,
+       "name": "TUTORIAL_STEP_146",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3498030363,
+       "hash_b": 2258252418,
+       "name": "TUTORIAL_STEP_278",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《オートラン》</COL>は、長距離移動を\r\n楽にするサポート機能です\r\n遠い場所への冒険時はぜひ使ってみましょう\r\n\r\n【<KC AUTO_RUN>】オートラン（継続走行）\r\n　　　　　　※再度押すと解除",
+      "また、パーティープレイ時には\r\n他のパーティーメンバーに追従する\r\nオートランの設定も可能です\r\n\r\n　　追従したいメンバーに近づいて\r\n　【<KC TOUCH>】でメニューから\r\n　　<COL ffdc78>《追従オートラン》</COL>を選択\r\n　　※ポーンには追従オートランできません"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1545 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 2,
+     "category_attribute": 71679,
+     "category_dti_id": 200276416,
+     "category_name": "SoundTrigger",
+     "contents_list_num": 10,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1186230468,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "Option",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1144392177,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "FreeWorkA0",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "FreeWorkA1",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "FreeWorkA2",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "FreeWorkA3",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "FreeWorkB0",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "FreeWorkB1",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "FreeWorkB2",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "FreeWorkB3",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1791264491,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 128,
+          "name": "StreamRequest:A",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "StreamRequestNo:A",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 128,
+          "name": "StreamRequest:B",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "StreamRequestNo:B",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 2,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 3,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 4,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 5,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 6,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 8,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 9,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 7,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 1,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cFreeWorkContents",
+            "FreeWorkA0": 3,
+            "FreeWorkA1": 0,
+            "FreeWorkA2": 0,
+            "FreeWorkA3": 0,
+            "FreeWorkB0": 3,
+            "FreeWorkB1": 0,
+            "FreeWorkB2": 1,
+            "FreeWorkB3": 0,
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cStreamContents",
+            "Native": true,
+            "StreamRequest:A": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequest:B": {
+             "$custom": [
+              [
+               "rSoundStreamRequest",
+               "sound\\stream\\bgm\\bgm_field05\\bgm_field05"
+              ]
+             ]
+            },
+            "StreamRequestNo:A": 21,
+            "StreamRequestNo:B": 0,
+            "Use": true
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [],
+     "grid": {
+      "grid": {
+       "bounding_aabb": [28176.8203125, 10171.9736328125, -59621.0546875, 0.0, 40478.0546875, 22473.20703125, -40897.3828125, 0.0],
+       "cell_mode": 0,
+       "cells": {
+        "static": {
+         "infos": [
+          {
+           "leaf_num": 7,
+           "leaf_start": 0,
+           "padding": 0
+          },
+          {
+           "leaf_num": 4,
+           "leaf_start": 12,
+           "padding": 0
+          },
+          {
+           "leaf_num": 5,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 4,
+           "leaf_start": 16,
+           "padding": 0
+          }
+         ],
+         "params": [5, 8, 9, 2, 1, 4, 3, 6, 7, 0, 9, 1, 8, 9, 2, 1, 6, 0, 9, 1]
+        }
+       },
+       "grid_num_x": 2,
+       "grid_num_z": 2
+      },
+      "regist_infos": [
+       {
+        "max": [39989.125, 18564.66015625, -42823.4453125],
+        "min": [30259.849609375, 15707.64453125, -47194.98828125],
+        "param": 0
+       },
+       {
+        "max": [39989.125, 18556.048828125, -45713.09765625],
+        "min": [30259.849609375, 15137.890625, -57232.5],
+        "param": 1
+       },
+       {
+        "max": [38022.140625, 17725.953125, -54146.5],
+        "min": [30628.80859375, 15104.1357421875, -58770.33203125],
+        "param": 2
+       },
+       {
+        "max": [33972.7109375, 17402.58203125, -55655.55078125],
+        "min": [31816.400390625, 14780.7646484375, -57794.26171875],
+        "param": 3
+       },
+       {
+        "max": [32372.798828125, 17131.572265625, -55427.19921875],
+        "min": [30568.607421875, 14509.7548828125, -57236.4609375],
+        "param": 4
+       },
+       {
+        "max": [32291.015625, 17143.5390625, -53481.40234375],
+        "min": [30404.951171875, 14521.7216796875, -55596.48046875],
+        "param": 5
+       },
+       {
+        "max": [38563.5625, 18141.3203125, -40897.3828125],
+        "min": [31557.779296875, 16035.142578125, -44570.34765625],
+        "param": 6
+       },
+       {
+        "max": [33168.9453125, 18540.484375, -42762.16015625],
+        "min": [30264.4375, 15635.9765625, -45666.66796875],
+        "param": 7
+       },
+       {
+        "max": [35570.0703125, 17549.1171875, -57278.9609375],
+        "min": [33343.3515625, 14927.2998046875, -59621.0546875],
+        "param": 8
+       },
+       {
+        "max": [40478.0546875, 22473.20703125, -42904.640625],
+        "min": [28176.8203125, 10171.9736328125, -55205.875],
+        "param": 9
+       }
+      ]
+     },
+     "groups": [
+      {
+       "global_layout_indices": [],
+       "group_id": 0,
+       "index": 0,
+       "layout_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+      },
+      {
+       "global_layout_indices": [],
+       "group_id": -1,
+       "index": 1,
+       "layout_indices": []
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 0,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 15708.64453125,
+          "concave_cross_pos": [415.9296875, 15708.64453125, -765.25390625, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 2855.015625,
+          "vertex": [38425.5703125, 15708.64453125, -42824.4453125, 0.0, 39988.125, 15708.64453125, -45714.09765625, 0.0, 30260.849609375, 15708.64453125, -47193.98828125, 0.0, 31640.4375, 15708.64453125, -44205.4765625, 0.0]
+         }
+        }
+       },
+       "unique_id": 0
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 9,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 1,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 15138.890625,
+          "concave_cross_pos": [0.0, 15138.890625, -3814.10546875, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 3416.158203125,
+          "vertex": [39988.125, 15138.890625, -45714.09765625, 0.0, 38021.140625, 15138.890625, -57231.5, 0.0, 30629.80859375, 15138.890625, -54147.5, 0.0, 30260.849609375, 15138.890625, -47193.98828125, 0.0]
+         }
+        }
+       },
+       "unique_id": 1
+      },
+      {
+       "contents_pool_group_id": 2,
+       "contents_pool_id": 1,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 2,
+       "index_of_layout_group": 2,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 15105.1357421875,
+          "concave_cross_pos": [-957.798828125, 15105.1357421875, -10529.2109375, 0.0],
+          "concave_status": 0,
+          "flg_convex": 0,
+          "height": 2619.8173828125,
+          "vertex": [38021.140625, 15105.1357421875, -57231.5, 0.0, 33841.9375, 15105.1357421875, -58769.33203125, 0.0, 33838.765625, 15105.1357421875, -57610.203125, 0.0, 30629.80859375, 15105.1357421875, -54147.5, 0.0]
+         }
+        }
+       },
+       "unique_id": 2
+      },
+      {
+       "contents_pool_group_id": 3,
+       "contents_pool_id": 2,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 3,
+       "index_of_layout_group": 3,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 14781.7646484375,
+          "concave_cross_pos": [-2450.201171875, 14781.7646484375, -8961.078125, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 2619.8173828125,
+          "vertex": [32186.072265625, 14781.7646484375, -55656.55078125, 0.0, 33971.7109375, 14781.7646484375, -57502.8125, 0.0, 33018.3828125, 14781.7646484375, -57793.26171875, 0.0, 31817.400390625, 14781.7646484375, -57229.99609375, 0.0]
+         }
+        }
+       },
+       "unique_id": 3
+      },
+      {
+       "contents_pool_group_id": 4,
+       "contents_pool_id": 3,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 4,
+       "index_of_layout_group": 4,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 14510.7548828125,
+          "concave_cross_pos": [-3592.515625, 14510.7548828125, -8403.27734375, 0.0],
+          "concave_status": 1,
+          "flg_convex": 0,
+          "height": 2619.8173828125,
+          "vertex": [30569.607421875, 14510.7548828125, -55429.3828125, 0.0, 32371.798828125, 14510.7548828125, -55428.19921875, 0.0, 31876.07421875, 14510.7548828125, -57235.4609375, 0.0, 31338.45703125, 14510.7548828125, -56196.64453125, 0.0]
+         }
+        }
+       },
+       "unique_id": 4
+      },
+      {
+       "contents_pool_group_id": 5,
+       "contents_pool_id": 4,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 5,
+       "index_of_layout_group": 5,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 14522.7216796875,
+          "concave_cross_pos": [-4700.015625, 14522.7216796875, -6763.296875, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 2619.8173828125,
+          "vertex": [30937.609375, 14522.7216796875, -53482.40234375, 0.0, 32290.015625, 14522.7216796875, -55594.87890625, 0.0, 30768.57421875, 14522.7216796875, -55595.48046875, 0.0, 30405.951171875, 14522.7216796875, -53967.73046875, 0.0]
+         }
+        }
+       },
+       "unique_id": 5
+      },
+      {
+       "contents_pool_group_id": 6,
+       "contents_pool_id": 5,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 6,
+       "index_of_layout_group": 6,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 16036.142578125,
+          "concave_cross_pos": [556.962890625, 16036.142578125, 1898.70703125, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 2104.177734375,
+          "vertex": [37120.88671875, 16036.142578125, -40898.3828125, 0.0, 38562.5625, 16036.142578125, -43443.78125, 0.0, 31558.779296875, 16036.142578125, -44569.34765625, 0.0, 32396.40625, 16036.142578125, -41418.66796875, 0.0]
+         }
+        }
+       },
+       "unique_id": 6
+      },
+      {
+       "contents_pool_group_id": 7,
+       "contents_pool_id": 8,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 7,
+       "index_of_layout_group": 7,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "sphere": {
+          "sphere": [31716.69140625, 17088.23046875, -44214.4140625, 1451.25390625]
+         }
+        }
+       },
+       "unique_id": 7
+      },
+      {
+       "contents_pool_group_id": 8,
+       "contents_pool_id": 6,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 8,
+       "index_of_layout_group": 8,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 14928.2998046875,
+          "concave_cross_pos": [-2026.390625, 14928.2998046875, -11060.59375, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 2619.8173828125,
+          "vertex": [33859.4453125, 14928.2998046875, -57279.9609375, 0.0, 35569.0703125, 14928.2998046875, -57853.609375, 0.0, 33953.17578125, 14928.2998046875, -59620.0546875, 0.0, 33344.3515625, 14928.2998046875, -59499.44140625, 0.0]
+         }
+        }
+       },
+       "unique_id": 8
+      },
+      {
+       "contents_pool_group_id": 9,
+       "contents_pool_id": 7,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [0, -1, 2, -1, -1, -1, -1, -1, -1, -1, 1]
+        }
+       },
+       "group_id": 0,
+       "index": 9,
+       "index_of_layout_group": 9,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "sphere": {
+          "sphere": [34327.4375, 16322.5908203125, -49055.2578125, 6149.6171875]
+         }
+        }
+       },
+       "unique_id": 9
+      }
+     ],
+     "unique_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    }
+   }
+  }
+ }
+}

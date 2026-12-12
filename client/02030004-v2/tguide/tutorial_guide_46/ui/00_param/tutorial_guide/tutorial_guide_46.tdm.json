@@ -1,0 +1,35 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 46,
+     "title_gmd_idx_text": "Chat Log",
+     "category_gmd_idx": 56,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 173
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 174
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 211
+      },
+      {
+       "text_gmd_idx": 3,
+       "image_id": 211
+      }
+     ]
+    }
+   }
+  }
+ }
+}

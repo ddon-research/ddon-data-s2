@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0e0326db56f62073bfd3aac05e5e08fe5209bf07b4cf503294add708a2b14bb5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3181129629,
+       "hash_b": 43084876,
+       "name": "q90000424_00_71",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3181129629,
+       "hash_b": 43084876,
+       "name": "q90000424_00_71",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3181129629,
+       "hash_b": 43084876,
+       "name": "q90000424_00_71",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3181129629,
+       "hash_b": 43084876,
+       "name": "q90000424_00_71",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lost Order",
+      "",
+      "The Lost Order (Final Reward)",
+      "覚者への報酬が確定した\r\n白竜の盾としての充分な活躍に感謝する\r\n有事の際はまた協力を請う"
+     ]
+    }
+   }
+  }
+ }
+}

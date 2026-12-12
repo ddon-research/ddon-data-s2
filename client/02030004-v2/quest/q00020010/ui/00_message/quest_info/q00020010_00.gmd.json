@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0f5bd91b3c80c0b99ed0b5097883b857e1a0e15378239444989f992f65e2bac2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2208364406,
+       "hash_b": 205033655,
+       "name": "q00020010_00_36",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2208364406,
+       "hash_b": 205033655,
+       "name": "q00020010_00_36",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1136447946,
+       "hash_b": 183617697,
+       "name": "q00020010_00_1652",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 808672530,
+       "hash_b": 4071455328,
+       "name": "q00020010_00_1651",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2825313125,
+       "hash_b": 2774985695,
+       "name": "q00020010_00_1650",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3879782965,
+       "hash_b": 2062260439,
+       "name": "q00020010_00_1649",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2132102210,
+       "hash_b": 757074280,
+       "name": "q00020010_00_1648",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 433452475,
+       "hash_b": 2196536367,
+       "name": "q00020010_00_1647",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1784314211,
+       "hash_b": 2058407662,
+       "name": "q00020010_00_1644",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Storm That Brought a Tragedy",
+      "Inspect the carcass of the dead beast\r\nthat washed up on Breya Coast",
+      "Speak to Joseph",
+      "Speak to Gurdolin",
+      "Go to Breya Coast",
+      "Speak to Gurdolin",
+      "Investigate the vicinity",
+      "Defeat the encountered enemy",
+      "Speak to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

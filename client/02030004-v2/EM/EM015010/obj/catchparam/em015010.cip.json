@@ -1,0 +1,29 @@
+{
+ "class": "rCatchInfoParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "catch_info_param": {
+    "V18": {
+     "records": [
+      {
+       "catch_type": 2,
+       "catch_type_name": "CATCH_TYPE_CYCLOPS",
+       "catch_action_tbl_no": 2,
+       "is_const": true,
+       "rev_adjust": false,
+       "const_scale_off": false,
+       "const_joint_no": 8,
+       "loop_timer": 173.0,
+       "lever_gacha_point": 180,
+       "is_check_slave_dist": true,
+       "check_slave_dist": 200.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

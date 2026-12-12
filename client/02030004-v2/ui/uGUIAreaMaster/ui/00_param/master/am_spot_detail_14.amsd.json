@@ -1,0 +1,1079 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 881,
+       "spot_id_name": "Elan Water Grove",
+       "item_array": [
+        {
+         "item_id": 15948,
+         "item_id_name": "Premium Fragrant Wood•15948",
+         "item_id_description": "木材系のクラフト用素材\r\n芳しい香りを放つ良質な木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15949,
+         "item_id_name": "Elana Water•15949",
+         "item_id_description": "液体系のクラフト用素材\r\n水林に育まれた口当たりの柔らかい清水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16002,
+         "item_id_name": "滑らかな白泥〈16002〉",
+         "item_id_description": "砂系のクラフト用素材\r\n粒子がきめ細かく滑らかな泥",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 184,
+         "enemy_group_id_name": "Warg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 192,
+         "enemy_group_id_name": "Bolt Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 197,
+         "enemy_group_id_name": "Bolt Skeleton Brute",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 72,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 43,
+         "enemy_group_id_name": "Giant Sulfur Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 213,
+         "enemy_group_id_name": "Stymphalídes",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 235,
+         "enemy_group_id_name": "Moth",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 237,
+         "enemy_group_id_name": "Mandragora",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 201,
+         "enemy_group_id_name": "Foot-Biter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 71,
+         "enemy_group_id_name": "Mole Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 250,
+         "enemy_group_id_name": "Spineback",
+         "enemy_named_id": 1301,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 309,
+         "enemy_group_id_name": "Little Spine",
+         "enemy_named_id": 1499,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 252,
+         "enemy_group_id_name": "Ghost",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 264,
+         "enemy_group_id_name": "Chicken",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 267,
+         "enemy_group_id_name": "Frog",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 269,
+         "enemy_group_id_name": "Wild Boar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 72,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 886,
+       "spot_id_name": "Path to Morrow",
+       "item_array": [
+        {
+         "item_id": 13483,
+         "item_id_name": "Unappraised Flower Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8004,
+         "item_id_name": "Scroll of Protection•8004",
+         "item_id_description": "魔道書系のクラフト用素材\r\n護の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7935,
+         "item_id_name": "Leather Cloth•7935",
+         "item_id_description": "布系のクラフト用素材\r\n獣皮から作られた汎用性の高い布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7873,
+         "item_id_name": "Copper Ingot•7873",
+         "item_id_description": "金属系のクラフト用素材\r\n銅鉱石から精製された銅の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7872,
+         "item_id_name": "Dull Iron Ingot•7872",
+         "item_id_description": "金属系のクラフト用素材\r\n鉛と鉄を精製し作られた合金の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 184,
+         "enemy_group_id_name": "Warg",
+         "enemy_named_id": 1284,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 213,
+         "enemy_group_id_name": "Stymphalídes",
+         "enemy_named_id": 1284,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 235,
+         "enemy_group_id_name": "Moth",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 71,
+         "enemy_group_id_name": "Mole Troll",
+         "enemy_named_id": 1285,
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 887,
+       "spot_id_name": "Dancing Rainbow Cave",
+       "item_array": [
+        {
+         "item_id": 15916,
+         "item_id_name": "Purple Algae Seed•15916",
+         "item_id_description": "草花系のクラフト用素材\r\n鮮やかな紫色の花と大きな棘が\r\n特徴である草の種子",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15915,
+         "item_id_name": "Purple Petals•15915",
+         "item_id_description": "草花系のクラフト用素材\r\n薄暗い環境でも目立つ\r\n鮮やかな紫色の花びら",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8009,
+         "item_id_name": "Scroll of Great Sorcery•8009",
+         "item_id_description": "魔道書系のクラフト用素材\r\n魔道力の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8010,
+         "item_id_name": "Scroll of Magickal Defense•8010",
+         "item_id_description": "魔道書系のクラフト用素材\r\n魔加護の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 184,
+         "enemy_group_id_name": "Warg",
+         "enemy_named_id": 1299,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 1299,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 189,
+         "enemy_group_id_name": "Skeleton Brute",
+         "enemy_named_id": 1299,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 217,
+         "enemy_group_id_name": "ヨロイムシ",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 201,
+         "enemy_group_id_name": "Foot-Biter",
+         "enemy_named_id": 1299,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 309,
+         "enemy_group_id_name": "Little Spine",
+         "enemy_named_id": 1299,
+         "level": 70,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 888,
+       "spot_id_name": "Wisteria Arbor Withering Well",
+       "item_array": [
+        {
+         "item_id": 15922,
+         "item_id_name": "Cursed Shrieking Mushroom•15922",
+         "item_id_description": "キノコ系のクラフト用素材\r\n圧力を加えると悲鳴のような\r\n大きな音が鳴るキノコ",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15921,
+         "item_id_name": "Shrieking Mushroom•15921",
+         "item_id_description": "キノコ系のクラフト用素材\r\n圧力を加えると人の声のような\r\n音が鳴るキノコ",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8009,
+         "item_id_name": "Scroll of Great Sorcery•8009",
+         "item_id_description": "魔道書系のクラフト用素材\r\n魔道力の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8010,
+         "item_id_name": "Scroll of Magickal Defense•8010",
+         "item_id_description": "魔道書系のクラフト用素材\r\n魔加護の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 1315,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 209,
+         "enemy_group_id_name": "Lux Corpse Torturer",
+         "enemy_named_id": 1315,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 211,
+         "enemy_group_id_name": "Gargoyle",
+         "enemy_named_id": 1315,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 201,
+         "enemy_group_id_name": "Foot-Biter",
+         "enemy_named_id": 1315,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 1316,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 25,
+         "enemy_group_id_name": "Lindwurm",
+         "enemy_named_id": 1317,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 267,
+         "enemy_group_id_name": "Frog",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 889,
+       "spot_id_name": "Jungle Limestone Caves",
+       "item_array": [
+        {
+         "item_id": 15932,
+         "item_id_name": "Phindym Manuscript•15932",
+         "item_id_description": "雑多なクラフト用素材\r\n何らかの祈りの加護を受けた\r\n非常に古い書物",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15931,
+         "item_id_name": "Ancient Manuscript Scrap•15931",
+         "item_id_description": "雑多なクラフト用素材\r\nフィンダムの文字が記された\r\n古い書物の切れ端",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7883,
+         "item_id_name": "Bornite Ingot•7883",
+         "item_id_description": "金属系のクラフト用素材\r\nウロコ岩が含む緑銅を加えた金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 184,
+         "enemy_group_id_name": "Warg",
+         "enemy_named_id": 1337,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 1337,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 43,
+         "enemy_group_id_name": "Giant Sulfur Saurian",
+         "enemy_named_id": 1337,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 213,
+         "enemy_group_id_name": "Stymphalídes",
+         "enemy_named_id": 1337,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 217,
+         "enemy_group_id_name": "ヨロイムシ",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 281,
+         "enemy_group_id_name": "White Griffin",
+         "enemy_named_id": 1339,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 170,
+         "enemy_group_id_name": "Silver Roar",
+         "enemy_named_id": 1338,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 890,
+       "spot_id_name": "旧船頭寄合所〈890〉",
+       "item_array": [
+        {
+         "item_id": 15976,
+         "item_id_name": "巨大な貝化石〈15976〉",
+         "item_id_description": "雑多なクラフト用素材\r\n巨大な二枚貝の化石",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15975,
+         "item_id_name": "厚い貝殻〈15975〉",
+         "item_id_description": "雑多なクラフト用素材\r\nとても分厚い貝殻の欠片",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7875,
+         "item_id_name": "Silver Ingot•7875",
+         "item_id_description": "金属系のクラフト用素材\r\n銀鉱石から精製された銀の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 186,
+         "enemy_group_id_name": "Green Guardian",
+         "enemy_named_id": 1349,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 1349,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 308,
+         "enemy_group_id_name": "Giant Saurian Sage",
+         "enemy_named_id": 1349,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 217,
+         "enemy_group_id_name": "ヨロイムシ",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 309,
+         "enemy_group_id_name": "Little Spine",
+         "enemy_named_id": 1349,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 267,
+         "enemy_group_id_name": "Frog",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 250,
+         "enemy_group_id_name": "Spineback",
+         "enemy_named_id": 1350,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 281,
+         "enemy_group_id_name": "White Griffin",
+         "enemy_named_id": 1351,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 891,
+       "spot_id_name": "Elan Quarry Cave",
+       "item_array": [
+        {
+         "item_id": 15984,
+         "item_id_name": "透き通る水砂〈15984〉",
+         "item_id_description": "砂系のクラフト用素材\r\n特に透明度が高い水晶が砕けてできた砂",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15983,
+         "item_id_name": "透明な粗砂〈15983〉",
+         "item_id_description": "砂系のクラフト用素材\r\n無色透明な水晶が砕けてできた砂",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15951,
+         "item_id_name": "Crab Brittlegill•15951",
+         "item_id_description": "キノコ系のクラフト用素材\r\n良い香りはしないが栄養面では優れたキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8007,
+         "item_id_name": "Scroll of Great Strength•8007",
+         "item_id_description": "魔道書系のクラフト用素材\r\n剛力の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8008,
+         "item_id_name": "Scroll of Defense•8008",
+         "item_id_description": "魔道書系のクラフト用素材\r\n守護の印が付与されたスクロール",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 184,
+         "enemy_group_id_name": "Warg",
+         "enemy_named_id": 1369,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 1369,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 308,
+         "enemy_group_id_name": "Giant Saurian Sage",
+         "enemy_named_id": 1369,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 213,
+         "enemy_group_id_name": "Stymphalídes",
+         "enemy_named_id": 1369,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 217,
+         "enemy_group_id_name": "ヨロイムシ",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 78,
+         "enemy_group_id_name": "White Chimera",
+         "enemy_named_id": 1370,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 309,
+         "enemy_group_id_name": "Little Spine",
+         "enemy_named_id": 1369,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 282,
+         "enemy_group_id_name": "Bifrest",
+         "enemy_named_id": 1371,
+         "level": 78,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 925,
+       "spot_id_name": "Purple Flower Garden",
+       "item_array": [
+        {
+         "item_id": 15916,
+         "item_id_name": "Purple Algae Seed•15916",
+         "item_id_description": "草花系のクラフト用素材\r\n鮮やかな紫色の花と大きな棘が\r\n特徴である草の種子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15915,
+         "item_id_name": "Purple Petals•15915",
+         "item_id_description": "草花系のクラフト用素材\r\n薄暗い環境でも目立つ\r\n鮮やかな紫色の花びら",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 235,
+         "enemy_group_id_name": "Moth",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 250,
+         "enemy_group_id_name": "Spineback",
+         "enemy_named_id": 1301,
+         "level": 70,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 926,
+       "spot_id_name": "喧噪の跡地〈926〉",
+       "item_array": [
+        {
+         "item_id": 15948,
+         "item_id_name": "Premium Fragrant Wood•15948",
+         "item_id_description": "木材系のクラフト用素材\r\n芳しい香りを放つ良質な木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 309,
+         "enemy_group_id_name": "Little Spine",
+         "enemy_named_id": 1499,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 928,
+       "spot_id_name": "Water Beasts' Habitat",
+       "item_array": [
+        {
+         "item_id": 15948,
+         "item_id_name": "Premium Fragrant Wood•15948",
+         "item_id_description": "木材系のクラフト用素材\r\n芳しい香りを放つ良質な木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15949,
+         "item_id_name": "Elana Water•15949",
+         "item_id_description": "液体系のクラフト用素材\r\n水林に育まれた口当たりの柔らかい清水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 235,
+         "enemy_group_id_name": "Moth",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 309,
+         "enemy_group_id_name": "Little Spine",
+         "enemy_named_id": 1499,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 929,
+       "spot_id_name": "Demon Wolf Territory",
+       "item_array": [
+        {
+         "item_id": 15948,
+         "item_id_name": "Premium Fragrant Wood•15948",
+         "item_id_description": "木材系のクラフト用素材\r\n芳しい香りを放つ良質な木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 184,
+         "enemy_group_id_name": "Warg",
+         "enemy_named_id": 1499,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 930,
+       "spot_id_name": "Buzzing Plateau",
+       "item_array": [
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 213,
+         "enemy_group_id_name": "Stymphalídes",
+         "enemy_named_id": 1499,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 5
+        }
+       ]
+      },
+      {
+       "spot_id": 931,
+       "spot_id_name": "Forgotten Abandoned Village",
+       "item_array": [
+        {
+         "item_id": 15948,
+         "item_id_name": "Premium Fragrant Wood•15948",
+         "item_id_description": "木材系のクラフト用素材\r\n芳しい香りを放つ良質な木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 211,
+         "enemy_group_id_name": "Gargoyle",
+         "enemy_named_id": 1499,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 6
+        }
+       ]
+      },
+      {
+       "spot_id": 932,
+       "spot_id_name": "Iridescent Waterfall",
+       "item_array": [
+        {
+         "item_id": 16115,
+         "item_id_name": "Rainbow Feather•16115",
+         "item_id_description": "羽根系のクラフト用素材\r\n色鮮やかな虹色をした羽根",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15925,
+         "item_id_name": "Scarlet Plume•15925",
+         "item_id_description": "羽根系のクラフト用素材\r\n毒々しいほどに鮮やかな赤い羽根",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16002,
+         "item_id_name": "滑らかな白泥〈16002〉",
+         "item_id_description": "砂系のクラフト用素材\r\n粒子がきめ細かく滑らかな泥",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 282,
+         "enemy_group_id_name": "Bifrest",
+         "enemy_named_id": 1323,
+         "level": 73,
+         "rank": 8
+        }
+       ]
+      },
+      {
+       "spot_id": 933,
+       "spot_id_name": "木漏れ日の川辺〈933〉",
+       "item_array": [
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15949,
+         "item_id_name": "Elana Water•15949",
+         "item_id_description": "液体系のクラフト用素材\r\n水林に育まれた口当たりの柔らかい清水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 186,
+         "enemy_group_id_name": "Green Guardian",
+         "enemy_named_id": 1499,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 11
+        },
+        {
+         "enemy_group_id": 73,
+         "enemy_group_id_name": "Ent",
+         "enemy_named_id": 1500,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 11
+        }
+       ]
+      },
+      {
+       "spot_id": 934,
+       "spot_id_name": "エラン大門前〈934〉",
+       "item_array": [
+        {
+         "item_id": 15948,
+         "item_id_name": "Premium Fragrant Wood•15948",
+         "item_id_description": "木材系のクラフト用素材\r\n芳しい香りを放つ良質な木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 186,
+         "enemy_group_id_name": "Green Guardian",
+         "enemy_named_id": 1499,
+         "enemy_named_id_name": "Mutated ",
+         "level": 75,
+         "rank": 12
+        }
+       ]
+      },
+      {
+       "spot_id": 935,
+       "spot_id_name": "訪いの広場〈935〉",
+       "item_array": [
+        {
+         "item_id": 16120,
+         "item_id_name": "結晶入りの小枝〈16120〉",
+         "item_id_description": "木材系のクラフト用素材\r\n青く輝く鉱石が食い込んだ小枝",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15993,
+         "item_id_name": "結晶化した樹液〈15993〉",
+         "item_id_description": "雑多なクラフト用素材\r\nフィンダム独特の薄青い樹液が\r\n結晶化した小さな粒",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15947,
+         "item_id_name": "Old Geranium•15947",
+         "item_id_description": "草花系のクラフト用素材\r\n香水の材料にもなる良い香りのハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 280,
+         "enemy_group_id_name": "Phindymian Ent",
+         "enemy_named_id": 1387,
+         "level": 80,
+         "rank": 14
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "06d2f3fea68e9f36ed1f9240481b82b6b6d1c241db068cb779ee92932a0eed6e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4257368873,
+       "hash_b": 3701189890,
+       "name": "q40000181_00_181",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4257368873,
+       "hash_b": 3701189890,
+       "name": "q40000181_00_181",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Those Bothersome Things",
+      "この辺りは<LQEM>が多いだろう。私はどうもアレが苦手なんだ\r\n生理的に受け付けないというか――\r\n<LQVA>体でいい、退治してくれないだろうか\r\n私は戦いたくないのでな"
+     ]
+    }
+   }
+  }
+ }
+}

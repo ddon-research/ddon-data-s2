@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f0bd40c6eb99d64ac68ff9189a84a868125effbccea8dee3bc9e3b05f966d8b9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3647438366,
+       "hash_b": 2541069625,
+       "name": "q20995001_00_272",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3647438366,
+       "hash_b": 2541069625,
+       "name": "q20995001_00_272",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3647438366,
+       "hash_b": 2541069625,
+       "name": "q20995001_00_272",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3647438366,
+       "hash_b": 2541069625,
+       "name": "q20995001_00_272",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1945083849,
+       "hash_b": 2544908404,
+       "name": "q20995001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "翼ある番兵",
+      "Defeat the enemy encountered",
+      "<NAME AREA>周辺で\r\n凶悪な気配に怯える民から救援を求める声が届いた",
+      "メルゴダで、錬金術によって歪められた\r\n恐ろしい魔物が空から襲ってくるのです\r\n空からの襲撃には十分気をつけてください",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

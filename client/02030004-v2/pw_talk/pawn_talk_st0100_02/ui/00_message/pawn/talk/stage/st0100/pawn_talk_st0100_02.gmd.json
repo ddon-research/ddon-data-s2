@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "お天気、今日はどうなるでしょう\r\n空模様や時間で、出てくる魔物が\r\n変わることもありますし――",
+      "覚者さま、向かう先が離れてそうでしたら\r\nマップのご確認も――\r\nまっすぐ道が繋がってないかもしれませんし",
+      "あの――\r\n洞窟とか、魔物の警戒スポットがあったら\r\nちょっとだけ、見て行きませんか？",
+      "覚者さま、ご注意を\r\nこのあたり――何が出てくるか――！",
+      "もし近くの情報が必要なら、エリアマスターさん\r\nのところに行ってみるのはどうでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

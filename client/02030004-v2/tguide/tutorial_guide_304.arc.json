@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\tutorial_guide\\steps\\tutorial_guide_step304",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_param\\tutorial_guide\\tutorial_guide_304",
+   "type_id": 2106523837,
+   "quality": 2
+  }
+ ]
+}

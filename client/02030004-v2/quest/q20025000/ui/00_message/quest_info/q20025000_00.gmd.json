@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cff7dabd979e30bfc770b04403ccef36d822c4ecbd5932c62f4a172ee0742d56"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2914538225,
+       "hash_b": 3172887574,
+       "name": "q20025000_00_85",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2914538225,
+       "hash_b": 3172887574,
+       "name": "q20025000_00_85",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2914538225,
+       "hash_b": 3172887574,
+       "name": "q20025000_00_85",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2914538225,
+       "hash_b": 3172887574,
+       "name": "q20025000_00_85",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 181250015,
+       "hash_b": 183395897,
+       "name": "q20025000_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Resident Demonic Lion",
+      "Defeat the enemy encountered",
+      "<NAME AREA>あたりで\r\n正体不明の襲撃者を警戒する民が増えている",
+      "勇気をふりしぼって入り込んだものの\r\nさすがにここは、商売を始めるには難しい場所ですね\r\n何人か先客ともお会いしましたが\r\n騎士団のかたや覚者のかたばかりで――\r\nあの人たち、ここで商売人をやればよろしいのに\r\nきっと需要はあるはずですから",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

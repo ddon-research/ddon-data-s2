@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "もしや、お前は覚者か！\r\n頼む手を貸してくれ！",
+      "私はオークどもの残党を追ってきたのだが\r\n隊とはぐれ、この通り手傷を負ってしまった",
+      "しかしオークはモゴックの精鋭隊に、大将格だ\r\nこのまま放置して力をつけたなら\r\nいずれグリッテン砦の脅威になるかもしれん\r\nだから頼む、私の代わりにやつらの討伐を――！",
+      "くっ――、オークはどうだ？\r\nお前の力で何とかなりそうか？",
+      "そうか！\r\nオークの精鋭部隊を倒してくれたのだな！",
+      "これで――大きな脅威の芽はひとつ摘めたはず\r\n感謝するぞ"
+     ]
+    }
+   }
+  }
+ }
+}

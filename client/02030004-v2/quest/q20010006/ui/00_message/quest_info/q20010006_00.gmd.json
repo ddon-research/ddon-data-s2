@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "adc2e7edd54017144c31954f7785e91de6d578971157a42efcfacf35740c60a8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1118371225,
+       "hash_b": 3876689454,
+       "name": "q20010006_00_233",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1118371225,
+       "hash_b": 3876689454,
+       "name": "q20010006_00_233",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1118371225,
+       "hash_b": 3876689454,
+       "name": "q20010006_00_233",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1118371225,
+       "hash_b": 3876689454,
+       "name": "q20010006_00_233",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1811289544,
+       "hash_b": 1416654867,
+       "name": "q20010006_00_905",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1835232089,
+       "hash_b": 3368917311,
+       "name": "q20010006_00_1088",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4114017582,
+       "hash_b": 2667972736,
+       "name": "q20010006_00_1089",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1299645554,
+       "hash_b": 2342381202,
+       "name": "q20010006_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Along the Faraway Sea",
+      "依頼者の願いを聞き入れ\r\n望む物品を集める",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "海岸の近くで、女性とすれ違ったんじゃ\r\n声をかけようとしたんじゃが、なにやら探し物でも\r\nするように足元を見まわしたり、水平線の向こうを\r\n見わたしたりと落ち着きがない様子でな\r\nいったいあれは、何をしておったんじゃろうの",
+      "Retrieve the flotsam on the beach (3 left)",
+      "Retrieve the flotsam on the beach (2 left)",
+      "Retrieve the flotsam on the beach (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

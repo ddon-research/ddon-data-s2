@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5fc73bbfa260bd23d54499d55982258fe3169cd3a900adc9ba63289db6999927"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4154444209,
+       "hash_b": 2787112570,
+       "name": "q40000053_00_53",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4154444209,
+       "hash_b": 2787112570,
+       "name": "q40000053_00_53",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Drinking Necessities",
+      "今年のワインはイマイチだ\r\nそういう時は色々漬け込んで風味をつけるっきゃねぇ！\r\nそこでだ、すり潰す具の材料に<LQIM>を<LQVA>個持ってきてくれ\r\n――へへ、どんな味になるか楽しみだぜ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "今回も何とか魔物を退けたな\r\n――我々への協力、感謝する",
+      "ミッションの戦果が発表された者から\r\n保管ボックスより順次報酬を渡すぞ",
+      "先の戦いについて\r\n多くの戦果を挙げた貴君に対して\r\n特別なアビリティが送られることになった",
+      "ぜひ受け取ってくれ――"
+     ]
+    }
+   }
+  }
+ }
+}

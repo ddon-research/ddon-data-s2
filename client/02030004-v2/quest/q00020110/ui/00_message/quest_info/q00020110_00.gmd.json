@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "40f550f09a61c7f644e488db298955eedf3e710ec209ca0ebadd19b25ca22783"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3235881039,
+       "hash_b": 2668342356,
+       "name": "q00020110_00_40",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3235881039,
+       "hash_b": 2668342356,
+       "name": "q00020110_00_40",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3877806694,
+       "hash_b": 2366211166,
+       "name": "q00020110_00_1752",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2494377662,
+       "hash_b": 1968518815,
+       "name": "q00020110_00_1751",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 483851220,
+       "hash_b": 2580453387,
+       "name": "q00020110_00_1761",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 262334194,
+       "hash_b": 4187972346,
+       "name": "q00020110_00_1789",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 217622729,
+       "hash_b": 580822816,
+       "name": "q00020110_00_1750",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1082455970,
+       "hash_b": 638718450,
+       "name": "q00020110_00_1790",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1138669977,
+       "hash_b": 4245935144,
+       "name": "q00020110_00_1749",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3683336174,
+       "hash_b": 2866300311,
+       "name": "q00020110_00_1748",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3175843351,
+       "hash_b": 85209296,
+       "name": "q00020110_00_1747",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 622723168,
+       "hash_b": 1390387567,
+       "name": "q00020110_00_1746",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Strange Land's Light",
+      "Explore Bloodbane Isle from the new landing\r\nsite with Loeg as your guide",
+      "Speak to Gurdolin",
+      "Head to Cave Harbor and speak to Zerkin in order to cross to Bloodbane Isle",
+      "Travel to Bloodbane Isle Precipice",
+      "Speak to Cecily",
+      "Head for the source of the bright light over the island",
+      "Explore the cave interior",
+      "Defeat the enemy encountered",
+      "Proceed through the cave and continue heading for the source of the bright light over the island",
+      "Speak to Elliot",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

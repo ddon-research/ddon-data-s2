@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ba8850cf2cabf7453e894ab286afc672bd87322e973877c7cd3f2a78d8e6867c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1456150410,
+       "hash_b": 4111347655,
+       "name": "q40000042_00_42",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1456150410,
+       "hash_b": 4111347655,
+       "name": "q40000042_00_42",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Traveler's Lament",
+      "品物を収めに神殿へ向かう途中、街道であやうく<LQEM>に襲われかけたんです\r\n無事で良かったのですが次を考えると不安で――\r\nどうか覚者様、<LQVA>体で結構です\r\n退治して頂けないでしょうか"
+     ]
+    }
+   }
+  }
+ }
+}

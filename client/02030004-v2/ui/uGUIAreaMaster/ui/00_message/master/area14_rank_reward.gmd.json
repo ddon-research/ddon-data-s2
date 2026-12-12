@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4306397a1296bb41ad42059769be61c662cebd8c0d92375ee0d28625d4f43201"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1670454777,
+       "hash_b": 2352914422,
+       "name": "AREA_RANK_REWARD_261",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2173095584,
+       "hash_b": 2371943181,
+       "name": "AREA_RANK_REWARD_262",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1767603624,
+       "hash_b": 2376784036,
+       "name": "AREA_RANK_REWARD_263",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2664984147,
+       "hash_b": 2413572859,
+       "name": "AREA_RANK_REWARD_264",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1980095835,
+       "hash_b": 2400588114,
+       "name": "AREA_RANK_REWARD_265",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2484211202,
+       "hash_b": 2387113385,
+       "name": "AREA_RANK_REWARD_266",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2093989130,
+       "hash_b": 2390906368,
+       "name": "AREA_RANK_REWARD_267",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2690985909,
+       "hash_b": 2326110487,
+       "name": "AREA_RANK_REWARD_268",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1220058301,
+       "hash_b": 2322563774,
+       "name": "AREA_RANK_REWARD_269",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2239757168,
+       "hash_b": 603876656,
+       "name": "AREA_RANK_REWARD_270",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1839351928,
+       "hash_b": 590630553,
+       "name": "AREA_RANK_REWARD_271",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2411043617,
+       "hash_b": 577383010,
+       "name": "AREA_RANK_REWARD_272",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1734879273,
+       "hash_b": 580913611,
+       "name": "AREA_RANK_REWARD_273",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2431335378,
+       "hash_b": 550953876,
+       "name": "AREA_RANK_REWARD_274",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2016839898,
+       "hash_b": 538755133,
+       "name": "AREA_RANK_REWARD_275",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"<SPOT 928>\"",
+      "New powerful enemy at \"<SPOT 929>\"",
+      "Unblock area \"<SPOT 887>\"",
+      "New powerful enemy at \"<SPOT 930>\"\r\nRestore path \"<SPOT 930> blocked by cliff collapse\"\r\n",
+      "New powerful enemy at \"<SPOT 931>\"",
+      "Unblock area \"<SPOT 888>\"",
+      "New powerful enemy at \"<SPOT 932>\"\r\nNew collectable item \"Elana Water\" appears",
+      "Unblock area \"<SPOT 889>\"",
+      "Support goods rank up",
+      "新たな強敵が出現《<SPOT 933>》\r\n封鎖エリアが開放《<SPOT 890>》",
+      "新たな強敵が出現《<SPOT 934>》\r\n封鎖交通路が復旧《エラン大門》",
+      "Unblock area \"<SPOT 891>\"",
+      "New powerful enemy at \"<SPOT 935>\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

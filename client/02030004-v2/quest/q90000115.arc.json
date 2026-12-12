@@ -1,0 +1,45 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "quest\\90000115\\n0012",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q90000115_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "a4b2324fba70effb309135bb8b20f15982edfbdc105a8e537ebefcf89f6ed9c5",
+    "zlib": "eJzdU0tME1EUHUAQq0UX6sqYt/ITNuWjqBv/IBpiogZ2mgqjNgGKZfBDYtL3ptYCVRCsgBoLAUoFLYg0SBE1JmqMLt2w0M1zfgnuDCbGqPdNx6QwCYpBo97MTe477/7OfXMLinZxySlJXKIsNTQN4MACjlsI9iH+jFDCH9Xvtzmefnz55cN7ZicZ+h1bBrYVNBn0mVR8b9+et8+RkTcF9G5pSuaHiRVN2QYG6blTnwsP+TJXTu4ysFSWs3bVq7zYm7FiA0sDnZhqeTSVjneeMDDWV6Tq2drC9r3Law0sHbTkRdr2jEnvmN/AFoGi/Qcn7p4rmrxpYBbQqsM1V0czHucMGthi0NWOicf1n8jWJwa2BNS9pvZrUsGd4tcGZk3gK4OdYeh3bCqB278ibG5pP+GXzP09YuH+X1k8y13qL+RL4X6fLEywF3F/Vpb8oTpfQeYac3KzDSQra8MRm+1Irm32c1ZOdrYJyTEhuSZkgwnZaELyTMgmE7J5JpJj7jBrBpKbZ/shyx12QSjn0TGnCxW4HILAV6J8p0vYgvIdvKuUR/F7TvEGlZFh1X2e4l6K+yj2UByWr4wpgR6K/dr1LopbAdT628CWYiGpu1cNNcrhTtkX0lrbKO6wWjR8Sbo0RnH/u/HAu1iMEkJxRA1dY1lJM8VwFaUYMgWpG7MKpJFi+LopvgieVgvkkrr6KanTS3qVaBPF7ZQ0QCsUP2I48cNRd4SiStSvhVsgUo5C2x69eej8lhwYlHxeCFKuBCG1HGlgcfgh+FgtelcDlHjUvkHGiRDF0ymREZ33gHzfpzsG9AhjDEBBJkHd+SK3u7oUxofy7UcdTmSvLENl/DHeLiDhBI/4Sr7iLDIOgt11nBdQubPULjicldXcdkcFEiDmZI3DxSP2TFUCgmepcLp4Tnb3qD1DmhjWrtUDe+lCTGl8CGNiI6kPUvEGFR9QsZ6SUeBLRUzFLiregyOntMfUUIP+PMFpWUiz3CwqHcPAzJxlRsGIfON2PEbtg8f0QP14Ruomv60F6cHIPHCelmUuBeeP81xa6O4FJy0wkuDXCpy1tiG18zqAUsSvYfhFwfb95PKidQf46ppyAR3gT9tdZeunLzMh6oVh6fI4+8eB6lAHxV6pcUAVx2V3L2MF1dhOxfcaANhxNo2ZCx5m+6Av351hwPSNhuVtim80jEAORFn/dbDL/bPvFPcNGkRm9gAA"
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q90000115_00",
+   "type_id": 323398500,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000115",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000115",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000115",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000115",
+   "type_id": 606843546,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 411,
+     "stage_no_name": "Mergoda Security District",
+     "stage_no_area_name": "Zandora Wastelands",
+     "info_list": [
+      {
+       "pos": [9941.923, 190.55582, 7035.758],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-2.876961, -1014.09436, 14413.238],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [-2.876961, -1014.09436, 14413.238],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [9267.276, 156.94595, 6927.215],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [6563.973, -1840.0444, 15086.657],
+       "group_no": 5,
+       "unique_id": 2
+      },
+      {
+       "pos": [6563.973, -1840.0444, 15086.657],
+       "group_no": 6,
+       "unique_id": 2
+      },
+      {
+       "pos": [-16906.113, 1141.1405, 24982.574],
+       "group_no": 7,
+       "unique_id": 1
+      },
+      {
+       "pos": [-16906.113, 1141.1405, 24982.574],
+       "group_no": 8,
+       "unique_id": 1
+      },
+      {
+       "pos": [9698.948, -224.56197, 13174.911],
+       "group_no": 9,
+       "unique_id": 1
+      },
+      {
+       "pos": [9698.948, -224.56197, 13174.911],
+       "group_no": 10,
+       "unique_id": 1
+      },
+      {
+       "pos": [-21.616165, 11.440598, -33.478638],
+       "group_no": 11,
+       "unique_id": 2
+      },
+      {
+       "pos": [0.0, 0.0, -300.39996],
+       "group_no": 11,
+       "unique_id": 1
+      },
+      {
+       "pos": [0.0, 0.0, -300.39996],
+       "group_no": 12,
+       "unique_id": 1
+      },
+      {
+       "pos": [-4.202469, -1013.9076, 14526.253],
+       "group_no": 13,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

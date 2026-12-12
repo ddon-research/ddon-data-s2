@@ -1,0 +1,31 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0570\\ev005\\fsm\\st0570ev005",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\ev\\st0570ev005\\ev_st0570ev005",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\ev\\st0570ev005\\ev_st0570ev005",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0570\\ev005\\fsm\\n0003",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0570\\ev005\\fsm\\n0006",
+   "type_id": 1723094544,
+   "quality": 2
+  }
+ ]
+}

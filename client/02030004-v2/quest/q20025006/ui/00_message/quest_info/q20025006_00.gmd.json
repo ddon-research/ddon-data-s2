@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "072ee77faa2e1367538f27780ff1cf42fa2ae43df402de11ec929280c56793a8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4051193815,
+       "hash_b": 2673453342,
+       "name": "q20025006_00_91",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4051193815,
+       "hash_b": 2673453342,
+       "name": "q20025006_00_91",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4051193815,
+       "hash_b": 2673453342,
+       "name": "q20025006_00_91",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4051193815,
+       "hash_b": 2673453342,
+       "name": "q20025006_00_91",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2090859528,
+       "hash_b": 700800254,
+       "name": "q20025006_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Paired Encounter",
+      "Defeat the enemy encountered",
+      "<NAME AREA>はいま\r\nなんとも言えない剣呑な雰囲気が漂っているようだ",
+      "近くの見回り任務で一安心と思っていたら\r\nとんでもなかったんだ！\r\n大きな魔物が突然飛びかかって来たんで\r\n右によけたら、直後左側から殴られかけて――\r\nまったく、さんざんな目にあったよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

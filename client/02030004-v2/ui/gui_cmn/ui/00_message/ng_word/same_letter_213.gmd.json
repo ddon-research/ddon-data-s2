@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "961584d2888187332ff84b5eadc05f9a15a4c95ff38fd3ea5e61f0ee3f8321cc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3933628909,
+       "hash_b": 438566286,
+       "name": "SAME_LETTER_213_379",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2694557532,
+       "hash_b": 2278692277,
+       "name": "SAME_LETTER_213_380",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3002836108,
+       "hash_b": 3678082508,
+       "name": "SAME_LETTER_213_381",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2220603644,
+       "hash_b": 1040192839,
+       "name": "SAME_LETTER_213_382",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2520494892,
+       "hash_b": 1659442494,
+       "name": "SAME_LETTER_213_383",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3910893596,
+       "hash_b": 788992528,
+       "name": "SAME_LETTER_213_384",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4219177932,
+       "hash_b": 1944982121,
+       "name": "SAME_LETTER_213_385",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3453720508,
+       "hash_b": 2530546402,
+       "name": "SAME_LETTER_213_386",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "K",
+      "k",
+      "Ｋ",
+      "ｋ",
+      "Κ",
+      "κ",
+      "К",
+      "к"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1511 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "37f68fc1fdf29e0dd8d3a8d57589269a8bb0483b50baa8dce9322c741f1f383b"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 731,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3088.4,
+              "bottom": -733.5215,
+              "vertex": [1573.791, -733.5215, 1598.7009, 0.0, 1581.5793, -733.5215, -3561.06, 0.0, -1281.5203, -733.5215, -4616.9297, 0.0, -1289.7861, -733.5215, 1555.8806, 0.0],
+              "concave_cross_pos": [66.58374, -733.5215, -1550.5602, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3663.3433,
+            "bottom": -963.2676,
+            "vertex": [1924.7332, -963.2676, 2073.7422, 0.0, 1830.9116, -963.2676, -5441.6807, 0.0, -1471.0989, -963.2676, -5432.17, 0.0, -1499.455, -963.2676, 1958.4468, 0.0],
+            "concave_cross_pos": [134.16847, -963.2676, -2239.802, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 731,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -811.9888,
+              "vertex": [1670.8975, -811.9888, 1797.895, 0.0, 1711.6721, -811.9888, -7779.31, 0.0, -1190.4814, -811.9888, -7781.419, 0.0, -1185.6304, -811.9888, 1797.394, 0.0],
+              "concave_cross_pos": [77.86133, -811.9888, -6704.976, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3662.6904,
+            "bottom": -996.91187,
+            "vertex": [1800.5879, -996.91187, 1937.1738, 0.0, 1776.7135, -996.91187, -9564.175, 0.0, -2342.7827, -996.91187, -9562.4375, 0.0, -2289.8467, -996.91187, 1850.7534, 0.0],
+            "concave_cross_pos": [20.705414, -996.91187, -6861.274, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 731,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3903.8481,
+              "bottom": -975.7024,
+              "vertex": [4516.008, -975.7024, -7741.4956, 0.0, 4494.552, -975.7024, -9393.828, 0.0, -3954.7312, -975.7024, -9372.373, 0.0, -4005.7688, -975.7024, -7853.129, 0.0],
+              "concave_cross_pos": [3455.3364, -975.7024, -8333.157, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4454.143,
+              "bottom": -1084.71,
+              "vertex": [15408.183, -1084.71, -5299.4883, 0.0, 15496.577, -1084.71, -14001.472, 0.0, 4123.796, -1084.71, -14119.002, 0.0, 4110.9463, -1084.71, -5286.791, 0.0],
+              "concave_cross_pos": [7644.7227, -1084.71, -9122.64, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3998.2026,
+              "bottom": -1055.0062,
+              "vertex": [-2291.5854, -1055.0062, -8012.0913, 0.0, -2259.1265, -1055.0062, -11616.054, 0.0, -5590.9893, -1055.0062, -11685.465, 0.0, -5660.4004, -1055.0062, -7993.2344, 0.0],
+              "concave_cross_pos": [-4676.2964, -1055.0062, -10601.361, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5614.03,
+            "bottom": -1241.1075,
+            "vertex": [16337.183, -1241.1075, -1797.8848, 0.0, 16161.271, -1241.1075, -14669.561, 0.0, -5818.8477, -1241.1075, -14447.822, 0.0, -5580.4907, -1241.1075, -1464.612, 0.0],
+            "concave_cross_pos": [2552.6511, -1241.1075, -8810.863, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 731,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2973.661,
+              "bottom": -729.6467,
+              "vertex": [-3060.3071, -729.6467, -7300.6777, 0.0, -3048.7725, -729.6467, -11907.197, 0.0, -6188.672, -729.6467, -11825.557, 0.0, -6151.5264, -729.6467, -7268.164, 0.0],
+              "concave_cross_pos": [-4636.6445, -729.6467, -10540.158, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3642.944,
+            "bottom": -909.2405,
+            "vertex": [1806.5583, -909.2405, -5740.836, 0.0, -1303.9458, -909.2405, -12107.503, 0.0, -6385.551, -909.2405, -12058.241, 0.0, -6246.243, -909.2405, -5707.979, 0.0],
+            "concave_cross_pos": [-4543.5977, -909.2405, -10240.691, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 4,
+       "ids": [
+        {
+         "area": 731,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3849.6833,
+              "bottom": -1777.4473,
+              "vertex": [3668.8413, -1777.4473, -9761.158, 0.0, 3698.7537, -1777.4473, -13479.318, 0.0, 636.33105, -1777.4473, -13482.014, 0.0, 575.8418, -1777.4473, -9715.353, 0.0],
+              "concave_cross_pos": [2333.6436, -1777.4473, -11884.01, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 3586.002,
+            "bottom": -1251.7021,
+            "vertex": [3727.661, -1251.7021, -7699.24, 0.0, 3845.4507, -1251.7021, -14569.332, 0.0, -2213.1685, -1251.7021, -14547.621, 0.0, 1187.7092, -1251.7021, -7584.802, 0.0],
+            "concave_cross_pos": [2201.61, -1251.7021, -12022.328, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 5,
+       "ids": [
+        {
+         "area": 731,
+         "group": 5,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2000.0,
+              "bottom": -1600.0,
+              "vertex": [15365.636, -1600.0, -6674.0195, 0.0, 15372.5205, -1600.0, -13637.084, 0.0, 4440.5723, -1600.0, -13680.682, 0.0, 4469.6006, -1600.0, -6689.6787, 0.0],
+              "concave_cross_pos": [8037.8604, -1600.0, -9175.68, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5176.9756,
+            "bottom": -1600.0,
+            "vertex": [15038.74, -1600.0, -6779.196, 0.0, 14981.697, -1600.0, -13857.482, 0.0, 4409.0264, -1600.0, -13816.576, 0.0, 4486.572, -1600.0, -6720.1206, 0.0],
+            "concave_cross_pos": [6165.9634, -1600.0, -9378.695, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4806.5586,
+            "bottom": -1600.0,
+            "vertex": [5096.208, -1600.0, -7796.27, 0.0, 5120.114, -1600.0, -10556.014, 0.0, 1902.2915, -1600.0, -10535.162, 0.0, 1873.8364, -1600.0, -7825.439, 0.0],
+            "concave_cross_pos": [3077.7024, -1600.0, -8760.749, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 6,
+       "ids": [
+        {
+         "area": 731,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 1
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4171.575,
+              "bottom": -1437.5,
+              "vertex": [14591.513, -1437.5, -10323.859, 0.0, 14542.15, -1437.5, -12889.69, 0.0, 11125.469, -1437.5, -12965.05, 0.0, 11154.52, -1437.5, -10410.771, 0.0],
+              "concave_cross_pos": [12837.992, -1437.5, -11645.345, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3315.1523,
+              "bottom": -1000.0,
+              "vertex": [11907.263, -1000.0, -11083.873, 0.0, 11934.103, -1000.0, -12267.655, 0.0, 8356.515, -1000.0, -12269.371, 0.0, 8366.348, -1000.0, -11110.475, 0.0],
+              "concave_cross_pos": [10193.158, -1000.0, -12047.086, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4560.941,
+            "bottom": -1437.5,
+            "vertex": [14892.855, -1437.5, -8576.902, 0.0, 14840.133, -1437.5, -13715.299, 0.0, 7096.9023, -1437.5, -13744.147, 0.0, 9852.361, -1437.5, -8581.422, 0.0],
+            "concave_cross_pos": [12826.562, -1437.5, -11502.16, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 7,
+       "ids": [
+        {
+         "area": 731,
+         "group": 7,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4543.871,
+              "bottom": -1688.9088,
+              "vertex": [4116.3716, -1688.9088, -15720.186, 0.0, 4096.2607, -1688.9088, -20418.879, 0.0, -2392.9768, -1688.9088, -20450.39, 0.0, -2418.6372, -1688.9088, -15742.397, 0.0],
+              "concave_cross_pos": [312.3159, -1688.9088, -18076.059, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4313.2246,
+            "bottom": -1653.4727,
+            "vertex": [5311.7397, -1653.4727, -14675.653, 0.0, 5305.8667, -1653.4727, -23008.314, 0.0, -5920.5645, -1653.4727, -22978.75, 0.0, -5917.395, -1653.4727, -14596.497, 0.0],
+            "concave_cross_pos": [-604.2208, -1653.4727, -17883.242, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 8,
+       "ids": [
+        {
+         "area": 731,
+         "group": 8,
+         "split_x": 0,
+         "split_z": 3
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4801.82,
+              "bottom": -2007.1519,
+              "vertex": [3448.6782, -2007.1519, -20596.66, 0.0, 3589.8293, -2007.1519, -27942.158, 0.0, -2938.496, -2007.1519, -27936.47, 0.0, -2934.6738, -2007.1519, -20615.152, 0.0],
+              "concave_cross_pos": [322.39258, -2007.1519, -25737.053, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5067.457,
+            "bottom": -2098.332,
+            "vertex": [3850.275, -2098.332, -20898.027, 0.0, 3814.5215, -2098.332, -29612.518, 0.0, -3620.6167, -2098.332, -29686.871, 0.0, -3659.9712, -2098.332, -21045.303, 0.0],
+            "concave_cross_pos": [32.155273, -2098.332, -25505.18, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4968.389,
+            "bottom": -2000.0,
+            "vertex": [3946.2725, -2000.0, -17899.45, 0.0, 3961.5962, -2000.0, -21708.588, 0.0, -3562.542, -2000.0, -21657.158, 0.0, -3576.4163, -2000.0, -17906.518, 0.0],
+            "concave_cross_pos": [-305.3416, -2000.0, -19553.57, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5548.0176,
+            "bottom": -2600.0,
+            "vertex": [4411.802, -2600.0, -29323.523, 0.0, 1913.5991, -2600.0, -33145.96, 0.0, -2445.5122, -2600.0, -30564.28, 0.0, -1146.207, -2600.0, -29335.18, 0.0],
+            "concave_cross_pos": [-190.39214, -2600.0, -30279.338, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 9,
+       "ids": [
+        {
+         "area": 731,
+         "group": 9,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4902.0215,
+              "bottom": -2600.0,
+              "vertex": [7515.942, -2600.0, -33285.73, 0.0, 7784.913, -2600.0, -41087.883, 0.0, -4995.915, -2600.0, -40962.105, 0.0, 937.57056, -2600.0, -33733.05, 0.0],
+              "concave_cross_pos": [2264.8591, -2600.0, -36393.01, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4096.8003,
+              "bottom": -2764.289,
+              "vertex": [-3164.753, -2764.289, -34210.547, 0.0, -497.8075, -2764.289, -37238.613, 0.0, -1888.5619, -2764.289, -38742.207, 0.0, -4591.8, -2764.289, -35676.883, 0.0],
+              "concave_cross_pos": [-2600.384, -2764.289, -36476.695, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3576.8408,
+              "bottom": -2474.25,
+              "vertex": [-395.52087, -2474.25, -32575.691, 0.0, 1467.9825, -2474.25, -34329.086, 0.0, 71.96651, -2474.25, -35761.28, 0.0, -1759.2106, -2474.25, -33981.812, 0.0],
+              "concave_cross_pos": [3.881531, -2474.25, -34297.17, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5976.5073,
+            "bottom": -3112.9216,
+            "vertex": [7598.6187, -3112.9216, -32917.918, 0.0, 7877.46, -3112.9216, -41186.473, 0.0, -5808.8535, -3112.9216, -41268.395, 0.0, -6007.032, -3112.9216, -33485.8, 0.0],
+            "concave_cross_pos": [1766.7833, -3112.9216, -36400.566, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6197.714,
+            "bottom": -3224.3633,
+            "vertex": [2135.132, -3224.3633, -33408.07, 0.0, -2500.2673, -3224.3633, -37529.574, 0.0, -6798.2485, -3224.3633, -37422.38, 0.0, -3144.782, -3224.3633, -30314.152, 0.0],
+            "concave_cross_pos": [-3576.56, -3224.3633, -33146.703, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 731,
+         "group": 10,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3375.7175,
+              "bottom": -2738.371,
+              "vertex": [-3734.7734, -2738.371, -32865.348, 0.0, 1761.6455, -2738.371, -38073.16, 0.0, -753.50354, -2738.371, -39681.086, 0.0, -5739.1514, -2738.371, -34728.09, 0.0],
+              "concave_cross_pos": [-2564.256, -2738.371, -36711.44, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          },
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 4715.7563,
+              "bottom": -2600.0,
+              "vertex": [1852.2041, -2600.0, -33420.348, 0.0, 6815.274, -2600.0, -36082.87, 0.0, -3521.4712, -2600.0, -41278.926, 0.0, -4228.84, -2600.0, -39043.082, 0.0],
+              "concave_cross_pos": [2054.9, -2600.0, -36149.223, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5277.961,
+            "bottom": -2594.4224,
+            "vertex": [-2102.1257, -2594.4224, -30972.193, 0.0, 6438.0386, -2594.4224, -36340.156, 0.0, -3485.4927, -2594.4224, -41461.285, 0.0, -6070.184, -2594.4224, -35091.88, 0.0],
+            "concave_cross_pos": [-2746.1133, -2594.4224, -36303.547, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5288.328,
+            "bottom": -2620.6133,
+            "vertex": [7266.927, -2620.6133, -33085.92, 0.0, 7448.0205, -2620.6133, -36869.21, 0.0, 4241.5864, -2620.6133, -37044.516, 0.0, 3958.893, -2620.6133, -33189.285, 0.0],
+            "concave_cross_pos": [5600.196, -2620.6133, -35127.07, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 11,
+       "ids": [
+        {
+         "area": 731,
+         "group": 11,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 3239.4102,
+              "bottom": -2746.454,
+              "vertex": [-5114.8813, -2746.454, -29750.955, 0.0, -5457.475, -2746.454, -32751.35, 0.0, -8568.928, -2746.454, -32685.92, 0.0, -8569.02, -2746.454, -29816.45, 0.0],
+              "concave_cross_pos": [-7027.9937, -2746.454, -31209.014, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4025.2556,
+            "bottom": -3000.002,
+            "vertex": [-4859.016, -3000.002, -29484.336, 0.0, -4883.995, -3000.002, -33274.79, 0.0, -8963.682, -3000.002, -33376.004, 0.0, -8892.242, -3000.002, -29481.945, 0.0],
+            "concave_cross_pos": [-7076.8467, -3000.002, -31351.564, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4138.9707,
+            "bottom": -2946.1934,
+            "vertex": [-2377.9224, -2946.1934, -31187.795, 0.0, -3921.5625, -2946.1934, -32897.387, 0.0, -5595.002, -2946.1934, -32938.73, 0.0, -5544.9224, -2946.1934, -30942.469, 0.0],
+            "concave_cross_pos": [-4534.7734, -2946.1934, -31827.379, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 12,
+       "ids": [
+        {
+         "area": 731,
+         "group": 12,
+         "split_x": 0,
+         "split_z": 2
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2705.1968,
+              "bottom": -1800.0,
+              "vertex": [1160.1665, -1800.0, -11227.533, 0.0, 1193.7358, -1800.0, -15577.811, 0.0, -3869.4102, -1800.0, -15586.607, 0.0, -3986.976, -1800.0, -11280.817, 0.0],
+              "concave_cross_pos": [-70.025185, -1800.0, -13602.059, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4436.8047,
+            "bottom": -1794.6914,
+            "vertex": [3937.921, -1794.6914, -13552.921, 0.0, 3948.1753, -1794.6914, -17662.174, 0.0, -4476.274, -1794.6914, -17670.564, 0.0, -4470.319, -1794.6914, -13517.465, 0.0],
+            "concave_cross_pos": [171.2292, -1794.6914, -14485.037, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4709.5977,
+            "bottom": -2090.2358,
+            "vertex": [4325.384, -2090.2358, -10650.244, 0.0, 4302.9204, -2090.2358, -13997.404, 0.0, -1901.4102, -2090.2358, -13982.824, 0.0, -150.22736, -2090.2358, -10616.719, 0.0],
+            "concave_cross_pos": [1637.7383, -2090.2358, -12940.143, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 13,
+       "ids": [
+        {
+         "area": 731,
+         "group": 13,
+         "split_x": 0,
+         "split_z": 4
+        }
+       ],
+       "ids_area_name": [
+        "Hidell Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 10,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [
+        {
+         "shapes": [
+          {
+           "name": "",
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 1,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "area": {
+              "height": 2366.5984,
+              "bottom": -2007.1519,
+              "vertex": [3615.6985, -2007.1519, -30228.742, 0.0, 1800.6105, -2007.1519, -33225.08, 0.0, -598.0503, -2007.1519, -31791.648, 0.0, 1335.305, -2007.1519, -29158.037, 0.0],
+              "concave_cross_pos": [1287.3809, -2007.1519, -32221.84, 0.0],
+              "flg_convex": 1,
+              "concave_status": 0
+             }
+            }
+           }
+          }
+         ]
+        }
+       ],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5548.0176,
+            "bottom": -2600.0,
+            "vertex": [5283.057, -2600.0, -27763.887, 0.0, 1913.5991, -2600.0, -33145.96, 0.0, -2445.5122, -2600.0, -30564.28, 0.0, -1146.207, -2600.0, -27858.703, 0.0],
+            "concave_cross_pos": [-190.39214, -2600.0, -30279.338, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

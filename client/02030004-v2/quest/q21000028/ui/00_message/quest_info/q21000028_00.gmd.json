@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "352a920da93ea846cbf123b021de12fec21c9b3ffc725dd605f750c3bfc73ea9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 35733600,
+       "hash_b": 3173736085,
+       "name": "q21000028_00_340",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 35733600,
+       "hash_b": 3173736085,
+       "name": "q21000028_00_340",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 35733600,
+       "hash_b": 3173736085,
+       "name": "q21000028_00_340",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 35733600,
+       "hash_b": 3173736085,
+       "name": "q21000028_00_340",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 105168888,
+       "hash_b": 1798025265,
+       "name": "q21000028_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Jewelry: The Source of the Nightmare",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "怖いもの見たさって言うだろ――？\r\n墓場の方から、空気をつんざくような声がしたから\r\n行ってみたらさ――見たこともない化け物が！\r\nそれから毎晩夢に見てうなされるぜ――\r\n誰か、助けてくれ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1359 @@
+{
+ "class": "rGrass",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "grass": {
+    "V4048": {
+     "dummy": 52685,
+     "use_comp": 1,
+     "grass_type": 0,
+     "grass_type_name": "GT_QUAD",
+     "max_length": 200.0,
+     "vertices": {
+      "Compressed": {
+       "elided": "numeric array",
+       "count": 13320,
+       "item_shape": "object position,vertex_no,angle,lightmap,color_blend,ambocc",
+       "sha256": "5f9b3c6d7b856b376cae4ea76eaea043dc9e2c6a7aefa5c38e9c954d43197dfe"
+      }
+     },
+     "clusters": [
+      {
+       "vertex_base": 0,
+       "vertex_count": 76,
+       "index_count": 114,
+       "dequantization_coord_scale": [225.77283, 126.75159, 438.6836, 0.0],
+       "dequantization_coord_offset": [-312.19733, 87.42517, -47205.977, 0.0]
+      },
+      {
+       "vertex_base": 76,
+       "vertex_count": 96,
+       "index_count": 144,
+       "dequantization_coord_scale": [689.4548, 924.2204, 1986.0117, 0.0],
+       "dequantization_coord_offset": [-763.0869, -132.36212, -46677.855, 0.0]
+      },
+      {
+       "vertex_base": 172,
+       "vertex_count": 92,
+       "index_count": 138,
+       "dequantization_coord_scale": [549.2224, 23.91211, 498.89453, 0.0],
+       "dequantization_coord_offset": [2658.6396, -132.36328, -45494.676, 0.0]
+      },
+      {
+       "vertex_base": 264,
+       "vertex_count": 184,
+       "index_count": 276,
+       "dequantization_coord_scale": [1739.4612, 176.96408, 758.16797, 0.0],
+       "dequantization_coord_offset": [3212.848, -255.57446, -45456.35, 0.0]
+      },
+      {
+       "vertex_base": 448,
+       "vertex_count": 48,
+       "index_count": 72,
+       "dequantization_coord_scale": [235.43494, 0.001953125, 1349.5391, 0.0],
+       "dequantization_coord_offset": [-1032.4551, -132.36328, -44659.676, 0.0]
+      },
+      {
+       "vertex_base": 496,
+       "vertex_count": 104,
+       "index_count": 156,
+       "dequantization_coord_scale": [746.16406, 28.125702, 1936.5117, 0.0],
+       "dequantization_coord_offset": [-790.25684, -141.18137, -44641.41, 0.0]
+      },
+      {
+       "vertex_base": 600,
+       "vertex_count": 204,
+       "index_count": 306,
+       "dequantization_coord_scale": [1638.2072, 81.10043, 1159.043, 0.0],
+       "dequantization_coord_offset": [1550.4608, -132.36237, -44557.906, 0.0]
+      },
+      {
+       "vertex_base": 804,
+       "vertex_count": 280,
+       "index_count": 420,
+       "dequantization_coord_scale": [1936.4653, 114.610016, 1911.5039, 0.0],
+       "dequantization_coord_offset": [3255.1743, -144.02267, -44677.7, 0.0]
+      },
+      {
+       "vertex_base": 1084,
+       "vertex_count": 64,
+       "index_count": 96,
+       "dequantization_coord_scale": [175.45654, 70.67523, 754.64844, 0.0],
+       "dequantization_coord_offset": [5211.791, -209.38467, -43715.24, 0.0]
+      },
+      {
+       "vertex_base": 1148,
+       "vertex_count": 28,
+       "index_count": 42,
+       "dequantization_coord_scale": [273.34277, 8.50293, 95.35547, 0.0],
+       "dequantization_coord_offset": [-348.22852, -113.12793, -42684.54, 0.0]
+      },
+      {
+       "vertex_base": 1176,
+       "vertex_count": 124,
+       "index_count": 186,
+       "dequantization_coord_scale": [697.40234, 58.3916, 850.5547, 0.0],
+       "dequantization_coord_offset": [2327.169, -176.13965, -41739.83, 0.0]
+      },
+      {
+       "vertex_base": 1300,
+       "vertex_count": 60,
+       "index_count": 90,
+       "dequantization_coord_scale": [254.37793, 22.417969, 228.27344, 0.0],
+       "dequantization_coord_offset": [5255.8633, -87.03711, -41169.57, 0.0]
+      },
+      {
+       "vertex_base": 1360,
+       "vertex_count": 72,
+       "index_count": 108,
+       "dequantization_coord_scale": [336.83887, 20.791992, 276.94922, 0.0],
+       "dequantization_coord_offset": [859.9873, -112.706055, -40273.65, 0.0]
+      },
+      {
+       "vertex_base": 1432,
+       "vertex_count": 76,
+       "index_count": 114,
+       "dequantization_coord_scale": [324.5166, 61.26367, 253.01172, 0.0],
+       "dequantization_coord_offset": [1748.3994, -193.49219, -39375.004, 0.0]
+      },
+      {
+       "vertex_base": 1508,
+       "vertex_count": 68,
+       "index_count": 102,
+       "dequantization_coord_scale": [316.97656, 11.31543, 227.76172, 0.0],
+       "dequantization_coord_offset": [3894.4883, -77.90234, -40116.777, 0.0]
+      },
+      {
+       "vertex_base": 1576,
+       "vertex_count": 12,
+       "index_count": 18,
+       "dequantization_coord_scale": [56.572266, 18.38379, 60.273438, 0.0],
+       "dequantization_coord_offset": [1124.7031, -232.74707, -37527.49, 0.0]
+      },
+      {
+       "vertex_base": 1588,
+       "vertex_count": 60,
+       "index_count": 90,
+       "dequantization_coord_scale": [284.55664, 80.72461, 255.0625, 0.0],
+       "dequantization_coord_offset": [1216.7842, -279.2119, -37615.965, 0.0]
+      },
+      {
+       "vertex_base": 1648,
+       "vertex_count": 76,
+       "index_count": 114,
+       "dequantization_coord_scale": [329.89355, 41.049805, 239.0, 0.0],
+       "dequantization_coord_offset": [3638.044, -173.41016, -37899.125, 0.0]
+      },
+      {
+       "vertex_base": 1724,
+       "vertex_count": 68,
+       "index_count": 102,
+       "dequantization_coord_scale": [442.29297, 0.00048828125, 499.19922, 0.0],
+       "dequantization_coord_offset": [1534.8983, -1203.1567, -33335.582, 0.0]
+      },
+      {
+       "vertex_base": 1792,
+       "vertex_count": 20,
+       "index_count": 30,
+       "dequantization_coord_scale": [141.60693, 0.00012207031, 93.353516, 0.0],
+       "dequantization_coord_offset": [3784.1182, -1203.1566, -32004.504, 0.0]
+      },
+      {
+       "vertex_base": 1812,
+       "vertex_count": 32,
+       "index_count": 48,
+       "dequantization_coord_scale": [253.77661, 0.0029296875, 600.8125, 0.0],
+       "dequantization_coord_offset": [2884.4849, -1203.1594, -30425.582, 0.0]
+      },
+      {
+       "vertex_base": 1844,
+       "vertex_count": 16,
+       "index_count": 24,
+       "dequantization_coord_scale": [42.634033, 15.56485, 245.69531, 0.0],
+       "dequantization_coord_offset": [3152.0935, -257.63492, -26940.62, 0.0]
+      },
+      {
+       "vertex_base": 1860,
+       "vertex_count": 140,
+       "index_count": 210,
+       "dequantization_coord_scale": [1591.1841, 74.2738, 682.37305, 0.0],
+       "dequantization_coord_offset": [3221.1978, -281.6123, -27376.357, 0.0]
+      },
+      {
+       "vertex_base": 2000,
+       "vertex_count": 212,
+       "index_count": 318,
+       "dequantization_coord_scale": [954.07275, 109.85077, 1770.791, 0.0],
+       "dequantization_coord_offset": [2250.5693, -253.83429, -26645.318, 0.0]
+      },
+      {
+       "vertex_base": 2212,
+       "vertex_count": 312,
+       "index_count": 468,
+       "dequantization_coord_scale": [1967.1797, 269.19318, 1955.1172, 0.0],
+       "dequantization_coord_offset": [3212.2422, -237.64178, -26671.139, 0.0]
+      },
+      {
+       "vertex_base": 2524,
+       "vertex_count": 244,
+       "index_count": 366,
+       "dequantization_coord_scale": [1890.4492, 282.7745, 1939.6973, 0.0],
+       "dequantization_coord_offset": [5307.75, -226.69385, -26640.85, 0.0]
+      },
+      {
+       "vertex_base": 2768,
+       "vertex_count": 84,
+       "index_count": 126,
+       "dequantization_coord_scale": [542.87695, 147.43713, 1040.6426, 0.0],
+       "dequantization_coord_offset": [7220.678, -237.97333, -25758.314, 0.0]
+      },
+      {
+       "vertex_base": 2852,
+       "vertex_count": 92,
+       "index_count": 138,
+       "dequantization_coord_scale": [325.8338, 19.865662, 727.9375, 0.0],
+       "dequantization_coord_offset": [854.1208, -264.31482, -23709.416, 0.0]
+      },
+      {
+       "vertex_base": 2944,
+       "vertex_count": 84,
+       "index_count": 126,
+       "dequantization_coord_scale": [380.67578, 1.0820312, 310.47852, 0.0],
+       "dequantization_coord_offset": [1534.6953, -248.0918, -23998.502, 0.0]
+      },
+      {
+       "vertex_base": 3028,
+       "vertex_count": 364,
+       "index_count": 546,
+       "dequantization_coord_scale": [1899.5112, 236.10323, 1541.3008, 0.0],
+       "dequantization_coord_offset": [3298.8687, -172.37325, -24684.693, 0.0]
+      },
+      {
+       "vertex_base": 3392,
+       "vertex_count": 212,
+       "index_count": 318,
+       "dequantization_coord_scale": [1788.06, 108.79999, 1577.9082, 0.0],
+       "dequantization_coord_offset": [5214.391, -18.951843, -24684.82, 0.0]
+      },
+      {
+       "vertex_base": 3604,
+       "vertex_count": 104,
+       "index_count": 156,
+       "dequantization_coord_scale": [1116.543, 154.3549, 1952.8027, 0.0],
+       "dequantization_coord_offset": [7234.2764, -183.73402, -24646.3, 0.0]
+      },
+      {
+       "vertex_base": 3708,
+       "vertex_count": 20,
+       "index_count": 30,
+       "dequantization_coord_scale": [323.54395, 43.953125, 141.3125, 0.0],
+       "dequantization_coord_offset": [9440.679, 749.98, -23029.604, 0.0]
+      },
+      {
+       "vertex_base": 3728,
+       "vertex_count": 120,
+       "index_count": 180,
+       "dequantization_coord_scale": [1216.4397, 31.066116, 1191.1465, 0.0],
+       "dequantization_coord_offset": [1931.2222, -259.66525, -21884.863, 0.0]
+      },
+      {
+       "vertex_base": 3848,
+       "vertex_count": 60,
+       "index_count": 90,
+       "dequantization_coord_scale": [1861.2437, 209.58243, 1416.2188, 0.0],
+       "dequantization_coord_offset": [3345.5962, -253.25089, -22555.643, 0.0]
+      },
+      {
+       "vertex_base": 3908,
+       "vertex_count": 160,
+       "index_count": 240,
+       "dequantization_coord_scale": [1813.6323, 130.30322, 1837.9688, 0.0],
+       "dequantization_coord_offset": [5218.0156, -149.99023, -22550.475, 0.0]
+      },
+      {
+       "vertex_base": 4068,
+       "vertex_count": 208,
+       "index_count": 312,
+       "dequantization_coord_scale": [1572.9678, 187.84097, 1947.7441, 0.0],
+       "dequantization_coord_offset": [7612.4014, -274.8042, -22637.902, 0.0]
+      },
+      {
+       "vertex_base": 4276,
+       "vertex_count": 44,
+       "index_count": 66,
+       "dequantization_coord_scale": [906.57324, 1008.4888, 1761.4199, 0.0],
+       "dequantization_coord_offset": [9215.227, -297.46924, -22558.02, 0.0]
+      },
+      {
+       "vertex_base": 4320,
+       "vertex_count": 204,
+       "index_count": 306,
+       "dequantization_coord_scale": [1275.0125, 755.0345, 985.2324, 0.0],
+       "dequantization_coord_offset": [-67.62048, -262.88147, -19695.14, 0.0]
+      },
+      {
+       "vertex_base": 4524,
+       "vertex_count": 244,
+       "index_count": 366,
+       "dequantization_coord_scale": [1954.9441, 222.26418, 1988.4531, 0.0],
+       "dequantization_coord_offset": [1220.7449, -250.7588, -20684.32, 0.0]
+      },
+      {
+       "vertex_base": 4768,
+       "vertex_count": 48,
+       "index_count": 72,
+       "dequantization_coord_scale": [308.53735, 170.15369, 1539.1406, 0.0],
+       "dequantization_coord_offset": [3209.9348, -232.52812, -20269.855, 0.0]
+      },
+      {
+       "vertex_base": 4816,
+       "vertex_count": 96,
+       "index_count": 144,
+       "dequantization_coord_scale": [448.3081, 12.229492, 375.6953, 0.0],
+       "dequantization_coord_offset": [6613.563, -162.72412, -20689.703, 0.0]
+      },
+      {
+       "vertex_base": 4912,
+       "vertex_count": 224,
+       "index_count": 336,
+       "dequantization_coord_scale": [1459.731, 153.4878, 1894.4434, 0.0],
+       "dequantization_coord_offset": [7726.442, -312.24512, -20689.234, 0.0]
+      },
+      {
+       "vertex_base": 5136,
+       "vertex_count": 144,
+       "index_count": 216,
+       "dequantization_coord_scale": [700.61426, 69.97821, 1288.6035, 0.0],
+       "dequantization_coord_offset": [9252.918, -351.5633, -20470.223, 0.0]
+      },
+      {
+       "vertex_base": 5280,
+       "vertex_count": 176,
+       "index_count": 264,
+       "dequantization_coord_scale": [737.21106, 931.4412, 1927.3398, 0.0],
+       "dequantization_coord_offset": [468.38574, -260.56927, -18674.889, 0.0]
+      },
+      {
+       "vertex_base": 5456,
+       "vertex_count": 340,
+       "index_count": 510,
+       "dequantization_coord_scale": [1960.988, 263.15002, 1962.3203, 0.0],
+       "dequantization_coord_offset": [1244.3813, -308.60632, -18682.14, 0.0]
+      },
+      {
+       "vertex_base": 5796,
+       "vertex_count": 176,
+       "index_count": 264,
+       "dequantization_coord_scale": [1342.0869, 190.54889, 1808.5781, 0.0],
+       "dequantization_coord_offset": [3222.338, -297.40186, -18585.172, 0.0]
+      },
+      {
+       "vertex_base": 5972,
+       "vertex_count": 28,
+       "index_count": 42,
+       "dequantization_coord_scale": [135.1836, 12.40918, 135.13086, 0.0],
+       "dequantization_coord_offset": [8279.244, -295.93555, -18621.873, 0.0]
+      },
+      {
+       "vertex_base": 6000,
+       "vertex_count": 88,
+       "index_count": 132,
+       "dequantization_coord_scale": [1397.3887, 90.47595, 1589.6992, 0.0],
+       "dequantization_coord_offset": [9214.066, -382.76868, -18531.986, 0.0]
+      },
+      {
+       "vertex_base": 6088,
+       "vertex_count": 32,
+       "index_count": 48,
+       "dequantization_coord_scale": [425.74658, 63.340454, 347.292, 0.0],
+       "dequantization_coord_offset": [-1990.6228, 715.32117, -15559.274, 0.0]
+      },
+      {
+       "vertex_base": 6120,
+       "vertex_count": 260,
+       "index_count": 390,
+       "dequantization_coord_scale": [842.75366, 327.2589, 828.4199, 0.0],
+       "dequantization_coord_offset": [-626.7103, 253.33276, -16614.645, 0.0]
+      },
+      {
+       "vertex_base": 6380,
+       "vertex_count": 176,
+       "index_count": 264,
+       "dequantization_coord_scale": [1689.2902, 38.898315, 242.02051, 0.0],
+       "dequantization_coord_offset": [1515.101, -334.89606, -16249.341, 0.0]
+      },
+      {
+       "vertex_base": 6556,
+       "vertex_count": 300,
+       "index_count": 450,
+       "dequantization_coord_scale": [1957.8718, 101.00412, 613.6699, 0.0],
+       "dequantization_coord_offset": [3244.7317, -336.5908, -16680.229, 0.0]
+      },
+      {
+       "vertex_base": 6856,
+       "vertex_count": 92,
+       "index_count": 138,
+       "dequantization_coord_scale": [727.2715, 8.403259, 205.73633, 0.0],
+       "dequantization_coord_offset": [5224.967, -342.94626, -16353.083, 0.0]
+      },
+      {
+       "vertex_base": 6948,
+       "vertex_count": 8,
+       "index_count": 12,
+       "dequantization_coord_scale": [23.763245, 2.440796, 44.429688, 0.0],
+       "dequantization_coord_offset": [-886.49506, 793.1738, -13981.22, 0.0]
+      },
+      {
+       "vertex_base": 6956,
+       "vertex_count": 12,
+       "index_count": 18,
+       "dequantization_coord_scale": [140.66888, 7.4692383, 86.08496, 0.0],
+       "dequantization_coord_offset": [-655.6939, 776.5449, -13614.305, 0.0]
+      },
+      {
+       "vertex_base": 6968,
+       "vertex_count": 52,
+       "index_count": 78,
+       "dequantization_coord_scale": [241.05615, 15.67334, 231.90234, 0.0],
+       "dequantization_coord_offset": [4405.326, -279.44873, -8929.841, 0.0]
+      },
+      {
+       "vertex_base": 7020,
+       "vertex_count": 180,
+       "index_count": 270,
+       "dequantization_coord_scale": [962.0635, 113.68848, 1473.2881, 0.0],
+       "dequantization_coord_offset": [3619.6162, -287.23877, -8536.9, 0.0]
+      },
+      {
+       "vertex_base": 7200,
+       "vertex_count": 8,
+       "index_count": 12,
+       "dequantization_coord_scale": [58.28125, 0.72732544, 13.866699, 0.0],
+       "dequantization_coord_offset": [6277.4214, -275.05692, -6948.3013, 0.0]
+      },
+      {
+       "vertex_base": 7208,
+       "vertex_count": 44,
+       "index_count": 66,
+       "dequantization_coord_scale": [363.6593, 26.093872, 204.28809, 0.0],
+       "dequantization_coord_offset": [223.40222, 429.0348, -4915.226, 0.0]
+      },
+      {
+       "vertex_base": 7252,
+       "vertex_count": 12,
+       "index_count": 18,
+       "dequantization_coord_scale": [34.169434, 26.748291, 167.18652, 0.0],
+       "dequantization_coord_offset": [3117.2036, -248.15576, -6635.677, 0.0]
+      },
+      {
+       "vertex_base": 7264,
+       "vertex_count": 64,
+       "index_count": 96,
+       "dequantization_coord_scale": [684.0945, 66.49634, 600.37256, 0.0],
+       "dequantization_coord_offset": [3222.5037, -282.66602, -6654.6533, 0.0]
+      },
+      {
+       "vertex_base": 7328,
+       "vertex_count": 8,
+       "index_count": 12,
+       "dequantization_coord_scale": [5.3254395, 0.00012207031, 53.652832, 0.0],
+       "dequantization_coord_offset": [-868.52, 378.75385, -3658.8958, 0.0]
+      },
+      {
+       "vertex_base": 7336,
+       "vertex_count": 324,
+       "index_count": 486,
+       "dequantization_coord_scale": [1919.4277, 105.125824, 1835.0083, 0.0],
+       "dequantization_coord_offset": [-711.9409, 355.26855, -4689.3477, 0.0]
+      },
+      {
+       "vertex_base": 7660,
+       "vertex_count": 56,
+       "index_count": 84,
+       "dequantization_coord_scale": [964.1221, 69.15387, 1940.6187, 0.0],
+       "dequantization_coord_offset": [1252.3384, 363.27826, -4652.4673, 0.0]
+      },
+      {
+       "vertex_base": 7716,
+       "vertex_count": 108,
+       "index_count": 162,
+       "dequantization_coord_scale": [1235.4452, 138.42273, 1158.8931, 0.0],
+       "dequantization_coord_offset": [-33.096436, 331.2622, -1959.4487, 0.0]
+      },
+      {
+       "vertex_base": 7824,
+       "vertex_count": 212,
+       "index_count": 318,
+       "dequantization_coord_scale": [871.8883, 111.560425, 1968.3147, 0.0],
+       "dequantization_coord_offset": [1209.7992, 378.75378, -2685.0632, 0.0]
+      },
+      {
+       "vertex_base": 8036,
+       "vertex_count": 68,
+       "index_count": 102,
+       "dequantization_coord_scale": [385.11304, 62.27295, 850.5242, 0.0],
+       "dequantization_coord_offset": [816.10376, 409.99963, 57.550293, 0.0]
+      },
+      {
+       "vertex_base": 8104,
+       "vertex_count": 244,
+       "index_count": 366,
+       "dequantization_coord_scale": [1276.7332, 130.24619, 1657.9124, 0.0],
+       "dequantization_coord_offset": [1244.9363, 351.74963, -686.6001, 0.0]
+      },
+      {
+       "vertex_base": 8348,
+       "vertex_count": 156,
+       "index_count": 234,
+       "dequantization_coord_scale": [749.0547, 33.240112, 1988.8984, 0.0],
+       "dequantization_coord_offset": [14431.17, 1517.9753, -58689.87, 0.0]
+      },
+      {
+       "vertex_base": 8504,
+       "vertex_count": 140,
+       "index_count": 210,
+       "dequantization_coord_scale": [675.2871, 83.411865, 1778.3477, 0.0],
+       "dequantization_coord_offset": [15223.93, 1469.4724, -58502.293, 0.0]
+      },
+      {
+       "vertex_base": 8644,
+       "vertex_count": 276,
+       "index_count": 414,
+       "dequantization_coord_scale": [1975.0527, 61.760986, 1773.082, 0.0],
+       "dequantization_coord_offset": [9213.999, 1485.5659, -56509.06, 0.0]
+      },
+      {
+       "vertex_base": 8920,
+       "vertex_count": 156,
+       "index_count": 234,
+       "dequantization_coord_scale": [1738.7236, 2.5651855, 1267.6523, 0.0],
+       "dequantization_coord_offset": [11231.233, 1547.3455, -55978.273, 0.0]
+      },
+      {
+       "vertex_base": 9076,
+       "vertex_count": 224,
+       "index_count": 336,
+       "dequantization_coord_scale": [1812.0303, 316.38245, 1536.3672, 0.0],
+       "dequantization_coord_offset": [13389.88, 1549.9104, -56629.6, 0.0]
+      },
+      {
+       "vertex_base": 9300,
+       "vertex_count": 200,
+       "index_count": 300,
+       "dequantization_coord_scale": [1981.5566, 7.0855713, 1876.4023, 0.0],
+       "dequantization_coord_offset": [15209.73, 1549.9105, -56589.207, 0.0]
+      },
+      {
+       "vertex_base": 9500,
+       "vertex_count": 36,
+       "index_count": 54,
+       "dequantization_coord_scale": [479.61133, 43.566772, 997.59375, 0.0],
+       "dequantization_coord_offset": [17306.188, 1509.971, -55732.523, 0.0]
+      },
+      {
+       "vertex_base": 9536,
+       "vertex_count": 108,
+       "index_count": 162,
+       "dequantization_coord_scale": [1169.4219, 5.1588135, 1852.7266, 0.0],
+       "dequantization_coord_offset": [7995.626, 1542.3043, -54646.227, 0.0]
+      },
+      {
+       "vertex_base": 9644,
+       "vertex_count": 340,
+       "index_count": 510,
+       "dequantization_coord_scale": [1930.4014, 111.60596, 1919.6953, 0.0],
+       "dequantization_coord_offset": [9267.033, 1437.8564, -54664.664, 0.0]
+      },
+      {
+       "vertex_base": 9984,
+       "vertex_count": 280,
+       "index_count": 420,
+       "dequantization_coord_scale": [1943.3477, 86.987305, 1716.9297, 0.0],
+       "dequantization_coord_offset": [11219.09, 1463.873, -54670.953, 0.0]
+      },
+      {
+       "vertex_base": 10264,
+       "vertex_count": 168,
+       "index_count": 252,
+       "dequantization_coord_scale": [1532.416, 35.788086, 1428.7227, 0.0],
+       "dequantization_coord_offset": [13235.4, 1529.5771, -54323.938, 0.0]
+      },
+      {
+       "vertex_base": 10432,
+       "vertex_count": 148,
+       "index_count": 222,
+       "dequantization_coord_scale": [1933.3633, 1.0091553, 1988.9492, 0.0],
+       "dequantization_coord_offset": [15246.021, 1548.9015, -54683.977, 0.0]
+      },
+      {
+       "vertex_base": 10580,
+       "vertex_count": 92,
+       "index_count": 138,
+       "dequantization_coord_scale": [502.7168, 5.217163, 1763.5352, 0.0],
+       "dequantization_coord_offset": [17218.93, 1549.6284, -54538.117, 0.0]
+      },
+      {
+       "vertex_base": 10672,
+       "vertex_count": 4,
+       "index_count": 6,
+       "dequantization_coord_scale": [0.0, 0.0, 0.0, 0.0],
+       "dequantization_coord_offset": [9189.776, 1547.9785, -51392.117, 0.0]
+      },
+      {
+       "vertex_base": 10676,
+       "vertex_count": 192,
+       "index_count": 288,
+       "dequantization_coord_scale": [1623.3281, 3.2373047, 1670.0117, 0.0],
+       "dequantization_coord_offset": [9213.229, 1546.6738, -52672.348, 0.0]
+      },
+      {
+       "vertex_base": 10868,
+       "vertex_count": 184,
+       "index_count": 276,
+       "dequantization_coord_scale": [1846.9746, 0.001953125, 1236.6055, 0.0],
+       "dequantization_coord_offset": [11362.021, 1549.9092, -51937.35, 0.0]
+      },
+      {
+       "vertex_base": 11052,
+       "vertex_count": 120,
+       "index_count": 180,
+       "dequantization_coord_scale": [1968.1162, 10.912109, 1623.1367, 0.0],
+       "dequantization_coord_offset": [13237.88, 1538.999, -52349.332, 0.0]
+      },
+      {
+       "vertex_base": 11172,
+       "vertex_count": 352,
+       "index_count": 528,
+       "dequantization_coord_scale": [1961.0508, 34.903442, 1950.7383, 0.0],
+       "dequantization_coord_offset": [15238.133, 1515.0072, -52655.29, 0.0]
+      },
+      {
+       "vertex_base": 11524,
+       "vertex_count": 32,
+       "index_count": 48,
+       "dequantization_coord_scale": [260.06348, 7.0234375, 144.76562, 0.0],
+       "dequantization_coord_offset": [8393.711, 1540.2871, -48968.297, 0.0]
+      },
+      {
+       "vertex_base": 11556,
+       "vertex_count": 104,
+       "index_count": 156,
+       "dequantization_coord_scale": [748.7803, 4.044922, 1950.7188, 0.0],
+       "dequantization_coord_offset": [10434.853, 1549.9092, -50648.184, 0.0]
+      },
+      {
+       "vertex_base": 11660,
+       "vertex_count": 68,
+       "index_count": 102,
+       "dequantization_coord_scale": [1180.6943, 3.3345947, 1459.3633, 0.0],
+       "dequantization_coord_offset": [11907.5625, 1549.9105, -50651.78, 0.0]
+      },
+      {
+       "vertex_base": 11728,
+       "vertex_count": 224,
+       "index_count": 336,
+       "dequantization_coord_scale": [1649.0986, 50.5166, 1139.7188, 0.0],
+       "dequantization_coord_offset": [13325.252, 1499.394, -50581.715, 0.0]
+      },
+      {
+       "vertex_base": 11952,
+       "vertex_count": 12,
+       "index_count": 18,
+       "dequantization_coord_scale": [216.65527, 14.339722, 39.535156, 0.0],
+       "dequantization_coord_offset": [15256.488, 1517.5253, -50609.227, 0.0]
+      },
+      {
+       "vertex_base": 11964,
+       "vertex_count": 76,
+       "index_count": 114,
+       "dequantization_coord_scale": [569.501, 31.323242, 530.3672, 0.0],
+       "dequantization_coord_offset": [8557.62, 1454.9006, -48291.42, 0.0]
+      },
+      {
+       "vertex_base": 12040,
+       "vertex_count": 40,
+       "index_count": 60,
+       "dequantization_coord_scale": [160.51172, 4.9101562, 211.5039, 0.0],
+       "dequantization_coord_offset": [10429.84, 1549.751, -48635.78, 0.0]
+      },
+      {
+       "vertex_base": 12080,
+       "vertex_count": 20,
+       "index_count": 30,
+       "dequantization_coord_scale": [571.39453, 141.74158, 742.3086, 0.0],
+       "dequantization_coord_offset": [-1371.0929, 1007.36084, -45541.242, 0.0]
+      },
+      {
+       "vertex_base": 12100,
+       "vertex_count": 60,
+       "index_count": 90,
+       "dequantization_coord_scale": [267.37988, 208.23755, 573.4922, 0.0],
+       "dequantization_coord_offset": [-756.0824, 810.4536, -46052.38, 0.0]
+      },
+      {
+       "vertex_base": 12160,
+       "vertex_count": 40,
+       "index_count": 60,
+       "dequantization_coord_scale": [301.33252, 93.17627, 254.89844, 0.0],
+       "dequantization_coord_offset": [-1719.58, 1240.5009, -44633.453, 0.0]
+      },
+      {
+       "vertex_base": 12200,
+       "vertex_count": 36,
+       "index_count": 54,
+       "dequantization_coord_scale": [705.72363, 115.713745, 363.5371, 0.0],
+       "dequantization_coord_offset": [9298.118, 799.28125, -23456.525, 0.0]
+      },
+      {
+       "vertex_base": 12236,
+       "vertex_count": 8,
+       "index_count": 12,
+       "dequantization_coord_scale": [61.5885, 4.4696655, 20.390625, 0.0],
+       "dequantization_coord_offset": [-1616.8014, 798.2254, -14865.524, 0.0]
+      },
+      {
+       "vertex_base": 12244,
+       "vertex_count": 28,
+       "index_count": 42,
+       "dequantization_coord_scale": [300.2074, 26.555664, 162.0586, 0.0],
+       "dequantization_coord_offset": [-1266.5018, 805.9155, -14629.253, 0.0]
+      },
+      {
+       "vertex_base": 12272,
+       "vertex_count": 56,
+       "index_count": 84,
+       "dequantization_coord_scale": [177.1123, 379.89197, 380.27783, 0.0],
+       "dequantization_coord_offset": [-2976.9893, 945.6282, -1091.3306, 0.0]
+      },
+      {
+       "vertex_base": 12328,
+       "vertex_count": 52,
+       "index_count": 78,
+       "dequantization_coord_scale": [187.72998, 36.252014, 267.667, 0.0],
+       "dequantization_coord_offset": [-2768.2944, 925.2382, -1223.1086, 0.0]
+      },
+      {
+       "vertex_base": 12380,
+       "vertex_count": 8,
+       "index_count": 12,
+       "dequantization_coord_scale": [199.20752, 31.412842, 82.17444, 0.0],
+       "dequantization_coord_offset": [-5990.143, 2722.2505, 1186.6229, 0.0]
+      },
+      {
+       "vertex_base": 12388,
+       "vertex_count": 136,
+       "index_count": 204,
+       "dequantization_coord_scale": [1646.9509, 121.412476, 1403.2952, 0.0],
+       "dequantization_coord_offset": [-4449.928, 1427.3165, -183.02075, 0.0]
+      },
+      {
+       "vertex_base": 12524,
+       "vertex_count": 212,
+       "index_count": 318,
+       "dequantization_coord_scale": [1087.4834, 156.08081, 1843.3911, 0.0],
+       "dequantization_coord_offset": [-2788.9478, 1298.3821, -594.20325, 0.0]
+      },
+      {
+       "vertex_base": 12736,
+       "vertex_count": 100,
+       "index_count": 150,
+       "dequantization_coord_scale": [561.2549, 147.88147, 376.69556, 0.0],
+       "dequantization_coord_offset": [2322.35, 823.2822, -634.0547, 0.0]
+      },
+      {
+       "vertex_base": 12836,
+       "vertex_count": 56,
+       "index_count": 84,
+       "dequantization_coord_scale": [709.6655, 1069.1343, 914.1985, 0.0],
+       "dequantization_coord_offset": [-5878.5957, 1673.3958, 1321.7512, 0.0]
+      },
+      {
+       "vertex_base": 12892,
+       "vertex_count": 320,
+       "index_count": 480,
+       "dequantization_coord_scale": [1598.4111, 1258.0913, 1419.6056, 0.0],
+       "dequantization_coord_offset": [-4420.003, 1467.1416, 1324.372, 0.0]
+      },
+      {
+       "vertex_base": 13212,
+       "vertex_count": 88,
+       "index_count": 132,
+       "dequantization_coord_scale": [798.0382, 1335.9719, 1234.2488, 0.0],
+       "dequantization_coord_offset": [-2775.0667, 1425.8491, 1456.9883, 0.0]
+      },
+      {
+       "vertex_base": 13300,
+       "vertex_count": 4,
+       "index_count": 6,
+       "dequantization_coord_scale": [0.0, 0.0, 0.0, 0.0],
+       "dequantization_coord_offset": [-6790.7383, 2798.9714, 1186.9764, 0.0]
+      },
+      {
+       "vertex_base": 13304,
+       "vertex_count": 4,
+       "index_count": 6,
+       "dequantization_coord_scale": [0.0, 0.0, 0.0, 0.0],
+       "dequantization_coord_offset": [-6668.7856, 2798.2583, 1384.7655, 0.0]
+      },
+      {
+       "vertex_base": 13308,
+       "vertex_count": 12,
+       "index_count": 18,
+       "dequantization_coord_scale": [267.81934, 115.31055, 0.0, 0.0],
+       "dequantization_coord_offset": [-2728.4814, 2898.2837, 2691.237, 0.0]
+      }
+     ],
+     "settings": [
+      {
+       "curve_begin_value": 0.0,
+       "curve_end_value": 0.25,
+       "ratio": 0.8,
+       "chain": [
+        [70.0, 0.0, 0.0, 0.0],
+        [-70.0, 0.0, 0.0, 0.0],
+        [84.38754, 34.293724, -2.6885102, 0.083333336],
+        [-55.14472, 33.169785, 8.534441, 0.083333336],
+        [102.52498, 66.63682, -3.9483974, 0.16666667],
+        [-35.754303, 63.82683, 17.33753, 0.16666667],
+        [126.81364, 94.19085, -2.8906963, 0.25],
+        [-9.796422, 88.95176, 26.401577, 0.25],
+        [70.0, 0.0, 0.0, 0.0],
+        [-70.0, 0.0, 0.0, 0.0],
+        [84.38754, 34.293724, -2.6885102, 0.083333336],
+        [-55.14472, 33.169785, 8.534441, 0.083333336],
+        [102.52498, 66.63682, -3.9483974, 0.16666667],
+        [-35.754303, 63.82683, 17.33753, 0.16666667],
+        [126.81364, 94.19085, -2.8906963, 0.25],
+        [-9.796422, 88.95176, 26.401577, 0.25]
+       ],
+       "normal": [
+        [0.040342305, -0.103497714, 0.99381125, 0.0],
+        [0.0, -0.24917985, 0.96845734, 0.0],
+        [0.08000497, 0.019234538, 0.9966089, 0.0],
+        [0.07852486, -0.14471513, 0.9863525, 0.0],
+        [0.14897828, -0.26776215, 0.9518975, 0.0],
+        [0.14679433, -0.41216445, 0.8992062, 0.0],
+        [0.21253636, -0.22386095, 0.95116484, 0.0],
+        [0.17979725, -0.34693655, 0.9204933, 0.0],
+        [0.040342305, -0.103497714, 0.99381125, 0.0],
+        [0.0, -0.24917985, 0.96845734, 0.0],
+        [0.08000497, 0.019234538, 0.9966089, 0.0],
+        [0.07852486, -0.14471513, 0.9863525, 0.0],
+        [0.14897828, -0.26776215, 0.9518975, 0.0],
+        [0.14679433, -0.41216445, 0.8992062, 0.0],
+        [0.21253636, -0.22386095, 0.95116484, 0.0],
+        [0.17979725, -0.34693655, 0.9204933, 0.0]
+       ],
+       "tangent": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.99674886, -0.008028863, 0.08017116, 0.0],
+        [-0.99674886, -0.008028863, 0.08017116, 0.0],
+        [-0.9881593, -0.020080477, 0.15211163, 0.0],
+        [-0.9881593, -0.020080477, 0.15211163, 0.0],
+        [-0.97708833, -0.03747201, 0.20950973, 0.0],
+        [-0.97708833, -0.03747201, 0.20950973, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.99674886, -0.008028863, 0.08017116, 0.0],
+        [-0.99674886, -0.008028863, 0.08017116, 0.0],
+        [-0.9881593, -0.020080477, 0.15211163, 0.0],
+        [-0.9881593, -0.020080477, 0.15211163, 0.0],
+        [-0.97708833, -0.03747201, 0.20950973, 0.0],
+        [-0.97708833, -0.03747201, 0.20950973, 0.0]
+       ],
+       "scale": 70.0,
+       "aspect": 0.8,
+       "begin": 0.0,
+       "width": 0.8,
+       "global_wind_param": [100.0, 1.0, 0.0, 0.0],
+       "color_offset": [1.0, 1.0, 1.0, 1.0],
+       "color_scale": [0.0, 0.0, 0.0, 0.0],
+       "specular_power": 5.0,
+       "albedo_map": {
+        "dti": 606035435,
+        "path": "scr\\rm\\rm110\\model\\grass\\rm110_00_BM"
+       }
+      },
+      {
+       "curve_begin_value": 0.0,
+       "curve_end_value": 0.25,
+       "ratio": 0.2,
+       "chain": [
+        [40.0, 0.0, 0.0, 0.0],
+        [-40.0, 0.0, 0.0, 0.0],
+        [50.362656, 24.512508, -1.0307138, 0.083333336],
+        [-29.379831, 23.899263, 5.2090836, 0.083333336],
+        [63.483757, 47.53384, -1.105386, 0.16666667],
+        [-15.572005, 46.044888, 10.668314, 0.16666667],
+        [81.0402, 66.968285, 0.33346036, 0.25],
+        [2.9017594, 64.298004, 16.440596, 0.25],
+        [40.0, 0.0, 0.0, 0.0],
+        [-40.0, 0.0, 0.0, 0.0],
+        [50.362656, 24.512508, -1.0307138, 0.083333336],
+        [-29.379831, 23.899263, 5.2090836, 0.083333336],
+        [63.483757, 47.53384, -1.105386, 0.16666667],
+        [-15.572005, 46.044888, 10.668314, 0.16666667],
+        [81.0402, 66.968285, 0.33346036, 0.25],
+        [2.9017594, 64.298004, 16.440596, 0.25]
+       ],
+       "normal": [
+        [0.039243896, -0.10271296, 0.9939366, 0.0],
+        [0.0, -0.21296021, 0.977061, 0.0],
+        [0.078124516, -0.016207032, 0.9968118, 0.0],
+        [0.07619884, -0.14317144, 0.98676026, 0.0],
+        [0.1437654, -0.26359177, 0.953861, 0.0],
+        [0.14350088, -0.3740185, 0.91625196, 0.0],
+        [0.20359033, -0.25392187, 0.94555527, 0.0],
+        [0.1731456, -0.34126052, 0.92388415, 0.0],
+        [0.039243896, -0.10271296, 0.9939366, 0.0],
+        [0.0, -0.21296021, 0.977061, 0.0],
+        [0.078124516, -0.016207032, 0.9968118, 0.0],
+        [0.07619884, -0.14317144, 0.98676026, 0.0],
+        [0.1437654, -0.26359177, 0.953861, 0.0],
+        [0.14350088, -0.3740185, 0.91625196, 0.0],
+        [0.20359033, -0.25392187, 0.94555527, 0.0],
+        [0.1731456, -0.34126052, 0.92388415, 0.0]
+       ],
+       "tangent": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.007666656, 0.07800859, 0.0],
+        [-0.9969232, -0.007666656, 0.07800859, 0.0],
+        [-0.9889196, -0.018625516, 0.14727886, 0.0],
+        [-0.9889196, -0.018625516, 0.14727886, 0.0],
+        [-0.97885984, -0.033451274, 0.20177813, 0.0],
+        [-0.97885984, -0.033451274, 0.20177813, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.007666656, 0.07800859, 0.0],
+        [-0.9969232, -0.007666656, 0.07800859, 0.0],
+        [-0.9889196, -0.018625516, 0.14727886, 0.0],
+        [-0.9889196, -0.018625516, 0.14727886, 0.0],
+        [-0.97885984, -0.033451274, 0.20177813, 0.0],
+        [-0.97885984, -0.033451274, 0.20177813, 0.0]
+       ],
+       "scale": 40.0,
+       "aspect": 1.0,
+       "begin": 0.8,
+       "width": 0.2,
+       "global_wind_param": [100.0, 1.0, 0.0, 0.0],
+       "color_offset": [1.0, 1.0, 1.0, 1.0],
+       "color_scale": [0.0, 0.0, 0.0, 0.0],
+       "specular_power": 5.0,
+       "albedo_map": {
+        "dti": 606035435,
+        "path": "scr\\rm\\rm110\\model\\grass\\rm110_01_BM"
+       }
+      },
+      {
+       "curve_begin_value": 0.0,
+       "curve_end_value": 1.0,
+       "ratio": 0.0,
+       "chain": [
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0],
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0]
+       ],
+       "normal": [
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0],
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0]
+       ],
+       "tangent": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0]
+       ],
+       "scale": 100.0,
+       "aspect": 1.0,
+       "begin": 1.0,
+       "width": 0.0,
+       "global_wind_param": [100.0, 1.0, 0.0, 0.0],
+       "color_offset": [1.0, 1.0, 1.0, 1.0],
+       "color_scale": [0.0, 0.0, 0.0, 0.0],
+       "specular_power": 5.0
+      },
+      {
+       "curve_begin_value": 0.0,
+       "curve_end_value": 1.0,
+       "ratio": 0.0,
+       "chain": [
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0],
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0]
+       ],
+       "normal": [
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0],
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0]
+       ],
+       "tangent": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0]
+       ],
+       "scale": 100.0,
+       "aspect": 1.0,
+       "begin": 1.0,
+       "width": 0.0,
+       "global_wind_param": [100.0, 1.0, 0.0, 0.0],
+       "color_offset": [1.0, 1.0, 1.0, 1.0],
+       "color_scale": [0.0, 0.0, 0.0, 0.0],
+       "specular_power": 5.0
+      },
+      {
+       "curve_begin_value": 0.0,
+       "curve_end_value": 1.0,
+       "ratio": 0.0,
+       "chain": [
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0],
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0]
+       ],
+       "normal": [
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0],
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0]
+       ],
+       "tangent": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0]
+       ],
+       "scale": 100.0,
+       "aspect": 1.0,
+       "begin": 1.0,
+       "width": 0.0,
+       "global_wind_param": [100.0, 1.0, 0.0, 0.0],
+       "color_offset": [1.0, 1.0, 1.0, 1.0],
+       "color_scale": [0.0, 0.0, 0.0, 0.0],
+       "specular_power": 5.0
+      },
+      {
+       "curve_begin_value": 0.0,
+       "curve_end_value": 1.0,
+       "ratio": 0.0,
+       "chain": [
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0],
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0]
+       ],
+       "normal": [
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0],
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0]
+       ],
+       "tangent": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0]
+       ],
+       "scale": 100.0,
+       "aspect": 1.0,
+       "begin": 1.0,
+       "width": 0.0,
+       "global_wind_param": [100.0, 1.0, 0.0, 0.0],
+       "color_offset": [1.0, 1.0, 1.0, 1.0],
+       "color_scale": [0.0, 0.0, 0.0, 0.0],
+       "specular_power": 5.0
+      },
+      {
+       "curve_begin_value": 0.0,
+       "curve_end_value": 1.0,
+       "ratio": 0.0,
+       "chain": [
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0],
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0]
+       ],
+       "normal": [
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0],
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0]
+       ],
+       "tangent": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0]
+       ],
+       "scale": 100.0,
+       "aspect": 1.0,
+       "begin": 1.0,
+       "width": 0.0,
+       "global_wind_param": [100.0, 1.0, 0.0, 0.0],
+       "color_offset": [1.0, 1.0, 1.0, 1.0],
+       "color_scale": [0.0, 0.0, 0.0, 0.0],
+       "specular_power": 5.0
+      },
+      {
+       "curve_begin_value": 0.0,
+       "curve_end_value": 1.0,
+       "ratio": 0.0,
+       "chain": [
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0],
+        [100.0, 0.0, 0.0, 0.0],
+        [-100.0, 0.0, 0.0, 0.0],
+        [125.90664, 61.281273, -2.5767827, 0.33333334],
+        [-73.44956, 59.748165, 13.022705, 0.33333334],
+        [158.7094, 118.83459, -2.7634645, 0.6666667],
+        [-38.929993, 115.112236, 26.670788, 0.6666667],
+        [202.6005, 167.42072, 0.83364224, 1.0],
+        [7.254394, 160.74503, 41.10151, 1.0]
+       ],
+       "normal": [
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0],
+        [0.039243884, -0.102712944, 0.99393666, 0.0],
+        [0.0, -0.21296014, 0.977061, 0.0],
+        [0.07812449, -0.016207036, 0.9968118, 0.0],
+        [0.07619882, -0.14317143, 0.98676026, 0.0],
+        [0.14376542, -0.26359177, 0.95386106, 0.0],
+        [0.14350082, -0.37401855, 0.9162519, 0.0],
+        [0.20359042, -0.25392166, 0.94555527, 0.0],
+        [0.17314564, -0.34126052, 0.9238842, 0.0]
+       ],
+       "tangent": [
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-1.0, 0.0, 0.0, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9969232, -0.0076666325, 0.07800856, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9889197, -0.018625367, 0.14727889, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0],
+        [-0.9788598, -0.033451214, 0.20177826, 0.0]
+       ],
+       "scale": 100.0,
+       "aspect": 1.0,
+       "begin": 1.0,
+       "width": 0.0,
+       "global_wind_param": [100.0, 1.0, 0.0, 0.0],
+       "color_offset": [1.0, 1.0, 1.0, 1.0],
+       "color_scale": [0.0, 0.0, 0.0, 0.0],
+       "specular_power": 5.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

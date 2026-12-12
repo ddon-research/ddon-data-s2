@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "be7e199025e6806c0aed1a42a6cbc062a991ca7f330efc3f6e5f4c288e2eae11"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4252601651,
+       "hash_b": 4195630483,
+       "name": "q40000136_00_136",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4252601651,
+       "hash_b": 4195630483,
+       "name": "q40000136_00_136",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Sorceress' Charm",
+      "魔法使いのおば――お姉さんに、じゅぐっていうやつの作り方を教わったの\r\nでも、<LQIM>が足りなくって\r\n<LQVA>こいるから、私にちょうだい！"
+     ]
+    }
+   }
+  }
+ }
+}

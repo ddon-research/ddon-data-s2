@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "446d8f7bfeafea2ca554b82c8e2bd69c617ecaaa43cfc87d2d8bc885bb5579a4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2241579766,
+       "hash_b": 2807035613,
+       "name": "q40000150_00_150",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2241579766,
+       "hash_b": 2807035613,
+       "name": "q40000150_00_150",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Defense",
+      "おい――、おい、お前らかヒト！　――なぁ\r\n城の近くに<LQEM>がうろつき、何やらオレの宝を狙っていルそうじゃないカ\r\n<LQVA>匹撃退してこい！　そしてらまァ、よくしてやるヨ"
+     ]
+    }
+   }
+  }
+ }
+}

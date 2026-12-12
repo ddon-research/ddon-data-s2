@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b5e0eb0d5f7d9f26399e7562e188aef48d41926aee92f37a08ddf1214ec17e2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 37173773,
+       "hash_b": 2789070825,
+       "name": "HISTORY_STEP_101",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　彼らはついに黒騎士を倒した。レオという当代一の\r\n英傑の命と引き替えではあるが黒騎士はもういない\r\n\r\n　レオの死についての個人的な思いをここに記すのは\r\nやめておこう。年寄りの、とめどなくあふれる悲しみ\r\nで濡れた言葉など誰も読みたくなかろう、今後のこと\r\nを考えようではないか\r\n\r\n　セシリーを狙う邪魔者はいなくなった。それでもな\r\nおレスタニアに押し寄せる侵食魔を根絶やしにするに\r\nは、フィンダムに乗り込んで侵食の原因を排除するし\r\nかない\r\n\r\n　この地とフィンダムを結ぶゲートが開けばそれも可\r\n能になるだろう。困難を極めるだろうが、できないこ\r\nとはない、レオが身を持って教えてくれたことだ。忘\r\nれるものか"
+     ]
+    }
+   }
+  }
+ }
+}

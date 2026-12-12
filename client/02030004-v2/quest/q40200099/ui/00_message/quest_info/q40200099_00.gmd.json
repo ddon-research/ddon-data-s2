@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4470b35d6c5ad3eecea4721d71e0390f6b84331c2b9b0a3e31a1cc81fc26200e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2288243980,
+       "hash_b": 1710533285,
+       "name": "q40200099_00_437",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2288243980,
+       "hash_b": 1710533285,
+       "name": "q40200099_00_437",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "畑にならないアレ",
+      "<LQIM>が要るんじゃが、中々手に入らなくての――\r\nわしの畑で採れるものなら何とかなるが\r\nそういうわけにもいかんじゃろ？\r\n<LQVA>個ほど買い取らせてくれんかの"
+     ]
+    }
+   }
+  }
+ }
+}

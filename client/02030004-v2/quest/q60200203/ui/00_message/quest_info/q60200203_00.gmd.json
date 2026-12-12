@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5b4444fde201088e75913983cff591e57f2d9db9890c150599b5b56798786922"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1131091362,
+       "hash_b": 780907830,
+       "name": "q60200203_00_197",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1131091362,
+       "hash_b": 780907830,
+       "name": "q60200203_00_197",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 569886434,
+       "hash_b": 1802435282,
+       "name": "q60200203_00_2718",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3114418325,
+       "hash_b": 1017473901,
+       "name": "q60200203_00_2719",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2953196982,
+       "hash_b": 1413141373,
+       "name": "q60200203_00_2720",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 676574145,
+       "hash_b": 66142914,
+       "name": "q60200203_00_2721",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1541160729,
+       "hash_b": 4222480387,
+       "name": "q60200203_00_2722",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3280583022,
+       "hash_b": 2892390844,
+       "name": "q60200203_00_2723",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3166906025,
+       "hash_b": 3496317888,
+       "name": "q60200203_00_2724",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 613851358,
+       "hash_b": 2276328063,
+       "name": "q60200203_00_2725",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1461267462,
+       "hash_b": 2146611390,
+       "name": "q60200203_00_2726",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3477908081,
+       "hash_b": 674832641,
+       "name": "q60200203_00_2727",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1194819355,
+       "hash_b": 3298987925,
+       "name": "q60200203_00_2717",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "レオの遺せし物",
+      "ファビオと会い相談ごとを聞く",
+      "酒場のファビオから話を聞く",
+      "ヴァネッサの元へ向かう",
+      "ダウ渓谷の＜レオのアジト＞を調査する",
+      "遭遇した魔物を殲滅する",
+      "アジト内を調査する",
+      "地図に記された場所へ向かう",
+      "ヴァネッサたちと合流する",
+      "風鳴り洞窟内を調査する",
+      "遭遇した魔物を殲滅する",
+      "レオの残した手掛かりを探す",
+      "メッセージの示す場所へ向かう"
+     ]
+    }
+   }
+  }
+ }
+}

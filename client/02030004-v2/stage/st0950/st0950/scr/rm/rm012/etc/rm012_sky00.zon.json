@@ -1,0 +1,2027 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 2,
+     "category_attribute": 71679,
+     "category_dti_id": 200276416,
+     "category_name": "SoundTrigger",
+     "contents_list_num": 11,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1232373740,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mLightInfiniteRate",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mLightHemiRateDay",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mLightHemiRateDayRev",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mLightHemiRateNight",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mLightHemiRateNightRev",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mLightSubRateDay",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mLightSubRateNight",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mUseSkyFogParam",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mCopyFromWeatherId",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mCopyTargetWeatherId",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mDayFogParamArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mCopyFromWeatherId",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mCopyTargetWeatherId",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mNightFogParamArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mSkyColorFogUseFrame",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1943857634,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mWeatherId",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mIntensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mDensity",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mStart",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 12,
+          "name": "mEnd",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1186230468,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "Option",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.9,
+               "mEnd": 6000.0,
+               "mIntensity": 0.6,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.9,
+               "mEnd": 6000.0,
+               "mIntensity": 0.6,
+               "mStart": 500.0,
+               "mWeatherId": 2
+              }
+             ]
+            },
+            "mLightHemiRateDay": 1.0,
+            "mLightHemiRateDayRev": 1.0,
+            "mLightHemiRateNight": 1.0,
+            "mLightHemiRateNightRev": 1.0,
+            "mLightInfiniteRate": 1.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 1.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.5,
+               "mEnd": 6000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.5,
+               "mEnd": 6000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mSkyColorFogUseFrame": 300.0,
+            "mUseSkyFogParam": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 1,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [2, 2],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.55,
+               "mEnd": 8000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 7000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mLightHemiRateDay": 1.0,
+            "mLightHemiRateDayRev": 1.0,
+            "mLightHemiRateNight": 1.0,
+            "mLightHemiRateNightRev": 1.0,
+            "mLightInfiniteRate": 1.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 1.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.55,
+               "mEnd": 8000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 7000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mSkyColorFogUseFrame": 300.0,
+            "mUseSkyFogParam": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 2,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": []
+            },
+            "mLightHemiRateDay": 0.2,
+            "mLightHemiRateDayRev": 0.5,
+            "mLightHemiRateNight": 0.5,
+            "mLightHemiRateNightRev": 0.5,
+            "mLightInfiniteRate": 0.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 1.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": []
+            },
+            "mSkyColorFogUseFrame": 60.0,
+            "mUseSkyFogParam": false
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 4,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [2, 2],
+            "mCopyTargetWeatherId": [3, 3],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.7,
+               "mEnd": 3000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.7,
+               "mEnd": 3000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mLightHemiRateDay": 1.0,
+            "mLightHemiRateDayRev": 1.0,
+            "mLightHemiRateNight": 1.0,
+            "mLightHemiRateNightRev": 1.0,
+            "mLightInfiniteRate": 1.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 1.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.3,
+               "mEnd": 2000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.3,
+               "mEnd": 2000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mSkyColorFogUseFrame": 60.0,
+            "mUseSkyFogParam": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 5,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": []
+            },
+            "mLightHemiRateDay": 0.2,
+            "mLightHemiRateDayRev": 0.5,
+            "mLightHemiRateNight": 0.5,
+            "mLightHemiRateNightRev": 0.5,
+            "mLightInfiniteRate": 0.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 1.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": []
+            },
+            "mSkyColorFogUseFrame": 30.0,
+            "mUseSkyFogParam": false
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 6,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 5000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 1.0,
+               "mEnd": 3000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mLightHemiRateDay": 1.0,
+            "mLightHemiRateDayRev": 1.0,
+            "mLightHemiRateNight": 1.0,
+            "mLightHemiRateNightRev": 1.0,
+            "mLightInfiniteRate": 1.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 1.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.0,
+               "mEnd": 3000.0,
+               "mIntensity": 1.0,
+               "mStart": 800.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 1.0,
+               "mEnd": 3000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mSkyColorFogUseFrame": 30.0,
+            "mUseSkyFogParam": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 3,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": []
+            },
+            "mLightHemiRateDay": 0.2,
+            "mLightHemiRateDayRev": 0.5,
+            "mLightHemiRateNight": 0.5,
+            "mLightHemiRateNightRev": 0.5,
+            "mLightInfiniteRate": 0.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 1.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": []
+            },
+            "mSkyColorFogUseFrame": 30.0,
+            "mUseSkyFogParam": false
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 7,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.55,
+               "mEnd": 8000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 7000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mLightHemiRateDay": 1.0,
+            "mLightHemiRateDayRev": 1.0,
+            "mLightHemiRateNight": 2.0,
+            "mLightHemiRateNightRev": 2.0,
+            "mLightInfiniteRate": 1.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 2.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.55,
+               "mEnd": 8000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 7000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mSkyColorFogUseFrame": 30.0,
+            "mUseSkyFogParam": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 8,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.55,
+               "mEnd": 8000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 7000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mLightHemiRateDay": 1.0,
+            "mLightHemiRateDayRev": 1.0,
+            "mLightHemiRateNight": 2.0,
+            "mLightHemiRateNightRev": 2.0,
+            "mLightInfiniteRate": 1.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 2.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.55,
+               "mEnd": 8000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 7000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mSkyColorFogUseFrame": 30.0,
+            "mUseSkyFogParam": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 9,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.55,
+               "mEnd": 8000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 7000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mLightHemiRateDay": 1.0,
+            "mLightHemiRateDayRev": 1.0,
+            "mLightHemiRateNight": 2.0,
+            "mLightHemiRateNightRev": 2.0,
+            "mLightInfiniteRate": 1.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 2.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.55,
+               "mEnd": 8000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.6,
+               "mEnd": 7000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mSkyColorFogUseFrame": 30.0,
+            "mUseSkyFogParam": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 10,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorLight",
+            "Native": true,
+            "Use": true,
+            "mCopyFromWeatherId": [0, 0],
+            "mCopyTargetWeatherId": [0, 0],
+            "mDayFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.7,
+               "mEnd": 3000.0,
+               "mIntensity": 1.0,
+               "mStart": 1000.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.7,
+               "mEnd": 3000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mLightHemiRateDay": 1.0,
+            "mLightHemiRateDayRev": 1.0,
+            "mLightHemiRateNight": 2.0,
+            "mLightHemiRateNightRev": 2.0,
+            "mLightInfiniteRate": 1.0,
+            "mLightSubRateDay": 1.0,
+            "mLightSubRateNight": 2.0,
+            "mNightFogParamArray": {
+             "$class": "MtArray",
+             "mAutoDelete": false,
+             "mpArray": [
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.3,
+               "mEnd": 2000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 2
+              },
+              {
+               "$class": "cIndoorSkyFogParam",
+               "mDensity": 0.3,
+               "mEnd": 2000.0,
+               "mIntensity": 1.0,
+               "mStart": 500.0,
+               "mWeatherId": 3
+              }
+             ]
+            },
+            "mSkyColorFogUseFrame": 30.0,
+            "mUseSkyFogParam": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [1],
+     "grid": {
+      "grid": {
+       "bounding_aabb": [-33474.5546875, -7572.4853515625, -16208.279296875, 0.0, 18100.892578125, 17771.78125, 23424.041015625, 0.0],
+       "cell_mode": 0,
+       "cells": {
+        "static": {
+         "infos": [
+          {
+           "leaf_num": 1,
+           "leaf_start": 0,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 14,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 30,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 41,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 52,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 68,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 1,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 16,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 32,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 42,
+           "padding": 0
+          },
+          {
+           "leaf_num": 3,
+           "leaf_start": 54,
+           "padding": 0
+          },
+          {
+           "leaf_num": 3,
+           "leaf_start": 70,
+           "padding": 0
+          },
+          {
+           "leaf_num": 3,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 3,
+           "leaf_start": 18,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 34,
+           "padding": 0
+          },
+          {
+           "leaf_num": 3,
+           "leaf_start": 44,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 57,
+           "padding": 0
+          },
+          {
+           "leaf_num": 3,
+           "leaf_start": 73,
+           "padding": 0
+          },
+          {
+           "leaf_num": 4,
+           "leaf_start": 5,
+           "padding": 0
+          },
+          {
+           "leaf_num": 4,
+           "leaf_start": 21,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 36,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 47,
+           "padding": 0
+          },
+          {
+           "leaf_num": 4,
+           "leaf_start": 59,
+           "padding": 0
+          },
+          {
+           "leaf_num": 5,
+           "leaf_start": 76,
+           "padding": 0
+          },
+          {
+           "leaf_num": 3,
+           "leaf_start": 9,
+           "padding": 0
+          },
+          {
+           "leaf_num": 3,
+           "leaf_start": 25,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 38,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 49,
+           "padding": 0
+          },
+          {
+           "leaf_num": 4,
+           "leaf_start": 63,
+           "padding": 0
+          },
+          {
+           "leaf_num": 4,
+           "leaf_start": 81,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 12,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 28,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 40,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 51,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 67,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 85,
+           "padding": 0
+          }
+         ],
+         "params": [1, 1, 6, 5, 1, 6, 5, 9, 1, 5, 9, 1, 9, 1, 7, 1, 7, 1, 6, 5, 1, 6, 5, 9, 1, 5, 9, 1, 9, 1, 7, 1, 7, 1, 5, 1, 5, 1, 5, 1, 1, 1, 0, 1, 0, 2, 1, 0, 1, 0, 1, 1, 8, 1, 0, 8, 1, 0, 1, 0, 10, 3, 1, 0, 10, 3, 1, 1, 8, 1, 0, 8, 1, 0, 4, 1, 0, 4, 10, 3, 1, 0, 10, 3, 1, 1]
+        }
+       },
+       "grid_num_x": 6,
+       "grid_num_z": 6
+      },
+      "regist_infos": [
+       {
+        "max": [18100.892578125, 12729.2626953125, 12394.56640625],
+        "min": [-4051.22509765625, 681.677734375, -9273.623046875],
+        "param": 0
+       },
+       {
+        "max": [18101.892578125, 17772.78125, 23425.041015625],
+        "min": [-33475.5546875, -7573.4853515625, -16209.279296875],
+        "param": 1
+       },
+       {
+        "max": [-3674.7734375, 1423.2784423828125, 3157.751220703125],
+        "min": [-7244.6572265625, -652.5162353515625, -2789.046142578125],
+        "param": 2
+       },
+       {
+        "max": [10818.767578125, 11691.458984375, 14968.0087890625],
+        "min": [1310.17236328125, -4233.80126953125, 6184.154296875],
+        "param": 3
+       },
+       {
+        "max": [17379.98828125, 1246.538818359375, 6301.69091796875],
+        "min": [12487.8076171875, -1607.4664306640625, -1873.10107421875],
+        "param": 4
+       },
+       {
+        "max": [-12328.0859375, 6522.9638671875, 12018.021484375],
+        "min": [-26710.45703125, 665.640380859375, 1207.200927734375],
+        "param": 5
+       },
+       {
+        "max": [-22082.03515625, 5165.548828125, 8771.427734375],
+        "min": [-30805.849609375, -1232.5987548828125, -42.35107421875],
+        "param": 6
+       },
+       {
+        "max": [-7897.9013671875, 2789.532470703125, -3322.974853515625],
+        "min": [-16823.9140625, -436.4552001953125, -9703.9033203125],
+        "param": 7
+       },
+       {
+        "max": [13312.5859375, 13200.14453125, -8031.51318359375],
+        "min": [5135.81982421875, -2368.619384765625, -16208.279296875],
+        "param": 8
+       },
+       {
+        "max": [-19915.560546875, 17771.78125, 23424.041015625],
+        "min": [-33474.5546875, -7572.4853515625, 9865.044921875],
+        "param": 9
+       },
+       {
+        "max": [10919.4453125, 11620.76953125, 15955.3310546875],
+        "min": [1234.99609375, -4700.099609375, 6270.8818359375],
+        "param": 10
+       }
+      ]
+     },
+     "groups": [
+      {
+       "global_layout_indices": [3452816845, 1, 3452816845],
+       "group_id": -1,
+       "index": 0,
+       "layout_indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 0,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1024,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 682.677734375,
+          "concave_cross_pos": [121033.96875, 682.677734375, -22564.64453125, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 12045.5849609375,
+          "vertex": [923.1064453125, 682.677734375, -9272.623046875, 0.0, -4050.22509765625, 682.677734375, 278.97998046875, 0.0, 13458.5693359375, 682.677734375, 12393.56640625, 0.0, 18099.892578125, 682.677734375, 1269.6171875, 0.0]
+         }
+        }
+       },
+       "unique_id": 0
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 1,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": "global"
+       },
+       "unique_id": 1
+      },
+      {
+       "contents_pool_group_id": 2,
+       "contents_pool_id": 2,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 2,
+       "index_of_layout_group": 2,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1024,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-7243.6572265625, -651.5162353515625, -2788.046142578125, 0.0, -3675.7734375, 1422.2784423828125, 3156.751220703125, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 2
+      },
+      {
+       "contents_pool_group_id": 4,
+       "contents_pool_id": 3,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 3,
+       "index_of_layout_group": 3,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1000,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [5630.67626953125, 86.70263671875, 10647.5048828125, 0.0, 6498.26318359375, 7370.95556640625, 10504.658203125, 0.0, 4319.50390625, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 4
+      },
+      {
+       "contents_pool_group_id": 5,
+       "contents_pool_id": 4,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 4,
+       "index_of_layout_group": 4,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1024,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [12488.8076171875, -1606.4664306640625, -1872.10107421875, 0.0, 17378.98828125, 1245.538818359375, 6300.69091796875, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 5
+      },
+      {
+       "contents_pool_group_id": 6,
+       "contents_pool_id": 5,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 5,
+       "index_of_layout_group": 5,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1000,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 666.640380859375,
+          "concave_cross_pos": [-20398.53125, 666.640380859375, 7971.11279296875, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 5855.3232421875,
+          "vertex": [-12329.0859375, 666.640380859375, 8018.93701171875, 0.0, -14811.4619140625, 666.640380859375, 1208.200927734375, 0.0, -26709.45703125, 666.640380859375, 2907.06689453125, 0.0, -21712.37890625, 666.640380859375, 12017.021484375, 0.0]
+         }
+        }
+       },
+       "unique_id": 6
+      },
+      {
+       "contents_pool_group_id": 3,
+       "contents_pool_id": 6,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 6,
+       "index_of_layout_group": 6,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1024,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": -1231.5987548828125,
+          "concave_cross_pos": [-50.0, -1231.5987548828125, -15.990234375, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 6396.1474609375,
+          "vertex": [-22083.03515625, -1231.5987548828125, 8770.427734375, 0.0, -23314.40625, -1231.5987548828125, -41.35107421875, 0.0, -30804.849609375, -1231.5987548828125, -41.35107421875, 0.0, -30804.849609375, -1231.5987548828125, 7896.28515625, 0.0]
+         }
+        }
+       },
+       "unique_id": 3
+      },
+      {
+       "contents_pool_group_id": 7,
+       "contents_pool_id": 7,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 7,
+       "index_of_layout_group": 7,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1000,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "aabb": {
+          "aabb": [-16822.9140625, -435.4552001953125, -9702.9033203125, 0.0, -7898.9013671875, 2788.532470703125, -3323.974853515625, 0.0],
+          "decay_y": 1.0,
+          "decay_z": 1.0,
+          "is_enable_extended_decay": 0
+         }
+        }
+       },
+       "unique_id": 7
+      },
+      {
+       "contents_pool_group_id": 8,
+       "contents_pool_id": 8,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 8,
+       "index_of_layout_group": 8,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1000,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [9224.203125, 1719.763916015625, -12119.896484375, 0.0, 9224.203125, 9111.76171875, -12119.896484375, 0.0, 4087.38330078125, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 8
+      },
+      {
+       "contents_pool_group_id": 9,
+       "contents_pool_id": 9,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 9,
+       "index_of_layout_group": 9,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1000,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [-26695.05859375, -792.9873657226562, 16644.54296875, 0.0, -26695.05859375, 10992.2841796875, 16644.54296875, 0.0, 6778.498046875, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 9
+      },
+      {
+       "contents_pool_group_id": 10,
+       "contents_pool_id": 10,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 10,
+       "index_of_layout_group": 10,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 1001,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "cylinder": {
+          "cylinder": [6077.220703125, 142.125, 11113.1064453125, 0.0, 6077.220703125, 6778.544921875, 11113.1064453125, 0.0, 4841.224609375, -431602080.0, -431602080.0, -431602080.0]
+         }
+        }
+       },
+       "unique_id": 10
+      }
+     ],
+     "unique_ids": [0, 1, 2, 6, 3, 4, 5, 7, 8, 9, 10]
+    }
+   }
+  }
+ }
+}

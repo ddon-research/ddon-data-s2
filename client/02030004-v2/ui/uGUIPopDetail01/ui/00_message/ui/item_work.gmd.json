@@ -1,0 +1,532 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3008366159e7fe426aa232629ee12bb74e8d1db1c41394763b6fc786ebc61553"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2400385582,
+       "hash_b": 2404212492,
+       "name": "ITEM_WORK_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1636137316,
+       "hash_b": 390063483,
+       "name": "ITEM_WORK_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2368144797,
+       "hash_b": 1626239830,
+       "name": "ITEM_WORK_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1742436785,
+       "hash_b": 4239103956,
+       "name": "ITEM_WORK_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2339964232,
+       "hash_b": 2340028921,
+       "name": "ITEM_WORK_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1710130690,
+       "hash_b": 319339406,
+       "name": "ITEM_WORK_6",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2303523579,
+       "hash_b": 1691954595,
+       "name": "ITEM_WORK_7",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1801943067,
+       "hash_b": 4042421451,
+       "name": "ITEM_WORK_8",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2277836002,
+       "hash_b": 2267276006,
+       "name": "ITEM_WORK_9",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 804915740,
+       "hash_b": 2661298502,
+       "name": "ITEM_WORK_10",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2238440207,
+       "hash_b": 2444904539,
+       "name": "ITEM_WORK_11",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2712198779,
+       "hash_b": 2157233020,
+       "name": "ITEM_WORK_12",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 188299112,
+       "hash_b": 2408495713,
+       "name": "ITEM_WORK_13",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3895370899,
+       "hash_b": 2731136306,
+       "name": "ITEM_WORK_14",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1119833472,
+       "hash_b": 2916330543,
+       "name": "ITEM_WORK_15",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1719431412,
+       "hash_b": 3170707208,
+       "name": "ITEM_WORK_16",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3438123495,
+       "hash_b": 3018284565,
+       "name": "ITEM_WORK_17",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2065846595,
+       "hash_b": 3866360238,
+       "name": "ITEM_WORK_18",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3518216272,
+       "hash_b": 3916005555,
+       "name": "ITEM_WORK_19",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2025225220,
+       "hash_b": 1002154662,
+       "name": "ITEM_WORK_20",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3525809431,
+       "hash_b": 883020731,
+       "name": "ITEM_WORK_21",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 4142180451,
+       "hash_b": 630151324,
+       "name": "ITEM_WORK_22",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1551188336,
+       "hash_b": 714416513,
+       "name": "ITEM_WORK_23",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3210924683,
+       "hash_b": 131223250,
+       "name": "ITEM_WORK_24",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 368262040,
+       "hash_b": 147339215,
+       "name": "ITEM_WORK_25",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 825231084,
+       "hash_b": 434552040,
+       "name": "ITEM_WORK_26",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2611081215,
+       "hash_b": 385664501,
+       "name": "ITEM_WORK_27",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 745416539,
+       "hash_b": 1130914382,
+       "name": "ITEM_WORK_28",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2264911432,
+       "hash_b": 1282546515,
+       "name": "ITEM_WORK_29",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 4238519347,
+       "hash_b": 1488116742,
+       "name": "ITEM_WORK_30",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1446200608,
+       "hash_b": 1470670107,
+       "name": "ITEM_WORK_31",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1928362068,
+       "hash_b": 1183198780,
+       "name": "ITEM_WORK_32",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3630272839,
+       "hash_b": 1234982689,
+       "name": "ITEM_WORK_33",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3039090395,
+       "hash_b": 2062535240,
+       "name": "ITEM_WORK_36",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2682720627,
+       "hash_b": 528351509,
+       "name": "ITEM_WORK_110",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 1978646675,
+       "hash_b": 2616904628,
+       "name": "ITEM_WORK_111",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2424812786,
+       "hash_b": 3439759894,
+       "name": "ITEM_WORK_112",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2056217874,
+       "hash_b": 1233279159,
+       "name": "ITEM_WORK_113",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2166774385,
+       "hash_b": 1627267410,
+       "name": "ITEM_WORK_114",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1798212497,
+       "hash_b": 3833261043,
+       "name": "ITEM_WORK_115",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 2387017712,
+       "hash_b": 2995171921,
+       "name": "ITEM_WORK_116",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1682845200,
+       "hash_b": 906131696,
+       "name": "ITEM_WORK_117",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2724562807,
+       "hash_b": 3766370715,
+       "name": "ITEM_WORK_118",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1215125143,
+       "hash_b": 1694141242,
+       "name": "ITEM_WORK_119",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2780244169,
+       "hash_b": 670056328,
+       "name": "ITEM_WORK_120",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 1337981225,
+       "hash_b": 2742351145,
+       "name": "ITEM_WORK_121",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2866253128,
+       "hash_b": 4119374987,
+       "name": "ITEM_WORK_122",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1088380072,
+       "hash_b": 1896637994,
+       "name": "ITEM_WORK_123",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3145098187,
+       "hash_b": 1483743183,
+       "name": "ITEM_WORK_124",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1367257643,
+       "hash_b": 3707032942,
+       "name": "ITEM_WORK_125",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3021391434,
+       "hash_b": 2315816140,
+       "name": "ITEM_WORK_126",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1579030442,
+       "hash_b": 244074093,
+       "name": "ITEM_WORK_127",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2553659085,
+       "hash_b": 3639639814,
+       "name": "ITEM_WORK_128",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1916628781,
+       "hash_b": 1551152551,
+       "name": "ITEM_WORK_129",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 89637472,
+       "hash_b": 2258970684,
+       "name": "ITEM_WORK_130",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 4015985536,
+       "hash_b": 35775133,
+       "name": "ITEM_WORK_131",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Health Recovery",
+      "Stamina Recovery",
+      "Cure Poison",
+      "Cure Torpor",
+      "Cure Sleep",
+      "Cure Knockout",
+      "Cure Drench",
+      "Cure Tar",
+      "Cure Skill Stifling",
+      "Cure Frail",
+      "Cure Petrification",
+      "Cure Golden",
+      "Cure Catching Fire",
+      "Cure Frozen Solid",
+      "Cure Fire Res. Down",
+      "Cure Ice Res. Down",
+      "Cure Thunder Res. Down",
+      "Cure Holy Res. Down",
+      "Cure Dark Res. Down",
+      "Cure Phys. Atk. Down",
+      "Cure Phys. Def. Down",
+      "Cure Mag. Atk. Down",
+      "Cure Mag. Def. Down",
+      "Grant Physical Attack Up",
+      "Grant Physical Defense Up",
+      "Grant Magick Attack Up",
+      "Grant Magick Defense Up",
+      "Grant Blow Power Up",
+      "Grant Endurance Up",
+      "Grant Healing Power Up",
+      "Grant Max Health Up",
+      "Grant Max Stamina Up",
+      "Cure Blind",
+      "Light Lantern",
+      "Gold Available",
+      "Rift Crystals Available",
+      "Orbs Available",
+      "エリクシル・毒",
+      "エリクシル・睡眠",
+      "エリクシル・気絶",
+      "エリクシル・炎防低下",
+      "エリクシル・氷防低下",
+      "エリクシル・雷防低下",
+      "エリクシル・聖防低下",
+      "エリクシル・闇防低下",
+      "エリクシル・封印",
+      "エリクシル・石化",
+      "エリクシル・黄金化",
+      "Currency Available",
+      "Cure Shock",
+      "Cure Corruption",
+      "Grant Corruption Resist Up",
+      "ジョブポイント入手",
+      "エリアポイント入手",
+      "スキル習得",
+      "アビリティ習得"
+     ]
+    }
+   }
+  }
+ }
+}

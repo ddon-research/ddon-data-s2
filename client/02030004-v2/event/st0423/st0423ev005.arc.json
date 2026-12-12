@@ -1,0 +1,112 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0423\\ev005\\fsm\\n1903",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "event\\st0423\\ev005\\fsm\\n6000",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 33680
+  },
+  {
+   "path": "event\\st0423\\ev005\\fsm\\n0005",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 35672
+  },
+  {
+   "path": "event\\st0423\\ev005\\fsm\\n1900",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 37512
+  },
+  {
+   "path": "event\\st0423\\ev005\\fsm\\n1901",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 38296
+  },
+  {
+   "path": "event\\st0423\\ev005\\fsm\\n1902",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 39432
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0423\\ev005\\st0423_ev005_n0006",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 40584
+  },
+  {
+   "path": "event\\st0423\\ev005\\fsm\\st0423ev005",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 40840
+  },
+  {
+   "path": "event\\st0423\\ev005\\fsm\\n0006",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 44200
+  },
+  {
+   "path": "ui\\00_message\\event\\st0423\\ev005",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 45824,
+   "stream": {
+    "sha256": "e5555588fa6917ceb3b3cc24e2b701b526095fc66ea6cf9acc0b4215e29020e6",
+    "zlib": "eJxdkM9qwzAMxr3tMFboO6inXlq/QhmM/TkMBiuUHdVEiUwcq9jKsr795K6nGYOMJX36fXp5f3K3dzfu/3m4xmKpe4t7+tEDHd0Hk5155bz3cKAYNzDT+pugaIgRcOpZQQVa8e513MGBUSEUCLpbLh55A5mwYWrhLFOGGMagG2A0AfvYuT3X2gIzU6a/mi7konBE1UhAqS1+udgzQZuxl7QucMqi1GiQZELWKjmBdJ13XzLBONVmamSsiFlST9kEPq/PK7YypjrNvNhYlRbP3lhQTZ4xF1655ymrQY2SqVrfbpNcrNdujAOYTcuD0niKVL2PW67Xii9KMBsbzt0U47mShEaN482aQhqAySYpDpQAbStDSH3doiGt3C8qN4F1"
+   }
+  },
+  {
+   "path": "ui\\00_message\\event\\st0423\\ev005",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 46152
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0423\\ev005\\st0423_ev005_n0005",
+   "type_id": 377338879,
+   "quality": 2,
+   "offset": 46288
+  },
+  {
+   "path": "sound\\se\\ev\\st0423ev005\\wave\\ev_st0423ev005_heart",
+   "type_id": 1917712505,
+   "quality": 2,
+   "offset": 46560
+  },
+  {
+   "path": "sound\\se\\ev\\st0423ev005\\ev_st0423ev005",
+   "type_id": 366445307,
+   "quality": 2,
+   "offset": 136504
+  },
+  {
+   "path": "sound\\se\\ev\\st0423ev005\\ev_st0423ev005",
+   "type_id": 466372966,
+   "quality": 2,
+   "offset": 136624
+  },
+  {
+   "path": "event\\st0423\\ev005\\sdl\\st0423ev005_day",
+   "type_id": 1275967545,
+   "quality": 2,
+   "offset": 136744
+  },
+  {
+   "path": "event\\st0423\\ev005\\sdl\\st0423ev005_night",
+   "type_id": 1275967545,
+   "quality": 2,
+   "offset": 137088
+  }
+ ]
+}

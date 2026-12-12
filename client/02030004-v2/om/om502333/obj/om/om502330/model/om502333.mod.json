@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 166,
+     "polygon_num": 168,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, 7.5860553, 0.0009212494, 37.544846],
+     "bounding_box": [-36.188442, 0.05555, -37.198593, 0.0, 36.188442, 15.116561, 37.200436, 0.0],
+     "model_info": {
+      "middist": 3000,
+      "lowdist": 5000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, 7.5860553, 0.0009212494, 52.441547]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_m00_basket00"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 166,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 504,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 165,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 7.5860553, 0.0009212494, 37.544846],
+         "aabb": [-36.188442, 0.05555, -37.198593, 0.0, 36.188442, 15.116561, 37.200436, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 7.5860553, 0.0009212494, 1.0, 36.188442, 7.5305057, 37.199516, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:3984-bytes:sha256-of-text:576a7f9cf3c5a5f8",
+     "indices": "omitted:base64:1008-bytes:sha256-of-text:34188e2794191ee4"
+    }
+   }
+  }
+ }
+}

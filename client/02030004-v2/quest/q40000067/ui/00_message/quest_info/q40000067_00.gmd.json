@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d6bb9f466b7f905c2376651fb6bba0451b1d97e8118c4c97da4242f521fa976c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 217104549,
+       "hash_b": 2353726029,
+       "name": "q40000067_00_67",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 217104549,
+       "hash_b": 2353726029,
+       "name": "q40000067_00_67",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "What Lurks in the Waters",
+      "海辺には、ときおり<LQEM>みたいなヤツが姿を現すこともある\r\nあんなヤツを<LQVA>体も退治できりゃ、大したもんだ！\r\n挑戦してみるなら、報酬は出すぜ"
+     ]
+    }
+   }
+  }
+ }
+}

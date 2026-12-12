@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5fc73bbfa260bd23d54499d55982258fe3169cd3a900adc9ba63289db6999927"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3942448545,
+       "hash_b": 571707804,
+       "name": "HISTORY_STEP_109",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　“芯なる樹”の患部周辺に入り込んだ魔物どもの掃\r\n討はひと段落し、ガラダと娘による浄化が始まった。\r\nどれほどの時間がかかるものか想像もつかないが、白\r\n竜の覚者たちはこの間に連戦の疲れを癒やしてもらい\r\nたい\r\n\r\n　さて、気になるのは時折聞こえるという竜らしき咆\r\n哮、そしてロイグの行方だ"
+     ]
+    }
+   }
+  }
+ }
+}

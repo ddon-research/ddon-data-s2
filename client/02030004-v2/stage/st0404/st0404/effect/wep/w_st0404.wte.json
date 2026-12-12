@@ -1,0 +1,37 @@
+{
+ "class": "rWeatherParamEfcInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "weather_param_efc_info": {
+    "V1": {
+     "records": [
+      {
+       "weather_id": 1,
+       "mp_efc_param": {
+        "class": "rWeatherEffectParam",
+        "path": "effect\\wep\\w_st0404_f"
+       }
+      },
+      {
+       "weather_id": 2,
+       "mp_efc_param": {
+        "class": "rWeatherEffectParam",
+        "path": "effect\\wep\\w_st0404_c"
+       }
+      },
+      {
+       "weather_id": 3,
+       "mp_efc_param": {
+        "class": "rWeatherEffectParam",
+        "path": "effect\\wep\\w_st0404_r"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

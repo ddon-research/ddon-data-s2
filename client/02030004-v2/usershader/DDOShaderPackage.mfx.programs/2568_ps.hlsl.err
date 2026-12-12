@@ -1,0 +1,5 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2568_ps.hlsl(2394,9-18): warning X3577: value cannot be NaN, isnan() may not be necessary.  /Gis may force isnan() to be performed
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2568_ps.hlsl(2394,28-37): warning X3577: value cannot be NaN, isnan() may not be necessary.  /Gis may force isnan() to be performed
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2568_ps.hlsl(2394,47-56): warning X3577: value cannot be NaN, isnan() may not be necessary.  /Gis may force isnan() to be performed
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2568_ps.hlsl(2296,31-53): warning X3576: semantics in type overridden by variable/function or enclosing type
+

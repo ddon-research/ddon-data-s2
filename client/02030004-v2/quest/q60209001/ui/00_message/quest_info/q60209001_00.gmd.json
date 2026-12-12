@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6e20758f4c14297802a0d8f4725715f450cdf6c3bf4170b3c0451e8b4d089252"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 194156790,
+       "hash_b": 3437453364,
+       "name": "q60209001_00_114",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 194156790,
+       "hash_b": 3437453364,
+       "name": "q60209001_00_114",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 32907617,
+       "hash_b": 174629170,
+       "name": "q60209001_00_1913",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2126298790,
+       "hash_b": 1986745166,
+       "name": "q60209001_00_1914",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2577639190,
+       "hash_b": 1570975885,
+       "name": "q60209001_00_1912",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Northern Betland Plains Trial: What Lurks in Wastewater",
+      "バートランド平原北部の問題解決のため\r\nガルドノック廃水廊を調査し\r\n脅威となる魔物を討伐する",
+      "ガルドノック廃水廊へ向かい魔物の有無を確認する",
+      "Defeat the demonic threat",
+      "Report to Sunny in Drawan village"
+     ]
+    }
+   }
+  }
+ }
+}

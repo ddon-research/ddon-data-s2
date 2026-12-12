@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "908bfc9e5d9fa7885c0f83d4987eb21956c6e1f910f486c1b9625017af258608"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3066225537,
+       "hash_b": 1530626643,
+       "name": "arisenpop_bg_change",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1065981032,
+       "hash_b": 695120349,
+       "name": "arisenpop_title_change",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 181504881,
+       "hash_b": 1769190505,
+       "name": "arisenpop_category01",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3902473212,
+       "hash_b": 224730885,
+       "name": "arisenpop_title",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2251139881,
+       "hash_b": 2912686768,
+       "name": "arisenpop_pose_change",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3905312808,
+       "hash_b": 1747832978,
+       "name": "arisenpop_category02",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3688956730,
+       "hash_b": 4042975556,
+       "name": "arisenpop_pose",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2514807650,
+       "hash_b": 964199989,
+       "name": "arisenpop_frame_change",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Change Background",
+      "Change Title",
+      "Category",
+      "Title",
+      "Change Pose",
+      "Category",
+      "Emotion",
+      "Change Frame"
+     ]
+    }
+   }
+  }
+ }
+}

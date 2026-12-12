@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この森の奥深くに、遺跡があるのは\r\nすでにご存じのことと思います",
+      "とても美しく明媚な場所なのですが\r\n最近、そこを根城にしている魔物が現れ\r\n近寄った旅人を襲っているそうなのです",
+      "覚者さま\r\nどうかお力を貸していただけないでしょうか",
+      "このままでは何も知らぬ何人もの旅人が\r\n餌食となってしまいます\r\nどうかお力をお貸しください――",
+      "遺跡が本来の息遣いに戻ったのを感じます――",
+      "これもひとえに覚者さまのおかげです\r\nありがとうございます――"
+     ]
+    }
+   }
+  }
+ }
+}

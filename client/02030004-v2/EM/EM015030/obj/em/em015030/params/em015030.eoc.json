@@ -1,0 +1,25 @@
+{
+ "class": "rOcdElectricParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "ocd_electric_param": {
+    "V1": {
+     "records": [
+      {
+       "joint_no": 15
+      },
+      {
+       "joint_no": 19
+      },
+      {
+       "joint_no": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

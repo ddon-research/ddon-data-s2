@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0900c02d48931580a76aff1f9c226f8fc1e365cfecfd1ee35a582a8c468941b6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3877090616,
+       "hash_b": 2186115186,
+       "name": "TUTORIAL_STEP_354",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2135044943,
+       "hash_b": 3582388685,
+       "name": "TUTORIAL_STEP_355",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>ポーンと旅をする上で、特に戦闘時\r\nとても重要になるのが《ポーン命令》です</COL>\r\n\r\n回復の要請、エンチャントの要請、\r\n追従指示、待機指示、特定スキルの発動など\r\nプレイヤーが必要に応じた命令をくだす\r\nことで、よりポーンとの共闘を\r\n有利に運ぶことができます",
+      "ポーン命令は【<KC UI_GAME_MENU>】ゲームメニュー\r\n《キャラクター》の<COL ffdc78>《ポーン命令》</COL>から\r\n行えます\r\n\r\nただし、戦闘時とっさに命令を下すには\r\n【<KC UI_SC_COMMU>】簡易コミュニケーションに\r\nショートカット登録しておくことをおすすめします"
+     ]
+    }
+   }
+  }
+ }
+}

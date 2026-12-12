@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d09e95bf035f693a5e8dd2e473baa0dd8b15a3de5ff95bfb84d3fb6476f819ef"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 986872272,
+       "hash_b": 4225896542,
+       "name": "q21000072_00_391",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 986872272,
+       "hash_b": 4225896542,
+       "name": "q21000072_00_391",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 986872272,
+       "hash_b": 4225896542,
+       "name": "q21000072_00_391",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 986872272,
+       "hash_b": 4225896542,
+       "name": "q21000072_00_391",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2729995906,
+       "hash_b": 1508573060,
+       "name": "q21000072_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3510100570,
+       "hash_b": 2713079109,
+       "name": "q21000072_00_1172",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1231184941,
+       "hash_b": 4135443706,
+       "name": "q21000072_00_1173",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2174811443,
+       "hash_b": 2587198465,
+       "name": "q21000072_00_1187",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "立ちはだかる壁",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "調査隊駐屯地諸君に告ぐ――\r\n調査を邪魔せし鉄壁の魔物が現れた\r\nなお、騎士団はすでに応援の部隊を派遣した\r\n覚者隊の諸君も早急に応援を頼む\r\n先行した調査隊は壊滅状態の模様――",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して報酬を獲得",
+      "残る魔物を討伐する",
+      "魔物が落としたアイテムを得る"
+     ]
+    }
+   }
+  }
+ }
+}

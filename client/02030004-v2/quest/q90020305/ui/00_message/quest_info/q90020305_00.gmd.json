@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d6a912fbec8e6e59aaae4a597c890b33e5941f77b272826bb9f6089e479dca45"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 423689736,
+       "hash_b": 36250045,
+       "name": "q90020305_00_99",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 423689736,
+       "hash_b": 36250045,
+       "name": "q90020305_00_99",
+       "link": 13
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 284998681,
+       "hash_b": 2637786300,
+       "name": "q90020305_00_2512",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2292791918,
+       "hash_b": 3404922115,
+       "name": "q90020305_00_2513",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4158891433,
+       "hash_b": 3069251455,
+       "name": "q90020305_00_2514",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1874207710,
+       "hash_b": 3778715328,
+       "name": "q90020305_00_2515",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 473542406,
+       "hash_b": 426126337,
+       "name": "q90020305_00_2516",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2221681009,
+       "hash_b": 1320009150,
+       "name": "q90020305_00_2517",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3802960008,
+       "hash_b": 3781282041,
+       "name": "q90020305_00_2518",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2063144703,
+       "hash_b": 3064617286,
+       "name": "q90020305_00_2519",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1935500252,
+       "hash_b": 3728073046,
+       "name": "q90020305_00_2520",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3943228843,
+       "hash_b": 2315153641,
+       "name": "q90020305_00_2521",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2559011187,
+       "hash_b": 1906491944,
+       "name": "q90020305_00_2522",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 423689736,
+       "hash_b": 36250045,
+       "name": "q90020305_00_99",
+       "link": 14
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 423689736,
+       "hash_b": 36250045,
+       "name": "q90020305_00_99",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ancient Temple's Death Struggle: Peril",
+      "古代神殿全域が侵食魔に制圧されてしまった\r\n数多の侵食魔に、歴戦の猛者も太刀打ちできずにいる\r\n討伐隊メンバーを２手に分け、迅速に神殿内全ての\r\n箇所を確認し、魔物を見つけ次第殲滅せよ\r\n魔物の状態を見極め、神殿内にある仕掛けを利用し\r\n２手に分かれたメンバーをサポートすることも重要だ",
+      "最奥へ続く道の敵を殲滅",
+      "二手に分かれ、神殿内を捜索する",
+      "《殲滅区 右方》序盤を進行中",
+      "《殲滅区 左方》序盤を進行中",
+      "魔物を呼ぶ元凶を討伐し、更なる増援を抑える",
+      "《殲滅区 右方》中盤を進行中",
+      "《殲滅区 左方》中盤を進行中",
+      "《殲滅区 右方》終盤を進行中",
+      "《殲滅区 左方》終盤を進行中",
+      "《宝物庫》へ転移し、報酬を獲得",
+      "神殿内に残る最後の脅威を排除する",
+      "Ancient Temple's Death Struggle (Result Reward)",
+      "古代神殿にて、侵食魔との戦いは続いている\r\n侵食が極度に進行している魔物の存在も\r\n確認されているようだ\r\n対侵食魔用の戦闘準備は必須である"
+     ]
+    }
+   }
+  }
+ }
+}

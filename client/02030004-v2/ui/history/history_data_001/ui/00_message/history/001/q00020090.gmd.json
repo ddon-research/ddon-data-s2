@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2827fd0960aa41158b77159f680462d3465f73e23ce626766be0b73c24d7387d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1400391955,
+       "hash_b": 2718360304,
+       "name": "HISTORY_STEP_96",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　敵地に乗り込むにあたっては敵の素性と敵状を知ら\r\nねばならない。セシリーとロイグを引き合わせれば、\r\n互いの記憶の連鎖が真相に辿り着くと考えたが、そう\r\n単純ではなかった\r\n\r\n　さて、長く盟友だと信じていた覚者が神殿を離れた\r\n理由を、ついに知ることができた。しかし、覚者なら\r\nぬわたしには理解できない欲求がその根源にあるらし\r\nい\r\n\r\n　かつて通い合った信頼と尊敬を思うと、なんとも口\r\n惜しい状況ではあるが、今はただ、敵対の意志はない\r\nというレオの言葉を信じよう"
+     ]
+    }
+   }
+  }
+ }
+}

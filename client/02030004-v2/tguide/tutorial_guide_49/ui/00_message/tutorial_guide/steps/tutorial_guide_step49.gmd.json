@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4127db60658178f82f6cc5358b72b89680ad1b731d19545e714d195bac5eb87a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4275474705,
+       "hash_b": 689502798,
+       "name": "TUTORIAL_STEP_52",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>覚者であるあなたは、戦闘やクエストクリアで\r\n経験値（ＸＰ）を得て、レベルアップします</COL>\r\n主な成長要素は覚えておきましょう\r\n\r\n　・筋力、魔力などステータスの上昇\r\n　・装備できるアイテムの増加\r\n　・ジョブポイントの獲得\r\n　・新たなスキル、アビリティの習得\r\n\r\nなお、レベルはジョブ別に上昇します"
+     ]
+    }
+   }
+  }
+ }
+}

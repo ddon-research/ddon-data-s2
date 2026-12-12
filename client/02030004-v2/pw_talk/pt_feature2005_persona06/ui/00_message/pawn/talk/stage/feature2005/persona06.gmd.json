@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "覚者さま！　あちこちにゴブリンがいますね\r\nお話ししていきましょう！",
+      "襲ってきませんね、ここのゴブリン達\r\nまぁ、襲ってきてもなんてことありませんけどね",
+      "ホボリック洞穴のゴブリン達、\r\nそれなりに悩みや問題もあるみたいです\r\nどこも大変なんだなぁ"
+     ]
+    }
+   }
+  }
+ }
+}

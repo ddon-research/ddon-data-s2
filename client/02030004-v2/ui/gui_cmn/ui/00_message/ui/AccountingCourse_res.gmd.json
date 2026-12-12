@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b861b32457311e0f3d741e9957e21760a0b64c6e60e0013648f988fda73a05f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3444936820,
+       "hash_b": 3362586975,
+       "name": "ac_msg_OptionCourse",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3426235822,
+       "hash_b": 3167851789,
+       "name": "as_msg_Course",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Passport Course",
+      "Course"
+     ]
+    }
+   }
+  }
+ }
+}

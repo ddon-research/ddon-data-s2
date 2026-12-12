@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bd60771124700c033ba2b839ac24745deaf52eaabfa267b0b19d500849243a7e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3255573647,
+       "hash_b": 1784125427,
+       "name": "TUTORIAL_STEP_41",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1318758167,
+       "hash_b": 4097705825,
+       "name": "TUTORIAL_STEP_92",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "プレイヤーは基本攻撃の他に\r\nスタミナを消費して専用アクションである\r\n<COL ffdc78>《カスタムスキル》</COL>が使用できます\r\n\r\n<PADM>　【<KC WEAPON_SUB>】を押しながら【<KC ATTACK1>／<KC ATTACK2>】\r\n　【<KC WEAPON_MAIN>】を押しながら【<KC ATTACK1>／<KC ATTACK2>】\r\n<KEYM>　【<KC SKILL_CUSTOM3>】 【<KC SKILL_CUSTOM4>】\r\n　【<KC SKILL_CUSTOM1>】 【<KC SKILL_CUSTOM2>】\r\n</KEYM>\r\nどういった技が出せるかは\r\n画面右下のガイドで確認しましょう",
+      "ジョブにより、使えるカスタムスキルは異なります\r\n戦闘中に試してみてください\r\n\r\nなお導入クエスト「覚悟と兆し」でセット\r\nされているカスタムスキルは\r\nこのクエスト限定の一時的なものとなります"
+     ]
+    }
+   }
+  }
+ }
+}

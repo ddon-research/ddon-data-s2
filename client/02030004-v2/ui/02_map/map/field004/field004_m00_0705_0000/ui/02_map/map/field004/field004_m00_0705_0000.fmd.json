@@ -1,0 +1,104 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 11,
+       "mess_id": 904,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [28.537235, 22.989367],
+       "world_pos": [35372.35, 5634.6445, 29893.678],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 0,
+       "mess_id": -1,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [28.077497, 24.556128],
+       "world_pos": [30774.96, 1577.0924, 45561.273],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      },
+      {
+       "kind": 12,
+       "mess_id": 898,
+       "id": 511050,
+       "stage_no": -1,
+       "point": [28.444971, 23.956064],
+       "world_pos": [34449.73, 11749.772, 39560.637],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 12,
+       "mess_id": 895,
+       "id": 0,
+       "stage_no": -1,
+       "point": [27.1444, 21.3767],
+       "world_pos": [21444.0, 3648.0, 13767.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 920,
+       "id": 0,
+       "stage_no": -1,
+       "point": [26.3374, 23.3967],
+       "world_pos": [13374.0, 1335.0, 33967.0],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      },
+      {
+       "kind": 7,
+       "mess_id": 921,
+       "id": 0,
+       "stage_no": -1,
+       "point": [27.2274, 21.8853],
+       "world_pos": [22274.0, 3319.0, 18853.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 924,
+       "id": 0,
+       "stage_no": -1,
+       "point": [25.6042, 25.326],
+       "world_pos": [6042.0, 13644.0, 53260.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 18,
+       "mess_id": 961,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [24.717974, 21.740812],
+       "world_pos": [-2820.2598, 2713.105, 17408.13],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

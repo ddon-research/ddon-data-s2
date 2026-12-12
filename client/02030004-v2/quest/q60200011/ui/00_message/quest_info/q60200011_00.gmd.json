@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "efbf204d8d6596f81c657f5ac327054551b3988f1e2b487b29eba03f02afd173"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1795317293,
+       "hash_b": 1474275925,
+       "name": "q60200011_00_148",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1795317293,
+       "hash_b": 1474275925,
+       "name": "q60200011_00_148",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4173016085,
+       "hash_b": 3383794101,
+       "name": "q60200011_00_2136",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1626253922,
+       "hash_b": 2658863114,
+       "name": "q60200011_00_2137",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "蠢きし影",
+      "新たな任務を受けるため、再びアイザックを訪ねる",
+      "覚者隊の隊士から詳細を確認する",
+      "Talk to Isaac in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

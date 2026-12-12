@@ -1,0 +1,804 @@
+{
+ "class": "rZone",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "zone": {
+    "V2016020100": {
+     "broad_phase_mode": 2,
+     "category_attribute": 71679,
+     "category_dti_id": 200276416,
+     "category_name": "SoundTrigger",
+     "contents_list_num": 5,
+     "contents_pool": {
+      "minor_version": 0,
+      "objects": [
+       {
+        "dti": 1897090369,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mAutoDelete",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 160,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 2,
+          "name": "mpArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1652186848,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": "pointer",
+          "count": 0,
+          "disable": false,
+          "kind": 1,
+          "name": "mZoneContentsArray",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 10,
+          "name": "mGroupID",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "mFlgNativeData",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 596754256,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       },
+       {
+        "dti": 1186230468,
+        "init": false,
+        "properties": [
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Use",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 1,
+          "bytes": {
+           "fixed": 1
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 3,
+          "name": "Native",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         },
+         {
+          "attr": 0,
+          "bytes": {
+           "fixed": 4
+          },
+          "count": 0,
+          "disable": false,
+          "kind": 6,
+          "name": "Option",
+          "offset": 0,
+          "setcount": 0,
+          "setter": 0
+         }
+        ],
+        "reserved": 0
+       }
+      ],
+      "reserved": 0,
+      "root": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": [
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 0,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorWeatherEffectOff",
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 1,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorWeatherEffectOff",
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 2,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorWeatherEffectOff",
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 3,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorWeatherEffectOff",
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        },
+        {
+         "$class": "nZone::cContentsPool::cContentsList",
+         "mFlgNativeData": true,
+         "mGroupID": 4,
+         "mZoneContentsArray": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "cZoneIndoorWeatherEffectOff",
+            "Native": true,
+            "Use": true
+           },
+           {
+            "$class": "nSoundTrigger::cBaseContents",
+            "Native": true,
+            "Option": 0,
+            "Use": true
+           }
+          ]
+         }
+        }
+       ]
+      }
+     },
+     "global_layout_indices": [],
+     "grid": {
+      "grid": {
+       "bounding_aabb": [-14325.6376953125, -1800.3046875, -104342.6953125, 0.0, 37347.0234375, 6118.2685546875, -71840.8671875, 0.0],
+       "cell_mode": 0,
+       "cells": {
+        "static": {
+         "infos": [
+          {
+           "leaf_num": 1,
+           "leaf_start": 0,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 1,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 2,
+           "leaf_start": 4,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 6,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 2,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 0,
+           "leaf_start": 7,
+           "padding": 0
+          },
+          {
+           "leaf_num": 1,
+           "leaf_start": 8,
+           "padding": 0
+          }
+         ],
+         "params": [4, 4, 2, 3, 1, 2, 1, 0, 0]
+        }
+       },
+       "grid_num_x": 6,
+       "grid_num_z": 6
+      },
+      "regist_infos": [
+       {
+        "max": [37347.0234375, 1220.01123046875, -71840.8671875],
+        "min": [29610.423828125, -1800.3046875, -80034.171875],
+        "param": 0
+       },
+       {
+        "max": [8377.8125, 2061.822265625, -85351.1171875],
+        "min": [2921.823486328125, -836.6275634765625, -93282.328125],
+        "param": 1
+       },
+       {
+        "max": [9483.1279296875, 4985.203125, -89936.953125],
+        "min": [3911.04931640625, 2467.917236328125, -98035.6640625],
+        "param": 2
+       },
+       {
+        "max": [9105.0087890625, 2451.339111328125, -95479.5859375],
+        "min": [4727.85595703125, 558.2740478515625, -97612.8046875],
+        "param": 3
+       },
+       {
+        "max": [-6165.892578125, 6118.2685546875, -96124.875],
+        "min": [-14325.6376953125, 3600.982666015625, -104342.6953125],
+        "param": 4
+       }
+      ]
+     },
+     "groups": [
+      {
+       "global_layout_indices": [],
+       "group_id": -1,
+       "index": 0,
+       "layout_indices": [0, 1, 2, 3, 4]
+      }
+     ],
+     "layout_elements": [
+      {
+       "contents_pool_group_id": 0,
+       "contents_pool_id": 0,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 0,
+       "index_of_layout_group": 0,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": -1799.3046875,
+          "concave_cross_pos": [27499.64453125, -1799.3046875, -72253.453125, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 3018.31591796875,
+          "vertex": [37346.0234375, -1799.3046875, -76226.7890625, 0.0, 33677.32421875, -1799.3046875, -80033.171875, 0.0, 29611.423828125, -1799.3046875, -73719.890625, 0.0, 30761.943359375, -1799.3046875, -71841.8671875, 0.0]
+         }
+        }
+       },
+       "unique_id": 0
+      },
+      {
+       "contents_pool_group_id": 1,
+       "contents_pool_id": 1,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 1,
+       "index_of_layout_group": 1,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": -835.6275634765625,
+          "concave_cross_pos": [11073.572265625, -835.6275634765625, -84345.8125, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 2896.44970703125,
+          "vertex": [8376.8125, -835.6275634765625, -85352.1171875, 0.0, 8344.927734375, -835.6275634765625, -93281.328125, 0.0, 2922.823486328125, -835.6275634765625, -93143.953125, 0.0, 6131.04638671875, -835.6275634765625, -85702.1640625, 0.0]
+         }
+        }
+       },
+       "unique_id": 1
+      },
+      {
+       "contents_pool_group_id": 2,
+       "contents_pool_id": 2,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 2,
+       "index_of_layout_group": 2,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 2468.917236328125,
+          "concave_cross_pos": [9147.41796875, 2468.917236328125, -85500.140625, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 2515.285888671875,
+          "vertex": [5629.8349609375, 2468.917236328125, -89937.953125, 0.0, 9482.1279296875, 2468.917236328125, -97491.109375, 0.0, 4808.869140625, 2468.917236328125, -98034.6640625, 0.0, 3912.04931640625, 2468.917236328125, -91152.015625, 0.0]
+         }
+        }
+       },
+       "unique_id": 2
+      },
+      {
+       "contents_pool_group_id": 3,
+       "contents_pool_id": 3,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 3,
+       "index_of_layout_group": 3,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 559.2740478515625,
+          "concave_cross_pos": [8685.4970703125, 559.2740478515625, -86958.328125, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 1891.0650634765625,
+          "vertex": [9104.0087890625, 559.2740478515625, -95480.5859375, 0.0, 9090.685546875, 559.2740478515625, -97462.2734375, 0.0, 4843.6923828125, 559.2740478515625, -97611.8046875, 0.0, 4728.85595703125, 559.2740478515625, -96052.6015625, 0.0]
+         }
+        }
+       },
+       "unique_id": 3
+      },
+      {
+       "contents_pool_group_id": 4,
+       "contents_pool_id": 4,
+       "extend": {
+        "minor_version": 0,
+        "objects": [
+         {
+          "dti": 993363255,
+          "init": false,
+          "properties": [
+           {
+            "attr": 33,
+            "bytes": {
+             "fixed": 4
+            },
+            "count": 0,
+            "disable": false,
+            "kind": 10,
+            "name": "mContentsIndex",
+            "offset": 0,
+            "setcount": 0,
+            "setter": 0
+           }
+          ],
+          "reserved": 0
+         }
+        ],
+        "reserved": 0,
+        "root": {
+         "$class": "cSoundTriggerLayoutInfo",
+         "mContentsIndex": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+        }
+       },
+       "group_id": -1,
+       "index": 4,
+       "index_of_layout_group": 4,
+       "is_enable": 1,
+       "layout_group_index": 0,
+       "priority": 512,
+       "shape": {
+        "decay": 1.0,
+        "is_native_data": 1,
+        "kind": {
+         "area": {
+          "bottom": 3601.982666015625,
+          "concave_cross_pos": [9147.41796875, 3601.982666015625, -85500.140625, 0.0],
+          "concave_status": 0,
+          "flg_convex": 1,
+          "height": 2515.285888671875,
+          "vertex": [-7646.74267578125, 3601.982666015625, -96125.875, 0.0, -6166.892578125, 3601.982666015625, -96803.4453125, 0.0, -9420.357421875, 3601.982666015625, -104341.6953125, 0.0, -14324.6376953125, 3601.982666015625, -100245.53125, 0.0]
+         }
+        }
+       },
+       "unique_id": 4
+      }
+     ],
+     "unique_ids": [0, 1, 2, 3, 4]
+    }
+   }
+  }
+ }
+}

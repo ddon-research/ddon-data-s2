@@ -1,0 +1,55 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [7689.3965, 2651.0986, 5085.765, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-11873.807, 12994.899, -2540.4282, 0.0],
+       "low": 508,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [1076.7704, 657.22656, 1731.8291, 0.0],
+       "vertex_base": 2032,
+       "quant_offset": [1667.5262, 12801.853, 12307.97, 0.0],
+       "low": 207,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 715,
+       "item_shape": "object origin,weight",
+       "sha256": "bd32925fba54e95f798a078b2161f8132967e8030aff4c2bce1c7beaef1fe9e8"
+      }
+     }
+    }
+   }
+  }
+ }
+}

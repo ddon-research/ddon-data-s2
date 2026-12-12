@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0004bf25bfb02e27ff98345be5fbf5c114ba9a94cc56bf176502196045b8e7f4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 60365297,
+       "hash_b": 2516250199,
+       "name": "q50204002_00_67",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 60365297,
+       "hash_b": 2516250199,
+       "name": "q50204002_00_67",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4294066534,
+       "hash_b": 453933343,
+       "name": "q50204002_00_2779",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "降臨せし闇",
+      "竜の翼たる歴戦の覚者たちよ\r\n樹内の深部に潜む\r\n黒騎士を討ち滅ぼせ",
+      "黒騎士を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

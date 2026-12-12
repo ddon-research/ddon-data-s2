@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "66798f998c9a02d90cb594872e45cef89493115123dbf0a73eb25fb4a4097de9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1346837716,
+       "hash_b": 3925293548,
+       "name": "q40000069_00_69",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1346837716,
+       "hash_b": 3925293548,
+       "name": "q40000069_00_69",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "White Wings: Elimination (Breya Coast)",
+      "ブリア海岸滞在中の覚者様に、神殿より通達です\r\n任地にて<LQEM>を確認した場合、地域安全維持のため各自<LQVA>体以上の討伐を願いします"
+     ]
+    }
+   }
+  }
+ }
+}

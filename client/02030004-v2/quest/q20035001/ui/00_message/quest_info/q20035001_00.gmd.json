@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "86e4fba825ffe2b0d6a9c8654f7740c6a37890093e47c6935f44b20829bfaf5a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2989898926,
+       "hash_b": 2994672505,
+       "name": "q20035001_00_101",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2989898926,
+       "hash_b": 2994672505,
+       "name": "q20035001_00_101",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2989898926,
+       "hash_b": 2994672505,
+       "name": "q20035001_00_101",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2989898926,
+       "hash_b": 2994672505,
+       "name": "q20035001_00_101",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3713168148,
+       "hash_b": 1478301911,
+       "name": "q20035001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Sleeping Giant",
+      "Defeat the enemy encountered",
+      "いま<NAME AREA>に近づくなら\r\n魔物の襲撃に備え万全を期した方がよさそうだ",
+      "ここに宣言しておくぜ\r\nドリード城に俺様が来たからには、エモノは\r\n全て頂いていく\r\n魔物どもを見つけても勝手に追いたてるんじゃねえ\r\n邪魔するやつは、同業でもブッ飛ばすからな！",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

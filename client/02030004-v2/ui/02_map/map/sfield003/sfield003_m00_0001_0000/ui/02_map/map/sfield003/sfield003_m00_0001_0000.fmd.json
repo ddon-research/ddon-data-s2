@@ -1,0 +1,161 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 16,
+       "mess_id": 687,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [6.127858, 5.698322],
+       "world_pos": [11278.582, 5411.5234, -23016.783],
+       "disp_wide_map": true,
+       "quest_id": 20030,
+       "quest_id_name": "The Corruption and the Knights"
+      },
+      {
+       "kind": 11,
+       "mess_id": -1,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [6.366244, 5.347986],
+       "world_pos": [13662.438, 5535.035, -26520.139],
+       "disp_wide_map": false,
+       "quest_id": 20030,
+       "quest_id_name": "The Corruption and the Knights"
+      },
+      {
+       "kind": 11,
+       "mess_id": 706,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [6.221534, 8.499475],
+       "world_pos": [12215.339, 2363.0984, 4994.7495],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 11,
+       "mess_id": 712,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [5.341803, 4.442008],
+       "world_pos": [3418.0295, 8489.4375, -35579.926],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 11,
+       "mess_id": 712,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [5.964252, 4.644622],
+       "world_pos": [9642.5205, 15060.895, -33553.78],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 11,
+       "mess_id": -1,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [7.010024, 5.591172],
+       "world_pos": [20100.242, 13525.036, -24088.277],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 11,
+       "mess_id": 704,
+       "id": 0,
+       "stage_no": 800,
+       "stage_no_name": "Infected Den",
+       "stage_no_area_name": "Bloodbane Isle",
+       "point": [5.342669, 6.10224],
+       "world_pos": [3426.6824, 3807.7126, -18977.598],
+       "disp_wide_map": false,
+       "quest_id": 20030,
+       "quest_id_name": "The Corruption and the Knights"
+      },
+      {
+       "kind": 12,
+       "mess_id": 707,
+       "id": 511053,
+       "stage_no": -1,
+       "point": [5.468969, 6.500253],
+       "world_pos": [4689.6885, 3676.5317, -14997.469],
+       "disp_wide_map": false,
+       "quest_id": 20030,
+       "quest_id_name": "The Corruption and the Knights"
+      },
+      {
+       "kind": 12,
+       "mess_id": 705,
+       "id": 511053,
+       "stage_no": -1,
+       "point": [6.079293, 8.939989],
+       "world_pos": [10792.93, -1600.0088, 9399.893],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 18,
+       "mess_id": 815,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [5.453901, 8.680841],
+       "world_pos": [4539.0073, 303.5452, 6808.4146],
+       "disp_wide_map": false,
+       "quest_id": 20030,
+       "quest_id_name": "The Corruption and the Knights"
+      },
+      {
+       "kind": 9,
+       "mess_id": 711,
+       "id": 511230,
+       "stage_no": -1,
+       "point": [6.85111, 7.153352],
+       "world_pos": [18511.094, 5460.413, -8466.481],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 7,
+       "mess_id": 685,
+       "id": 0,
+       "stage_no": -1,
+       "point": [7.438097, 4.626517],
+       "world_pos": [24380.973, -1600.0227, -33734.83],
+       "disp_wide_map": true,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 7,
+       "mess_id": 814,
+       "id": 0,
+       "stage_no": -1,
+       "point": [6.1348, 7.3471],
+       "world_pos": [11348.0, 4387.0, -6529.0],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

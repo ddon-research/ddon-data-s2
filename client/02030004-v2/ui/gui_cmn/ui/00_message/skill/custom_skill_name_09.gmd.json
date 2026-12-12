@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "58e45cc2c259dac3194247f173821f1cd78d34d2f5cca6a0393c35ce4502e393"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2004809171,
+       "hash_b": 3590502695,
+       "name": "CUSTOM_SKILL_NAME_09_105",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2784122187,
+       "hash_b": 2346071724,
+       "name": "CUSTOM_SKILL_NAME_09_104",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2079506476,
+       "hash_b": 2764208218,
+       "name": "CUSTOM_SKILL_NAME_09_108",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2843631796,
+       "hash_b": 4179032017,
+       "name": "CUSTOM_SKILL_NAME_09_109",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 152482466,
+       "hash_b": 1839965745,
+       "name": "CUSTOM_SKILL_NAME_09_107",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3684307514,
+       "hash_b": 813640122,
+       "name": "CUSTOM_SKILL_NAME_09_106",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2804173951,
+       "hash_b": 1573028070,
+       "name": "CUSTOM_SKILL_NAME_09_110",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1974004967,
+       "hash_b": 1445741,
+       "name": "CUSTOM_SKILL_NAME_09_111",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3645639438,
+       "hash_b": 3865812976,
+       "name": "CUSTOM_SKILL_NAME_09_112",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 197176214,
+       "hash_b": 3149860987,
+       "name": "CUSTOM_SKILL_NAME_09_113",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Alma Pillar",
+      "Alma Wave",
+      "Rex Elementa",
+      "Rex Catapulta",
+      "Alma Windust",
+      "Pile Binder",
+      "Dorus Morsus",
+      "Golda Aurum",
+      "Alchemical Burst",
+      "Dolus Aeris"
+     ]
+    }
+   }
+  }
+ }
+}

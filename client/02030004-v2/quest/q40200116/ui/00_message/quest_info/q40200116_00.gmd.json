@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a5e40a582ff6141f695cf293899f5d7f61a31c90f58b795f3bff5d781b9e7948"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3220119890,
+       "hash_b": 3731710736,
+       "name": "q40200116_00_454",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3220119890,
+       "hash_b": 3731710736,
+       "name": "q40200116_00_454",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "採取のためであっても",
+      "ううむ、どうにも<LQIM>が足りん\r\n<LQVA>個採ってきてくれたら報酬は支払おう\r\nただし、遺跡の近くには近寄るなよ"
+     ]
+    }
+   }
+  }
+ }
+}

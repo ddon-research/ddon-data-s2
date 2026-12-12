@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b8ac536f36e21c541a3e06d0843a5518466d1ca67057f0fb095af3383e6fa4b6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1911834765,
+       "hash_b": 3376477191,
+       "name": "q40200088_00_426",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1911834765,
+       "hash_b": 3376477191,
+       "name": "q40200088_00_426",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "よみがえる記憶",
+      "ううっ、困ったなぁ\r\n足りない資材を取りにいかなきゃいけないのに\r\n外を<LQEM>がうろついてるなんて――\r\n<LQVA>匹も相手にするなんて、とても考えられないよ――"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1000,
+     "polygon_num": 440,
+     "texture_num": 0,
+     "bounding_sphere": [10.455078, 373.66046, 297.54443, 1710.2583],
+     "bounding_box": [-1053.5839, -182.25255, -1195.7999, 0.0, 1074.494, 929.5735, 1790.8888, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [10.455078, 373.66046, 297.54443, 1916.0625]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__2"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 1000,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 1320,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 999,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [10.455078, 373.66046, 297.54443, 1710.2583],
+         "aabb": [-1053.5839, -182.25255, -1195.7999, 0.0, 1074.494, 929.5735, 1790.8888, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 10.455078, 373.66046, 297.54443, 1.0, 1064.039, 555.913, 1493.3444, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:24000-bytes:sha256-of-text:bc55b69b52a0f4bb",
+     "indices": "omitted:base64:2640-bytes:sha256-of-text:d0b9100a02646103"
+    }
+   }
+  }
+ }
+}

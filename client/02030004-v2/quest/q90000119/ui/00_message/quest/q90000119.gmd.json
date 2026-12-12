@@ -1,0 +1,36 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "気を抜くなよ",
+      "良い動きだ！",
+      "落ち着いて仕留めるんだ！",
+      "さあ！全ての敵を切り倒せ！",
+      "この調子で駆け抜けるぞ！",
+      "よくやった、付いてこい！",
+      "ほう――大将のお出ましだ",
+      "こいつは手強いな",
+      "覚者の命、全て狩り取ってくれるわ",
+      "会いに来てやったぞ、金色の戦士よ",
+      "覚者の命は値千金！　奪え！",
+      "楽しませてくれる",
+      "まさか――この――俺が――",
+      "存分に楽しませてもらったぞ――"
+     ]
+    }
+   }
+  }
+ }
+}

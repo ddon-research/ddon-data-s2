@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5d8de0a83123d0f7f5c23ca6ac2fab313589526b4c776074492359d7fc95ed39"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2167095389,
+       "hash_b": 3874576519,
+       "name": "NORMAL_SKILL_INFO_06_92",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1997084140,
+       "hash_b": 2041185875,
+       "name": "NORMAL_SKILL_INFO_06_93",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3631593272,
+       "hash_b": 331911933,
+       "name": "NORMAL_SKILL_INFO_06_94",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 777511561,
+       "hash_b": 2358496297,
+       "name": "NORMAL_SKILL_INFO_06_95",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4013955611,
+       "hash_b": 4128188692,
+       "name": "NORMAL_SKILL_INFO_06_96",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3023659703,
+       "hash_b": 3114219886,
+       "name": "NORMAL_SKILL_INFO_06_101",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 417170782,
+       "hash_b": 1608690163,
+       "name": "NORMAL_SKILL_INFO_06_102",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "魔法弾を放つ\r\n空中でも発動可能",
+      "魔法の罠を敵の足元に展開する\r\n空中でも発動可能",
+      "マジックボールの弾数と\r\nマジックトラップの範囲を上昇させる\r\n空中でも発動可能",
+      "魔法詠唱中スペルサークルに示される順序で\r\n<PADM>スティック入力<KEYM>マウス移動</KEYM>を行い、魔法の威力を増加させる",
+      "後方にすばやく移動する",
+      "ジャンプ中の落下速度を抑制し\r\n滞空時間を延長する",
+      "しがみついた状態から、敵の体に魔印を刻む\r\n魔印に攻撃を加えると魔法波で敵を攻撃する"
+     ]
+    }
+   }
+  }
+ }
+}

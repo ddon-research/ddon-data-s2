@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "41c3c8a49e27951ec0a54b951faa17457ab34319ad8b22a3680280cad3460251"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 968906556,
+       "hash_b": 1653875413,
+       "name": "TUTORIAL_STEP_375",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1246747620,
+       "hash_b": 2596835348,
+       "name": "TUTORIAL_STEP_376",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>各エリアマスターの元を訪れると\r\n１週間に１度《支援品》を受け取ることができます</COL>\r\n\r\n有用なアイテムを無料で入手できるため\r\n忘れず受け取るようにしましょう\r\n\r\nまた、白竜神殿内であれば《ゲームメニュー》の\r\nエリアリストから各エリアの支援品を\r\n直接受け取ることができます",
+      "<COL ffdc78>また、《支援品》はその週に溜めた\r\nエリアポイントにより、翌週の支援品内容が\r\n良くなったり貰える個数が増加します</COL>\r\n\r\nさらにエリアランクが上がることで\r\n支援アイテムはよりグレードアップします\r\n\r\nエリア名声度を上げ、週毎のポイントを\r\n溜めて良いアイテム入手を目指しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

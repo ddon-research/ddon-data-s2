@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b7e3fc7faf973c1659be7c6d4170fa1433aec36d056451352a9b51a4160e3729"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 589295994,
+       "hash_b": 1002362781,
+       "name": "q20005004_00_283",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 589295994,
+       "hash_b": 1002362781,
+       "name": "q20005004_00_283",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 589295994,
+       "hash_b": 1002362781,
+       "name": "q20005004_00_283",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 589295994,
+       "hash_b": 1002362781,
+       "name": "q20005004_00_283",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 147936223,
+       "hash_b": 2351145250,
+       "name": "q20005004_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Whispers of the Dark",
+      "Defeat the enemy encountered",
+      "特定地域から、魔物の急激な台頭を危惧する声がある\r\n<NAME AREA>の調査が必要そうだ",
+      "私ほどの音楽家となると\r\n曲作りのインスピレーションを求める貪欲さが違う\r\n魔物たちの咆哮こそ、創作の糧としてふさわしい\r\n生命のうねり、暴虐のこだま、絶望の響き！\r\nさあ、今日もあの魔窟へ出かけるとしよう\r\n妙なる調べのためなら、この命捧げようとも！",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

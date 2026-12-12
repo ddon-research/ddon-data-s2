@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cbd50f6f5154eedd5bb78cb48d7a1d60a99fd3526eca36e940a5d0d94adbfe99"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 484699274,
+       "hash_b": 2525652007,
+       "name": "TUTORIAL_STEP_367",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2049135987,
+       "hash_b": 960893280,
+       "name": "TUTORIAL_STEP_368",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "レスタニアニュースでまだ公開されていない\r\n<COL ffdc78>《未公開のワールドクエスト》に\r\nついての情報は、各エリアの《エリアマスター》\r\nに話しかけることで《ワールドクエスト情報》\r\nから購入できます</COL>\r\n\r\n推奨レベルを確認し、挑戦したい\r\nワールドクエストの情報を購入しましょう\r\n\r\nまた、公開済み情報も同時に確認できます",
+      "受注場所、倒すべき魔物といった\r\nクエスト目的、そしてクリア時の報酬など\r\nさまざまな情報が確認できます\r\n\r\nワールドクエスト情報を利用して\r\n多くの未公開クエストに挑戦しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

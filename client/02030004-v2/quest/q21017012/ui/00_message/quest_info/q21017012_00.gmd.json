@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ed892b8f817ea57e3586cb7eef28d275a1315005a0b637cfac22a0196e0ce085"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3006365172,
+       "hash_b": 3723350167,
+       "name": "q21017012_00_568",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3006365172,
+       "hash_b": 3723350167,
+       "name": "q21017012_00_568",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3006365172,
+       "hash_b": 3723350167,
+       "name": "q21017012_00_568",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3006365172,
+       "hash_b": 3723350167,
+       "name": "q21017012_00_568",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3764849877,
+       "hash_b": 1840613160,
+       "name": "q21017012_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2016578210,
+       "hash_b": 981341847,
+       "name": "q21017012_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 196937338,
+       "hash_b": 3257050198,
+       "name": "q21017012_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "蝕みの足音",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "フィンダムを取り巻く事情は急激に\r\n変わっていっているだろう？\r\nついて行けていない人も少なくないんだ\r\n喧嘩みたいな腕試しをふっかけられることもある\r\n腕の良い所見せてやりゃ、尊敬を勝ち取れるはずさ",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

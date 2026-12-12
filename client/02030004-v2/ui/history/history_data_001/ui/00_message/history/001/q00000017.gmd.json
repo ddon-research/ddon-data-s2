@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e3f9911f07fb4cccaa056f4b65d1ed9a3806361b0ce874622396d5bffb287b35"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3492258463,
+       "hash_b": 2509723108,
+       "name": "HISTORY_STEP_50",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　エルフの青年の命は白竜に捧げられた。結果、目覚\r\nめた白竜の口から、忌まわしきディアマンテスの名が\r\n出たのだ\r\n\r\n　３００年以上前にレスタニアを混乱に陥れた錬金術\r\n師。アークの出現以来、わたしが何度も思い浮かべた\r\n名だ\r\n\r\n　しかし、敵の真意は相変わらず不明だ。かつてと同\r\nじレスタニアの支配が最終目的だと仮定した場合、で\r\nは、今現在起こっていることの意味はなんだろう。ど\r\nう繋がるのだろう\r\n\r\n　神殿の上を第二のアークが横切り、落ちていった。\r\n彼らの計画は未だ進行中ということだろう。謎は増え\r\nるばかりだ\r\n\r\n　わたしは大会議の召集を求めることにした。末席\r\nで、神殿の知恵者を自認しながらも何も見通せない不\r\n明を恥じ入る他はない"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "64e8c34e87a223c1fe04272b0bda8b5009af861f422ebd5804182a885bfa0c56"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2195837276,
+       "hash_b": 1898054138,
+       "name": "TUTORIAL_STEP_80",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3949745538,
+       "hash_b": 1112845437,
+       "name": "TUTORIAL_STEP_79",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "レスタニアには、覚者や住民に襲い来る\r\n多くの敵が徘徊しています\r\n巨大なもの、群れを成すもの\r\n毒や魔力を持つもの、夜間や雨天のみ\r\n登場するものなどさまざまです\r\n\r\n<COL ffdc78>レベル（Ｌｖ）が高い敵ほど強力です</COL>\r\n自分のレベルと合った敵と戦いましょう",
+      "敵を倒すとレベルアップに必要な\r\n<COL ffdc78>経験値（ＸＰ）</COL>が得られます\r\n時にはアイテムを落とすこともあるため\r\n積極的に立ち向かいましょう\r\n\r\n<COL ffdc78>また、敵により弱点となる属性や\r\n狙うべき弱点部位が異なります</COL>\r\n敵の特性を知り、弱点を突くことで\r\nより戦闘は有利になるでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

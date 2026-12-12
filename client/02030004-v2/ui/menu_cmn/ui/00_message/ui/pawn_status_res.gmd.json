@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5dfe52c072b440e5dae02cad629846ef117f561796ebf420d50f02facb0f39cc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3001430248,
+       "hash_b": 2032629873,
+       "name": "PAWN_STATUS_RES_PARTY",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1251906040,
+       "hash_b": 2701086753,
+       "name": "PAWN_STATUS_RES_NONE",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 594793313,
+       "hash_b": 2101676681,
+       "name": "PAWN_STATUS_RES_LOST",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3280683329,
+       "hash_b": 3414492754,
+       "name": "PAWN_STATUS_RES_CRAFT",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1925898776,
+       "hash_b": 4207501202,
+       "name": "PAWN_STATUS_RES_EXPEDITION",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Party",
+      "Standby",
+      "Lost",
+      "Crafting",
+      "Expedition"
+     ]
+    }
+   }
+  }
+ }
+}

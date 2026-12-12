@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ここが芯なる樹の中心――\r\n“始まりの洞”です",
+      "ここにある最古の根、“芯脈”を通じて\r\n大地は浄化と再生を繰り返しているのです",
+      "さぁ、この先に“芯脈”が――",
+      "こんなことろにまで侵食魔が！？",
+      "“芯脈”を守らなくては！\r\nみなさん、手を貸して下さい！"
+     ]
+    }
+   }
+  }
+ }
+}

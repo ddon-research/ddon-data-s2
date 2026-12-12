@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6b990ed79f50e5dea105e89ee206375f43db0c49b36e725d384f87fe2c6a8e8a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1106584932,
+       "hash_b": 2277263349,
+       "name": "NORMAL_SKILL_COMMAND_05_70",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3847642729,
+       "hash_b": 2837708169,
+       "name": "NORMAL_SKILL_COMMAND_05_83",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1927508682,
+       "hash_b": 1226535129,
+       "name": "NORMAL_SKILL_COMMAND_05_72",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1802000669,
+       "hash_b": 776530767,
+       "name": "NORMAL_SKILL_COMMAND_05_73",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 668568120,
+       "hash_b": 3246600172,
+       "name": "NORMAL_SKILL_COMMAND_05_74",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1045602799,
+       "hash_b": 2798695546,
+       "name": "NORMAL_SKILL_COMMAND_05_75",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 349166998,
+       "hash_b": 254023872,
+       "name": "NORMAL_SKILL_COMMAND_05_76",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 222623297,
+       "hash_b": 1752662870,
+       "name": "NORMAL_SKILL_COMMAND_05_77",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2376891356,
+       "hash_b": 197302215,
+       "name": "NORMAL_SKILL_COMMAND_05_78",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2485604363,
+       "hash_b": 1821445201,
+       "name": "NORMAL_SKILL_COMMAND_05_79",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3486196240,
+       "hash_b": 14111027,
+       "name": "NORMAL_SKILL_COMMAND_05_80",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3594521031,
+       "hash_b": 1736755877,
+       "name": "NORMAL_SKILL_COMMAND_05_81",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3471754651,
+       "hash_b": 2123345743,
+       "name": "NORMAL_SKILL_COMMAND_05_91",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<KC ATTACK1>を押す",
+      "空中で<KC ATTACK1>を押す",
+      "<PADM><KC ATTACK2>を押し、左スティックを倒して３属性を選択<KEYM><KC ATTACK2>を押し、マウス移動で３属性を選択</KEYM>\r\n<PADM><KC ATTACK2>を押して属性決定<KEYM><KC ATTACK1>または<KC ATTACK2>を押して属性決定",
+      "<PADM><KC ATTACK2>を押し、左スティックを倒して５属性を選択<KEYM><KC ATTACK2>を押し、マウス移動で５属性を選択</KEYM>\r\n<PADM><KC ATTACK2>を押して属性決定<KEYM><KC ATTACK1>または<KC ATTACK2>を押して属性決定",
+      "敵の攻撃を受ける（スキル発動中を除く）",
+      "<KC WEAPON_SUB>を押す",
+      "敵の攻撃を引きつけて<KC WEAPON_SUB>を押す",
+      "<KC SKILL_NORMAL2>を押す",
+      "<KC WEAPON_MAIN>を押し続ける",
+      "<KC WEAPON_MAIN>を押し続ける",
+      "<KC SKILL_NORMAL1>を押す",
+      "敵の攻撃を防いだ直後、<PADM>左スティックを素早く後方から前方で反撃、前方から後方で後退<KEYM><KC MOVE_FORWARD>を素早く２回押すと反撃、<KC MOVE_BACKWARD>を素早く２回押すと後退</KEYM>",
+      "しがみつき中に<KC ATTACK1>を押す"
+     ]
+    }
+   }
+  }
+ }
+}

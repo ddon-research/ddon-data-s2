@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うおおお！　海はいつ見ても広いですね！\r\nなぜか心湧きたちます！",
+      "ローテスに近い北の浜辺と\r\n谷を隔てた南の浜辺は敵もかなり違うとか\r\n海岸沿いを探検しましょう！",
+      "たまに漂流船や魔物の死体が\r\n浜辺に流れ着くそうです\r\n何か使えるものが見つかるかもしれませんよ！",
+      "ブリアの灯台上は見晴らしが良さそうです\r\n落下注意ですが――！！",
+      "岸壁付近はハ―ピーがよく群れていますね\r\nフンが降ってこないとよいのですがっ――！"
+     ]
+    }
+   }
+  }
+ }
+}

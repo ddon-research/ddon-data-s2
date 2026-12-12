@@ -1,0 +1,814 @@
+{
+ "class": "rAcquirement-rCustomSkillData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "acquirement_custom_skill_data": {
+    "V1": {
+     "records": [
+      {
+       "id": 1,
+       "msg_name_index": 0,
+       "icon_id": 31,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 0,
+         "need_jp": 0
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 3,
+         "need_jp": 300
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 6,
+         "need_jp": 600
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 9,
+         "need_jp": 1000
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 12,
+         "need_jp": 1500
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 15,
+         "need_jp": 2300
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 3200
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 4200
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 5200
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 7200
+        }
+       ]
+      },
+      {
+       "id": 2,
+       "msg_name_index": 1,
+       "icon_id": 31,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 3,
+         "need_jp": 300
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 6,
+         "need_jp": 600
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 9,
+         "need_jp": 900
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 12,
+         "need_jp": 1300
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 15,
+         "need_jp": 1800
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 18,
+         "need_jp": 2600
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 3500
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 4500
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 5500
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 7500
+        }
+       ]
+      },
+      {
+       "id": 5,
+       "msg_name_index": 2,
+       "icon_id": 23,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 6,
+         "need_jp": 500
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 9,
+         "need_jp": 800
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 13,
+         "need_jp": 1200
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 16,
+         "need_jp": 1600
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 18,
+         "need_jp": 2100
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 20,
+         "need_jp": 3000
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 4000
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 5200
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 6400
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 8400
+        }
+       ]
+      },
+      {
+       "id": 7,
+       "msg_name_index": 3,
+       "icon_id": 24,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 6,
+         "need_jp": 500
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 9,
+         "need_jp": 800
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 13,
+         "need_jp": 1200
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 16,
+         "need_jp": 1600
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 18,
+         "need_jp": 2100
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 20,
+         "need_jp": 3000
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 4000
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 5200
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 6400
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 8400
+        }
+       ]
+      },
+      {
+       "id": 3,
+       "msg_name_index": 4,
+       "icon_id": 30,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 13,
+         "need_jp": 900
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 15,
+         "need_jp": 1200
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 18,
+         "need_jp": 1600
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 20,
+         "need_jp": 2000
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 23,
+         "need_jp": 2500
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 27,
+         "need_jp": 3400
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 4400
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 5600
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 6800
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 8800
+        }
+       ]
+      },
+      {
+       "id": 4,
+       "msg_name_index": 5,
+       "icon_id": 30,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 13,
+         "need_jp": 900
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 15,
+         "need_jp": 1200
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 18,
+         "need_jp": 1600
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 20,
+         "need_jp": 2000
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 23,
+         "need_jp": 2500
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 27,
+         "need_jp": 3400
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 4400
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 5600
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 6800
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 8800
+        }
+       ]
+      },
+      {
+       "id": 6,
+       "msg_name_index": 6,
+       "icon_id": 23,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 20,
+         "need_jp": 1200
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 22,
+         "need_jp": 1500
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 25,
+         "need_jp": 2000
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 27,
+         "need_jp": 2500
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 30,
+         "need_jp": 3000
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 32,
+         "need_jp": 3900
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 4800
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 5800
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 7000
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 9000
+        }
+       ]
+      },
+      {
+       "id": 8,
+       "msg_name_index": 7,
+       "icon_id": 23,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 25,
+         "need_jp": 1500
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 27,
+         "need_jp": 1800
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 30,
+         "need_jp": 2400
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 32,
+         "need_jp": 3000
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 35,
+         "need_jp": 3600
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 38,
+         "need_jp": 4500
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 5400
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 6400
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 7500
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 9500
+        }
+       ]
+      },
+      {
+       "id": 9,
+       "msg_name_index": 8,
+       "icon_id": 31,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 30,
+         "need_jp": 1800
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 32,
+         "need_jp": 2100
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 35,
+         "need_jp": 2700
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 38,
+         "need_jp": 3300
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 40,
+         "need_jp": 3900
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 42,
+         "need_jp": 4900
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 5900
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 6800
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 8000
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 10000
+        }
+       ]
+      },
+      {
+       "id": 10,
+       "msg_name_index": 9,
+       "icon_id": 30,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 30,
+         "need_jp": 1800
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 32,
+         "need_jp": 2100
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 35,
+         "need_jp": 2700
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 38,
+         "need_jp": 3300
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 40,
+         "need_jp": 3900
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 42,
+         "need_jp": 4900
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 5900
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 6800
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 8000
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 10000
+        }
+       ]
+      },
+      {
+       "id": 11,
+       "msg_name_index": 10,
+       "icon_id": 23,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 35,
+         "need_jp": 2100
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 37,
+         "need_jp": 2400
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 39,
+         "need_jp": 3000
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 42,
+         "need_jp": 3700
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 44,
+         "need_jp": 4500
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 46,
+         "need_jp": 5700
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 6900
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 8100
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 9500
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 11500
+        }
+       ]
+      },
+      {
+       "id": 12,
+       "msg_name_index": 11,
+       "icon_id": 31,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 0,
+         "need_jp": 0
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 43,
+         "need_jp": 2800
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 47,
+         "need_jp": 3400
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 50,
+         "need_jp": 4200
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 53,
+         "need_jp": 5000
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 56,
+         "need_jp": 6500
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 8000
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 9500
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 11000
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 13500
+        }
+       ]
+      },
+      {
+       "id": 13,
+       "msg_name_index": 12,
+       "icon_id": 31,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 40,
+         "need_jp": 0
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 45,
+         "need_jp": 3000
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 50,
+         "need_jp": 3600
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 56,
+         "need_jp": 4500
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 62,
+         "need_jp": 5500
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 0,
+         "need_jp": 7000
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 8500
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 10000
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 11500
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 14000
+        }
+       ]
+      },
+      {
+       "id": 14,
+       "msg_name_index": 13,
+       "icon_id": 23,
+       "lv_array": [
+        {
+         "msg_exp_index": 0,
+         "need_lv": 60,
+         "need_jp": 0
+        },
+        {
+         "msg_exp_index": 1,
+         "need_lv": 62,
+         "need_jp": 3300
+        },
+        {
+         "msg_exp_index": 2,
+         "need_lv": 64,
+         "need_jp": 3900
+        },
+        {
+         "msg_exp_index": 3,
+         "need_lv": 68,
+         "need_jp": 4800
+        },
+        {
+         "msg_exp_index": 4,
+         "need_lv": 72,
+         "need_jp": 6000
+        },
+        {
+         "msg_exp_index": 5,
+         "need_lv": 0,
+         "need_jp": 7500
+        },
+        {
+         "msg_exp_index": 6,
+         "need_lv": 0,
+         "need_jp": 9000
+        },
+        {
+         "msg_exp_index": 7,
+         "need_lv": 0,
+         "need_jp": 10500
+        },
+        {
+         "msg_exp_index": 8,
+         "need_lv": 0,
+         "need_jp": 12000
+        },
+        {
+         "msg_exp_index": 9,
+         "need_lv": 0,
+         "need_jp": 14500
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

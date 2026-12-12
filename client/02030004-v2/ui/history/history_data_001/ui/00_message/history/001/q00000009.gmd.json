@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "86266ffdb6f82923acd25973cc83b87839c768730e1bee2e2092ff39455e0f85"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 729455496,
+       "hash_b": 318582873,
+       "name": "HISTORY_STEP_35",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　周囲に不快な臭気が漂っている。グリッテン砦から\r\n帰還した者たちにこびりついた臭いだ\r\n\r\n　砦でオークとの大規模な戦闘があった。完全なる勝\r\n利との報告を受けたが、このところの敵は勢いづいて\r\nいるように思える\r\n\r\n　遠方からもオークの動きが活発になったとの情報が\r\n入っており、騎士の常駐も計画中だ\r\n\r\n　長く続いているオークとの戦争は、一進一退という\r\n評価が一般的だが、謁見の間の我々は危機感を覚えて\r\nいる。我々白竜陣営が完全に掌握しているのはこのハ\r\nイデル平原だけになってしまった\r\n\r\n　いつの世も、どこへ行っても魔物がいるせいで、オ\r\nークの行動範囲が多少拡大しても気づく者は少ない\r\n\r\n　しかし、それも時間の問題だ。レオ並びにゲルトと\r\n知恵を出し合いなんらかの策を打ち出す必要がある"
+     ]
+    }
+   }
+  }
+ }
+}

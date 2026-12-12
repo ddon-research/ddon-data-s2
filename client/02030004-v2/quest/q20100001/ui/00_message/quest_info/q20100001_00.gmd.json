@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bfa307159bddc0756ea24a3bdfef39590b53c561d96eb5bc8c1eab5a2f36daa2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1892883429,
+       "hash_b": 3846646396,
+       "name": "q20100001_00_148",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1892883429,
+       "hash_b": 3846646396,
+       "name": "q20100001_00_148",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1892883429,
+       "hash_b": 3846646396,
+       "name": "q20100001_00_148",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1892883429,
+       "hash_b": 3846646396,
+       "name": "q20100001_00_148",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1439684914,
+       "hash_b": 3921473968,
+       "name": "q20100001_00_1124",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Gourmand's Mushroom Hunt",
+      "オーギュストの願いを聞き入れ\r\n望む物品を集める",
+      "<NAME AREA>の何処かに\r\n覚者の探索能力を見込み、相談したい者がいるという",
+      "ほら、あの有名なお方だよ\r\nあの手の高名な先生が、命の危険もかえりみず\r\nこんな場所まで来ているかなんて\r\n俺にはさっぱり分からないねぇ\r\nただ、彼の生み出す料理の美味さには\r\nいつも感動しちまうね！",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

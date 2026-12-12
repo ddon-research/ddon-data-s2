@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ef36f7d84593d065ecc14ffa1050b1fe4d9e4fde3dbed77f66fa2a39f1746f3c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2375817064,
+       "hash_b": 2642993540,
+       "name": "q40000107_00_107",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2375817064,
+       "hash_b": 2642993540,
+       "name": "q40000107_00_107",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Back Pains",
+      "せっかく良くなりかけていた腰を、またやってしまった！\r\nそう村から離れていない所で<LQEM>に後ろから吠えられて、腰を抜かしてな――\r\n<LQVA>体は倒して貰わんと、安心してリハビリもできんよ"
+     ]
+    }
+   }
+  }
+ }
+}

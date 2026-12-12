@@ -1,0 +1,54 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 200,
+     "stage_no_name": "The White Dragon Temple",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-7530.662, 12154.969, -14458.642],
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-7605.787, 12140.0, -14655.788],
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-6898.1978, 12265.429, -14767.36],
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-7079.9453, 12265.429, -14879.37],
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-6707.492, 12265.429, -14674.1],
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [-7285.364, 12265.429, -15019.582],
+       "group_no": 0,
+       "unique_id": 5
+      },
+      {
+       "pos": [-6507.2417, 12265.429, -14602.403],
+       "group_no": 0,
+       "unique_id": 6
+      }
+     ]
+    }
+   }
+  }
+ }
+}

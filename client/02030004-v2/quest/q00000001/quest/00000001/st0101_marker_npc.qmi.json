@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 101,
+     "stage_no_name": "Battlefield outside Gritten Fort",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-96330.36, 3368.9934, -100313.18],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-96637.336, 3391.433, -100472.48],
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

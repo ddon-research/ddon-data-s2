@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f9453d29f84cf7bb93c4afd382d56b4bdbc4f8ca14eb2badf50e345b5c2e9bee"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1803372734,
+       "hash_b": 885961571,
+       "name": "q40200031_00_332",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1803372734,
+       "hash_b": 885961571,
+       "name": "q40200031_00_332",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "自給自足も健康のため",
+      "<LQIM>をうまく加工すると調理に使えるのよ\r\n使い勝手はまぁそこそこって程度だけど、自給自足を心がけるのも調査隊の健康のため――\r\n<LQVA>個ほど採ってきてくれるとありがたいわね"
+     ]
+    }
+   }
+  }
+ }
+}

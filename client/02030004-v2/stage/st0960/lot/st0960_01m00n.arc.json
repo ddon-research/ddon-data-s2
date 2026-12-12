@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "scr\\st0960\\etc\\st0960_01m00n_e01",
+   "type_id": 355479284,
+   "quality": 2
+  },
+  {
+   "path": "scr\\st0960\\etc\\st0960_01m00n_p40",
+   "type_id": 355479284,
+   "quality": 2
+  }
+ ]
+}

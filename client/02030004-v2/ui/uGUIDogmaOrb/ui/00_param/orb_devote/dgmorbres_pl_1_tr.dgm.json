@@ -1,0 +1,56 @@
+{
+ "class": "rGUIDogmaOrb",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "g_u_i_dogma_orb": {
+    "V1": {
+     "records": [
+      {
+       "element_id": 1,
+       "param_type": 10,
+       "param_id": 0,
+       "param_value": 1,
+       "require_orb": 0,
+       "icon_no": 16
+      },
+      {
+       "element_id": 2,
+       "param_type": 16,
+       "param_id": 0,
+       "param_value": 5,
+       "require_orb": 25,
+       "icon_no": 0
+      },
+      {
+       "element_id": 3,
+       "param_type": 1,
+       "param_id": 0,
+       "param_value": 100,
+       "require_orb": 21,
+       "icon_no": 1
+      },
+      {
+       "element_id": 4,
+       "param_type": 5,
+       "param_id": 0,
+       "param_value": 5,
+       "require_orb": 18,
+       "icon_no": 2
+      },
+      {
+       "element_id": 5,
+       "param_type": 3,
+       "param_id": 0,
+       "param_value": 5,
+       "require_orb": 15,
+       "icon_no": 3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

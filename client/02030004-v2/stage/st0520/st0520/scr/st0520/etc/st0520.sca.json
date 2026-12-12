@@ -1,0 +1,26 @@
+{
+ "class": "rStageCustom",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_custom": {
+    "V9": {
+     "parts": {
+      "class": "rStageCustomPartsEx",
+      "path": "scr\\pd\\pd002\\etc\\pd002_ver2"
+     },
+     "areas": [
+      {
+       "area_no": 4,
+       "area_no_name": "Volden Mines",
+       "filter_no": 0,
+       "group_no": -1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

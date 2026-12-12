@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ef0baf8f507d1f90653374d5f9d3c5177769f7da147f6f148577c3af5c9dbb10"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2473092573,
+       "hash_b": 439428643,
+       "name": "ONLINE_STATUS_ONLINE",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 758591240,
+       "hash_b": 1749238916,
+       "name": "ONLINE_STATUS_OFFLINE",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3403600718,
+       "hash_b": 2758917140,
+       "name": "ONLINE_STATUS_AFK",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2248500103,
+       "hash_b": 2834126040,
+       "name": "ONLINE_STATUS_BUSY",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3281953189,
+       "hash_b": 2641116993,
+       "name": "ONLINE_STATUS_ENTRYBOARD",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3649880937,
+       "hash_b": 3759853172,
+       "name": "ONLINE_STATUS_QUICKMATCH",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1680040772,
+       "hash_b": 1189050566,
+       "name": "ONLINE_STATUS_EVENT",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1899936108,
+       "hash_b": 2818642965,
+       "name": "ONLINE_STATUS_CONTENTS",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 852711557,
+       "hash_b": 2905136369,
+       "name": "ONLINE_STATUS_PTL",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2860965618,
+       "hash_b": 4209200462,
+       "name": "ONLINE_STATUS_PTM",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Online",
+      "Offline",
+      "AFK",
+      "Busy",
+      "エントリーボード登録中",
+      "クイックマッチ待機中",
+      "イベント中",
+      "コンテンツ中",
+      "Party (Leader)",
+      "Party (Member)"
+     ]
+    }
+   }
+  }
+ }
+}

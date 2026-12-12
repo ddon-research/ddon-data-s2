@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d70496b74847ebb79dbb2e8561ea0141dcc2a91a7d61c6798496e6e9ef201931"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 769406880,
+       "hash_b": 2420529106,
+       "name": "q60090002_00_70",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 769406880,
+       "hash_b": 2420529106,
+       "name": "q60090002_00_70",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 494388520,
+       "hash_b": 3290420029,
+       "name": "q60090002_00_1433",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1648188143,
+       "hash_b": 3088851265,
+       "name": "q60090002_00_1434",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4201176216,
+       "hash_b": 4023890174,
+       "name": "q60090002_00_1435",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Northern Betland Plains Trial: The Rampaging War Dragon",
+      "バートランド平原北部の問題解決のため\r\nガルドノック哨戒地に出現した\r\n軍竜ベヘモットを討伐する",
+      "ガルドノック哨戒地に行き軍竜を発見する",
+      "軍竜を討伐する",
+      "Report to Sunny in Drawan village"
+     ]
+    }
+   }
+  }
+ }
+}

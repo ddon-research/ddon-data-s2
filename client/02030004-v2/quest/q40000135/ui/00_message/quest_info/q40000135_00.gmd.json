@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "786faee93ccc1b35f4ebd9b6c65546de9e300162f4e3031eab8e47cf1732f0bd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3782945222,
+       "hash_b": 2545785083,
+       "name": "q40000135_00_135",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3782945222,
+       "hash_b": 2545785083,
+       "name": "q40000135_00_135",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Allures of a Meal",
+      "料理に、<LQIM>を使って、意外なアクセントを加えてやろうかなと思ったわけ\r\nでさ、手持ちがあったら<LQVA>つでいいから譲ってくれない？\r\nお礼はちゃんとするから！\r\n美味しくできるか楽しみだわ"
+     ]
+    }
+   }
+  }
+ }
+}

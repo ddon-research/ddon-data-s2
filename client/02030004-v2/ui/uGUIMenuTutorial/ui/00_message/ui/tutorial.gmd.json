@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "be7a99847ceaa6877b64731d6257033684dbf1f6ff15055fc0a7d0daa6cee074"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1794360124,
+       "hash_b": 855013150,
+       "name": "TUTORIAL_MSG_POPTITLE",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4101739007,
+       "hash_b": 619004870,
+       "name": "TUTORIAL_MSG_TITLE_01",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1409969413,
+       "hash_b": 1302373425,
+       "name": "TUTORIAL_MSG_TITLE_02",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3575673965,
+       "hash_b": 1172934287,
+       "name": "TUTORIAL_MSG_Category",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1397703097,
+       "hash_b": 219664085,
+       "name": "TUTORIAL_MSG_NOMSG",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3868876861,
+       "hash_b": 4047749137,
+       "name": "TUTORIAL_MSG_NEWFIVE",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1719549193,
+       "hash_b": 2261417835,
+       "name": "TUTORIAL_MSG_CLOSE",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Tutorial",
+      "Tutorial",
+      "Tutorial",
+      "Category",
+      "An article for this category does not exist",
+      "Newest Five",
+      "Close"
+     ]
+    }
+   }
+  }
+ }
+}

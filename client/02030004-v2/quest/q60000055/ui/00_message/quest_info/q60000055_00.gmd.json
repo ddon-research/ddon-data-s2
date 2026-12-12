@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a878ec96c5cd73c1e53025f516e89b722efd6cccf098a237036ee9b8394039be"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2249034731,
+       "hash_b": 3357693791,
+       "name": "q60000055_00_42",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2249034731,
+       "hash_b": 3357693791,
+       "name": "q60000055_00_42",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1926530485,
+       "hash_b": 4118178869,
+       "name": "q60000055_00_1214",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking the Master: Sorcerer",
+      "ジョブマスター・エメラダに\r\nソーサラー求道試練の許可をもらいに行く",
+      "Talk to Emerada in Mysree Forest"
+     ]
+    }
+   }
+  }
+ }
+}

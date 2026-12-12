@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "遺跡とは思えぬ頑丈さ！\r\nレスタニアでよく見る木造家屋より\r\nしっかりしてそうですよ",
+      "ううむ、遺跡とはいえ家探しのようで\r\n気が引けますが――この際です！\r\n使えるものは遠慮なく貰っておきましょう！",
+      "この石材、錬成鉱石でしょうか\r\nいや、それよりも硬度が高いか！？"
+     ]
+    }
+   }
+  }
+ }
+}

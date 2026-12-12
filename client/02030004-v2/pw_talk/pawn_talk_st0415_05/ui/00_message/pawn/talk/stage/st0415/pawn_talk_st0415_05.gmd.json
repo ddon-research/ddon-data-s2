@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "セラー湖の中をこうして移動できるとは\r\nまったく、先人の技術には敬服するばかりです",
+      "覚者殿、ここはバートランド平原と\r\nザンドラ東部の中間に位置する場所\r\nのようですね",
+      "見取り図によると、離殿から別の水路も\r\n繋がっている様子\r\n余裕があれば行ってみるのもよいかと",
+      "まだ使えそうな遺物や宝箱も\r\n探せばそれなりにありそうですね",
+      "ご注意を、覚者さま\r\nいつ何時、無粋な輩が飛び出すやら\r\n知れたものではありません"
+     ]
+    }
+   }
+  }
+ }
+}

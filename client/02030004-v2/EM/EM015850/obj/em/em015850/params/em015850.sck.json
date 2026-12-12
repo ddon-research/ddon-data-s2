@@ -1,0 +1,394 @@
+{
+ "class": "rStatusCheck",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "status_check": {
+    "V4": {
+     "records": [
+      {
+       "group": 1,
+       "result": 6,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 2,
+       "result": 5,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 10,
+       "result": 10,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 11,
+       "result": 11,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 12,
+       "result": 12,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 13,
+       "result": 13,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 14,
+       "result": 14,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 15,
+       "result": 15,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 12,
+       "result": 16,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": true
+      },
+      {
+       "group": 15,
+       "result": 17,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": true
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 20,
+       "result": 20,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 21,
+       "result": 21,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 22,
+       "result": 22,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 35,
+       "result": 35,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 36,
+       "result": 36,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 37,
+       "result": 37,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 38,
+       "result": 38,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 39,
+       "result": 39,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 40,
+       "result": 40,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

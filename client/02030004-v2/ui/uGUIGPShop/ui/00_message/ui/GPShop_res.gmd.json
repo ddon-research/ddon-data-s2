@@ -1,0 +1,802 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "be02a2706a799e78fef921b34e59b40077f756710411a1bb6c317e113f898cb2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2333527845,
+       "hash_b": 103948571,
+       "name": "OS_catalog_pawn",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1503184088,
+       "hash_b": 3907385905,
+       "name": "OS_index_en",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3864399523,
+       "hash_b": 1480559763,
+       "name": "OS_index_jp",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2926436615,
+       "hash_b": 4019913882,
+       "name": "OS_menu_gs_buy",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 892840481,
+       "hash_b": 1861154898,
+       "name": "OS_menu_status",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2420385761,
+       "hash_b": 3950699234,
+       "name": "OS_title_gs_buy",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2014117612,
+       "hash_b": 2657748163,
+       "name": "OS_cap_remnant",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2398680683,
+       "hash_b": 2040471123,
+       "name": "OS_cap",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 726081680,
+       "hash_b": 1244925898,
+       "name": "OS_relogin",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4029757057,
+       "hash_b": 3267840754,
+       "name": "OS_cogid",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3149302455,
+       "hash_b": 112581136,
+       "name": "OS_status_title",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1751749583,
+       "hash_b": 3942456290,
+       "name": "OS_status_bkbtn",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1908004043,
+       "hash_b": 3906638786,
+       "name": "OS_status_ticket",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2641408259,
+       "hash_b": 2081398055,
+       "name": "OS_status_cticket",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2203416767,
+       "hash_b": 1632196204,
+       "name": "OS_status_usecourse",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1946884641,
+       "hash_b": 3687270491,
+       "name": "OS_status_time_remaining",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2899636750,
+       "hash_b": 3289630396,
+       "name": "OS_status_time",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2924399042,
+       "hash_b": 3302887049,
+       "name": "OS_status_newcourse",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1404107379,
+       "hash_b": 3352935691,
+       "name": "OS_status_history",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3426057226,
+       "hash_b": 930955113,
+       "name": "OS_status",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 31116545,
+       "hash_b": 1067149686,
+       "name": "OS_buy_item",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 4110598855,
+       "hash_b": 624850995,
+       "name": "OS_buy_goldstone",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 15713753,
+       "hash_b": 3177645881,
+       "name": "OS_btn_ok",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3421538301,
+       "hash_b": 4090916412,
+       "name": "OS_btn_ng",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1528840447,
+       "hash_b": 1415011121,
+       "name": "OS_catalog_pickup",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2177015840,
+       "hash_b": 3466263702,
+       "name": "OS_catalog_option",
+       "link": 15
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1599685546,
+       "hash_b": 2792239991,
+       "name": "OS_catalog_wepon",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1984930048,
+       "hash_b": 976170680,
+       "name": "OS_status_time_remaining_day",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 560603834,
+       "hash_b": 212720849,
+       "name": "OS_date",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2172710129,
+       "hash_b": 3041103007,
+       "name": "OS_cod_impression",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2701311371,
+       "hash_b": 3917400370,
+       "name": "OS_used_btn",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 4176211028,
+       "hash_b": 384717177,
+       "name": "OS_use_btn",
+       "link": 11
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 948101753,
+       "hash_b": 1668094325,
+       "name": "OS_use_confirm",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3039428353,
+       "hash_b": 3487617945,
+       "name": "OS_use_item",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 231072823,
+       "hash_b": 562050862,
+       "name": "OS_goldstone_num",
+       "link": 24
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3790300377,
+       "hash_b": 3662624338,
+       "name": "OS_announce_buy_use_item",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2238059114,
+       "hash_b": 2921711961,
+       "name": "OS_announce_buy_gs",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1596847251,
+       "hash_b": 2470529756,
+       "name": "OS_announce_use_item",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3958098497,
+       "hash_b": 1458432672,
+       "name": "OS_announce_voice",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1449896205,
+       "hash_b": 1935063678,
+       "name": "OS_announce_buy",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 1817446216,
+       "hash_b": 4020171086,
+       "name": "OS_announce_buyanduse",
+       "link": 31
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 619047699,
+       "hash_b": 3009378024,
+       "name": "OS_announce_use",
+       "link": 65
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2415820350,
+       "hash_b": 1228272898,
+       "name": "OS_announce_havingnum",
+       "link": 40
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 845227677,
+       "hash_b": 3666451637,
+       "name": "OS_announce_gpdialog",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 372540172,
+       "hash_b": 1300413354,
+       "name": "OS_catalog_collabo",
+       "link": 22
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 902524951,
+       "hash_b": 104221299,
+       "name": "OS_buy_cap",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 3465994869,
+       "hash_b": 3317489157,
+       "name": "OS_catalog_passport",
+       "link": 5
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 601863756,
+       "hash_b": 3537234844,
+       "name": "OS_index_status_en",
+       "link": 37
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 2783496797,
+       "hash_b": 4286783284,
+       "name": "OS_index_status_jp",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 4024193030,
+       "hash_b": 3318628014,
+       "name": "OS_histry_information",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 890959871,
+       "hash_b": 112311662,
+       "name": "OS_annnounce_nocap",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1654396575,
+       "hash_b": 4211875665,
+       "name": "OS_annnounce_multi_option",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1132379086,
+       "hash_b": 1215509754,
+       "name": "OS_annnounce_nolist",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 3193345845,
+       "hash_b": 3021265831,
+       "name": "OS_activetetimer_remaining",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3774734683,
+       "hash_b": 3626265168,
+       "name": "OS_index_category",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1532867434,
+       "hash_b": 4212011520,
+       "name": "OS_index_management",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 443249076,
+       "hash_b": 2996795172,
+       "name": "OS_index_active",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3143672034,
+       "hash_b": 2501722357,
+       "name": "OS_index_caption",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1550734361,
+       "hash_b": 202678360,
+       "name": "OS_index_price",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 944417212,
+       "hash_b": 2904321179,
+       "name": "OS_index_yen",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 2336917090,
+       "hash_b": 2416448069,
+       "name": "OS_index_exrecord",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 4109935975,
+       "hash_b": 100794070,
+       "name": "OS_index_record",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 1331953865,
+       "hash_b": 2686699810,
+       "name": "OS_index_loginskip",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 158982418,
+       "hash_b": 4170041111,
+       "name": "OS_index_loginskip_in_decide",
+       "link": 3
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 4206773278,
+       "hash_b": 3731226243,
+       "name": "OS_index_valid",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 3097201426,
+       "hash_b": 3602693657,
+       "name": "OS_index_invalid",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 2238208999,
+       "hash_b": 174253193,
+       "name": "OS_index_loginskip_disable",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 2092774956,
+       "hash_b": 2829687160,
+       "name": "OS_index_change_payment",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2512394725,
+       "hash_b": 2765677633,
+       "name": "OS_index_change_records",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 1487949626,
+       "hash_b": 278931387,
+       "name": "OS_index_cancell_passport",
+       "link": 36
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 417512915,
+       "hash_b": 1540415216,
+       "name": "OS_index_manage_charge",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 1110183172,
+       "hash_b": 292050087,
+       "name": "OS_index_pass_cource",
+       "link": 60
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 744527999,
+       "hash_b": 2665285079,
+       "name": "OS_index_equipment_item",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 690835841,
+       "hash_b": 698766673,
+       "name": "OS_index_none",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 1107031685,
+       "hash_b": 743393392,
+       "name": "OS_catalog_pawn2",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 2435848334,
+       "hash_b": 2001019706,
+       "name": "OS_announce_voice2",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 4281870695,
+       "hash_b": 1883964788,
+       "name": "OS_index_eninvalid",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 3109333264,
+       "hash_b": 1614510177,
+       "name": "OS_dialog_is_invalid_logskip",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 934198049,
+       "hash_b": 4294539044,
+       "name": "OS_dialog_done_invalid_logskip",
+       "link": 54
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 734992249,
+       "hash_b": 1318716692,
+       "name": "OS_index_mode_browser",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 1373320768,
+       "hash_b": 2074027418,
+       "name": "OS_index_mode_shop",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 2461668254,
+       "hash_b": 664832389,
+       "name": "OS_annnounce_nocap1",
+       "link": 75
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 457102121,
+       "hash_b": 3981344059,
+       "name": "OS_annnounce_purchased",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 2641339375,
+       "hash_b": 2801657550,
+       "name": "OS_catalog_storage",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 1676450214,
+       "hash_b": 2074761153,
+       "name": "OS_catalog_skillreset",
+       "link": 1
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 2000742756,
+       "hash_b": 4051820977,
+       "name": "OS_dialog_buy_announce_afterfollow",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Craft Master Pawns",
+      "Online Shop",
+      "Online Shop",
+      "Buy Golden Gemstones",
+      "Check Status",
+      "Buy Golden Gemstones",
+      "CAP Balance",
+      "CAP",
+      "COGのログインが切れています\r\nブラウザからCOG認証を行ってください",
+      "COG ID",
+      "Golden Gemstone Status",
+      "Golden Gemstone Shop",
+      "Ticket",
+      "Silver Tickets",
+      "Used Passport and Course",
+      "Expires:",
+      " hours",
+      "Unused Courses",
+      "Golden Gemstone Usage History",
+      "Status",
+      "<NAME ITEM> を 黄金石 <VAL> 個で購入します\r\nよろしいですか？",
+      "Are you sure you want to purchase <VAL>\r\nGolden Gemstones with <VAL CAP>?",
+      "Buy",
+      "Cancel",
+      "Pickup",
+      "<OPCS>",
+      "武具・防具",
+      " days",
+      "<DATE>",
+      "COG認証",
+      "Active",
+      "Use",
+      "Do you want to use <NAME ITEM> right now?",
+      "<NAME ITEM> will be used.\r\nIs this okay?",
+      "<VAL> Golden Gemstones",
+      "<NAME ETC> を購入して使用しました",
+      "Purchased <VAL> Golden Gemstones.",
+      "<NAME ETC> has been used.",
+      "Pawn Voice",
+      "<NAME ETC> has been purchased.",
+      "<NAME ETC> を購入して使用しました",
+      "<NAME ETC> has been used.",
+      "You have: <VAL>",
+      "Check Stones",
+      "Collaboration Equipment",
+      "Charge CAP",
+      "Passports",
+      "Online Station",
+      "Online Station",
+      "The last 50 entries are shown (Older entries are deleted)",
+      "You cannot purchase CAP while in combat.",
+      "ダブル特典・トリプル特典対象商品です",
+      "表示するリストがありません",
+      "Expires:",
+      "Category",
+      "COGアカウント管理",
+      "Active",
+      "Details",
+      "Price:",
+      "Yen",
+      "COG購入履歴（CAPの購入・継続利用権）",
+      "COG購入履歴",
+      "ログインスキップ設定",
+      "決済時のログインスキップ：",
+      "有効",
+      "無効",
+      "ログインスキップの解除",
+      "クレジットカード登録情報変更",
+      "登録情報変更",
+      "パスポート（クレジットカード継続）の解約",
+      "継続利用権 管理",
+      "<OPCS>",
+      "装備・アイテム",
+      "None",
+      "Craft Master Pawns",
+      "Pawn Voice",
+      "無効にする",
+      "決済時のログインスキップを無効化しますか？",
+      "決済時のログインスキップを無効化しました",
+      "Use Browser",
+      "Use Shop",
+      "今の状況ではCAPの購入はできません",
+      "<NAME ETC> は既に購入済みです",
+      "ストレージ",
+      "スキルリセット",
+      "ご購入された商品は\r\nオンラインステーションの「未使用コース」から\r\nご使用いただけます"
+     ]
+    }
+   }
+  }
+ }
+}

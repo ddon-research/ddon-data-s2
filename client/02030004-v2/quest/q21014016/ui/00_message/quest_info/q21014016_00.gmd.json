@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1168fb9a7598dfdf2e3c13563e7caa91f627be7223e278537d981f66a9a190d8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2942650610,
+       "hash_b": 3206567202,
+       "name": "q21014016_00_603",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2942650610,
+       "hash_b": 3206567202,
+       "name": "q21014016_00_603",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2942650610,
+       "hash_b": 3206567202,
+       "name": "q21014016_00_603",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2942650610,
+       "hash_b": 3206567202,
+       "name": "q21014016_00_603",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2934236539,
+       "hash_b": 3483602837,
+       "name": "q21014016_00_1254",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 917594892,
+       "hash_b": 2556960298,
+       "name": "q21014016_00_1255",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1161752532,
+       "hash_b": 1614064875,
+       "name": "q21014016_00_1256",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3714804131,
+       "hash_b": 939474260,
+       "name": "q21014016_00_1257",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "類猿の血族",
+      "【偶発討伐クエスト】\r\n出現した危険な魔物を追い詰め\r\n討伐する",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "最近、森の魔物を討伐すると\r\n突然強力な魔物の集団が姿を現し\r\n襲われるという事案が増えています\r\n目撃、遭遇した方は速やかに戦士へ相談し\r\n魔物の新動向解析にご協力お願いします",
+      "出現した魔物を討伐する",
+      "逃亡した魔物が残した痕跡を調べる",
+      "魔物の行方を追う",
+      "危険な魔物を追い詰め、止めを刺す"
+     ]
+    }
+   }
+  }
+ }
+}

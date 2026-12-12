@@ -1,0 +1,84 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 213,
+     "stage_no_name": "Mayleaf's Bedroom",
+     "stage_no_area_name": "Hidell Plains",
+     "info_list": [
+      {
+       "pos": [-1996.47, 22.0, -267.15128],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1996.47, 22.0, -267.15128],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1950.7539, 18.5, -54.376617],
+       "group_no": 2,
+       "unique_id": 2
+      },
+      {
+       "pos": [-2159.8682, 19.792664, -109.92131],
+       "group_no": 2,
+       "unique_id": 3
+      },
+      {
+       "pos": [-1948.8015, 19.792664, -123.8755],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1996.47, 22.0, -267.15128],
+       "group_no": 3,
+       "unique_id": 2
+      },
+      {
+       "pos": [-1948.7556, 18.5, 147.90721],
+       "group_no": 3,
+       "unique_id": 3
+      },
+      {
+       "pos": [-2267.1206, 18.5, -164.89897],
+       "group_no": 3,
+       "unique_id": 4
+      },
+      {
+       "pos": [-1929.0143, 19.792664, -100.5927],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [-1930.8679, 18.5, 123.88408],
+       "group_no": 4,
+       "unique_id": 2
+      },
+      {
+       "pos": [-2050.041, 25.729614, -98.79161],
+       "group_no": 4,
+       "unique_id": 3
+      },
+      {
+       "pos": [-2205.1375, 18.5, -142.63078],
+       "group_no": 4,
+       "unique_id": 4
+      },
+      {
+       "pos": [-2306.6982, 17.53424, -122.55748],
+       "group_no": 4,
+       "unique_id": 5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

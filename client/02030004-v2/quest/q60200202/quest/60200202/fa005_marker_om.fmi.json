@@ -1,0 +1,50 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [-85189.836, 2896.0718, -67897.77],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-81742.7, 7010.1, 72995.414],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [41850.21, 11247.256, 32574.37],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-923.5563, 1265.9336, -82567.0],
+       "stage_no": 122,
+       "stage_no_name": "Kingal Canyon",
+       "stage_no_area_name": "Kingal Canyon",
+       "group_no": 0,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

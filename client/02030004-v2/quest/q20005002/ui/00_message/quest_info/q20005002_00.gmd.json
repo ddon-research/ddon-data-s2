@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d3dd19d5554ec5a3215174d19c2491cfa8f390f2cfbc00bf3ceecc062fbc586d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1006919999,
+       "hash_b": 1902510377,
+       "name": "q20005002_00_63",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1006919999,
+       "hash_b": 1902510377,
+       "name": "q20005002_00_63",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1006919999,
+       "hash_b": 1902510377,
+       "name": "q20005002_00_63",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1006919999,
+       "hash_b": 1902510377,
+       "name": "q20005002_00_63",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2122516488,
+       "hash_b": 2936576997,
+       "name": "q20005002_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ambush in the Well's Depths",
+      "Defeat the enemy encountered",
+      "いま<NAME AREA>では\r\n不安をあおる物音が断続的に響いているらしい",
+      "水汲みの仕事は大事だけど、もうイヤになってきた\r\n毎回、当番の日に限って帰り道でヘンな影を見たり\r\n物音を聞いたりするんだ\r\nこないだは旅人が魔物に襲われたって言うし――\r\nこういうのは、もっとケンカの強いヤツが行くべき\r\nなんだ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

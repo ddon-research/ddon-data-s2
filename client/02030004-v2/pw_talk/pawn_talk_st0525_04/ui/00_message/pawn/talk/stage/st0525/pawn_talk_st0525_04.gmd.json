@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この遺跡――\r\n緑と石材の調和は、他地域では見られぬ構造",
+      "見通しは良好\r\nただし、細い通路の通行時は注意を",
+      "森の獣が多数、遺跡に侵入した痕跡あり\r\n警戒は怠りなく",
+      "要所の扉は、仕掛けにより動作すると予想\r\n床板との関連が濃厚",
+      "石材に彫刻された文字は、レスタニアで\r\n広く使われているものとは異なる様子",
+      "こういった場所は魔物にとって\r\nかっこうの住処\r\n主よ、常に臨戦態勢を",
+      "有用なものがあれば、入手を"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f5b247b92120927731f3df17413d25158af18521c81cc7870410e3b583424910"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2198173958,
+       "hash_b": 2299730569,
+       "name": "TUTORIAL_STEP_176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "中～大型の敵には<COL ffdc78>《しがみつき》</COL>が可能です\r\n技や行動も変わるため右下のガイドで確認しましょう\r\n\r\n＜しがみつき＞\r\n　敵に近付いて【<KC TOUCH>】\r\n\r\n＜しがみつきからの行動＞\r\n　しがみついた状態で【<KC ATTACK1>】攻撃など\r\n　しがみついた状態で【<KC CLIMB_JOLT>】揺さぶり"
+     ]
+    }
+   }
+  }
+ }
+}

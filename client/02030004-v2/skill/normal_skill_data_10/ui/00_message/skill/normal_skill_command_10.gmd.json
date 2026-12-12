@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7dd2b26f803187a339fb77086e9969237e3c6b5121cae8384fbf01a414ecdfe5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3350770490,
+       "hash_b": 2161731581,
+       "name": "NORMAL_SKILL_COMMAND_10_149",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3361928718,
+       "hash_b": 2079923407,
+       "name": "NORMAL_SKILL_COMMAND_10_150",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3407255252,
+       "hash_b": 3017925332,
+       "name": "NORMAL_SKILL_COMMAND_10_158",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3181665119,
+       "hash_b": 3880819791,
+       "name": "NORMAL_SKILL_COMMAND_10_159",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3201317765,
+       "hash_b": 793272916,
+       "name": "NORMAL_SKILL_COMMAND_10_151",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 621243672,
+       "hash_b": 3533431289,
+       "name": "NORMAL_SKILL_COMMAND_10_152",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 821363498,
+       "hash_b": 2278715010,
+       "name": "NORMAL_SKILL_COMMAND_10_161",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1404412051,
+       "hash_b": 2250940258,
+       "name": "NORMAL_SKILL_COMMAND_10_153",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3211398120,
+       "hash_b": 2801573497,
+       "name": "NORMAL_SKILL_COMMAND_10_155",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 616390005,
+       "hash_b": 1529814484,
+       "name": "NORMAL_SKILL_COMMAND_10_156",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2871154103,
+       "hash_b": 2046946607,
+       "name": "NORMAL_SKILL_COMMAND_10_162",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1179111073,
+       "hash_b": 3546484761,
+       "name": "NORMAL_SKILL_COMMAND_10_160",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3717240892,
+       "hash_b": 783324084,
+       "name": "NORMAL_SKILL_COMMAND_10_163",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Repeatedly press <KC ATTACK1>\r\nFurther enhanced in Attack Boost mode.",
+      "After pressing <KC ATTACK1>, delay a moment\r\nand then consecutively press <KC ATTACK1>\r\nFurther enhanced in Attack Boost mode.",
+      "Press <KC ATTACK1> while in the air\r\nFurther enhanced in Attack Boost mode.",
+      "<PADM>While in the moving in the air with the left stick, \r\npress <KC ATTACK1>\r\n<KEYM> While in the moving in the air, press <KC ATTACK1></KEYM>\r\nFurther enhanced in Attack Boost mode.",
+      "Press <KC ATTACK2>\r\nFurther enhanced in Heal Boost mode.",
+      "Press <KC ATTACK2>\r\nFurther enhanced in Heal Boost mode.",
+      "While being knocked away, press <KC JUMP>",
+      "Press <KC AVOID>",
+      "Press <KC ELIXIR_CHANGE>",
+      "Press <KC SKILL_NORMAL1>",
+      "Press <KC ELIXIR_CHANGE> or <KC SKILL_NORMAL1>\r\nduring any Boost mode.",
+      "Repeatedly press <KC ATTACK1> while climbing.\r\nFurther enhanced in Attack Boost mode.",
+      "Press <KC ELIXIR_CHANGE> or <KC SKILL_NORMAL1>\r\nduring any Boost mode."
+     ]
+    }
+   }
+  }
+ }
+}

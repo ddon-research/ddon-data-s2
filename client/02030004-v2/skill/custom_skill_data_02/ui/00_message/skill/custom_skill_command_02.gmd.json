@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "93b9ad006a07663c28a740f3e36e28b77638dcf58630a294266437e9e26de190"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2425974881,
+       "hash_b": 3555198514,
+       "name": "CUSTOM_SKILL_COMMAND_02_20",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2299681718,
+       "hash_b": 3032194468,
+       "name": "CUSTOM_SKILL_COMMAND_02_21",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4139114301,
+       "hash_b": 2513923627,
+       "name": "CUSTOM_SKILL_COMMAND_02_24",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2744068047,
+       "hash_b": 491729182,
+       "name": "CUSTOM_SKILL_COMMAND_02_22",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1162544398,
+       "hash_b": 952454550,
+       "name": "CUSTOM_SKILL_COMMAND_02_29",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3120827416,
+       "hash_b": 2048699016,
+       "name": "CUSTOM_SKILL_COMMAND_02_23",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4013880554,
+       "hash_b": 4068799933,
+       "name": "CUSTOM_SKILL_COMMAND_02_25",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3315828883,
+       "hash_b": 1534089479,
+       "name": "CUSTOM_SKILL_COMMAND_02_26",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2285354045,
+       "hash_b": 3403899864,
+       "name": "CUSTOM_SKILL_COMMAND_02_30",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2445055978,
+       "hash_b": 2914056270,
+       "name": "CUSTOM_SKILL_COMMAND_02_31",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3693650756,
+       "hash_b": 1008976529,
+       "name": "CUSTOM_SKILL_COMMAND_02_27",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1556098777,
+       "hash_b": 1603720704,
+       "name": "CUSTOM_SKILL_COMMAND_02_28",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1458843862,
+       "hash_b": 1874043020,
+       "name": "CUSTOM_SKILL_COMMAND_02_129",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1496217058,
+       "hash_b": 2492718014,
+       "name": "CUSTOM_SKILL_COMMAND_02_130",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "Press the assigned button.",
+      "敵の攻撃を引きつけてセットボタンを押す",
+      "Press the assigned button.",
+      "セットボタンを押す\r\n発動中にセットボタン再入力で追い打ち\r\n<KC JUMP>で急停止"
+     ]
+    }
+   }
+  }
+ }
+}

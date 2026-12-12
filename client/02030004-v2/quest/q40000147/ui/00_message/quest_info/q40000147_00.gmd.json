@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f473a2be30ec52677a145720e29512fa6fd02846e7a65bba5a141a0467216b8b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1141448349,
+       "hash_b": 3500729007,
+       "name": "q40000147_00_147",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1141448349,
+       "hash_b": 3500729007,
+       "name": "q40000147_00_147",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Danger, Danger",
+      "ココいる<LQEM>アブナイ\r\n城入っテクルきけん。<LQVA>匹グライ倒シテオカナイト、そろそろアイツラ増えテくル\r\n誰カ、行っテヤッツケてコイ！"
+     ]
+    }
+   }
+  }
+ }
+}

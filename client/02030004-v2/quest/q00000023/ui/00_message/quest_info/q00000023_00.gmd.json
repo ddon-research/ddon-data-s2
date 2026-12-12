@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3183b6cf873d5a0f1387ef14e3ac88516c0ec4b7b570adf669530c476b869691"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2868010816,
+       "hash_b": 4246695610,
+       "name": "q00000023_00_23",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2868010816,
+       "hash_b": 4246695610,
+       "name": "q00000023_00_23",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1952422275,
+       "hash_b": 4145473288,
+       "name": "q00000023_00_1048",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3960086516,
+       "hash_b": 2698868407,
+       "name": "q00000023_00_1049",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3684394245,
+       "hash_b": 1810982658,
+       "name": "q00000023_00_1598",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1137632114,
+       "hash_b": 1010497213,
+       "name": "q00000023_00_1599",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1618974268,
+       "hash_b": 2783014885,
+       "name": "q00000023_00_1600",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2737573540,
+       "hash_b": 2135950783,
+       "name": "q00000023_00_1050",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4163506251,
+       "hash_b": 4062903898,
+       "name": "q00000023_00_1601",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 997820627,
+       "hash_b": 681284608,
+       "name": "q00000023_00_1051",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 526751190,
+       "hash_b": 1276978177,
+       "name": "q00000023_00_1195",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1224082443,
+       "hash_b": 3502712513,
+       "name": "q00000023_00_1052",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Golden Key",
+      "Obtain assistance from Theodor and prepare for battle",
+      "Pay a visit to Klaus, who is waiting in Mergoda",
+      "Seek information on the Giant Soldier and its whereabouts",
+      "Clear one World Quest in Mergoda Ruins",
+      "Report to Ariadne in Specialist Trading Post",
+      "Seek out the Giant Soldier in Mergoda Ruins Royal Palace Level",
+      "Defeat the Giant Soldier Goliath in order to obtain the key",
+      "Pick up the key",
+      "Hand over the key to Klaus",
+      "Speak with Klaus",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

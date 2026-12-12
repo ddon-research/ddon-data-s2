@@ -1,0 +1,21 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\skill\\normal_skill_info_08",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\skill\\normal_skill_command_08",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_param\\skill_ability\\normal_skill_data_08",
+   "type_id": 2013227902,
+   "quality": 2
+  }
+ ]
+}

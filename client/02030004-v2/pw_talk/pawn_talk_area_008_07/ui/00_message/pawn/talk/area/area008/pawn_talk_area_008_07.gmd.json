@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "へっ、オーク共め\r\nここじゃでかい顔して歩いてやがる――\r\n忌々しい奴らだぜ",
+      "バートランド平原はハイデルと比べりゃ\r\n危険度は段違いです\r\nグリッテン砦がなけりゃ、大変なことになりますよ",
+      "あっちにある禊の神殿ってな、大したもんですね\r\nよくもまぁ、あんな滝を門構えにしようと\r\n考えたもんですよ",
+      "オークどもの根城はさらに北西の地域だそうで\r\nそっちの方まで調査がてら、行ってみますか",
+      "探索がある程度捗ったら\r\nいっぺんグリッテン砦に戻りますか"
+     ]
+    }
+   }
+  }
+ }
+}

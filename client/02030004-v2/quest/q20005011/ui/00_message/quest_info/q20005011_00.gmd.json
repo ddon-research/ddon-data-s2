@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "29c76a290eb47b10a05acb04cfbbb27c20b9da1ff810a109e305bc91fdbbdd4b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 234229173,
+       "hash_b": 4245719624,
+       "name": "q20005011_00_290",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 234229173,
+       "hash_b": 4245719624,
+       "name": "q20005011_00_290",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 234229173,
+       "hash_b": 4245719624,
+       "name": "q20005011_00_290",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 234229173,
+       "hash_b": 4245719624,
+       "name": "q20005011_00_290",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 451027598,
+       "hash_b": 163746122,
+       "name": "q20005011_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Man-Eating Ogre Appears!",
+      "<COL ffdc78>(Enemy appears at night)</COL>\r\nDefeat the enemies encountered",
+      "<NAME AREA>では、夜になると現れる\r\n危険な存在により住民が脅かされているらしい",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\nぼくは星を見るのが好きなんです。夜明け前に起きて\r\nまだ暗い東の空とかを見るととてもキレイなんです\r\nでも、昨日はびっくりしてすぐに帰っちゃいました\r\nだって、なにか大きな影みたいなものが、すぐ近くを\r\nぶわーって通り過ぎたから――",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+float4 fPrimInvViewportSize : register(c2);
+float2 fScreenHalfPixelOffset : register(c1);
+
+void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINORMAL0, in float4 v3 : TEXCOORD0, out float4 o0 : POSITION0, out float4 o1 : TEXCOORD0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    r0.x = v2.x;
+    o0.z = r0.x + v0.z;
+    r0.xyz = float3(32768.0, 32768.0, 32768.0) + v2.zwy;
+    r0.xz = r0.xz * float2(0.00390625, 0.00390625);
+    r0.y = r0.y * 0.00024414065 + 0.5;
+    r0.y = frac(r0.y);
+    r0.y = r0.y * 6.2831855 + -3.1415927;
+    r1.x = cos(r0.y);
+    r1.y = sin(r0.y);
+    o1.xyz = r0.zzz * v1.xyz;
+    r0.yz = float2(-128.0, -128.0) + v3.xy;
+    r0.xy = r0.xx * r0.yz;
+    r0.zw = v3.zz * float2(1.0, 0.0) + float2(-128.0, 4.0);
+    r0.xy = r0.zw * r0.xy;
+    r0.x = r0.x * 0.25;
+    r0.yz = r1.yx * r0.yy;
+    r2.x = r0.x * r1.x + -r0.y;
+    r2.y = r0.x * r1.y + r0.z;
+    r0.xy = r2.xy + v0.xy;
+    r0.xy = r0.xy * fPrimInvViewportSize.xy;
+    r0.xy = r0.xy * float2(2.0, 2.0) + float2(-1.0, 1.0);
+    r0.z = (float)(v1.w < 1e-6);
+    r0.z = -r0.z + 1.0;
+    o0.x = fScreenHalfPixelOffset.x * -r0.z + r0.x;
+    o0.y = fScreenHalfPixelOffset.y * r0.z + r0.y;
+    o0.w = r0.z;
+    o1.w = v1.w;
+}

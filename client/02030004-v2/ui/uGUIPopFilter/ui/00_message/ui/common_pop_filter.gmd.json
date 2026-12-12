@@ -1,0 +1,325 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "be0f428e866db5fa8354a78f82c81fa61d2f73ec5e76c80ab3068658ba88af16"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2113450764,
+       "hash_b": 1845389211,
+       "name": "cpf_clan_authority_setting_title",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3027427012,
+       "hash_b": 383685109,
+       "name": "cpf_clan_authority_setting_cap01",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1986805355,
+       "hash_b": 2391769137,
+       "name": "cpf_clan_authority_setting_cap02",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 932814350,
+       "hash_b": 1334866610,
+       "name": "cpf_clan_authority_setting_cap03",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2451107591,
+       "hash_b": 2948643168,
+       "name": "cpf_clan_authority_setting_cap01_01",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1878115651,
+       "hash_b": 3876779613,
+       "name": "cpf_clan_authority_setting_cap01_02",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2374377792,
+       "hash_b": 3747400886,
+       "name": "cpf_clan_authority_setting_cap01_03",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1396071442,
+       "hash_b": 2622435289,
+       "name": "cpf_clan_authority_setting_cap02_01",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2768449758,
+       "hash_b": 2369102414,
+       "name": "cpf_clan_authority_setting_cap03_01",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1120900661,
+       "hash_b": 673198244,
+       "name": "cpf_bt_change",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1357656264,
+       "hash_b": 1403044069,
+       "name": "cpf_bt_close",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4152568853,
+       "hash_b": 3341504342,
+       "name": "cpf_clan_authority_setting_comp",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1855968858,
+       "hash_b": 1218302866,
+       "name": "cpf_clan_authority_setting_err_01",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2584769722,
+       "hash_b": 4037106651,
+       "name": "cpf_clan_authority_setting_err_02",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2171047424,
+       "hash_b": 1763344464,
+       "name": "cpf_craft_filter_title",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 796872966,
+       "hash_b": 3855097361,
+       "name": "cpf_craft_filter_cap01",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3230873985,
+       "hash_b": 904857603,
+       "name": "cpf_craft_filter_cap02",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 753394627,
+       "hash_b": 2047736333,
+       "name": "cpf_craft_filter_cap03",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3292196558,
+       "hash_b": 1322263142,
+       "name": "cpf_craft_filter_cap04",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 205186597,
+       "hash_b": 3804181914,
+       "name": "cpf_craft_filter_cap01_01",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3146195623,
+       "hash_b": 1475087298,
+       "name": "cpf_craft_filter_cap02_01",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1614585062,
+       "hash_b": 2381454389,
+       "name": "cpf_craft_filter_cap03_01",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 260943330,
+       "hash_b": 3862655283,
+       "name": "cpf_craft_filter_cap04_01",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1691554208,
+       "hash_b": 139976581,
+       "name": "cpf_craft_filter_cap04_02",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 4106848161,
+       "hash_b": 1383315991,
+       "name": "cpf_craft_filter_cap04_03",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1057028770,
+       "hash_b": 859678653,
+       "name": "cpf_num_and_over",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3767408275,
+       "hash_b": 2217944516,
+       "name": "cpf_num_and_less",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 143036030,
+       "hash_b": 99728988,
+       "name": "cpf_initialization",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3516023261,
+       "hash_b": 2971961019,
+       "name": "cpf_bt_decision",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1704299223,
+       "hash_b": 3458628736,
+       "name": "cpf_bt_cancel",
+       "link": 26
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1380236251,
+       "hash_b": 2380301910,
+       "name": "cpf_trainingroom_title",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 103875861,
+       "hash_b": 1958220499,
+       "name": "cpf_entry_solo_pawn_01",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3923602834,
+       "hash_b": 2761884865,
+       "name": "cpf_entry_solo_pawn_02",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Clan permission settings",
+      "Inviting",
+      "Other",
+      "Position",
+      "勧誘する権限",
+      "加入を許可する権限",
+      "Direct Invite",
+      "Use Clan Points",
+      "サブマスターに任命（上記の権限をすべて付与）",
+      "変更",
+      "閉じる",
+      "<NAME TARGET>の権限設定を変更しました",
+      "変更する権限がありません",
+      "インターバル期間中のため変更できません",
+      "Filter settings",
+      "Vocation",
+      "Item Rank",
+      "Equipment Level",
+      "Gender",
+      "All",
+      "Filter Item Rank",
+      "Filter equipment level",
+      "Unspecified",
+      "Male",
+      "Female",
+      "Minimum",
+      "Maximum",
+      "設定を初期化",
+      "決定",
+      "キャンセル",
+      "Warfare Practice",
+      "エントリーするポーンを選んでください",
+      "最大<VAL>人までエントリー可能"
+     ]
+    }
+   }
+  }
+ }
+}

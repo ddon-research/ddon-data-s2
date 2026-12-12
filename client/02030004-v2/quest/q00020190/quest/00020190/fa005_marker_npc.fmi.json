@@ -1,0 +1,82 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [-58420.598, -152.2034, -34255.688],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-58559.246, -154.30432, -33952.47],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-58315.49, -152.2034, -34069.742],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-58368.953, -159.03424, -33884.06],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-60571.22, -141.98895, -35202.883],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-60396.52, -149.18765, -35607.17],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-60329.676, -149.6745, -35099.14],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [-60592.05, -130.44955, -35665.457],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 1,
+       "unique_id": 3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "54c45feca908a6befc878d44c374ee8b47ca4540fe62427f1f9991b61fb5760c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2195120181,
+       "hash_b": 3198838275,
+       "name": "photo_guide_print",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 857992956,
+       "hash_b": 1502200715,
+       "name": "photo_guide_ploff",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3798481846,
+       "hash_b": 2477087410,
+       "name": "photo_guide_cam_move",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 995190237,
+       "hash_b": 2678373036,
+       "name": "photo_guide_cam_roll",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3755471986,
+       "hash_b": 823298390,
+       "name": "photo_guide_zoomin",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 138347438,
+       "hash_b": 2624687456,
+       "name": "photo_guide_zoomout",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1725006508,
+       "hash_b": 1091995905,
+       "name": "photo_guide_comm_sc",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3994039707,
+       "hash_b": 282606748,
+       "name": "photo_guide_album_num",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 445530442,
+       "hash_b": 2102792768,
+       "name": "photo_guide_copy_right",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 374190017,
+       "hash_b": 2777826309,
+       "name": "photo_guide_title",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4015266241,
+       "hash_b": 3794851072,
+       "name": "photo_frame_title_jp",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3597811313,
+       "hash_b": 1772656926,
+       "name": "photo_frame_title_en",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1100297199,
+       "hash_b": 1455700954,
+       "name": "photo_savedata_picture_album",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 269057703,
+       "hash_b": 2066308737,
+       "name": "photo_savedata_picture_name",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 626041060,
+       "hash_b": 2854901318,
+       "name": "photo_savedata_picture_info",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3267709923,
+       "hash_b": 3191218302,
+       "name": "photo_guide_lookcamera",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Take Photo",
+      "Hide Player",
+      "Move",
+      "Rotate",
+      "Zoom In",
+      "Zoom Out",
+      "Communication Shortcut",
+      "アルバム保存枚数",
+      "©CAPCOM CO., LTD. 2015 ALL RIGHTS RESERVED.",
+      "Dragon's Dogma Online*",
+      "Photo Frame",
+      "Select Frame",
+      "Dragon's Dogma Online",
+      "Dragon's Dogma Online Screen Shot",
+      "Screenshot taken by Dragon's Dogma Online",
+      "注目"
+     ]
+    }
+   }
+  }
+ }
+}

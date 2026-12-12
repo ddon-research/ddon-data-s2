@@ -1,0 +1,44 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 403,
+     "stage_no_name": "Dreed Castle",
+     "stage_no_area_name": "Dowe Valley",
+     "info_list": [
+      {
+       "pos": [-83.276344, -515.51715, 611.7372],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-303.97714, -519.1162, 612.1185],
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [277.36444, -516.9392, 586.5764],
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [336.00366, -517.2615, 436.67123],
+       "group_no": 1,
+       "unique_id": 4
+      },
+      {
+       "pos": [-371.1204, -195.4638, 7422.1353],
+       "group_no": 2,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

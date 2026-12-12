@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5af9b994ac45ccfdbf2deba9159bf199e173937f86aad4d57444c02d1ca34369"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2316668624,
+       "hash_b": 1098607579,
+       "name": "q21014012_00_552",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2316668624,
+       "hash_b": 1098607579,
+       "name": "q21014012_00_552",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2316668624,
+       "hash_b": 1098607579,
+       "name": "q21014012_00_552",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2316668624,
+       "hash_b": 1098607579,
+       "name": "q21014012_00_552",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 926496138,
+       "hash_b": 2310899825,
+       "name": "q21014012_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2943136765,
+       "hash_b": 3732281806,
+       "name": "q21014012_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3383495172,
+       "hash_b": 1908042889,
+       "name": "q21014012_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1897051910,
+       "hash_b": 1688969652,
+       "name": "q21014012_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Searching for a Partner!",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "強そうな奴と出会うと\r\n腕前を試したくて仕方ない――\r\nそんな変わった奴が少し前からエランにいるが\r\nさっき、困ったような顔をしていたぞ\r\nそういえば、一人でいるのは初めて見たな",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1999 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ffdcc66f1ffde67f3cff933251dae23ce71e6e24445d2a6930196c8669b70276"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2270289271,
+       "hash_b": 4292290017,
+       "name": "item_name",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3120260038,
+       "hash_b": 1610220234,
+       "name": "item_category",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 331313382,
+       "hash_b": 334588775,
+       "name": "item_max_possess",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 650823201,
+       "hash_b": 529791558,
+       "name": "iitem_con",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2304296056,
+       "hash_b": 3589763342,
+       "name": "item_caption",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 152480239,
+       "hash_b": 836092582,
+       "name": "item_grade",
+       "link": 82
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4171039239,
+       "hash_b": 4158283404,
+       "name": "item_rank",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4050261962,
+       "hash_b": 669426778,
+       "name": "item_effect",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3877278952,
+       "hash_b": 1046710642,
+       "name": "item_use_limit",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3002387836,
+       "hash_b": 769230867,
+       "name": "item_purchase_price",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 501878411,
+       "hash_b": 3852153808,
+       "name": "item_sell_price",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1112502827,
+       "hash_b": 815222448,
+       "name": "item_max_price",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 262758665,
+       "hash_b": 3406379911,
+       "name": "item_minimum_price",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3921872959,
+       "hash_b": 3286881786,
+       "name": "item_sell_ok",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1665370569,
+       "hash_b": 556133454,
+       "name": "item_bazaar_ok",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 396802048,
+       "hash_b": 2980003420,
+       "name": "item_material",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2161761283,
+       "hash_b": 3050392819,
+       "name": "item_levelcap",
+       "link": 37
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3723505691,
+       "hash_b": 2046476348,
+       "name": "item_equip_clast",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1303188370,
+       "hash_b": 111309235,
+       "name": "weight",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3164967508,
+       "hash_b": 1666838720,
+       "name": "item_max_equip",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1347080868,
+       "hash_b": 1434307000,
+       "name": "item_weapon_type",
+       "link": 51
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1868462312,
+       "hash_b": 2588627156,
+       "name": "physical_attack",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 782311413,
+       "hash_b": 1949183905,
+       "name": "magic_attack",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1941465296,
+       "hash_b": 306559587,
+       "name": "item_phisical_property",
+       "link": 118
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2083360277,
+       "hash_b": 577996589,
+       "name": "item_magic_property",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3214469984,
+       "hash_b": 2652754572,
+       "name": "item_strength",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2498888630,
+       "hash_b": 1834685232,
+       "name": "item_faint",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 2802018779,
+       "hash_b": 1372351762,
+       "name": "item_chance",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3510310778,
+       "hash_b": 2477976924,
+       "name": "item_stagger",
+       "link": 87
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3212591256,
+       "hash_b": 170225049,
+       "name": "item_num_of_load",
+       "link": 36
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2616871451,
+       "hash_b": 1822898582,
+       "name": "weakness_attack_subhuman",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 433613900,
+       "hash_b": 2407937126,
+       "name": "weakness_attack_beast",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 703803792,
+       "hash_b": 444870888,
+       "name": "weakness_attack_ogre",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 303990410,
+       "hash_b": 2288061956,
+       "name": "weakness_attack_undead",
+       "link": 200
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1199369418,
+       "hash_b": 2560567272,
+       "name": "weakness_attack_skeleton",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2367580402,
+       "hash_b": 1696650234,
+       "name": "weakness_attack_winged",
+       "link": 113
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3831060400,
+       "hash_b": 3468298085,
+       "name": "weakness_attack_giant",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3318495270,
+       "hash_b": 3463307114,
+       "name": "weakness_attack_softbody",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 278563902,
+       "hash_b": 2403337922,
+       "name": "weakness_attack_soul",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 651253461,
+       "hash_b": 2745627832,
+       "name": "weakness_attack_curse",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 1849701326,
+       "hash_b": 2408731145,
+       "name": "weakness_attack_golem",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 4269949063,
+       "hash_b": 3272004945,
+       "name": "weakness_attack_human",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 4258053270,
+       "hash_b": 2148545065,
+       "name": "weakness_attack_alchemy",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 2432921,
+       "hash_b": 1404697214,
+       "name": "weakness_attack_dragon",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3441901827,
+       "hash_b": 1881081873,
+       "name": "weakness_attack_demonic",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2656088949,
+       "hash_b": 1885909003,
+       "name": "give_poison",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 141776947,
+       "hash_b": 3653953199,
+       "name": "give_torpor",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 634182475,
+       "hash_b": 67582912,
+       "name": "give_sleep",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 3669219465,
+       "hash_b": 3120498519,
+       "name": "give_drenching",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 1723698440,
+       "hash_b": 251378343,
+       "name": "give_tarring",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3906676010,
+       "hash_b": 1444824079,
+       "name": "give_stifling",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2330781273,
+       "hash_b": 3667398235,
+       "name": "give_softener",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2360963190,
+       "hash_b": 4117515751,
+       "name": "give_petrify",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1468941939,
+       "hash_b": 334965704,
+       "name": "give_gold",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3481141825,
+       "hash_b": 3999949163,
+       "name": "give_cought_fire",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 3925971519,
+       "hash_b": 881421757,
+       "name": "give_frozen",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1797507689,
+       "hash_b": 1859503647,
+       "name": "give_thundershock",
+       "link": 184
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 2829452803,
+       "hash_b": 646245830,
+       "name": "give_holy_drain",
+       "link": 34
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 1596890199,
+       "hash_b": 4044694761,
+       "name": "give_darkness_mist",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 2336176962,
+       "hash_b": 522699358,
+       "name": "give_fire_resist_down",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 724380924,
+       "hash_b": 1038998109,
+       "name": "give_ice_resist_down",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 3882627344,
+       "hash_b": 840269349,
+       "name": "give_thunder_resist_down",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2864907811,
+       "hash_b": 2656167726,
+       "name": "give_holy_resist_down",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3081711106,
+       "hash_b": 1946841017,
+       "name": "give_dark_resist_down",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 4277804114,
+       "hash_b": 818541128,
+       "name": "give_physical_attack_down",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 1059867521,
+       "hash_b": 1630912082,
+       "name": "give_physical_difense_down",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 1733330939,
+       "hash_b": 2045003206,
+       "name": "give_magic_attack_down",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 3916202395,
+       "hash_b": 1440938485,
+       "name": "give_magic_difense_down",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 4076827984,
+       "hash_b": 3235664001,
+       "name": "phisical_difence",
+       "link": 6
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 340425080,
+       "hash_b": 2141382169,
+       "name": "magic_difence",
+       "link": 61
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 1342868772,
+       "hash_b": 2040004267,
+       "name": "endurance",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 1379159692,
+       "hash_b": 355334821,
+       "name": "healing",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 1319624702,
+       "hash_b": 3417725343,
+       "name": "max_health",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 3894944601,
+       "hash_b": 175989441,
+       "name": "max_stamina",
+       "link": 59
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 3927561612,
+       "hash_b": 3478144504,
+       "name": "resist_fire",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 2476220993,
+       "hash_b": 17264861,
+       "name": "resist_ice",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2231229201,
+       "hash_b": 188550018,
+       "name": "resist_thunder",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 2622088265,
+       "hash_b": 2766183868,
+       "name": "resist_holy",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 3679788289,
+       "hash_b": 707683569,
+       "name": "resist_dark",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 2792700326,
+       "hash_b": 2916658697,
+       "name": "resist_cought_fire",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 2149523591,
+       "hash_b": 3757930374,
+       "name": "resist_frozen",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 2872490897,
+       "hash_b": 4076090592,
+       "name": "resist_thundershock",
+       "link": 29
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 1410803235,
+       "hash_b": 1837102701,
+       "name": "resist_holy_drain",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 465109621,
+       "hash_b": 3021447200,
+       "name": "resist_darkness_mist",
+       "link": 179
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 1399028161,
+       "hash_b": 3203634047,
+       "name": "resist_poison",
+       "link": 77
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 2006028393,
+       "hash_b": 3205437968,
+       "name": "resist_torpor",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 1185166978,
+       "hash_b": 1264935339,
+       "name": "resist_sleep",
+       "link": 183
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 3515669804,
+       "hash_b": 2602658308,
+       "name": "resist_faint",
+       "link": 103
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 2430784033,
+       "hash_b": 56702964,
+       "name": "resist_drenching",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 850721371,
+       "hash_b": 3854452405,
+       "name": "resist_tarring",
+       "link": 81
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 2161726218,
+       "hash_b": 1309672401,
+       "name": "resist_stifling",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 2806974119,
+       "hash_b": 604999215,
+       "name": "resist_curse",
+       "link": 157
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 2706406027,
+       "hash_b": 116706654,
+       "name": "resist_softener",
+       "link": 185
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 4214628881,
+       "hash_b": 25390480,
+       "name": "resist_petrify",
+       "link": 0
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 1628682057,
+       "hash_b": 1320424971,
+       "name": "resist_gold",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 1924107085,
+       "hash_b": 464655961,
+       "name": "resist_fire_resist_down",
+       "link": 11
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 1796708829,
+       "hash_b": 2502137102,
+       "name": "resist_ice_resist_down",
+       "link": 0
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 4152503191,
+       "hash_b": 71490149,
+       "name": "resist_thunder_resist_down",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 2934354893,
+       "hash_b": 718356418,
+       "name": "resist_holy_resist_down",
+       "link": 0
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 1400096015,
+       "hash_b": 2247869101,
+       "name": "resist_dark_resist_down",
+       "link": 0
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 2967477331,
+       "hash_b": 1695650013,
+       "name": "resist_physical_attack_down",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 2859004344,
+       "hash_b": 327238300,
+       "name": "resist_physical_difense_down",
+       "link": 43
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 978551957,
+       "hash_b": 2617784200,
+       "name": "resist_magic_attack_down",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 3600181018,
+       "hash_b": 3621790839,
+       "name": "resist_magic_difense_down",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 198911926,
+       "hash_b": 707993035,
+       "name": "item_categoryname_use",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 177296427,
+       "hash_b": 3174206076,
+       "name": "item_categoryname_material",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 2313914059,
+       "hash_b": 343957468,
+       "name": "item_categoryname_weapon",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 2819382000,
+       "hash_b": 3633539169,
+       "name": "item_categoryname_key",
+       "link": 28
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 3932698209,
+       "hash_b": 866980757,
+       "name": "item_categoryname_special",
+       "link": 0
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 3624255159,
+       "hash_b": 2829118645,
+       "name": "material_cateforyname_metal",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 2363487591,
+       "hash_b": 2329280955,
+       "name": "material_cateforyname_mineral",
+       "link": 21
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 1967799833,
+       "hash_b": 4250408968,
+       "name": "material_cateforyname_sand",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 1364748653,
+       "hash_b": 1548752317,
+       "name": "material_cateforyname_cloth",
+       "link": 49
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 3492712122,
+       "hash_b": 4187446551,
+       "name": "material_cateforyname_string",
+       "link": 0
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 4204640265,
+       "hash_b": 1439855766,
+       "name": "material_cateforyname_fur",
+       "link": 0
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 27745643,
+       "hash_b": 2751515963,
+       "name": "material_cateforyname_pelt",
+       "link": 104
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 4257989135,
+       "hash_b": 332482584,
+       "name": "material_cateforyname_bone",
+       "link": 0
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 2233448167,
+       "hash_b": 3884263311,
+       "name": "material_cateforyname_fang",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 3260369066,
+       "hash_b": 694310378,
+       "name": "material_cateforyname_horn",
+       "link": 0
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 2122914113,
+       "hash_b": 857490408,
+       "name": "material_cateforyname_shell",
+       "link": 0
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 2578978710,
+       "hash_b": 2614732689,
+       "name": "material_cateforyname_feather",
+       "link": 100
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 2807385254,
+       "hash_b": 1305360578,
+       "name": "material_cateforyname_jewel",
+       "link": 0
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 1111711207,
+       "hash_b": 1050146843,
+       "name": "material_cateforyname_grass",
+       "link": 0
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 3224273477,
+       "hash_b": 2834109646,
+       "name": "material_cateforyname_flower",
+       "link": 0
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 3383280144,
+       "hash_b": 3329728299,
+       "name": "material_cateforyname_seed",
+       "link": 117
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 3901236815,
+       "hash_b": 3316698187,
+       "name": "material_cateforyname_mushroom",
+       "link": 0
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 640078083,
+       "hash_b": 3735037273,
+       "name": "material_cateforyname_wood",
+       "link": 0
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 1840811507,
+       "hash_b": 1613802518,
+       "name": "material_cateforyname_liquid",
+       "link": 0
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 2949966275,
+       "hash_b": 1217459627,
+       "name": "material_cateforyname_scroll",
+       "link": 0
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 1525392238,
+       "hash_b": 4048077581,
+       "name": "material_cateforyname_alchemy",
+       "link": 0
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 2580414670,
+       "hash_b": 3007195970,
+       "name": "material_cateforyname_meat",
+       "link": 98
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 2859333226,
+       "hash_b": 810411091,
+       "name": "material_cateforyname_etc",
+       "link": 129
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 1234696867,
+       "hash_b": 755319746,
+       "name": "material_cateforyname_crest_for_wea",
+       "link": 67
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 3372082258,
+       "hash_b": 810071892,
+       "name": "material_cateforyname_crest_for_gua",
+       "link": 0
+      },
+      {
+       "index": 134,
+       "same_hash_different_name": false,
+       "hash_a": 3236055479,
+       "hash_b": 3398088350,
+       "name": "material_cateforyname_special_for_w",
+       "link": 0
+      },
+      {
+       "index": 135,
+       "same_hash_different_name": false,
+       "hash_a": 1007958927,
+       "hash_b": 4169864364,
+       "name": "material_cateforyname_special_for_g",
+       "link": 0
+      },
+      {
+       "index": 136,
+       "same_hash_different_name": false,
+       "hash_a": 2761695354,
+       "hash_b": 3564592773,
+       "name": "material_cateforyname_dyes",
+       "link": 10
+      },
+      {
+       "index": 137,
+       "same_hash_different_name": false,
+       "hash_a": 3180936723,
+       "hash_b": 116054879,
+       "name": "material_large_cateforyname_inorgan",
+       "link": 56
+      },
+      {
+       "index": 138,
+       "same_hash_different_name": false,
+       "hash_a": 2501843930,
+       "hash_b": 3667695019,
+       "name": "material_large_cateforyname_plant",
+       "link": 0
+      },
+      {
+       "index": 139,
+       "same_hash_different_name": false,
+       "hash_a": 2043077944,
+       "hash_b": 761186158,
+       "name": "material_large_cateforyname_animal",
+       "link": 0
+      },
+      {
+       "index": 140,
+       "same_hash_different_name": false,
+       "hash_a": 3322151454,
+       "hash_b": 1833747450,
+       "name": "material_large_cateforyname_sewing",
+       "link": 38
+      },
+      {
+       "index": 141,
+       "same_hash_different_name": false,
+       "hash_a": 1883314839,
+       "hash_b": 219373108,
+       "name": "material_large_cateforyname_artifac",
+       "link": 137
+      },
+      {
+       "index": 142,
+       "same_hash_different_name": false,
+       "hash_a": 3623511443,
+       "hash_b": 700677651,
+       "name": "parts_main_weapon",
+       "link": 64
+      },
+      {
+       "index": 143,
+       "same_hash_different_name": false,
+       "hash_a": 1427342717,
+       "hash_b": 1892652151,
+       "name": "parts_sub_weapon",
+       "link": 0
+      },
+      {
+       "index": 144,
+       "same_hash_different_name": false,
+       "hash_a": 3973978085,
+       "hash_b": 1167775500,
+       "name": "parts_head_armor",
+       "link": 17
+      },
+      {
+       "index": 145,
+       "same_hash_different_name": false,
+       "hash_a": 2935118004,
+       "hash_b": 1266487857,
+       "name": "parts_body_armor",
+       "link": 22
+      },
+      {
+       "index": 146,
+       "same_hash_different_name": false,
+       "hash_a": 548629740,
+       "hash_b": 3236560894,
+       "name": "parts_body_wear",
+       "link": 134
+      },
+      {
+       "index": 147,
+       "same_hash_different_name": false,
+       "hash_a": 2246800250,
+       "hash_b": 1208867410,
+       "name": "parts_arm_armor",
+       "link": 0
+      },
+      {
+       "index": 148,
+       "same_hash_different_name": false,
+       "hash_a": 2086454773,
+       "hash_b": 2724238170,
+       "name": "parts_leg_armor",
+       "link": 12
+      },
+      {
+       "index": 149,
+       "same_hash_different_name": false,
+       "hash_a": 378095810,
+       "hash_b": 4218655087,
+       "name": "parts_leg_wear",
+       "link": 0
+      },
+      {
+       "index": 150,
+       "same_hash_different_name": false,
+       "hash_a": 1749691940,
+       "hash_b": 2236024714,
+       "name": "parts_overwear",
+       "link": 110
+      },
+      {
+       "index": 151,
+       "same_hash_different_name": false,
+       "hash_a": 3764800129,
+       "hash_b": 2013538372,
+       "name": "parts_jewelry",
+       "link": 0
+      },
+      {
+       "index": 152,
+       "same_hash_different_name": false,
+       "hash_a": 2062271051,
+       "hash_b": 2952903129,
+       "name": "parts_costume",
+       "link": 0
+      },
+      {
+       "index": 153,
+       "same_hash_different_name": false,
+       "hash_a": 3248009416,
+       "hash_b": 2459580773,
+       "name": "item_tower_shield_collect_point",
+       "link": 107
+      },
+      {
+       "index": 154,
+       "same_hash_different_name": false,
+       "hash_a": 3636046744,
+       "hash_b": 688823139,
+       "name": "item_craft_gained_exp",
+       "link": 0
+      },
+      {
+       "index": 155,
+       "same_hash_different_name": false,
+       "hash_a": 804987616,
+       "hash_b": 1687403559,
+       "name": "character_name",
+       "link": 131
+      },
+      {
+       "index": 156,
+       "same_hash_different_name": false,
+       "hash_a": 1345589685,
+       "hash_b": 2807730309,
+       "name": "character_sex",
+       "link": 0
+      },
+      {
+       "index": 157,
+       "same_hash_different_name": false,
+       "hash_a": 3788271607,
+       "hash_b": 1230037725,
+       "name": "character_height",
+       "link": 0
+      },
+      {
+       "index": 158,
+       "same_hash_different_name": false,
+       "hash_a": 1811648160,
+       "hash_b": 47800240,
+       "name": "character_hp",
+       "link": 0
+      },
+      {
+       "index": 159,
+       "same_hash_different_name": false,
+       "hash_a": 747891764,
+       "hash_b": 3005279459,
+       "name": "character_st",
+       "link": 0
+      },
+      {
+       "index": 160,
+       "same_hash_different_name": false,
+       "hash_a": 845826495,
+       "hash_b": 461469315,
+       "name": "character_number_of_ability_set",
+       "link": 58
+      },
+      {
+       "index": 161,
+       "same_hash_different_name": false,
+       "hash_a": 3590091146,
+       "hash_b": 3671158155,
+       "name": "character_number_of_use_item",
+       "link": 0
+      },
+      {
+       "index": 162,
+       "same_hash_different_name": false,
+       "hash_a": 198467867,
+       "hash_b": 1795442916,
+       "name": "character_number_of_material",
+       "link": 170
+      },
+      {
+       "index": 163,
+       "same_hash_different_name": false,
+       "hash_a": 3562559532,
+       "hash_b": 4058758904,
+       "name": "character_number_of_weapon",
+       "link": 0
+      },
+      {
+       "index": 164,
+       "same_hash_different_name": false,
+       "hash_a": 1594356155,
+       "hash_b": 1949891184,
+       "name": "character_number_of_key_item",
+       "link": 0
+      },
+      {
+       "index": 165,
+       "same_hash_different_name": false,
+       "hash_a": 3781676180,
+       "hash_b": 4119207363,
+       "name": "character_number_of_special_item",
+       "link": 0
+      },
+      {
+       "index": 166,
+       "same_hash_different_name": false,
+       "hash_a": 915740418,
+       "hash_b": 3139627721,
+       "name": "character_total_bo",
+       "link": 152
+      },
+      {
+       "index": 167,
+       "same_hash_different_name": false,
+       "hash_a": 832287251,
+       "hash_b": 2311006717,
+       "name": "pawn_craft_rank",
+       "link": 0
+      },
+      {
+       "index": 168,
+       "same_hash_different_name": false,
+       "hash_a": 2657066691,
+       "hash_b": 1764711923,
+       "name": "pawn_craft_xp",
+       "link": 115
+      },
+      {
+       "index": 169,
+       "same_hash_different_name": false,
+       "hash_a": 2360849061,
+       "hash_b": 2400240254,
+       "name": "pawn_craft_point",
+       "link": 0
+      },
+      {
+       "index": 170,
+       "same_hash_different_name": false,
+       "hash_a": 3183348858,
+       "hash_b": 3406379067,
+       "name": "pawn_craftskill_time",
+       "link": 0
+      },
+      {
+       "index": 171,
+       "same_hash_different_name": false,
+       "hash_a": 790731909,
+       "hash_b": 4067158559,
+       "name": "pawn_craftskill_powerup",
+       "link": 155
+      },
+      {
+       "index": 172,
+       "same_hash_different_name": false,
+       "hash_a": 1377699593,
+       "hash_b": 2427952414,
+       "name": "pawn_craftskill_quality",
+       "link": 116
+      },
+      {
+       "index": 173,
+       "same_hash_different_name": false,
+       "hash_a": 1269764781,
+       "hash_b": 2603070693,
+       "name": "pawn_craftskill_number",
+       "link": 140
+      },
+      {
+       "index": 174,
+       "same_hash_different_name": false,
+       "hash_a": 3754859840,
+       "hash_b": 563371793,
+       "name": "pawn_craftskill_cost",
+       "link": 121
+      },
+      {
+       "index": 175,
+       "same_hash_different_name": false,
+       "hash_a": 2223316088,
+       "hash_b": 625475290,
+       "name": "pawn_craft_promote",
+       "link": 161
+      },
+      {
+       "index": 176,
+       "same_hash_different_name": false,
+       "hash_a": 474476436,
+       "hash_b": 2380901677,
+       "name": "pawn_craft_rank_cap",
+       "link": 8
+      },
+      {
+       "index": 177,
+       "same_hash_different_name": false,
+       "hash_a": 737448234,
+       "hash_b": 3509720414,
+       "name": "pawn_number_of_support",
+       "link": 0
+      },
+      {
+       "index": 178,
+       "same_hash_different_name": false,
+       "hash_a": 3875752018,
+       "hash_b": 2748330076,
+       "name": "pawn_number_of_adventure",
+       "link": 0
+      },
+      {
+       "index": 179,
+       "same_hash_different_name": false,
+       "hash_a": 1265186595,
+       "hash_b": 3070298706,
+       "name": "character_job_level",
+       "link": 0
+      },
+      {
+       "index": 180,
+       "same_hash_different_name": false,
+       "hash_a": 3938075267,
+       "hash_b": 1946569290,
+       "name": "character_job_xp",
+       "link": 0
+      },
+      {
+       "index": 181,
+       "same_hash_different_name": false,
+       "hash_a": 133691026,
+       "hash_b": 1509355999,
+       "name": "character_tiredness",
+       "link": 79
+      },
+      {
+       "index": 182,
+       "same_hash_different_name": false,
+       "hash_a": 3097700495,
+       "hash_b": 3301683952,
+       "name": "character_jp",
+       "link": 135
+      },
+      {
+       "index": 183,
+       "same_hash_different_name": false,
+       "hash_a": 2544304152,
+       "hash_b": 1623652620,
+       "name": "character_phisical_attack",
+       "link": 74
+      },
+      {
+       "index": 184,
+       "same_hash_different_name": false,
+       "hash_a": 4251482926,
+       "hash_b": 3340278901,
+       "name": "character_magic_attack",
+       "link": 0
+      },
+      {
+       "index": 185,
+       "same_hash_different_name": false,
+       "hash_a": 3208398429,
+       "hash_b": 315826683,
+       "name": "dye_color_black",
+       "link": 144
+      },
+      {
+       "index": 186,
+       "same_hash_different_name": false,
+       "hash_a": 1281085979,
+       "hash_b": 802255786,
+       "name": "dye_color_all",
+       "link": 0
+      },
+      {
+       "index": 187,
+       "same_hash_different_name": false,
+       "hash_a": 2706850743,
+       "hash_b": 3752870206,
+       "name": "dye_color_default",
+       "link": 182
+      },
+      {
+       "index": 188,
+       "same_hash_different_name": false,
+       "hash_a": 132546428,
+       "hash_b": 2301950939,
+       "name": "dye_color_red",
+       "link": 0
+      },
+      {
+       "index": 189,
+       "same_hash_different_name": false,
+       "hash_a": 2622706383,
+       "hash_b": 3499957891,
+       "name": "dye_color_green",
+       "link": 0
+      },
+      {
+       "index": 190,
+       "same_hash_different_name": false,
+       "hash_a": 185208741,
+       "hash_b": 3609108069,
+       "name": "dye_color_blue",
+       "link": 26
+      },
+      {
+       "index": 191,
+       "same_hash_different_name": false,
+       "hash_a": 3844018206,
+       "hash_b": 876783739,
+       "name": "dye_color_yellow",
+       "link": 0
+      },
+      {
+       "index": 192,
+       "same_hash_different_name": false,
+       "hash_a": 923361926,
+       "hash_b": 3363817743,
+       "name": "dye_color_pink",
+       "link": 143
+      },
+      {
+       "index": 193,
+       "same_hash_different_name": false,
+       "hash_a": 2210706537,
+       "hash_b": 847055129,
+       "name": "item_shield_stamina_resist",
+       "link": 55
+      },
+      {
+       "index": 194,
+       "same_hash_different_name": false,
+       "hash_a": 2049323963,
+       "hash_b": 3176302863,
+       "name": "param_msg_item_use",
+       "link": 0
+      },
+      {
+       "index": 195,
+       "same_hash_different_name": false,
+       "hash_a": 224576437,
+       "hash_b": 1628599838,
+       "name": "param_msg_posnum",
+       "link": 0
+      },
+      {
+       "index": 196,
+       "same_hash_different_name": false,
+       "hash_a": 1622006844,
+       "hash_b": 1229486592,
+       "name": "param_msg_anti_em",
+       "link": 174
+      },
+      {
+       "index": 197,
+       "same_hash_different_name": false,
+       "hash_a": 1707164386,
+       "hash_b": 734329005,
+       "name": "param_msg_tolerance",
+       "link": 0
+      },
+      {
+       "index": 198,
+       "same_hash_different_name": false,
+       "hash_a": 674815783,
+       "hash_b": 2372419235,
+       "name": "param_msg_accumulation",
+       "link": 0
+      },
+      {
+       "index": 199,
+       "same_hash_different_name": false,
+       "hash_a": 2947090789,
+       "hash_b": 3513829235,
+       "name": "param_msg_healing",
+       "link": 0
+      },
+      {
+       "index": 200,
+       "same_hash_different_name": false,
+       "hash_a": 3462562673,
+       "hash_b": 3398154260,
+       "name": "param_msg_stamina_recovery",
+       "link": 0
+      },
+      {
+       "index": 201,
+       "same_hash_different_name": false,
+       "hash_a": 2099147563,
+       "hash_b": 1132698624,
+       "name": "param_msg_bazaar_ok",
+       "link": 41
+      },
+      {
+       "index": 202,
+       "same_hash_different_name": false,
+       "hash_a": 559919156,
+       "hash_b": 1208529462,
+       "name": "param_msg_bazaar_ng",
+       "link": 0
+      },
+      {
+       "index": 203,
+       "same_hash_different_name": false,
+       "hash_a": 2054998030,
+       "hash_b": 3497755742,
+       "name": "param_msg_alljob_equip",
+       "link": 147
+      },
+      {
+       "index": 204,
+       "same_hash_different_name": false,
+       "hash_a": 3702235962,
+       "hash_b": 1481192041,
+       "name": "param_msg_only_m",
+       "link": 190
+      },
+      {
+       "index": 205,
+       "same_hash_different_name": false,
+       "hash_a": 4277366440,
+       "hash_b": 1306775351,
+       "name": "param_msg_only_f",
+       "link": 111
+      },
+      {
+       "index": 206,
+       "same_hash_different_name": false,
+       "hash_a": 3484538351,
+       "hash_b": 2231468781,
+       "name": "param_msg_item_money",
+       "link": 0
+      },
+      {
+       "index": 207,
+       "same_hash_different_name": false,
+       "hash_a": 2403690631,
+       "hash_b": 1838060497,
+       "name": "param_msg_item_rental",
+       "link": 40
+      },
+      {
+       "index": 208,
+       "same_hash_different_name": false,
+       "hash_a": 1163473675,
+       "hash_b": 2642435913,
+       "name": "param_msg_item_sample",
+       "link": 187
+      },
+      {
+       "index": 209,
+       "same_hash_different_name": false,
+       "hash_a": 3350402281,
+       "hash_b": 2362560400,
+       "name": "param_msg_posnum_gs",
+       "link": 0
+      },
+      {
+       "index": 210,
+       "same_hash_different_name": false,
+       "hash_a": 3841861617,
+       "hash_b": 441955887,
+       "name": "param_msg_posnum_gold",
+       "link": 108
+      },
+      {
+       "index": 211,
+       "same_hash_different_name": false,
+       "hash_a": 3810402002,
+       "hash_b": 2167421795,
+       "name": "param_msg_posnum_rim",
+       "link": 48
+      },
+      {
+       "index": 212,
+       "same_hash_different_name": false,
+       "hash_a": 269921544,
+       "hash_b": 4018763665,
+       "name": "param_msg_posnum_bo",
+       "link": 159
+      },
+      {
+       "index": 213,
+       "same_hash_different_name": false,
+       "hash_a": 3832043618,
+       "hash_b": 570380209,
+       "name": "parts_lantern",
+       "link": 0
+      },
+      {
+       "index": 214,
+       "same_hash_different_name": false,
+       "hash_a": 2227302949,
+       "hash_b": 4048639931,
+       "name": "param_msg_posnum_ticket",
+       "link": 0
+      },
+      {
+       "index": 215,
+       "same_hash_different_name": false,
+       "hash_a": 118248763,
+       "hash_b": 3008412037,
+       "name": "weakness_attack_erosion",
+       "link": 0
+      },
+      {
+       "index": 216,
+       "same_hash_different_name": false,
+       "hash_a": 749247311,
+       "hash_b": 1734507879,
+       "name": "param_msg_item_furniture",
+       "link": 0
+      },
+      {
+       "index": 217,
+       "same_hash_different_name": false,
+       "hash_a": 3190049808,
+       "hash_b": 4178436852,
+       "name": "resist_erosion",
+       "link": 0
+      },
+      {
+       "index": 218,
+       "same_hash_different_name": false,
+       "hash_a": 1910835227,
+       "hash_b": 2923819589,
+       "name": "resist_item_sealed",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Name",
+      "Category",
+      "Stack Size",
+      "Icon",
+      "Description",
+      "Grade",
+      "Item Rank",
+      "Effect",
+      "使用制限",
+      "Purchase Price",
+      "Sell Value",
+      "バザー取引最高額",
+      "バザー取引最低額",
+      "売却OK",
+      "バザー出品OK",
+      "素材分類",
+      "装備制限ジョブレベル",
+      "装着中クレスト",
+      "Weight",
+      "最大装着数",
+      "Weapon Type",
+      "Physical Attack",
+      "Magick Attack",
+      "Physical Attribute",
+      "Magick Attribute",
+      "Blow Power",
+      "Knockout Power",
+      "Chance Attack",
+      "Guard Power",
+      "Max Loaded Arrows",
+      "Demihuman Slayer",
+      "Beast Slayer",
+      "Ogre Slayer",
+      "Undead Slayer",
+      "Skeleton Slayer",
+      "Winged Slayer",
+      "Giant Slayer",
+      "Formless Slayer",
+      "Spirit Slayer",
+      "Cursed Slayer",
+      "Golem Slayer",
+      "Human Slayer",
+      "Alchemy Slayer",
+      "Dragon Slayer",
+      "Demon Slayer",
+      "Inflict Poison",
+      "Inflict Torpor",
+      "Inflict Sleep",
+      "Inflict Drenching",
+      "Inflict Tarring",
+      "Inflict Skill Stifling",
+      "Inflict Frail",
+      "Inflict Petrification",
+      "Inflict Golden",
+      "Inflict Catching Fire",
+      "Inflict Frozen Solid",
+      "Inflict Shock",
+      "Inflict Holy Drain",
+      "Inflict Blind",
+      "Inflict Fire Resist Down",
+      "Inflict Ice Resist Down",
+      "Inflict Thunder Resist Down",
+      "Inflict Holy Resist Down",
+      "Inflict Dark Resist Down",
+      "Inflict Physical Atk. Down",
+      "Inflict Physical Def. Down",
+      "Inflict Magick Atk. Down",
+      "Inflict Magick Def. Down",
+      "Physical Defense",
+      "Magick Defense",
+      "Endurance",
+      "Healing Power",
+      "Max Health",
+      "Max Stamina",
+      "Fire Resist",
+      "Ice Resist",
+      "Thunder Resist",
+      "Holy Resist",
+      "Dark Resist",
+      "Resist Catching Fire",
+      "Resist Frozen Solid",
+      "Resist Shock",
+      "Resist Holy Drain",
+      "Resist Blind",
+      "Resist Poison",
+      "Resist Torpor",
+      "Resist Sleep",
+      "Resist Knockout",
+      "Resist Drenching",
+      "Resist Tarring",
+      "Resist Skill Stifling",
+      "Resist Curse",
+      "Resist Frail",
+      "Resist Petrification",
+      "Resist Golden",
+      "Resist Fire Resist Down",
+      "Resist Ice Resist Down",
+      "Resist Thunder Resist Down",
+      "Resist Holy Resist Down",
+      "Resist Dark Resist Down",
+      "Resist Physical Atk. Down",
+      "Resist Physical Def. Down",
+      "Resist Magick Atk. Down",
+      "Resist Magick Def. Down",
+      "Consumable",
+      "Material",
+      "Equipment",
+      "Key Item",
+      "Job",
+      "Metal",
+      "Ore",
+      "Sand",
+      "Cloth",
+      "String",
+      "Fur",
+      "Skin",
+      "Bone",
+      "Fang",
+      "Horn",
+      "Shell",
+      "Feather",
+      "Gem",
+      "Grass",
+      "Flower",
+      "Seed",
+      "Mushroom",
+      "Wood",
+      "Liquid",
+      "Scroll",
+      "Alchemy Material",
+      "Meat",
+      "Other",
+      "Crest: Weapon",
+      "Crest: Armor",
+      "Refining Material: Weapon",
+      "Refining Material: Armor",
+      "Dye",
+      "Inorganic",
+      "Plant",
+      "Animal",
+      "Sewing",
+      "Artifact",
+      "Main Weapon",
+      "Sub Weapon",
+      "Head Armor",
+      "Body Armor",
+      "Body Clothing",
+      "Arm Armor",
+      "Leg Armor",
+      "Legwear",
+      "Overwear",
+      "Jewelry",
+      "Ensemble",
+      "Max Force Stock",
+      "Enhancement",
+      "Name",
+      "Gender",
+      "Height",
+      "Health Points",
+      "Stamina",
+      "アビリティセット枠",
+      "Usable Bag Slot",
+      "Material Bag Slot",
+      "Equipment Bag Slot",
+      "Key Item Bag Slot",
+      "Job Item Bag Slot",
+      "Blood Orb Total",
+      "Craft Level",
+      "Craft Experience",
+      "Craft Point",
+      "Craft Skill: Production Speed",
+      "Craft Skill: Equipment Enhancement",
+      "Craft Skill: Equipment Quality",
+      "Craft Skill: Consumable Quantity",
+      "Craft Skill: Cost Performance",
+      "昇格試験の段階",
+      "クラフトレベルキャップ",
+      "サポート回数",
+      "冒険回数",
+      "Job Level",
+      "Job Experience",
+      "Exhaust Attack",
+      "Job Point",
+      "Strength",
+      "Magick",
+      "Black",
+      "Almighty",
+      "Default",
+      "Red",
+      "Green",
+      "Blue",
+      "Yellow",
+      "Pink",
+      "Blocking Stamina Reduction",
+      "Usable Item",
+      "所持数",
+      "Slayer",
+      "Resist",
+      "Inflict",
+      "Health Recovery",
+      "Stamina Recovery",
+      "OK",
+      "NO",
+      "All vocations can equip",
+      "Male Only",
+      "Female Only",
+      "Currency",
+      "Rental Ticket",
+      "Sample",
+      "Amount: <VAL GS>",
+      "Amount: <VAL GOLD>",
+      "Amount: <VAL RIM>",
+      "Amount: <VAL BO>",
+      "Lantern",
+      "Amount: <VAL>枚",
+      "Corrupted Slayer",
+      "Furniture",
+      "Resist Corruption",
+      "Resist Item Seal"
+     ]
+    }
+   }
+  }
+ }
+}

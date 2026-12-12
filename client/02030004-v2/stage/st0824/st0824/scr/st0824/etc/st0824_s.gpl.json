@@ -1,0 +1,513 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "8bb8a059e0d0cc25c3d4987f5ad5bc8669d6936fda66e63d73876411ad3c7a37"
+     },
+     "groups": [
+      {
+       "data_common": 0,
+       "ids": [
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 4
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 6
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 7
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 9
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 10
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 11
+        },
+        {
+         "area": 824,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 1,
+       "ids": [
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 6
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 7
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 9
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 10
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 11
+        },
+        {
+         "area": 824,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 2,
+       "ids": [
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 6
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 7
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 9
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 10
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 11
+        },
+        {
+         "area": 824,
+         "group": 2,
+         "split_x": 0,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 3,
+       "ids": [
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 0
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 1
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 2
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 4
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 5
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 7
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 9
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 10
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 11
+        },
+        {
+         "area": 824,
+         "group": 3,
+         "split_x": 0,
+         "split_z": 12
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast",
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217732,
+       "ids": [
+        {
+         "area": 824,
+         "group": 4,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217734,
+       "ids": [
+        {
+         "area": 824,
+         "group": 6,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217928,
+       "ids": [
+        {
+         "area": 824,
+         "group": 200,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Breya Coast"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21000003,
+       "quest_no_name": "A Monstrous Rampage",
+       "layout_flag_no": 3007,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 278,
+     "title_gmd_idx_text": "Bloodbane Isle's Feast of Madness",
+     "category_gmd_idx": 516,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 231
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 231
+      }
+     ]
+    }
+   }
+  }
+ }
+}

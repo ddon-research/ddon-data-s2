@@ -1,0 +1,217 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2321da10aa81e78413d725b7fe115d5ee83130e85a9c27fc9d2c140bd4d3c627"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 4
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 6
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 7
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 8
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 9
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 10
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 11
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 12
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 13
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 14
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 15
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 16
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 17
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 18
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 19
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 20
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1231025374,
+       "hash_b": 4224965821,
+       "name": "SPOT_INFO_",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A large plain spread across central Lestania.\r\nA temple was built where the White Dragon fell, and it\r\nbecame an area that can be said to be a stronghold\r\nfor all people. Therefore, although nearby monsters\r\nare relatively weak, the intrusion of more powerful\r\ndemons such as Orcs pose a threat.",
+      "Not only the home of the Arisen, the White Dragon\r\nsits at the center of Lestania. With a temple built\r\naround them, over 300 years a bustling city grew,\r\nwith a relay station, harbor and shopping district.",
+      "A village located in the southern part of Hidell Plains.\r\nWine-making, such as fruit wines was a thriving trade,\r\nbut in recent years, trade and health have declined\r\nfrom bad crop harvests and a mysterious disease.\r\nAfter rumors about the nearby Hidell Chapel's\r\ninvolvement surfaced, the chapel has since been\r\nabandoned.",
+      "The bridge that formerly had connected the Hidell\r\nPlains and Mysree Forest was destroyed by flood\r\ndamage, but resources can be arranged at Tel Village\r\nto repair the broken bridge. With this, the traffic to\r\nand from Lynwood will be restored.",
+      "A stone bridge near Tel Village in Southern Hidell.\r\nWhen traffic to and from Dowe Valley was thriving,\r\nthere were many peddlers passing through this\r\nbridge, which led goblins to occasionally occupy it.\r\nThose who exterminate the small demons on the\r\nbridge may still continue to do so.",
+      "Hidell Chapel catacombs located to the east of Tel\r\nvillage. Previously visited by many as a place of\r\nprayer, the doors to the catacombs have not been\r\nopened since the chapel's abandonment.\r\nEyewitnesses report sighting the deceased wandering\r\nthe grounds at night; nobody has approached chapel\r\nsince.",
+      "テル村、廃墟の地下倉庫に存在する目的不明の\r\n地下道。民家の地下室にこのような場所がある\r\nことを巡り、その昔ある事件があったらしいが\r\n語る者はおらず、忘れられようとしている",
+      "平原中央付近の河原。グリッテン砦以北の川上から\r\nさまざまな物――戦場の残がいや遺体――が流れ\r\nつくことから、その名で呼ばれるようになった\r\n血の臭いに魅かれたリザードマンが棲みつくように\r\nなり、現在は危険地域に指定されている",
+      "ハイデル街道全域を脅かす野盗《黒狼団》のアジト\r\n強力な首領が束ねており、騎士団や覚者と度々\r\n衝突してきた。結果、アジトは戦陣のように物物しく\r\nなっている。街道を通る際は彼らへの警戒を\r\n忘れてはならない",
+      "ハイデル地下霊廟には、疫病で死んだ者や罪人\r\nのみを埋葬する下層階が存在する\r\nより強い瘴気が溜まっており、特別な用でも\r\nない限り足を踏み入れるべき場所ではない",
+      "ハイデル地下霊廟には秘密の最下層があり\r\n邪教の礼拝堂があるとも噂されていた\r\nその噂は過去にテルで起こった事件から\r\n発したものであるらしいが、真相は不明",
+      "テルの西、《アーク》に近い通路\r\n元は特筆すべきこともないただの通路だったが\r\n付近を通りかかった人々から、ここで耳慣れぬ\r\n金属が擦れるような音を聞いたという噂が\r\n流れ始めたため、調査の対象となった",
+      "旧時代、各地に祭られた白竜の祭壇の一つ\r\n動乱のおりに一度は廃墟化したものの\r\n現在は見習い騎士や新人覚者の修行場として\r\n新たな役割を担っている",
+      "テル村の外れにある廃屋の地下室\r\n度々周囲で魔物が目撃され、夜は不気味な\r\n物音が響くこともしばしば\r\n今では近寄る者はほとんどいない",
+      "ハイデル平原とミスリウ森林を繋ぐ自然洞窟\r\n以前は狩人により頻繁に使われていたが\r\nテルの南に橋が建造されてからは安全面の\r\n問題から立ち入り禁止になっていた",
+      "A dried up well behind Tel village. It has been\r\nunusable for a long time, but occasionally strange\r\nsounds and bad odors may drift out from inside.",
+      "ハイデル街道の傍にある枯れ井戸\r\nリザードマンや、時にはさらに恐ろしい魔物が\r\n潜伏していることもある\r\nまだ見習いの覚者や騎士は、下手に内部を\r\n探査しないほうがよい",
+      "ハイデル平原、グリッテン砦に近い川沿いの\r\n小墓地。古い時代から存在しており、それほど\r\n広くないものの現在は彷徨う死者の目撃例が\r\n絶えず、近寄る者はいない",
+      "The basement of a collapsed house in the Hidell\r\nPlains. Brute apes are often seen flocking around the\r\ncellar, so it is highly probable they are also inside.",
+      "天空より飛来した異様な石の塊《大石塊》\r\n圧倒的な存在感は他に比類するものがなく、この\r\n物体が現在レスタニアに存在するあらゆる技術\r\n魔術の域を大きく凌駕していることは間違いない",
+      "<COL ffdc78>【宝飾】の扉あり</COL>\r\nテルの西に落下したアークの裏側から続く別階層\r\n表側とは異なり、こちらには恐るべき危険性を\r\n秘めた大型の錬魔も確認されたという。後に神殿を\r\n攻める足がかりとして準備されていた可能性がある"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 190,
+     "polygon_num": 164,
+     "texture_num": 0,
+     "bounding_sphere": [-0.21130657, 27.189264, 0.2109375, 29.234879],
+     "bounding_box": [-18.103405, -0.006189, -15.291699, 0.0, 17.680792, 54.384716, 15.713574, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.21130657, 27.189264, 0.2109375, 36.05623]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__6"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 190,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 492,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 189,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.21130657, 27.189264, 0.2109375, 29.234879],
+         "aabb": [-18.103405, -0.006189, -15.291699, 0.0, 17.680792, 54.384716, 15.713574, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.21130657, 27.189264, 0.2109375, 1.0, 17.892097, 27.195452, 15.502637, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:4560-bytes:sha256-of-text:8b6922ae317a3bdf",
+     "indices": "omitted:base64:984-bytes:sha256-of-text:35ace4f36e08da01"
+    }
+   }
+  }
+ }
+}

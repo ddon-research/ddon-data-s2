@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "登山も悪くありませんね\r\n足腰が引き締まるし、高い場所は\r\n見晴らしがいいし",
+      "マスター、ピッケルは持ってきました？\r\nボルドは宝石や鉱石がごろごろ採れるそうよ\r\nふふ――！",
+      "ねぇ、マスター\r\n探索が一区切りついたら、温泉に行きません？\r\nゆっくりお湯に浸かって英気を養いましょう？",
+      "グリフィンやオーガとかちあったら厄介ね――\r\n戦うか逃げるかは、\r\nマスターの判断に委ねますね",
+      "――ふぅ。坂道が続くわね\r\nそれに、意外と昇り降りが大変\r\n上からでないと行けない場所もあるみたいだし"
+     ]
+    }
+   }
+  }
+ }
+}

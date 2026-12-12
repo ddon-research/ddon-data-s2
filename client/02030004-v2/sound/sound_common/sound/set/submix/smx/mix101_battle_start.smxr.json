@@ -1,0 +1,116 @@
+{
+ "class": "rSoundSubMixer",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "sound_sub_mixer": {
+    "V1": {
+     "active": 1,
+     "priority": -2,
+     "eq_preset": [-1, -1, -1, -1, -1, -1, -1, -1, -1],
+     "reverb_preset": [-1, -1, -1, -1],
+     "faders": [
+      {
+       "fader_id": 56,
+       "send_id": -1,
+       "vol": -1.0,
+       "eq_no": -2,
+       "effect_no": -2,
+       "abs": 254,
+       "transition_time": 1000,
+       "curve": -1,
+       "sustain_time": 0,
+       "release_time": 0
+      },
+      {
+       "fader_id": 66,
+       "send_id": -1,
+       "vol": -6.0,
+       "eq_no": -2,
+       "effect_no": -2,
+       "abs": 254,
+       "transition_time": 1000,
+       "curve": -1,
+       "sustain_time": 0,
+       "release_time": 0
+      },
+      {
+       "fader_id": 76,
+       "send_id": -1,
+       "vol": -6.0,
+       "eq_no": -2,
+       "effect_no": -2,
+       "abs": 254,
+       "transition_time": 1000,
+       "curve": -1,
+       "sustain_time": 0,
+       "release_time": 0
+      },
+      {
+       "fader_id": 80,
+       "send_id": -1,
+       "vol": -12.0,
+       "eq_no": -2,
+       "effect_no": -2,
+       "abs": 254,
+       "transition_time": 2000,
+       "curve": -1,
+       "sustain_time": 0,
+       "release_time": 0
+      },
+      {
+       "fader_id": 81,
+       "send_id": -1,
+       "vol": -12.0,
+       "eq_no": -2,
+       "effect_no": -2,
+       "abs": 254,
+       "transition_time": 2000,
+       "curve": -1,
+       "sustain_time": 0,
+       "release_time": 0
+      },
+      {
+       "fader_id": 82,
+       "send_id": -1,
+       "vol": 0.0,
+       "eq_no": -2,
+       "effect_no": -2,
+       "abs": 254,
+       "transition_time": 0,
+       "curve": -1,
+       "sustain_time": 0,
+       "release_time": 0
+      },
+      {
+       "fader_id": 84,
+       "send_id": -1,
+       "vol": 1.5,
+       "eq_no": -2,
+       "effect_no": -2,
+       "abs": 254,
+       "transition_time": 2000,
+       "curve": -1,
+       "sustain_time": 0,
+       "release_time": 0
+      },
+      {
+       "fader_id": 85,
+       "send_id": -1,
+       "vol": 0.0,
+       "eq_no": -2,
+       "effect_no": -2,
+       "abs": 254,
+       "transition_time": 0,
+       "curve": -1,
+       "sustain_time": 0,
+       "release_time": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

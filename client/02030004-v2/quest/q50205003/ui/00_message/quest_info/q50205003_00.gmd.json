@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "011c177e1935ee3e8c9f5ea77c4607944d5639673fc0bf0b4dae82fb2c2f2da9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1115504996,
+       "hash_b": 3724165500,
+       "name": "q50205003_00_61",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1115504996,
+       "hash_b": 3724165500,
+       "name": "q50205003_00_61",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3307305814,
+       "hash_b": 1980254205,
+       "name": "q50205003_00_2625",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3064919950,
+       "hash_b": 2387932476,
+       "name": "q50205003_00_2626",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 788230649,
+       "hash_b": 3651101827,
+       "name": "q50205003_00_2627",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1211877376,
+       "hash_b": 1985155524,
+       "name": "q50205003_00_2628",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Foreigner's Tower",
+      "集いし勇敢なる冒険者たちよ\r\n手がかりの導く宝塔に眠る\r\n黄金の秘宝を探し出せ",
+      "Defeat the enemy encountered",
+      "次なる敵を探し出す",
+      "パーティー集合マーカーに集まる",
+      "最奥に潜む魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

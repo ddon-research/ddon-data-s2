@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7764a73e9234a61902b435e01e31752da4399a3356c88cad68b6b895c7c225db"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 388707510,
+       "hash_b": 1654659434,
+       "name": "q40200080_00_418",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 388707510,
+       "hash_b": 1654659434,
+       "name": "q40200080_00_418",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Farana Resupply",
+      "ダナの村を預かるエリアマスターとして言うよ\r\nみんな、<LQIM>が減ってきてるみたいじゃないか\r\nいつ戦いに出ることになってもいいように<LQVA>個程度は常に持っておきたいもんだね\r\nきっちり揃えて持ってこられたら、それなりに礼も弾むよ"
+     ]
+    }
+   }
+  }
+ }
+}

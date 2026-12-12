@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "81871facfd52e95f73369fb32748a4f86fbb0778782d99c2c1559d3d7b4f016f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 534540438,
+       "hash_b": 209479593,
+       "name": "q60201001_00_119",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 534540438,
+       "hash_b": 209479593,
+       "name": "q60201001_00_119",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 289261883,
+       "hash_b": 190801150,
+       "name": "q60201001_00_1798",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2305314636,
+       "hash_b": 1553265985,
+       "name": "q60201001_00_1799",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2013098178,
+       "hash_b": 2761101753,
+       "name": "q60201001_00_1797",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hidell Plains Trial: The Ark's Guardian",
+      "ハイデル平原の問題解決のため\r\nアーク裏層から発せられている\r\n振動の原因を調査する",
+      "アークへ向かい振動の原因を調査する",
+      "振動の原因となる魔物を討伐する",
+      "Report to Alfred in Tel village"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cdcd3c66c9ce86b5d87afa697ceb8306388de75cebf94e0b9fd5ec3ed176abcc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4099421996,
+       "hash_b": 370625333,
+       "name": "q40201012_00_352",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4099421996,
+       "hash_b": 370625333,
+       "name": "q40201012_00_352",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】バートランド平原：物資供給",
+      "グリッテン砦の備蓄量を安定させるため、\r\n一度まとまった数の物資を集めたいと思う\r\nというわけで、<LQIM>を<LQVA>個手配してほしい\r\n急ぎはしないから、対応可能な者は力を貸してくれ"
+     ]
+    }
+   }
+  }
+ }
+}

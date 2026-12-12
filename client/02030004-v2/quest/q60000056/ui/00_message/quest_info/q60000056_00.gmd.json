@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9f71161fd1c89fd5d020a3cd1fb2387de7829eea36352599a60692d4c4c70200"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1475517745,
+       "hash_b": 1297847860,
+       "name": "q60000056_00_43",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1475517745,
+       "hash_b": 1297847860,
+       "name": "q60000056_00_43",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3326397263,
+       "hash_b": 2342212729,
+       "name": "q60000056_00_1213",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking the Master: Element Archer",
+      "ジョブマスター・リングディールに\r\nエレメントアーチャ―求道試練の許可を\r\nもらいに行く",
+      "Talk to Ringdeel in Deenan Woods"
+     ]
+    }
+   }
+  }
+ }
+}

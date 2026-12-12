@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "わぁ――景色がきれいですね\r\nあの大きな樹が一際立派です！",
+      "さっき、どのくらい高いんだろうって\r\n崖を覗いてみたら思ったよりも高かったんです\r\n落っこちないように気を付けなきゃ――",
+      "フィンダムとレスタニアって、ぱっと見ただけでも\r\nかなり違うんですね――\r\nぼくはどっちも好きだなぁ",
+      "山の感じはダウ渓谷にちょっと似てるかな――",
+      "ここら辺ってピクシーが多いんですね\r\n侵食魔はあんまりいないみたいで一安心です"
+     ]
+    }
+   }
+  }
+ }
+}

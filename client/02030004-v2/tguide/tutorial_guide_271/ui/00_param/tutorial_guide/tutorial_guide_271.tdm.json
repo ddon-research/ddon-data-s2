@@ -1,0 +1,27 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 271,
+     "title_gmd_idx_text": "スピリットランサーの戦術的役割",
+     "category_gmd_idx": 139,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 246
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 249
+      }
+     ]
+    }
+   }
+  }
+ }
+}

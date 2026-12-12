@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 8902,
+     "polygon_num": 6377,
+     "texture_num": 0,
+     "bounding_sphere": [1470.0654, -123.931885, -3197.4883, 2904.4172],
+     "bounding_box": [-638.29114, -1149.3788, -4911.9136, 0.0, 3578.4219, 901.515, -1483.0631, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [1470.0654, -123.931885, -3197.4883, 2904.4727]
+      }
+     ],
+     "materials": [
+      "CollisionPl_auto_"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 8902,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 20,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 2815938614,
+       "index_ofs": 0,
+       "index_num": 19131,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 8901,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [1470.0654, -123.931885, -3197.4883, 2904.4172],
+         "aabb": [-638.29114, -1149.3788, -4911.9136, 0.0, 3578.4219, 901.515, -1483.0631, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1470.0654, -123.931885, -3197.4883, 1.0, 2108.3564, 1025.4469, 1714.4252, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:178040-bytes:sha256-of-text:2cb191a6d9f58024",
+     "indices": "omitted:base64:38262-bytes:sha256-of-text:2ec1ef4933cce2a8"
+    }
+   }
+  }
+ }
+}

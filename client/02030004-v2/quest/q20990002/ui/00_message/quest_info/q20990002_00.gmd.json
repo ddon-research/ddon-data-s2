@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0e3639ca73a07cbce6896308dc7b23ca164930fdc9a3a4fee296da03d3fddedf"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1323083273,
+       "hash_b": 480033961,
+       "name": "q20990002_00_284",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1323083273,
+       "hash_b": 480033961,
+       "name": "q20990002_00_284",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1323083273,
+       "hash_b": 480033961,
+       "name": "q20990002_00_284",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1323083273,
+       "hash_b": 480033961,
+       "name": "q20990002_00_284",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1464739703,
+       "hash_b": 4107476333,
+       "name": "q20990002_00_1062",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3474694400,
+       "hash_b": 2736295122,
+       "name": "q20990002_00_1063",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 527614755,
+       "hash_b": 956851113,
+       "name": "q20990002_00_1104",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1614306532,
+       "hash_b": 1158386133,
+       "name": "q20990002_00_1103",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4167948947,
+       "hash_b": 314572906,
+       "name": "q20990002_00_1102",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3788905647,
+       "hash_b": 3271360810,
+       "name": "q20990002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Deathly Wisdom",
+      "アクタイオンの願いを聞き入れ\r\nメルゴダ王宮に残る資料を回収する",
+      "協力者を求める者がいるとの報告が\r\n<NAME AREA>から届いている",
+      "ここメルゴダの廃墟と化した区画には\r\nメルゴダ最盛期に蓄えられた\r\n知恵と知識が書き記された書物が\r\n今なお多く眠っています\r\nその知識の回収に、手を貸して頂ける方は\r\nアクタイオンを、お尋ねください",
+      "Find the journals of the Alchemist in Mergoda Ruins (5 left)",
+      "Find the journals of the Alchemist in Mergoda Ruins (4 left)",
+      "Find the journals of the Alchemist in Mergoda Ruins (3 left)",
+      "Find the journals of the Alchemist in Mergoda Ruins (2 left)",
+      "Find the journals of the Alchemist in Mergoda Ruins (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

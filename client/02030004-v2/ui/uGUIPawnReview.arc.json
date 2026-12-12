@@ -1,0 +1,82 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\PawnReview_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "18aa018b61d6537f0948411b487a78af4b5a778c530d4358172f771f38119c90",
+    "zlib": "eJxz93VhYGJmZEAGnFD8AYjLgZgdiENSK0rCU5PA8hysl1o9Vi9Mg6kH6RY8nJs84eUPB3GoGBMQb+t5nPyxc/UDPagYMxC3XL/4S75tr5YXVIwFiCXWst6YsNl8bTpUjBWInzsuOjSHU/xPM1SMDYhL9H+WyxVMWzAXKgZy1+LjSRwfe99t3gYV4wDi1TuL9cLmTnt+mYF08B8IGAYR4GAYPICdYfgCZiqYwchAPmCC0mwMQxOwUqifhYF2oCCxPK8otSwztTw+tzg9viSzJCc1PhW7cBa6cE5+fnZxPEQAXS4psQSkB7tkclFiWgkOubzSXKhmbDJgnRjGZeRnJoPsKiktysMhmZyYl5yawxAAlFQIgliMzHYsKEhNLAKpUQhKLMnMS2dwzs8FOgPOA9kL4ziBnafgnF+aV2IFlYJygsBuUEgsVihKLElNYXCGWAsAf6295QA="
+   }
+  },
+  {
+   "path": "ui\\00_common\\mockup00",
+   "type_id": 2013850128,
+   "quality": 2,
+   "offset": 33152
+  },
+  {
+   "path": "ui\\02_character\\cardback\\cardback_00",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33176
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 104568
+  },
+  {
+   "path": "ui\\02_quest\\quest_paper_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 129960
+  },
+  {
+   "path": "ui\\00_common\\edit_btn",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 151312
+  },
+  {
+   "path": "ui\\00_common\\icon_craftlv_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 152904
+  },
+  {
+   "path": "ui\\00_common\\icon_craftlv",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 153632
+  },
+  {
+   "path": "ui\\00_common\\p_save0_001_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 154632
+  },
+  {
+   "path": "ui\\00_common\\icon_load00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 173488
+  },
+  {
+   "path": "ui\\00_common\\load_icon",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 177392
+  },
+  {
+   "path": "ui\\03_rimstone\\pawnreview",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 179432
+  }
+ ]
+}

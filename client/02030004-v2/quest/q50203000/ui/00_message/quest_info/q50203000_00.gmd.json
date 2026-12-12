@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0ce52394d0d52d9bf97fa3ca3e45eb2ae5829c6c5c6c2a2a5c76b40289edf74c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1026664016,
+       "hash_b": 2038309157,
+       "name": "q50203000_00_53",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1026664016,
+       "hash_b": 2038309157,
+       "name": "q50203000_00_53",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4015993134,
+       "hash_b": 2078809977,
+       "name": "q50203000_00_2479",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1096618441,
+       "hash_b": 3094098629,
+       "name": "q50203000_00_2482",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "大地の怒り",
+      "竜の翼たる歴戦の覚者たちよ\r\n侵食されゆく大地に怒り\r\n我を忘れた強大な魔物が現れた\r\n白き竜の力をもってこれを退けよ",
+      "制限時間内に甲竜を討伐し《<SPOT 877>村》の安全を確保する",
+      "覚者隊の仲間を援護し 魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

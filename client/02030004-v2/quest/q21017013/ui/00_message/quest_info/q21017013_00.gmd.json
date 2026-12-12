@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f664365e96f757c5e680991cb0ed1b8c1328c10c371309813d79b3f70a958031"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 236970904,
+       "hash_b": 4185214031,
+       "name": "q21017013_00_569",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 236970904,
+       "hash_b": 4185214031,
+       "name": "q21017013_00_569",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 236970904,
+       "hash_b": 4185214031,
+       "name": "q21017013_00_569",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 236970904,
+       "hash_b": 4185214031,
+       "name": "q21017013_00_569",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 365510338,
+       "hash_b": 1812257143,
+       "name": "q21017013_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2375858357,
+       "hash_b": 1003440328,
+       "name": "q21017013_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3948675404,
+       "hash_b": 2483240335,
+       "name": "q21017013_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1407368270,
+       "hash_b": 2165502130,
+       "name": "q21017013_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "消えた足音に気付く時",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "エランから来たって言う２人の旅人がいるんだけど\r\n少し前から片方を見なくなったね\r\n連れの人は気付いていないみたい\r\n全然気づかないから、面白くて\r\nいつ気付くかずっと見てるんだ",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

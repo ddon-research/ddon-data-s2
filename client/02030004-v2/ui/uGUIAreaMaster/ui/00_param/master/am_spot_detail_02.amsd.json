@@ -1,0 +1,860 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 461,
+       "spot_id_name": "Breya Coast",
+       "item_array": [
+        {
+         "item_id": 7843,
+         "item_id_name": "Coarse Sand•7843",
+         "item_id_description": "砂系のクラフト用素材\r\nきめの粗いざらついた砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7844,
+         "item_id_name": "Polishing Sand•7844",
+         "item_id_description": "砂系のクラフト用素材\r\nきめの揃った白く小粒の砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7962,
+         "item_id_name": "Brown Wood•7962",
+         "item_id_description": "木材系のクラフト用素材\r\n茶色でやや硬めの木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7965,
+         "item_id_name": "Red Lumber•7965",
+         "item_id_description": "木材系のクラフト用素材\r\n赤い縞目とねばりのある木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7976,
+         "item_id_name": "Lestania Herb•7976",
+         "item_id_description": "草花系のクラフト用素材\r\nレスタニアでよく見られるハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7989,
+         "item_id_name": "Small Nut•7989",
+         "item_id_description": "草花系のクラフト用素材\r\n小粒ながら栄養価の高い木の実",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8016,
+         "item_id_name": "White Seashell•8016",
+         "item_id_description": "雑多なクラフト用素材\r\n水辺でよくみられる貝殻",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 1,
+         "enemy_group_id_name": "Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 8,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 2,
+         "enemy_group_id_name": "Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 8,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 3,
+         "enemy_group_id_name": "Shield Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 8,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 4,
+         "enemy_group_id_name": "Sling Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 8,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 6,
+         "enemy_group_id_name": "Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 16,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 16,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 17,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 8,
+         "enemy_group_id_name": "Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 16,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 40,
+         "enemy_group_id_name": "Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 11,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 46,
+         "enemy_group_id_name": "Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 9,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 45,
+         "enemy_group_id_name": "Giant Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 16,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 9,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 8,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 67,
+         "enemy_group_id_name": "Rogue Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 13,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 137,
+         "enemy_group_id_name": "Rogue Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 12,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 140,
+         "enemy_group_id_name": "Rogue Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 12,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 114,
+         "enemy_group_id_name": "Rabbit",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 2,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 108,
+         "enemy_group_id_name": "Pig",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 3,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 12,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 522,
+       "spot_id_name": "Lighthouse Old Well",
+       "item_array": [
+        {
+         "item_id": 7825,
+         "item_id_name": "Clear Spring Water•7825",
+         "item_id_description": "液体系のクラフト用素材\r\n特に純粋で清らかな水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7845,
+         "item_id_name": "Silken Sand•7845",
+         "item_id_description": "砂系のクラフト用素材\r\n絹のようになめらかで細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7853,
+         "item_id_name": "Iron Ore Fragment•7853",
+         "item_id_description": "鉱石系のクラフト用素材\r\n鉄鉱石の小片",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 46,
+         "enemy_group_id_name": "Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 11,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 9,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 16,
+         "enemy_group_id_name": "Slime",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 9,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 17,
+         "enemy_group_id_name": "Deep Slime",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 11,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 547,
+       "spot_id_name": "Roaring Tide Cave",
+       "item_array": [
+        {
+         "item_id": 10674,
+         "item_id_name": "Unspecified Weapon",
+         "item_id_description": "何らかの「武器」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7829,
+         "item_id_name": "Healing Drop•7829",
+         "item_id_description": "液体系のクラフト用素材\r\nわずかな生命力の宿る不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7868,
+         "item_id_name": "Phantom Ore•7868",
+         "item_id_description": "鉱石系のクラフト用素材\r\n蒼白い輝きを帯びた不思議な石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7861,
+         "item_id_name": "Hematite•7861",
+         "item_id_description": "鉱石系のクラフト用素材\r\n赤みを帯びた金属を含む頑丈な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7894,
+         "item_id_name": "Agate•7894",
+         "item_id_description": "宝石系のクラフト用素材\r\n不透明な朱の縞目模様がある宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7899,
+         "item_id_name": "Sapphire•7899",
+         "item_id_description": "宝石系のクラフト用素材\r\n青く輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 32,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 8,
+         "enemy_group_id_name": "Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 46,
+         "enemy_group_id_name": "Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 31,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 45,
+         "enemy_group_id_name": "Giant Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 31,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 31,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 68,
+         "enemy_group_id_name": "Leech",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 16,
+         "enemy_group_id_name": "Slime",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 28,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 25,
+         "enemy_group_id_name": "Lindwurm",
+         "enemy_named_id": 316,
+         "enemy_named_id_name": "Sea Dragon the Treasure Guardian",
+         "level": 33,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 585,
+       "spot_id_name": "Seaside Cellar",
+       "item_array": [
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7897,
+         "item_id_name": "Amethyst•7897",
+         "item_id_description": "宝石系のクラフト用素材\r\n魔力を宿しやすい紫色の宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7996,
+         "item_id_name": "Stagnant Shroom•7996",
+         "item_id_description": "キノコ系のクラフト用素材\r\nじめっとした暗い場所に育つ毒キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 67,
+         "enemy_group_id_name": "Rogue Fighter",
+         "enemy_named_id": 314,
+         "enemy_named_id_name": "Breya Treasure Bandit",
+         "level": 14,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 136,
+         "enemy_group_id_name": "Rogue Seeker",
+         "enemy_named_id": 314,
+         "enemy_named_id_name": "Breya Treasure Bandit",
+         "level": 14,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 139,
+         "enemy_group_id_name": "Rogue Defender",
+         "enemy_named_id": 314,
+         "enemy_named_id_name": "Breya Treasure Bandit",
+         "level": 14,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 586,
+       "spot_id_name": "Beach Underground Stores",
+       "item_array": [
+        {
+         "item_id": 7855,
+         "item_id_name": "Iron Ore•7855",
+         "item_id_description": "鉱石系のクラフト用素材\r\n鉄（アイアン）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 2,
+         "enemy_group_id_name": "Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 19,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 6,
+         "enemy_group_id_name": "Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 19,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 19,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 20,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 8,
+         "enemy_group_id_name": "Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 19,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 690,
+       "spot_id_name": "Moltova Ruins",
+       "item_array": [
+        {
+         "item_id": 13476,
+         "item_id_name": "Unappraised Moon Trinket (General)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11759,
+         "item_id_name": "Unappraised Moon Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9064,
+         "item_id_name": "Northern Oregano•9064",
+         "item_id_description": "草花系のクラフト用素材\r\n北部の荒れ地に根付いたハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7990,
+         "item_id_name": "Bluecurrant•7990",
+         "item_id_description": "草花系のクラフト用素材\r\n青い果汁と効能の詰まった小果実",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7827,
+         "item_id_name": "Red Liquor•7827",
+         "item_id_description": "液体系のクラフト用素材\r\n果実から作られた酒種液。ワインの元",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 192,
+         "enemy_group_id_name": "Bolt Skeleton",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 197,
+         "enemy_group_id_name": "Bolt Skeleton Brute",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 200,
+         "enemy_group_id_name": "Large Newt",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 51,
+         "enemy_group_id_name": "Warrior Undead",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 100,
+         "enemy_group_id_name": "Witch",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 252,
+         "enemy_group_id_name": "Ghost",
+         "enemy_named_id": 819,
+         "level": 60,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 25,
+         "enemy_group_id_name": "Lindwurm",
+         "enemy_named_id": 820,
+         "level": 60,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 617,
+       "spot_id_name": "Hidden Beach",
+       "item_array": [
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 67,
+         "enemy_group_id_name": "Rogue Fighter",
+         "enemy_named_id": 195,
+         "enemy_named_id_name": "Hidden Beach Rogue",
+         "level": 10,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 136,
+         "enemy_group_id_name": "Rogue Seeker",
+         "enemy_named_id": 195,
+         "enemy_named_id_name": "Hidden Beach Rogue",
+         "level": 10,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 137,
+         "enemy_group_id_name": "Rogue Hunter",
+         "enemy_named_id": 195,
+         "enemy_named_id_name": "Hidden Beach Rogue",
+         "level": 10,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 140,
+         "enemy_group_id_name": "Rogue Mage",
+         "enemy_named_id": 195,
+         "enemy_named_id_name": "Hidden Beach Rogue",
+         "level": 10,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 618,
+       "spot_id_name": "Birdcall Rock",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 200,
+         "enemy_named_id_name": "Mother Harpy",
+         "level": 13,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 619,
+       "spot_id_name": "Goblin Camp",
+       "item_array": [
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 4,
+         "enemy_group_id_name": "Sling Goblin",
+         "enemy_named_id": 202,
+         "enemy_named_id_name": "Gyomuru's Minion",
+         "level": 18,
+         "rank": 5
+        },
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 202,
+         "enemy_named_id_name": "Gyomuru's Minion",
+         "level": 18,
+         "rank": 5
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 201,
+         "enemy_named_id_name": "Gyomuru the Barbed Horn",
+         "level": 19,
+         "rank": 5
+        }
+       ]
+      },
+      {
+       "spot_id": 620,
+       "spot_id_name": "Deserted Village of Ruflow",
+       "item_array": [
+        {
+         "item_id": 10674,
+         "item_id_name": "Unspecified Weapon",
+         "item_id_description": "何らかの「武器」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 40,
+         "enemy_group_id_name": "Skeleton",
+         "enemy_named_id": 204,
+         "enemy_named_id_name": "Former Villager",
+         "level": 20,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 204,
+         "enemy_named_id_name": "Former Villager",
+         "level": 21,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 203,
+         "enemy_named_id_name": "Specter of Ruflow",
+         "level": 23,
+         "rank": 7
+        }
+       ]
+      },
+      {
+       "spot_id": 621,
+       "spot_id_name": "Blue Claw Beach",
+       "item_array": [
+        {
+         "item_id": 10674,
+         "item_id_name": "Unspecified Weapon",
+         "item_id_description": "何らかの「武器」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 76,
+         "enemy_group_id_name": "Armored Cyclops",
+         "enemy_named_id": 205,
+         "enemy_named_id_name": "Blue Claw Beach ",
+         "level": 27,
+         "rank": 8
+        }
+       ]
+      },
+      {
+       "spot_id": 717,
+       "spot_id_name": "腐臭の溜まり場〈717〉",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 60,
+         "rank": 12
+        },
+        {
+         "enemy_group_id": 200,
+         "enemy_group_id_name": "Large Newt",
+         "enemy_named_id": 892,
+         "enemy_named_id_name": "Spark Blue",
+         "level": 60,
+         "rank": 12
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

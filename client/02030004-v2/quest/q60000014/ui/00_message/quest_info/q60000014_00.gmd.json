@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "803d61129ce7407a9ad47e33ce99dcda109099024ae931282ba7a78be486702d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 816741030,
+       "hash_b": 283711571,
+       "name": "q60000014_00_17",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 816741030,
+       "hash_b": 283711571,
+       "name": "q60000014_00_17",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2945331595,
+       "hash_b": 3471471551,
+       "name": "q60000014_00_1532",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 937146364,
+       "hash_b": 2569134592,
+       "name": "q60000014_00_1533",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3873304385,
+       "hash_b": 106316304,
+       "name": "q60000014_00_1210",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3196174229,
+       "hash_b": 1345158191,
+       "name": "q60000014_00_1498",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 651442658,
+       "hash_b": 132574608,
+       "name": "q60000014_00_1499",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3404577947,
+       "hash_b": 1977391207,
+       "name": "q60000014_00_1119",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3425693262,
+       "hash_b": 2380725845,
+       "name": "q60000014_00_1500",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3276392888,
+       "hash_b": 490938487,
+       "name": "q60000014_00_1120",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3648954591,
+       "hash_b": 1870266267,
+       "name": "q60000014_00_1541",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Reliable Source of Information",
+      "イリスからの紹介を受けて\r\nレスタニアニュースを伝えるセネカの\r\nニュース内容が正しいものであることを確認する",
+      "Check Lestania News",
+      "Talk to Seneka once more",
+      "Go to Tel and hear what Alfred has to say",
+      "Check the available World Quests in Area Information",
+      "Talk to Alfred again",
+      "Complete a World Quest in Hidell Plains",
+      "Report back to Alfred",
+      "Report back to Seneka",
+      "Go back to the Audience Chamber and report to Iris"
+     ]
+    }
+   }
+  }
+ }
+}

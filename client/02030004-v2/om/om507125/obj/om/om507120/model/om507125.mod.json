@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 963,
+     "polygon_num": 1124,
+     "texture_num": 0,
+     "bounding_sphere": [-2.8731155, 35.648685, 2.716732, 66.74307],
+     "bounding_box": [-36.745113, -5.635004, -45.411102, 0.0, 30.998882, 76.93237, 50.844566, 0.0],
+     "model_info": {
+      "middist": 4000,
+      "lowdist": 5000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-2.8731155, 35.648685, 2.716732, 71.88841]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__3"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65015,
+       "vertex_num": 963,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 3372,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 962,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-2.8731155, 35.648685, 2.716732, 66.74307],
+         "aabb": [-36.745113, -5.635004, -45.411102, 0.0, 30.998882, 76.93237, 50.844566, 0.0],
+         "obb": [0.15522923, 0.7815434, -0.60423, 0.0, 0.76601505, 0.29099825, 0.5731851, 0.0, 0.6237989, -0.55182433, -0.5535025, 0.0, 1.0318589, 28.698017, -8.738974, 1.0, 56.733574, 45.111298, 23.928467, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:23112-bytes:sha256-of-text:34c6e2537791d70e",
+     "indices": "omitted:base64:6744-bytes:sha256-of-text:5dbeaa881bf6e88b"
+    }
+   }
+  }
+ }
+}

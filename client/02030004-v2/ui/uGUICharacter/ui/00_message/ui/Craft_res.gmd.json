@@ -1,0 +1,2269 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "459735dddf46d4145bb152f30e54d55dd270647878bc886a531c280fd37ff4ac"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 113115515,
+       "hash_b": 2249890053,
+       "name": "CRAFT_MSG_TITLE01",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1966181795,
+       "hash_b": 2118527940,
+       "name": "CRAFT_MSG_TITLE02",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3585933575,
+       "hash_b": 691594155,
+       "name": "MENU_OPT_POINT_ASSIGN",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 95790811,
+       "hash_b": 3148959569,
+       "name": "MENU_OPT_PRODUCT",
+       "link": 187
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 503448991,
+       "hash_b": 3964352808,
+       "name": "MENU_OPT_UPGRADE",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2119847084,
+       "hash_b": 2085745143,
+       "name": "MENU_OPT_CREST",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3864237914,
+       "hash_b": 611040856,
+       "name": "MENU_OPT_CHANGE_COLOR",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3099502488,
+       "hash_b": 3786110907,
+       "name": "MENU_OPT_CRAFT_STATUS",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1505421632,
+       "hash_b": 239658863,
+       "name": "TITLE_PAWN_STATUS",
+       "link": 18
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 95990362,
+       "hash_b": 758011619,
+       "name": "ROW_PAWN_NAME",
+       "link": 116
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3594773995,
+       "hash_b": 770131236,
+       "name": "ROW_PAWN_STATUS",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2142010699,
+       "hash_b": 3776374355,
+       "name": "PAWN_STATUS_STAND_BY",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1398509204,
+       "hash_b": 4196606855,
+       "name": "PAWN_STATUS_WORKING",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3753790737,
+       "hash_b": 2219784607,
+       "name": "PAWN_STATUS_COMPLETE",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3261855581,
+       "hash_b": 1969251078,
+       "name": "PAWN_STATUS_PARTY",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2001634531,
+       "hash_b": 1782050048,
+       "name": "PAWN_STATUS_LOST",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1559779367,
+       "hash_b": 2588813016,
+       "name": "BUTTON_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 1557449804,
+       "hash_b": 549186402,
+       "name": "TITLE_ITEM_LIST",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2809962727,
+       "hash_b": 1814372445,
+       "name": "TITLE_MAKE_ITEM",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1510304337,
+       "hash_b": 926976962,
+       "name": "HEADING_MAKE_ITEM",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2727577635,
+       "hash_b": 4235955750,
+       "name": "HEADING_CRAFT_MEMBER",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2780814429,
+       "hash_b": 202223854,
+       "name": "HEADING_LEADER",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 4029569321,
+       "hash_b": 2794294204,
+       "name": "HEADING_ASSISTANT",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2041362043,
+       "hash_b": 3371626996,
+       "name": "HEADING_ADDITION",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3639897967,
+       "hash_b": 3527160929,
+       "name": "BUTTON_START",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1419645677,
+       "hash_b": 4090640911,
+       "name": "TITLE_PAWN_LIST",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1557023306,
+       "hash_b": 3978110556,
+       "name": "TAB_MAIN",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3853559768,
+       "hash_b": 3840894532,
+       "name": "TAB_SURPPORT",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3630028573,
+       "hash_b": 3342199632,
+       "name": "ROW_NAME",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3743894135,
+       "hash_b": 2625489277,
+       "name": "ROW_CRAFT_LV",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2703446254,
+       "hash_b": 3251780544,
+       "name": "ROW_STATUS",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1717204328,
+       "hash_b": 2739990417,
+       "name": "ROW_LIMIT",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3369011903,
+       "hash_b": 4137352076,
+       "name": "TITLE_TOTAL",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 249310717,
+       "hash_b": 58398186,
+       "name": "HEADING_SPEED",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2720228404,
+       "hash_b": 4151908486,
+       "name": "HEADING_TECHNOLOGY",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2121848524,
+       "hash_b": 4220421885,
+       "name": "HEADING_FLASH",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 1361585183,
+       "hash_b": 2873496605,
+       "name": "HEADING_CAPACITY",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 758979143,
+       "hash_b": 2756696076,
+       "name": "HEADING_COST_PERFORMANCE",
+       "link": 11
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 1301143914,
+       "hash_b": 2349029433,
+       "name": "TITLE_STATUS",
+       "link": 28
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3765279087,
+       "hash_b": 861401799,
+       "name": "CRAFT_TIME_INFINITY",
+       "link": 174
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3201481858,
+       "hash_b": 578192704,
+       "name": "ROW_REQUIRED",
+       "link": 27
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 597081581,
+       "hash_b": 3549769220,
+       "name": "HEADING_COST",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 2847454718,
+       "hash_b": 3347924294,
+       "name": "HEADING_TIME",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 930447961,
+       "hash_b": 2138251595,
+       "name": "HEADING_XP",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 2760747610,
+       "hash_b": 691944367,
+       "name": "HEADING_NUMBER",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3249025670,
+       "hash_b": 1454598511,
+       "name": "ROW_MATERIAL",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2767464368,
+       "hash_b": 3317713321,
+       "name": "DIALOG_CONFIRM_START",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 866352890,
+       "hash_b": 2722448539,
+       "name": "DIALOG_START",
+       "link": 191
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 4073479893,
+       "hash_b": 846859034,
+       "name": "TAB_WEAPON",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 828266399,
+       "hash_b": 2991005412,
+       "name": "TAB_PROTECTOR",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 4120975751,
+       "hash_b": 1468476254,
+       "name": "BALLOON_LITTLE_LONGER",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 251433094,
+       "hash_b": 3327264122,
+       "name": "GUIDE_PRODUCT",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 3228571327,
+       "hash_b": 3068510528,
+       "name": "GUIDE_UPGRADE",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2147132574,
+       "hash_b": 1018123255,
+       "name": "GUIDE_CREST",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3334241100,
+       "hash_b": 3049160678,
+       "name": "GUIDE_CHANGE_COLOR",
+       "link": 29
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 1199304730,
+       "hash_b": 1784269895,
+       "name": "TITLE_PROGRESS_LIST",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1935336261,
+       "hash_b": 2968662158,
+       "name": "TITLE_DETAIL",
+       "link": 51
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 3633380746,
+       "hash_b": 446814490,
+       "name": "BALLOON_FINISH",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 3005766585,
+       "hash_b": 3484711599,
+       "name": "CATEGORY_ALL",
+       "link": 180
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 2515796889,
+       "hash_b": 1911007468,
+       "name": "BUTTON_GET_ITEM_FOR_STORAGE",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 1276136790,
+       "hash_b": 2412268526,
+       "name": "SUCCESS",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1995071140,
+       "hash_b": 4185991831,
+       "name": "TITLE_RECEIPT",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2186509002,
+       "hash_b": 2899945148,
+       "name": "BUTTON_GET_ITEM",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 1229611614,
+       "hash_b": 3182371065,
+       "name": "DIALOG_RECEIPT_SUCCESS",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 1077638547,
+       "hash_b": 2351399171,
+       "name": "DIALOG_GET_XP",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 3742777601,
+       "hash_b": 1712685288,
+       "name": "HEADING_REMAIN",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 95375311,
+       "hash_b": 1860170841,
+       "name": "TITLE_POINT_ASSIGN",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 474887881,
+       "hash_b": 190978269,
+       "name": "DIALOG_BREAKUP",
+       "link": 198
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 3653830655,
+       "hash_b": 2756599885,
+       "name": "DIALOG_CONFIRM_STOP",
+       "link": 4
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 96546249,
+       "hash_b": 2149860955,
+       "name": "DIALOG_STOP",
+       "link": 217
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 2131266758,
+       "hash_b": 3515341292,
+       "name": "ANNOUNCE_LV_UP",
+       "link": 58
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 3508254038,
+       "hash_b": 3452251842,
+       "name": "DIALOG_CONFIRM_POINT_ASSIGN",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 191898266,
+       "hash_b": 2311660344,
+       "name": "DIALOG_POINT_ASSIGN",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 2404402172,
+       "hash_b": 3221936273,
+       "name": "HEADING_REINFORCE_TARGET",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 2432214394,
+       "hash_b": 2343156394,
+       "name": "HEADING_REINFORCE_POINT",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 4065943703,
+       "hash_b": 4251917482,
+       "name": "BUTTON_REINFOECE",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 3023274530,
+       "hash_b": 921242125,
+       "name": "DIALOG_CONFIRM_REINFORCE",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 182678796,
+       "hash_b": 1426784638,
+       "name": "TITLE_REINFORCE",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 2825988599,
+       "hash_b": 3373834279,
+       "name": "POPUP_GRADE_UP",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 4031025905,
+       "hash_b": 898684408,
+       "name": "HEADING_CREST_BREAK",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 1068461129,
+       "hash_b": 3827329941,
+       "name": "HEADING_CREST",
+       "link": 23
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 386366651,
+       "hash_b": 1033251808,
+       "name": "HEADING_CREST_EQUIP",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 1812693297,
+       "hash_b": 789342141,
+       "name": "BUTTON_EQUIP_CREST",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 2409444384,
+       "hash_b": 115990493,
+       "name": "HEADING_SLOT1",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 1794457665,
+       "hash_b": 1343587967,
+       "name": "HEADING_SLOT2",
+       "link": 97
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 2164101537,
+       "hash_b": 3566292190,
+       "name": "HEADING_SLOT3",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 2069147330,
+       "hash_b": 4260181307,
+       "name": "HEADING_SLOT4",
+       "link": 52
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 2992007237,
+       "hash_b": 2051805578,
+       "name": "GUIDE_SERECT_CREST",
+       "link": 57
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 378566830,
+       "hash_b": 360191120,
+       "name": "DIALOG_CONFIRM_SET_CREST",
+       "link": 82
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 1818610365,
+       "hash_b": 1238364947,
+       "name": "CREST_SET",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 2129558273,
+       "hash_b": 3233978120,
+       "name": "TITLE_CREST_SET",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 1321106101,
+       "hash_b": 3897918055,
+       "name": "DIALOG_CONFIRM_CREST_BREAK",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 3468838441,
+       "hash_b": 1036464505,
+       "name": "CREST_BREAK",
+       "link": 89
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 2037398226,
+       "hash_b": 2184733933,
+       "name": "TITLE_CREST_BREAK",
+       "link": 0
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 644592029,
+       "hash_b": 2909859757,
+       "name": "HEADING_CURRENT_COLOR",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 1551153320,
+       "hash_b": 294606049,
+       "name": "HEADING_DYES",
+       "link": 236
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 4195038295,
+       "hash_b": 1424592072,
+       "name": "HEADING_CHANGE_COLOR",
+       "link": 0
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 2422392229,
+       "hash_b": 3933847424,
+       "name": "BUTTON_CHANGE_COLOR",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 2327711462,
+       "hash_b": 416563849,
+       "name": "DIALOG_CONFIRM_CHANGE_COLOR",
+       "link": 5
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 2497189612,
+       "hash_b": 61793155,
+       "name": "CHANGE_COLOR",
+       "link": 0
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 671815281,
+       "hash_b": 2213911904,
+       "name": "TITLE_CHANGE_COLOR",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 402830947,
+       "hash_b": 325380388,
+       "name": "TITLE_REMOVES_PARTY",
+       "link": 0
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 665262164,
+       "hash_b": 4137742447,
+       "name": "TITLE_REMOVES_PARTY_FAILURE",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 1774111504,
+       "hash_b": 3805370926,
+       "name": "TITLE_RECEIPT_FAILURE",
+       "link": 44
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 1721593548,
+       "hash_b": 4191024513,
+       "name": "TITLE_EMPTY_ITEM_PLACE",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 992512112,
+       "hash_b": 3715594773,
+       "name": "TITLE_REINFORCE_FAILURE",
+       "link": 99
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 1087410994,
+       "hash_b": 1102027744,
+       "name": "DIALOG_GET_ARMS_POINT",
+       "link": 45
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 1679799241,
+       "hash_b": 652519852,
+       "name": "TITLE_REQUEST_FAILURE",
+       "link": 225
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 2362404872,
+       "hash_b": 1558790501,
+       "name": "DIALOG_GET_GRADE_UP",
+       "link": 0
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 1853935605,
+       "hash_b": 213920476,
+       "name": "DIALOG_CRAFT_LV_UP",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 4112287824,
+       "hash_b": 3928696315,
+       "name": "TAB_UNOPENED",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 2730490467,
+       "hash_b": 1862116717,
+       "name": "TITLE_MONEY_INSUFFICIENT",
+       "link": 16
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 178244063,
+       "hash_b": 1457426977,
+       "name": "TITLE_EQUIP_CREST_FAILURE",
+       "link": 32
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 3514422717,
+       "hash_b": 447292308,
+       "name": "TITLE_BREAK_CREST_FAILURE",
+       "link": 12
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 4038988487,
+       "hash_b": 1477094585,
+       "name": "TITLE_EQUIP_CREST_SUCCESS",
+       "link": 66
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 727191205,
+       "hash_b": 343743756,
+       "name": "TITLE_BREAK_CREST_SUCCESS",
+       "link": 95
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 3544015433,
+       "hash_b": 1883979821,
+       "name": "TITLE_CHANGE_COLOR_FAILURE",
+       "link": 0
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 1198701805,
+       "hash_b": 266855616,
+       "name": "TITLE_CHANGE_COLOR_SUCCESS",
+       "link": 176
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 3534588785,
+       "hash_b": 3741138876,
+       "name": "TITLE_PAWN_INFO_FAILURE",
+       "link": 0
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 214394721,
+       "hash_b": 835587301,
+       "name": "DIALOG_POINT_ASSIGN_FAILURE",
+       "link": 192
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 2880574219,
+       "hash_b": 361169298,
+       "name": "TITLE_CRAFT_INFO_FAILURE",
+       "link": 0
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 2567668526,
+       "hash_b": 4258570560,
+       "name": "TITLE_RECEIPT_SUCCESS",
+       "link": 0
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 985191368,
+       "hash_b": 4063979291,
+       "name": "TITLE_ITEM_INFO_FAILURE",
+       "link": 0
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 3241751104,
+       "hash_b": 1745690088,
+       "name": "TITLE_CRAFT_STOP_FAILURE",
+       "link": 73
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 251833748,
+       "hash_b": 322224097,
+       "name": "DIALOG_RECEIPT_FAILURE",
+       "link": 0
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 3011279453,
+       "hash_b": 3692802781,
+       "name": "TITLE_ARRANGEMENT_ITEM",
+       "link": 86
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 4262470940,
+       "hash_b": 397285259,
+       "name": "TITLE_GET_ITEM",
+       "link": 0
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 3860098116,
+       "hash_b": 3192530598,
+       "name": "TITLE_GET_NO_ITEM",
+       "link": 71
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 1740878908,
+       "hash_b": 956236728,
+       "name": "MENU_SITUATION",
+       "link": 0
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 2349388719,
+       "hash_b": 1590843140,
+       "name": "HEADING_NEED_ITEM",
+       "link": 0
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 3530962340,
+       "hash_b": 1647484354,
+       "name": "HEADING_COST_BASE",
+       "link": 94
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 4273243279,
+       "hash_b": 584565034,
+       "name": "HEADING_COST_CUT",
+       "link": 0
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 1987313564,
+       "hash_b": 3117198439,
+       "name": "REMAINING_MAKE_TIME_MINUTE",
+       "link": 92
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 480580876,
+       "hash_b": 3112533204,
+       "name": "TAB_MATERIAL_ITEM",
+       "link": 17
+      },
+      {
+       "index": 134,
+       "same_hash_different_name": false,
+       "hash_a": 30508613,
+       "hash_b": 1841621909,
+       "name": "TAB_USE_ITEM",
+       "link": 13
+      },
+      {
+       "index": 135,
+       "same_hash_different_name": false,
+       "hash_a": 1222812936,
+       "hash_b": 226692956,
+       "name": "GUIDE_SELECT_ADD_ITEM",
+       "link": 248
+      },
+      {
+       "index": 136,
+       "same_hash_different_name": false,
+       "hash_a": 1685298340,
+       "hash_b": 743182922,
+       "name": "ROW_HAVE",
+       "link": 0
+      },
+      {
+       "index": 137,
+       "same_hash_different_name": false,
+       "hash_a": 1748880360,
+       "hash_b": 674127461,
+       "name": "GUIDE_SELECT_COLOR_ITEM",
+       "link": 0
+      },
+      {
+       "index": 138,
+       "same_hash_different_name": false,
+       "hash_a": 1865209211,
+       "hash_b": 531689687,
+       "name": "CRAFT_LEVEL_VAL",
+       "link": 131
+      },
+      {
+       "index": 139,
+       "same_hash_different_name": false,
+       "hash_a": 3721460817,
+       "hash_b": 621937199,
+       "name": "CRAFT_BUTTON_COMPLETE",
+       "link": 0
+      },
+      {
+       "index": 140,
+       "same_hash_different_name": false,
+       "hash_a": 3563594205,
+       "hash_b": 1785257042,
+       "name": "NOTICE_GRADE_MAX",
+       "link": 0
+      },
+      {
+       "index": 141,
+       "same_hash_different_name": false,
+       "hash_a": 1235069088,
+       "hash_b": 887056803,
+       "name": "CRAFT_BUTTON_EXAM_BEGIN",
+       "link": 21
+      },
+      {
+       "index": 142,
+       "same_hash_different_name": false,
+       "hash_a": 1760965196,
+       "hash_b": 757544164,
+       "name": "ROW_POINT",
+       "link": 0
+      },
+      {
+       "index": 143,
+       "same_hash_different_name": false,
+       "hash_a": 1612243471,
+       "hash_b": 185290596,
+       "name": "ORDER_HEADER_CRAFT_ITEM",
+       "link": 228
+      },
+      {
+       "index": 144,
+       "same_hash_different_name": false,
+       "hash_a": 983956221,
+       "hash_b": 1130459442,
+       "name": "ORDER_HEADER_CRAFT_MEMBER",
+       "link": 19
+      },
+      {
+       "index": 145,
+       "same_hash_different_name": false,
+       "hash_a": 837106052,
+       "hash_b": 2748812695,
+       "name": "ORDER_HEADER_ADD_ITEM",
+       "link": 243
+      },
+      {
+       "index": 146,
+       "same_hash_different_name": false,
+       "hash_a": 4176965701,
+       "hash_b": 3855436851,
+       "name": "HEADING_CUSTOMIZE_TARGET",
+       "link": 0
+      },
+      {
+       "index": 147,
+       "same_hash_different_name": false,
+       "hash_a": 4089987279,
+       "hash_b": 3861953660,
+       "name": "HEADING_CUSTOMIZE_PAWN",
+       "link": 0
+      },
+      {
+       "index": 148,
+       "same_hash_different_name": false,
+       "hash_a": 926456827,
+       "hash_b": 3947696292,
+       "name": "HEADING_CREST_ITEM",
+       "link": 0
+      },
+      {
+       "index": 149,
+       "same_hash_different_name": false,
+       "hash_a": 491526867,
+       "hash_b": 1275728271,
+       "name": "HEADING_COLOR_ITEM",
+       "link": 78
+      },
+      {
+       "index": 150,
+       "same_hash_different_name": false,
+       "hash_a": 797063173,
+       "hash_b": 1467073096,
+       "name": "ROW_PROGRESS",
+       "link": 226
+      },
+      {
+       "index": 151,
+       "same_hash_different_name": false,
+       "hash_a": 1370525964,
+       "hash_b": 937199735,
+       "name": "ROW_MAKE_ITEM",
+       "link": 0
+      },
+      {
+       "index": 152,
+       "same_hash_different_name": false,
+       "hash_a": 3386487612,
+       "hash_b": 2273810615,
+       "name": "CRAFT_VAL_NONE",
+       "link": 0
+      },
+      {
+       "index": 153,
+       "same_hash_different_name": false,
+       "hash_a": 3879955502,
+       "hash_b": 2672735218,
+       "name": "CRAFT_PLUS_VAL",
+       "link": 0
+      },
+      {
+       "index": 154,
+       "same_hash_different_name": false,
+       "hash_a": 1613947256,
+       "hash_b": 1763334602,
+       "name": "GUIDE_SELECT_LEADER_PAWN",
+       "link": 20
+      },
+      {
+       "index": 155,
+       "same_hash_different_name": false,
+       "hash_a": 3962414248,
+       "hash_b": 1691473666,
+       "name": "GUIDE_SELECT_ASSISTANT_PAWN",
+       "link": 0
+      },
+      {
+       "index": 156,
+       "same_hash_different_name": false,
+       "hash_a": 1228463136,
+       "hash_b": 814492453,
+       "name": "GUIDE_SELECT_ADD_POINT_PAWN",
+       "link": 0
+      },
+      {
+       "index": 157,
+       "same_hash_different_name": false,
+       "hash_a": 1493172376,
+       "hash_b": 2062372441,
+       "name": "EXAM_RECEIPE_TITLE",
+       "link": 91
+      },
+      {
+       "index": 158,
+       "same_hash_different_name": false,
+       "hash_a": 3925825096,
+       "hash_b": 4167780239,
+       "name": "EXAM_RESULT_PARAM",
+       "link": 0
+      },
+      {
+       "index": 159,
+       "same_hash_different_name": false,
+       "hash_a": 842886393,
+       "hash_b": 796889752,
+       "name": "CRAFT_DETAIL_ITEM_RANK",
+       "link": 0
+      },
+      {
+       "index": 160,
+       "same_hash_different_name": false,
+       "hash_a": 3579289230,
+       "hash_b": 3201074534,
+       "name": "CRAFT_DETAIL_XP_VAL",
+       "link": 0
+      },
+      {
+       "index": 161,
+       "same_hash_different_name": false,
+       "hash_a": 1244212863,
+       "hash_b": 1823087407,
+       "name": "CRAFT_DETAIL_BAZAAR",
+       "link": 0
+      },
+      {
+       "index": 162,
+       "same_hash_different_name": false,
+       "hash_a": 3110711008,
+       "hash_b": 1894137798,
+       "name": "CRAFT_DETAIL_ENABLE_CREST",
+       "link": 0
+      },
+      {
+       "index": 163,
+       "same_hash_different_name": false,
+       "hash_a": 3237569667,
+       "hash_b": 1901457839,
+       "name": "ROW_LIST_CATEGORY",
+       "link": 0
+      },
+      {
+       "index": 164,
+       "same_hash_different_name": false,
+       "hash_a": 4065316459,
+       "hash_b": 600750032,
+       "name": "RECIPE_CATE_USE_ITEM_HP",
+       "link": 0
+      },
+      {
+       "index": 165,
+       "same_hash_different_name": false,
+       "hash_a": 1961057597,
+       "hash_b": 3324484564,
+       "name": "RECIPE_CATE_USE_ITEM_ST",
+       "link": 46
+      },
+      {
+       "index": 166,
+       "same_hash_different_name": false,
+       "hash_a": 1719235647,
+       "hash_b": 1998385268,
+       "name": "RECIPE_CATE_USE_ITEM_REPAIR",
+       "link": 30
+      },
+      {
+       "index": 167,
+       "same_hash_different_name": false,
+       "hash_a": 2064976015,
+       "hash_b": 1274074511,
+       "name": "RECIPE_CATE_USE_ITEM_ENCHANT",
+       "link": 0
+      },
+      {
+       "index": 168,
+       "same_hash_different_name": false,
+       "hash_a": 3560137329,
+       "hash_b": 1417459218,
+       "name": "RECIPE_CATE_USE_ITEM_THROW",
+       "link": 0
+      },
+      {
+       "index": 169,
+       "same_hash_different_name": false,
+       "hash_a": 2316455235,
+       "hash_b": 1817358098,
+       "name": "RECIPE_CATE_USE_ITEM_KEY",
+       "link": 152
+      },
+      {
+       "index": 170,
+       "same_hash_different_name": false,
+       "hash_a": 2487515402,
+       "hash_b": 3796255090,
+       "name": "RECIPE_CATE_USE_ITEM_JOB",
+       "link": 0
+      },
+      {
+       "index": 171,
+       "same_hash_different_name": false,
+       "hash_a": 3681184036,
+       "hash_b": 1448309459,
+       "name": "RECIPE_CATE_MATERIAL_INGOT",
+       "link": 165
+      },
+      {
+       "index": 172,
+       "same_hash_different_name": false,
+       "hash_a": 3716399998,
+       "hash_b": 2703044319,
+       "name": "RECIPE_CATE_MATERIAL_CLOTH",
+       "link": 0
+      },
+      {
+       "index": 173,
+       "same_hash_different_name": false,
+       "hash_a": 1392443719,
+       "hash_b": 95567766,
+       "name": "RECIPE_CATE_MATERIAL_THREAD",
+       "link": 39
+      },
+      {
+       "index": 174,
+       "same_hash_different_name": false,
+       "hash_a": 4088656859,
+       "hash_b": 1107765351,
+       "name": "RECIPE_CATE_MATERIAL_SCROLL",
+       "link": 0
+      },
+      {
+       "index": 175,
+       "same_hash_different_name": false,
+       "hash_a": 698667561,
+       "hash_b": 3665736708,
+       "name": "RECIPE_CATE_MATERIAL_STRENGTH_WEP",
+       "link": 0
+      },
+      {
+       "index": 176,
+       "same_hash_different_name": false,
+       "hash_a": 4252478136,
+       "hash_b": 565347405,
+       "name": "RECIPE_CATE_MATERIAL_STRENGTH_ARMOR",
+       "link": 90
+      },
+      {
+       "index": 177,
+       "same_hash_different_name": false,
+       "hash_a": 3862068674,
+       "hash_b": 1485811904,
+       "name": "ROW_MAKE",
+       "link": 244
+      },
+      {
+       "index": 178,
+       "same_hash_different_name": false,
+       "hash_a": 1812913945,
+       "hash_b": 1128387041,
+       "name": "CRAFT_NUM_CLASS_S",
+       "link": 0
+      },
+      {
+       "index": 179,
+       "same_hash_different_name": false,
+       "hash_a": 3115573449,
+       "hash_b": 3624717043,
+       "name": "CRAFT_NUM_CRAFTLV",
+       "link": 0
+      },
+      {
+       "index": 180,
+       "same_hash_different_name": false,
+       "hash_a": 4289595429,
+       "hash_b": 3726068931,
+       "name": "CRAFT_OVERUP_CRAFTLV",
+       "link": 35
+      },
+      {
+       "index": 181,
+       "same_hash_different_name": false,
+       "hash_a": 660674373,
+       "hash_b": 4092679406,
+       "name": "CRAFT_SET_ASSISTANT",
+       "link": 8
+      },
+      {
+       "index": 182,
+       "same_hash_different_name": false,
+       "hash_a": 3436648993,
+       "hash_b": 1549426613,
+       "name": "CRAFT_NUM_TO_NUM",
+       "link": 0
+      },
+      {
+       "index": 183,
+       "same_hash_different_name": false,
+       "hash_a": 542117026,
+       "hash_b": 1135356842,
+       "name": "CRAFT_NUM_CLASS_D",
+       "link": 146
+      },
+      {
+       "index": 184,
+       "same_hash_different_name": false,
+       "hash_a": 3032521162,
+       "hash_b": 2419653288,
+       "name": "CRAFT_NUM_CLASS_A",
+       "link": 40
+      },
+      {
+       "index": 185,
+       "same_hash_different_name": false,
+       "hash_a": 3343848722,
+       "hash_b": 1751402601,
+       "name": "CRAFT_NUM_CLASS_B",
+       "link": 0
+      },
+      {
+       "index": 186,
+       "same_hash_different_name": false,
+       "hash_a": 1595577189,
+       "hash_b": 1068489174,
+       "name": "CRAFT_NUM_CLASS_C",
+       "link": 54
+      },
+      {
+       "index": 187,
+       "same_hash_different_name": false,
+       "hash_a": 2323486052,
+       "hash_b": 3207638395,
+       "name": "CRAFT_UPGRADE_EQUIP_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 188,
+       "same_hash_different_name": false,
+       "hash_a": 314343676,
+       "hash_b": 1223661176,
+       "name": "CRAFT_COLOR_EQUIP_NOTHING",
+       "link": -1
+      },
+      {
+       "index": 189,
+       "same_hash_different_name": false,
+       "hash_a": 774601046,
+       "hash_b": 937616502,
+       "name": "CRAFT_CREST_EQUIP_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 190,
+       "same_hash_different_name": false,
+       "hash_a": 1078617324,
+       "hash_b": 2145918546,
+       "name": "CRAFT_MATERIAL_NOTHING",
+       "link": 132
+      },
+      {
+       "index": 191,
+       "same_hash_different_name": false,
+       "hash_a": 3423391110,
+       "hash_b": 3091043077,
+       "name": "CRAFT_COLOR_ITEM_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 192,
+       "same_hash_different_name": false,
+       "hash_a": 2755771893,
+       "hash_b": 1063951951,
+       "name": "CRAFT_PAWN_NO_ONE",
+       "link": 34
+      },
+      {
+       "index": 193,
+       "same_hash_different_name": false,
+       "hash_a": 958681158,
+       "hash_b": 868177534,
+       "name": "CRAFT_MAKE_ITEM_NOTHING",
+       "link": 137
+      },
+      {
+       "index": 194,
+       "same_hash_different_name": false,
+       "hash_a": 3440795814,
+       "hash_b": 3730349431,
+       "name": "CRAFT_MAKING_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 195,
+       "same_hash_different_name": false,
+       "hash_a": 461147466,
+       "hash_b": 296521073,
+       "name": "CRAFT_BTGUID_DISPAWN",
+       "link": 64
+      },
+      {
+       "index": 196,
+       "same_hash_different_name": false,
+       "hash_a": 14517398,
+       "hash_b": 1028435109,
+       "name": "CRAFT_BTGUID_DISMATERIAL",
+       "link": 0
+      },
+      {
+       "index": 197,
+       "same_hash_different_name": false,
+       "hash_a": 95221561,
+       "hash_b": 4142281768,
+       "name": "CRAFT_BTGUID_DISCREST",
+       "link": 0
+      },
+      {
+       "index": 198,
+       "same_hash_different_name": false,
+       "hash_a": 1408327107,
+       "hash_b": 2894218457,
+       "name": "CRAFT_MAKING_CONTINUE",
+       "link": 0
+      },
+      {
+       "index": 199,
+       "same_hash_different_name": false,
+       "hash_a": 3250939276,
+       "hash_b": 3406132125,
+       "name": "CRAFT_FINISHED",
+       "link": 0
+      },
+      {
+       "index": 200,
+       "same_hash_different_name": false,
+       "hash_a": 1906453847,
+       "hash_b": 661950702,
+       "name": "REMAINING_MAKE_TIME_HOUR",
+       "link": 119
+      },
+      {
+       "index": 201,
+       "same_hash_different_name": false,
+       "hash_a": 4221044019,
+       "hash_b": 113935036,
+       "name": "TAB_CLASS_UP_EXAM",
+       "link": 0
+      },
+      {
+       "index": 202,
+       "same_hash_different_name": false,
+       "hash_a": 2557491834,
+       "hash_b": 133259299,
+       "name": "CATEGORY_CLASS_UP_EXAM",
+       "link": 0
+      },
+      {
+       "index": 203,
+       "same_hash_different_name": false,
+       "hash_a": 2460187334,
+       "hash_b": 2825937316,
+       "name": "MSG_NO_CLASS_UP_EXAM",
+       "link": 0
+      },
+      {
+       "index": 204,
+       "same_hash_different_name": false,
+       "hash_a": 2750810202,
+       "hash_b": 2574468386,
+       "name": "GUIDE_MSG_CHARACTER_CHANGE",
+       "link": 85
+      },
+      {
+       "index": 205,
+       "same_hash_different_name": false,
+       "hash_a": 1093489140,
+       "hash_b": 2839990429,
+       "name": "TITLE_MSG_CHARACTER_CHANGE",
+       "link": 113
+      },
+      {
+       "index": 206,
+       "same_hash_different_name": false,
+       "hash_a": 2339517442,
+       "hash_b": 1991605792,
+       "name": "RECIPE_CATE_MATERIAL_OTHER",
+       "link": 0
+      },
+      {
+       "index": 207,
+       "same_hash_different_name": false,
+       "hash_a": 2646350184,
+       "hash_b": 3698526162,
+       "name": "DIALOG_GET_XP_EX",
+       "link": 194
+      },
+      {
+       "index": 208,
+       "same_hash_different_name": false,
+       "hash_a": 257049794,
+       "hash_b": 1986642599,
+       "name": "EX_CHARGE_UNIT",
+       "link": 0
+      },
+      {
+       "index": 209,
+       "same_hash_different_name": false,
+       "hash_a": 670193988,
+       "hash_b": 3619936966,
+       "name": "COLOR_CHANGE_DISABLE",
+       "link": 0
+      },
+      {
+       "index": 210,
+       "same_hash_different_name": false,
+       "hash_a": 3225039203,
+       "hash_b": 3162665205,
+       "name": "CATEGORY_FURNITURE",
+       "link": 0
+      },
+      {
+       "index": 211,
+       "same_hash_different_name": false,
+       "hash_a": 99321818,
+       "hash_b": 280963269,
+       "name": "CRAFT_FURNITURE_NOTHING",
+       "link": 0
+      },
+      {
+       "index": 212,
+       "same_hash_different_name": false,
+       "hash_a": 354820744,
+       "hash_b": 1580597047,
+       "name": "ERROR_CANT_MAKE_FURNITURE",
+       "link": 10
+      },
+      {
+       "index": 213,
+       "same_hash_different_name": false,
+       "hash_a": 1779081429,
+       "hash_b": 3751041429,
+       "name": "DIALOG_USE_FUNITURE_GUIDE",
+       "link": 93
+      },
+      {
+       "index": 214,
+       "same_hash_different_name": false,
+       "hash_a": 131903859,
+       "hash_b": 581342971,
+       "name": "RECIPE_CATE_MATERIAL_AREA",
+       "link": 61
+      },
+      {
+       "index": 215,
+       "same_hash_different_name": false,
+       "hash_a": 2280085713,
+       "hash_b": 897927194,
+       "name": "DIALOG_CONFIRM_CHOICE_CREATION_TYPE",
+       "link": 0
+      },
+      {
+       "index": 216,
+       "same_hash_different_name": false,
+       "hash_a": 3139795966,
+       "hash_b": 2252994153,
+       "name": "DIALOG_CONFIRM_TYPE_START",
+       "link": 38
+      },
+      {
+       "index": 217,
+       "same_hash_different_name": false,
+       "hash_a": 1635835654,
+       "hash_b": 4045914167,
+       "name": "DIALOG_CONFIRM_TYPE_EX_CREATE",
+       "link": 0
+      },
+      {
+       "index": 218,
+       "same_hash_different_name": false,
+       "hash_a": 2552306324,
+       "hash_b": 291146079,
+       "name": "DIALOG_CONFIRM_EX_CREATE",
+       "link": 123
+      },
+      {
+       "index": 219,
+       "same_hash_different_name": false,
+       "hash_a": 2412144758,
+       "hash_b": 4248391733,
+       "name": "DIALOG_EX_CREATE",
+       "link": 59
+      },
+      {
+       "index": 220,
+       "same_hash_different_name": false,
+       "hash_a": 1782887936,
+       "hash_b": 1147615762,
+       "name": "DIALOG_CONFIRM_EX_CREATE_ERROR",
+       "link": 205
+      },
+      {
+       "index": 221,
+       "same_hash_different_name": false,
+       "hash_a": 433433691,
+       "hash_b": 2804791641,
+       "name": "DIALOG_CONFIRM_TYPE_JUMP_ONLINESHOP",
+       "link": 0
+      },
+      {
+       "index": 222,
+       "same_hash_different_name": false,
+       "hash_a": 2721988778,
+       "hash_b": 2973793674,
+       "name": "DIALOG_CONFIRM_CHOICE_STOP_TYPE",
+       "link": 0
+      },
+      {
+       "index": 223,
+       "same_hash_different_name": false,
+       "hash_a": 2316190095,
+       "hash_b": 1762089153,
+       "name": "DIALOG_CONFIRM_TYPE_STOP",
+       "link": 0
+      },
+      {
+       "index": 224,
+       "same_hash_different_name": false,
+       "hash_a": 2564845685,
+       "hash_b": 1476255221,
+       "name": "ANALYZE_RESULT",
+       "link": 221
+      },
+      {
+       "index": 225,
+       "same_hash_different_name": false,
+       "hash_a": 3119343637,
+       "hash_b": 4237393705,
+       "name": "ANALYZE_SPEED",
+       "link": 0
+      },
+      {
+       "index": 226,
+       "same_hash_different_name": false,
+       "hash_a": 2320017096,
+       "hash_b": 2626152781,
+       "name": "ANALYZE_UPGRADE",
+       "link": 0
+      },
+      {
+       "index": 227,
+       "same_hash_different_name": false,
+       "hash_a": 764367655,
+       "hash_b": 3214846252,
+       "name": "ANALYZE_GREAT_SUCCESS",
+       "link": 160
+      },
+      {
+       "index": 228,
+       "same_hash_different_name": false,
+       "hash_a": 1901532759,
+       "hash_b": 1735648705,
+       "name": "ANALYZE_INCREASE",
+       "link": 0
+      },
+      {
+       "index": 229,
+       "same_hash_different_name": false,
+       "hash_a": 1491051586,
+       "hash_b": 4001452765,
+       "name": "ANALYZE_COST_CUT",
+       "link": 240
+      },
+      {
+       "index": 230,
+       "same_hash_different_name": false,
+       "hash_a": 1910665343,
+       "hash_b": 2626084343,
+       "name": "ANALYZE_ALWAYS_GREAT_SUCCESS",
+       "link": 7
+      },
+      {
+       "index": 231,
+       "same_hash_different_name": false,
+       "hash_a": 3654719330,
+       "hash_b": 935883594,
+       "name": "ANALYZE_ALWAYS_INCREASE",
+       "link": 0
+      },
+      {
+       "index": 232,
+       "same_hash_different_name": false,
+       "hash_a": 2294165784,
+       "hash_b": 1926729292,
+       "name": "ANALYZE_COST_CUT_MUCH",
+       "link": 0
+      },
+      {
+       "index": 233,
+       "same_hash_different_name": false,
+       "hash_a": 3347919500,
+       "hash_b": 3885373861,
+       "name": "CREATE_TIMES_WARNING",
+       "link": 0
+      },
+      {
+       "index": 234,
+       "same_hash_different_name": false,
+       "hash_a": 1816384688,
+       "hash_b": 3025043646,
+       "name": "HEADING_CREATE_TIMES",
+       "link": 118
+      },
+      {
+       "index": 235,
+       "same_hash_different_name": false,
+       "hash_a": 774183672,
+       "hash_b": 26052826,
+       "name": "ANALYZE_BUTTON",
+       "link": 167
+      },
+      {
+       "index": 236,
+       "same_hash_different_name": false,
+       "hash_a": 4277057500,
+       "hash_b": 967426951,
+       "name": "ERROR_SHORTAGE_MATERIAL",
+       "link": 0
+      },
+      {
+       "index": 237,
+       "same_hash_different_name": false,
+       "hash_a": 1625375980,
+       "hash_b": 2753758549,
+       "name": "ERROR_SHORTAGE_MONEY",
+       "link": 162
+      },
+      {
+       "index": 238,
+       "same_hash_different_name": false,
+       "hash_a": 2101797432,
+       "hash_b": 3437030587,
+       "name": "ERROR_SHORTAGE_CRAFT_NUM",
+       "link": 0
+      },
+      {
+       "index": 239,
+       "same_hash_different_name": false,
+       "hash_a": 3482109720,
+       "hash_b": 540612948,
+       "name": "ITEM_CREATE_TIMES",
+       "link": 0
+      },
+      {
+       "index": 240,
+       "same_hash_different_name": false,
+       "hash_a": 1829301546,
+       "hash_b": 4107058938,
+       "name": "ERROR_CREST_CANNOT_BREAK",
+       "link": 0
+      },
+      {
+       "index": 241,
+       "same_hash_different_name": false,
+       "hash_a": 965901107,
+       "hash_b": 104401957,
+       "name": "PERFORMANCE_NO_EFFECT",
+       "link": 140
+      },
+      {
+       "index": 242,
+       "same_hash_different_name": false,
+       "hash_a": 3542250332,
+       "hash_b": 3477769382,
+       "name": "BT_CHECK_CHEST",
+       "link": 0
+      },
+      {
+       "index": 243,
+       "same_hash_different_name": false,
+       "hash_a": 2369034870,
+       "hash_b": 2771026664,
+       "name": "DIALOG_CHECKING_CHEST",
+       "link": 0
+      },
+      {
+       "index": 244,
+       "same_hash_different_name": false,
+       "hash_a": 3988294249,
+       "hash_b": 3012086525,
+       "name": "ANNOUNCE_CHECK_NG_CHEST",
+       "link": 122
+      },
+      {
+       "index": 245,
+       "same_hash_different_name": false,
+       "hash_a": 3416946241,
+       "hash_b": 2447931063,
+       "name": "TAB_SPECIAL",
+       "link": 139
+      },
+      {
+       "index": 246,
+       "same_hash_different_name": false,
+       "hash_a": 3955440661,
+       "hash_b": 3209008558,
+       "name": "DIALOG_CONFIRM_GP_CREATE",
+       "link": 0
+      },
+      {
+       "index": 247,
+       "same_hash_different_name": false,
+       "hash_a": 1932706269,
+       "hash_b": 2337794886,
+       "name": "DIALOG_CONFIRM_GP_REINFORCE",
+       "link": 3
+      },
+      {
+       "index": 248,
+       "same_hash_different_name": false,
+       "hash_a": 2584630734,
+       "hash_b": 4182887321,
+       "name": "DIALOG_CONFIRM_GP_LACK_ERROR",
+       "link": 199
+      }
+     ],
+     "messages": [
+      "Craft",
+      "Craft",
+      "Craft Status",
+      "Craft Item",
+      "Enhance Equipment",
+      "Mount Crest",
+      "Change Color",
+      "Production Status",
+      "Pawn",
+      "Name",
+      "Status",
+      "Standby",
+      "Crafting",
+      "Crafting (Complete)",
+      "Party",
+      "Lost",
+      "Cancel",
+      "Item List",
+      "Created Item",
+      "Created Item",
+      "Craft Member",
+      "Leader",
+      "Assistant",
+      "Refining Material",
+      "Start",
+      "Pawn List",
+      "Main",
+      "Support",
+      "Name",
+      "Craft LV.",
+      "Status",
+      "Limit",
+      "Performance",
+      "Production Speed",
+      "Equip Enhancement",
+      "Equipment Quality",
+      "Consumable Quantity",
+      "Cost Performance",
+      "Status",
+      "∞",
+      "Required",
+      "Crafting Cost",
+      "Crafting Time",
+      "Experience",
+      "Quantity",
+      "Material Name",
+      "Are you sure you want to craft this item?",
+      "Crafting has begun.",
+      "Weapons",
+      "Armor",
+      "Almost Finished",
+      "Please select the item to create.",
+      "Please select the equipment to enhance.",
+      "Please select the equipment to mount a crest onto.",
+      "Please select the equipment you want to color change.",
+      "Progress List",
+      "Details",
+      "Finished!",
+      "All",
+      "Put in Storage",
+      "Success!",
+      "Created an item",
+      "Accept",
+      "<NAME ITEM> x<VAL> obtained.",
+      "For being the craft leader, <NAME PAWN>\r\nhas gained <VAL XP> crafting experience.",
+      "Remaining Points",
+      "Craft Status",
+      "Crafters have returned to standby.",
+      "Are you sure you want to stop crafting?\r\n<COL aa1414>※Materials and crafting cost will be lost.</COL>",
+      "The craft was canceled.",
+      "<NAME PAWN> has reached craft level <VAL>.\r\nThey acquired <VAL> crafting skill points.",
+      "Are you sure you want to allocate the\r\ncrafting skill points?",
+      "Crafting skill points allocated.",
+      "Enhanced Item",
+      "Enhancement Points",
+      "Enhance",
+      "Are you sure you want to enhance this item?",
+      "Item has been enhanced.",
+      "Grade UP!",
+      "Crest Break",
+      "Crest",
+      "Mount Crest",
+      "Mount Crest",
+      "Slot 1",
+      "Slot 2",
+      "Slot 3",
+      "Slot 4",
+      "Select Crest",
+      "Are you sure you want to equip the crests?",
+      "Crest Set!",
+      "The crest has been equipped.",
+      "Are you sure you want to destroy\r\nthe crest in this slot?",
+      "Crest Break!",
+      "The crest has been destroyed.",
+      "Current Color",
+      "Dye",
+      "New Color",
+      "Change Color",
+      "Are you sure you want to change the color?",
+      "Color Change!",
+      "The color has been changed.",
+      "A selected pawn is in your party.\r\nAre you sure you want them to leave the party\r\nin order to craft?\r\n\r\n<COL aa1414>If there are no main pawns in the party,\r\nsupport pawns will automatically leave\r\nas well.</COL>",
+      "Failed to leave the party.",
+      "Failed to craft item.",
+      "装備強化する場合は、アイテムバッグの素材枠に空き枠を作ってください",
+      "Failed to enhance the equipment.",
+      "装備強化ポイントが<VAL 0>アップしました\r\n現在の装備強化ポイントは<VAL 1>です",
+      "リクエストに失敗しました",
+      "グレードアップしました",
+      "クラフトを指揮していた<NAME PAWN>のクラフトレベルが<VAL 0>になった",
+      "未解放",
+      "所持金が足りません",
+      "クレスト装着に失敗しました",
+      "クレスト破棄に失敗しました",
+      "Crest was successfully equipped",
+      "Crest was successfully destroyed",
+      "カラー変更に失敗しました",
+      "Color change succeeded",
+      "詳細情報取得に失敗しました",
+      "クラフトポイントの割り振りに失敗しました",
+      "クラフト状況取得に失敗しました",
+      "<VAL 0> x <VAL 1>個 が完成しました",
+      "クラフト完成品情報取得に失敗しました",
+      "クラフト中止に失敗しました",
+      "アイテム受け取りに失敗しました",
+      "アイテムバッグ、保管ボックスがいっぱいのため\r\n受け取ることができません\r\n\r\n作成アイテム：<VAL> × <VAL>",
+      "アイテムを受け取りますか？",
+      "受け取れるアイテムはありません",
+      "状況確認",
+      "必要素材 <VAL 0> x <VAL 1>",
+      "基準作成費用<VAL 0>",
+      "補正後作成費用<VAL 0>",
+      "<VAL>m",
+      "Materials",
+      "Usable",
+      "Please select the material you want to add.",
+      "Storage",
+      "使用する染料を選択してください",
+      "<VAL>",
+      "Complete",
+      "グレードがアップしました！\r\nカラー変更ができるようになりました",
+      "受領",
+      "Point",
+      "Craft Item",
+      "Craft Members",
+      "Additional Materials",
+      "Item",
+      "Craft Pawn",
+      "Mount Crest",
+      "Color Item",
+      "Progress",
+      "Item",
+      "None",
+      "<VAL PLUS>",
+      "Please select a craft leader from your main pawns.",
+      "Please select an assistant.",
+      "ポイントを割り振るポーンを選択してください",
+      "Promotion Test Recipe",
+      "Promotion Result",
+      "Item Rank",
+      "<VAL>/<VAL>",
+      "Bazaar",
+      "Crest Slot Available",
+      "Category",
+      "Health Recovery",
+      "Stamina Recovery",
+      "Cure Debilitation",
+      "Stat Increase",
+      "Throwing Item",
+      "Exploration",
+      "Job",
+      "Ingot",
+      "Cloth",
+      "Thread",
+      "Scroll",
+      "Refine (Weapon)",
+      "Refine (Armor)",
+      "Made",
+      "S級",
+      "Craft Level <VAL>",
+      "Craft Level Limit Up",
+      "Assistant Slot Count",
+      "(<VAL>→<VAL>)",
+      "D級",
+      "A級",
+      "B級",
+      "C級",
+      "There is no equipment that be enhanced.",
+      "There is no equipment that can change color.",
+      "There is no equipment that can crests mounted.",
+      "使用できる素材がありません",
+      "使用できる染料がありません",
+      "ポーンを雇っていません",
+      "There are no items that can be created.",
+      "There are no items being crafted.",
+      "Remove Pawn",
+      "精錬材をはずす",
+      "クレストを戻す",
+      "Do you want to enhance the same item again?",
+      "Craft Finished",
+      "<VAL>h",
+      "Special",
+      "Promotion Test",
+      "There is currently no promotion test.",
+      "Change Character",
+      "Please select the character.",
+      "Other",
+      "For being the craft leader, <NAME PAWN>\r\nhas gained <VAL> (+<VAL>) <UNIT XP> crafting\r\nexperience.",
+      " (+<VAL>)",
+      "This item cannot have its color changed.",
+      "Furniture",
+      "There are no furniture recipes.",
+      "Furniture already created or being created cannot be selected",
+      "受け取った家具アイテムは\r\n覚者の自室で配置することができます",
+      "Regional",
+      "Please choose the creation type.",
+      "Create",
+      "Create using Golden Gemstones (immediate completion)",
+      "The item will be created immediately.\r\nThis will consume <COL ffdc78><VAL> Golden Gemstone</COL>.\r\n(You have: <VAL>)",
+      "Item creation complete.",
+      "You do not have enough Golden Gemstones.\r\nCreating this requires <COL ffdc78><VAL> Golden Gemstone</COL>.\r\n(You have: <VAL>)",
+      "Open the Online Shop",
+      "Item production is not yet complete.",
+      "Stop",
+      "Analysis Result (Approximate)",
+      "作業時間<VAL>%OFF",
+      "<VAL>～<VAL>pt",
+      "大成功率<VAL>%",
+      "<VAL>%の確率で+<VAL>個",
+      "Cost <VAL>% OFF",
+      "高品質装備の作成が、特定条件で必ず大成功",
+      "消耗品の生産が必ず大成功",
+      "コストパフォーマンスの効果アップ",
+      "※ Maximum <VAL> times\r\n(will consume the craft number of times)",
+      "Production Times",
+      "Performance Analysis",
+      "素材が足りません",
+      "所持金が足りません",
+      "アシスタントの残りクラフト回数が足りません",
+      "x<VAL> times",
+      "このクレストは破壊できません",
+      "No Effect",
+      "See Storage Chest",
+      "Checking Storage Chest",
+      "格納チェストの参照は＜<OPCS>＞の発動中に使用可能となります",
+      "一時レンタル",
+      "以下の機能を利用しているため、このアイテムを\r\n作成するには、<COL ffdc78>黄金石<VAL>個</COL>が必要です\r\nよろしいですか？\r\n(所持数：<VAL>)",
+      "以下の機能を利用しているため、このアイテムを\r\n強化するには、<COL ffdc78>黄金石<VAL>個</COL>が必要です\r\nよろしいですか？\r\n(所持数：<VAL>)",
+      "黄金石が不足しています\r\n(所持数：<VAL>)"
+     ]
+    }
+   }
+  }
+ }
+}

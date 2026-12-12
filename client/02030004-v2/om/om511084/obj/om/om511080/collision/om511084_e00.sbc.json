@@ -1,0 +1,976 @@
+{
+ "class": "rCollision",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "collision": {
+    "id": 255,
+    "version": {
+     "V2011120600": {
+      "space_division_type_parts": 0,
+      "space_division_type_triangle": 0,
+      "total_modify_num": 0,
+      "total_aabb": [-83.39595, -30.698425, -95.266785, 0.0, 86.555046, 343.21613, 75.162415, 0.0],
+      "parts": [
+       {
+        "bv": [-51.875717, -8.2311325, -95.266785, 0.0, 25.616106, 343.21613, -17.774963, 0.0],
+        "bvh": 0,
+        "grid": 0,
+        "grid_regist_info": 0,
+        "leaf_index": 0,
+        "leaf_num": 27,
+        "triangle_index": 0,
+        "triangle_num": 28,
+        "vertex_index": 0,
+        "vertex_num": 16,
+        "id": 4294967295
+       },
+       {
+        "bv": [-83.39595, -30.698425, -63.396667, 0.0, 86.555046, 24.901611, 75.162415, 0.0],
+        "bvh": 0,
+        "grid": 0,
+        "grid_regist_info": 0,
+        "leaf_index": 27,
+        "leaf_num": 10,
+        "triangle_index": 28,
+        "triangle_num": 10,
+        "vertex_index": 16,
+        "vertex_num": 8,
+        "id": 4294967295
+       }
+      ],
+      "trees": [
+       {
+        "padding": 0,
+        "aabb": [-51.875717, -9.2311325, -95.266785, 0.0, 25.616106, 343.21613, -17.774963, 0.0],
+        "leaf_num": 0,
+        "flg_basic_alloced_multiple": 0,
+        "flg_node_outside_allocate_memory": 0,
+        "nodes": {
+         "Quad": [
+          {
+           "status": 15,
+           "status0": 15,
+           "status1": 15,
+           "status2": 15,
+           "child_index": [1, 3, 8, 10],
+           "padding": 0,
+           "node_aabb": [-51.875717, -51.875717, -51.875717, -42.881027, -9.2311325, -8.2311325, 73.20705, 95.106064, -95.266785, -95.266785, -86.272156, -81.6615, 25.616106, 25.616106, 25.616106, 16.621416, 73.20705, 95.106064, 339.0733, 343.21613, -17.774963, -17.774963, -17.774963, -26.769653]
+          },
+          {
+           "status": 225,
+           "status0": 225,
+           "status1": 225,
+           "status2": 225,
+           "child_index": [2, 14, 10, 18],
+           "padding": 0,
+           "node_aabb": [-51.875717, 25.33156, -51.875717, -51.59117, -9.2311325, -8.2311325, -8.2311325, -8.2311325, -94.9823, -95.266785, -95.266785, -18.05951, 25.33156, 25.616106, 25.33156, 25.616106, 73.20705, 73.20705, 73.20705, 73.20705, -17.774963, -18.05951, -94.9823, -17.774963]
+          },
+          {
+           "status": 80,
+           "status0": 80,
+           "status1": 80,
+           "status2": 80,
+           "child_index": [0, 0, 22, 0],
+           "padding": 0,
+           "node_aabb": [-51.59117, -51.875717, -51.875717, -51.875717, -9.2311325, -9.2311325, -8.2311325, -9.2311325, -94.9823, -95.266785, -94.9823, -95.266785, 25.33156, 25.616106, -51.59117, 25.616106, -7.2311325, 343.21613, 73.20705, 343.21613, -18.05951, -17.774963, -17.774963, -17.774963]
+          },
+          {
+           "status": 15,
+           "status0": 15,
+           "status1": 15,
+           "status2": 15,
+           "child_index": [4, 5, 6, 7],
+           "padding": 0,
+           "node_aabb": [-51.875717, -51.875717, -51.875717, -13.129805, -8.2311325, -8.2311325, 73.20705, 73.20705, -95.266785, -95.266785, -95.266785, -95.266785, 25.616106, 25.616106, -13.129805, 25.616106, 73.20705, 95.106064, 95.106064, 95.106064, -17.774963, -17.774963, -17.774963, -17.774963]
+          },
+          {
+           "status": 80,
+           "status0": 80,
+           "status1": 80,
+           "status2": 80,
+           "child_index": [17, 0, 9, 0],
+           "padding": 0,
+           "node_aabb": [-51.875717, -51.875717, -51.875717, -51.875717, -8.2311325, -8.2311325, -8.2311325, -9.2311325, -18.05951, -95.266785, -95.266785, -95.266785, 25.616106, 25.616106, 25.616106, 25.616106, 73.20705, 95.106064, 73.20705, 343.21613, -17.774963, -17.774963, -94.9823, -17.774963]
+          },
+          {
+           "status": 208,
+           "status0": 208,
+           "status1": 208,
+           "status2": 208,
+           "child_index": [13, 0, 21, 8],
+           "padding": 0,
+           "node_aabb": [25.33156, -51.875717, -51.875717, -51.875717, -8.2311325, -8.2311325, -8.2311325, 73.20705, -95.266785, -95.266785, -95.266785, -95.266785, 25.616106, 25.616106, -51.59117, 25.616106, 73.20705, 95.106064, 73.20705, 95.106064, -17.774963, -17.774963, -17.774963, -86.272156]
+          },
+          {
+           "status": 208,
+           "status0": 208,
+           "status1": 208,
+           "status2": 208,
+           "child_index": [7, 0, 20, 19],
+           "padding": 0,
+           "node_aabb": [-51.875717, -51.875717, -51.875717, -51.875717, 73.20705, -8.2311325, 73.20705, 73.20705, -95.266785, -95.266785, -95.266785, -56.520874, -13.129805, 25.616106, -42.881027, -13.129805, 95.106064, 95.106064, 95.106064, 95.106064, -56.520874, -17.774963, -17.774963, -17.774963]
+          },
+          {
+           "status": 208,
+           "status0": 208,
+           "status1": 208,
+           "status2": 208,
+           "child_index": [12, 0, 11, 15],
+           "padding": 0,
+           "node_aabb": [16.621416, -51.875717, -13.129805, -13.129805, 73.20705, -8.2311325, 73.20705, 73.20705, -95.266785, -95.266785, -95.266785, -56.520874, 25.616106, 25.616106, 25.616106, 25.616106, 95.106064, 95.106064, 95.106064, 95.106064, -17.774963, -17.774963, -56.520874, -17.774963]
+          },
+          {
+           "status": 225,
+           "status0": 225,
+           "status1": 225,
+           "status2": 225,
+           "child_index": [9, 3, 1, 5],
+           "padding": 0,
+           "node_aabb": [-51.875717, -13.129805, -13.129805, -42.881027, 73.20705, 95.106064, 95.106064, 95.106064, -86.272156, -86.272156, -56.520874, -56.520874, 25.616106, 16.621416, 16.621416, -13.129805, 333.23218, 333.23218, 337.4125, 339.0733, -17.774963, -56.520874, -26.769653, -26.769653]
+          },
+          {
+           "status": 80,
+           "status0": 80,
+           "status1": 80,
+           "status2": 80,
+           "child_index": [16, 0, 24, 0],
+           "padding": 0,
+           "node_aabb": [-51.875717, -51.875717, -42.881027, -51.875717, 73.20705, -8.2311325, 95.106064, -9.2311325, -26.769653, -95.266785, -86.272156, -95.266785, 25.616106, 25.616106, -13.129805, 25.616106, 95.106064, 95.106064, 333.23218, 343.21613, -17.774963, -17.774963, -56.520874, -17.774963]
+          },
+          {
+           "status": 90,
+           "status0": 90,
+           "status1": 90,
+           "status2": 90,
+           "child_index": [4, 11, 6, 12],
+           "padding": 0,
+           "node_aabb": [-13.129805, -42.881027, -38.157322, -38.157322, 95.106064, 95.106064, 95.106064, 333.23218, -81.6615, -81.6615, -56.520874, -81.6615, 16.621416, 11.929844, -13.129805, 11.929844, 337.4125, 343.21613, 343.21613, 343.21613, -56.520874, -26.769653, -26.769653, -31.573608]
+          },
+          {
+           "status": 80,
+           "status0": 80,
+           "status1": 80,
+           "status2": 80,
+           "child_index": [23, 0, 2, 0],
+           "padding": 0,
+           "node_aabb": [-42.881027, -42.881027, -13.129805, -42.881027, 95.106064, 95.106064, 95.106064, 95.106064, -81.6615, -81.6615, -56.520874, -81.6615, -13.129805, 11.929844, 11.929844, 16.621416, 339.0733, 343.21613, 343.21613, 343.21613, -56.520874, -26.769653, -26.769653, -26.769653]
+          },
+          {
+           "status": 80,
+           "status0": 80,
+           "status1": 80,
+           "status2": 80,
+           "child_index": [25, 0, 26, 0],
+           "padding": 0,
+           "node_aabb": [-13.129805, -42.881027, -38.157322, -38.157322, 333.23218, 95.106064, 333.23218, 333.23218, -81.6615, -81.6615, -81.6615, -81.6615, 11.929844, 11.929844, -13.129805, 11.929844, 343.21613, 343.21613, 343.21613, 343.21613, -31.573608, -26.769653, -31.573608, -31.573608]
+          }
+         ]
+        }
+       },
+       {
+        "padding": 0,
+        "aabb": [-83.39595, -30.698425, -63.396667, 0.0, 86.555046, 24.901611, 75.162415, 0.0],
+        "leaf_num": 0,
+        "flg_basic_alloced_multiple": 0,
+        "flg_node_outside_allocate_memory": 0,
+        "nodes": {
+         "Quad": [
+          {
+           "status": 15,
+           "status0": 15,
+           "status1": 15,
+           "status2": 15,
+           "child_index": [1, 2, 3, 4],
+           "padding": 0,
+           "node_aabb": [-83.39595, -83.39595, -69.228584, -57.148083, -30.698425, -7.563141, -30.698425, -30.118347, -63.396667, -63.396667, -63.396667, -63.396667, 86.555046, 79.178314, 86.555046, 86.555046, -3.546051, 24.901611, 24.901611, 23.458893, 75.162415, 75.162415, 75.162415, 75.162415]
+          },
+          {
+           "status": 80,
+           "status0": 80,
+           "status1": 80,
+           "status2": 80,
+           "child_index": [2, 0, 0, 0],
+           "padding": 0,
+           "node_aabb": [-83.39595, -83.39595, -69.228584, -83.39595, -30.698425, -30.698425, -30.698425, -30.698425, -63.396667, -63.396667, -39.12567, -63.396667, 79.178314, 86.555046, 86.555046, 86.555046, -3.546051, 24.901611, -7.563126, 24.901611, 51.328552, 75.162415, 75.162415, 75.162415]
+          },
+          {
+           "status": 80,
+           "status0": 80,
+           "status1": 80,
+           "status2": 80,
+           "child_index": [7, 0, 4, 0],
+           "padding": 0,
+           "node_aabb": [-83.39595, -83.39595, -66.57471, -83.39595, -7.563141, -7.563141, -7.563126, -30.698425, -63.396667, -63.396667, -33.917603, -63.396667, 79.178314, 79.178314, 71.82682, 86.555046, 24.901611, 24.901611, 24.901611, 24.901611, 48.467896, 75.162415, 75.162415, 75.162415]
+          },
+          {
+           "status": 208,
+           "status0": 208,
+           "status1": 208,
+           "status2": 208,
+           "child_index": [6, 0, 5, 3],
+           "padding": 0,
+           "node_aabb": [-66.57471, -83.39595, -57.148083, -69.228584, -3.546051, -7.563141, -7.563141, -30.698425, -63.396667, -63.396667, -33.917603, -63.396667, 79.178314, 79.178314, 77.73217, 86.555046, 24.901611, 24.901611, 23.458893, -3.546051, 48.467896, 75.162415, 75.162415, 51.328552]
+          },
+          {
+           "status": 208,
+           "status0": 208,
+           "status1": 208,
+           "status2": 208,
+           "child_index": [8, 0, 9, 1],
+           "padding": 0,
+           "node_aabb": [77.73217, -83.39595, 71.82682, -57.148083, -30.118347, -7.563141, -7.563141, -30.118347, -63.396667, -63.396667, -63.396667, -39.12567, 86.555046, 79.178314, 79.178314, 86.555046, -3.546051, 24.901611, 23.458893, -7.563126, -2.230408, 75.162415, -2.230408, 75.162415]
+          }
+         ]
+        }
+       },
+       {
+        "padding": 0,
+        "aabb": [-83.39595, -30.698425, -95.266785, 0.0, 86.555046, 343.21613, 75.162415, 0.0],
+        "leaf_num": 0,
+        "flg_basic_alloced_multiple": 0,
+        "flg_node_outside_allocate_memory": 0,
+        "nodes": {
+         "Quad": [
+          {
+           "status": 80,
+           "status0": 80,
+           "status1": 80,
+           "status2": 80,
+           "child_index": [0, 0, 1, 0],
+           "padding": 0,
+           "node_aabb": [-51.875717, -83.39595, -83.39595, -83.39595, -8.2311325, -30.698425, -30.698425, -30.698425, -95.266785, -95.266785, -63.396667, -95.266785, 25.616106, 86.555046, 86.555046, 86.555046, 343.21613, 343.21613, 24.901611, 343.21613, -17.774963, 75.162415, 75.162415, 75.162415]
+          }
+         ]
+        }
+       }
+      ],
+      "triangles": [
+       {
+        "normal": [0.70704055, 0.013689822, 0.70704055],
+        "vert_index": [0, 1, 2],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [4, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.70704037, 0.01368986, 0.7070407],
+        "vert_index": [0, 2, 3],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.7070412, 0.013689878, -0.7070397],
+        "vert_index": [1, 4, 5],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [4, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.70704097, 0.013689829, -0.70703995],
+        "vert_index": [1, 5, 2],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.70704055, 0.013689752, 0.7070406],
+        "vert_index": [6, 0, 7],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [4, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.70703995, 0.013689866, 0.707041],
+        "vert_index": [7, 0, 3],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.38482815, 0.838937, -0.38482738],
+        "vert_index": [6, 4, 8],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [4, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.0, 0.37993294, -0.925014],
+        "vert_index": [8, 4, 9],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.0, -0.00349324, -0.9999939],
+        "vert_index": [8, 9, 10],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.0, -0.0034932399, -0.9999938],
+        "vert_index": [8, 10, 11],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.38482815, 0.838937, -0.38482738],
+        "vert_index": [4, 1, 9],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [4, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.9250131, 0.37993512, -0.0],
+        "vert_index": [9, 1, 12],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.9999939, -0.0034939898, 0.0],
+        "vert_index": [9, 12, 13],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.9999939, -0.0034939896, 0.0],
+        "vert_index": [9, 13, 10],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.38482758, 0.83893716, 0.38482758],
+        "vert_index": [1, 0, 12],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [4, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.0, 0.37993512, 0.9250131],
+        "vert_index": [12, 0, 14],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.0, -0.0034939898, 0.9999939],
+        "vert_index": [12, 14, 15],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.0, -0.0034939891, 0.9999938],
+        "vert_index": [12, 15, 13],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.38482758, 0.83893716, 0.38482758],
+        "vert_index": [0, 6, 14],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [4, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.9250131, 0.37993512, 0.0],
+        "vert_index": [14, 6, 8],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.9999939, -0.0034939898, -0.0],
+        "vert_index": [14, 8, 11],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.9999939, -0.0034939896, 0.0],
+        "vert_index": [14, 11, 15],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.0, -1.0, 0.0],
+        "vert_index": [13, 15, 11],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 1],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.0, -1.0, -0.0],
+        "vert_index": [13, 11, 10],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [1, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.70704067, 0.013689755, -0.70704037],
+        "vert_index": [7, 5, 6],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.7070412, 0.013689878, -0.7070398],
+        "vert_index": [6, 5, 4],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 4],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.032500662, 0.980189, -0.19537967],
+        "vert_index": [3, 2, 5],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.03250181, 0.98018897, -0.19537967],
+        "vert_index": [3, 5, 7],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.33112562, -0.7554085, 0.5654324],
+        "vert_index": [0, 1, 2],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [0, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.3148564, -0.77444077, 0.54873204],
+        "vert_index": [0, 2, 3],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.2665194, -0.80199486, -0.53457624],
+        "vert_index": [1, 4, 5],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [0, 2, 4],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.36580968, -0.6809901, -0.63437825],
+        "vert_index": [1, 5, 2],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [4, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.3939989, 0.6493001, 0.6505185],
+        "vert_index": [6, 0, 7],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [0, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.35532704, 0.70018196, 0.619264],
+        "vert_index": [7, 0, 3],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.39371306, 0.6268078, -0.6723853],
+        "vert_index": [7, 5, 6],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [-0.36051634, 0.67680264, -0.6418458],
+        "vert_index": [6, 5, 4],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 0],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.95203614, 0.30303216, 0.042410456],
+        "vert_index": [3, 2, 5],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       },
+       {
+        "normal": [0.97387516, 0.22392733, 0.037731588],
+        "vert_index": [3, 5, 7],
+        "material_index": 0,
+        "attribute": 0,
+        "adjust_param": [2, 2, 2],
+        "reserved": 0,
+        "physics_reserved": 0
+       }
+      ],
+      "vertices": [
+       {
+        "x": -13.129805,
+        "y": 95.106064,
+        "z": -26.769653,
+        "attribute": 0
+       },
+       {
+        "x": 16.621416,
+        "y": 95.106064,
+        "z": -56.520874,
+        "attribute": 0
+       },
+       {
+        "x": 11.929844,
+        "y": 337.4125,
+        "z": -56.520874,
+        "attribute": 0
+       },
+       {
+        "x": -13.129805,
+        "y": 343.21613,
+        "z": -31.573608,
+        "attribute": 0
+       },
+       {
+        "x": -13.129805,
+        "y": 95.106064,
+        "z": -86.272156,
+        "attribute": 0
+       },
+       {
+        "x": -13.129805,
+        "y": 333.23218,
+        "z": -81.6615,
+        "attribute": 0
+       },
+       {
+        "x": -42.881027,
+        "y": 95.106064,
+        "z": -56.520874,
+        "attribute": 0
+       },
+       {
+        "x": -38.157322,
+        "y": 339.0733,
+        "z": -56.520874,
+        "attribute": 0
+       },
+       {
+        "x": -51.875717,
+        "y": 73.20705,
+        "z": -95.266785,
+        "attribute": 0
+       },
+       {
+        "x": 25.616106,
+        "y": 73.20705,
+        "z": -95.266785,
+        "attribute": 0
+       },
+       {
+        "x": 25.33156,
+        "y": -8.2311325,
+        "z": -94.9823,
+        "attribute": 0
+       },
+       {
+        "x": -51.59117,
+        "y": -8.2311325,
+        "z": -94.9823,
+        "attribute": 0
+       },
+       {
+        "x": 25.616106,
+        "y": 73.20705,
+        "z": -17.774963,
+        "attribute": 0
+       },
+       {
+        "x": 25.33156,
+        "y": -8.2311325,
+        "z": -18.05951,
+        "attribute": 0
+       },
+       {
+        "x": -51.875717,
+        "y": 73.20705,
+        "z": -17.774963,
+        "attribute": 0
+       },
+       {
+        "x": -51.59117,
+        "y": -8.2311325,
+        "z": -18.05951,
+        "attribute": 0
+       },
+       {
+        "x": -57.148083,
+        "y": -7.563126,
+        "z": 75.162415,
+        "attribute": 0
+       },
+       {
+        "x": -69.228584,
+        "y": -30.698425,
+        "z": 51.328552,
+        "attribute": 0
+       },
+       {
+        "x": 86.555046,
+        "y": -30.118347,
+        "z": -39.12567,
+        "attribute": 0
+       },
+       {
+        "x": 77.73217,
+        "y": -7.563141,
+        "z": -2.230408,
+        "attribute": 0
+       },
+       {
+        "x": -83.39595,
+        "y": -7.563141,
+        "z": 23.683289,
+        "attribute": 0
+       },
+       {
+        "x": 79.178314,
+        "y": -3.546051,
+        "z": -63.396667,
+        "attribute": 0
+       },
+       {
+        "x": -66.57471,
+        "y": 24.901611,
+        "z": 48.467896,
+        "attribute": 0
+       },
+       {
+        "x": 71.82682,
+        "y": 23.458893,
+        "z": -33.917603,
+        "attribute": 0
+       }
+      ],
+      "materials": [
+       {
+        "attribute": 12,
+        "attr": [4, 0, 0, 0],
+        "pading": [0, 0, 0]
+       }
+      ],
+      "leaves": [
+       {
+        "triangle_index": [22, 23],
+        "common_use_vertex_index": [2, 0],
+        "no_common_vertex_index": [1, 2],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [0, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [1, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [2, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [3, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [4, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [5, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [6, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [7, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [8, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [9, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [10, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [11, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [12, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [13, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [14, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [15, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [16, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [17, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [18, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [19, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [20, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [21, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [24, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [25, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [26, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [27, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [0, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [1, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [2, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [3, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [4, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [5, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [6, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [7, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [8, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       },
+       {
+        "triangle_index": [9, 65535],
+        "common_use_vertex_index": [255, 255],
+        "no_common_vertex_index": [255, 255],
+        "material_index": 0
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

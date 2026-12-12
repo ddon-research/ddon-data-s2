@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "死者の眠る墓地――\r\n平穏時であれば、ここは厳粛なる祈りの場",
+      "亡者の徘徊は、白竜の衰えによる瘴気の滞留\r\n主よ、彼らに再び眠りを",
+      "地下墓地には、強力な鬼や魔獣が巣くうことも\r\n油断なきよう",
+      "魔法を操る不死者との遭遇時は\r\n優先的に対応を",
+      "時として、埋蔵品の中には高価なものが\r\n祭壇付近はよく確認を"
+     ]
+    }
+   }
+  }
+ }
+}

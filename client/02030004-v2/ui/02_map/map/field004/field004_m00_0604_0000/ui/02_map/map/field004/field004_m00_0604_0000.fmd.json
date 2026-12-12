@@ -1,0 +1,137 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 16,
+       "mess_id": 877,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [20.813942, 18.66103],
+       "world_pos": [-41860.582, -180.61865, -13389.705],
+       "disp_wide_map": true,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      },
+      {
+       "kind": 16,
+       "mess_id": 878,
+       "id": 522150,
+       "stage_no": -1,
+       "point": [19.370892, 16.48847],
+       "world_pos": [-56291.094, -61.91925, -35115.3],
+       "disp_wide_map": true,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 17,
+       "mess_id": 896,
+       "id": 511157,
+       "stage_no": -1,
+       "point": [23.938126, 16.43939],
+       "world_pos": [-10618.7295, 1285.9999, -35606.094],
+       "disp_wide_map": false,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [23.7909, 19.1113],
+       "world_pos": [-12091.0, -493.0, -8887.0],
+       "disp_wide_map": false,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [22.4348, 17.7671],
+       "world_pos": [-25652.0, -574.0, -22329.0],
+       "disp_wide_map": false,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      },
+      {
+       "kind": 11,
+       "mess_id": 903,
+       "id": 511071,
+       "stage_no": -1,
+       "point": [18.51391, 19.018597],
+       "world_pos": [-64860.887, 1359.0724, -9814.03],
+       "disp_wide_map": false,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      },
+      {
+       "kind": 11,
+       "mess_id": 893,
+       "id": 511180,
+       "stage_no": -1,
+       "point": [22.553638, 19.05787],
+       "world_pos": [-24463.613, -85.519684, -9421.293],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      },
+      {
+       "kind": 11,
+       "mess_id": 901,
+       "id": 511207,
+       "stage_no": -1,
+       "point": [22.604906, 17.303715],
+       "world_pos": [-23950.945, 488.922, -26962.85],
+       "disp_wide_map": false,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      },
+      {
+       "kind": 18,
+       "mess_id": 759,
+       "id": 0,
+       "stage_no": -1,
+       "point": [19.697447, 18.844496],
+       "world_pos": [-53025.53, 2912.0393, -11555.044],
+       "disp_wide_map": false,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      },
+      {
+       "kind": 7,
+       "mess_id": 923,
+       "id": 0,
+       "stage_no": -1,
+       "point": [23.7337, 20.523],
+       "world_pos": [-12663.0, -576.0, 5230.0],
+       "disp_wide_map": false,
+       "quest_id": 20150,
+       "quest_id_name": "A New Continent"
+      },
+      {
+       "kind": 7,
+       "mess_id": 940,
+       "id": 0,
+       "stage_no": -1,
+       "point": [19.3496, 15.367],
+       "world_pos": [-56504.0, 904.0, -46330.0],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

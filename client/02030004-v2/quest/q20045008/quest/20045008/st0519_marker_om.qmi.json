@@ -1,0 +1,24 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 519,
+     "stage_no_name": "Southern Wall Fissure",
+     "stage_no_area_name": "Volden Mines",
+     "info_list": [
+      {
+       "pos": [-3908.3135, 4.622864, -18586.125],
+       "group_no": 0,
+       "unique_id": 1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

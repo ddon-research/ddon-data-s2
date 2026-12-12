@@ -1,0 +1,32 @@
+{
+ "class": "rFreeF32Tbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "free_f32_tbl": {
+    "V2": {
+     "tags": [
+      {
+       "tag": 1112274751,
+       "kind": 1,
+       "val": 44
+      },
+      {
+       "tag": 2983426391,
+       "kind": 1,
+       "val": 48
+      },
+      {
+       "tag": 3119131508,
+       "kind": 1,
+       "val": 52
+      }
+     ],
+     "values": [0.25, 1.0, 1.35]
+    }
+   }
+  }
+ }
+}

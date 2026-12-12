@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a3c065e688c165ec7b426c75f974b0babb321c50fcbd49b1900335532fce10b0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1781143280,
+       "hash_b": 4111222671,
+       "name": "TUTORIAL_STEP_88",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "野外には、登ること<COL ffdc78>《クライミング》</COL>が\r\nできる場所があります\r\n\r\nはしご、ツタに覆われた岩壁、巨大な樹木\r\nなどを見つけたら登ってみましょう\r\nただし、高所落下ダメージには注意が必要です\r\n\r\n<PADM>　　クライミング中は【左スティック】で移動<KEYM>　　クライミング中は【<KC MOVE_FORWARD><KC MOVE_LEFT><KC MOVE_BACKWARD><KC MOVE_RIGHT>】で移動</KEYM>\r\n<PADM>　　（移動中【<KC DASH>】を押すと一足跳び）<KEYM>　　（同じ移動キーを２回押すと一足跳び）</KEYM>"
+     ]
+    }
+   }
+  }
+ }
+}

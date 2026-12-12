@@ -1,0 +1,214 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 9,
+       "mess_id": 888,
+       "id": 511230,
+       "stage_no": -1,
+       "point": [16.159428, 25.3485],
+       "world_pos": [-88405.72, 6798.3804, 53484.992],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [15.815969, 21.118708],
+       "world_pos": [-91840.305, 3175.9011, 11187.076],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [16.472628, 20.949007],
+       "world_pos": [-85273.72, 3175.9011, 9490.0625],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 17,
+       "mess_id": -1,
+       "id": 522781,
+       "stage_no": -1,
+       "point": [13.635515, 22.18358],
+       "world_pos": [-113644.836, 6622.176, 21835.818],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 925,
+       "id": 0,
+       "stage_no": -1,
+       "point": [13.743084, 21.66019],
+       "world_pos": [-112569.16, 16063.0, 16601.9],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 11,
+       "mess_id": 887,
+       "id": 511180,
+       "stage_no": -1,
+       "point": [14.496346, 23.580994],
+       "world_pos": [-105036.55, 3839.0234, 35809.93],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 11,
+       "mess_id": 887,
+       "id": 511181,
+       "stage_no": -1,
+       "point": [14.498304, 22.237534],
+       "world_pos": [-105016.95, 5547.158, 22375.326],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 11,
+       "mess_id": 890,
+       "id": 511181,
+       "stage_no": -1,
+       "point": [17.569538, 21.578966],
+       "world_pos": [-74304.62, 3665.6038, 15789.649],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 881,
+       "id": 0,
+       "stage_no": -1,
+       "point": [16.339, 23.391],
+       "world_pos": [-86610.0, 3064.0, 33910.0],
+       "disp_wide_map": true,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 928,
+       "id": 0,
+       "stage_no": -1,
+       "point": [15.7143, 24.478],
+       "world_pos": [-92857.0, 14228.0, 44780.0],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 926,
+       "id": 0,
+       "stage_no": -1,
+       "point": [17.396, 23.7252],
+       "world_pos": [-76040.0, 4007.0, 37252.0],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 929,
+       "id": 0,
+       "stage_no": -1,
+       "point": [14.8183, 24.1422],
+       "world_pos": [-101817.0, 4405.0, 41422.0],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 7,
+       "mess_id": 931,
+       "id": 0,
+       "stage_no": -1,
+       "point": [16.3974, 25.5444],
+       "world_pos": [-86026.0, 6683.0, 55444.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 930,
+       "id": 0,
+       "stage_no": -1,
+       "point": [14.5248, 25.347],
+       "world_pos": [-104752.0, 7225.0, 53470.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 932,
+       "id": 0,
+       "stage_no": -1,
+       "point": [17.4828, 26.189],
+       "world_pos": [-75172.0, 7671.0, 61890.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 933,
+       "id": 0,
+       "stage_no": -1,
+       "point": [17.3823, 21.9157],
+       "world_pos": [-76177.0, 3615.0, 19157.0],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      },
+      {
+       "kind": 18,
+       "mess_id": 963,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [15.065329, 26.205973],
+       "world_pos": [-99346.71, 7394.3394, 62059.74],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 18,
+       "mess_id": 962,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [16.615, 21.018438],
+       "world_pos": [-83850.01, 3301.3318, 10184.38],
+       "disp_wide_map": false,
+       "quest_id": 20140,
+       "quest_id_name": "The Entrusted One"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

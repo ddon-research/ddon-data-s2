@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ぴちゃぴちゃ水が滴ってきますよ\r\n冷たいなぁ",
+      "井戸の底ってなんだかわくわくしませんか！？\r\n変な物も落ちてますし、生活感もあって",
+      "それにしてもこの井戸、どうして枯れて\r\nしまったのでしょうね",
+      "入口以外にも、登れるところが\r\nあるかもしれませんよ",
+      "探索中に水が流れ込んできたり――\r\nしませんよね？"
+     ]
+    }
+   }
+  }
+ }
+}

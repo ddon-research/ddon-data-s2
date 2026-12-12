@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a57fc5354a25f950fd900a9a4556d93d0b8cc7d0828162b9a43cc8112c49e2aa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2767501175,
+       "hash_b": 3651095495,
+       "name": "TUTORIAL_STEP_349",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《失われた秩序》</COL>は\r\n最大８人のパーティーを結成してザンドラ禁域\r\nに存在する《メルゴダ護政区》に現れた\r\n脅威と戦うグランドミッションです\r\n\r\n登場する宿敵はさらに強力な\r\n《レイドボス》として立ちはだかります\r\n仲間と協力し、何度も挑んで完全撃破と\r\nより高いスコア獲得を目指しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

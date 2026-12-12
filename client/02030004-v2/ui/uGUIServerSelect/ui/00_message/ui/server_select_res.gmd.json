@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "32ab15337f83deec2aa79aae0da792be945610aef3d5bb6abb26a90faaac6e40"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2520117495,
+       "hash_b": 3068954762,
+       "name": "server_sel_page_change",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3633895440,
+       "hash_b": 3196001512,
+       "name": "server_sel_plinfo",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2062089677,
+       "hash_b": 2231032665,
+       "name": "server_sel_server_en",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1137629821,
+       "hash_b": 258119495,
+       "name": "server_sel_server_jp",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3183290510,
+       "hash_b": 1254408425,
+       "name": "server_sel_lobby_en",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1963025998,
+       "hash_b": 1411136427,
+       "name": "server_sel_lobby_jp",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1469320042,
+       "hash_b": 362895666,
+       "name": "server_sel_crowded",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 652806029,
+       "hash_b": 2588210508,
+       "name": "server_sel_msg_lobby",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2518339556,
+       "hash_b": 2035894049,
+       "name": "server_sel_ver",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 373320586,
+       "hash_b": 932428380,
+       "name": "server_sel_player",
+       "link": 1
+      }
+     ],
+     "messages": [
+      "Change Page",
+      "Player Information",
+      "World Select",
+      "World Select",
+      "Lobby Select",
+      "World Select",
+      "Crowded",
+      "Lobby",
+      "ver",
+      "Get Player Information"
+     ]
+    }
+   }
+  }
+ }
+}

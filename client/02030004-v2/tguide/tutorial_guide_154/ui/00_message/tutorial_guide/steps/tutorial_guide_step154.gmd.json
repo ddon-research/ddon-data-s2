@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f11b9d7abbd86d82eb12787b6a4cdfca3f2d6e1ecf73e1889e70358e862ba310"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3226443190,
+       "hash_b": 2294664161,
+       "name": "TUTORIAL_STEP_204",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2383990216,
+       "hash_b": 3877646794,
+       "name": "TUTORIAL_STEP_414",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 374164415,
+       "hash_b": 2968232053,
+       "name": "TUTORIAL_STEP_415",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "いくつかのグランドミッションでは\r\n圧倒的な攻撃力を持った強敵\r\n<COL ffdc78>《レイドボス》</COL>が登場します\r\n\r\nレイドボス戦では、《タイムボーナス》によって\r\n早く討伐するほどスコアに高い倍率がかかります\r\nそのため、より多くのスコアを獲得するためには\r\nいかに早く倒すかが鍵となります",
+      "また、リザルト毎に更新される技量スコア\r\n《テクニカルスコア》によって\r\nランキングが行われ、最終ランクに応じて\r\n《ランキング報酬》を獲得できます\r\n\r\n総合戦果による《累計スコア報酬》も\r\n獲得できるので、\r\nテクニカルスコアで短期で地位を築くか\r\n何度も挑んでこつこつスコアを貯めるか\r\n技量に応じた戦略でミッションに挑みましょう",
+      "レイドボスの中には\r\n破壊できる部位を持つ種族が存在します\r\n\r\n部位破壊に成功すると、稀に部位破壊報酬の\r\n予告が出ることがあります\r\nこの報酬は討伐成功で獲得できるので\r\n報酬予告が出たら、完全撃破を目指しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

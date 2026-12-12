@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "レスタニアとは異なる建築技術を用いている様子\r\nこの地の気候に合った造りであると考える",
+      "角が――！？",
+      "主よ、この地の者の信頼を得るには\r\n依頼をこなすが最善",
+      "エリアマスターより情報を入手することが\r\nこの地を理解する近道かと",
+      "主よ、抗侵薬の手持ちは重々確認を"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(318,20-32): error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(319,22-36): error X4502: invalid vs_3_0 output semantic 'WorldPosition'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(320,21-34): error X4502: invalid vs_3_0 output semantic 'WorldTangent'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(321,22-36): error X4502: invalid vs_3_0 output semantic 'WorldBiNormal'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(322,23-34): error X4502: invalid vs_3_0 output semantic 'UV_Primary'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(323,25-38): error X4502: invalid vs_3_0 output semantic 'UV_Secondary'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(324,22-32): error X4502: invalid vs_3_0 output semantic 'UV_Unique'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(325,22-32): error X4502: invalid vs_3_0 output semantic 'UV_Extend'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(326,19-31): error X4502: invalid vs_3_0 output semantic 'VertexColor'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(327,21-31): error X4502: invalid vs_3_0 output semantic 'Occlusion'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(328,20-27): error X4502: invalid vs_3_0 output semantic 'EyeDir'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(329,24-35): error X4502: invalid vs_3_0 output semantic 'ReflectDir'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(211,23-34): error X4502: invalid vs_3_0 input semantic 'UV_Primary'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(217,19-31): error X4502: invalid vs_3_0 input semantic 'VertexColor'
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\1867_vs.hlsl(240,18-25): error X4502: invalid vs_3_0 input semantic 'SbQuat'
+
+compilation failed; no code produced

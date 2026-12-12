@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "218a745ad56e8bfe4bb6a58cc6106b7e8bb679aa96e500123ee3763600eb2ca2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2030900175,
+       "hash_b": 3575033137,
+       "name": "OSC_buy",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3707128367,
+       "hash_b": 297319463,
+       "name": "OSC_cancel",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1023628767,
+       "hash_b": 1268514957,
+       "name": "OSC_index",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3712388712,
+       "hash_b": 3241030250,
+       "name": "OSC_index_af",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 10578052,
+       "hash_b": 968242176,
+       "name": "OSC_warnig_caption",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 589673915,
+       "hash_b": 3335151138,
+       "name": "OSC_buy_item",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3976489410,
+       "hash_b": 455500667,
+       "name": "OSC_buy_goldstone",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1389551283,
+       "hash_b": 2116993178,
+       "name": "OSC_caution_gs",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Buy",
+      "Cancel",
+      "Golden Gemstones",
+      "After Purchase",
+      "Please read before purchasing.",
+      "<NAME ITEM>: <NAME ITEM>\r\nYou will spend <VAL> Golden Gemstones to purchase this.",
+      "You will purchase <VAL>\r\ngemstones for <VAL CAP>.",
+      "※「黄金石」は最大５か月で無効になります"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 8,
+     "polygon_num": 4,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, 0.0, 0.0, 266.88956],
+     "bounding_box": [-234.83755, 0.0, -126.81229, 0.0, 234.83755, 0.0, 126.81229, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, 0.0, 0.0, 266.88956]
+      }
+     ],
+     "materials": [
+      "SCR009_AN_NUKI__14"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 8,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 12,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 7,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 0.0, 0.0, 266.88956],
+         "aabb": [-234.83755, 0.0, -126.81229, 0.0, 234.83755, 0.0, 126.81229, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 234.83755, 126.81229, 0.0, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "atZqwwAAAADkn/3Cf/5//wB/fwAAPgAAatZqwwAAAADkn/1Cf/5//wB/fwAAPgA8AAAAAAAAAADkn/1Cf/5//wB/fwACPAA8AAAAAAAAAADkn/3Cf/5//wB/fwACPAAAAAAAAAAAAADkn/3Cf/5///5/f/4CPAAAAAAAAAAAAADkn/1Cf/5///5/f/4CPAA8atZqQwAAAADkn/1Cf/5///5/f/4APgA8atZqQwAAAADkn/3Cf/5///5/f/4APgAA",
+     "indices": "AQACAAAAAAACAAMABQAGAAQABAAGAAcA"
+    }
+   }
+  }
+ }
+}

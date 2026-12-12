@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8ae84b5c5ddc4a458ad8ed4b212b6a009d833694f687d27d54ed293d3afbd978"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2574095731,
+       "hash_b": 2527575844,
+       "name": "q60000002_00_78",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2574095731,
+       "hash_b": 2527575844,
+       "name": "q60000002_00_78",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2359423724,
+       "hash_b": 2517217881,
+       "name": "q60000002_00_1540",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Gathering in the Clan Tavern",
+      "クランの基本を学ぶため\r\nクラン酒場にいるキビザから話を聞く",
+      "Listen to what Kibiza has to say at the Clan Tavern"
+     ]
+    }
+   }
+  }
+ }
+}

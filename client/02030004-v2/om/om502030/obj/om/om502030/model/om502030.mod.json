@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 1277,
+     "polygon_num": 1066,
+     "texture_num": 0,
+     "bounding_sphere": [-0.152771, 60.27567, -0.26624298, 74.35124],
+     "bounding_box": [-52.98247, -0.483485, -52.67693, 0.0, 52.67693, 121.03482, 52.144444, 0.0],
+     "model_info": {
+      "middist": 5000,
+      "lowdist": 6000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [-0.152771, 60.27567, -0.26624298, 96.07046]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__B_N_m00_17"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 1277,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 1,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 3198,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 1276,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [-0.152771, 60.27567, -0.26624298, 74.35124],
+         "aabb": [-52.98247, -0.483485, -52.67693, 0.0, 52.67693, 121.03482, 52.144444, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -0.152771, 60.27567, -0.26624298, 1.0, 52.8297, 60.75915, 52.410686, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:30648-bytes:sha256-of-text:38e4a833378d5f58",
+     "indices": "omitted:base64:6396-bytes:sha256-of-text:7c1d6e4088ed8cb1"
+    }
+   }
+  }
+ }
+}

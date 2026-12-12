@@ -1,0 +1,58 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000114",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q90000114",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 32936
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000114",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33000
+  },
+  {
+   "path": "ui\\00_message\\quest\\q90000114",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33568
+  },
+  {
+   "path": "quest\\90000114\\n0015",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 33824
+  },
+  {
+   "path": "quest\\90000114\\n0501",
+   "type_id": 1723094544,
+   "quality": 2,
+   "offset": 36368
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q90000114_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 38896,
+   "stream": {
+    "sha256": "b7fbac4790970368ea6efd659f8a0f2f84f9a4db2484926174b71d5853043c6a",
+    "zlib": "eJztk0tME1EUhgeroIUq0fja3cSNJi54CWjc+CTGZ4iPxI1WO0i1tFiG+IiL3pkiWEoaIFCkSKu8KmrF+qhWlISFC5fGmBjdHe60jVHjxo0LPdNOFZiIYiAxxpOe5t7v3jnn3HvuX7Z7KzdHl8GNt0WqZyKW5nJcFo7382eFQ/yx5Pro4Q9NnRXHXinjDNXTLBfHBvQ56O/cn0aDbwObiBpXh96l7z28fPepZQUqw/Acf9e0cV/pwKOtKpuHvmrxDm9zy5IHB1WWif6l+9nYPrJ3T6XKlLrcK1ovfLzjXHleZfPRd9a/1rVuqefdKluAvjHD7Vv7YldBt8r06GNNuvj7o7nPh1SWjd6afbC6/NObK6Mqy0E/GW5fttS5vOClygzjzivjeKHqafaZ+zOb9xt7FkwjXtak+Vc0boYtm/s3THmvc2cx/nzu77OcKdb0U6xlcv/tZ6YbNz69Pg8tP7/oSF7ekcL1U8/zC4uLNaREQ0onkaKSfA0p0JBCDSnSkHUaUqwhJRpS+stTbjYKgoUnFTY7KbObBYG3ku02u7CBHKiuNFssJLXOyW33gYbGHj5mLl9CCiY6XUDdCUeY1UeBeoH2A/WA2Ch33ZQDw6x3IN7vkYNX5Yb+hLcDaMCgZ31PcBbrdAIdwIHscgC9kWiLAG0G6mdD7awOM7jZpaZYpBOXZFcbq+sD2gai26CPXYuykB9xvP4ea37CxAiILfFwAEQPUB9yoI3JX0+ylKbkvxMLMuiBXgY6BCIm9mB6jAR0UL4TldtvKflG6hKBBqBBhLgdSwURv75o0I89dMS6b2JtILqUdVGUh7yYVXZ1KWelg9y2muN4U6Ss1m6yWcxWYrSaiImv4I0CESp5wlv5qnNEnQhG+wleIBbbcaNgtllruE3mKiLYiPF0rdnOk2LsSbVAsAlVNjvetqMv3hf+fs94yTHPU3BQvDjm8oPUBdIwSC4QH2FTQKIg9YB0F6dc7HI03t+YbIl/QhQsvEWKBe6lrn9SlEkJQ9jG1DfxQeyeM91kPzjEWSuBDUdm4MwTokwn4cydeTol9A7gJkUFP/Z58cyJjnD8qg8hC7kTVFSeuNjwm1Ilq8v5mlqLQMr5M0a7aQ03UbT40EO/0OdgWo2htAhvYHpFBliZr0fuaGVRlNdtds2b1n5KamnJhBSl0FAsch3oCPbyh2gVoaZ0FmQjEnvqVc71DemHVG8A"
+   }
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q90000114_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 39816
+  }
+ ]
+}

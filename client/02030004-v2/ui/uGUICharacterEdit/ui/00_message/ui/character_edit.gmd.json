@@ -1,0 +1,1234 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f117988dae48dc811f21d68663f366d77bc9d20f23ce9002288e1a0273657d07"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1549457870,
+       "hash_b": 3858790402,
+       "name": "EDIT_MSG_TITLE_PLAYER_EDIT",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1645310154,
+       "hash_b": 1534273016,
+       "name": "EDIT_MSG_TITLE_PAWN_EDIT",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3579939137,
+       "hash_b": 1672314364,
+       "name": "EDIT_MSG_CATE_NAME",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 609916422,
+       "hash_b": 1158139505,
+       "name": "EDIT_MSG_CATE_SEX",
+       "link": 64
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3998305067,
+       "hash_b": 2417471163,
+       "name": "EDIT_MSG_CATE_PRESET",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 931287918,
+       "hash_b": 4010566397,
+       "name": "EDIT_MSG_CATE_RANDOM",
+       "link": 84
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1926600646,
+       "hash_b": 2631846466,
+       "name": "EDIT_MSG_CATE_HAIR",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 662748234,
+       "hash_b": 332063372,
+       "name": "EDIT_MSG_CATE_BONE",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4091999790,
+       "hash_b": 793749221,
+       "name": "EDIT_MSG_CATE_EYE",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3234292811,
+       "hash_b": 4216962609,
+       "name": "EDIT_MSG_CATE_EYEBROW",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 558856038,
+       "hash_b": 1797055186,
+       "name": "EDIT_MSG_CATE_NOSE",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 949527253,
+       "hash_b": 148793891,
+       "name": "EDIT_MSG_CATE_MOUSE",
+       "link": 28
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 658545475,
+       "hash_b": 649801994,
+       "name": "EDIT_MSG_CATE_EAR",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2944545734,
+       "hash_b": 488632759,
+       "name": "EDIT_MSG_CATE_FASHION",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3912902697,
+       "hash_b": 93979644,
+       "name": "EDIT_MSG_CATE_COLOR",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1844478940,
+       "hash_b": 4268916085,
+       "name": "EDIT_MSG_CATE_BODY",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2195671813,
+       "hash_b": 292206143,
+       "name": "EDIT_MSG_CATE_VOICE",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2327214634,
+       "hash_b": 293215683,
+       "name": "EDIT_MSG_CATE_PERSONAL",
+       "link": 103
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2602035771,
+       "hash_b": 591103570,
+       "name": "EDIT_MSG_CATE_VOICE_FREQUENTLY",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2984435681,
+       "hash_b": 1300115009,
+       "name": "EDIT_MSG_CATE_DECISION",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1887428023,
+       "hash_b": 2561259425,
+       "name": "EDIT_MSG_TYPE_NAME_LIMIT1",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 455172597,
+       "hash_b": 1992628503,
+       "name": "EDIT_MSG_TYPE_NAME_LIMIT2",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2034490404,
+       "hash_b": 1099046119,
+       "name": "EDIT_MSG_TYPE_NAME_GUIDE",
+       "link": 62
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3633548809,
+       "hash_b": 2090296184,
+       "name": "EDIT_MSG_TYPE_NAME_GUIDE_ATTENTION",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 474840744,
+       "hash_b": 976553393,
+       "name": "EDIT_MSG_TYPE_NAME_GUIDE_OK",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3984919530,
+       "hash_b": 2237014847,
+       "name": "EDIT_MSG_TYPE_NAME_GUIDE_ERROR_NUMBER",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 881977415,
+       "hash_b": 1512026993,
+       "name": "EDIT_MSG_TYPE_NAME_GUIDE_ERROR_CHARACTER",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 4015769795,
+       "hash_b": 221576495,
+       "name": "EDIT_MSG_TYPE_NAME_GUIDE_ERROR_WORD",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3348236362,
+       "hash_b": 3935510678,
+       "name": "EDIT_MSG_TYPE_NAME_GUIDE_ERROR_USED",
+       "link": 2
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3742504539,
+       "hash_b": 2357859349,
+       "name": "EDIT_MSG_TYPE_SEX_M",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2058507435,
+       "hash_b": 3815382421,
+       "name": "EDIT_MSG_TYPE_SEX_F",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 963478060,
+       "hash_b": 752076840,
+       "name": "EDIT_MSG_TYPE_VAL",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 1109682715,
+       "hash_b": 3956855668,
+       "name": "EDIT_MSG_TYPE_HAIR_PARTS",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 4008292073,
+       "hash_b": 1010233929,
+       "name": "EDIT_MSG_TYPE_HAIR_COLOR",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1323532475,
+       "hash_b": 3523064184,
+       "name": "EDIT_MSG_TYPE_SOKUTOUBU",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2658878921,
+       "hash_b": 441495445,
+       "name": "EDIT_MSG_TYPE_HITAI",
+       "link": 53
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 2038979183,
+       "hash_b": 777202818,
+       "name": "EDIT_MSG_TYPE_HOBONE_UPDOWN",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 127623069,
+       "hash_b": 823931624,
+       "name": "EDIT_MSG_TYPE_HOBONE_VALUE",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2115981850,
+       "hash_b": 1400233111,
+       "name": "EDIT_MSG_TYPE_HOHONIKU_VOLUME",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3855526429,
+       "hash_b": 3764487684,
+       "name": "EDIT_MSG_ERAHONE_UPDOWN",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 825512365,
+       "hash_b": 3156798009,
+       "name": "EDIT_MSG_ERAHONE_HABA",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 4046651250,
+       "hash_b": 3355521856,
+       "name": "EDIT_MSG_TYPE_AGO_ZENGO",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3079987149,
+       "hash_b": 4189218756,
+       "name": "EDIT_MSG_AGOSAKI_UPDOWN",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1832170471,
+       "hash_b": 1402502667,
+       "name": "EDIT_MSG_AGOSAKI_HABA",
+       "link": 42
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 1497609279,
+       "hash_b": 1917079612,
+       "name": "EDIT_MSG_TYPE_EYE_PARTS",
+       "link": 95
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 557783543,
+       "hash_b": 3672690667,
+       "name": "EDIT_MSG_TYPE_EYE_COLOR_LR",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2502278159,
+       "hash_b": 3749152720,
+       "name": "EDIT_MSG_TYPE_EYE_COLOR_L",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1091400666,
+       "hash_b": 4055118051,
+       "name": "EDIT_MSG_TYPE_EYE_HITOMI_SIZE",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 1059253494,
+       "hash_b": 4042572270,
+       "name": "EDIT_MSG_TYPE_EYE_SIZE",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 3870169228,
+       "hash_b": 1408034228,
+       "name": "EDIT_MSG_TYPE_EYE_ANGLE",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 6046619,
+       "hash_b": 2055018055,
+       "name": "EDIT_MSG_TYPE_EYE_INTERVAL",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2616879552,
+       "hash_b": 375367599,
+       "name": "EDIT_MSG_TYPE_EYE_HEIGHT",
+       "link": 40
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 252323735,
+       "hash_b": 725264672,
+       "name": "EDIT_MSG_TYPE_EYE_MABISASI_UPDOWN",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2893532860,
+       "hash_b": 4092093347,
+       "name": "EDIT_MSG_TYPE_EYEBLOW_PARTS",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1798948214,
+       "hash_b": 3725528006,
+       "name": "EDIT_MSG_TYPE_EYEBLOW_COLOR",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 529755647,
+       "hash_b": 3619816914,
+       "name": "EDIT_MSG_TYPE_EYEBLOW_UV_OFFSET_X",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1276513375,
+       "hash_b": 151420970,
+       "name": "EDIT_MSG_TYPE_EYEBLOW_UV_OFFSET_Y",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 1341961773,
+       "hash_b": 2250126481,
+       "name": "EDIT_MSG_TYPE_EYEBLOW_MAYUKAITEN",
+       "link": 46
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 4236745171,
+       "hash_b": 1563223404,
+       "name": "EDIT_MSG_TYPE_EYEBLOW_MIKEN_TAKASA",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 1650329314,
+       "hash_b": 1091974059,
+       "name": "EDIT_MSG_TYPE_EYEBLOW_MIKEN_HABA",
+       "link": 36
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 3380349861,
+       "hash_b": 3855305485,
+       "name": "EDIT_MSG_TYPE_NOSE_PARTS",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 1456254525,
+       "hash_b": 783367334,
+       "name": "EDIT_MSG_TYPE_NOSE_POS_Y",
+       "link": 35
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 2856163127,
+       "hash_b": 3497463405,
+       "name": "EDIT_MSG_TYPE_NOSE_SIZE_X",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 3689563876,
+       "hash_b": 1522954515,
+       "name": "EDIT_MSG_TYPE_NOSE_HEIGHT",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 1357256670,
+       "hash_b": 3150196214,
+       "name": "EDIT_MSG_TYPE_NOSE_DIR",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 2737018568,
+       "hash_b": 1824163450,
+       "name": "EDIT_MSG_TYPE_MOUSE_PARTS",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 4161586093,
+       "hash_b": 2295128833,
+       "name": "EDIT_MSG_TYPE_KUCHI_HABA",
+       "link": 20
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 2429054963,
+       "hash_b": 132688585,
+       "name": "EDIT_MSG_TYPE_KUCHI_ATSUSA",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 741096840,
+       "hash_b": 309104065,
+       "name": "EDIT_MSG_TYPE_HANAKUCHI_UPDOWN",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 1115842136,
+       "hash_b": 2075867758,
+       "name": "EDIT_MSG_TYPE_EAR_SIZE",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 900251337,
+       "hash_b": 2884476792,
+       "name": "EDIT_MSG_TYPE_EAR_DIR",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 3164275687,
+       "hash_b": 1860662379,
+       "name": "EDIT_MSG_TYPE_EAR_ELF",
+       "link": 39
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 1854355489,
+       "hash_b": 4079178832,
+       "name": "EDIT_MSG_TYPE_BEARD_PARTS",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 2974948074,
+       "hash_b": 2968834254,
+       "name": "EDIT_MSG_TYPE_BEARD_COLOR",
+       "link": 0
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 4008487339,
+       "hash_b": 2085025261,
+       "name": "EDIT_MSG_TYPE_MAKEUP_PARTS",
+       "link": 0
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 1850678158,
+       "hash_b": 77362182,
+       "name": "EDIT_MSG_TYPE_MAKEUP_COLOR",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 1507545997,
+       "hash_b": 3194903242,
+       "name": "EDIT_MSG_TYPE_SCAR_PARTS",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 4223030882,
+       "hash_b": 2093891301,
+       "name": "EDIT_MSG_TYPE_WRINKLE",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 1213456899,
+       "hash_b": 936541329,
+       "name": "EDIT_MSG_TYPE_COLOR_SKIN",
+       "link": 29
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 3750445345,
+       "hash_b": 239981051,
+       "name": "EDIT_MSG_TYPE_HAIR_COLOR_ALL",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 569746759,
+       "hash_b": 3879887788,
+       "name": "EDIT_MSG_TYPE_HEIGHT",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 2739346386,
+       "hash_b": 452438983,
+       "name": "EDIT_MSG_TYPE_MOTION_FILTER",
+       "link": 0
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 1698110214,
+       "hash_b": 1007790767,
+       "name": "EDIT_MSG_TYPE_MASSLE",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 4011057211,
+       "hash_b": 489558988,
+       "name": "EDIT_MSG_TYPE_FAT",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 2923912707,
+       "hash_b": 4193671129,
+       "name": "EDIT_MSG_TYPE_HEAD_SIZE",
+       "link": 0
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 4155609264,
+       "hash_b": 2311457838,
+       "name": "EDIT_MSG_TYPE_NECK_POS",
+       "link": 15
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 1070766403,
+       "hash_b": 4212818051,
+       "name": "EDIT_MSG_TYPE_NECK_SCALE",
+       "link": 0
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 3475422977,
+       "hash_b": 901416927,
+       "name": "EDIT_MSG_TYPE_SHOULDER_SIZE",
+       "link": 14
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 3883494054,
+       "hash_b": 1095522812,
+       "name": "EDIT_MSG_TYPE_KUBIRE",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 17377578,
+       "hash_b": 4268471255,
+       "name": "EDIT_MSG_TYPE_CHEST",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 679060901,
+       "hash_b": 2212651558,
+       "name": "EDIT_MSG_TYPE_WRIST_SIZE",
+       "link": 0
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 1420137466,
+       "hash_b": 2633958099,
+       "name": "EDIT_MSG_TYPE_WEST_POS",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 3868484576,
+       "hash_b": 2389668939,
+       "name": "EDIT_MSG_TYPE_WEST_SIZE",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 1408994794,
+       "hash_b": 3132512405,
+       "name": "EDIT_MSG_TYPE_FOOT_SIZE",
+       "link": 0
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 3242917415,
+       "hash_b": 4041200830,
+       "name": "EDIT_MSG_TYPE_VOICE_PITCH_L",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 3086496684,
+       "hash_b": 2758715941,
+       "name": "EDIT_MSG_TYPE_VOICE_PITCH_M",
+       "link": 0
+      },
+      {
+       "index": 96,
+       "same_hash_different_name": false,
+       "hash_a": 3237006922,
+       "hash_b": 2037065875,
+       "name": "EDIT_MSG_TYPE_VOICE_PITCH_H",
+       "link": 86
+      },
+      {
+       "index": 97,
+       "same_hash_different_name": false,
+       "hash_a": 1965808445,
+       "hash_b": 380906533,
+       "name": "EDIT_MSG_TYPE_PERSONAL_NORMAL",
+       "link": 0
+      },
+      {
+       "index": 98,
+       "same_hash_different_name": false,
+       "hash_a": 746160482,
+       "hash_b": 713991830,
+       "name": "EDIT_MSG_TYPE_PERSONAL_SHY",
+       "link": 0
+      },
+      {
+       "index": 99,
+       "same_hash_different_name": false,
+       "hash_a": 3198999138,
+       "hash_b": 2900050846,
+       "name": "EDIT_MSG_TYPE_PERSONAL_ACTIVE",
+       "link": 0
+      },
+      {
+       "index": 100,
+       "same_hash_different_name": false,
+       "hash_a": 827212098,
+       "hash_b": 76156691,
+       "name": "EDIT_MSG_TYPE_PERSONAL_SMART",
+       "link": 0
+      },
+      {
+       "index": 101,
+       "same_hash_different_name": false,
+       "hash_a": 2783525257,
+       "hash_b": 391095136,
+       "name": "EDIT_MSG_TYPE_PERSONAL_COOL",
+       "link": 0
+      },
+      {
+       "index": 102,
+       "same_hash_different_name": false,
+       "hash_a": 2905507121,
+       "hash_b": 2121146593,
+       "name": "EDIT_MSG_TYPE_PERSONAL_PURE",
+       "link": 0
+      },
+      {
+       "index": 103,
+       "same_hash_different_name": false,
+       "hash_a": 2951592418,
+       "hash_b": 610119760,
+       "name": "EDIT_MSG_TYPE_PERSONAL_WILD",
+       "link": 0
+      },
+      {
+       "index": 104,
+       "same_hash_different_name": false,
+       "hash_a": 1449362109,
+       "hash_b": 3539912589,
+       "name": "EDIT_MSG_TYPE_PERSONAL_SEXY",
+       "link": 0
+      },
+      {
+       "index": 105,
+       "same_hash_different_name": false,
+       "hash_a": 2622328125,
+       "hash_b": 921017888,
+       "name": "EDIT_MSG_TYPE_FREQUENTLY_1",
+       "link": 0
+      },
+      {
+       "index": 106,
+       "same_hash_different_name": false,
+       "hash_a": 3067146564,
+       "hash_b": 2668704410,
+       "name": "EDIT_MSG_TYPE_FREQUENTLY_2",
+       "link": 0
+      },
+      {
+       "index": 107,
+       "same_hash_different_name": false,
+       "hash_a": 2942032531,
+       "hash_b": 4165118220,
+       "name": "EDIT_MSG_TYPE_FREQUENTLY_3",
+       "link": 0
+      },
+      {
+       "index": 108,
+       "same_hash_different_name": false,
+       "hash_a": 3823765942,
+       "hash_b": 394882479,
+       "name": "EDIT_MSG_TYPE_FREQUENTLY_4",
+       "link": 0
+      },
+      {
+       "index": 109,
+       "same_hash_different_name": false,
+       "hash_a": 4200669793,
+       "hash_b": 1893398073,
+       "name": "EDIT_MSG_TYPE_FREQUENTLY_5",
+       "link": 0
+      },
+      {
+       "index": 110,
+       "same_hash_different_name": false,
+       "hash_a": 3506200088,
+       "hash_b": 3643693699,
+       "name": "EDIT_MSG_TYPE_FREQUENTLY_6",
+       "link": 0
+      },
+      {
+       "index": 111,
+       "same_hash_different_name": false,
+       "hash_a": 3380049359,
+       "hash_b": 3195912469,
+       "name": "EDIT_MSG_TYPE_FREQUENTLY_7",
+       "link": 0
+      },
+      {
+       "index": 112,
+       "same_hash_different_name": false,
+       "hash_a": 1235220562,
+       "hash_b": 3720926596,
+       "name": "EDIT_MSG_TYPE_FREQUENTLY_8",
+       "link": 19
+      },
+      {
+       "index": 113,
+       "same_hash_different_name": false,
+       "hash_a": 2776256213,
+       "hash_b": 4219939582,
+       "name": "EDIT_MSG_SUB_TITLE_NAME",
+       "link": 0
+      },
+      {
+       "index": 114,
+       "same_hash_different_name": false,
+       "hash_a": 914344336,
+       "hash_b": 2503340230,
+       "name": "EDIT_MSG_SUB_TITLE_SEX",
+       "link": 0
+      },
+      {
+       "index": 115,
+       "same_hash_different_name": false,
+       "hash_a": 1126250041,
+       "hash_b": 805512025,
+       "name": "EDIT_MSG_SUB_TITLE_PRISET",
+       "link": 58
+      },
+      {
+       "index": 116,
+       "same_hash_different_name": false,
+       "hash_a": 4041041083,
+       "hash_b": 2812316499,
+       "name": "EDIT_MSG_SUB_TITLE_RANDOM",
+       "link": 0
+      },
+      {
+       "index": 117,
+       "same_hash_different_name": false,
+       "hash_a": 2065654319,
+       "hash_b": 1679218275,
+       "name": "EDIT_MSG_SUB_TITLE_FACE",
+       "link": 0
+      },
+      {
+       "index": 118,
+       "same_hash_different_name": false,
+       "hash_a": 1849233084,
+       "hash_b": 2356944428,
+       "name": "EDIT_MSG_SUB_TITLE_HAIR",
+       "link": 5
+      },
+      {
+       "index": 119,
+       "same_hash_different_name": false,
+       "hash_a": 1334445231,
+       "hash_b": 3625069261,
+       "name": "EDIT_MSG_SUB_TITLE_FACE2",
+       "link": 0
+      },
+      {
+       "index": 120,
+       "same_hash_different_name": false,
+       "hash_a": 3337437167,
+       "hash_b": 1882651590,
+       "name": "EDIT_MSG_SUB_TITLE_EYE",
+       "link": 0
+      },
+      {
+       "index": 121,
+       "same_hash_different_name": false,
+       "hash_a": 1526025488,
+       "hash_b": 3036734252,
+       "name": "EDIT_MSG_SUB_TITLE_EYEBROW",
+       "link": 0
+      },
+      {
+       "index": 122,
+       "same_hash_different_name": false,
+       "hash_a": 244675698,
+       "hash_b": 2988136580,
+       "name": "EDIT_MSG_SUB_TITLE_NOSE",
+       "link": 97
+      },
+      {
+       "index": 123,
+       "same_hash_different_name": false,
+       "hash_a": 4227201751,
+       "hash_b": 3678632152,
+       "name": "EDIT_MSG_SUB_TITLE_MOUSE",
+       "link": 0
+      },
+      {
+       "index": 124,
+       "same_hash_different_name": false,
+       "hash_a": 495484688,
+       "hash_b": 2540485951,
+       "name": "EDIT_MSG_SUB_TITLE_EAR",
+       "link": 0
+      },
+      {
+       "index": 125,
+       "same_hash_different_name": false,
+       "hash_a": 970590168,
+       "hash_b": 3181454697,
+       "name": "EDIT_MSG_SUB_TITLE_MAKE",
+       "link": 0
+      },
+      {
+       "index": 126,
+       "same_hash_different_name": false,
+       "hash_a": 3170454698,
+       "hash_b": 306351759,
+       "name": "EDIT_MSG_SUB_TITLE_COLOR",
+       "link": 0
+      },
+      {
+       "index": 127,
+       "same_hash_different_name": false,
+       "hash_a": 2753931462,
+       "hash_b": 3760300293,
+       "name": "EDIT_MSG_SUB_TITLE_BODY",
+       "link": 0
+      },
+      {
+       "index": 128,
+       "same_hash_different_name": false,
+       "hash_a": 1774352936,
+       "hash_b": 1224100303,
+       "name": "EDIT_MSG_SUB_TITLE_VOICE",
+       "link": 89
+      },
+      {
+       "index": 129,
+       "same_hash_different_name": false,
+       "hash_a": 3606535675,
+       "hash_b": 414451918,
+       "name": "EDIT_MSG_SUB_TITLE_PERSONAL",
+       "link": 78
+      },
+      {
+       "index": 130,
+       "same_hash_different_name": false,
+       "hash_a": 2147579993,
+       "hash_b": 3930882035,
+       "name": "EDIT_MSG_SUB_TITLE_VOICE_FREQUENTLY",
+       "link": 0
+      },
+      {
+       "index": 131,
+       "same_hash_different_name": false,
+       "hash_a": 3877966925,
+       "hash_b": 24403269,
+       "name": "EDIT_MSG_TITLE_BEAUTYSALON",
+       "link": 113
+      },
+      {
+       "index": 132,
+       "same_hash_different_name": false,
+       "hash_a": 439239524,
+       "hash_b": 1054475503,
+       "name": "EDIT_MSG_TYPE_TYPE",
+       "link": 0
+      },
+      {
+       "index": 133,
+       "same_hash_different_name": false,
+       "hash_a": 1065449273,
+       "hash_b": 1763162826,
+       "name": "EDIT_MSG_EX",
+       "link": 79
+      }
+     ],
+     "messages": [
+      "Player Edit",
+      "Pawn Edit",
+      "Name",
+      "Gender",
+      "Presets",
+      "Random",
+      "Hair",
+      "Face Shape",
+      "Eyes",
+      "Brows",
+      "Nose",
+      "Mouth",
+      "Ears",
+      "Makeup",
+      "Color",
+      "Body Shape",
+      "Voice",
+      "Personality",
+      "Speech Rate",
+      "OK",
+      "First name (up to 2-12 characters)",
+      "Last name (up to 2-8 characters)",
+      "Please enter the name you want.\r\n\r\n\r\nNotes\r\n ・' (apostrophe) can be used\r\n ・Numbers cannot be used\r\n ・Spaces cannot be used\r\n ・Initials of name may only be a single character\r\n ・Initials of name will be changed to uppercase\r\n ・Rest of name will be changed to lowercase",
+      "First/last name.\r\nPlease enter both.\r\n\r\nNotes\r\n ・' (apostrophe) can be used\r\n ・Numbers cannot be used\r\n ・Spaces cannot be used\r\n ・Initials of name may only be a single character\r\n ・Initials of name will be changed to uppercase\r\n ・Rest of the will be changed to lowercase",
+      "<COL A39A70>Input OK.</COL>\r\n\r\n\r\nNotes\r\n ・' (apostrophe) can be used\r\n ・Numbers cannot be used\r\n ・Spaces cannot be used\r\n ・Initials of name may only be a single character\r\n ・Initials of name will be changed to uppercase\r\n ・Rest of name will be changed to lowercase",
+      "<COL AA1414>Too short, or too long.</COL>\r\n\r\n\r\nNotes\r\n ・' (apostrophe) can be used\r\n ・Numbers cannot be used\r\n ・Spaces cannot be used\r\n ・Initials of the name may only be a single character\r\n ・Initials of the name will be changed to uppercase\r\n ・Rest of the name will be changed to lowercase",
+      "<COL AA1414>Contains unacceptable characters.</COL>\r\n\r\n\r\nNotes\r\n ・' (apostrophe) can be used\r\n ・Numbers cannot be used\r\n ・Spaces cannot be used\r\n ・Initials of name may only be a single character\r\n ・Initials of name will be changed to uppercase\r\n ・Rest of name will be changed to lowercase",
+      "<COL AA1414>Contains unacceptable word.</COL>\r\n\r\n\r\nNotes\r\n ・' (apostrophe) can be used\r\n ・Numbers cannot be used\r\n ・Spaces cannot be used\r\n ・Initials of name may only be a single character\r\n ・Initials of name will be changed to uppercase\r\n ・Rest of name will be changed to lowercase",
+      "<COL AA1414>Name already in use.</COL>\r\n\r\n\r\nNotes\r\n ・' (apostrophe) can be used\r\n ・Numbers cannot be used\r\n ・Spaces cannot be used\r\n ・Initials of name may only be a single character\r\n ・Initials of name will be changed to uppercase\r\n ・Rest of name will be changed to lowercase",
+      "Male",
+      "Female",
+      "Type <VAL>",
+      "Hair Style",
+      "Hair Color",
+      "Temple Size",
+      "Forehead Depth",
+      "Cheek Height",
+      "Cheek Width",
+      "Cheek Size",
+      "Jaw Height",
+      "Jaw Width",
+      "Chin Depth",
+      "Chin Height",
+      "Chin Width",
+      "Eye Shape",
+      "Eye Color",
+      "Left Eye Color",
+      "Pupil Size",
+      "Eye Size",
+      "Eye Angle",
+      "Eye Spacing",
+      "Eye Vertical Position",
+      "Eye Vertical Position",
+      "Brow Shape",
+      "Brow Color",
+      "Brow Spacing",
+      "Brow Vertical Position",
+      "Brow Angle",
+      "Glabella Height",
+      "Glabella Width",
+      "Nose Shape",
+      "Nose Vertical Position",
+      "Nose Width",
+      "Nose Height",
+      "Nose Direction",
+      "Mouth Shape",
+      "Mouth Width",
+      "Lip Size",
+      "Mouth Position",
+      "Ear Size",
+      "Ear Direction",
+      "Ear Shape",
+      "Beard Style",
+      "Beard Color",
+      "Makeup Type",
+      "Makeup Color",
+      "Scar Type",
+      "Wrinkles",
+      "Skin Color",
+      "All Hair Color",
+      "Height（cm）",
+      "Stance",
+      "Muscle",
+      "Fat",
+      "Head Size",
+      "Neck Length",
+      "Neck Thickness",
+      "Shoulder Width",
+      "Waist Size",
+      "Chest Size",
+      "Hand Size",
+      "Hip Position",
+      "Hip Size",
+      "Feet Size",
+      "<COL 969696>Pitch：</COL>Low",
+      "<COL 969696>Pitch：</COL>Medium",
+      "<COL 969696>Pitch：</COL>High",
+      "Normal",
+      "Shy",
+      "Active",
+      "Smart",
+      "Cool",
+      "Pure",
+      "Wild",
+      "Sexy",
+      "Never",
+      "Rarely",
+      "Seldomly",
+      "Occasionally",
+      "Sometimes",
+      "Frequently",
+      "Usually",
+      "Always",
+      "Name",
+      "Gender",
+      "Presets",
+      "Random",
+      "Face",
+      "Hair",
+      "Face Shape",
+      "Eyes",
+      "Brows",
+      "Nose",
+      "Mouth",
+      "Ears",
+      "Makeup",
+      "Color",
+      "Body Shape",
+      "Voice",
+      "Personality",
+      "Speech Rate",
+      "Beauty Salon",
+      "Type",
+      "EX"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d7740a0bb1790987f864c56babb134dc06550d21507715d5aac7ff8a668948c7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2948189024,
+       "hash_b": 4134209911,
+       "name": "HISTRY_MSG_TITLE_01",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2568607504,
+       "hash_b": 324012540,
+       "name": "HISTRY_MSG_TITLE_02",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Arisen History",
+      "ジョゼフの報告書"
+     ]
+    }
+   }
+  }
+ }
+}

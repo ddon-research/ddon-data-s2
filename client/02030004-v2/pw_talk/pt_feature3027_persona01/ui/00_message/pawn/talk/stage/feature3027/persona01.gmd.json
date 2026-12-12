@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "すごい規模の坑道です\r\n平和だった時代は、かなりの採掘師が\r\n出入りしていたのでしょう",
+      "高低差がかなりありますね\r\n下や上にも、良く見れば通路やはしご、\r\n足場があるかもしれません",
+      "坑道のところどころに\r\n火薬樽で壊せる岩壁があるようです\r\n破壊できそうなところは試してみましょう",
+      "何か使えるものがあるかもしれませんね",
+      "近くに鉱石を採掘できる場所が\r\nあるかもしれません\r\nピッケルの予備はお持ちですか？",
+      "突然魔物が飛びだしてくるかもしれませんよ\r\nほら、その岩の後とか――！"
+     ]
+    }
+   }
+  }
+ }
+}

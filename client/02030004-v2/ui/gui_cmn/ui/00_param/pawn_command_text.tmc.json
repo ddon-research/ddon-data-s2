@@ -1,0 +1,459 @@
+{
+ "class": "rTblMenuComm",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "tbl_menu_comm": {
+    "V15": {
+     "minor_version": 3,
+     "objects": [
+      {
+       "dti": 718923914,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mResourceType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 333546214,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mCtgrId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 732403729,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mId2",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mVoiceId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rTblMenuComm",
+      "mArray": {
+       "$class": "MtArray",
+       "mAutoDelete": true,
+       "mpArray": [
+        {
+         "$class": "rTblMenuComm::cDataList",
+         "mCtgrId": 0,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 0,
+            "mId2": 4294967295,
+            "mVoiceId": 1
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 1,
+            "mId2": 4294967295,
+            "mVoiceId": 2
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 2,
+            "mId2": 4294967295,
+            "mVoiceId": 3
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 3,
+            "mId2": 4294967295,
+            "mVoiceId": 4
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 4,
+            "mId2": 4294967295,
+            "mVoiceId": 5
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 5,
+            "mId2": 4294967295,
+            "mVoiceId": 6
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 6,
+            "mId2": 4294967295,
+            "mVoiceId": 7
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 31,
+            "mId2": 4294967295,
+            "mVoiceId": 35
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 32,
+            "mId2": 4294967295,
+            "mVoiceId": 38
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 33,
+            "mId2": 4294967295,
+            "mVoiceId": 37
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 34,
+            "mId2": 4294967295,
+            "mVoiceId": 36
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rTblMenuComm::cDataList",
+         "mCtgrId": 1,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 7,
+            "mId2": 4294967295,
+            "mVoiceId": 8
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 8,
+            "mId2": 4294967295,
+            "mVoiceId": 9
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 9,
+            "mId2": 4294967295,
+            "mVoiceId": 10
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 10,
+            "mId2": 4294967295,
+            "mVoiceId": 11
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 11,
+            "mId2": 4294967295,
+            "mVoiceId": 12
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 12,
+            "mId2": 4294967295,
+            "mVoiceId": 13
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 13,
+            "mId2": 4294967295,
+            "mVoiceId": 15
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 14,
+            "mId2": 4294967295,
+            "mVoiceId": 16
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 15,
+            "mId2": 4294967295,
+            "mVoiceId": 17
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 30,
+            "mId2": 4294967295,
+            "mVoiceId": 33
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 35,
+            "mId2": 4294967295,
+            "mVoiceId": 39
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 36,
+            "mId2": 4294967295,
+            "mVoiceId": 34
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 37,
+            "mId2": 4294967295,
+            "mVoiceId": 44
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 38,
+            "mId2": 4294967295,
+            "mVoiceId": 40
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 39,
+            "mId2": 4294967295,
+            "mVoiceId": 41
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 40,
+            "mId2": 4294967295,
+            "mVoiceId": 42
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 41,
+            "mId2": 4294967295,
+            "mVoiceId": 43
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rTblMenuComm::cDataList",
+         "mCtgrId": 2,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 16,
+            "mId2": 4294967295,
+            "mVoiceId": 18
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 17,
+            "mId2": 4294967295,
+            "mVoiceId": 19
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 18,
+            "mId2": 4294967295,
+            "mVoiceId": 20
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 19,
+            "mId2": 4294967295,
+            "mVoiceId": 22
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 20,
+            "mId2": 4294967295,
+            "mVoiceId": 21
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 21,
+            "mId2": 4294967295,
+            "mVoiceId": 23
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 22,
+            "mId2": 4294967295,
+            "mVoiceId": 24
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 23,
+            "mId2": 4294967295,
+            "mVoiceId": 25
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rTblMenuComm::cDataList",
+         "mCtgrId": 3,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": false,
+          "mpArray": [
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 24,
+            "mId2": 4294967295,
+            "mVoiceId": 26
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 25,
+            "mId2": 4294967295,
+            "mVoiceId": 28
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 26,
+            "mId2": 4294967295,
+            "mVoiceId": 29
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 27,
+            "mId2": 4294967295,
+            "mVoiceId": 30
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 28,
+            "mId2": 4294967295,
+            "mVoiceId": 31
+           },
+           {
+            "$class": "rTblMenuComm::cData",
+            "mId": 29,
+            "mId2": 4294967295,
+            "mVoiceId": 32
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "mResourceType": 2
+     }
+    }
+   }
+  }
+ }
+}

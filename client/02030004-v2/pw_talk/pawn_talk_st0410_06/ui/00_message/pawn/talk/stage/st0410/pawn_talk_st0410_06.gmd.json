@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "すごいですよ、覚者さま！\r\nあちこちが金でできてます\r\nきらきらしすぎて眩しいです――！",
+      "この土地、浮いてるんですよね――？\r\nもし飛び降りたら、あのメルゴダの大穴まで\r\n落ちちゃうんでしょうか",
+      "錬金術、きちんと使えば\r\nすごく役立ちそうなのになぁ！\r\nクラフトにも便利そうだし",
+      "宝箱とか道具とかいい素材とか\r\nあったら全部持って帰りましょう！",
+      "どこから何が襲ってきても\r\nきっとぼくがお守りしますね！",
+      "気を付けてくださいね！\r\nまた改造された怪物が飛び掛かって\r\nくるかもしれません"
+     ]
+    }
+   }
+  }
+ }
+}

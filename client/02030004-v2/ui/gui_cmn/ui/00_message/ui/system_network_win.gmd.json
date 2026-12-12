@@ -1,0 +1,235 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5d2ed7a371b7b81680c7a62fd1fce29218f816374b44266d99d70cd3e4447103"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 628183620,
+       "hash_b": 3024908626,
+       "name": "net_signout_return_l",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2045860181,
+       "hash_b": 98590260,
+       "name": "net_non_connect_lan_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 49852097,
+       "hash_b": 2904271971,
+       "name": "net_network_cancel_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 235567796,
+       "hash_b": 3360543195,
+       "name": "net_network_ng_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4007064481,
+       "hash_b": 3998633716,
+       "name": "net_network_error_common",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 387788826,
+       "hash_b": 2375285795,
+       "name": "net_network_error_return_t_common",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3486170768,
+       "hash_b": 2911454925,
+       "name": "net_network_error_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3328157154,
+       "hash_b": 2364951411,
+       "name": "net_server_error_common",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1027050458,
+       "hash_b": 2551179777,
+       "name": "net_server_error_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 486351685,
+       "hash_b": 701748023,
+       "name": "net_server_error_return_t_common",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4221915375,
+       "hash_b": 1486731592,
+       "name": "net_login_error_common",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3944385288,
+       "hash_b": 4221731125,
+       "name": "net_login_error_return_l_common",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2783159930,
+       "hash_b": 2088500685,
+       "name": "net_server_error_back_t_common",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2786135694,
+       "hash_b": 1716281076,
+       "name": "net_server_timeout_back_t_common",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4190484227,
+       "hash_b": 3600827475,
+       "name": "net_version_error_back_l_common",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 675442886,
+       "hash_b": 2911917679,
+       "name": "net_autologout",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2947543956,
+       "hash_b": 2121620059,
+       "name": "net_signout_return_l_keep",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2258926436,
+       "hash_b": 183557199,
+       "name": "net_non_connect_lan_return_l_common_keep",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3299796033,
+       "hash_b": 1076364310,
+       "name": "net_server_error_return_t_common_keep",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3693159607,
+       "hash_b": 2928359394,
+       "name": "net_server_error_back_t_common_keep",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2268391130,
+       "hash_b": 1497158782,
+       "name": "net_server_timeout_back_t_common_keep",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2137180703,
+       "hash_b": 2371441369,
+       "name": "net_autologout_keep",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 72897036,
+       "hash_b": 1599288183,
+       "name": "net_edit_keep",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The connection with the authentication server has expired.\r\nExiting to the launcher.",
+      "Cannot reach the internet server.\r\nCheck to make sure the internet connection has\r\nnot been disconnected or unplugged.\r\n\r\nTo play this game,\r\nan internet connection is required.\r\nRestarting the launcher now.",
+      "Connection to the servers cancelled.\r\nExiting to the launcher.",
+      "Cannot connect.\r\nExiting to the launcher.",
+      "A communication error has occurred.",
+      "A communication error has occurred.\r\nReturning to the title screen.",
+      "A communication error has occurred.\r\nExiting to the launcher.",
+      "Failed to connect to the server.",
+      "Failed to connect to the server.\r\nExiting to launcher.",
+      "Failed to connect to the server.\r\nReturning to the title screen.",
+      "Failed to login.",
+      "Failed to login.\r\nExiting to the launcher.",
+      "Failed to connect to the server.\r\nReturning to the title screen.",
+      "The connection with the server has timed out.\r\nReturning to the title screen.",
+      "An update to the game is available.\r\nUpdating to the latest version is required.\r\nExiting to the launcher.",
+      "Due to prolonged inactivity,\r\nthe connection to the server has been disconnected.\r\nReturning to the title screen.",
+      "The connection with the authentication server has expired.",
+      "Cannot reach the internet server.\r\nCheck to make sure the internet connection has\r\nnot been disconnected or unplugged.\r\n\r\nTo play this game,\r\nan internet connection is required.",
+      "Disconnected from the server.",
+      "Disconnected from the server.",
+      "The connection with the server has timed out.",
+      "Due to prolonged inactivity,\r\nthe connection to the server has been disconnected.",
+      "Due to a disconnection from the server,\r\nthe game cannot proceed.\r\n\r\nIt is recommended that you save edits\r\nyou have performed.\r\n\r\nAfter completing edits,\r\nplease perform the cancel operation on the screen."
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1787 @@
+{
+ "class": "rQuestList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "quest_list": {
+    "V15": {
+     "minor_version": 117,
+     "objects": [
+      {
+       "dti": 1921309429,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mQuestStage",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 554415368,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mStageNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mQuestGrp",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 246899364,
+       "init": false,
+       "properties": [
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mGroupNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mComment",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mCondition",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mEraseCondition",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mQusetSet",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 2026558455,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mOmID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 1,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mUnitNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mComment",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mKind",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpSetInfo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 643369478,
+       "init": false,
+       "properties": [
+        {
+         "attr": 128,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mUnitID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mPosition",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mAngle",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mScale",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mAreaHitNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mVersion",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mNpcId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 1,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mFSMName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "mFSMType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsCommunicate",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "mClothType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 8,
+         "name": "mDefNPCMotCategory",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 8,
+         "name": "mDefNPCMotNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mThinkIndex",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mJobLv",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "mLantern",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mDisableScrAdj",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mDisableLedgerFinger",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsForceListTalk",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsAttand",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mDisableTouchAction",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mDispElseQuestTalk",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 2049439691,
+       "init": false,
+       "properties": [
+        {
+         "attr": 128,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mUnitID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mPosition",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mAngle",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mScale",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mAreaHitNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mVersion",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mDisableEffect",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mDisableOnlyEffect",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mOpenFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mEnableSyncLight",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mEnableZone",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mInitMtnNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mAreaMasterNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mAreaReleaseNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAreaReleaseON",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAreaReleaseOFF",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mWarpPointId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mKeyNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsBreakLink",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsBreakQuest",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mBreakKind",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mBreakGroup",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mBreakID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuestFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsNoSbc",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsMyQuest",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1151949169,
+       "init": false,
+       "properties": [
+        {
+         "attr": 128,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 14,
+         "name": "mName",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mUnitID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mPosition",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mAngle",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 128,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "mScale",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "mAreaHitNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mVersion",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mDisableEffect",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mDisableOnlyEffect",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mOpenFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mEnableSyncLight",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mEnableZone",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mInitMtnNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mAreaMasterNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mAreaReleaseNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAreaReleaseON",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAreaReleaseOFF",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mWarpPointId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mKeyNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsBreakLink",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsBreakQuest",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mBreakKind",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mBreakGroup",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 5,
+         "name": "mBreakID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuestFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsNoSbc",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mIsMyQuest",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mStageNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mStartPosNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuestNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mFlagNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mSpotId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mTextType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mTextQuestNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mTextNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rQuestList",
+      "mQuality": 2,
+      "mQuestStage": {
+       "$class": "MtArray",
+       "mAutoDelete": false,
+       "mpArray": {
+        "$class": "0x210bb508",
+        "mQuestGrp": {
+         "$class": "MtArray",
+         "mAutoDelete": false,
+         "mpArray": [
+          {
+           "$class": "cQuestGroup",
+           "mComment": [139, 164, 147, 172, 131, 140, 131, 73],
+           "mCondition": 2529,
+           "mEraseCondition": 2529,
+           "mGroupNo": 1,
+           "mQusetSet": {
+            "$class": "MtArray",
+            "mAutoDelete": false,
+            "mpArray": {
+             "$class": "cQuestSet",
+             "mComment": "Npc",
+             "mKind": 5,
+             "mOmID": 0,
+             "mUnitNo": 1,
+             "mpSetInfo": {
+              "$class": "cSetInfoNpc",
+              "mAngle": [-0.0, 3.067183, 0.0, 0.0],
+              "mAreaHitNo": -1,
+              "mClothType": 1,
+              "mDefNPCMotCategory": 0,
+              "mDefNPCMotNo": -1,
+              "mDisableLedgerFinger": false,
+              "mDisableScrAdj": false,
+              "mDisableTouchAction": false,
+              "mDispElseQuestTalk": true,
+              "mFSMName": "quest\\00020130\\npc\\n0005",
+              "mFSMType": 0,
+              "mIsAttand": false,
+              "mIsCommunicate": false,
+              "mIsForceListTalk": false,
+              "mJobLv": 0,
+              "mLantern": 0,
+              "mName": "",
+              "mNpcId": 5,
+              "mPosition": [-359.67987, -302.8474, -12191.79, 0.0],
+              "mScale": [1.0, 1.0, 1.0, 0.0],
+              "mThinkIndex": 121,
+              "mUnitID": -1,
+              "mVersion": 0
+             }
+            }
+           }
+          },
+          {
+           "$class": "cQuestGroup",
+           "mComment": [144, 237, 147, 172, 140, 227, 131, 75, 131, 139, 131, 104, 131, 138, 131, 147],
+           "mCondition": 3446,
+           "mEraseCondition": 3446,
+           "mGroupNo": 2,
+           "mQusetSet": {
+            "$class": "MtArray",
+            "mAutoDelete": false,
+            "mpArray": {
+             "$class": "cQuestSet",
+             "mComment": "Npc",
+             "mKind": 5,
+             "mOmID": 0,
+             "mUnitNo": 1,
+             "mpSetInfo": {
+              "$class": "cSetInfoNpc",
+              "mAngle": [-0.0, -2.33092, 0.0, 0.0],
+              "mAreaHitNo": -1,
+              "mClothType": 0,
+              "mDefNPCMotCategory": 0,
+              "mDefNPCMotNo": -1,
+              "mDisableLedgerFinger": false,
+              "mDisableScrAdj": false,
+              "mDisableTouchAction": false,
+              "mDispElseQuestTalk": false,
+              "mFSMName": "",
+              "mFSMType": 0,
+              "mIsAttand": false,
+              "mIsCommunicate": false,
+              "mIsForceListTalk": false,
+              "mJobLv": 0,
+              "mLantern": 0,
+              "mName": "",
+              "mNpcId": 501,
+              "mPosition": [310.30606, 100.0, -11332.178, 0.0],
+              "mScale": [1.0, 1.0, 1.0, 0.0],
+              "mThinkIndex": 0,
+              "mUnitID": -1,
+              "mVersion": 0
+             }
+            }
+           }
+          },
+          {
+           "$class": "cQuestGroup",
+           "mComment": [148, 146, 151, 179, 144, 237, 140, 227, 130, 204, 139, 65, 138, 210, 151, 112, 131, 143, 129, 91, 131, 118],
+           "mCondition": 3653,
+           "mEraseCondition": 3653,
+           "mGroupNo": 3,
+           "mQusetSet": {
+            "$class": "MtArray",
+            "mAutoDelete": false,
+            "mpArray": [
+             {
+              "$class": "cQuestSet",
+              "mComment": [131, 76, 131, 137, 131, 76, 131, 137, 131, 124, 131, 67, 131, 147, 131, 103, 129, 105, 131, 94, 131, 98, 131, 96, 130, 197, 130, 171, 130, 200, 130, 162, 129, 69, 131, 78, 131, 71, 131, 88, 131, 103, 148, 199, 151, 112, 129, 106],
+              "mKind": 3,
+              "mOmID": 522452,
+              "mUnitNo": 1,
+              "mpSetInfo": {
+               "$class": "cSetInfoOm",
+               "mAngle": [0.0, 0.0, 0.0, 0.0],
+               "mAreaHitNo": -1,
+               "mAreaMasterNo": 0,
+               "mAreaReleaseNo": 0,
+               "mAreaReleaseOFF": false,
+               "mAreaReleaseON": false,
+               "mBreakGroup": 0,
+               "mBreakID": 0,
+               "mBreakKind": 3,
+               "mDisableEffect": false,
+               "mDisableOnlyEffect": false,
+               "mEnableSyncLight": false,
+               "mEnableZone": true,
+               "mInitMtnNo": 0,
+               "mIsBreakLink": false,
+               "mIsBreakQuest": false,
+               "mIsMyQuest": false,
+               "mIsNoSbc": false,
+               "mKeyNo": 0,
+               "mName": "",
+               "mOpenFlag": false,
+               "mPosition": [0.83519, 100.0, -10132.776, 0.0],
+               "mQuestFlag": 0,
+               "mScale": [1.0, 1.0, 1.0, 0.0],
+               "mUnitID": 522452,
+               "mVersion": 0,
+               "mWarpPointId": 0
+              }
+             },
+             {
+              "$class": "cQuestSet",
+              "mComment": [131, 116, 131, 141, 131, 65, 136, 218, 147, 174, 151, 112, 147, 167, 150, 190, 131, 143, 129, 91, 131, 118, 130, 110, 130, 108],
+              "mKind": 3,
+              "mOmID": 511150,
+              "mUnitNo": 2,
+              "mpSetInfo": {
+               "$class": "cSetInfoOmWarp",
+               "mAngle": [0.0, 0.0, 0.0, 0.0],
+               "mAreaHitNo": -1,
+               "mAreaMasterNo": 0,
+               "mAreaReleaseNo": 0,
+               "mAreaReleaseOFF": false,
+               "mAreaReleaseON": false,
+               "mBreakGroup": 0,
+               "mBreakID": 0,
+               "mBreakKind": 3,
+               "mDisableEffect": false,
+               "mDisableOnlyEffect": false,
+               "mEnableSyncLight": false,
+               "mEnableZone": true,
+               "mFlagNo": [0, 0, 0],
+               "mInitMtnNo": 0,
+               "mIsBreakLink": false,
+               "mIsBreakQuest": false,
+               "mIsMyQuest": false,
+               "mIsNoSbc": false,
+               "mKeyNo": 0,
+               "mName": "",
+               "mOpenFlag": false,
+               "mPosition": [0.83519, 100.0, -10132.776, 0.0],
+               "mQuestFlag": 0,
+               "mQuestNo": [0, 0, 0],
+               "mScale": [1.0, 1.0, 1.0, 0.0],
+               "mSpotId": [0, 0, 0],
+               "mStageNo": [430, 0, 0],
+               "mStartPosNo": [3, 0, 0],
+               "mTextNo": 0,
+               "mTextQuestNo": 0,
+               "mTextType": 0,
+               "mUnitID": 511150,
+               "mVersion": 0,
+               "mWarpPointId": 0
+              }
+             },
+             {
+              "$class": "cQuestSet",
+              "mComment": [131, 116, 131, 141, 131, 65, 136, 218, 147, 174, 151, 112, 147, 167, 150, 190, 131, 143, 129, 91, 131, 118, 130, 110, 130, 108],
+              "mKind": 3,
+              "mOmID": 511150,
+              "mUnitNo": 3,
+              "mpSetInfo": {
+               "$class": "cSetInfoOmWarp",
+               "mAngle": [0.0, 0.0, 0.0, 0.0],
+               "mAreaHitNo": -1,
+               "mAreaMasterNo": 0,
+               "mAreaReleaseNo": 0,
+               "mAreaReleaseOFF": false,
+               "mAreaReleaseON": false,
+               "mBreakGroup": 0,
+               "mBreakID": 0,
+               "mBreakKind": 3,
+               "mDisableEffect": false,
+               "mDisableOnlyEffect": false,
+               "mEnableSyncLight": false,
+               "mEnableZone": true,
+               "mFlagNo": [0, 0, 0],
+               "mInitMtnNo": 0,
+               "mIsBreakLink": false,
+               "mIsBreakQuest": false,
+               "mIsMyQuest": false,
+               "mIsNoSbc": false,
+               "mKeyNo": 0,
+               "mName": "",
+               "mOpenFlag": false,
+               "mPosition": [0.0, 0.0, -88.29852, 0.0],
+               "mQuestFlag": 0,
+               "mQuestNo": [0, 0, 0],
+               "mScale": [1.0, 1.0, 1.0, 0.0],
+               "mSpotId": [681, 0, 0],
+               "mStageNo": [408, 0, 0],
+               "mStartPosNo": [12, 0, 0],
+               "mTextNo": 0,
+               "mTextQuestNo": 0,
+               "mTextType": 0,
+               "mUnitID": 511150,
+               "mVersion": 0,
+               "mWarpPointId": 0
+              }
+             },
+             {
+              "$class": "cQuestSet",
+              "mComment": [131, 76, 131, 137, 131, 76, 131, 137, 131, 124, 131, 67, 131, 147, 131, 103, 129, 105, 131, 94, 131, 98, 131, 96, 130, 197, 130, 171, 130, 200, 130, 162, 129, 69, 131, 78, 131, 71, 131, 88, 131, 103, 148, 199, 151, 112, 129, 106],
+              "mKind": 3,
+              "mOmID": 522452,
+              "mUnitNo": 4,
+              "mpSetInfo": {
+               "$class": "cSetInfoOm",
+               "mAngle": [0.0, 0.0, 0.0, 0.0],
+               "mAreaHitNo": -1,
+               "mAreaMasterNo": 0,
+               "mAreaReleaseNo": 0,
+               "mAreaReleaseOFF": false,
+               "mAreaReleaseON": false,
+               "mBreakGroup": 0,
+               "mBreakID": 0,
+               "mBreakKind": 3,
+               "mDisableEffect": false,
+               "mDisableOnlyEffect": false,
+               "mEnableSyncLight": false,
+               "mEnableZone": true,
+               "mInitMtnNo": 0,
+               "mIsBreakLink": false,
+               "mIsBreakQuest": false,
+               "mIsMyQuest": false,
+               "mIsNoSbc": false,
+               "mKeyNo": 0,
+               "mName": "",
+               "mOpenFlag": false,
+               "mPosition": [0.0, 0.0, -88.29852, 0.0],
+               "mQuestFlag": 0,
+               "mScale": [1.0, 1.0, 1.0, 0.0],
+               "mUnitID": 522452,
+               "mVersion": 0,
+               "mWarpPointId": 0
+              }
+             }
+            ]
+           }
+          },
+          {
+           "$class": "cQuestGroup",
+           "mComment": [144, 237, 147, 172, 145, 79, 131, 140, 131, 73],
+           "mCondition": 3654,
+           "mEraseCondition": 3654,
+           "mGroupNo": 4,
+           "mQusetSet": {
+            "$class": "MtArray",
+            "mAutoDelete": false,
+            "mpArray": {
+             "$class": "cQuestSet",
+             "mComment": "Npc",
+             "mKind": 5,
+             "mOmID": 0,
+             "mUnitNo": 1,
+             "mpSetInfo": {
+              "$class": "cSetInfoNpc",
+              "mAngle": [-0.0, -0.612684, 0.0, 0.0],
+              "mAreaHitNo": -1,
+              "mClothType": 1,
+              "mDefNPCMotCategory": 0,
+              "mDefNPCMotNo": -1,
+              "mDisableLedgerFinger": false,
+              "mDisableScrAdj": false,
+              "mDisableTouchAction": false,
+              "mDispElseQuestTalk": false,
+              "mFSMName": "",
+              "mFSMType": 0,
+              "mIsAttand": false,
+              "mIsCommunicate": false,
+              "mIsForceListTalk": false,
+              "mJobLv": 0,
+              "mLantern": 0,
+              "mName": "",
+              "mNpcId": 5,
+              "mPosition": [245.14749, 519.4955, -7701.531, 0.0],
+              "mScale": [1.0, 1.0, 1.0, 0.0],
+              "mThinkIndex": 0,
+              "mUnitID": -1,
+              "mVersion": 0
+             }
+            }
+           }
+          },
+          {
+           "$class": "cQuestGroup",
+           "mComment": [148, 146, 151, 179, 144, 237, 145, 79, 151, 112, 144, 95, 147, 97, 130, 201, 139, 65, 130, 233, 130, 230, 130, 164, 131, 143, 129, 91, 131, 118],
+           "mCondition": 3654,
+           "mEraseCondition": 3654,
+           "mGroupNo": 5,
+           "mQusetSet": {
+            "$class": "MtArray",
+            "mAutoDelete": false,
+            "mpArray": [
+             {
+              "$class": "cQuestSet",
+              "mComment": [131, 76, 131, 137, 131, 76, 131, 137, 131, 124, 131, 67, 131, 147, 131, 103, 129, 105, 131, 94, 131, 98, 131, 96, 130, 197, 130, 171, 130, 200, 130, 162, 129, 69, 131, 78, 131, 71, 131, 88, 131, 103, 148, 199, 151, 112, 129, 106],
+              "mKind": 3,
+              "mOmID": 522452,
+              "mUnitNo": 1,
+              "mpSetInfo": {
+               "$class": "cSetInfoOm",
+               "mAngle": [0.0, 0.0, 0.0, 0.0],
+               "mAreaHitNo": -1,
+               "mAreaMasterNo": 0,
+               "mAreaReleaseNo": 0,
+               "mAreaReleaseOFF": false,
+               "mAreaReleaseON": false,
+               "mBreakGroup": 0,
+               "mBreakID": 0,
+               "mBreakKind": 3,
+               "mDisableEffect": false,
+               "mDisableOnlyEffect": false,
+               "mEnableSyncLight": false,
+               "mEnableZone": true,
+               "mInitMtnNo": 0,
+               "mIsBreakLink": false,
+               "mIsBreakQuest": false,
+               "mIsMyQuest": false,
+               "mIsNoSbc": false,
+               "mKeyNo": 0,
+               "mName": "",
+               "mOpenFlag": false,
+               "mPosition": [0.0, 0.0, -88.29852, 0.0],
+               "mQuestFlag": 0,
+               "mScale": [1.0, 1.0, 1.0, 0.0],
+               "mUnitID": 522452,
+               "mVersion": 0,
+               "mWarpPointId": 0
+              }
+             },
+             {
+              "$class": "cQuestSet",
+              "mComment": [131, 116, 131, 141, 131, 65, 136, 218, 147, 174, 151, 112, 147, 167, 150, 190, 131, 143, 129, 91, 131, 118, 130, 110, 130, 108],
+              "mKind": 3,
+              "mOmID": 511150,
+              "mUnitNo": 2,
+              "mpSetInfo": {
+               "$class": "cSetInfoOmWarp",
+               "mAngle": [0.0, 0.0, 0.0, 0.0],
+               "mAreaHitNo": -1,
+               "mAreaMasterNo": 0,
+               "mAreaReleaseNo": 0,
+               "mAreaReleaseOFF": false,
+               "mAreaReleaseON": false,
+               "mBreakGroup": 0,
+               "mBreakID": 0,
+               "mBreakKind": 3,
+               "mDisableEffect": false,
+               "mDisableOnlyEffect": false,
+               "mEnableSyncLight": false,
+               "mEnableZone": true,
+               "mFlagNo": [0, 0, 0],
+               "mInitMtnNo": 0,
+               "mIsBreakLink": false,
+               "mIsBreakQuest": false,
+               "mIsMyQuest": false,
+               "mIsNoSbc": false,
+               "mKeyNo": 0,
+               "mName": "",
+               "mOpenFlag": false,
+               "mPosition": [0.0, 0.0, -88.29852, 0.0],
+               "mQuestFlag": 0,
+               "mQuestNo": [0, 0, 0],
+               "mScale": [1.0, 1.0, 1.0, 0.0],
+               "mSpotId": [681, 0, 0],
+               "mStageNo": [408, 0, 0],
+               "mStartPosNo": [12, 0, 0],
+               "mTextNo": 0,
+               "mTextQuestNo": 0,
+               "mTextType": 0,
+               "mUnitID": 511150,
+               "mVersion": 0,
+               "mWarpPointId": 0
+              }
+             }
+            ]
+           }
+          }
+         ]
+        },
+        "mStageNo": 430
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

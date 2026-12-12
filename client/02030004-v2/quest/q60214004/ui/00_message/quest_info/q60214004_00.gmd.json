@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0d277be8138028332ccee61147e9c8835079c41d0c8b080d7c98cec5de1f6c4a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2594147510,
+       "hash_b": 3959096891,
+       "name": "q60214004_00_181",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2594147510,
+       "hash_b": 3959096891,
+       "name": "q60214004_00_181",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1984599947,
+       "hash_b": 1880644180,
+       "name": "q60214004_00_2395",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 96803667,
+       "hash_b": 2286217365,
+       "name": "q60214004_00_2396",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2643500324,
+       "hash_b": 3750721834,
+       "name": "q60214004_00_2397",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3995013628,
+       "hash_b": 668191723,
+       "name": "q60214004_00_2394",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Elan Water Grove Trial: 荒れ狂う青樹",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm details from <NPC 559> in <SPOT 876>",
+      "問題となる場所を調査する",
+      "諸悪の根源となる魔物を討伐する",
+      "Report to <NPC 4509> in <SPOT 876>"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "328cd490ac807ddc6b2fe3d073f61e8358db590d6267cdb3ccc8988328ba81b2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 989807809,
+       "hash_b": 1536272251,
+       "name": "TUTORIAL_STEP_96",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4033629951,
+       "hash_b": 3390381136,
+       "name": "TUTORIAL_STEP_95",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "世界は大きく地域別にエリア区分されています\r\n\r\nエリアにはそれぞれ《ハイデル平原》、\r\n《ブリア海岸》、《ミスリウ森林》などの\r\n名前がついています\r\n\r\n目的地や現在地がどのエリアか【<KC UI_GAME_MENU>】\r\nゲームメニュー《ワールド》の<COL ffdc78>《マップ》</COL>で\r\n確認するクセをつけるといいでしょう",
+      "また、エリアごとに受注できるクエストや\r\n店舗の品ぞろえ、発見できるアイテムや\r\n魔物が異なり、冒険難度も違います\r\n\r\nエリアの特色を把握することで\r\n冒険を有利にすすめられます"
+     ]
+    }
+   }
+  }
+ }
+}

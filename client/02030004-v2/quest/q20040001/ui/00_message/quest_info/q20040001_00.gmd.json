@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bd441ac26c7a65919d1bf71a85ae7c3c4e90715ff58e7ab699d0a326049bc2bd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1074607362,
+       "hash_b": 362463628,
+       "name": "q20040001_00_40",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1074607362,
+       "hash_b": 362463628,
+       "name": "q20040001_00_40",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1074607362,
+       "hash_b": 362463628,
+       "name": "q20040001_00_40",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1074607362,
+       "hash_b": 362463628,
+       "name": "q20040001_00_40",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1538734231,
+       "hash_b": 2398019989,
+       "name": "q20040001_00_977",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1109879070,
+       "hash_b": 39043386,
+       "name": "q20040001_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3916121189,
+       "hash_b": 1463061560,
+       "name": "q20040001_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Mysterious Living Treasure",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>には\r\n誰かの救援を待っている者がいるようだ",
+      "覚者様は、キノザの温泉に行かれたことは\r\nありますか？\r\nまだでしたら、ぜひ体験なさってください！\r\n湯の気持ちよさも最高ですが、そこに通う人との\r\nゆったりした会話も楽しめます\r\n戦いの傷を、心身ともに癒せますよ",
+      "Defeat the enemies in \"Volden Large Tunnels\"",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

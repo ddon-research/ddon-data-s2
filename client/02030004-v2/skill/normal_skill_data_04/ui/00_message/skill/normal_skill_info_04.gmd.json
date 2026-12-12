@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c5874f3dab3ebd761b0cfbd3e84ba637a89f7f6ee993b39f7ae6b5a6698045fc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1391342870,
+       "hash_b": 3678921589,
+       "name": "NORMAL_SKILL_INFO_04_61",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2482621828,
+       "hash_b": 2715485768,
+       "name": "NORMAL_SKILL_INFO_04_62",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1708890165,
+       "hash_b": 1048598684,
+       "name": "NORMAL_SKILL_INFO_04_63",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3399957217,
+       "hash_b": 1424149554,
+       "name": "NORMAL_SKILL_INFO_04_64",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1015377744,
+       "hash_b": 3417936614,
+       "name": "NORMAL_SKILL_INFO_04_65",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 4254242754,
+       "hash_b": 2972022747,
+       "name": "NORMAL_SKILL_INFO_04_66",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2015024171,
+       "hash_b": 1709203079,
+       "name": "NORMAL_SKILL_INFO_04_68",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2386067866,
+       "hash_b": 4206559315,
+       "name": "NORMAL_SKILL_INFO_04_69",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 372947278,
+       "hash_b": 2165321449,
+       "name": "NORMAL_SKILL_INFO_04_146",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "杖から魔法球を放つ\r\nボタンの長押しで弾数、威力が上昇する\r\n空中でも発動可能（ボタン長押しは地上のみ）",
+      "自身を中心に体力回復効果のある魔法エリアを\r\n展開する（最大回復量は治癒上限値）\r\n空中でも発動可能、フィールドシフトに対応\r\n<COL ffdc78>LV UPで回復力が上昇し、より広範囲に\r\nエリア展開する＜ヒールオーラエクス＞に進化</COL>",
+      "自身を中心に体力回復効果のある\r\n魔法エリアを広範囲に展開する\r\n空中でも発動可能、フィールドシフトに対応",
+      "自身を中心に聖属性を帯びた攻撃魔法エリアを\r\n展開する\r\n空中でも発動可能、フィールドシフトに対応\r\n<COL ffdc78>LV UPで攻撃威力が上昇し、より広範囲に\r\nエリア展開する＜セイントオーラエクス＞に進化</COL>",
+      "自身を中心に聖属性を帯びた攻撃魔法エリアを\r\n広範囲に展開する\r\n空中でも発動可能、フィールドシフトに対応",
+      "自身が展開している魔法エリアを\r\n味方全員に移し付与する",
+      "ジャンプ中の落下速度を抑制し\r\n滞空時間を延長する",
+      "しがみついた状態から、癒しの魔法陣を展開させる\r\n魔法陣の内部は味方の体力が回復する",
+      "しがみついた状態から、自身を中心に\r\n聖属性の攻撃魔法エリアを展開する"
+     ]
+    }
+   }
+  }
+ }
+}

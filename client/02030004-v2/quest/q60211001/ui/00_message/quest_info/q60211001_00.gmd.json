@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "315a8b7ef7f61a7f464edec25d5b86fab37417a2844aa6783c7392f68946de87"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3637078847,
+       "hash_b": 1005090093,
+       "name": "q60211001_00_125",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3637078847,
+       "hash_b": 1005090093,
+       "name": "q60211001_00_125",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2863585084,
+       "hash_b": 2777770226,
+       "name": "q60211001_00_1928",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 855331147,
+       "hash_b": 4066048333,
+       "name": "q60211001_00_1929",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3429789381,
+       "hash_b": 173874613,
+       "name": "q60211001_00_1927",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Eastern Zandora Trial: The Restless Ancestors",
+      "ザンドラ東部の問題解決のため\r\n幽玄の霊堂の様子を確認し\r\n脅威となる魔物を討伐する",
+      "幽玄の霊堂へ向かい様子を確認する",
+      "Defeat the demonic threat",
+      "Report to Nadia in Zoma village"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a01fdfb1ece7594f0e333f9f701b8f0cb9eac5e41edcaf9ecf18b672f7b66449"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 576662769,
+       "hash_b": 2969961298,
+       "name": "q20010000_00_30",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 576662769,
+       "hash_b": 2969961298,
+       "name": "q20010000_00_30",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 576662769,
+       "hash_b": 2969961298,
+       "name": "q20010000_00_30",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 576662769,
+       "hash_b": 2969961298,
+       "name": "q20010000_00_30",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2201733688,
+       "hash_b": 2181397204,
+       "name": "q20010000_00_812",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2422829790,
+       "hash_b": 4258369879,
+       "name": "q20010000_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 992305061,
+       "hash_b": 2830556245,
+       "name": "q20010000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Beach Bandits",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>近くで\r\n途方に暮れた様子の者が見かけられた",
+      "先日、海辺で一人ぽつんとたたずむ女性がいたから\r\nつい心配になって声をかけたんです\r\nそのときは不審者に間違われて逃げられてしまったん\r\nですが――まあ、あそこにずっと居て\r\n本当の山賊に襲われるよりは、良かったのでしょう",
+      "Defeat the bandits",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

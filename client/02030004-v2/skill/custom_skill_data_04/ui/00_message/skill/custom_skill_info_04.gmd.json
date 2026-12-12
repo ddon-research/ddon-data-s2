@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "46632158c0a8b3dc37b84f4add6925067fd9be439ea0bb52a27e2a5c872ec2f2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 707093660,
+       "hash_b": 2447214703,
+       "name": "CUSTOM_SKILL_INFO_04_48",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3691458861,
+       "hash_b": 243717819,
+       "name": "CUSTOM_SKILL_INFO_04_49",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2947360629,
+       "hash_b": 1159242035,
+       "name": "CUSTOM_SKILL_INFO_04_46",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1248031071,
+       "hash_b": 822093530,
+       "name": "CUSTOM_SKILL_INFO_04_50",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2560133718,
+       "hash_b": 2698975962,
+       "name": "CUSTOM_SKILL_INFO_04_44",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1857740775,
+       "hash_b": 1065632782,
+       "name": "CUSTOM_SKILL_INFO_04_45",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1502573252,
+       "hash_b": 3661889511,
+       "name": "CUSTOM_SKILL_INFO_04_47",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 604515097,
+       "hash_b": 570316617,
+       "name": "CUSTOM_SKILL_INFO_04_54",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3526000296,
+       "hash_b": 3198486941,
+       "name": "CUSTOM_SKILL_INFO_04_55",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2102844540,
+       "hash_b": 3569851699,
+       "name": "CUSTOM_SKILL_INFO_04_52",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2339670477,
+       "hash_b": 1268564967,
+       "name": "CUSTOM_SKILL_INFO_04_53",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3158385902,
+       "hash_b": 2925230094,
+       "name": "CUSTOM_SKILL_INFO_04_51",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1790617795,
+       "hash_b": 4245406444,
+       "name": "CUSTOM_SKILL_INFO_04_133",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 982434248,
+       "hash_b": 3075828252,
+       "name": "CUSTOM_SKILL_INFO_04_134",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Emits an aura of Attack and Magick power.\r\nApplies a temporary increase to nearby allies.\r\nCan be used with Field Shift.\r\n<COL ffdc78>LV UP: Increases duration after leaving the aura.\r\nLV.6: Increases the size of the effect.</COL>",
+      "Emits an aura of Attack and Magick defense.\r\nApplies a temporary increase to nearby allies.\r\nCan be used with Field Shift.\r\n<COL ffdc78>LV UP: Increases duration after leaving the aura.\r\nLV.6: Increases the size of the effect.</COL>",
+      "After charging, launch tracking projectiles.\r\nFires magick spheres of Holy attribute.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases number of magick spheres (3→5).</COL>",
+      "Generates magick spheres that revolve\r\naround oneself. The spheres will each\r\nnullify one attack.\r\n<COL ffdc78>LV UP: Increases duration of the effect.\r\nLV.6: Increases number of magick spheres (3→5).</COL>",
+      "Creates a magick area that rapidly regenerates health.\r\n(Maximum healing limited to grey health)\r\n(Inflicts damage to undead)\r\n<COL ffdc78>LV UP: Increases duration of the effect.\r\nLV.6: Increases the size of the effect.</COL>",
+      "Creates a magick area that instantly\r\ncures debilitations.\r\n(Inflicts damage to undead)\r\n<COL ffdc78>LV UP: Increases duration of the effect.\r\nLV.6: Increases the size of the effect.</COL>",
+      "After charging, fire a magick sphere that emits\r\nan intense light of the Holy attribute in a wide area.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases the range of the effect.</COL>",
+      "Charge magick within your body. When your health is\r\nexhausted, create a wide explosion dealing\r\nlarge damage to enemies.\r\n<COL ffdc78>LV UP: Decreases Stamina consumption.\r\nLV.6: Increases the damage and range of the effect.</COL>",
+      "Emits an aura of Endurance.\r\nApplies a temporary increase to nearby allies.\r\nCan be used with Field Shift.\r\n<COL ffdc78>LV UP: Increases duration after leaving the aura.\r\nLV.6: Increases the size of the effect.</COL>",
+      "Creates a magick area that rapidly regenerates Stamina.\r\n(Inflicts damage to undead)\r\n<COL ffdc78>LV UP: Increases duration of the effect.\r\nLV.6: Increases the size of the effect.</COL>",
+      "Creates a wide magick area of the Holy attribute\r\ncentered on yourself, dealing damage to enemies.\r\n<COL ffdc78>LV UP: Increases damage.\r\nLV.6: Increases the range of the effect.</COL>",
+      "精神を集中し、自身を中心に味方の技発動時間を\r\n大幅に短縮する祈りを捧げる\r\nゲージが表示される全ての溜め行動、詠唱が対象\r\n<COL ffdc78>LV UP毎に展開中のスタミナ消費減少\r\nLV.６で展開エリアのサイズ拡張</COL>",
+      "自身を中心に、生命治癒力を\r\n一時的に上昇させる魔法エリアを展開する\r\nフィールドシフトに対応\r\n<COL ffdc78>LV UP毎に離脱後の効果持続時間延長\r\nLV.６で展開エリアのサイズ拡張</COL>",
+      "自身がブラストビットで放った魔法球と\r\n同数の魔法球を放つ砲台を一定時間生成する\r\n<COL ffdc78>LV UP毎に魔法砲台の出現時間延長\r\nLV.６で魔法球の威力上昇／魔法砲台増加（１→２）</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

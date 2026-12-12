@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "豊かな湖と森――\r\nミスリウ森林とはまた違う清らかさを感じます",
+      "この辺りには、やや文化の異なる\r\n遺跡が散在しているようですね",
+      "この辺りは採れる木材やハーブも\r\nかなり質がいいようです",
+      "中央の湖はイニアス湖というそうですが\r\nいかにも何か潜んでいそうですね",
+      "ミスリウ森林深部のさらに南は\r\nほとんど人の立ち入れぬ秘境の森です"
+     ]
+    }
+   }
+  }
+ }
+}

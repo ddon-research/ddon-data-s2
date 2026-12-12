@@ -1,0 +1,32 @@
+float4 CBROPTest__packed0 : register(c2);
+float4 CBScreen__packed1 : register(c1);
+sampler2D SSLinear__tPrimSceneMap : register(s1);
+sampler2D SSWrapLinear__tBaseMap : register(s0);
+float4 fPrimSceneUVClamp : register(c3);
+
+void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float2 v2 : TEXCOORD2, in float2 vPos : VPOS, out float4 oC0 : COLOR0)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    r0.xy = float2(0.5, 0.5) + vPos;
+    r1 = tex2D(SSWrapLinear__tBaseMap, v2);
+    r0.zw = r1.xy * r1.xy + float2(-0.5, -0.5);
+    r0.zw = r0.zw * v1.ww;
+    r0.xy = r0.xy * CBScreen__packed1.zw + r0.zw;
+    r2.xy = max(r0.xy, fPrimSceneUVClamp.xy);
+    r0.xy = min(fPrimSceneUVClamp.zw, r2.xy);
+    r0 = tex2D(SSLinear__tPrimSceneMap, r0.xy);
+    r1.xyz = r0.xyz * r0.xyz;
+    r0 = r1 * v0;
+    r1.x = v0.w * -r1.w + CBROPTest__packed0.x;
+    r1 = (r1.xxxx >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
+    clip(r1.xyzw);
+    r0.x = rsqrt(r0.x);
+    r0.y = rsqrt(r0.y);
+    r0.z = rsqrt(r0.z);
+    oC0.x = 1.0 / r0.x;
+    oC0.y = 1.0 / r0.y;
+    oC0.z = 1.0 / r0.z;
+    oC0.w = r0.w;
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "あ――木の根っこ――\r\nいえ、別になんでもないです――",
+      "こんなに昔のものなのに、まだ十分使えそうですね\r\nちょっと崩れてるところもあるけど\r\nほんの一部だけですし――",
+      "か、覚者さま\r\n十分周囲に警戒を――",
+      "何か役に立ちそうなものがあれば――",
+      "き、気を付けていきましょう\r\n何が出るか――！"
+     ]
+    }
+   }
+  }
+ }
+}

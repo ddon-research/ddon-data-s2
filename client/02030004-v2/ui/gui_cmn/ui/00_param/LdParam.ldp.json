@@ -1,0 +1,769 @@
+{
+ "class": "rLoadingParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "loading_param": {
+    "V15": {
+     "minor_version": 4,
+     "objects": [
+      {
+       "dti": 1091125377,
+       "init": false,
+       "properties": [
+        {
+         "attr": 145,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mQuality",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1089615753,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mAreaNo",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 1,
+         "name": "mList",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1415898632,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mMsgIdx",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "mImgId",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "rLoadingParam",
+      "mArray": {
+       "$class": "MtArray",
+       "mAutoDelete": true,
+       "mpArray": [
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 0,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1,
+            "mMsgIdx": 2
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 1,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 2,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 3,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 4,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 5,
+            "mMsgIdx": 3
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 2,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 101,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 102,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 103,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 104,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 105,
+            "mMsgIdx": 4
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 3,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 502,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 503,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 501,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 504,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 505,
+            "mMsgIdx": 4
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 506,
+            "mMsgIdx": 5
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 507,
+            "mMsgIdx": 6
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 4,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 405,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 403,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 401,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 404,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 402,
+            "mMsgIdx": 4
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 406,
+            "mMsgIdx": 5
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 5,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 302,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 301,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 303,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 304,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 305,
+            "mMsgIdx": 4
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 306,
+            "mMsgIdx": 5
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 6,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 601,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 602,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 603,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 604,
+            "mMsgIdx": 3
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 7,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1005,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1003,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1004,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1002,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1001,
+            "mMsgIdx": 4
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1006,
+            "mMsgIdx": 5
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 8,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 201,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 202,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 204,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 203,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 205,
+            "mMsgIdx": 4
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 9,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 701,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 702,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 703,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 704,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 705,
+            "mMsgIdx": 4
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 10,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 901,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 902,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 903,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 904,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 905,
+            "mMsgIdx": 4
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 11,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 802,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 801,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 804,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 803,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 805,
+            "mMsgIdx": 4
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 12,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 9902,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 9903,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 9901,
+            "mMsgIdx": 2
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 13,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1101,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1103,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1104,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1102,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1102,
+            "mMsgIdx": 4
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 14,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1301,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1302,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1303,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1304,
+            "mMsgIdx": 3
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 15,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1201,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1202,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1203,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1204,
+            "mMsgIdx": 3
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1205,
+            "mMsgIdx": 4
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1206,
+            "mMsgIdx": 5
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 16,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1501,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1502,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1503,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1504,
+            "mMsgIdx": 3
+           }
+          ]
+         }
+        },
+        {
+         "$class": "rLoadingParam::cDataList",
+         "mAreaNo": 17,
+         "mList": {
+          "$class": "MtArray",
+          "mAutoDelete": true,
+          "mpArray": [
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1401,
+            "mMsgIdx": 0
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1402,
+            "mMsgIdx": 1
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1403,
+            "mMsgIdx": 2
+           },
+           {
+            "$class": "rLoadingParam::cData",
+            "mImgId": 1404,
+            "mMsgIdx": 3
+           }
+          ]
+         }
+        }
+       ]
+      },
+      "mQuality": 2
+     }
+    }
+   }
+  }
+ }
+}

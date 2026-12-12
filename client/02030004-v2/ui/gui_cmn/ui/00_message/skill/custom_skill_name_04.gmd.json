@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d811acbaee2e5c47c0d1c2a4d742f71a25ad1b09b518b0456c2f1d6f5f9729b2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 296124638,
+       "hash_b": 1837550043,
+       "name": "CUSTOM_SKILL_NAME_04_48",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3884242287,
+       "hash_b": 4074608399,
+       "name": "CUSTOM_SKILL_NAME_04_49",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2486092599,
+       "hash_b": 3108233351,
+       "name": "CUSTOM_SKILL_NAME_04_46",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1910543645,
+       "hash_b": 3445319534,
+       "name": "CUSTOM_SKILL_NAME_04_50",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2736483860,
+       "hash_b": 1552178030,
+       "name": "CUSTOM_SKILL_NAME_04_44",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1429814181,
+       "hash_b": 3286173114,
+       "name": "CUSTOM_SKILL_NAME_04_45",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1644992134,
+       "hash_b": 639155795,
+       "name": "CUSTOM_SKILL_NAME_04_47",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 529256283,
+       "hash_b": 3718584061,
+       "name": "CUSTOM_SKILL_NAME_04_54",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3920206570,
+       "hash_b": 1123960873,
+       "name": "CUSTOM_SKILL_NAME_04_55",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1188378686,
+       "hash_b": 681368711,
+       "name": "CUSTOM_SKILL_NAME_04_52",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2969005455,
+       "hash_b": 3083305555,
+       "name": "CUSTOM_SKILL_NAME_04_53",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2277687468,
+       "hash_b": 1375746490,
+       "name": "CUSTOM_SKILL_NAME_04_51",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1318664349,
+       "hash_b": 857296733,
+       "name": "CUSTOM_SKILL_NAME_04_133",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 514675094,
+       "hash_b": 2034755501,
+       "name": "CUSTOM_SKILL_NAME_04_134",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Attack Riser",
+      "Defense Riser",
+      "Seraphim Flap",
+      "Guard Bit",
+      "Healing Spot",
+      "Curing Spot",
+      "Sacred Shine",
+      "Soul Explosion",
+      "Solid Riser",
+      "Energy Spot",
+      "Holy Glare",
+      "Quick Charge",
+      "Solace Riser",
+      "Blast Addition"
+     ]
+    }
+   }
+  }
+ }
+}

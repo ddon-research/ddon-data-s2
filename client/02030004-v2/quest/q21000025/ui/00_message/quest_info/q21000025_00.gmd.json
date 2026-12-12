@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1918ad58449548827390dc14ec8b5bd6c29338e7feb6b7fe1eea85918efe3af2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3012814652,
+       "hash_b": 1987964149,
+       "name": "q21000025_00_337",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3012814652,
+       "hash_b": 1987964149,
+       "name": "q21000025_00_337",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3012814652,
+       "hash_b": 1987964149,
+       "name": "q21000025_00_337",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3012814652,
+       "hash_b": 1987964149,
+       "name": "q21000025_00_337",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1873495386,
+       "hash_b": 3622165726,
+       "name": "q21000025_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Treasures: Bloodlust",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "相棒と二人でちょっと魔物を討伐しに行ったんだ――\r\nそしたらアイツ、魔物の餌食になっちまって――\r\n俺がこんなことしようなんて言うから――\r\nあれ？　相棒、いるじゃねえか\r\nん？　最初から魔物討伐なんて行ってない？\r\nじゃあ俺と一緒だったあれは――",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

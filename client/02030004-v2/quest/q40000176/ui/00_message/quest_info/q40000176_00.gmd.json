@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c353bc470a4635e6e7d973a66b8999755a533afe6dc5c6839353a887a53e162b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 887915718,
+       "hash_b": 3073654456,
+       "name": "q40000176_00_176",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 887915718,
+       "hash_b": 3073654456,
+       "name": "q40000176_00_176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Provide This, Please",
+      "<LQIM>というものをお持ちの方が居れば、譲ってくださらないでしょうか。数は<LQVA>個です\r\nあちこち歩いたのですが、オークに遭遇しそうになり結局また、見つけることができませんでした"
+     ]
+    }
+   }
+  }
+ }
+}

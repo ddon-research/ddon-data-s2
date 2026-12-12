@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "荒れた地ですね\r\n竜力がほとんど巡っていないのかも――",
+      "白竜さまがかつて切り離した禁域――\r\nこれまで訪れる覚者さまもほとんど\r\nいなかったそうです",
+      "な、何でしょう？\r\n山の向こうにもあっちにも\r\n石像みたいなものが――",
+      "アークの時と同じような気配――\r\n怪しい魔物がたくさんいそうです",
+      "切り立った崖の上と下にも道が――\r\nかなり複雑な地形です"
+     ]
+    }
+   }
+  }
+ }
+}

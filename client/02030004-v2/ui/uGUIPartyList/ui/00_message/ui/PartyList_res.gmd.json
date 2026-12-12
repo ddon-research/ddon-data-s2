@@ -1,0 +1,406 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ef4d0dbb9d045a40e771721010048b1a8bb772056d1458c66e761575e2e38709"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4112580924,
+       "hash_b": 2537884050,
+       "name": "party_list_title_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1033719804,
+       "hash_b": 2308829904,
+       "name": "party_list_title_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3662851944,
+       "hash_b": 3895596902,
+       "name": "party_list_invite",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2089818798,
+       "hash_b": 1104173593,
+       "name": "party_list_time",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3244589115,
+       "hash_b": 414921761,
+       "name": "party_list_member",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3002867370,
+       "hash_b": 3763068792,
+       "name": "party_list_mpawn",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4110887189,
+       "hash_b": 2917689284,
+       "name": "party_list_spawn",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4111084731,
+       "hash_b": 4033958827,
+       "name": "party_list_pl_search",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1995347170,
+       "hash_b": 2997959459,
+       "name": "party_list_q_party",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1759257121,
+       "hash_b": 3851057992,
+       "name": "party_list_leave",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1080105458,
+       "hash_b": 3036583046,
+       "name": "party_list_dissolution",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2933627967,
+       "hash_b": 3627384434,
+       "name": "party_list_submenu",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2054295715,
+       "hash_b": 768668534,
+       "name": "party_list_quickp_start",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3529755699,
+       "hash_b": 4086378759,
+       "name": "party_list_settings",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 874607263,
+       "hash_b": 4132800463,
+       "name": "party_list_name",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 4087549396,
+       "hash_b": 1929355602,
+       "name": "party_list_job",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1820961699,
+       "hash_b": 845631050,
+       "name": "party_list_lobby",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3937399719,
+       "hash_b": 1563601424,
+       "name": "party_list_location",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 4273451949,
+       "hash_b": 41934721,
+       "name": "party_list_clan",
+       "link": 6
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3615168040,
+       "hash_b": 3987784696,
+       "name": "party_list_state",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 330790265,
+       "hash_b": 345165297,
+       "name": "party_list_comment",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2672173720,
+       "hash_b": 464197008,
+       "name": "party_list_search",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2321656667,
+       "hash_b": 3287617772,
+       "name": "party_list_object",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 1535193445,
+       "hash_b": 984784000,
+       "name": "party_list_pawn",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1057229043,
+       "hash_b": 2253581817,
+       "name": "party_list_area_name",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2409757916,
+       "hash_b": 1228380885,
+       "name": "party_list_search_now",
+       "link": -1
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3480139429,
+       "hash_b": 4022289392,
+       "name": "party_list_settings_err",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3224718579,
+       "hash_b": 3614931347,
+       "name": "party_list_notfound_player",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3142239313,
+       "hash_b": 1050161898,
+       "name": "party_list_notfound_party",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1544478375,
+       "hash_b": 4078533301,
+       "name": "party_list_inviting",
+       "link": 9
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1227032798,
+       "hash_b": 74506828,
+       "name": "party_list_guide_switch",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1050304321,
+       "hash_b": 686083638,
+       "name": "party_list_count",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 209557137,
+       "hash_b": 226230173,
+       "name": "party_list_pawn_joblv",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2748713830,
+       "hash_b": 2123383667,
+       "name": "party_list_main_pawn_count",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2481236535,
+       "hash_b": 487683300,
+       "name": "party_list_support_pawn_count",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2118273110,
+       "hash_b": 1625582579,
+       "name": "party_list_notfound_main_pawn",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 657439011,
+       "hash_b": 1153499947,
+       "name": "party_list_notfound_support_pawn",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2966292299,
+       "hash_b": 519561038,
+       "name": "party_list_party_link",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3423985062,
+       "hash_b": 1706248155,
+       "name": "party_list_simple_req_btn",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1285832477,
+       "hash_b": 316531182,
+       "name": "party_list_pt_search",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3742538517,
+       "hash_b": 1440127436,
+       "name": "party_list_pl_search_notfound",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3695994048,
+       "hash_b": 3424783259,
+       "name": "party_list_pl_name_empty",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Party List",
+      "Party List",
+      "You have been sent a party invite.",
+      "<VAL>:<VAL>",
+      "Party Members",
+      "Main Pawns",
+      "Support Pawns",
+      "Player Search",
+      "Quick Party",
+      "Leave",
+      "Disband",
+      "Sub-Menu",
+      "クイックパーティー開始",
+      "設定の編集",
+      "Name",
+      "Job Level",
+      "World",
+      "Location",
+      "Clan",
+      "Status",
+      "Comment",
+      "Search",
+      "Object",
+      "Pawn",
+      "<NAME AREA>",
+      "検索中です",
+      "Please enter search criteria.",
+      "要請を出せる相手がいませんでした",
+      "参加出来るパーティーがありませんでした",
+      "(Pending)",
+      "表示切り替え",
+      "Adventure / Craft Left",
+      "Job / Craft Level",
+      "Contracts:",
+      "Contracts:",
+      "You have not made a contract with any pawns",
+      "You have not hired any pawns",
+      "（合流中）",
+      "Simple Request",
+      "Party Search",
+      "一致する情報は見つかりませんでした",
+      "(指定なし)"
+     ]
+    }
+   }
+  }
+ }
+}

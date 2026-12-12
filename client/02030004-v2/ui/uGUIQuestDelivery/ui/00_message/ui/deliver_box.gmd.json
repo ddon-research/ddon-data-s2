@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "196793815ace414efbe9a55c0a9b977cee6496228f2e4f0ba85007c57f1b590d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1258469796,
+       "hash_b": 1035639006,
+       "name": "DELIVER_MSG_TITLE01",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2107811284,
+       "hash_b": 3632371797,
+       "name": "DELIVER_MSG_TITLE02",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 102253513,
+       "hash_b": 1507845901,
+       "name": "DELIVER_MSG_CAPTION_EN",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1956372156,
+       "hash_b": 2638438681,
+       "name": "DELIVER_MSG_CAPTION_JP",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2621501693,
+       "hash_b": 768746639,
+       "name": "DELIVER_MSG_NOTION_NOQUEST",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2204572381,
+       "hash_b": 2405911743,
+       "name": "DELIVER_MSG_LB_GOAL",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3187992938,
+       "hash_b": 276273517,
+       "name": "DELIVER_MSG_NOTION_DELIVER",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4128138412,
+       "hash_b": 410868473,
+       "name": "DELIVER_MSG_NOTION_FINISH",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 313175511,
+       "hash_b": 2629276046,
+       "name": "DELIVER_MSG_BUTTON_FINISH",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 4247847351,
+       "hash_b": 1219422572,
+       "name": "DELIVER_MSG_BUTTON_END",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Quest List",
+      "Quest List",
+      "Item Delivery",
+      "Item Delivery",
+      "There are no quest board orders that require a delivery.",
+      "Required Amount",
+      "<NAME ITEM> x<VAL> has been delivered.",
+      "\"<NAME QUEST>\" has met its delivery requirement.",
+      "Finish",
+      "Cancel"
+     ]
+    }
+   }
+  }
+ }
+}

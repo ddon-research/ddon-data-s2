@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6a7800c9b1a86b310f1b0b5f386ec8d0ef6ecb36d5618b752be7a5a8c0cdcbc6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2345755376,
+       "hash_b": 4245848754,
+       "name": "q80200002_00_5",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2345755376,
+       "hash_b": 4245848754,
+       "name": "q80200002_00_5",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3041913048,
+       "hash_b": 2540187717,
+       "name": "q80200002_00_2551",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "肉料理初級編",
+      "",
+      "パートナーポーンに《<ITEM 9408>》を１個納品する"
+     ]
+    }
+   }
+  }
+ }
+}

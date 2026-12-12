@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1c7028190d24223beb2c2fc8b54eb57a330c170d1ba71cba6404fa0e09a20dbc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2240878468,
+       "hash_b": 3534184418,
+       "name": "q20075004_00_162",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2240878468,
+       "hash_b": 3534184418,
+       "name": "q20075004_00_162",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2240878468,
+       "hash_b": 3534184418,
+       "name": "q20075004_00_162",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2240878468,
+       "hash_b": 3534184418,
+       "name": "q20075004_00_162",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2017478915,
+       "hash_b": 711594704,
+       "name": "q20075004_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Deadly Frontier",
+      "Defeat the enemy encountered",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "現在、北部の平原で\r\n凶暴な魔物が出現したとの報告を受けた\r\nこのまま放置しておけば、奴らは徒党を組み\r\n我らの砦を脅かさんとも限らない\r\n現地に近い覚者は至急、応援に向かわれたし",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

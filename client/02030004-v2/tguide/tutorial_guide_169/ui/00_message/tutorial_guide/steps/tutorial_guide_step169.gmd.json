@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0de1316016fa330d73eba8178a02ccd73000783fd6129376355ce0bb715c3f92"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1047741639,
+       "hash_b": 717671876,
+       "name": "TUTORIAL_STEP_165",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 703464481,
+       "hash_b": 3653508606,
+       "name": "TUTORIAL_STEP_344",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "アルケミストは、錬成物質による攻撃で\r\n敵の注目を集め、多彩な状態異常と特殊移動\r\nで戦況を操る術師です\r\n\r\n＜基本操作／攻撃＞\r\n　【<KC ATTACK1>】アルケム（錬成）\r\n　【<KC ATTACK2>】クラスター（集中錬成）\r\n　※《錬成値》の蓄積により強く注目を引きつけます",
+      "機動力と回避力に優れており\r\n特殊移動を活かした鋭い立ち回りが可能です\r\nただし特殊移動はスタミナを消費するため\r\n残量には注意しましょう\r\n\r\n＜基本操作／回避＞\r\n　【<KC AVOID>】アルケム・フーガ（回避錬成）</KEYM>\r\n\r\nまた、成長により新たな特殊移動を習得できます"
+     ]
+    }
+   }
+  }
+ }
+}

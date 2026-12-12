@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1bff0097dbbf701cd6cf146204948605c31eaedd5857fb945a9f25f5359f9912"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2773594179,
+       "hash_b": 3315786093,
+       "name": "SAME_LETTER_251_593",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3664872307,
+       "hash_b": 2286741059,
+       "name": "SAME_LETTER_251_594",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3356592291,
+       "hash_b": 3567642170,
+       "name": "SAME_LETTER_251_595",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ﾇ",
+      "ぬ",
+      "ヌ"
+     ]
+    }
+   }
+  }
+ }
+}

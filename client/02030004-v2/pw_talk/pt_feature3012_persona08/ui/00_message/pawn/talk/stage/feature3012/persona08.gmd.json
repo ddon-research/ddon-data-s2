@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "とっても素敵な遺跡ね\r\nお手入れしたら、さぞ美しい庭園に\r\nなるんじゃないかしら",
+      "緑がきらきらして、白い石壁に映えますね\r\n魔物の邪魔がなければ\r\nマスターとここでゆっくりできるのに",
+      "レスタニア南部の森は獰猛な獣が多いらしいの\r\nここも間違いなく、何かの巣になっているわ",
+      "扉の前に、可愛らしい床タイルがありますね\r\n乗ったら色が変わるみたい",
+      "あちこちに生活の形跡があるわ\r\nいにしえの民――彼らのものなのかしら"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "わぁ――部屋が、丸いですね\r\nなんだかかわいいです――",
+      "フィンダムとレスタニアでは\r\n髪の結び方も違うんですね――",
+      "あ、あの――知らない人は怖がられるかも、です\r\n自分もそうなので――\r\n優しく助けてもらったりしたら\r\n怖いと思わなくなると思います",
+      "エリアマスターさんにご挨拶していきませんか\r\nあ、あの、この地の方にお聞きした方が\r\n役に立つ情報が――もらえるかと――",
+      "覚者さま、侵食魔と戦う時のために\r\n抗侵薬の予備を――"
+     ]
+    }
+   }
+  }
+ }
+}

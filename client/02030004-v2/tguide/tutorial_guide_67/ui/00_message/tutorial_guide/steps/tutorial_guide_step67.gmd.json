@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ce2adfd72d268fcb55e18dac4b5f84aa95ad3c468a54b197d8dba290b8d650cc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2593203336,
+       "hash_b": 4023606266,
+       "name": "TUTORIAL_STEP_133",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 46441215,
+       "hash_b": 3088632389,
+       "name": "TUTORIAL_STEP_132",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "プリーストにとって、敵への接近は\r\nあまり有益ではありません\r\n\r\n中～遠距離の安全な位置を常に確保して\r\n魔法による味方の回復やサポート、\r\n補助攻撃を行うという戦闘スタイルになります",
+      "回復が最大の役割となるため、自身はもとより\r\n仲間のダメージをいかに適切に癒せるかが\r\n勝利の鍵となります\r\n\r\nまた、ヒールオーラによる大型敵の弱点探知\r\n《シークレットコア発現》もプリーストの\r\n重要な役割です\r\n\r\n戦況に合う最適なサポートで、皆を支えましょう"
+     ]
+    }
+   }
+  }
+ }
+}

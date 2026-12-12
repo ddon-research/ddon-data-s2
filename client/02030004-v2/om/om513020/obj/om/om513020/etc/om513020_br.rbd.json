@@ -1,0 +1,218 @@
+{
+ "class": "rRigidBody",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "rigid_body": {
+    "V77de39d8": {
+     "num_level": 0,
+     "model_scale": [1.0, 1.0, 1.0],
+     "start_show_bit": [4294967295, 4294967295, 4294967295, 4294967295],
+     "rigid_bodies": [
+      {
+       "joint_no": 1,
+       "state_bit": 0,
+       "collision_id": 1,
+       "collision_bit": 1,
+       "part_bit": [0, 0, 0, 0],
+       "center_offset": [5.6641617, -1.8895025, -3.730467],
+       "restitution": 0.0,
+       "static_friction": 2.0,
+       "kinetic_friction": 1.6,
+       "linear_damping": 0.0,
+       "angular_damping": 0.0,
+       "inertia_tensor": [235.16748, -29.120644, -82.799225, -29.120651, 246.47473, 25.94165, -82.799225, 25.941639, 209.41795],
+       "geometry": 0,
+       "num_geometry": 1,
+       "mass": 3.8571794,
+       "linear_velocity": [0.0, 0.0, 0.0],
+       "max_linear_velocity": 27.777779,
+       "angular_velocity": [0.0, 0.0, 0.0],
+       "max_angular_velocity": 178.02357,
+       "reserve": 0,
+       "level_bit": 1,
+       "primary_filter": 4294967295,
+       "primary_attribute": 4294967295,
+       "secondary_filter": 4294967295,
+       "secondary_attribute": 4294967295,
+       "scroll_type": 2147483647,
+       "scroll_filter": 1073741823
+      },
+      {
+       "joint_no": 2,
+       "state_bit": 0,
+       "collision_id": 1,
+       "collision_bit": 1,
+       "part_bit": [0, 0, 0, 0],
+       "center_offset": [-4.5955358, -3.3397436, 3.7870998],
+       "restitution": 0.0,
+       "static_friction": 2.0,
+       "kinetic_friction": 1.6,
+       "linear_damping": 0.0,
+       "angular_damping": 0.0,
+       "inertia_tensor": [810.67926, 81.387436, -191.3767, 81.38745, 580.1207, -48.272606, -191.3767, -48.272614, 607.82794],
+       "geometry": 0,
+       "num_geometry": 1,
+       "mass": 7.1831546,
+       "linear_velocity": [0.0, 0.0, 0.0],
+       "max_linear_velocity": 27.777779,
+       "angular_velocity": [0.0, 0.0, 0.0],
+       "max_angular_velocity": 178.02357,
+       "reserve": 0,
+       "level_bit": 1,
+       "primary_filter": 4294967295,
+       "primary_attribute": 4294967295,
+       "secondary_filter": 4294967295,
+       "secondary_attribute": 4294967295,
+       "scroll_type": 2147483647,
+       "scroll_filter": 1073741823
+      },
+      {
+       "joint_no": 3,
+       "state_bit": 0,
+       "collision_id": 1,
+       "collision_bit": 1,
+       "part_bit": [0, 0, 0, 0],
+       "center_offset": [4.7360044, 1.8954887, 2.2280462],
+       "restitution": 0.0,
+       "static_friction": 2.0,
+       "kinetic_friction": 1.6,
+       "linear_damping": 0.0,
+       "angular_damping": 0.0,
+       "inertia_tensor": [1045.7902, 0.00009928633, 54.033722, 0.00009928633, 596.52356, -0.00039388685, 54.03372, -0.00039388685, 562.01776],
+       "geometry": 0,
+       "num_geometry": 1,
+       "mass": 7.520443,
+       "linear_velocity": [0.0, 0.0, 0.0],
+       "max_linear_velocity": 27.777779,
+       "angular_velocity": [0.0, 0.0, 0.0],
+       "max_angular_velocity": 178.02357,
+       "reserve": 0,
+       "level_bit": 1,
+       "primary_filter": 4294967295,
+       "primary_attribute": 4294967295,
+       "secondary_filter": 4294967295,
+       "secondary_attribute": 4294967295,
+       "scroll_type": 2147483647,
+       "scroll_filter": 1073741823
+      },
+      {
+       "joint_no": 4,
+       "state_bit": 0,
+       "collision_id": 1,
+       "collision_bit": 1,
+       "part_bit": [0, 0, 0, 0],
+       "center_offset": [-1.4211394, 3.1256828, -2.8675776],
+       "restitution": 0.0,
+       "static_friction": 2.0,
+       "kinetic_friction": 1.6,
+       "linear_damping": 0.0,
+       "angular_damping": 0.0,
+       "inertia_tensor": [219.89992, 114.056305, 37.957047, 114.056305, 178.88928, -35.426052, 37.957047, -35.426052, 369.91458],
+       "geometry": 0,
+       "num_geometry": 1,
+       "mass": 2.8261523,
+       "linear_velocity": [0.0, 0.0, 0.0],
+       "max_linear_velocity": 27.777779,
+       "angular_velocity": [0.0, 0.0, 0.0],
+       "max_angular_velocity": 178.02357,
+       "reserve": 0,
+       "level_bit": 1,
+       "primary_filter": 4294967295,
+       "primary_attribute": 4294967295,
+       "secondary_filter": 4294967295,
+       "secondary_attribute": 4294967295,
+       "scroll_type": 2147483647,
+       "scroll_filter": 1073741823
+      },
+      {
+       "joint_no": 5,
+       "state_bit": 0,
+       "collision_id": 1,
+       "collision_bit": 1,
+       "part_bit": [0, 0, 0, 0],
+       "center_offset": [-8.161959, -1.4672318, -5.623928],
+       "restitution": 0.0,
+       "static_friction": 2.0,
+       "kinetic_friction": 1.6,
+       "linear_damping": 0.0,
+       "angular_damping": 0.0,
+       "inertia_tensor": [454.18307, -20.018364, 137.89104, -20.018364, 310.49176, -1.6491661, 137.89105, -1.6491585, 378.86145],
+       "geometry": 0,
+       "num_geometry": 1,
+       "mass": 4.3211694,
+       "linear_velocity": [0.0, 0.0, 0.0],
+       "max_linear_velocity": 27.777779,
+       "angular_velocity": [0.0, 0.0, 0.0],
+       "max_angular_velocity": 178.02357,
+       "reserve": 0,
+       "level_bit": 1,
+       "primary_filter": 4294967295,
+       "primary_attribute": 4294967295,
+       "secondary_filter": 4294967295,
+       "secondary_attribute": 4294967295,
+       "scroll_type": 2147483647,
+       "scroll_filter": 1073741823
+      }
+     ],
+     "geometries": [
+      {
+       "kind": 8,
+       "material_no": -1,
+       "parameter": 0,
+       "use_bit": 7,
+       "density": 1.0
+      },
+      {
+       "kind": 8,
+       "material_no": -1,
+       "parameter": 0,
+       "use_bit": 7,
+       "density": 1.0
+      },
+      {
+       "kind": 8,
+       "material_no": -1,
+       "parameter": 0,
+       "use_bit": 7,
+       "density": 1.0
+      },
+      {
+       "kind": 8,
+       "material_no": -1,
+       "parameter": 0,
+       "use_bit": 7,
+       "density": 1.0
+      },
+      {
+       "kind": 8,
+       "material_no": -1,
+       "parameter": 0,
+       "use_bit": 7,
+       "density": 1.0
+      }
+     ],
+     "parameters": [
+      {
+       "values": [9.593154, 12.689663, 3.9606671, 0.3415373, 0.89642835, -0.2824332, 0.6491353, -0.0076724794, 0.76063436, -0.6796832, 0.4431228, 0.584528, -9.536743e-7, 2.3841858e-7, 0.0]
+      },
+      {
+       "values": [13.608081, 14.546566, 4.5359454, -0.20755407, 0.9687657, 0.13569964, 0.5172882, -0.009044733, 0.8557635, 0.83026195, 0.24781287, -0.49925342, 4.7683716e-7, 0.0, 0.0]
+      },
+      {
+       "values": [4.484501, 14.202359, 14.759744, 0.9939683, 1.1874371e-7, 0.10966803, -4.470349e-8, 1.0, -6.5565115e-7, -0.10966868, -2.9802333e-8, 0.9939683, 4.7683716e-7, 0.0, 2.3841858e-7]
+      },
+      {
+       "values": [18.135435, 8.600648, 2.2648864, -0.63544613, 0.75276107, 0.17192775, 0.74982214, 0.6547368, -0.09532329, 0.18432288, -0.068342455, 0.9804868, -1.1920929e-7, -1.9073486e-6, 2.3841858e-7]
+      },
+      {
+       "values": [13.419907, 2.783374, 14.460729, -0.110688455, 0.96101904, 0.2533583, 0.79454607, -0.067571394, 0.6034323, -0.5970307, -0.26809716, 0.75609416, 0.0, 9.536743e-7, 0.0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

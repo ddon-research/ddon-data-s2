@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "686be897eac52909b8de7a1d5c23134ef15205b78641434f6d9a5a93edc9f334"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2207844002,
+       "hash_b": 3020186985,
+       "name": "AREA_RANK_REWARD_82",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2449018226,
+       "hash_b": 3907872016,
+       "name": "AREA_RANK_REWARD_83",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4007214658,
+       "hash_b": 2768462398,
+       "name": "AREA_RANK_REWARD_84",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4239996306,
+       "hash_b": 4192887367,
+       "name": "AREA_RANK_REWARD_85",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3390646754,
+       "hash_b": 483484364,
+       "name": "AREA_RANK_REWARD_86",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3631817266,
+       "hash_b": 1077437109,
+       "name": "AREA_RANK_REWARD_87",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 878268290,
+       "hash_b": 2265803920,
+       "name": "AREA_RANK_REWARD_88",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 641287250,
+       "hash_b": 3689180393,
+       "name": "AREA_RANK_REWARD_89",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 563651549,
+       "hash_b": 609436931,
+       "name": "AREA_RANK_REWARD_90",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 871933965,
+       "hash_b": 2025473402,
+       "name": "AREA_RANK_REWARD_91",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1278254610,
+       "hash_b": 2994643375,
+       "name": "AREA_RANK_REWARD_191",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2921811275,
+       "hash_b": 3005269332,
+       "name": "AREA_RANK_REWARD_192",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1190854211,
+       "hash_b": 3018516221,
+       "name": "AREA_RANK_REWARD_193",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2977557944,
+       "hash_b": 2979794082,
+       "name": "AREA_RANK_REWARD_194",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3408374607,
+       "hash_b": 2175852995,
+       "name": "AREA_RANK_REWARD_323",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"Forest Goblins' Village\"",
+      "Restore path \"West Mysree Bridge\"",
+      "New powerful enemy at \"Ancient Place of Rituals\"",
+      "Introduction to \"Sorcerer\" Job Master",
+      "Unblock area \"Lynwood Underground Waterway\"",
+      "Support goods rank up",
+      "New powerful enemy at \"Abattoir\"",
+      "Unblock area \"Mysree Limestone Cave\"",
+      "Support goods rank up",
+      "Release \"Mysree Forest\" Portcrystals",
+      "New powerful enemy at \"Peddler's Peril\"",
+      "Unblock area \"Ancient Burial Mound\"",
+      "New powerful enemy at \"Ancient Burial Mound\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

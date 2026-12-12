@@ -1,0 +1,1782 @@
+{
+ "programs": [
+  {
+   "index": 0,
+   "stage": "vs",
+   "offset": 0,
+   "size": 604,
+   "file": "0000_vs_00000000.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 5,
+        "count": 1
+       },
+       {
+        "name": "fViewProj",
+        "register_set": "float4",
+        "index": 1,
+        "count": 4
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0000_vs_00000000.asm"
+   },
+   "shaders": [
+    {
+     "index": 0,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 0,
+     "playout": 0,
+     "request_ids": [
+      "077ac1787b821666"
+     ]
+    },
+    {
+     "index": 8,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 8,
+     "playout": 0,
+     "request_ids": [
+      "4fc1bf9149e6d626"
+     ]
+    },
+    {
+     "index": 12,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 12,
+     "playout": 0,
+     "request_ids": [
+      "89555c2edb3cdb1b"
+     ]
+    },
+    {
+     "index": 14,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 14,
+     "playout": 0,
+     "request_ids": [
+      "aaa5f3252b1cd61d"
+     ]
+    },
+    {
+     "index": 18,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 17,
+     "playout": 0,
+     "request_ids": [
+      "bff0ba8718f9a9a2"
+     ]
+    },
+    {
+     "index": 23,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 22,
+     "playout": 0,
+     "request_ids": [
+      "f93fa8a1128123c8"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "stage": "vs",
+   "offset": 604,
+   "size": 280,
+   "file": "0001_vs_0000025c.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0001_vs_0000025c.asm"
+   },
+   "shaders": [
+    {
+     "index": 1,
+     "desc": 257,
+     "pvs": 1,
+     "pps": 1,
+     "playout": 1,
+     "request_ids": [
+      "08f8427a455a49e3",
+      "a81d9da7fe4926bd"
+     ]
+    },
+    {
+     "index": 5,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 5,
+     "playout": 4,
+     "request_ids": [
+      "148814856cb0bfbc"
+     ]
+    },
+    {
+     "index": 6,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 6,
+     "playout": 1,
+     "request_ids": [
+      "32ba2735b3f13df6"
+     ]
+    },
+    {
+     "index": 7,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 7,
+     "playout": 1,
+     "request_ids": [
+      "4c764e18b9fa898c"
+     ]
+    },
+    {
+     "index": 11,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 11,
+     "playout": 1,
+     "request_ids": [
+      "7b1cde9a51d07f70"
+     ]
+    },
+    {
+     "index": 13,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 13,
+     "playout": 1,
+     "request_ids": [
+      "98f8dc8f333c5cf4"
+     ]
+    },
+    {
+     "index": 21,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 20,
+     "playout": 1,
+     "request_ids": [
+      "f619f9927feacfb9"
+     ]
+    },
+    {
+     "index": 22,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 21,
+     "playout": 4,
+     "request_ids": [
+      "f7e97a554d445689"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "stage": "vs",
+   "offset": 884,
+   "size": 300,
+   "file": "0002_vs_00000374.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0002_vs_00000374.asm"
+   },
+   "shaders": [
+    {
+     "index": 2,
+     "desc": 1,
+     "pvs": 2,
+     "pps": 2,
+     "playout": 2,
+     "request_ids": [
+      "0a38f9d9553b2b1a"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "stage": "vs",
+   "offset": 1184,
+   "size": 252,
+   "file": "0003_vs_000004a0.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0003_vs_000004a0.asm"
+   },
+   "shaders": [
+    {
+     "index": 3,
+     "desc": 1,
+     "pvs": 3,
+     "pps": 3,
+     "playout": 1,
+     "request_ids": [
+      "0afea2039626e522"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "stage": "vs",
+   "offset": 1436,
+   "size": 904,
+   "file": "0004_vs_0000059c.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fPrimInvTextureSize",
+        "register_set": "float4",
+        "index": 3,
+        "count": 1
+       },
+       {
+        "name": "fPrimInvViewportSize",
+        "register_set": "float4",
+        "index": 2,
+        "count": 1
+       },
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0004_vs_0000059c.asm"
+   },
+   "shaders": [
+    {
+     "index": 4,
+     "desc": 1,
+     "pvs": 4,
+     "pps": 4,
+     "playout": 3,
+     "request_ids": [
+      "13a84752dd1a234e"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "stage": "vs",
+   "offset": 2340,
+   "size": 304,
+   "file": "0005_vs_00000924.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0005_vs_00000924.asm"
+   },
+   "shaders": [
+    {
+     "index": 9,
+     "desc": 1,
+     "pvs": 5,
+     "pps": 9,
+     "playout": 5,
+     "request_ids": [
+      "50e980072ebc3b15"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "stage": "vs",
+   "offset": 2644,
+   "size": 228,
+   "file": "0006_vs_00000a54.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0006_vs_00000a54.asm"
+   },
+   "shaders": [
+    {
+     "index": 10,
+     "desc": 1,
+     "pvs": 6,
+     "pps": 10,
+     "playout": 3,
+     "request_ids": [
+      "6aa165b92c9bb05f"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "stage": "vs",
+   "offset": 2872,
+   "size": 308,
+   "file": "0007_vs_00000b38.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0007_vs_00000b38.asm"
+   },
+   "shaders": [
+    {
+     "index": 15,
+     "desc": 3,
+     "pvs": 7,
+     "pps": 15,
+     "playout": 6,
+     "request_ids": [
+      "ab80c8eeabaf0102"
+     ]
+    },
+    {
+     "index": 20,
+     "desc": 1,
+     "pvs": 7,
+     "pps": 19,
+     "playout": 6,
+     "request_ids": [
+      "c52789ac77752161"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "stage": "vs",
+   "offset": 3180,
+   "size": 664,
+   "file": "0008_vs_00000c6c.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fGUIMatrix",
+        "register_set": "float4",
+        "index": 1,
+        "count": 4
+       },
+       {
+        "name": "fGUIWMatrix",
+        "register_set": "float4",
+        "index": 10,
+        "count": 1
+       },
+       {
+        "name": "fProj",
+        "register_set": "float4",
+        "index": 5,
+        "count": 4
+       },
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 9,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0008_vs_00000c6c.asm"
+   },
+   "shaders": [
+    {
+     "index": 16,
+     "desc": 1,
+     "pvs": 8,
+     "pps": 16,
+     "playout": 7,
+     "request_ids": [
+      "b0fbbd1894b23e34"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "stage": "vs",
+   "offset": 3844,
+   "size": 544,
+   "file": "0009_vs_00000f04.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 5,
+        "count": 1
+       },
+       {
+        "name": "fViewProj",
+        "register_set": "float4",
+        "index": 1,
+        "count": 4
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0009_vs_00000f04.asm"
+   },
+   "shaders": [
+    {
+     "index": 17,
+     "desc": 1,
+     "pvs": 9,
+     "pps": 14,
+     "playout": 8,
+     "request_ids": [
+      "bae7991bdbda7041"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "stage": "vs",
+   "offset": 4388,
+   "size": 756,
+   "file": "0010_vs_00001124.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fGUIInvTextureSize",
+        "register_set": "float4",
+        "index": 11,
+        "count": 1
+       },
+       {
+        "name": "fGUIMatrix",
+        "register_set": "float4",
+        "index": 1,
+        "count": 4
+       },
+       {
+        "name": "fGUIWMatrix",
+        "register_set": "float4",
+        "index": 10,
+        "count": 1
+       },
+       {
+        "name": "fProj",
+        "register_set": "float4",
+        "index": 5,
+        "count": 4
+       },
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 9,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0010_vs_00001124.asm"
+   },
+   "shaders": [
+    {
+     "index": 19,
+     "desc": 1,
+     "pvs": 10,
+     "pps": 18,
+     "playout": 7,
+     "request_ids": [
+      "c41eeb6c18897fed"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "stage": "vs",
+   "offset": 5144,
+   "size": 336,
+   "file": "0011_vs_00001418.vso",
+   "stream": {
+    "token_stream": {
+     "target": "vs_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "vs_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fScreenHalfPixelOffset",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0011_vs_00001418.asm"
+   },
+   "shaders": [
+    {
+     "index": 24,
+     "desc": 1,
+     "pvs": 11,
+     "pps": 23,
+     "playout": 2,
+     "request_ids": [
+      "ff3b4a291f0f7d37"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "stage": "ps",
+   "offset": 5480,
+   "size": 1380,
+   "file": "0012_ps_00001568.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBDevelopFlags__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSDevelop__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       },
+       {
+        "name": "__tBaseMap__invsize",
+        "register_set": "float4",
+        "index": 2,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0012_ps_00001568.asm"
+   },
+   "shaders": [
+    {
+     "index": 0,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 0,
+     "playout": 0,
+     "request_ids": [
+      "077ac1787b821666"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "stage": "ps",
+   "offset": 6860,
+   "size": 316,
+   "file": "0013_ps_00001acc.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "SSPoint__tDepthMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       },
+       {
+        "name": "fDepthCopyBias",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0013_ps_00001acc.asm"
+   },
+   "shaders": [
+    {
+     "index": 1,
+     "desc": 257,
+     "pvs": 1,
+     "pps": 1,
+     "playout": 1,
+     "request_ids": [
+      "08f8427a455a49e3",
+      "a81d9da7fe4926bd"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "stage": "ps",
+   "offset": 7176,
+   "size": 296,
+   "file": "0014_ps_00001c08.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "SSFilter__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0014_ps_00001c08.asm"
+   },
+   "shaders": [
+    {
+     "index": 2,
+     "desc": 1,
+     "pvs": 2,
+     "pps": 2,
+     "playout": 2,
+     "request_ids": [
+      "0a38f9d9553b2b1a"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "stage": "ps",
+   "offset": 7472,
+   "size": 396,
+   "file": "0015_ps_00001d30.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fStencilRoutingIndex",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0015_ps_00001d30.asm"
+   },
+   "shaders": [
+    {
+     "index": 3,
+     "desc": 1,
+     "pvs": 3,
+     "pps": 3,
+     "playout": 1,
+     "request_ids": [
+      "0afea2039626e522"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "stage": "ps",
+   "offset": 7868,
+   "size": 440,
+   "file": "0016_ps_00001ebc.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBROPTest__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSWrapPoint__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0016_ps_00001ebc.asm"
+   },
+   "shaders": [
+    {
+     "index": 4,
+     "desc": 1,
+     "pvs": 4,
+     "pps": 4,
+     "playout": 3,
+     "request_ids": [
+      "13a84752dd1a234e"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "stage": "ps",
+   "offset": 8308,
+   "size": 972,
+   "file": "0017_ps_00002074.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBFilter__packed0",
+        "register_set": "float4",
+        "index": 11,
+        "count": 1
+       },
+       {
+        "name": "SSFilter__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       },
+       {
+        "name": "fFilterSampleOffsets",
+        "register_set": "float4",
+        "index": 1,
+        "count": 5
+       },
+       {
+        "name": "fFilterSampleWeights",
+        "register_set": "float4",
+        "index": 6,
+        "count": 5
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0017_ps_00002074.asm"
+   },
+   "shaders": [
+    {
+     "index": 5,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 5,
+     "playout": 4,
+     "request_ids": [
+      "148814856cb0bfbc"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "stage": "ps",
+   "offset": 9280,
+   "size": 392,
+   "file": "0018_ps_00002440.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBHDRFactor__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSSystemCopy__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0018_ps_00002440.asm"
+   },
+   "shaders": [
+    {
+     "index": 6,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 6,
+     "playout": 1,
+     "request_ids": [
+      "32ba2735b3f13df6"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "stage": "ps",
+   "offset": 9672,
+   "size": 920,
+   "file": "0019_ps_000025c8.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBHDRFactor__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSPoint__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       },
+       {
+        "name": "__tBaseMap__invsize",
+        "register_set": "float4",
+        "index": 2,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0019_ps_000025c8.asm"
+   },
+   "shaders": [
+    {
+     "index": 7,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 7,
+     "playout": 1,
+     "request_ids": [
+      "4c764e18b9fa898c"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "stage": "ps",
+   "offset": 10592,
+   "size": 776,
+   "file": "0020_ps_00002960.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "SSDevelop__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       },
+       {
+        "name": "__tBaseMap__invsize",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0020_ps_00002960.asm"
+   },
+   "shaders": [
+    {
+     "index": 8,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 8,
+     "playout": 0,
+     "request_ids": [
+      "4fc1bf9149e6d626"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "stage": "ps",
+   "offset": 11368,
+   "size": 296,
+   "file": "0021_ps_00002c68.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "SSLinear__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0021_ps_00002c68.asm"
+   },
+   "shaders": [
+    {
+     "index": 9,
+     "desc": 1,
+     "pvs": 5,
+     "pps": 9,
+     "playout": 5,
+     "request_ids": [
+      "50e980072ebc3b15"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "stage": "ps",
+   "offset": 11664,
+   "size": 232,
+   "file": "0022_ps_00002d90.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "fDummyColor",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0022_ps_00002d90.asm"
+   },
+   "shaders": [
+    {
+     "index": 10,
+     "desc": 1,
+     "pvs": 6,
+     "pps": 10,
+     "playout": 3,
+     "request_ids": [
+      "6aa165b92c9bb05f"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "stage": "ps",
+   "offset": 11896,
+   "size": 524,
+   "file": "0023_ps_00002e78.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBHDRFactor__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSLinear__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0023_ps_00002e78.asm"
+   },
+   "shaders": [
+    {
+     "index": 11,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 11,
+     "playout": 1,
+     "request_ids": [
+      "7b1cde9a51d07f70"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "stage": "ps",
+   "offset": 12420,
+   "size": 452,
+   "file": "0024_ps_00003084.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBDevelopFlags__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSDevelop__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0024_ps_00003084.asm"
+   },
+   "shaders": [
+    {
+     "index": 12,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 12,
+     "playout": 0,
+     "request_ids": [
+      "89555c2edb3cdb1b"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "stage": "ps",
+   "offset": 12872,
+   "size": 372,
+   "file": "0025_ps_00003248.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBHDRFactor__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSPoint__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0025_ps_00003248.asm"
+   },
+   "shaders": [
+    {
+     "index": 13,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 13,
+     "playout": 1,
+     "request_ids": [
+      "98f8dc8f333c5cf4"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "stage": "ps",
+   "offset": 13244,
+   "size": 536,
+   "file": "0026_ps_000033bc.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBDevelopFlags__packed0",
+        "register_set": "float4",
+        "index": 2,
+        "count": 1
+       },
+       {
+        "name": "CBHDRFactor__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSDevelop__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0026_ps_000033bc.asm"
+   },
+   "shaders": [
+    {
+     "index": 14,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 14,
+     "playout": 0,
+     "request_ids": [
+      "aaa5f3252b1cd61d"
+     ]
+    },
+    {
+     "index": 17,
+     "desc": 1,
+     "pvs": 9,
+     "pps": 14,
+     "playout": 8,
+     "request_ids": [
+      "bae7991bdbda7041"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "stage": "ps",
+   "offset": 13780,
+   "size": 136,
+   "file": "0027_ps_000035d4.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": []
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0027_ps_000035d4.asm"
+   },
+   "shaders": [
+    {
+     "index": 15,
+     "desc": 3,
+     "pvs": 7,
+     "pps": 15,
+     "playout": 6,
+     "request_ids": [
+      "ab80c8eeabaf0102"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "stage": "ps",
+   "offset": 13916,
+   "size": 320,
+   "file": "0028_ps_0000365c.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBROPTest__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0028_ps_0000365c.asm"
+   },
+   "shaders": [
+    {
+     "index": 16,
+     "desc": 1,
+     "pvs": 8,
+     "pps": 16,
+     "playout": 7,
+     "request_ids": [
+      "b0fbbd1894b23e34"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "stage": "ps",
+   "offset": 14236,
+   "size": 1332,
+   "file": "0029_ps_0000379c.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBDevelopFlags__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSDevelop__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       },
+       {
+        "name": "__tBaseMap__invsize",
+        "register_set": "float4",
+        "index": 2,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0029_ps_0000379c.asm"
+   },
+   "shaders": [
+    {
+     "index": 18,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 17,
+     "playout": 0,
+     "request_ids": [
+      "bff0ba8718f9a9a2"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "stage": "ps",
+   "offset": 15568,
+   "size": 596,
+   "file": "0030_ps_00003cd0.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBROPTest__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSGUI__tGUIBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0030_ps_00003cd0.asm"
+   },
+   "shaders": [
+    {
+     "index": 19,
+     "desc": 1,
+     "pvs": 10,
+     "pps": 18,
+     "playout": 7,
+     "request_ids": [
+      "c41eeb6c18897fed"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "stage": "ps",
+   "offset": 16164,
+   "size": 124,
+   "file": "0031_ps_00003f24.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": []
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0031_ps_00003f24.asm"
+   },
+   "shaders": [
+    {
+     "index": 20,
+     "desc": 1,
+     "pvs": 7,
+     "pps": 19,
+     "playout": 6,
+     "request_ids": [
+      "c52789ac77752161"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "stage": "ps",
+   "offset": 16288,
+   "size": 388,
+   "file": "0032_ps_00003fa0.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "SSPoint__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       },
+       {
+        "name": "fGamma",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0032_ps_00003fa0.asm"
+   },
+   "shaders": [
+    {
+     "index": 21,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 20,
+     "playout": 1,
+     "request_ids": [
+      "f619f9927feacfb9"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "stage": "ps",
+   "offset": 16676,
+   "size": 972,
+   "file": "0033_ps_00004124.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBFilter__packed0",
+        "register_set": "float4",
+        "index": 11,
+        "count": 1
+       },
+       {
+        "name": "SSFilter__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       },
+       {
+        "name": "fFilterSampleOffsets",
+        "register_set": "float4",
+        "index": 1,
+        "count": 5
+       },
+       {
+        "name": "fFilterSampleWeights",
+        "register_set": "float4",
+        "index": 6,
+        "count": 5
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0033_ps_00004124.asm"
+   },
+   "shaders": [
+    {
+     "index": 22,
+     "desc": 1,
+     "pvs": 1,
+     "pps": 21,
+     "playout": 4,
+     "request_ids": [
+      "f7e97a554d445689"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "stage": "ps",
+   "offset": 17648,
+   "size": 460,
+   "file": "0034_ps_000044f0.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "CBDevelopFlags__packed0",
+        "register_set": "float4",
+        "index": 1,
+        "count": 1
+       },
+       {
+        "name": "SSDevelop__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0034_ps_000044f0.asm"
+   },
+   "shaders": [
+    {
+     "index": 23,
+     "desc": 1,
+     "pvs": 0,
+     "pps": 22,
+     "playout": 0,
+     "request_ids": [
+      "f93fa8a1128123c8"
+     ]
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "stage": "ps",
+   "offset": 18108,
+   "size": 324,
+   "file": "0035_ps_000046bc.pso",
+   "stream": {
+    "token_stream": {
+     "target": "ps_3_0",
+     "constant_table": {
+      "creator": "Microsoft (R) HLSL Shader Compiler 9.29.952.3111",
+      "target": "ps_3_0",
+      "flags": 264,
+      "constants": [
+       {
+        "name": "SSFilter__tBaseMap",
+        "register_set": "sampler",
+        "index": 0,
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "disassembly": {
+    "file": "0035_ps_000046bc.asm"
+   },
+   "shaders": [
+    {
+     "index": 24,
+     "desc": 1,
+     "pvs": 11,
+     "pps": 23,
+     "playout": 2,
+     "request_ids": [
+      "ff3b4a291f0f7d37"
+     ]
+    }
+   ]
+  }
+ ]
+}

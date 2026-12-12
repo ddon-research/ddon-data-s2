@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "39c18c23b5c42d9091a3ed4b6fb7210ed60530b17fc615dc1b9294bd311f8584"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1480215207,
+       "hash_b": 4000068852,
+       "name": "q20085000_00_190",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1480215207,
+       "hash_b": 4000068852,
+       "name": "q20085000_00_190",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1480215207,
+       "hash_b": 4000068852,
+       "name": "q20085000_00_190",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1480215207,
+       "hash_b": 4000068852,
+       "name": "q20085000_00_190",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2924631206,
+       "hash_b": 2497249642,
+       "name": "q20085000_00_1135",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3997064556,
+       "hash_b": 813508895,
+       "name": "q20085000_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3557600391,
+       "hash_b": 1739258130,
+       "name": "q20085000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lord of the Wastes",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>はいま\r\nなんとも言えない剣呑な雰囲気が漂っているようだ",
+      "湖底連絡路の封鎖がとかれたって？\r\nあそこは前から不気味な噂があるんだよ\r\n貴婦人と騎士の幽霊が出るとか出ないとか――\r\nただでさえ暗くて入り組んだところだからね\r\n用心するに越したことはないよ",
+      "Seek out the enemy at Lakebottom Connecting Passage",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8ea7e47506aaa26ef68ee6ec7d26d4aead13e5a7c5cb28e52650922d6813e6d2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1943562652,
+       "hash_b": 3059560044,
+       "name": "q21000046_00_358",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1943562652,
+       "hash_b": 3059560044,
+       "name": "q21000046_00_358",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1943562652,
+       "hash_b": 3059560044,
+       "name": "q21000046_00_358",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1943562652,
+       "hash_b": 3059560044,
+       "name": "q21000046_00_358",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2498304430,
+       "hash_b": 481868966,
+       "name": "q21000046_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Yearning from a Distance",
+      "【納品クエスト】\r\n依頼者の願いを聞き入れ\r\n指定された物資を集めてくる",
+      "物資を必要としている人物が\r\n<NAME AREA>から協力を求めている",
+      "キノザの温泉は極楽そのものだからね――\r\n束の間の逗留と言って足を運んで\r\nここに永住を決め込んでしまう人も少なくはない\r\nそうやってこの町が賑わっていけば\r\n僕としては一向に構わないのだけどね",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)"
+     ]
+    }
+   }
+  }
+ }
+}

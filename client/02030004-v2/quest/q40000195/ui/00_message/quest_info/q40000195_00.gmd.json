@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9286a7cca2814f0a082800ca0c049c945dd6516135818bcc61faa800ca998a02"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 542260151,
+       "hash_b": 3335855128,
+       "name": "q40000195_00_195",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 542260151,
+       "hash_b": 3335855128,
+       "name": "q40000195_00_195",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "入手経路は何でもＯＫ！",
+      "<LQIM>ってブツを探してるのさ\r\nこの東ザンドラでもなかなかお目に掛れない品なんだが、手に入れたヤツはいるか？\r\n<LQVA>個持ってたら引き取るぜ\r\nじゃ、連絡待ってるからヨロシク！"
+     ]
+    }
+   }
+  }
+ }
+}

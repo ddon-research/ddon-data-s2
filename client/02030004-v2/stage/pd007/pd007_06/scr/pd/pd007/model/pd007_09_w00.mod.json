@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 4,
+     "polygon_num": 2,
+     "texture_num": 0,
+     "bounding_sphere": [3327.2244, -614.61945, -3813.8413, 2344.8257],
+     "bounding_box": [1394.3223, -614.61945, -5852.6787, 0.0, 5260.1265, -614.61945, -1775.0038, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [3327.2244, -614.61945, -3813.8413, 2809.4426]
+      }
+     ],
+     "materials": [
+      "SCR030_D_lake__25"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 4,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 6,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 3,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [3327.2244, -614.61945, -3813.8413, 2344.8257],
+         "aabb": [1394.3223, -614.61945, -5852.6787, 0.0, 5260.1265, -614.61945, -1775.0038, 0.0],
+         "obb": [0.7283242, 0.0, 0.6852327, 0.0, -0.6852327, 0.0, 0.7283242, 0.0, 0.0, 1.0, 0.0, 0.0, 3327.2244, -614.61945, -3813.841, 1.0, 2240.5986, 1995.9248, 0.0, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "7pAHRaWnGcRu5bbFf/5//15/+QAfviG+A2GkRaWnGcTg/ZPFf/5//15/+QAfvhFDUEquRKWnGcQrvzTFf/5//15/+QAPQyG+ICuMRaWnGcQf4N3Ef/5//15/+QAPQxFD",
+     "indices": "AAACAAEAAQACAAMA"
+    }
+   }
+  }
+ }
+}

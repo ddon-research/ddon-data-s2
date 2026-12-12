@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2ab02e3e6846b7a0e96e815771be75f66f2dfa505a6eb3c2ecdc24c5c65a1c81"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3693121611,
+       "hash_b": 1676580242,
+       "name": "q40000232_00_232",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3693121611,
+       "hash_b": 1676580242,
+       "name": "q40000232_00_232",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "An Item Search",
+      "主の為に必要な物を必要数用意する\r\nそれがいかなことか考えた結果、この報せ板を利用することにした。我が主のため、<LQIM>を<LQVA>個納品願いたい。報酬の支払いは記載の通り"
+     ]
+    }
+   }
+  }
+ }
+}

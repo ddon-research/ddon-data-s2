@@ -1,0 +1,76 @@
+{
+ "class": "rDDOModelMontageEm",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model_montage_em": {
+    "V2": {
+     "color_num": 1,
+     "material_num": 6,
+     "parts": [
+      {
+       "no": 0,
+       "part_type": 1,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 100,
+       "part_type": 2,
+       "group": 1,
+       "flg": 0
+      },
+      {
+       "no": 101,
+       "part_type": 3,
+       "group": 1,
+       "flg": 0
+      }
+     ],
+     "mindex": [0],
+     "montages": [
+      {
+       "kind": [255, 0, 0, 0, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 0, 0],
+       "id": 0,
+       "model_color": 0
+      }
+     ],
+     "cindex": [
+      {
+       "specular": [1.0, 1.0, 1.0],
+       "albedo": [1.0, 1.0, 1.0],
+       "index": 0
+      },
+      {
+       "specular": [1.0, 1.0, 1.0],
+       "albedo": [1.0, 1.0, 1.0],
+       "index": 1
+      },
+      {
+       "specular": [1.0, 1.0, 1.0],
+       "albedo": [1.0, 1.0, 1.0],
+       "index": 2
+      },
+      {
+       "specular": [1.0, 1.0, 1.0],
+       "albedo": [1.0, 1.0, 1.0],
+       "index": 3
+      },
+      {
+       "specular": [1.0, 1.0, 1.0],
+       "albedo": [1.0, 1.0, 1.0],
+       "index": 4
+      },
+      {
+       "specular": [1.0, 1.0, 1.0],
+       "albedo": [1.0, 1.0, 1.0],
+       "index": 5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fdd900ff0931fcbf6c40c63b90b05ea8d4ad5bf4e3d7a38f2f164577d49d71f8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3528875323,
+       "hash_b": 662547795,
+       "name": "q20000016_00_225",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3528875323,
+       "hash_b": 662547795,
+       "name": "q20000016_00_225",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3528875323,
+       "hash_b": 662547795,
+       "name": "q20000016_00_225",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3528875323,
+       "hash_b": 662547795,
+       "name": "q20000016_00_225",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2683577335,
+       "hash_b": 1417206628,
+       "name": "q20000016_00_960",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1604698278,
+       "hash_b": 915778403,
+       "name": "q20000016_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1867896866,
+       "hash_b": 2452336706,
+       "name": "q20000016_00_961",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1177915695,
+       "hash_b": 3123219404,
+       "name": "q20000016_00_959",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Price of Honor",
+      "ハインツの依頼を聞き\r\n討伐騎士部隊の行方を追う",
+      "<NAME AREA>から集められた支援要請の\r\n中には、緊急性の高いものもあったようだ",
+      "調査任務に向かった仲間が、まだ戻らない――\r\nハインツ様の心労はいかばかりだろうか\r\nあの方は一見酷薄なようで、隊員思いの熱い心を\r\nお持ちなのだ\r\n今回ばかりは、ウマの合わぬ覚者連中の助けを\r\n借りてでも、なんとかしたいとお考えかも知れない",
+      "Search for the Knights that have not returned from Betland Plains",
+      "Defeat the enemy encountered",
+      "Check the fallen knight",
+      "Report to Heinz"
+     ]
+    }
+   }
+  }
+ }
+}

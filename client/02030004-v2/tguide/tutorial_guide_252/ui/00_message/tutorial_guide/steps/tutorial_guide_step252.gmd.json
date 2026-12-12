@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6ff0ad15110e8f5d808e758fd574da5f2931fb480953eb0b7805636eb4535b0e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4254548240,
+       "hash_b": 528253707,
+       "name": "TUTORIAL_STEP_417",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2606233833,
+       "hash_b": 2964387404,
+       "name": "TUTORIAL_STEP_418",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　<COL 78f5ff>レスタニア序節：「神の目覚め」到達！</COL>\r\n\r\n　“かくして選ばれし覚者の活躍により\r\n　　白竜は目覚め、歴史は大きく動き出した\r\n\r\n　　人、エルフ、そしてオーク――\r\n　　それぞれの存亡と運命を賭けた第二節が、\r\n　　静かに幕を開けようとしている”",
+      "バートランド平原に辿り着けば、\r\nこの後さらに強力な魔物と戦うことができます\r\n\r\n各エリアマスターの支援品レベルを上げ、彼らから\r\n得られる素材でより強力な装備品を作りましょう\r\n\r\n――覚者であるあなたの前には今後、\r\nさらなる強敵が待ち構えています\r\n力をたくわえ、来たるべき戦いに備えましょう――"
+     ]
+    }
+   }
+  }
+ }
+}

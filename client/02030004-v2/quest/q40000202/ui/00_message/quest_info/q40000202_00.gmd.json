@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "52935d30f7d3e06bc6d5ee092ce524427bd21cf32c5fb9a15c7132e821f9fe04"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 300651644,
+       "hash_b": 552260957,
+       "name": "q40000202_00_202",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 300651644,
+       "hash_b": 552260957,
+       "name": "q40000202_00_202",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Note on Protection",
+      "<LQEM>狩る。次の獲物\r\n<LQVA>匹。なるべく皮を傷つけないようにする"
+     ]
+    }
+   }
+  }
+ }
+}

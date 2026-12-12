@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7308738b05c0702ca2c11758329a10934ac25ca043a16ba53d007cb63a2c969e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1166023405,
+       "hash_b": 1349102827,
+       "name": "TUTORIAL_STEP_439",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1022351005,
+       "hash_b": 2930025896,
+       "name": "TUTORIAL_STEP_497",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "スピリットランサーは蓄積した\r\nスピリットゲージを解放することで、\r\n攻撃と支援のどちらの能力を強化するかを\r\n戦況に応じて選べる槍士です\r\n\r\nスピリットゲージは敵を攻撃することで溜まるため\r\n積極的に攻撃していきましょう",
+      "エイドによる大型敵の弱点探知\r\n《シークレットコア発現》も重要な役割のひとつです\r\n\r\n短時間ではありますが\r\nエイドの霊球を敵に吸着させることで\r\n全てのシークレットコアを発現させることができます\r\n\r\nより長時間発現させたい場合は\r\n敵のシークレットコア発現位置に合わせて\r\n吸着させましょう"
+     ]
+    }
+   }
+  }
+ }
+}

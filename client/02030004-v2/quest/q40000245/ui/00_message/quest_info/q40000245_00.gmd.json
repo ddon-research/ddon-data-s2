@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2827fd0960aa41158b77159f680462d3465f73e23ce626766be0b73c24d7387d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1565870607,
+       "hash_b": 2449539198,
+       "name": "q40000245_00_245",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1565870607,
+       "hash_b": 2449539198,
+       "name": "q40000245_00_245",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "恐るべき傀儡",
+      "兵と化した<LQEM>は、もはや我々にとって魔物であった頃より恐ろしい怪物です\r\nそして、今の我々は彼らを制御できない――\r\n可能という者がいるならば、彼ら<LQVA>体の時を再び止めてはいただけないでしょうか"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "何もない",
+      "離殿の入り口は、白竜の紋章が\r\n刻まれた鍵で固く閉ざされている\r\n通行には特別な許可が必要なようだ",
+      "ガルドノック砦の入り口は\r\n頑丈な錠で閉ざされている\r\n鍵がなければ開きそうにない――"
+     ]
+    }
+   }
+  }
+ }
+}

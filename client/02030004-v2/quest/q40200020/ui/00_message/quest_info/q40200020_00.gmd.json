@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "067f04bbbadd1b7e9aa0437ad4efb4237c6da311f07341095dcc333a2e0b97e8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1484381953,
+       "hash_b": 167663338,
+       "name": "q40200020_00_320",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1484381953,
+       "hash_b": 167663338,
+       "name": "q40200020_00_320",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Bloodbane Isle Resupply",
+      "エリアマスターとしての補給依頼だ！\r\nこの拠点の手入れに必要な<LQIM>を<LQVA>個頼む\r\n意外かもしれんが、ここは基盤こそ自然洞窟を利用しているものの\r\n居住性の向上や補修、今後の拡張のために常に手を入れているからな"
+     ]
+    }
+   }
+  }
+ }
+}

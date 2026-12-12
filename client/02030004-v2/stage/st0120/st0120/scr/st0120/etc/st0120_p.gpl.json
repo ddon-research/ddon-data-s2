@@ -1,0 +1,2699 @@
+{
+ "class": "rLayoutGroupParamList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "layout_group_param_list": {
+    "V64": {
+     "group_list": {
+      "elided": "numeric array",
+      "count": 512,
+      "item_shape": "number",
+      "sha256": "b1c3a323c5065c45d4ae694a99f0e66d8123d13c416964fc7011969bbdd76af9"
+     },
+     "groups": [
+      {
+       "data_common": 134217728,
+       "ids": [
+        {
+         "area": 120,
+         "group": 0,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217729,
+       "ids": [
+        {
+         "area": 120,
+         "group": 1,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 10,
+       "ids": [
+        {
+         "area": 120,
+         "group": 10,
+         "split_x": 23,
+         "split_z": 18
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 134217749,
+       "ids": [
+        {
+         "area": 120,
+         "group": 21,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 22,
+       "ids": [
+        {
+         "area": 120,
+         "group": 22,
+         "split_x": 25,
+         "split_z": 17
+        },
+        {
+         "area": 120,
+         "group": 22,
+         "split_x": 29,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 22,
+         "split_x": 23,
+         "split_z": 25
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 23,
+       "ids": [
+        {
+         "area": 120,
+         "group": 23,
+         "split_x": 22,
+         "split_z": 17
+        },
+        {
+         "area": 120,
+         "group": 23,
+         "split_x": 23,
+         "split_z": 19
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 70022001,
+       "layout_flag_no": 4803,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 27,
+       "ids": [
+        {
+         "area": 120,
+         "group": 27,
+         "split_x": 19,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 27,
+         "split_x": 20,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 27,
+         "split_x": 24,
+         "split_z": 21
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 30,
+       "ids": [
+        {
+         "area": 120,
+         "group": 30,
+         "split_x": 0,
+         "split_z": 0
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 35,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 36,
+       "ids": [
+        {
+         "area": 120,
+         "group": 36,
+         "split_x": 21,
+         "split_z": 19
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 37,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 38,
+       "ids": [
+        {
+         "area": 120,
+         "group": 38,
+         "split_x": 22,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 38,
+         "split_x": 23,
+         "split_z": 22
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 39,
+       "ids": [
+        {
+         "area": 120,
+         "group": 39,
+         "split_x": 23,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 39,
+         "split_x": 23,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 40,
+       "ids": [
+        {
+         "area": 120,
+         "group": 40,
+         "split_x": 23,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 40,
+         "split_x": 23,
+         "split_z": 24
+        },
+        {
+         "area": 120,
+         "group": 40,
+         "split_x": 23,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 41,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 42,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 43,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 44,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 45,
+       "ids": [
+        {
+         "area": 120,
+         "group": 45,
+         "split_x": 25,
+         "split_z": 25
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 46,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 47,
+       "ids": [],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 50,
+       "ids": [
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 23,
+         "split_z": 17
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 20,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 21,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 22,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 23,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 28,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 19,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 20,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 21,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 22,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 25,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 23,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 50,
+         "split_x": 28,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 30895.209,
+            "bottom": -10608.342,
+            "vertex": [-76702.04, -10608.342, 76702.04, 0.0, 76702.04, -10608.342, 76702.04, 0.0, 76702.04, -10608.342, -65723.17, 0.0, -79369.65, -10608.342, -22373.596, 0.0],
+            "concave_cross_pos": [-50.00006, -10608.342, 50.00006, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 51,
+       "ids": [
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 23,
+         "split_z": 16
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 22,
+         "split_z": 17
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 24,
+         "split_z": 17
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 23,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 24,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 20,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 23,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 25,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 27,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 27,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 28,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 51,
+         "split_x": 23,
+         "split_z": 26
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 30895.209,
+            "bottom": -10608.342,
+            "vertex": [-76702.04, -10608.342, 76702.04, 0.0, 76702.04, -10608.342, 76702.04, 0.0, 76702.04, -10608.342, -65723.17, 0.0, -79369.65, -10608.342, -22373.596, 0.0],
+            "concave_cross_pos": [-716.9024, 3839.2627, 16376.828, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 200,
+       "ids": [
+        {
+         "area": 120,
+         "group": 200,
+         "split_x": 20,
+         "split_z": 18
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 201,
+       "ids": [
+        {
+         "area": 120,
+         "group": 201,
+         "split_x": 23,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 201,
+         "split_x": 26,
+         "split_z": 20
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 202,
+       "ids": [
+        {
+         "area": 120,
+         "group": 202,
+         "split_x": 20,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 202,
+         "split_x": 25,
+         "split_z": 20
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 22999997,
+       "layout_flag_no": 4541,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 203,
+       "ids": [
+        {
+         "area": 120,
+         "group": 203,
+         "split_x": 23,
+         "split_z": 22
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 22999997,
+       "layout_flag_no": 4542,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 210,
+       "ids": [
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 20,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 21,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 22,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 22,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 23,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 24,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 23,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 24,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 22,
+         "split_z": 24
+        },
+        {
+         "area": 120,
+         "group": 210,
+         "split_x": 23,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 13701.957,
+            "bottom": -1000.0,
+            "vertex": [-67942.37, -1000.0, 18134.885, 0.0, -14277.59, -1000.0, 74433.69, 0.0, 407.57422, -1000.0, 27262.125, 0.0, -23860.943, -1000.0, 8324.736, 0.0],
+            "concave_cross_pos": [-8949.484, -1000.0, 36798.76, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 211,
+       "ids": [
+        {
+         "area": 120,
+         "group": 211,
+         "split_x": 21,
+         "split_z": 16
+        },
+        {
+         "area": 120,
+         "group": 211,
+         "split_x": 19,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 211,
+         "split_x": 20,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 211,
+         "split_x": 21,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 211,
+         "split_x": 22,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 211,
+         "split_x": 25,
+         "split_z": 20
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 13418.33,
+            "bottom": -4114.633,
+            "vertex": [-44836.816, -4114.633, 27634.637, 0.0, -19528.305, -4114.633, 3835.4648, 0.0, -18435.254, -4114.633, -12911.929, 0.0, -70488.42, -4114.633, -5265.786, 0.0],
+            "concave_cross_pos": [-33315.547, -4114.633, 443.40234, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 16376.307,
+            "bottom": -3086.0625,
+            "vertex": [-70068.36, -3086.0625, -3538.3398, 0.0, -18559.451, -3086.0625, -11102.611, 0.0, -36344.38, -3086.0625, -36369.47, 0.0, -66453.64, -3086.0625, -19747.229, 0.0],
+            "concave_cross_pos": [-36419.73, -3086.0625, -17168.053, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 212,
+       "ids": [
+        {
+         "area": 120,
+         "group": 212,
+         "split_x": 23,
+         "split_z": 17
+        },
+        {
+         "area": 120,
+         "group": 212,
+         "split_x": 23,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 212,
+         "split_x": 25,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 212,
+         "split_x": 26,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 212,
+         "split_x": 26,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 212,
+         "split_x": 27,
+         "split_z": 19
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 15418.924,
+            "bottom": -6549.8594,
+            "vertex": [-18599.08, -6549.8594, -3917.588, 0.0, 30586.71, -6549.8594, -1194.3867, 0.0, 17213.252, -6549.8594, -45763.28, 0.0, -20988.86, -6549.8594, -41644.992, 0.0],
+            "concave_cross_pos": [-9495.42, -6549.8594, -22611.633, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 213,
+       "ids": [
+        {
+         "area": 120,
+         "group": 213,
+         "split_x": 23,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 213,
+         "split_x": 24,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 213,
+         "split_x": 24,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 213,
+         "split_x": 25,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 213,
+         "split_x": 25,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 213,
+         "split_x": 26,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 213,
+         "split_x": 26,
+         "split_z": 24
+        },
+        {
+         "area": 120,
+         "group": 213,
+         "split_x": 28,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 6723.1,
+            "bottom": -1094.0801,
+            "vertex": [-14238.53, -1094.0801, 16633.873, 0.0, 7909.9785, -1094.0801, 31806.658, 0.0, 12829.469, -1094.0801, 23804.31, 0.0, -1163.4414, -1094.0801, 2154.2598, 0.0],
+            "concave_cross_pos": [-16240.502, -1094.0801, 50.00049, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 11597.195,
+            "bottom": -4647.4453,
+            "vertex": [-13313.878, -4647.4453, 17625.514, 0.0, 286.3418, -4647.4453, 3645.3965, 0.0, -11760.713, -4647.4453, -6835.7812, 0.0, -22890.38, -4647.4453, 4840.5996, 0.0],
+            "concave_cross_pos": [-9232.727, -4647.4453, 5646.9023, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 12459.249,
+            "bottom": -6811.8984,
+            "vertex": [11346.345, -6811.8984, 54124.242, 0.0, 36127.28, -6811.8984, 43571.914, 0.0, 10520.135, -6811.8984, 21666.012, 0.0, 5558.0312, -6811.8984, 30096.99, 0.0],
+            "concave_cross_pos": [15124.312, -6811.8984, 32508.006, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 214,
+       "ids": [
+        {
+         "area": 120,
+         "group": 214,
+         "split_x": 28,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 214,
+         "split_x": 26,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 214,
+         "split_x": 27,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 214,
+         "split_x": 26,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 214,
+         "split_x": 26,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 214,
+         "split_x": 27,
+         "split_z": 21
+        },
+        {
+         "area": 120,
+         "group": 214,
+         "split_x": 27,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 214,
+         "split_x": 28,
+         "split_z": 23
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 12695.52,
+            "bottom": -4.034668,
+            "vertex": [17435.51, -4.034668, 25272.967, 0.0, 32422.8, -4.034668, 38908.1, 0.0, 41339.457, -4.034668, 14989.594, 0.0, 26310.143, -4.034668, 11988.858, 0.0],
+            "concave_cross_pos": [31174.36, -4.034668, 21240.246, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10649.816,
+            "bottom": -1823.3164,
+            "vertex": [17816.3, -1823.3164, 26037.928, 0.0, 42297.83, -1823.3164, -9207.258, 0.0, -16.708984, -1823.3164, -880.8086, 0.0, 9514.271, -1823.3164, 21336.768, 0.0],
+            "concave_cross_pos": [16800.516, -1823.3164, 17295.15, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 5997.348,
+            "bottom": 1165.3184,
+            "vertex": [31006.17, 1165.3184, -5023.6147, 0.0, 37099.426, 1165.3184, -6226.2847, 0.0, 34823.633, 1165.3184, -14130.662, 0.0, 31143.719, 1165.3184, -14156.0625, 0.0],
+            "concave_cross_pos": [32503.123, 1165.3184, -11506.309, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 215,
+       "ids": [
+        {
+         "area": 120,
+         "group": 215,
+         "split_x": 29,
+         "split_z": 22
+        },
+        {
+         "area": 120,
+         "group": 215,
+         "split_x": 28,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 215,
+         "split_x": 29,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 215,
+         "split_x": 25,
+         "split_z": 24
+        },
+        {
+         "area": 120,
+         "group": 215,
+         "split_x": 26,
+         "split_z": 24
+        },
+        {
+         "area": 120,
+         "group": 215,
+         "split_x": 27,
+         "split_z": 24
+        },
+        {
+         "area": 120,
+         "group": 215,
+         "split_x": 24,
+         "split_z": 25
+        },
+        {
+         "area": 120,
+         "group": 215,
+         "split_x": 25,
+         "split_z": 25
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 11685.069,
+            "bottom": 10410.218,
+            "vertex": [-16497.627, 10410.218, 54822.777, 0.0, -843.94336, 10410.218, 65562.97, 0.0, 28834.53, 10410.218, 44171.76, 0.0, 26520.086, 10410.218, 34640.867, 0.0],
+            "concave_cross_pos": [-11506.127, 10410.218, 54143.8, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        },
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 16135.728,
+            "bottom": 6793.6006,
+            "vertex": [43193.66, 6793.6006, 57917.234, 0.0, 56352.164, 6793.6006, 8107.962, 0.0, 39764.97, 6793.6006, 11306.531, 0.0, 25038.512, 6793.6006, 38051.645, 0.0],
+            "concave_cross_pos": [39226.67, 6793.6006, 31990.783, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 217,
+       "ids": [
+        {
+         "area": 120,
+         "group": 217,
+         "split_x": 24,
+         "split_z": 18
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 220,
+       "ids": [
+        {
+         "area": 120,
+         "group": 220,
+         "split_x": 20,
+         "split_z": 20
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015005,
+       "quest_no_name": "Time Restriction: Midday Harvest",
+       "layout_flag_no": 4319,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 16585.836,
+            "bottom": -9710.605,
+            "vertex": [-45424.555, -9710.605, 17233.973, 0.0, -36912.0, -9710.605, 4870.495, 0.0, -47844.062, -9710.605, 34.842773, 0.0, -52009.848, -9710.605, 6583.3604, 0.0],
+            "concave_cross_pos": [-41816.22, -4480.9805, 10323.587, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 221,
+       "ids": [
+        {
+         "area": 120,
+         "group": 221,
+         "split_x": 23,
+         "split_z": 23
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015005,
+       "quest_no_name": "Time Restriction: Midday Harvest",
+       "layout_flag_no": 4319,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 17036.055,
+            "bottom": -7695.453,
+            "vertex": [-20445.08, -7695.453, 44367.805, 0.0, -12791.836, -7695.453, 36985.62, 0.0, -17918.22, -7695.453, 30791.3, 0.0, -22664.262, -7695.453, 36008.914, 0.0],
+            "concave_cross_pos": [-18835.686, -2465.8286, 37815.035, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 222,
+       "ids": [
+        {
+         "area": 120,
+         "group": 222,
+         "split_x": 27,
+         "split_z": 21
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015005,
+       "quest_no_name": "Time Restriction: Midday Harvest",
+       "layout_flag_no": 4319,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 14023.309,
+            "bottom": -7329.539,
+            "vertex": [21791.21, -7329.539, 20982.35, 0.0, 31288.02, -7329.539, 12811.7, 0.0, 21390.545, -7329.539, 9148.458, 0.0, 16872.713, -7329.539, 11939.425, 0.0],
+            "concave_cross_pos": [19763.102, -2099.9146, 14865.825, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 223,
+       "ids": [
+        {
+         "area": 120,
+         "group": 223,
+         "split_x": 22,
+         "split_z": 19
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015006,
+       "quest_no_name": "Time Restriction: Cloudy Mining",
+       "layout_flag_no": 4322,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 13418.33,
+            "bottom": -4188.254,
+            "vertex": [-28218.152, -4188.254, -8422.36, 0.0, -25143.355, -4188.254, -88.31543, 0.0, -20339.537, -4188.254, -2460.581, 0.0, -23067.336, -4188.254, -11915.131, 0.0],
+            "concave_cross_pos": [-22761.555, 1520.9111, -7411.915, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 224,
+       "ids": [
+        {
+         "area": 120,
+         "group": 224,
+         "split_x": 27,
+         "split_z": 21
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015006,
+       "quest_no_name": "Time Restriction: Cloudy Mining",
+       "layout_flag_no": 4322,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 11479.612,
+            "bottom": -1100.6211,
+            "vertex": [24889.412, -1100.6211, 22387.787, 0.0, 28072.783, -1100.6211, 12106.804, 0.0, 17655.844, -1100.6211, 9678.089, 0.0, 15940.516, -1100.6211, 17320.336, 0.0],
+            "concave_cross_pos": [24191.127, 3224.287, 5214.465, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 225,
+       "ids": [
+        {
+         "area": 120,
+         "group": 225,
+         "split_x": 26,
+         "split_z": 19
+        },
+        {
+         "area": 120,
+         "group": 225,
+         "split_x": 25,
+         "split_z": 20
+        },
+        {
+         "area": 120,
+         "group": 225,
+         "split_x": 26,
+         "split_z": 20
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015006,
+       "quest_no_name": "Time Restriction: Cloudy Mining",
+       "layout_flag_no": 4322,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10649.816,
+            "bottom": -1823.3164,
+            "vertex": [18809.807, -1823.3164, 7389.7026, 0.0, 21615.557, -1823.3164, -1991.8596, 0.0, 7733.1484, -1823.3164, 838.5581, 0.0, 8844.613, -1823.3164, 5259.176, 0.0],
+            "concave_cross_pos": [17352.924, 2501.5918, 9371.657, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 226,
+       "ids": [
+        {
+         "area": 120,
+         "group": 226,
+         "split_x": 22,
+         "split_z": 17
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015023,
+       "quest_no_name": "Time Restriction: 真夜中の採岩道",
+       "layout_flag_no": 4686,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 4871.718,
+            "bottom": -1321.7725,
+            "vertex": [-26463.137, -1321.7725, -21540.662, 0.0, -19589.865, -1321.7725, -18748.21, 0.0, -21029.312, -1321.7725, -29755.596, 0.0, -27681.756, -1321.7725, -30901.969, 0.0],
+            "concave_cross_pos": [-23324.861, -1321.7725, -24952.035, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 227,
+       "ids": [
+        {
+         "area": 120,
+         "group": 227,
+         "split_x": 24,
+         "split_z": 18
+        },
+        {
+         "area": 120,
+         "group": 227,
+         "split_x": 24,
+         "split_z": 19
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015023,
+       "quest_no_name": "Time Restriction: 真夜中の採岩道",
+       "layout_flag_no": 4686,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 10528.887,
+            "bottom": -1700.3242,
+            "vertex": [-12904.822, -1700.3242, -8346.515, 0.0, 600.0283, -1700.3242, -2901.7334, 0.0, -496.45264, -1700.3242, -14150.443, 0.0, -8948.482, -1700.3242, -17999.719, 0.0],
+            "concave_cross_pos": [-7316.322, -1700.3242, -10251.438, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 231,
+       "ids": [
+        {
+         "area": 120,
+         "group": 231,
+         "split_x": 28,
+         "split_z": 22
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015016,
+       "quest_no_name": "水路を焦がす稲妻",
+       "layout_flag_no": 4609,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 232,
+       "ids": [
+        {
+         "area": 120,
+         "group": 232,
+         "split_x": 24,
+         "split_z": 19
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015018,
+       "quest_no_name": "残酷なる翼影",
+       "layout_flag_no": 4621,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 233,
+       "ids": [
+        {
+         "area": 120,
+         "group": 233,
+         "split_x": 21,
+         "split_z": 17
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015019,
+       "quest_no_name": "猛き尾と芳しき翼",
+       "layout_flag_no": 4633,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 234,
+       "ids": [
+        {
+         "area": 120,
+         "group": 234,
+         "split_x": 28,
+         "split_z": 23
+        },
+        {
+         "area": 120,
+         "group": 234,
+         "split_x": 29,
+         "split_z": 23
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains",
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015023,
+       "quest_no_name": "Time Restriction: 真夜中の採岩道",
+       "layout_flag_no": 4686,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": true,
+       "life_areas": [],
+       "kill_area_type": 1,
+       "kill_area_type_name": "KILL_AREA_SHAPE",
+       "kill_areas": [
+        {
+         "name": "",
+         "check_angle": 0.0,
+         "check_range": 0.0,
+         "check_toward": 0.0,
+         "angle_flag": false,
+         "toward_flag": false,
+         "shape_type": 1,
+         "zone": {
+          "decay": 1.0,
+          "is_native_data": 0,
+          "kind": {
+           "area": {
+            "height": 23237.445,
+            "bottom": 2202.1523,
+            "vertex": [36299.457, 2202.1523, 38308.67, 0.0, 46746.94, 2202.1523, 35208.754, 0.0, 42723.01, 2202.1523, 26827.766, 0.0, 32912.49, 2202.1523, 29757.031, 0.0],
+            "concave_cross_pos": [41364.22, 4338.5117, 31920.111, 0.0],
+            "flg_convex": 1,
+            "concave_status": 0
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "data_common": 235,
+       "ids": [
+        {
+         "area": 120,
+         "group": 235,
+         "split_x": 27,
+         "split_z": 24
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015016,
+       "quest_no_name": "水路を焦がす稲妻",
+       "layout_flag_no": 4610,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 236,
+       "ids": [
+        {
+         "area": 120,
+         "group": 236,
+         "split_x": 23,
+         "split_z": 18
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015018,
+       "quest_no_name": "残酷なる翼影",
+       "layout_flag_no": 4622,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 237,
+       "ids": [
+        {
+         "area": 120,
+         "group": 237,
+         "split_x": 21,
+         "split_z": 18
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": false,
+       "data_lot_flag": 3452764160,
+       "load_layout_flag": true,
+       "quest_no": 21015019,
+       "quest_no_name": "猛き尾と芳しき翼",
+       "layout_flag_no": 4634,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": false,
+       "set_max": 0,
+       "delete_lot_flag": false,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      },
+      {
+       "data_common": 250,
+       "ids": [
+        {
+         "area": 120,
+         "group": 250,
+         "split_x": 23,
+         "split_z": 16
+        }
+       ],
+       "ids_area_name": [
+        "Farana Plains"
+       ],
+       "load_lot_flag": true,
+       "data_lot_flag": 3452764259,
+       "load_layout_flag": false,
+       "quest_no": 0,
+       "layout_flag_no": 0,
+       "random_only": false,
+       "stage": false,
+       "load_stage_no": 0,
+       "load_stage_no_name": "st0000 テストステージ〈174〉",
+       "area_hit": false,
+       "area_hit_shapes": [],
+       "simple_ev": true,
+       "set_max": 0,
+       "delete_lot_flag": true,
+       "delete_layout_flag": false,
+       "life_areas": [],
+       "kill_area_type": 0,
+       "kill_area_type_name": "KILL_AREA_ALL",
+       "kill_areas": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

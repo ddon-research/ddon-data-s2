@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e4c1cc70bc23b5b6194d5d3dffeabbbc13bdd4efa20ea6fec1d4561d0130696d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 823319160,
+       "hash_b": 1805137999,
+       "name": "q60070002_00_66",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 823319160,
+       "hash_b": 1805137999,
+       "name": "q60070002_00_66",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1938171423,
+       "hash_b": 715040763,
+       "name": "q60070002_00_1421",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 633543,
+       "hash_b": 3535934778,
+       "name": "q60070002_00_1422",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2556177584,
+       "hash_b": 2231993477,
+       "name": "q60070002_00_1423",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Deenan Woods Trial: The White Scourge",
+      "ディナン深層林の問題解決のため\r\nエルテ・ディナン内レ・カルバス・アーマに\r\n封じられた“白い災厄”に調査・対処する",
+      "レ・カルバス・アーマで“白い災厄”を調査する",
+      "“白い災厄”を討伐する",
+      "Report to Rondejeel in Secret Bowmaker's Home"
+     ]
+    }
+   }
+  }
+ }
+}

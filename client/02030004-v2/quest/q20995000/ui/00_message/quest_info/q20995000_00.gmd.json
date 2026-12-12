@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c7cb4c84bfb7fd28cb61d4bf4bbf3da555982c6bf66a53d833ede815f2c5f206"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1585123737,
+       "hash_b": 3829066220,
+       "name": "q20995000_00_271",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1585123737,
+       "hash_b": 3829066220,
+       "name": "q20995000_00_271",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1585123737,
+       "hash_b": 3829066220,
+       "name": "q20995000_00_271",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1585123737,
+       "hash_b": 3829066220,
+       "name": "q20995000_00_271",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2283411359,
+       "hash_b": 3469218949,
+       "name": "q20995000_00_1149",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3342599887,
+       "hash_b": 289761165,
+       "name": "q20995000_00_1150",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 72485787,
+       "hash_b": 581705607,
+       "name": "q20995000_00_804",
+       "link": 9
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1600749752,
+       "hash_b": 1183774258,
+       "name": "q20995000_00_1151",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 753273952,
+       "hash_b": 3201451251,
+       "name": "q20995000_00_1152",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 72485787,
+       "hash_b": 581705607,
+       "name": "q20995000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking Alchemical Extract",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "《封じの玄室》――あの場所は、“かの者”の影響を\r\nもっとも強く受けた、秘術と関わりの深き場所――\r\n錬魔や黄金竜の力とした命の力を、かの者が\r\nどのように転用するかは我々にも分かりません\r\nただ、想像だにできぬ恐ろしいその企みが成就\r\nする前に、手を打てればいいのですが――",
+      "＜禊の神殿＞で邪悪な気配の源を探る",
+      "Defeat the enemy encountered",
+      "Report to the requester",
+      "＜メルゴダ王宮層＞でさらなる邪悪な気配の源を探る",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

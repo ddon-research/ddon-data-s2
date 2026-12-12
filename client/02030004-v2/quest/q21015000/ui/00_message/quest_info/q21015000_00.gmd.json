@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3d331cf4e5ef9d4306c614a78d6f9b9d92c0982a87f624c9bfc2c36ee9cf13f8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2550497935,
+       "hash_b": 830413105,
+       "name": "q21015000_00_588",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2550497935,
+       "hash_b": 830413105,
+       "name": "q21015000_00_588",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2550497935,
+       "hash_b": 830413105,
+       "name": "q21015000_00_588",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2550497935,
+       "hash_b": 830413105,
+       "name": "q21015000_00_588",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2041356360,
+       "hash_b": 2490630166,
+       "name": "q21015000_00_1222",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 115752847,
+       "hash_b": 3900174954,
+       "name": "q21015000_00_1225",
+       "link": 7
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3791201855,
+       "hash_b": 3284111785,
+       "name": "q21015000_00_1223",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 115752847,
+       "hash_b": 3900174954,
+       "name": "q21015000_00_1225",
+       "link": 9
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2662578680,
+       "hash_b": 3216794581,
+       "name": "q21015000_00_1224",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 115752847,
+       "hash_b": 3900174954,
+       "name": "q21015000_00_1225",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 859976155,
+       "hash_b": 4248660334,
+       "name": "q21015000_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Store Girl's Trials",
+      "【敵群討伐クエスト】\r\n依頼者から話を聞き\r\n敵の群れを討伐する",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "イーヴィは、本当に強い人が好きなんだ\r\n弱い奴のことなんか、歯牙にもかけないよ\r\nかといって、強ければ誰でもいい訳じゃない――\r\n乙女心は、よく分からないよ",
+      "指定された場所で魔物の群れを探す(残り３)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り２)",
+      "遭遇した魔物群を討伐する",
+      "残る魔物の群れを探す(残り１)",
+      "遭遇した魔物群を討伐する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

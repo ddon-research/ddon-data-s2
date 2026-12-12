@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bab11d14f5fd47615382b06cfb38e028889928ad43e2e3ef1c496631351dbfb2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3428679366,
+       "hash_b": 3443786213,
+       "name": "q40201014_00_354",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3428679366,
+       "hash_b": 3443786213,
+       "name": "q40201014_00_354",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ダウ渓谷：物資供給",
+      "ジンゲンに長期滞在される覚者様へ\r\n現在この村では<LQIM>が慢性的に不足しております\r\n叶うことならば<LQVA>個ほど集めていただければ幸いです\r\n急ぎはしません、どうかお願いします"
+     ]
+    }
+   }
+  }
+ }
+}

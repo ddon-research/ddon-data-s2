@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a05298fe52d8f9d99c572a14181e624ac67ae7cbeb18446f496713e336381659"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4235817110,
+       "hash_b": 3677370830,
+       "name": "q40000247_00_247",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4235817110,
+       "hash_b": 3677370830,
+       "name": "q40000247_00_247",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "遺された脅威",
+      "メルゴダに残る<LQEM>――\r\n万一あれがこの区画へ来たならば、最悪の事態も考えられるでしょう。あれらのうち<LQVA>体でも倒せたなら、僥倖――\r\n礼は惜しみますまい"
+     ]
+    }
+   }
+  }
+ }
+}

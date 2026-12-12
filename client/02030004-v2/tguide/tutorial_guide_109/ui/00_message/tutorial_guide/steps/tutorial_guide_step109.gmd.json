@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2052f5e8a233756068404b3dd9426f27bc97f187a34c577c142b4966e71e489a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2327016135,
+       "hash_b": 2260163156,
+       "name": "TUTORIAL_STEP_56",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2048035090,
+       "hash_b": 1088696690,
+       "name": "TUTORIAL_STEP_57",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2710285051,
+       "hash_b": 2152756514,
+       "name": "TUTORIAL_STEP_339",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《竜力の継承》が解放されました！</COL>\r\n\r\n<COL ffdc78>《ブラッドオーブ》を獲得し白竜に捧げることで\r\n《竜力の継承》を行い、あなたはさらに成長します</COL>\r\n上げたいカテゴリーを選び、白竜に伝えましょう\r\n\r\n　《生命力》　…体力やスタミナなど基本能力\r\n　《冒険力》　…アイテム所持数や資本力\r\n　《攻力》　　…肉体面の力強さ\r\n　《魔法力》　…魔力面の力強さ",
+      "オーブエネミーを討伐し、たくさんの\r\nブラッドオーブを集めましょう\r\n\r\nさらにメインポーンも白竜へ《ブラッドオーブ》\r\nを捧げることで、あなた同様\r\n各能力を向上させることができます\r\n\r\nまた、中にはジョブのレベル合計（トータルレベル）\r\nに応じて獲得できる要素もあるため\r\n転職も活用するとよいでしょう",
+      "一つ覚えておくべきこととして、竜力の継承で\r\n得た能力はすべてのジョブにおいて適用されます\r\n\r\nただし、《シークレットアビリティ》は\r\n獲得だけでは効果が発揮されず\r\n通常のアビリティ同様《戦技補佐》で\r\nセットする必要があります"
+     ]
+    }
+   }
+  }
+ }
+}

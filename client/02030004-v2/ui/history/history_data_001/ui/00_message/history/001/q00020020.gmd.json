@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "77d7a77ef3f15fbd9158899d743e642c4d9c8c6cdea659691f20fa4c33201d11"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3549481402,
+       "hash_b": 2361178956,
+       "name": "HISTORY_STEP_89",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　ブリア海岸で保護された娘が意識を取り戻してから\r\n語った内容、加えて、セシリーと名乗るその娘を巡っ\r\nて起こった事件から判明した事実を以下に記しておく\r\n\r\n　セシリーは黒い鎧を着た騎士に追われ逃走中であっ\r\nた。意識を失い、気づいた時にはすでに我々の保護下\r\nにあったのであるが、ブリア海岸で発見されるに至る\r\n経緯は不明だ。セシリーの記憶は大部分欠損している\r\nらしい\r\n\r\n　また、あの忌まわしき怪物ズールが現れ、目的はセ\r\nシリーを捕らえることにあると表明した。ズールは長\r\nくディアマンテスの手下だと思われていたが、自ら語\r\nるところによると黒き鎧の騎士のポーンであるらしい\r\n\r\n　となれば、ズールの意志は黒騎士の意志であろう\r\nし、同時に、ズールがポーンであることから黒騎士は\r\n覚者ということになるであろう\r\n\r\n　問題は、黒騎士はいかなる竜の覚者なのかズールの\r\n言動は、その竜の意志なのか\r\n\r\n　どうやらあの嵐が運んできた厄災は、人智を超えた\r\n竜の領域の変事らしい。我々にできることは、はて、\r\nなんであろうか"
+     ]
+    }
+   }
+  }
+ }
+}

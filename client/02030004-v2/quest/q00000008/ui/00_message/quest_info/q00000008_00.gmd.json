@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a46d2b94442ce441f5526051d94e9eef23422451207b94de691c092b8dbb9abb"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2943055202,
+       "hash_b": 1158696372,
+       "name": "q00000008_00_8",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2943055202,
+       "hash_b": 1158696372,
+       "name": "q00000008_00_8",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4051041113,
+       "hash_b": 1735505313,
+       "name": "q00000008_00_978",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 30670988,
+       "hash_b": 2703416967,
+       "name": "q00000008_00_979",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1750697042,
+       "hash_b": 2455008000,
+       "name": "q00000008_00_980",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2566422407,
+       "hash_b": 1409751078,
+       "name": "q00000008_00_981",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1382774201,
+       "hash_b": 3313738509,
+       "name": "q00000008_00_982",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "惑いの森の香ー未使用",
+      "退屈ぎみのメイリーフの相手をする",
+      "白竜神殿の海辺のテラスでメイリーフと合流する",
+      "ミスリウの森の奥深くにある待ち合わせ場所に向かう",
+      "小さな野花3（仮）を1本入手する",
+      "小さな野花3（仮）をメイリーフに届ける",
+      "メイリーフとの出来事を\r\n謁見部屋にいるジョゼフに報告する"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "81b0d5e0badaff0759dfffa07b6f3e26c603b0a343e4e4078ac0e570cb166a6a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1614742349,
+       "hash_b": 893353508,
+       "name": "q20085006_00_196",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1614742349,
+       "hash_b": 893353508,
+       "name": "q20085006_00_196",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1614742349,
+       "hash_b": 893353508,
+       "name": "q20085006_00_196",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1614742349,
+       "hash_b": 893353508,
+       "name": "q20085006_00_196",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4158244284,
+       "hash_b": 3331609228,
+       "name": "q20085006_00_1139",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2557216443,
+       "hash_b": 324408280,
+       "name": "q20085006_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2724132688,
+       "hash_b": 1149354965,
+       "name": "q20085006_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Attacking Bite",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>からの目撃情報を整理中\r\nおそらく強力な魔物の関与が濃厚とされる",
+      "誰も近付きなさるな、あの場所には\r\n遠き昔に滅びた一族が\r\n暗き闇から呼び込んだ\r\n人では到底、敵わない\r\n恐ろしい墓守がおるのじゃからな",
+      "Search for the enemy at the specified location",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

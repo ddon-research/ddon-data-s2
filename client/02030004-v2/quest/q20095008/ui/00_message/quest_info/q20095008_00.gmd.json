@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5f001455926cefde1b0241d019d02fd75c48db31d9cc149b77ea89d8d2fb90fd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4125470306,
+       "hash_b": 3272047531,
+       "name": "q20095008_00_207",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4125470306,
+       "hash_b": 3272047531,
+       "name": "q20095008_00_207",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4125470306,
+       "hash_b": 3272047531,
+       "name": "q20095008_00_207",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4125470306,
+       "hash_b": 3272047531,
+       "name": "q20095008_00_207",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1975962389,
+       "hash_b": 4225631995,
+       "name": "q20095008_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Accursed Deserted Home",
+      "Defeat the enemy encountered",
+      "先日から<NAME AREA>で\r\n怪しい影がうごめくのを見たと言う噂が広まっている",
+      "昔、物好きなヤツが住んでたっていう\r\n地下の廃屋があるんだけどよ\r\n最近中から物音がするんだ\r\n動物か何かが住み付いちまってるのか\r\nそれとも盗賊の根城になってるのか――\r\nとにかく気味が悪くて近寄れねぇよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\02_map\\map\\field000\\field000_m00_0206_0000",
+   "type_id": 889156114,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_map\\map\\field000\\field000_m00_0206_0000",
+   "type_id": 606035435,
+   "quality": 2
+  }
+ ]
+}

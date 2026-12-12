@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "edba469ff368071a8b3d112cc61e68206ebc717941a29731cb73a29c4ad92c1b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3721763994,
+       "hash_b": 128073044,
+       "name": "TUTORIAL_STEP_438",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2763673834,
+       "hash_b": 4184814615,
+       "name": "TUTORIAL_STEP_496",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "精霊槍による攻撃を行うことで\r\n<COL ffdc78>《スピリットゲージ》</COL>が蓄積されます\r\n最大まで溜めることで、攻撃能力か支援能力の\r\nどちらかを一時的に強化する事が出来ます\r\n\r\n【<KC ELIXIR_CHANGE>】アタックブースト（攻撃ブースト）\r\n【<KC SKILL_NORMAL1>】ヒールブースト（支援ブースト）\r\n",
+      "回避行動により、敵の攻撃をかわす事が出来るのも\r\nスピリットランサーの強みとなります\r\nまた、直前で回避することでスピリットゲージを\r\n多く蓄積することも可能です\r\n\r\n【<KC AVOID>】スカー・ムーヴ（回避移動）\r\n\r\nブースト発動中は回避距離が延びるため\r\nより味方や敵との間合いを取りやすくなります"
+     ]
+    }
+   }
+  }
+ }
+}

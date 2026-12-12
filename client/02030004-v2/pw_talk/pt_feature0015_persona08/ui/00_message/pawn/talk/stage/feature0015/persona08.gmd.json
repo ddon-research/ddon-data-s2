@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "雄大で見ごたえのある景色ね、マスター\r\n中心地にある大きな樹が特に素敵だわ",
+      "マスター、かなり高低差のある地形だわ\r\n足元にはお気をつけて、ね？",
+      "もちろんレスタニアへの愛着はあるんだけど\r\nあたし、このフィンダムに吹く風も好きよ",
+      "あら、岩壁を擦った手が白くなっちゃったわ\r\n石灰質なのね、この辺りの土って",
+      "ここはまだ侵食の被害も少ないみたい\r\n侵食魔というより、ピクシーの群れを\r\n警戒した方がいいわね"
+     ]
+    }
+   }
+  }
+ }
+}

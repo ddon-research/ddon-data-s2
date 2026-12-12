@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "この拠点、フィンダムの他の拠点とは\r\n少し雰囲気が異なるようです",
+      "なぜ、ここの方たちは他の拠点のように\r\n外に出て暮らさないのでしょうか？",
+      "フィンダムの方は皆、角をお持ちなのですね\r\nよく見ると形にも個性があるようです",
+      "覚者さま、この地の方々のお手伝いをすれば\r\nフィンダムになじめるのではないでしょうか",
+      "侵食魔に対抗するための準備は\r\nもうお済みですか？"
+     ]
+    }
+   }
+  }
+ }
+}

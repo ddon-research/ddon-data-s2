@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1d10d2c4ae6e4cfd250916e266f68e6b6add8179d9b2895a363efd1f44bacb2a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1331105738,
+       "hash_b": 3702498645,
+       "name": "q20000004_00_28",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1331105738,
+       "hash_b": 3702498645,
+       "name": "q20000004_00_28",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1331105738,
+       "hash_b": 3702498645,
+       "name": "q20000004_00_28",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1331105738,
+       "hash_b": 3702498645,
+       "name": "q20000004_00_28",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3503774216,
+       "hash_b": 247619664,
+       "name": "q20000004_00_808",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 544645597,
+       "hash_b": 3364948854,
+       "name": "q20000004_00_809",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3461683716,
+       "hash_b": 1479012531,
+       "name": "q20000004_00_810",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Petition to Rid of Demons in Ruins",
+      "ジョゼフの話を聞き\r\n嘆願書の案件を解決する",
+      "詳細ははっきりしないが、何らかの助けを欲する者が\r\n<NAME AREA>にいるらしい",
+      "期待の新人覚者が現れた時のジョゼフ様は\r\nなんとなく嬉しそうな顔をしている気がするね\r\n嘆願書を処理する案件がたまってくると\r\nあの人は決まって目星をつけた覚者にやらせるんだ\r\nレオ様に続く人材を育てたい、のかもね",
+      "Go to the Small Cave Tombs",
+      "Defeat all the enemies that you encounter",
+      "Report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

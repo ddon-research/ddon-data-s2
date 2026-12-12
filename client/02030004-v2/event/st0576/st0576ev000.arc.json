@@ -1,0 +1,191 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n6103",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n6102",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_atk_s_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_atk_s_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_atk_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_atk_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_tame_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_tame_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_breath_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_breath_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_dam_s",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_dam_m",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_dam_l",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_dam_lost",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_dam_die",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_tame_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_mgc_post_01",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_mgc_post_02",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\wave\\n0006_vo_mgc_post_03",
+   "type_id": 1917712505,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\hm\\np\\n0006\\vo\\hm_vo_n0006",
+   "type_id": 366445307,
+   "quality": 2
+  },
+  {
+   "path": "sound\\se\\ev\\st0576ev000\\ev_st0576ev000",
+   "type_id": 466372966,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\st0576ev000",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0576\\ev000",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\sdl\\st0576ev000_night",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\sdl\\st0576ev000_day",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0576\\ev000",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\em010312",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n6101",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\ev\\jp\\st0576\\ev000\\st0576_ev000_n0006",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\em010312b",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n0523",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n0006",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n0003",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n0524",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\em010300d",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n6100",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0576\\ev000\\fsm\\n0525",
+   "type_id": 1723094544,
+   "quality": 2
+  }
+ ]
+}

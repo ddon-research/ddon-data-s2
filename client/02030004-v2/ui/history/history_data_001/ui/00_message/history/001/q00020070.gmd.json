@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "08951760f03ee7331349f1e3ab320aabb7177abb5faac24b26fbb197b3bd0623"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 987106652,
+       "hash_b": 3597104925,
+       "name": "HISTORY_STEP_94",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　我々白竜神殿陣営は総力を尽くして、黒騎士の影響\r\n下にある魔物たちを退けた\r\n\r\n　これで戦いが終わったわけではないことは百も承知\r\nだ。しかし、騎士団と覚者たちが力を合わせれば、敵\r\nは対処可能な相手である。それがわかった今、戦う者\r\nたちの士気はかつてないほどに高まっている\r\n\r\n　どんよりとした空から射す太陽の光、その光にも似\r\nた希望が、我々の心を満たしている。失われたセシリ\r\nーの記憶も、いつか戻るのだろう。願わくばその日が\r\n一日でも早いことを"
+     ]
+    }
+   }
+  }
+ }
+}

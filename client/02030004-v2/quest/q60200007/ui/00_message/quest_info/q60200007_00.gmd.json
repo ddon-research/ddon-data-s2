@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4229026962a7ccc5f779e94a85d4da9359880e4978a71a4ceace442e9cdabfcd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4050577089,
+       "hash_b": 3114321017,
+       "name": "q60200007_00_139",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4050577089,
+       "hash_b": 3114321017,
+       "name": "q60200007_00_139",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 836310632,
+       "hash_b": 1093558374,
+       "name": "q60200007_00_1975",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1112971952,
+       "hash_b": 3111309991,
+       "name": "q60200007_00_1976",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Treasure Lying in the Frontier 2",
+      "アイザックの依頼で、「せせらぎの地下聖堂」\r\n「小塔傍の枯れ井戸」「霧幻のテラス」\r\n「灼熱の封鎖道」「罪人の修獄」\r\nのどれか１か所へ向かい、最奥の宝箱を調べてくる",
+      "指定されたダンジョンのうち１か所で、最奥の宝箱を調べる",
+      "Report to Isaac"
+     ]
+    }
+   }
+  }
+ }
+}

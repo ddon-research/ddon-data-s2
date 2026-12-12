@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "すっごく深い森ですね！\r\nこんな大きな樹、ミスリウにも\r\nありませんよ",
+      "ねぇ覚者さま！\r\nこの辺りの遺跡も、探検し甲斐がありそうですよ！",
+      "あ、伐採ナイフとかピッケルって\r\nまだ余裕ありました？\r\nディナンの素材、たくさん持って帰りましょう！",
+      "突然魔物が飛びかかってくるかもしれません！\r\nぼくもしっかり茂みを睨んでますね",
+      "森歩き、好きだなぁ\r\nなんかわくわくしますよね\r\n特にこんなジャングルは"
+     ]
+    }
+   }
+  }
+ }
+}

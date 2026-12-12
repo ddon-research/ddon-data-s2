@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f7cb8b45765ed3f9a12e9fbcf7e6eb08e5a504c9575d4859337cc9b4bcf43f35"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3537099720,
+       "hash_b": 3662927698,
+       "name": "q20025003_00_88",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3537099720,
+       "hash_b": 3662927698,
+       "name": "q20025003_00_88",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3537099720,
+       "hash_b": 3662927698,
+       "name": "q20025003_00_88",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3537099720,
+       "hash_b": 3662927698,
+       "name": "q20025003_00_88",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3697019156,
+       "hash_b": 4140005498,
+       "name": "q20025003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lurking Marauders",
+      "Defeat the enemy encountered",
+      "先日から<NAME AREA>で\r\n怪しい影がうごめくのを見たと言う噂が広まっている",
+      "白衛騎士団も、ここ１０年で様変わりした\r\n効率よく組織化され、連係行動が素早くなったのは\r\nいいが、個人の魔物を嗅ぎつける力は衰えたように\r\n思う\r\nいまもこんなに濃厚な魔の気配が漂っているのに\r\n気付くものはわずかだ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

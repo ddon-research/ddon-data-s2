@@ -1,0 +1,29 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 110,
+     "stage_no_name": "Bloodbane Isle",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": [
+      {
+       "pos": [-1568.7828, 1616.6763, 2382.0479],
+       "group_no": 2,
+       "unique_id": 1
+      },
+      {
+       "pos": [-2982.9094, 1657.9596, 521.91833],
+       "group_no": 2,
+       "unique_id": 2
+      }
+     ]
+    }
+   }
+  }
+ }
+}

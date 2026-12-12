@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "702128d86136fbee094b4a7e2f8b2b02ac507dcbad069c53aa5a0d03d72cc459"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3395206932,
+       "hash_b": 2646789213,
+       "name": "TUTORIAL_STEP_97",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3496070827,
+       "hash_b": 865465546,
+       "name": "TUTORIAL_STEP_235",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【<KC UI_GAME_MENU>】ゲームメニュー《キャラクター》の\r\n<COL ffdc78>《ステータス・装備》</COL>から\r\n装備品の付け替えや詳細確認ができます\r\n\r\n装備品は頭や腕、胴など部位ごとに装着でき、\r\nあなたの強さや体力に大きく影響します\r\n\r\n《武具屋》などのショップで購入できます",
+      "装備できる品はジョブやレベル、性別により\r\n制限があります\r\n\r\n<COL ffdc78>ジョブとレベルに見合った武器や防具を\r\n身に付けることが重要です</COL>\r\n\r\n各品のパラメータをよく確認し\r\n万全の装備で冒険に出かけましょう"
+     ]
+    }
+   }
+  }
+ }
+}

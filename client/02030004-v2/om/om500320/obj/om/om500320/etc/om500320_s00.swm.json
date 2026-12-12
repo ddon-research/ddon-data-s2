@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [388.77417, 430.8469, 221.76251, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-199.5155, -80.22193, -84.00093, 0.0],
+       "low": 129,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [388.77417, 430.8469, 221.76251, 0.0],
+       "vertex_base": 516,
+       "quant_offset": [-199.5155, -80.22193, -84.00093, 0.0],
+       "low": 892,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [337.55884, 337.6575, 133.9131, 0.0],
+       "vertex_base": 4084,
+       "quant_offset": [-199.5155, 12.967473, -53.651752, 0.0],
+       "low": 21,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [178.64769, 183.9791, 169.77861, 0.0],
+       "vertex_base": 4168,
+       "quant_offset": [-94.84593, -27.157013, -57.90799, 0.0],
+       "low": 136,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 1178,
+       "item_shape": "object origin,weight",
+       "sha256": "7df43fb5df8718cae1297085903b4cd30398968de7dfa3be6ec7c3c69f0efeb9"
+      }
+     }
+    }
+   }
+  }
+ }
+}

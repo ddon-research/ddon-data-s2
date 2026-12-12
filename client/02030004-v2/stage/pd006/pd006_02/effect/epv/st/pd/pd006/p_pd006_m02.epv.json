@@ -1,0 +1,27 @@
+{
+ "class": "rEffectProvider",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect_provider": {
+    "V20": {
+     "effect_indices": [
+      {
+       "elements": []
+      },
+      {
+       "elements": []
+      },
+      {
+       "elements": []
+      }
+     ],
+     "mot_syncs": [],
+     "events": []
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 11,
+       "mess_id": 706,
+       "id": 511070,
+       "stage_no": -1,
+       "point": [6.221534, 8.499475],
+       "world_pos": [12215.339, 2363.0984, 4994.7495],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 12,
+       "mess_id": 705,
+       "id": 511053,
+       "stage_no": -1,
+       "point": [6.079293, 8.939989],
+       "world_pos": [10792.93, -1600.0088, 9399.893],
+       "disp_wide_map": false,
+       "quest_id": 20040,
+       "quest_id_name": "Exploring the Den of Monsters"
+      },
+      {
+       "kind": 18,
+       "mess_id": 815,
+       "id": 522154,
+       "stage_no": -1,
+       "point": [5.453901, 8.680841],
+       "world_pos": [4539.0073, 303.5452, 6808.4146],
+       "disp_wide_map": false,
+       "quest_id": 20030,
+       "quest_id_name": "The Corruption and the Knights"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

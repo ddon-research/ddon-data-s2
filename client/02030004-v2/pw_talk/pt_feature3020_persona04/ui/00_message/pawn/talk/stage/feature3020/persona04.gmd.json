@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "主――この塔は最近まで\r\n人が使用していた形跡がある",
+      "こういった場所は魔物にとって\r\nかっこうの住処\r\n主よ、常に臨戦態勢を",
+      "有用なものがあれば、入手を"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,424 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4bc5f8850f61fdde38196c8e6f05fee43ad8f9ef4870ea1adfe6aa34824905bc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1314748085,
+       "hash_b": 3241390526,
+       "name": "title_general",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1521745326,
+       "hash_b": 3930281008,
+       "name": "SHOP_TEXT_PRICE",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2018045423,
+       "hash_b": 3139175425,
+       "name": "SHOP_TEXT_X",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3554948359,
+       "hash_b": 1680681442,
+       "name": "SHOP_TEXT_YES",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1452404982,
+       "hash_b": 2426627671,
+       "name": "SHOP_TEXT_NO",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2817923574,
+       "hash_b": 2103285292,
+       "name": "SHOP_TEXT_BUYED",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1126814254,
+       "hash_b": 2100944088,
+       "name": "SHOP_TEXT_BUY",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 39910000,
+       "hash_b": 2345162452,
+       "name": "SHOP_TEXT_SELL",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 773118795,
+       "hash_b": 2193729404,
+       "name": "SHOP_TEXT_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 87128518,
+       "hash_b": 998899569,
+       "name": "SHOP_TEXT_SELECTBUYNUM",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2411672252,
+       "hash_b": 30785157,
+       "name": "SHOP_TEXT_SELECTSELLNUM",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3918615040,
+       "hash_b": 917913889,
+       "name": "SHOP_TEXT_ATTENTIONBUY_1",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 316026971,
+       "hash_b": 3886102013,
+       "name": "SHOP_TEXT_ATTENTIONSELL",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3837460998,
+       "hash_b": 816955350,
+       "name": "SHOP_TEXT_MANNEQUIN",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2052504870,
+       "hash_b": 22269665,
+       "name": "SHOP_TEXT_ATTENTIONBUY_ERR",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3753259881,
+       "hash_b": 1415200811,
+       "name": "SHOP_TEXT_BTN_GUIDE_SELL",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1320423820,
+       "hash_b": 2250025836,
+       "name": "SHOP_TEXT_ITEM",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 373897103,
+       "hash_b": 3457908029,
+       "name": "SHOP_TEXT_BUG_SELL",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 941718242,
+       "hash_b": 1360193924,
+       "name": "title_weapon",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3183667606,
+       "hash_b": 2487891491,
+       "name": "title_item",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 2352782678,
+       "hash_b": 1691223734,
+       "name": "title_material",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3289543952,
+       "hash_b": 1337881135,
+       "name": "title_orb_enhance_material",
+       "link": 7
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1209373402,
+       "hash_b": 3435300983,
+       "name": "title_orb_craft_material",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3362622661,
+       "hash_b": 2747817235,
+       "name": "heading_sell",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 2901177251,
+       "hash_b": 839870929,
+       "name": "heading_buy",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1369011689,
+       "hash_b": 3800542939,
+       "name": "dialog_buy_how_many",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 114596618,
+       "hash_b": 3430577718,
+       "name": "dialog_sell_how_many",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1523255756,
+       "hash_b": 3363904347,
+       "name": "dialog_decide_buy",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 181818692,
+       "hash_b": 2088899882,
+       "name": "dialog_decide_sell",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1680403640,
+       "hash_b": 2547900789,
+       "name": "SHOP_TEXT_BUY_TITLE",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 4081667350,
+       "hash_b": 10995916,
+       "name": "SHOP_TEXT_BUY_JP",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3098628872,
+       "hash_b": 1013398550,
+       "name": "SHOP_TEXT_EQUIPCHANGE",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2883782161,
+       "hash_b": 2254109323,
+       "name": "SHOP_TEXT_PREVIEW",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 490360890,
+       "hash_b": 644317594,
+       "name": "SHOP_TEXT_BTN_GUIDE_BUY",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2603350839,
+       "hash_b": 3151682065,
+       "name": "SHOP_TEXT_DIALOG_TRYON",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 4177612629,
+       "hash_b": 4118212831,
+       "name": "SHOP_TEXT_ATTENTIONBUY_BO",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3596186812,
+       "hash_b": 134980691,
+       "name": "SHOP_TEXT_CHOOSE_TRY_ON",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3351676384,
+       "hash_b": 3232277143,
+       "name": "SHOP_TEXT_STOCK",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 495442939,
+       "hash_b": 2364744035,
+       "name": "SHOP_TEXT_PURCHASED",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 4038590363,
+       "hash_b": 2617193803,
+       "name": "SHOP_TEXT_ATTENTIONPPBUY_1",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3660219362,
+       "hash_b": 839621105,
+       "name": "SHOP_TEXT_ATTENTIONPPBUY_2",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 1978271975,
+       "hash_b": 1905271158,
+       "name": "SHOP_TEXT_ERR_01",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 3212378841,
+       "hash_b": 3759446621,
+       "name": "SHOP_TEXT_ERR_02",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1339619596,
+       "hash_b": 642249083,
+       "name": "SHOP_TEXT_ERR_03",
+       "link": 16
+      }
+     ],
+     "messages": [
+      "General Shop",
+      "Price",
+      "×",
+      "Yes",
+      "No",
+      "Purchased <NAME ITEM>.",
+      "Buy",
+      "Sell",
+      "Cancel",
+      "Please select the amount to buy.",
+      "Please select the amount to sell.",
+      "Are you sure you want to buy the following?\r\n\r\n　Item: <NAME ITEM>\r\n　Amount: x<VAL>\r\n　Buy Price: <VAL GOLD>",
+      "Are you sure you want to sell the following?\r\n\r\n　Item: <NAME ITEM>\r\n　Amount: x<VAL>\r\n　Sell Price: <VAL GOLD>",
+      "Mannequin",
+      "Are you sure you want to buy the following?\r\n<COL AA1414>Due to your job or level you will\r\nnot be able to equip this item.</COL>\r\n\r\n　Item: <NAME ITEM>\r\n　Amount: x<VAL>\r\n　Buy Price: <VAL GOLD>",
+      "Sell Item",
+      "Item Name",
+      "Sell from Item Bag",
+      "武具屋",
+      "道具屋",
+      "素材屋",
+      "オーブ交換：クレスト",
+      "オーブ交換：レア素材",
+      "Sell",
+      "Buy",
+      "いくつ購入しますか？",
+      "いくつ売却しますか？",
+      "以下の内容で購入します。よろしいですか？\r\n\r\n　アイテム：<NAME ITEM>\r\n　合計個数：<VAL>個\r\n　購入価格：<VAL GOLD>",
+      "以下の内容で売却します。よろしいですか？\r\n\r\n　アイテム：<NAME ITEM>\r\n　合計個数：<VAL>個\r\n　売却価格：<VAL GOLD>",
+      "Buy",
+      "Buy",
+      "試着切り替え",
+      "Preview",
+      "Buy an item",
+      "Please select the character.",
+      "以下の内容で購入します。よろしいですか？\r\n\r\n　アイテム：<NAME ITEM>\r\n　合計個数：<VAL>個\r\n　購入価格：<VAL BO>",
+      "試着する対象を選択してください",
+      "在庫数",
+      "購入済み",
+      "以下を購入します。よろしいですか？\r\n\r\n　アイテム：<NAME ITEM>\r\n　合計個数：<VAL>個\r\n　購入価格：<VAL PP>",
+      "以下を購入します。よろしいですか？\r\n\r\n　アイテム：<NAME ITEM>\r\n　購入価格：<VAL PP>",
+      "対象のジョブでは、まだ購入する権利がありません",
+      "すでに購入済みです",
+      "プレイポイントが足りません"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6d3e09f7686835609f6aabd537deb0652ba91e1349ec6fd601402dc96a7f1c70"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3534629320,
+       "hash_b": 2768112841,
+       "name": "q21014001_00_541",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3534629320,
+       "hash_b": 2768112841,
+       "name": "q21014001_00_541",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3534629320,
+       "hash_b": 2768112841,
+       "name": "q21014001_00_541",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3534629320,
+       "hash_b": 2768112841,
+       "name": "q21014001_00_541",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2019890187,
+       "hash_b": 2532380716,
+       "name": "q21014001_00_1174",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3761279612,
+       "hash_b": 3241836947,
+       "name": "q21014001_00_1175",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2478775972,
+       "hash_b": 962999122,
+       "name": "q21014001_00_1176",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fount of Nostalgia",
+      "【死亡チェッククエスト】\r\n依頼者の願いを聞き入れ\r\n一度も復活することなく狂暴な敵を討伐する",
+      "<NAME AREA>にいる何者かが、魔物との勝負で\r\n腕試しをしているようだ",
+      "フィンダム大陸にはまだまだ誰も見たことのない\r\n摩訶不思議な物が沢山あるって話だ\r\nそれを確かめるために調査隊に潜り込んでみたんだ\r\n確かに見たこともないもんは沢山あった\r\n見たこともない魔物もまた、沢山いたけどな",
+      "指定された場所へ行き、狂暴な魔物を見つける",
+      "Defeat the monster encountered",
+      "Report back to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d6bfbad1a6b91984ebd3ce4ec2183a73fc3fe6efa282af32187b94f846d9ea4e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 149468241,
+       "hash_b": 2760208181,
+       "name": "q21016007_00_579",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 149468241,
+       "hash_b": 2760208181,
+       "name": "q21016007_00_579",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 149468241,
+       "hash_b": 2760208181,
+       "name": "q21016007_00_579",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 149468241,
+       "hash_b": 2760208181,
+       "name": "q21016007_00_579",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 307269624,
+       "hash_b": 3268730624,
+       "name": "q21016007_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Dragon Force: 侵緑の暴虐者",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "モルフォールの森に異変の兆候が見られる\r\n大量の侵食魔らしき痕跡が発見された\r\n各所、どのような状態になってるかの調査が\r\n必要となりそうだ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

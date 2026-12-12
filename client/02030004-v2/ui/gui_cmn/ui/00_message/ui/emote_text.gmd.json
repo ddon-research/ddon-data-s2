@@ -1,0 +1,676 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8da1f7d1b58666ad10522875c966ff6e4e523af9b5c873c9e65b5c7d03eae944"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3692482590,
+       "hash_b": 2471541986,
+       "name": "emote_text_853",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3648211623,
+       "hash_b": 1683173350,
+       "name": "emote_text_854",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 395289049,
+       "hash_b": 3383238076,
+       "name": "emote_text_855",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2684066330,
+       "hash_b": 3839118611,
+       "name": "emote_text_856",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1359442276,
+       "hash_b": 1227849545,
+       "name": "emote_text_857",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2502995816,
+       "hash_b": 3517082970,
+       "name": "emote_text_858",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1540113430,
+       "hash_b": 2086231808,
+       "name": "emote_text_859",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1451691244,
+       "hash_b": 4167577188,
+       "name": "emote_text_860",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2558257042,
+       "hash_b": 1435704382,
+       "name": "emote_text_861",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 269474897,
+       "hash_b": 2028948625,
+       "name": "emote_text_862",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3740481327,
+       "hash_b": 3574890187,
+       "name": "emote_text_863",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3684085142,
+       "hash_b": 571993551,
+       "name": "emote_text_864",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 359286504,
+       "hash_b": 2414665621,
+       "name": "emote_text_865",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2636021035,
+       "hash_b": 2727382842,
+       "name": "emote_text_866",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1407358549,
+       "hash_b": 258719072,
+       "name": "emote_text_867",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2547337305,
+       "hash_b": 2548477811,
+       "name": "emote_text_868",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1495900967,
+       "hash_b": 975019305,
+       "name": "emote_text_869",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3790908476,
+       "hash_b": 1937468860,
+       "name": "emote_text_870",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 789071682,
+       "hash_b": 3732955110,
+       "name": "emote_text_871",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2809953409,
+       "hash_b": 4093382473,
+       "name": "emote_text_872",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1770035199,
+       "hash_b": 1577532691,
+       "name": "emote_text_873",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1826950470,
+       "hash_b": 2835656215,
+       "name": "emote_text_874",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2719606328,
+       "hash_b": 83860557,
+       "name": "emote_text_875",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 711843323,
+       "hash_b": 696503522,
+       "name": "emote_text_876",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3834721925,
+       "hash_b": 2222522040,
+       "name": "emote_text_877",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 547809417,
+       "hash_b": 485878955,
+       "name": "emote_text_878",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3998876663,
+       "hash_b": 2970541809,
+       "name": "emote_text_879",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3901151177,
+       "hash_b": 4150108528,
+       "name": "emote_text_880",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 645545143,
+       "hash_b": 1520866090,
+       "name": "emote_text_881",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2920154996,
+       "hash_b": 2010825605,
+       "name": "emote_text_882",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1626532874,
+       "hash_b": 3659657695,
+       "name": "emote_text_883",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1704425139,
+       "hash_b": 757228251,
+       "name": "emote_text_884",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2875956685,
+       "hash_b": 2161725569,
+       "name": "emote_text_885",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 589276686,
+       "hash_b": 2913271854,
+       "name": "emote_text_886",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3991096688,
+       "hash_b": 6173300,
+       "name": "emote_text_887",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 701797244,
+       "hash_b": 2563973223,
+       "name": "emote_text_888",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3878189058,
+       "hash_b": 891818557,
+       "name": "emote_text_889",
+       "link": 71
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1609922329,
+       "hash_b": 2085544616,
+       "name": "emote_text_890",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2433326183,
+       "hash_b": 3518353650,
+       "name": "emote_text_891",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 427665316,
+       "hash_b": 4241064029,
+       "name": "emote_text_892",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3615575258,
+       "hash_b": 1362276871,
+       "name": "emote_text_893",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3538212451,
+       "hash_b": 2788237571,
+       "name": "emote_text_894",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 471350557,
+       "hash_b": 197792601,
+       "name": "emote_text_895",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 2490107614,
+       "hash_b": 649479158,
+       "name": "emote_text_896",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 1519447456,
+       "hash_b": 2337108396,
+       "name": "emote_text_897",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 2661757868,
+       "hash_b": 331375551,
+       "name": "emote_text_898",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1348196562,
+       "hash_b": 3191558629,
+       "name": "emote_text_899",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3576194042,
+       "hash_b": 4234339219,
+       "name": "emote_text_900",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 466913412,
+       "hash_b": 1369035209,
+       "name": "emote_text_901",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 2476782407,
+       "hash_b": 2095415654,
+       "name": "emote_text_902",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 1566332985,
+       "hash_b": 3508450108,
+       "name": "emote_text_903",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 1480180352,
+       "hash_b": 639443000,
+       "name": "emote_text_904",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 2529503742,
+       "hash_b": 2347111010,
+       "name": "emote_text_905",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 514921021,
+       "hash_b": 2795127501,
+       "name": "emote_text_906",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 3494771011,
+       "hash_b": 190935191,
+       "name": "emote_text_907",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 343549775,
+       "hash_b": 2481742468,
+       "name": "emote_text_908",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 3666267185,
+       "hash_b": 1041715422,
+       "name": "emote_text_909",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 1650180906,
+       "hash_b": 2003935307,
+       "name": "emote_text_910",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 2896635988,
+       "hash_b": 3666514449,
+       "name": "emote_text_911",
+       "link": 0
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 617812887,
+       "hash_b": 4160144062,
+       "name": "emote_text_912",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 3929012457,
+       "hash_b": 1510863076,
+       "name": "emote_text_913",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 4014629456,
+       "hash_b": 2903401440,
+       "name": "emote_text_914",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 565610798,
+       "hash_b": 16077242,
+       "name": "emote_text_915",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 2848109293,
+       "hash_b": 763953429,
+       "name": "emote_text_916",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 1732139411,
+       "hash_b": 2154967887,
+       "name": "emote_text_917",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 2735310751,
+       "hash_b": 419373404,
+       "name": "emote_text_918",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 1844800737,
+       "hash_b": 3036943110,
+       "name": "emote_text_919",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 1623073819,
+       "hash_b": 825582178,
+       "name": "emote_text_920",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 2923614053,
+       "hash_b": 2630766648,
+       "name": "emote_text_921",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 641135782,
+       "hash_b": 2981232791,
+       "name": "emote_text_922",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 3905560536,
+       "hash_b": 474559181,
+       "name": "emote_text_923",
+       "link": 0
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 3987703137,
+       "hash_b": 3947536841,
+       "name": "emote_text_924",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Greet 1",
+      "Bow",
+      "Salute",
+      "Wave Goodbye",
+      "Welcome",
+      "Nod",
+      "Shake Head",
+      "Agree",
+      "Disagree",
+      "Rejoice",
+      "Anger",
+      "Cry",
+      "Laugh",
+      "Greet 2",
+      "Embarassment",
+      "Surprise",
+      "Shock",
+      "Ponder",
+      "Disappointment",
+      "Panic",
+      "Sulk",
+      "Wave Hands",
+      "Beckon",
+      "Praise",
+      "Applaud",
+      "Cheer",
+      "Placate",
+      "Listen",
+      "Pester",
+      "Prostrate",
+      "Blow Kiss",
+      "Intimidate",
+      "Survey",
+      "Point",
+      "Rally",
+      "Fighting Spirit",
+      "War Cry",
+      "Clench Fist",
+      "Pray",
+      "Apologize",
+      "Strongly Agree",
+      "Stretch",
+      "Sit",
+      "",
+      "Delight",
+      "Rabbit Hop",
+      "",
+      "Snooze",
+      "Dance 1",
+      "Dance 2",
+      "I'm Here! Pose 1",
+      "",
+      "I'm Here! Pose 2",
+      "Give Tension",
+      "Crawl",
+      "Strongly Oppose",
+      "Model Pose 1",
+      "Model Pose 2",
+      "Seduction Pose 1",
+      "Seduction Pose 2",
+      "Proud Pose 1",
+      "Proud Pose 2",
+      "Flirting Pose 1",
+      "Flirting Pose 2",
+      "Unique Pose",
+      "I'm Here! Pose 3",
+      "Original Pose 2",
+      "Original Pose 1",
+      "I'm Here! Pose 4",
+      "Act Tough Pose",
+      "Bodybuilder Pose 1",
+      "Bodybuilder Pose 2"
+     ]
+    }
+   }
+  }
+ }
+}

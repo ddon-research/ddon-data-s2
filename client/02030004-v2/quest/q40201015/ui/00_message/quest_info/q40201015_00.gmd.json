@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "276b022074ad8754e7efee0eee634f221a31d3f1abbbd73fd3be586187be3bfd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1903419562,
+       "hash_b": 3923549501,
+       "name": "q40201015_00_355",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1903419562,
+       "hash_b": 3923549501,
+       "name": "q40201015_00_355",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ディナン深層林：治安維持討伐",
+      "近頃<LQEM>の姿をよく見かける\r\nここらで数を減らしておくべきかな\r\n<LQVA>体くらい倒しておきたいから、時間をかけて取り組もう"
+     ]
+    }
+   }
+  }
+ }
+}

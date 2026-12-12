@@ -1,0 +1,1491 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 882,
+       "spot_id_name": "Farana Plains",
+       "item_array": [
+        {
+         "item_id": 15946,
+         "item_id_name": "White Bone Rock•15946",
+         "item_id_description": "鉱石系のクラフト用素材\r\n骨と見まごう石灰質の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16001,
+         "item_id_name": "灰花岩〈16001〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n小さな花のような模様が浮かぶ灰色の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15944,
+         "item_id_name": "Farana Mint•15944",
+         "item_id_description": "草花系のクラフト用素材\r\n清々しい香気を持つ生命力の強いハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15945,
+         "item_id_name": "Foaming Water•15945",
+         "item_id_description": "液体系のクラフト用素材\r\n飲用にも適した天然の微炭酸水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7861,
+         "item_id_name": "Hematite•7861",
+         "item_id_description": "鉱石系のクラフト用素材\r\n赤みを帯びた金属を含む頑丈な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7853,
+         "item_id_name": "Iron Ore Fragment•7853",
+         "item_id_description": "鉱石系のクラフト用素材\r\n鉄鉱石の小片",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 292,
+         "enemy_group_id_name": "Pixie",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 67,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 288,
+         "enemy_group_id_name": "Pixie Biff",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 289,
+         "enemy_group_id_name": "Pixie Din",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 290,
+         "enemy_group_id_name": "Pixie Pow",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 181,
+         "enemy_group_id_name": "Pixie Jabber",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 69,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 69,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 190,
+         "enemy_group_id_name": "Flame Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 69,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 195,
+         "enemy_group_id_name": "Flame Skeleton Brute",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 46,
+         "enemy_group_id_name": "Saurian",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 200,
+         "enemy_group_id_name": "Large Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 214,
+         "enemy_group_id_name": "Strix",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 239,
+         "enemy_group_id_name": "Gorecyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 252,
+         "enemy_group_id_name": "Ghost",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 69,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 114,
+         "enemy_group_id_name": "Rabbit",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 113,
+         "enemy_group_id_name": "Buck",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 112,
+         "enemy_group_id_name": "Doe",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 108,
+         "enemy_group_id_name": "Pig",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 71,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 172,
+         "enemy_group_id_name": "Piglet",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 264,
+         "enemy_group_id_name": "Chicken",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 266,
+         "enemy_group_id_name": "Goat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 267,
+         "enemy_group_id_name": "Frog",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 269,
+         "enemy_group_id_name": "Wild Boar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 893,
+       "spot_id_name": "Danandell Cave",
+       "item_array": [
+        {
+         "item_id": 13483,
+         "item_id_name": "Unappraised Flower Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7795,
+         "item_id_name": "Blood Orb",
+         "item_id_description": "かつての戦いで白竜の\r\n流した血液が結晶化したもの",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15946,
+         "item_id_name": "White Bone Rock•15946",
+         "item_id_description": "鉱石系のクラフト用素材\r\n骨と見まごう石灰質の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7935,
+         "item_id_name": "Leather Cloth•7935",
+         "item_id_description": "布系のクラフト用素材\r\n獣皮から作られた汎用性の高い布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 288,
+         "enemy_group_id_name": "Pixie Biff",
+         "enemy_named_id": 1297,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 289,
+         "enemy_group_id_name": "Pixie Din",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 290,
+         "enemy_group_id_name": "Pixie Pow",
+         "enemy_named_id": 1297,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 181,
+         "enemy_group_id_name": "Pixie Jabber",
+         "enemy_named_id": 1297,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 214,
+         "enemy_group_id_name": "Strix",
+         "enemy_named_id": 1297,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 239,
+         "enemy_group_id_name": "Gorecyclops",
+         "enemy_named_id": 1417,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 894,
+       "spot_id_name": "Farana Ruins",
+       "item_array": [
+        {
+         "item_id": 15914,
+         "item_id_name": "Pottery Charm•15914",
+         "item_id_description": "雑多なクラフト用素材\r\n陶器で出来た古い呪具",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15913,
+         "item_id_name": "Carved Potsherd•15913",
+         "item_id_description": "雑多なクラフト用素材\r\n何らかの文字列が刻み込まれた\r\n古い陶器の欠片",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7937,
+         "item_id_name": "Hard Leather Cloth•7937",
+         "item_id_description": "布系のクラフト用素材\r\n丈夫な獣革をさらに合わせた強い革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7939,
+         "item_id_name": "Courtly Cloth•7939",
+         "item_id_description": "布系のクラフト用素材\r\nすべらかな肌触りの高級革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 1401,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 1401,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 194,
+         "enemy_group_id_name": "Dark Skeleton",
+         "enemy_named_id": 1401,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 206,
+         "enemy_group_id_name": "Dark Corpse Punisher",
+         "enemy_named_id": 1401,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 210,
+         "enemy_group_id_name": "Dark Corpse Torturer",
+         "enemy_named_id": 1401,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 214,
+         "enemy_group_id_name": "Strix",
+         "enemy_named_id": 1401,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 244,
+         "enemy_group_id_name": "Gorechimera",
+         "enemy_named_id": 1403,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 1402,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 251,
+         "enemy_group_id_name": "Medusa",
+         "enemy_named_id": 1402,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 895,
+       "spot_id_name": "Magusas Ancient Watercourse",
+       "item_array": [
+        {
+         "item_id": 15920,
+         "item_id_name": "Ancient General's Chainmail•15920",
+         "item_id_description": "雑多なクラフト用素材\r\n栄誉ある古将の墓に共に埋葬された鎖帷子",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15919,
+         "item_id_name": "Twisted Iron Scrap•15919",
+         "item_id_description": "雑多なクラフト用素材\r\n何らかの用途に合わせて成型された鉄の小片",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7937,
+         "item_id_name": "Hard Leather Cloth•7937",
+         "item_id_description": "布系のクラフト用素材\r\n丈夫な獣革をさらに合わせた強い革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7939,
+         "item_id_name": "Courtly Cloth•7939",
+         "item_id_description": "布系のクラフト用素材\r\nすべらかな肌触りの高級革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 154,
+         "enemy_group_id_name": "Living Armor",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 1312,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 191,
+         "enemy_group_id_name": "Frost Skeleton",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 192,
+         "enemy_group_id_name": "Bolt Skeleton",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 197,
+         "enemy_group_id_name": "Bolt Skeleton Brute",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 204,
+         "enemy_group_id_name": "Bolt Corpse Punisher",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 208,
+         "enemy_group_id_name": "Bolt Corpse Torturer",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 219,
+         "enemy_group_id_name": "Aqua Jelly",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 221,
+         "enemy_group_id_name": "Freezing Slime",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 299,
+         "enemy_group_id_name": "Acid Blob",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 100,
+         "enemy_group_id_name": "Witch",
+         "enemy_named_id": 1312,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 26,
+         "enemy_group_id_name": "Wyrm",
+         "enemy_named_id": 1313,
+         "level": 73,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 1311,
+         "level": 73,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 896,
+       "spot_id_name": "Vegasa Corridor",
+       "item_array": [
+        {
+         "item_id": 13487,
+         "item_id_name": "Unappraised Wind Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15944,
+         "item_id_name": "Farana Mint•15944",
+         "item_id_description": "草花系のクラフト用素材\r\n清々しい香気を持つ生命力の強いハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15950,
+         "item_id_name": "Rotten Tree•15950",
+         "item_id_description": "木材系のクラフト用素材\r\n柔らかく朽ち、養分となりやすい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15953,
+         "item_id_name": "Ringing Ore•15953",
+         "item_id_description": "鉱石系のクラフト用素材\r\n複数個を接触させることで音が鳴る\r\nごくわずかに振動している石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 294,
+         "enemy_group_id_name": "High Pixie Biff",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 295,
+         "enemy_group_id_name": "High Pixie Zolda",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 296,
+         "enemy_group_id_name": "High Pixie Pow",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 188,
+         "enemy_group_id_name": "Severely Infected Warg",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 212,
+         "enemy_group_id_name": "Siren",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 260,
+         "enemy_group_id_name": "Grigori",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 261,
+         "enemy_group_id_name": "Severely Infected Demon",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 287,
+         "enemy_group_id_name": "Bearded Grigori",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 897,
+       "spot_id_name": "Valtable Hall",
+       "item_array": [
+        {
+         "item_id": 13487,
+         "item_id_name": "Unappraised Wind Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 291,
+         "enemy_group_id_name": "Severely Infected Pixie",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 186,
+         "enemy_group_id_name": "Green Guardian",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 308,
+         "enemy_group_id_name": "Giant Saurian Sage",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 212,
+         "enemy_group_id_name": "Siren",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 216,
+         "enemy_group_id_name": "Severely Infected Stymphalídes",
+         "enemy_named_id": 1287,
+         "level": 77,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 241,
+         "enemy_group_id_name": "Severely Infected Gorecyclops",
+         "enemy_named_id": 1286,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 261,
+         "enemy_group_id_name": "Severely Infected Demon",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 287,
+         "enemy_group_id_name": "Bearded Grigori",
+         "enemy_named_id": 1287,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 898,
+       "spot_id_name": "タラーテ集水路〈898〉",
+       "item_array": [
+        {
+         "item_id": 13488,
+         "item_id_name": "Unappraised Wind Trinket (General)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 13487,
+         "item_id_name": "Unappraised Wind Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7875,
+         "item_id_name": "Silver Ingot•7875",
+         "item_id_description": "金属系のクラフト用素材\r\n銀鉱石から精製された銀の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7883,
+         "item_id_name": "Bornite Ingot•7883",
+         "item_id_description": "金属系のクラフト用素材\r\nウロコ岩が含む緑銅を加えた金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7879,
+         "item_id_name": "Red Chromium•7879",
+         "item_id_description": "金属系のクラフト用素材\r\n赤鋼石をベースに強化された金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 187,
+         "enemy_group_id_name": "Bolt Grimwarg",
+         "enemy_named_id": 1361,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 154,
+         "enemy_group_id_name": "Living Armor",
+         "enemy_named_id": 1361,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 191,
+         "enemy_group_id_name": "Frost Skeleton",
+         "enemy_named_id": 1361,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 196,
+         "enemy_group_id_name": "Frost Skeleton Brute",
+         "enemy_named_id": 1361,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 202,
+         "enemy_group_id_name": "Eliminator",
+         "enemy_named_id": 1361,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 312,
+         "enemy_group_id_name": "Eliminator Slay",
+         "enemy_named_id": 1362,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 214,
+         "enemy_group_id_name": "Strix",
+         "enemy_named_id": 1361,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 219,
+         "enemy_group_id_name": "Aqua Jelly",
+         "enemy_named_id": 1361,
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 267,
+         "enemy_group_id_name": "Frog",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 75,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 239,
+         "enemy_group_id_name": "Gorecyclops",
+         "enemy_named_id": 1363,
+         "level": 75,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 900,
+       "spot_id_name": "知恵の小塔〈900〉",
+       "item_array": [
+        {
+         "item_id": 13488,
+         "item_id_name": "Unappraised Wind Trinket (General)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 13487,
+         "item_id_name": "Unappraised Wind Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7884,
+         "item_id_name": "Spirit Silver Ingot•7884",
+         "item_id_description": "金属系のクラフト用素材\r\n銀塊に幽幻石を合成した神秘的な金属の塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7888,
+         "item_id_name": "Red Alloy Ingot•7888",
+         "item_id_description": "金属系のクラフト用素材\r\nレッドクロムに灼溶岩を合成した紅色の金属塊",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 181,
+         "enemy_group_id_name": "Pixie Jabber",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 294,
+         "enemy_group_id_name": "High Pixie Biff",
+         "enemy_named_id": 1397,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 295,
+         "enemy_group_id_name": "High Pixie Zolda",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 296,
+         "enemy_group_id_name": "High Pixie Pow",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 297,
+         "enemy_group_id_name": "Pixie King",
+         "enemy_named_id": 1399,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 214,
+         "enemy_group_id_name": "Strix",
+         "enemy_named_id": 1397,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 239,
+         "enemy_group_id_name": "Gorecyclops",
+         "enemy_named_id": 1398,
+         "level": 80,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 80,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 901,
+       "spot_id_name": "聖河の遺跡〈901〉",
+       "item_array": [
+        {
+         "item_id": 15982,
+         "item_id_name": "最古の緑葉〈15982〉",
+         "item_id_description": "草花系のクラフト用素材\r\n特に古く大きな古代ソテツの葉",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15981,
+         "item_id_name": "古代ソテツ〈15981〉",
+         "item_id_description": "草花系のクラフト用素材\r\n遺跡内の特殊な環境下にて古代より\r\n生き延びてきたシダ類の一種",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7941,
+         "item_id_name": "Dragonleather•7941",
+         "item_id_description": "布系のクラフト用素材\r\n竜革から作られた非常に高級な革布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7940,
+         "item_id_name": "Protective Cloth•7940",
+         "item_id_description": "布系のクラフト用素材\r\n強い加護力を秘めた特殊な布",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 193,
+         "enemy_group_id_name": "Lux Skeleton",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 194,
+         "enemy_group_id_name": "Dark Skeleton",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 198,
+         "enemy_group_id_name": "Lux Skeleton Brute",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 277,
+         "enemy_group_id_name": "Saurian Sage",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 308,
+         "enemy_group_id_name": "Giant Saurian Sage",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 200,
+         "enemy_group_id_name": "Large Newt",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 205,
+         "enemy_group_id_name": "Lux Corpse Punisher",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 206,
+         "enemy_group_id_name": "Dark Corpse Punisher",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 244,
+         "enemy_group_id_name": "Gorechimera",
+         "enemy_named_id": 1367,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 251,
+         "enemy_group_id_name": "Medusa",
+         "enemy_named_id": 1366,
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 107,
+         "enemy_group_id_name": "Spider",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 78,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 1365,
+         "level": 78,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 903,
+       "spot_id_name": "ダナウィンの挑堂〈903〉",
+       "item_array": [
+        {
+         "item_id": 13483,
+         "item_id_name": "Unappraised Flower Trinket (Soldier)",
+         "item_id_description": "《鑑定交換》で利用できるジュエリー\r\nどんな効果を持つジュエリーになるかは\r\n現時点では不明",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7894,
+         "item_id_name": "Agate•7894",
+         "item_id_description": "宝石系のクラフト用素材\r\n不透明な朱の縞目模様がある宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7903,
+         "item_id_name": "Onyx•7903",
+         "item_id_description": "宝石系のクラフト用素材\r\n黒く艶やかな魅力をもつ宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 46,
+         "enemy_group_id_name": "Saurian",
+         "enemy_named_id": 1284,
+         "level": 69,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 45,
+         "enemy_group_id_name": "Giant Saurian",
+         "enemy_named_id": 1284,
+         "level": 69,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 213,
+         "enemy_group_id_name": "Stymphalídes",
+         "enemy_named_id": 1284,
+         "level": 69,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 221,
+         "enemy_group_id_name": "Freezing Slime",
+         "enemy_named_id": 1284,
+         "level": 69,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 918,
+       "spot_id_name": "Old Residence Ruins",
+       "item_array": [
+        {
+         "item_id": 15946,
+         "item_id_name": "White Bone Rock•15946",
+         "item_id_description": "鉱石系のクラフト用素材\r\n骨と見まごう石灰質の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16001,
+         "item_id_name": "灰花岩〈16001〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n小さな花のような模様が浮かぶ灰色の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15944,
+         "item_id_name": "Farana Mint•15944",
+         "item_id_description": "草花系のクラフト用素材\r\n清々しい香気を持つ生命力の強いハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 288,
+         "enemy_group_id_name": "Pixie Biff",
+         "enemy_named_id": 1290,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 289,
+         "enemy_group_id_name": "Pixie Din",
+         "enemy_named_id": 1290,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 181,
+         "enemy_group_id_name": "Pixie Jabber",
+         "enemy_named_id": 1290,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 919,
+       "spot_id_name": "Old Arena",
+       "item_array": [
+        {
+         "item_id": 15946,
+         "item_id_name": "White Bone Rock•15946",
+         "item_id_description": "鉱石系のクラフト用素材\r\n骨と見まごう石灰質の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16001,
+         "item_id_name": "灰花岩〈16001〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n小さな花のような模様が浮かぶ灰色の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15944,
+         "item_id_name": "Farana Mint•15944",
+         "item_id_description": "草花系のクラフト用素材\r\n清々しい香気を持つ生命力の強いハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 86,
+         "enemy_group_id_name": "Nightmare",
+         "enemy_named_id": 1292,
+         "enemy_named_id_name": "Highly Mutated ",
+         "level": 70,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 920,
+       "spot_id_name": "Newts' Burrow",
+       "item_array": [
+        {
+         "item_id": 15946,
+         "item_id_name": "White Bone Rock•15946",
+         "item_id_description": "鉱石系のクラフト用素材\r\n骨と見まごう石灰質の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16001,
+         "item_id_name": "灰花岩〈16001〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n小さな花のような模様が浮かぶ灰色の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 1290,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 5
+        },
+        {
+         "enemy_group_id": 200,
+         "enemy_group_id_name": "Large Newt",
+         "enemy_named_id": 1291,
+         "enemy_named_id_name": "Mutated ",
+         "level": 70,
+         "rank": 5
+        }
+       ]
+      },
+      {
+       "spot_id": 921,
+       "spot_id_name": "鎧幽の巨岩〈921〉",
+       "item_array": [
+        {
+         "item_id": 15944,
+         "item_id_name": "Farana Mint•15944",
+         "item_id_description": "草花系のクラフト用素材\r\n清々しい香気を持つ生命力の強いハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 1291,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 6
+        },
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 1290,
+         "enemy_named_id_name": "Mutated ",
+         "level": 73,
+         "rank": 6
+        }
+       ]
+      },
+      {
+       "spot_id": 922,
+       "spot_id_name": "Shell Dragon's Bog",
+       "item_array": [
+        {
+         "item_id": 16117,
+         "item_id_name": "Armored Scale•16117",
+         "item_id_description": "皮革系のクラフト用素材\r\nまるで岩のように硬質化した謎の鱗",
+         "is_feature": true,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 15933,
+         "item_id_name": "Giant Scale•15933",
+         "item_id_description": "皮革系のクラフト用素材\r\n何らかの魔物が落としたらしき\r\n正体不明の巨大な鱗",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15945,
+         "item_id_name": "Foaming Water•15945",
+         "item_id_description": "液体系のクラフト用素材\r\n飲用にも適した天然の微炭酸水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 258,
+         "enemy_group_id_name": "Tarasque",
+         "enemy_named_id": 1335,
+         "level": 75,
+         "rank": 9
+        }
+       ]
+      },
+      {
+       "spot_id": 923,
+       "spot_id_name": "ファーラナ中央洲〈923〉",
+       "item_array": [
+        {
+         "item_id": 15946,
+         "item_id_name": "White Bone Rock•15946",
+         "item_id_description": "鉱石系のクラフト用素材\r\n骨と見まごう石灰質の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16001,
+         "item_id_name": "灰花岩〈16001〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n小さな花のような模様が浮かぶ灰色の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15945,
+         "item_id_name": "Foaming Water•15945",
+         "item_id_description": "液体系のクラフト用素材\r\n飲用にも適した天然の微炭酸水",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 286,
+         "enemy_group_id_name": "Wisened Tarasque",
+         "enemy_named_id": 1589,
+         "level": 80,
+         "rank": 14
+        }
+       ]
+      },
+      {
+       "spot_id": 924,
+       "spot_id_name": "大翼の谷〈924〉",
+       "item_array": [
+        {
+         "item_id": 15946,
+         "item_id_name": "White Bone Rock•15946",
+         "item_id_description": "鉱石系のクラフト用素材\r\n骨と見まごう石灰質の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 16001,
+         "item_id_name": "灰花岩〈16001〉",
+         "item_id_description": "鉱石系のクラフト用素材\r\n小さな花のような模様が浮かぶ灰色の岩",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 15944,
+         "item_id_name": "Farana Mint•15944",
+         "item_id_description": "草花系のクラフト用素材\r\n清々しい香気を持つ生命力の強いハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 88,
+         "enemy_group_id_name": "Black Griffin",
+         "enemy_named_id": 1292,
+         "enemy_named_id_name": "Highly Mutated ",
+         "level": 78,
+         "rank": 12
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1161 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 469,
+       "spot_id_name": "Zandora Wastelands",
+       "item_array": [
+        {
+         "item_id": 7831,
+         "item_id_name": "Blessed Drop•7831",
+         "item_id_description": "液体系のクラフト用素材\r\n豊かな生命力に満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7851,
+         "item_id_name": "White Shining Sand•7851",
+         "item_id_description": "砂系のクラフト用素材\r\n白く輝く非常にきめの細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9059,
+         "item_id_name": "Gold-Striped Hardwood•9059",
+         "item_id_description": "木材系のクラフト用素材\r\n錬成金属を取り込み成長した金模様の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9065,
+         "item_id_name": "Zandoratalis•9065",
+         "item_id_description": "草花系のクラフト用素材\r\n大陸北部のザンドラ地方でのみ育つ\r\n特殊なハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7999,
+         "item_id_name": "Pearl Mushroom•7999",
+         "item_id_description": "キノコ系のクラフト用素材\r\n真珠のような白い光沢を持つ小キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 2,
+         "enemy_group_id_name": "Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 8,
+         "enemy_group_id_name": "Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 180,
+         "enemy_group_id_name": "Damned Wolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 38,
+         "enemy_group_id_name": "Skeleton Warrior",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 53,
+         "enemy_group_id_name": "Stout Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 51,
+         "enemy_group_id_name": "Warrior Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 48,
+         "enemy_group_id_name": "Frost Corpse Punisher",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 47,
+         "enemy_group_id_name": "Frost Corpse Torturer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 58,
+         "enemy_group_id_name": "Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 20,
+         "enemy_group_id_name": "Ooze",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 140,
+         "enemy_group_id_name": "Rogue Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 141,
+         "enemy_group_id_name": "Rogue Warrior",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 66,
+         "enemy_group_id_name": "Banded Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 143,
+         "enemy_group_id_name": "Banded Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 145,
+         "enemy_group_id_name": "Banded Defender",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 146,
+         "enemy_group_id_name": "Banded Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 148,
+         "enemy_group_id_name": "Mergan Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 168,
+         "enemy_group_id_name": "Damned Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 167,
+         "enemy_group_id_name": "Damned Sling Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 166,
+         "enemy_group_id_name": "Damned Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 76,
+         "enemy_group_id_name": "Armored Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 83,
+         "enemy_group_id_name": "Golem",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 84,
+         "enemy_group_id_name": "Griffin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 85,
+         "enemy_group_id_name": "Cockatrice",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 89,
+         "enemy_group_id_name": "Sphinx",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 101,
+         "enemy_group_id_name": "Wight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 157,
+         "enemy_group_id_name": "Orc Bringer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 158,
+         "enemy_group_id_name": "Orc Trooper",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 47,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 111,
+         "enemy_group_id_name": "Ox",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 35,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 109,
+         "enemy_group_id_name": "Boar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 30,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 75,
+         "enemy_group_id_name": "Colossus",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 46,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 481,
+       "spot_id_name": "Mergoda Security District",
+       "item_array": [
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7914,
+         "item_id_name": "Star Sphene•7914",
+         "item_id_description": "宝石系のクラフト用素材\r\n見る角度によりさまざまな色を放つ\r\n星のような煌めきを宿す宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9059,
+         "item_id_name": "Gold-Striped Hardwood•9059",
+         "item_id_description": "木材系のクラフト用素材\r\n錬成金属を取り込み成長した金模様の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8025,
+         "item_id_name": "Chipped Gold Lump•8025",
+         "item_id_description": "雑多なクラフト用素材\r\n錬魔に刺さっていた欠けた金属杭",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8026,
+         "item_id_name": "Mysterious Gold Lump•8026",
+         "item_id_description": "雑多なクラフト用素材\r\n不思議な意匠の施された金属杭",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 180,
+         "enemy_group_id_name": "Damned Wolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 38,
+         "enemy_group_id_name": "Skeleton Warrior",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 51,
+         "enemy_group_id_name": "Warrior Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 48,
+         "enemy_group_id_name": "Frost Corpse Punisher",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 47,
+         "enemy_group_id_name": "Frost Corpse Torturer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 168,
+         "enemy_group_id_name": "Damned Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 167,
+         "enemy_group_id_name": "Damned Sling Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 166,
+         "enemy_group_id_name": "Damned Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 174,
+         "enemy_group_id_name": "Unspeakable Meat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 499,
+       "spot_id_name": "Mergoda Flood Channels",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7831,
+         "item_id_name": "Blessed Drop•7831",
+         "item_id_description": "液体系のクラフト用素材\r\n豊かな生命力に満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7862,
+         "item_id_name": "Mithril Ore•7862",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白銀色の輝きを放つ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7904,
+         "item_id_name": "Topaz•7904",
+         "item_id_description": "宝石系のクラフト用素材\r\n橙色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 154,
+         "enemy_group_id_name": "Living Armor",
+         "enemy_named_id": 365,
+         "enemy_named_id_name": "Runed ",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 34,
+         "enemy_group_id_name": "Ghost Mail",
+         "enemy_named_id": 366,
+         "enemy_named_id_name": "Runed ",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 20,
+         "enemy_group_id_name": "Ooze",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 19,
+         "enemy_group_id_name": "Glutton Ooze",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 66,
+         "enemy_group_id_name": "Banded Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 143,
+         "enemy_group_id_name": "Banded Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 145,
+         "enemy_group_id_name": "Banded Defender",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 146,
+         "enemy_group_id_name": "Banded Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 147,
+         "enemy_group_id_name": "Banded Warrior",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 55,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 168,
+         "enemy_group_id_name": "Damned Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 167,
+         "enemy_group_id_name": "Damned Sling Goblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 94,
+         "enemy_group_id_name": "Crystal Eye",
+         "enemy_named_id": 367,
+         "enemy_named_id_name": "Bright ",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 93,
+         "enemy_group_id_name": "Ruby Eye",
+         "enemy_named_id": 367,
+         "enemy_named_id_name": "Bright ",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 92,
+         "enemy_group_id_name": "Lapis Eye",
+         "enemy_named_id": 367,
+         "enemy_named_id_name": "Bright ",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 91,
+         "enemy_group_id_name": "Emerald Eye",
+         "enemy_named_id": 367,
+         "enemy_named_id_name": "Bright ",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 170,
+         "enemy_group_id_name": "Silver Roar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 568,
+       "spot_id_name": "Old Underground Laboratory",
+       "item_array": [
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7848,
+         "item_id_name": "Blue Alluvial Gold•7848",
+         "item_id_description": "砂系のクラフト用素材\r\n青みがかった金属を含んだ細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7860,
+         "item_id_name": "Black Ore•7860",
+         "item_id_description": "鉱石系のクラフト用素材\r\n非常に重く硬質な漆黒の金属鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8025,
+         "item_id_name": "Chipped Gold Lump•8025",
+         "item_id_description": "雑多なクラフト用素材\r\n錬魔に刺さっていた欠けた金属杭",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 48,
+         "enemy_group_id_name": "Frost Corpse Punisher",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 166,
+         "enemy_group_id_name": "Damned Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 83,
+         "enemy_group_id_name": "Golem",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 48,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 700,
+       "spot_id_name": "Pit of Screams",
+       "item_array": [
+        {
+         "item_id": 11807,
+         "item_id_name": "High Quality Slimy Leather•11807",
+         "item_id_description": "皮革系のクラフト用素材\r\n特殊な環境下で熟成し\r\n極度になめらかな手触りとなった獣の皮",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11806,
+         "item_id_name": "Slimy Hide•11806",
+         "item_id_description": "皮革系のクラフト用素材\r\n特殊な環境下におかれ\r\nぬるついた手触りとなった獣の皮",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7833,
+         "item_id_name": "Alkahest•7833",
+         "item_id_description": "液体系のクラフト用素材\r\n錬金術で生み出された謎の液体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 180,
+         "enemy_group_id_name": "Damned Wolf",
+         "enemy_named_id": 851,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 154,
+         "enemy_group_id_name": "Living Armor",
+         "enemy_named_id": 1083,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 44,
+         "enemy_group_id_name": "Sulfur Saurian",
+         "enemy_named_id": 851,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 43,
+         "enemy_group_id_name": "Giant Sulfur Saurian",
+         "enemy_named_id": 851,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 142,
+         "enemy_group_id_name": "Banded Seeker",
+         "enemy_named_id": 851,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 143,
+         "enemy_group_id_name": "Banded Hunter",
+         "enemy_named_id": 851,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 145,
+         "enemy_group_id_name": "Banded Defender",
+         "enemy_named_id": 851,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 166,
+         "enemy_group_id_name": "Damned Goblin Fighter",
+         "enemy_named_id": 851,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 249,
+         "enemy_group_id_name": "Maneater",
+         "enemy_named_id": 851,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 81,
+         "enemy_group_id_name": "Damned Golem",
+         "enemy_named_id": 1083,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 10,
+         "enemy_group_id_name": "Gigant Machina",
+         "enemy_named_id": 852,
+         "level": 70,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 70,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 644,
+       "spot_id_name": "Twin Wheel Valley",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 33,
+         "enemy_group_id_name": "Alchemized Skeleton",
+         "enemy_named_id": 251,
+         "enemy_named_id_name": "Mergoda Patrol Corps",
+         "level": 46,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 100,
+         "enemy_group_id_name": "Witch",
+         "enemy_named_id": 252,
+         "enemy_named_id_name": "Mergoda Female Officer",
+         "level": 47,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 645,
+       "spot_id_name": "South Mergoda Ruins",
+       "item_array": [
+        {
+         "item_id": 10676,
+         "item_id_name": "Unspecified Jewelry",
+         "item_id_description": "何らかの「ジュエリー」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 66,
+         "enemy_group_id_name": "Banded Fighter",
+         "enemy_named_id": 253,
+         "enemy_named_id_name": "Zandora Barbarian",
+         "level": 48,
+         "rank": 5
+        },
+        {
+         "enemy_group_id": 143,
+         "enemy_group_id_name": "Banded Hunter",
+         "enemy_named_id": 254,
+         "enemy_named_id_name": "Zandora Barbarian",
+         "level": 48,
+         "rank": 5
+        },
+        {
+         "enemy_group_id": 146,
+         "enemy_group_id_name": "Banded Mage",
+         "enemy_named_id": 256,
+         "enemy_named_id_name": "Zandora Barbarian",
+         "level": 48,
+         "rank": 5
+        }
+       ]
+      },
+      {
+       "spot_id": 646,
+       "spot_id_name": "Banded Haunt",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 167,
+         "enemy_group_id_name": "Damned Sling Goblin",
+         "enemy_named_id": 250,
+         "enemy_named_id_name": "Rusted Alchemized Goblin",
+         "level": 49,
+         "rank": 4
+        },
+        {
+         "enemy_group_id": 166,
+         "enemy_group_id_name": "Damned Goblin Fighter",
+         "enemy_named_id": 250,
+         "enemy_named_id_name": "Rusted Alchemized Goblin",
+         "level": 49,
+         "rank": 4
+        },
+        {
+         "enemy_group_id": 81,
+         "enemy_group_id_name": "Damned Golem",
+         "enemy_named_id": 249,
+         "enemy_named_id_name": "Rusted Iron Giant Warrior",
+         "level": 49,
+         "rank": 4
+        }
+       ]
+      },
+      {
+       "spot_id": 647,
+       "spot_id_name": "Orc Remnants Camp",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 14,
+         "enemy_group_id_name": "Orc Battler",
+         "enemy_named_id": 261,
+         "enemy_named_id_name": "オーク残党兵",
+         "level": 56,
+         "rank": 8
+        },
+        {
+         "enemy_group_id": 158,
+         "enemy_group_id_name": "Orc Trooper",
+         "enemy_named_id": 262,
+         "enemy_named_id_name": "オーク残党兵",
+         "level": 56,
+         "rank": 8
+        },
+        {
+         "enemy_group_id": 12,
+         "enemy_group_id_name": "General Orc",
+         "enemy_named_id": 260,
+         "enemy_named_id_name": "大将級オーク残党頭",
+         "level": 56,
+         "rank": 8
+        }
+       ]
+      },
+      {
+       "spot_id": 648,
+       "spot_id_name": "Black Abyss Valley",
+       "item_array": [
+        {
+         "item_id": 10676,
+         "item_id_name": "Unspecified Jewelry",
+         "item_id_description": "何らかの「ジュエリー」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 86,
+         "enemy_group_id_name": "Nightmare",
+         "enemy_named_id": 263,
+         "enemy_named_id_name": "Wailing Mora",
+         "level": 58,
+         "rank": 9
+        }
+       ]
+      },
+      {
+       "spot_id": 732,
+       "spot_id_name": "Fanatic's Hiding Ground",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 88,
+         "enemy_group_id_name": "Black Griffin",
+         "enemy_named_id": 901,
+         "enemy_named_id_name": "Black Sea Eagle of the Ruined Site",
+         "level": 70,
+         "rank": 12
+        }
+       ]
+      },
+      {
+       "spot_id": 604,
+       "spot_id_name": "Neophyte's Cellar",
+       "item_array": [
+        {
+         "item_id": 7831,
+         "item_id_name": "Blessed Drop•7831",
+         "item_id_description": "液体系のクラフト用素材\r\n豊かな生命力に満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7829,
+         "item_id_name": "Healing Drop•7829",
+         "item_id_description": "液体系のクラフト用素材\r\nわずかな生命力の宿る不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

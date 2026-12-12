@@ -1,0 +1,81 @@
+{
+ "class": "rMapSpotStageList",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "map_spot_stage_list": {
+    "V0": {
+     "data": [
+      {
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains"
+      },
+      {
+       "stage_no": 407,
+       "stage_no_name": "Dragon's Nest",
+       "stage_no_area_name": "Hidell Plains"
+      },
+      {
+       "stage_no": 408,
+       "stage_no_name": "Temple of Purification",
+       "stage_no_area_name": "Betland Plains"
+      },
+      {
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins"
+      },
+      {
+       "stage_no": 412,
+       "stage_no_name": "Pawn Cathedral",
+       "stage_no_area_name": "Mysree Forest"
+      },
+      {
+       "stage_no": 414,
+       "stage_no_name": "Kinoza Mineral Springs",
+       "stage_no_area_name": "Volden Mines"
+      },
+      {
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins"
+      },
+      {
+       "stage_no": 510,
+       "stage_no_name": "Hobolic Cave",
+       "stage_no_area_name": "Volden Mines"
+      },
+      {
+       "stage_no": 552,
+       "stage_no_name": "Mysree Grove Shrine",
+       "stage_no_area_name": "Mysree Grove"
+      },
+      {
+       "stage_no": 554,
+       "stage_no_name": "Zandora Wastelands Shrine",
+       "stage_no_area_name": "Zandora Wastelands"
+      },
+      {
+       "stage_no": 810,
+       "stage_no_name": "Manun Village",
+       "stage_no_area_name": "Farana Plains"
+      },
+      {
+       "stage_no": 882,
+       "stage_no_name": "始まりの洞　集いの間　〈384〉",
+       "stage_no_area_name": "Farana Plains"
+      },
+      {
+       "stage_no": 905,
+       "stage_no_name": "イヴァノスの塔〈400〉",
+       "stage_no_area_name": "Kingal Canyon"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "class": "rMapSpotData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "map_spot_data": {
+    "V0": {
+     "data": [
+      {
+       "pos": [14763.0, 1634.0, -54730.0],
+       "mess_id": 480,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [13123.0, 1891.736, -52655.75],
+       "mess_id": 459,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [11653.0, 1862.5529, -55356.75],
+       "mess_id": 664,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [-2830.5576, 971.9873, -12697.182],
+       "mess_id": 610,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [10926.148, -2092.1453, -17280.764],
+       "mess_id": 501,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [7164.0005, -217.43118, -19135.752],
+       "mess_id": 611,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      },
+      {
+       "pos": [-3796.0002, 1580.4326, 1791.2521],
+       "mess_id": 667,
+       "floor_no": -9999,
+       "group_no": -9999,
+       "floor_check": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

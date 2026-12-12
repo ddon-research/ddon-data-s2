@@ -1,0 +1,90 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [-42055.402, -208.3093, -14352.318],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-42220.605, -222.47589, -14556.387],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-41816.336, -186.92627, -14066.873],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-42014.27, -207.4986, -14537.988],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-41595.22, -170.26833, -12536.157],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-41532.1, -165.99141, -12975.043],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-41372.44, -167.9689, -13241.756],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [-56898.387, -207.64368, -31068.512],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-56910.023, -207.6437, -31243.969],
+       "stage_no": 123,
+       "stage_no_name": "Morrow Forest",
+       "stage_no_area_name": "Morrow Forest",
+       "group_no": 1,
+       "unique_id": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

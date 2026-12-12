@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9da48783f7d1e31883bfe10a459839603000a9c1154dca4afdef5df265515b49"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2954441208,
+       "hash_b": 3398320613,
+       "name": "q40200040_00_321",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2954441208,
+       "hash_b": 3398320613,
+       "name": "q40200040_00_321",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Bloodbane Isle Resupply",
+      "魔赤島調査隊隊長として<LQIM>収集令を出す！\r\n隊の備蓄を確認していて気付いたのだが、かなり蓄えが少なくなってきているようだ\r\n調査中に目についたら採取を頼む！\r\n<LQVA>個あればひとまず十分だろう"
+     ]
+    }
+   }
+  }
+ }
+}

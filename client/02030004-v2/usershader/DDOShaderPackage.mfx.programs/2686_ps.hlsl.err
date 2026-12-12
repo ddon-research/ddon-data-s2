@@ -1,0 +1,4 @@
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2686_ps.hlsl(2229,25-85): warning X3576: semantics in type overridden by variable/function or enclosing type
+D:\ddon-data-s2\client\02030004-v3.new\usershader\DDOShaderPackage.mfx.programs\2686_ps.hlsl(276,20-32): error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+
+compilation failed; no code produced

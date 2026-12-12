@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a5460645ff961331c228ab4a3377fd8631a7f7ad2a706da4c2855159ee8eecb1"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1235114567,
+       "hash_b": 4166524844,
+       "name": "NORMAL_SKILL_INFO_03_40",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3216773110,
+       "hash_b": 1728266616,
+       "name": "NORMAL_SKILL_INFO_03_41",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2125199204,
+       "hash_b": 497001541,
+       "name": "NORMAL_SKILL_INFO_03_42",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 281062690,
+       "hash_b": 224515542,
+       "name": "NORMAL_SKILL_INFO_03_46",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2290721493,
+       "hash_b": 2193947281,
+       "name": "NORMAL_SKILL_INFO_03_43",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 670367745,
+       "hash_b": 3903221311,
+       "name": "NORMAL_SKILL_INFO_03_44",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3520550320,
+       "hash_b": 2013081835,
+       "name": "NORMAL_SKILL_INFO_03_45",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3873634451,
+       "hash_b": 2453310210,
+       "name": "NORMAL_SKILL_INFO_03_47",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2504584907,
+       "hash_b": 3651468426,
+       "name": "NORMAL_SKILL_INFO_03_48",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1667939194,
+       "hash_b": 1191158366,
+       "name": "NORMAL_SKILL_INFO_03_49",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4111399688,
+       "hash_b": 2037994047,
+       "name": "NORMAL_SKILL_INFO_03_50",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3956154008,
+       "hash_b": 560693963,
+       "name": "NORMAL_SKILL_INFO_03_60",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "前方に向け弓を構える\r\n空中でも発動可能",
+      "弓構えの状態から矢を放つ\r\n空中でも発動可能",
+      "矢を放った後、次の矢をつがえる速度が速くなる\r\n空中でも発動可能",
+      "狙撃照準に切り替わり、正確に敵を狙い射てる",
+      "<PADM>爆薬矢をつがえ弓を上方に構える<KEYM>通常の弓構えか、上方に向ける\r\n爆矢構えかを選択する</KEYM>\r\n空中でも発動可能",
+      "爆薬矢を上方に放つ\r\n爆薬矢は一定時間で自動起爆するが\r\n攻撃により起爆させるとダメージが上昇する\r\n空中でも発動可能",
+      "爆薬矢の準備動作が高速化される\r\n空中でも発動可能",
+      "前方に蹴りを放つ\r\n空中でも発動可能",
+      "矢筒に矢を補充する",
+      "矢筒に矢を高速補充する",
+      "矢の種類を切り替える\r\n空中でも発動可能",
+      "しがみついた状態から\r\n装備中の矢の先端で突き刺す\r\nボタン連打で攻撃回数が増加する"
+     ]
+    }
+   }
+  }
+ }
+}

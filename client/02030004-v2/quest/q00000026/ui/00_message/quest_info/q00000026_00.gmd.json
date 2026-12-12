@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cde68a6efdaec8d52182a19fee326c34705be677d15190260b98245d719f5937"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3111169726,
+       "hash_b": 893818225,
+       "name": "q00000026_00_26",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3111169726,
+       "hash_b": 893818225,
+       "name": "q00000026_00_26",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3754304016,
+       "hash_b": 1822705594,
+       "name": "q00000026_00_1063",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2693578199,
+       "hash_b": 279426502,
+       "name": "q00000026_00_1064",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 953760672,
+       "hash_b": 1198269561,
+       "name": "q00000026_00_1065",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Servant's Pledge",
+      "異界の狭間に入り、ポーン契約の証となる\r\nリムストーンの原石を入手する",
+      "Retrieve a Riftstone Ore from the depths of the Rift",
+      "Report back to Alvar",
+      "Return to the Audience Chamber and give the Riftstone Ore to Mysial"
+     ]
+    }
+   }
+  }
+ }
+}

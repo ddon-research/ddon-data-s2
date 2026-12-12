@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cb43cb33d22a2ce0876dd6d167b75be721d55219ddb03529f2f769891258c761"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2764232590,
+       "hash_b": 1052073692,
+       "name": "q40000254_00_254",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2764232590,
+       "hash_b": 1052073692,
+       "name": "q40000254_00_254",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Essence Extraction",
+      "<LQIM>を絞り、精剤化しようと思っているのです\r\nそうすれば、保存もきき効果も高いですから。しかし、手持ちの数では精剤として抽出できるほど量がありません\r\n追加を<LQVA>個手に入れてもらえませんか"
+     ]
+    }
+   }
+  }
+ }
+}

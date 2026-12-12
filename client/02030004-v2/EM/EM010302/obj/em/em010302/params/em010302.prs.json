@@ -1,0 +1,70 @@
+{
+ "class": "rParentRegionStatusParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "parent_region_status_param": {
+    "V65": {
+     "records": [
+      {
+       "no": 0,
+       "region_category": 0,
+       "is_re_generate": false,
+       "regenerate_proprirty": 25,
+       "hp_for_edit": [750, 0, 0, 0, 0],
+       "sh_p_max": 400.0,
+       "sh_p_speed": 0.01,
+       "sh_p_reset_timer_max": 90.0,
+       "bl_p_max": 360.0,
+       "bl_p_speed": 0.01,
+       "bl_reset_timer_max": 90.0,
+       "down_p_max": 100.0,
+       "down_p_speed": 1.0,
+       "down_p_reset_timer_max": 60.0,
+       "shake_p_max": 100.0,
+       "shake_p_speed": 1.0,
+       "shake_reset_timer_max": 60.0,
+       "rage_shrink_max": 400.0,
+       "is_damage_to_main": true,
+       "break_reaction_no": 4294967295,
+       "mp_break_info": {
+        "V2": {
+         "records": []
+        }
+       }
+      },
+      {
+       "no": 1,
+       "region_category": 0,
+       "is_re_generate": false,
+       "regenerate_proprirty": 25,
+       "hp_for_edit": [0, 0, 0, 0, 0],
+       "sh_p_max": 100.0,
+       "sh_p_speed": 1.0,
+       "sh_p_reset_timer_max": 60.0,
+       "bl_p_max": 100.0,
+       "bl_p_speed": 1.0,
+       "bl_reset_timer_max": 60.0,
+       "down_p_max": 100.0,
+       "down_p_speed": 1.0,
+       "down_p_reset_timer_max": 60.0,
+       "shake_p_max": 100.0,
+       "shake_p_speed": 1.0,
+       "shake_reset_timer_max": 60.0,
+       "rage_shrink_max": 100.0,
+       "is_damage_to_main": true,
+       "break_reaction_no": 4294967295,
+       "mp_break_info": {
+        "V2": {
+         "records": []
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

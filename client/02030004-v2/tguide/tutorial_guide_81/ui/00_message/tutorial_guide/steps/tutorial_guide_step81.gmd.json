@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "774aaf26275847ace724c4e27e817d83fc5c2e28b8532c7e48c7c3215e941dfa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4180736845,
+       "hash_b": 2900350480,
+       "name": "TUTORIAL_STEP_101",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1002161156,
+       "hash_b": 2617431988,
+       "name": "TUTORIAL_STEP_237",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "キャラクターの外見や声を変えたい時は\r\n神殿内<COL ffdc78>《美容院》</COL>のモーリスを訪れましょう\r\n\r\n<COL ffdc78>外見の変更には《黄金石》が必要です</COL>\r\n髪型やメイクのほか、顔のパーツ、体型など\r\n自由に変更できます",
+      "また声や、ポーンの発言頻度、口調\r\nについてもここで変更できます\r\n\r\nこちらは何度でも自由に変更可能です\r\n\r\nあなたやポーンの容姿、声などを\r\nイメージチェンジしたい場合におすすめです"
+     ]
+    }
+   }
+  }
+ }
+}

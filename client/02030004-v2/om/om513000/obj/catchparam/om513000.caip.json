@@ -1,0 +1,23 @@
+{
+ "class": "rCaughtInfoParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "caught_info_param": {
+    "V15": {
+     "records": [
+      {
+       "catch_type": 4,
+       "catch_type_name": "CATCH_TYPE_BRING_OM",
+       "caught_action_tbl_no": 0,
+       "const_offset_pos": [0.0, 0.0, 13.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,388 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ed3bbfc9887363affea6dedbc1f9711e09e53b03603289663b09398426f32f79"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 770430209,
+       "hash_b": 2285083447,
+       "name": "pop_cmd_close",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1232211406,
+       "hash_b": 4244948102,
+       "name": "pop_cmd_profile",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2900885511,
+       "hash_b": 13748545,
+       "name": "pop_cmd_status",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 247311216,
+       "hash_b": 3663403610,
+       "name": "pop_cmd_talk",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3198063687,
+       "hash_b": 4273307777,
+       "name": "pop_cmd_friend_request",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3403672986,
+       "hash_b": 1381140570,
+       "name": "pop_cmd_party_kick",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1267623556,
+       "hash_b": 3393481604,
+       "name": "pop_cmd_party_reader",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2585577167,
+       "hash_b": 1098104858,
+       "name": "pop_cmd_party_request_cancel",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4166470087,
+       "hash_b": 3903160850,
+       "name": "pop_cmd_party_request",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3513767104,
+       "hash_b": 3826141864,
+       "name": "pop_cmd_party_status",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1831140578,
+       "hash_b": 1972782568,
+       "name": "pop_cmd_participation",
+       "link": 38
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 4142485155,
+       "hash_b": 3119687802,
+       "name": "pop_cmd_refuse",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1177700063,
+       "hash_b": 249484029,
+       "name": "pop_cmd_subscription_application",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2261264719,
+       "hash_b": 1641033479,
+       "name": "pop_cmd_subscription_application_cancel",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 536670060,
+       "hash_b": 4278063304,
+       "name": "pop_cmd_join_permit",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3887797193,
+       "hash_b": 3564368576,
+       "name": "pop_cmd_join_denial",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1286631576,
+       "hash_b": 1942964476,
+       "name": "pop_cmd_clan_status",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2666738671,
+       "hash_b": 1676543301,
+       "name": "pop_cmd_clan_solicitation",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3076491077,
+       "hash_b": 262193569,
+       "name": "pop_cmd_clan_solicitation_cancel",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2071400332,
+       "hash_b": 3357371244,
+       "name": "pop_cmd_clan_solicitation_receive",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1378563696,
+       "hash_b": 3513542972,
+       "name": "pop_cmd_clan_solicitation_denial",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3970352368,
+       "hash_b": 3738681709,
+       "name": "pop_cmd_friend_request_cancel",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2773031931,
+       "hash_b": 1240758618,
+       "name": "pop_cmd_friend_request_permit",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 483828028,
+       "hash_b": 2462846019,
+       "name": "pop_cmd_friend_request_denial",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1134258181,
+       "hash_b": 1819293097,
+       "name": "pop_cmd_friend_release",
+       "link": 10
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3456900700,
+       "hash_b": 1068357921,
+       "name": "pop_cmd_favorites_friend",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1359724870,
+       "hash_b": 3316807005,
+       "name": "pop_cmd_favorites_register",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 4042079645,
+       "hash_b": 1386605181,
+       "name": "pop_cmd_favorites_release",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 352800696,
+       "hash_b": 2582998660,
+       "name": "pop_cmd_pawn_employment",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1669503244,
+       "hash_b": 304281258,
+       "name": "pop_cmd_pawn_reaction",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 385257731,
+       "hash_b": 1814233876,
+       "name": "pop_cmd_pawn_delete",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2559783952,
+       "hash_b": 2745725362,
+       "name": "pop_cmd_pawn_visibility",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2367526734,
+       "hash_b": 85493479,
+       "name": "pop_cmd_pawn_rental_history",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 709272991,
+       "hash_b": 2997994466,
+       "name": "pop_cmd_pawn_dismissal",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3083823075,
+       "hash_b": 3303430639,
+       "name": "pop_cmd_card_pl",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2667884402,
+       "hash_b": 1428140995,
+       "name": "pop_cmd_group_chat_invite",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3055681031,
+       "hash_b": 680344753,
+       "name": "pop_cmd_group_chat_kick",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 761475490,
+       "hash_b": 1997322803,
+       "name": "pop_cmd_keep_up_autorun",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3819690330,
+       "hash_b": 4204064651,
+       "name": "pop_cmd_blacklist_add",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1010240307,
+       "hash_b": 4171836506,
+       "name": "pop_cmd_blacklist_delete",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "閉じる〈close〉",
+      "プロフィール表示〈profile〉",
+      "ステータス表示〈status〉",
+      "話しかける〈talk〉",
+      "フレンド申請〈friend_request〉",
+      "パーティーから外す〈party_kick〉",
+      "パーティーリーダーに設定〈party_reader〉",
+      "要請取り消し〈party_request_cancel〉",
+      "パーティー要請〈party_request〉",
+      "パーティー詳細表示〈party_status〉",
+      "参加する〈participation〉",
+      "断る〈refuse〉",
+      "加入申請〈subscription_application〉",
+      "加入申請取り消し〈subscription_application_cancel〉",
+      "加入許可〈join_permit〉",
+      "加入拒否〈join_denial〉",
+      "クラン詳細情報〈clan_status〉",
+      "クランに勧誘する〈clan_solicitation〉",
+      "クラン勧誘取り消し〈clan_solicitation_cancel〉",
+      "クラン勧誘を受ける〈clan_solicitation_receive〉",
+      "クラン勧誘を拒否する〈clan_solicitation_denial〉",
+      "フレンド申請キャンセル〈friend_request_cancel〉",
+      "フレンド申請許可〈friend_request_permit〉",
+      "フレンド申請拒否〈friend_request_denial〉",
+      "フレンド解除〈friend_release〉",
+      "お気に入りフレンド設定/解除〈favorites_friend〉",
+      "お気に入り登録〈favorites_register〉",
+      "お気に入り解除〈favorites_release〉",
+      "ポーンの雇用〈pawn_employment〉",
+      "ポーンのリアクション設定〈pawn_reaction〉",
+      "ポーンの削除〈pawn_delete〉",
+      "ポーンの公開設定〈pawn_visibility〉",
+      "レンタル履歴〈pawn_rental_history〉",
+      "ポーンの返却〈pawn_dismissal〉",
+      "覚者プロフィール〈card_pl〉",
+      "グループチャットに誘う〈group_chat_invite〉",
+      "グループチャットから外す〈group_chat_kick〉",
+      "追従オートラン〈keep_up_autorun〉",
+      "ブラックリスト追加〈blacklist_add〉",
+      "ブラックリスト削除〈blacklist_delete〉"
+     ]
+    }
+   }
+  }
+ }
+}

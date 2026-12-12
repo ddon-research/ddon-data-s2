@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "639b9ca2662a1678a92b880f13fe5a4ae5495f8f5c8412fbe9eeb1844384eea7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1073446715,
+       "hash_b": 1431642018,
+       "name": "TUTORIAL_STEP_391",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1282733027,
+       "hash_b": 2903092579,
+       "name": "TUTORIAL_STEP_392",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3558962580,
+       "hash_b": 4207033564,
+       "name": "TUTORIAL_STEP_393",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1134905690,
+       "hash_b": 3534182356,
+       "name": "TUTORIAL_STEP_490",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ポーンのクラフトレベルが上昇すると、\r\n<COL ffdc78>《クラフトポイント》</COL>が獲得できます\r\n\r\nそのポイントをクラフトメニュー《ステータス確認》\r\nから、上げたい<COL ffdc78>《クラフトスキル》</COL>に割り振ることで\r\n需要にあった技術を高めることができます",
+      "それにより伸ばせるクラフトスキルの\r\n種類と内容は下記です\r\n\r\n<COL ffdc78>＜生産作業スピード＞</COL>\r\n　　アイテム生産にかかる時間を短縮する\r\n\r\n<COL ffdc78>＜装備の強化技術＞</COL>\r\n　　装備の強化効率が上がり、少ない回数\r\n　　でグレードを上げられるようになる",
+      "<COL ffdc78>＜高品質装備の作成力＞</COL>\r\n　　装備品の生産で精錬材を使った時\r\n　　大成功しやすくなる\r\n\r\n<COL ffdc78>＜消耗品の生産数アップ＞</COL>\r\n　　消費アイテム作成時、生産個数が\r\n　　通常よりも多くなる\r\n\r\n<COL ffdc78>＜コストパフォーマンス＞</COL>\r\n　　アイテム生産、装備強化、クレスト装着\r\n　　などの必要Ｇが少なくなる",
+      "<COL ffdc78>※一度割り振ったポイントは\r\n変更できません</COL>\r\n\r\nただし、オンラインショップでは\r\n<COL ffdc78>一度割り振ったポイントの振り直しが可能です</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

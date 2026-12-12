@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "やや見通しが悪いです\r\n十分に警戒を",
+      "オークが我がもの顔で人の建てた砦を\r\n占拠しているのは、やはり許せませんね",
+      "しかし、ここも相当立派な砦です\r\nグリッテンに勝るとも劣りませんね",
+      "ここは元々白衛騎士団の砦だった\r\nのでしょう\r\nドリード城が本部だったそうですし",
+      "どこにオークが潜んでいるか分かりません\r\n覚者さま、周囲にご注意を",
+      "何か使えるものがあるかもしれませんね"
+     ]
+    }
+   }
+  }
+ }
+}

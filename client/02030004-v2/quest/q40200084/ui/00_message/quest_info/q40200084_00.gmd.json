@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8a2861db2e4b5533af406eccdc2d8f2025e9fd975bba3f35583fd437f12047bc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3912572149,
+       "hash_b": 549003667,
+       "name": "q40200084_00_422",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3912572149,
+       "hash_b": 549003667,
+       "name": "q40200084_00_422",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "畑の実りを狙う輩",
+      "野菜を狙ってか、<LQEM>をよく見かけるようになっての――\r\n畑が踏み荒らされないうちに<LQVA>匹ほど\r\nこらしめておいてもらえんか"
+     ]
+    }
+   }
+  }
+ }
+}

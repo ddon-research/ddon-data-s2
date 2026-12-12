@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2e65054361f8181e984f1b884eccdffd3c134842c02f2be96482fd1bc53ce760"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2411751961,
+       "hash_b": 223107636,
+       "name": "TUTORIAL_STEP_172",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2050830019,
+       "hash_b": 2353649448,
+       "name": "TUTORIAL_STEP_325",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《着飾り装備》が解放されました！</COL>\r\n\r\n<COL ffdc78>《着飾り装備》</COL>とは、本来の性能の\r\n装備品とは別に見た目のみを姿に反映する\r\n特殊な着飾り術のことです",
+      "【<KC UI_GAME_MENU>】ゲームメニュー《キャラクター》の\r\n<COL ffdc78>《ステータス・装備》</COL>から装備枠で\r\n【<KC UI_X>】を押すことで、その装備品について\r\n性能を反映するか、見た目を反映するか\r\n（性能装備／着飾り装備）を選択できます\r\n\r\nぜひ自分なりのおしゃれや着合わせを\r\n探し、さまざまな装備で着飾ってみてください"
+     ]
+    }
+   }
+  }
+ }
+}

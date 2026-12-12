@@ -1,0 +1,162 @@
+{
+ "class": "rEmEffectTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_effect_table": {
+    "V258": {
+     "head": {
+      "dmy": 0
+     },
+     "records": [
+      {
+       "idx": 1,
+       "effect_sync_bit_no": 1,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 6,
+       "effect_element_no": 0,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 2,
+       "effect_sync_bit_no": 2,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 0,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 3,
+       "effect_sync_bit_no": 3,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 1,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 4,
+       "effect_sync_bit_no": 4,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 2,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 5,
+       "effect_sync_bit_no": 5,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 3,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 6,
+       "effect_sync_bit_no": 6,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 4,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 7,
+       "effect_sync_bit_no": 7,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 5,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 8,
+       "effect_sync_bit_no": 8,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 6,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 9,
+       "effect_sync_bit_no": 9,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 7,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 10,
+       "effect_sync_bit_no": 10,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 8,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 11,
+       "effect_sync_bit_no": 11,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 9,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 12,
+       "effect_sync_bit_no": 12,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 10,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      },
+      {
+       "idx": 13,
+       "effect_sync_bit_no": 13,
+       "effect_res_no": 2,
+       "effect_end_type": 1,
+       "effect_index_no": 7,
+       "effect_element_no": 11,
+       "bone_no": 255,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_no_call": true
+      }
+     ]
+    }
+   }
+  }
+ }
+}

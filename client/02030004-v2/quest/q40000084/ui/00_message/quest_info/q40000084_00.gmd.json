@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6989e83771767b11ab87229b032a6e3cd3f4cfc9d10bdab4c0527f844bc75208"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2482988102,
+       "hash_b": 3706157454,
+       "name": "q40000084_00_84",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2482988102,
+       "hash_b": 3706157454,
+       "name": "q40000084_00_84",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Peddlers and Miners",
+      "鉱山に出る<LQEM>は、あたしたち行商人や鉱員の大敵です。あいつのせいで、採取も往来も随分ピリピリしなきゃなりませんからねぇ\r\nどうかあたし達を助けるつもりで、腕の立つ方がいましたら<LQVA>体くらい成敗してくれませんかね"
+     ]
+    }
+   }
+  }
+ }
+}

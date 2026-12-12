@@ -1,0 +1,23 @@
+{
+ "class": "rEmStatusAdj",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_status_adj": {
+    "V1": {
+     "records": [
+      {
+       "damage_atk_adj": 0.2,
+       "shrink_atk_adj": 0.2,
+       "blow_atk_adj": 0.2,
+       "stamina_damage_atk_adj": 0.5,
+       "ocd_atk_adj": 0.3
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,300 @@
+1033_vs.hlsl	unmatched	
+1050_ps.hlsl	unmatched	
+1059_ps.hlsl	unmatched	
+1065_ps.hlsl	unmatched	
+1034_vs.hlsl	unmatched	
+1068_ps.hlsl	unmatched	
+1057_ps.hlsl	unmatched	
+1051_ps.hlsl	unmatched	
+1055_ps.hlsl	unmatched	
+1056_ps.hlsl	unmatched	
+1058_ps.hlsl	unmatched	
+1069_ps.hlsl	unmatched	
+1070_ps.hlsl	unmatched	
+1071_ps.hlsl	unmatched	
+1072_ps.hlsl	unmatched	
+1060_ps.hlsl	unmatched	
+1061_ps.hlsl	unmatched	
+1062_ps.hlsl	unmatched	
+1063_ps.hlsl	unmatched	
+1064_ps.hlsl	unmatched	
+1052_ps.hlsl	unmatched	
+1053_ps.hlsl	unmatched	
+1054_ps.hlsl	unmatched	
+1066_ps.hlsl	unmatched	
+1067_ps.hlsl	unmatched	
+1073_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1074_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1135_vs.hlsl	unmatched	
+1140_ps.hlsl	instruction-identical	2872
+1141_ps.hlsl	instruction-identical	2872
+1145_vs.hlsl	unmatched	
+1146_ps.hlsl	unmatched	
+1147_vs.hlsl	unmatched	
+1148_ps.hlsl	unmatched	
+1149_ps.hlsl	unmatched	
+1150_vs.hlsl	unmatched	
+1170_ps.hlsl	compile failed	error X3548: in ps_3_0 uints can only be used with known-positive values, use int if possible
+1151_vs.hlsl	unmatched	
+1171_ps.hlsl	unmatched	
+1172_ps.hlsl	unmatched	
+1173_vs.hlsl	unmatched	
+1174_ps.hlsl	unmatched	
+1239_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ScreenPosition'
+1240_ps.hlsl	unmatched	
+1241_ps.hlsl	unmatched	
+1575_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+1576_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1577_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+1578_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'UV_Primary'
+1579_vs.hlsl	unmatched	
+1580_ps.hlsl	unmatched	
+1581_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+1582_ps.hlsl	unmatched	
+1583_ps.hlsl	unmatched	
+1584_ps.hlsl	unmatched	
+1585_ps.hlsl	unmatched	
+1586_ps.hlsl	unmatched	
+1622_vs.hlsl	compile failed	error X3548: in vs_3_0 uints can only be used with known-positive values, use int if possible
+1635_ps.hlsl	compile failed	error X3548: in ps_3_0 uints can only be used with known-positive values, use int if possible
+1655_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Velocity'
+1658_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'Velocity'
+1656_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Velocity'
+1659_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Velocity'
+1660_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Velocity'
+1705_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ViewDepth'
+1706_ps.hlsl	unmatched	
+1707_ps.hlsl	unmatched	
+1748_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldPosition'
+1772_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldPosition'
+1773_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldPosition'
+1779_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ScreenPosition'
+1780_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1782_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Direction'
+1783_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'Direction'
+1817_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ScreenPosition'
+1819_ps.hlsl	instruction-identical	2872
+1820_ps.hlsl	unmatched	
+1821_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1822_ps.hlsl	unmatched	
+1823_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1824_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1818_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ScreenPosition'
+1836_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1837_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1838_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1839_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1840_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1841_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1842_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1843_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1844_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1845_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1846_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+1847_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+1848_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+1849_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1850_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1851_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldPosition'
+1856_ps.hlsl	unmatched	
+1864_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+1865_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+1866_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+1867_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+1868_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+1869_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+1870_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1871_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+1872_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+1873_ps.hlsl	unmatched	
+1874_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+1875_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+1886_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+1890_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldPosition'
+1895_ps.hlsl	instruction-identical	2872
+1896_ps.hlsl	unmatched	
+1897_ps.hlsl	unmatched	
+1898_ps.hlsl	unmatched	
+2044_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'OCCLUSION'
+2045_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'OCCLUSION'
+2047_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'PositionNoise'
+2048_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'PositionNoise'
+2069_vs.hlsl	unmatched	
+2070_ps.hlsl	instruction-identical	2872
+2071_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Direction'
+2072_ps.hlsl	instruction-identical	2872
+2074_ps.hlsl	unmatched	
+2075_ps.hlsl	unmatched	
+2077_ps.hlsl	unmatched	
+2079_vs.hlsl	unmatched	
+2080_ps.hlsl	unmatched	
+2078_vs.hlsl	unmatched	
+2081_ps.hlsl	unmatched	
+2082_ps.hlsl	unmatched	
+2076_ps.hlsl	unmatched	
+2101_vs.hlsl	unmatched	
+2102_ps.hlsl	unmatched	
+2103_ps.hlsl	unmatched	
+2104_ps.hlsl	unmatched	
+2105_ps.hlsl	unmatched	
+2113_vs.hlsl	unmatched	
+2117_ps.hlsl	unmatched	
+2114_vs.hlsl	unmatched	
+2115_ps.hlsl	unmatched	
+2116_ps.hlsl	unmatched	
+2118_ps.hlsl	unmatched	
+2121_vs.hlsl	compile failed	error X4502: invalid vs_3_0 input semantic 'View'
+2122_ps.hlsl	unmatched	
+2123_vs.hlsl	compile failed	error X4502: invalid vs_3_0 input semantic 'View'
+2124_ps.hlsl	unmatched	
+2131_vs.hlsl	compile failed	error X4502: invalid vs_3_0 input semantic 'SV_VertexID'
+2133_ps.hlsl	unmatched	
+2190_vs.hlsl	unmatched	
+2191_ps.hlsl	unmatched	
+2192_ps.hlsl	unmatched	
+2258_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VertexColor'
+2259_ps.hlsl	unmatched	
+2260_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VertexColor'
+2261_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'VertexColor'
+2262_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'DepthVol'
+2266_ps.hlsl	unmatched	
+2281_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VertexColor'
+2282_ps.hlsl	unmatched	
+2326_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ViewPosition'
+2327_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2328_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ViewPosition'
+2329_ps.hlsl	compile failed	error X3000: syntax error: unexpected token '{'
+2331_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ViewPosition'
+2332_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'ViewPosition'
+2339_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Height'
+2340_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'Height'
+2342_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ViewPosition'
+2343_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'ViewPosition'
+2366_vs.hlsl	unmatched	
+2370_ps.hlsl	unmatched	
+2367_vs.hlsl	unmatched	
+2371_ps.hlsl	unmatched	
+2368_vs.hlsl	unmatched	
+2372_ps.hlsl	unmatched	
+2369_vs.hlsl	unmatched	
+2373_ps.hlsl	unmatched	
+2384_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Direction'
+2385_ps.hlsl	unmatched	
+2386_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'Direction'
+2420_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VertexColor'
+2424_ps.hlsl	instruction-identical	2872
+2421_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VertexColor'
+2425_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldPosition'
+2427_ps.hlsl	compile failed	error X4579: NaN and infinity literals not allowed by shader model
+2497_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'GRASS_COLOR'
+2498_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'GRASS_ORIGIN'
+2499_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'GRASS_ORIGIN'
+2496_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'GRASS_COLOR'
+2500_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'FADE'
+2501_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldPosition'
+2502_ps.hlsl	instruction-identical	2872
+2503_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldPosition'
+2504_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldPosition'
+2505_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ALPHA_MASK'
+2506_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'ALPHA_MASK'
+2507_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ALPHA_MASK'
+2508_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'ALPHA_MASK'
+2509_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'GRASS_COLOR'
+2510_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WORLD_NORMAL'
+2512_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'GRASS_COLOR'
+2513_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'GRASS_COLOR'
+2514_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'GRASS_COLOR'
+2515_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'GRASS_COLOR'
+2516_ps.hlsl	instruction-identical	2872
+2530_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VtxPosition'
+2531_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'VtxPosition'
+2532_vs.hlsl	compile failed	error X4000: variable 'O' used without having been completely initialized
+2533_ps.hlsl	unmatched	
+2534_vs.hlsl	unmatched	
+2535_ps.hlsl	unmatched	
+2536_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VertexColor'
+2537_ps.hlsl	unmatched	
+2584_vs.hlsl	unmatched	
+2585_ps.hlsl	unmatched	
+2586_ps.hlsl	unmatched	
+2554_vs.hlsl	unmatched	
+2587_ps.hlsl	unmatched	
+2563_ps.hlsl	unmatched	
+2564_ps.hlsl	unmatched	
+2565_ps.hlsl	instruction-identical	2573
+2566_ps.hlsl	unmatched	
+2555_ps.hlsl	unmatched	
+2556_ps.hlsl	unmatched	
+2557_ps.hlsl	instruction-identical	3072
+2558_ps.hlsl	unmatched	
+2559_ps.hlsl	instruction-identical	2334
+2560_ps.hlsl	unmatched	
+2561_ps.hlsl	unmatched	
+2562_ps.hlsl	unmatched	
+2579_ps.hlsl	instruction-identical	3001
+2580_ps.hlsl	unmatched	
+2582_ps.hlsl	unmatched	
+2583_ps.hlsl	unmatched	
+2577_ps.hlsl	compile failed	error X3014: incorrect number of arguments to numeric-type constructor
+2578_ps.hlsl	compile failed	error X3014: incorrect number of arguments to numeric-type constructor
+2567_ps.hlsl	unmatched	
+2568_ps.hlsl	unmatched	
+2590_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+2593_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2596_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Direction'
+2597_ps.hlsl	unmatched	
+2600_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VertexColor'
+2601_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'VertexColor'
+2630_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldPosition'
+2631_ps.hlsl	instruction-identical	2872
+2634_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Dir'
+2635_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'Dir'
+2637_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'Direction'
+2638_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'Direction'
+2639_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'Direction'
+2640_vs.hlsl	compile failed	error X4502: invalid vs_3_0 input semantic 'Offset'
+2641_ps.hlsl	unmatched	
+2642_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'ScreenPosition'
+2643_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'ScreenPosition'
+2668_vs.hlsl	unmatched	
+2676_ps.hlsl	unmatched	
+2677_ps.hlsl	unmatched	
+2678_vs.hlsl	unmatched	
+2679_ps.hlsl	instruction-identical	2646
+2685_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+2686_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2687_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2688_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'TRIANGLE_INDEX'
+2689_ps.hlsl	compile failed	error X4579: NaN and infinity literals not allowed by shader model
+2690_ps.hlsl	unmatched	
+2692_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'PROJECTION'
+2693_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'PROJECTION'
+2718_vs.hlsl	compile failed	error X3014: incorrect number of arguments to numeric-type constructor
+2722_ps.hlsl	compile failed	error X3014: incorrect number of arguments to numeric-type constructor
+2719_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'VertexColor'
+2784_ps.hlsl	unmatched	
+2791_vs.hlsl	compile failed	error X4502: invalid vs_3_0 output semantic 'WorldNormal'
+2795_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2796_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2797_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2798_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2799_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2800_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2801_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2802_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2804_ps.hlsl	compile failed	error X3000: syntax error: unexpected token '{'
+2805_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2806_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2807_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2808_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2820_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2821_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2822_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2823_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2824_ps.hlsl	compile failed	error X4502: invalid ps_3_0 input semantic 'WorldNormal'
+2825_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2826_ps.hlsl	compile failed	error X4502: invalid input semantic 'POSITION': Legal indices are in [1,15]
+2831_vs.hlsl	unmatched	
+2832_ps.hlsl	unmatched	
+2833_vs.hlsl	unmatched	
+2834_ps.hlsl	unmatched	

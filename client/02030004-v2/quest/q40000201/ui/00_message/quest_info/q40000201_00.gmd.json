@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "38c84894ffbbdc826953796a2acf4882aa1fae004e2fd6af16c38ab285921c92"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 233386121,
+       "hash_b": 1296265269,
+       "name": "q40000201_00_201",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 233386121,
+       "hash_b": 1296265269,
+       "name": "q40000201_00_201",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Note on Extermination",
+      "<LQEM>増えすぎ、<LQVA>匹倒す\r\nこの間家の近くにも出た"
+     ]
+    }
+   }
+  }
+ }
+}

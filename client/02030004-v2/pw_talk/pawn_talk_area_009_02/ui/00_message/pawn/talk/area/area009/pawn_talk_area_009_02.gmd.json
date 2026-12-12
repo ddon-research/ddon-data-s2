@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "隊長格のオークがいないか――\r\nき、緊張しますね",
+      "ドラワンに、がんばって暮らしている\r\n人たちが居ると思うと――\r\n自分も頑張らないとって思います",
+      "あ、危ないです！\r\n棘のついた板や木があちこちに――！",
+      "この辺りの魔獣、オークに飼われて\r\nいるのでしょうか――？",
+      "３００年も占拠されてるガルドノック砦――\r\nいつかは取り返さないと――"
+     ]
+    }
+   }
+  }
+ }
+}

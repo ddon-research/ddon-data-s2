@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "311fc2e9a9d6c0775e97952f3823c3e32753cc69f7ac4a510f1959d58d8c5480"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2961277740,
+       "hash_b": 3512765017,
+       "name": "TUTORIAL_STEP_54",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1075869945,
+       "hash_b": 389276031,
+       "name": "TUTORIAL_STEP_55",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3638847115,
+       "hash_b": 2124250209,
+       "name": "TUTORIAL_STEP_397",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3190087538,
+       "hash_b": 3511748902,
+       "name": "TUTORIAL_STEP_398",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 644962565,
+       "hash_b": 2258278553,
+       "name": "TUTORIAL_STEP_399",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2531502808,
+       "hash_b": 2223456210,
+       "name": "TUTORIAL_STEP_215",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ジョブでの経験を積みレベルアップすることで\r\n<COL ffdc78>《ジョブポイント》</COL>が得られます\r\n\r\nジョブポイントを使うことで、レベルに応じた\r\n新たな戦技<COL ffdc78>《スキル》</COL>や<COL ffdc78>《アビリティ》</COL>\r\nを身につけることができます",
+      "新たなスキルやアビリティは、\r\n神殿のアーチボルトや各拠点の<COL ffdc78>《戦技補佐》</COL>に\r\n相談し、ジョブポイントを支払って\r\n習得・装備しましょう\r\n\r\nレベルアップした時は、\r\n新しく使える技がないか見に行くといいでしょう",
+      "獲得可能なスキルやアビリティは<COL ffdc78>【ＧＥＴ】</COL>と\r\nいう緑色のアイコンが表示されます\r\n獲得したいスキルを選択し、下に表示された\r\nジョブポイントを支払いましょう\r\n\r\n<COL ffdc78>獲得したスキルは、スキルアイコンを選択し\r\n右側のボタンに応じた《カスタムスキルセット枠》\r\nに割り振ることで、戦闘時使えるようになります</COL>",
+      "獲得したアビリティは、それぞれに\r\n必要な<COL ffdc78>《アビリティコスト》</COL>が定められています\r\n<COL ffdc78>コスト上限以内であれば、自由な組み合わせで\r\nジョブに関わらずアビリティを付けられます</COL>\r\n\r\nスキルとアビリティ次第で戦い方は\r\n大きく変わるため、ぜひ試してみてください",
+      "また、一度獲得したスキルやアビリティは\r\n<COL ffdc78>【ＬＶ　ＵＰ】</COL>を選択しジョブポイントを\r\n注ぐことでさらなる強化が可能です\r\n\r\nスキルによっては威力上昇、スキの減少や\r\nモーション変化が起こります\r\nアビリティの場合も効果が上昇するため\r\n戦技のレベルアップも活用しましょう",
+      "今のジョブが不向きだなと感じた場合も\r\nアーチボルトに相談することで、\r\n他のジョブにすぐに<COL ffdc78>《転職》</COL>できます\r\n\r\n自分に合った戦闘スタイルを探しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

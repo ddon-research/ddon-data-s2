@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ee8c8357478ea566620952b8d2ee164e2bcef4dc271abdeedede03dd6347086f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2742620956,
+       "hash_b": 50109892,
+       "name": "q50102010_00_42",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2742620956,
+       "hash_b": 50109892,
+       "name": "q50102010_00_42",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3051075830,
+       "hash_b": 4096260405,
+       "name": "q50102010_00_1704",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 764296833,
+       "hash_b": 2750179466,
+       "name": "q50102010_00_1705",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Drawn to Ancient Power",
+      "竜の翼たる歴戦の覚者たちよ\r\n古き祭祀場にて、指輪に吸い寄せられし\r\n魔の集う気配がある\r\n己が力を尽くし、新たな試練を打ち破れ",
+      "制限時間内に現れる敵を全滅する",
+      "最後の敵を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

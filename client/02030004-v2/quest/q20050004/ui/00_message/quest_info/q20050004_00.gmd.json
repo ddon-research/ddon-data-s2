@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "630605ecb23b423f8a0d2a170851b6695183c3c07afd4af8fb5d89c493b00592"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1533059809,
+       "hash_b": 3754553378,
+       "name": "q20050004_00_56",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1533059809,
+       "hash_b": 3754553378,
+       "name": "q20050004_00_56",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1533059809,
+       "hash_b": 3754553378,
+       "name": "q20050004_00_56",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1533059809,
+       "hash_b": 3754553378,
+       "name": "q20050004_00_56",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 730319581,
+       "hash_b": 2205854425,
+       "name": "q20050004_00_1005",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2962651425,
+       "hash_b": 3133094132,
+       "name": "q20050004_00_1090",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 683933526,
+       "hash_b": 3983845707,
+       "name": "q20050004_00_1091",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3552051211,
+       "hash_b": 940188076,
+       "name": "q20050004_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Flowers Bathed in Light",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "切迫した事情を抱えた人物がいると連絡があった\r\n速やかに<NAME AREA>に向かって欲しい",
+      "――聞いてくれます？\r\n僕ね、燐光虫の洞窟に、エキセントリックで\r\nエキゾチック、そのうえエキサイティングな女性が\r\n居るっていうから、期待値最高で行ってみたんです\r\nそしたら、もうアレで――\r\nまあ、あなたも一度訪ねてみてくださいよ",
+      "Retrieve the flowers in the Glowworm Cave (3 left)",
+      "Retrieve the flowers in the Glowworm Cave (2 left)",
+      "Retrieve the flowers in the Glowworm Cave (1 left)",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

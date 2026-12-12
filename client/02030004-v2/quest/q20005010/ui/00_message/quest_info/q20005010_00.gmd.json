@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f9858e2ed081f915df3a4a48e173eca549d329b4e12f058287c9cc30d1c9095c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2925188053,
+       "hash_b": 2406319731,
+       "name": "q20005010_00_289",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2925188053,
+       "hash_b": 2406319731,
+       "name": "q20005010_00_289",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2925188053,
+       "hash_b": 2406319731,
+       "name": "q20005010_00_289",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2925188053,
+       "hash_b": 2406319731,
+       "name": "q20005010_00_289",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1466779447,
+       "hash_b": 3943261876,
+       "name": "q20005010_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Knights' Bitter Enemy",
+      "Defeat the enemy encountered",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "ここか――感じるぞ、気配を\r\nもう逃がしはしない\r\n仲間の命を奪ったあいつらに、報いを受けさせる\r\nこの刃に誓って、決着を付けてやる\r\n覚悟するがいい！",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

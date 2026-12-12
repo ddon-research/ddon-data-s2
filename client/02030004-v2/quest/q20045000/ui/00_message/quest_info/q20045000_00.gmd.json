@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "eab8a854c1fb69b0a76e7eae72304eb5213ccbf967a67a66b05ec78bef2cf982"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3019034197,
+       "hash_b": 3048356552,
+       "name": "q20045000_00_112",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3019034197,
+       "hash_b": 3048356552,
+       "name": "q20045000_00_112",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3019034197,
+       "hash_b": 3048356552,
+       "name": "q20045000_00_112",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3019034197,
+       "hash_b": 3048356552,
+       "name": "q20045000_00_112",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3763080305,
+       "hash_b": 480206043,
+       "name": "q20045000_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Bright One-Eyed",
+      "Defeat the enemy encountered",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "鉱山で働いていると、落盤やがけ崩れの音には\r\nどうしても神経質になる\r\n判断が遅れれば命にかかわるからな\r\nでも、昨日聞いたあの音――\r\n土の音には違いないが、地崩れとは違う感じだった\r\n悪い予感がしたんで、仕事は早々に引き揚げたよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

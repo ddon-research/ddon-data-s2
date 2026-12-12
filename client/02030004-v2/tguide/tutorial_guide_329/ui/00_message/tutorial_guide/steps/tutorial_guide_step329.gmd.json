@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "293f09a9bc10e0e2659f293f65f8f021a0dbf378ab33d30dbcdb6461abc63fdc"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3483248399,
+       "hash_b": 4150997334,
+       "name": "TUTORIAL_STEP_506",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《鍛練の小部屋》では戦闘のフローや\r\nジョブ毎の立ち回りの練習を行う事ができます</COL>\r\n\r\nまた、受付のNPCに話しかける事で\r\n捕獲された数種類の敵と模擬戦闘も行えます\r\n\r\n新しいスキルは\r\n鍛練の小部屋で慣らしてから\r\n実戦に出るようにすると安心です"
+     ]
+    }
+   }
+  }
+ }
+}

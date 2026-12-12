@@ -1,0 +1,28 @@
+{
+ "class": "rRenderTargetTexture",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "render_target": {
+    "V9e": {
+     "attr": 0,
+     "prebias": 0,
+     "type": 2,
+     "type_name": "TT_2D",
+     "level_count": 1,
+     "width": 512,
+     "height": 512,
+     "array_count": 1,
+     "format": 39,
+     "format_name": "FORMAT_B8G8R8A8_UNORM",
+     "depth": 0,
+     "auto_resize": false,
+     "render_target": true,
+     "use_vtf": false
+    }
+   }
+  }
+ }
+}

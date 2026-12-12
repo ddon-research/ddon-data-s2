@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ba8850cf2cabf7453e894ab286afc672bd87322e973877c7cd3f2a78d8e6867c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 833778849,
+       "hash_b": 2553575681,
+       "name": "q40000277_00_277",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 833778849,
+       "hash_b": 2553575681,
+       "name": "q40000277_00_277",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Reproducing Elven Weapons",
+      "エルフ族が使っていた武具の再現を試みている\r\nその素材に<LQIM>が必要らしい\r\n外にでる時に<LQVA>個採ってきてくれ\r\nお前にとっても興味ある分野だろ？"
+     ]
+    }
+   }
+  }
+ }
+}

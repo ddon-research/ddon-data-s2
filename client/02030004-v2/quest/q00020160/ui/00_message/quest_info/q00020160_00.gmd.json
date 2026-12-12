@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5381d3f060d69c0381b7376de08efe3506e46eb045695b7e7dde4ba3743902cd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3245024901,
+       "hash_b": 4292383034,
+       "name": "q00020160_00_48",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3245024901,
+       "hash_b": 4292383034,
+       "name": "q00020160_00_48",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1079708295,
+       "hash_b": 2540488397,
+       "name": "q00020160_00_2083",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1058116928,
+       "hash_b": 3949933745,
+       "name": "q00020160_00_2084",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 894972695,
+       "hash_b": 3086642670,
+       "name": "q00020160_00_2346",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 133739511,
+       "hash_b": 99171694,
+       "name": "q00020160_00_2138",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2903356768,
+       "hash_b": 3761372241,
+       "name": "q00020160_00_2347",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2806256439,
+       "hash_b": 3164906766,
+       "name": "q00020160_00_2085",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1285429656,
+       "hash_b": 322143856,
+       "name": "q00020160_00_2087",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Lost Hometown",
+      "フィンダムの大陸を探索する",
+      "Traverse Phindym and speak with Loeg waiting in front of Protectors' Hut",
+      "エラン水林を抜けファーラナ平原を目指す",
+      "道先にある廃村へ向かう",
+      "Defeat the enemy encountered",
+      "Examine the abandoned village",
+      "仲間の無事を確認するため＜守り人の庵＞前へ戻る",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

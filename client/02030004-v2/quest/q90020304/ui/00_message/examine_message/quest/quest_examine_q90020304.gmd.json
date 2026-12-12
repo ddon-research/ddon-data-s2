@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "魔物の増援が止まったようだ――",
+      "どこかで泉の湧く音がする――",
+      "侵食魔の素早い殲滅に成功――！",
+      "《殲滅区　左方》に魔物が現れた！",
+      "パーティメンバーが死亡状態になったため\r\n《宝物庫》へ道が１つになりました",
+      "《殲滅区　右方》から《宝物庫》へ\r\n続く道が開けた――",
+      "《殲滅区　左方》から《宝物庫》へ\r\n続く道が開けた――"
+     ]
+    }
+   }
+  }
+ }
+}

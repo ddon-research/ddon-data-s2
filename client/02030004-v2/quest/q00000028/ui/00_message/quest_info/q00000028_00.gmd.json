@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1c9335a3263a01381a654518315fe5e295f0e09efcff94f8a9401b1a0e5310bd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3855053519,
+       "hash_b": 1358606032,
+       "name": "q00000028_00_28",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3855053519,
+       "hash_b": 1358606032,
+       "name": "q00000028_00_28",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3229955150,
+       "hash_b": 1901147688,
+       "name": "q00000028_00_1070",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 810125957,
+       "hash_b": 2305554945,
+       "name": "q00000028_00_1588",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1490072121,
+       "hash_b": 647669655,
+       "name": "q00000028_00_1071",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 727662305,
+       "hash_b": 3737523542,
+       "name": "q00000028_00_1072",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3003824278,
+       "hash_b": 2299364585,
+       "name": "q00000028_00_1073",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3954152080,
+       "hash_b": 277733779,
+       "name": "q00000028_00_1206",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Brief Respite",
+      "ミシアルの願いを聞き入れる",
+      "Ask around for Mysial",
+      "Look for Mysial at the Relay Station district",
+      "Walk with Mysial in the Temple grounds",
+      "Walk with Mysial in the Temple grounds",
+      "Walk with Mysial in the Temple grounds",
+      "Walk with Mysial in the Temple grounds"
+     ]
+    }
+   }
+  }
+ }
+}

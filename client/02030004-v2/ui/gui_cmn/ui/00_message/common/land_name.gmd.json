@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "518d015055bde1e5dc81433215cbf899caa078d3595153c997a98841968ee3d9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3619592242,
+       "hash_b": 3458703407,
+       "name": "LAND_NAME_1",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 958995320,
+       "hash_b": 1448417880,
+       "name": "LAND_NAME_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3582683009,
+       "hash_b": 562334837,
+       "name": "LAND_NAME_3",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Lestania",
+      "Bloodbane Isle",
+      "Phindym"
+     ]
+    }
+   }
+  }
+ }
+}

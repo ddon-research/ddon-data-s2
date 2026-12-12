@@ -1,0 +1,104 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 17,
+       "mess_id": 900,
+       "id": 511150,
+       "stage_no": -1,
+       "point": [24.5068, 18.9231],
+       "world_pos": [-4932.0, 2717.0, -10769.0],
+       "disp_wide_map": false,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      },
+      {
+       "kind": 0,
+       "mess_id": -1,
+       "id": 511207,
+       "stage_no": -1,
+       "point": [28.369719, 19.561485],
+       "world_pos": [33697.195, 3700.0, -4385.1606],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 11,
+       "mess_id": 911,
+       "id": 511207,
+       "stage_no": -1,
+       "point": [26.7103, 15.9798],
+       "world_pos": [17103.0, 3198.0, -40202.0],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 0,
+       "mess_id": -1,
+       "id": 511207,
+       "stage_no": -1,
+       "point": [27.735, 15.5116],
+       "world_pos": [27350.0, 4200.197, -44884.0],
+       "disp_wide_map": false,
+       "quest_id": 20190,
+       "quest_id_name": "Gallant Footsteps"
+      },
+      {
+       "kind": 11,
+       "mess_id": 913,
+       "id": 511207,
+       "stage_no": -1,
+       "point": [29.491068, 15.266509],
+       "world_pos": [44910.7, 2251.0, -47334.9],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 922,
+       "id": 0,
+       "stage_no": -1,
+       "point": [26.6033, 20.2217],
+       "world_pos": [16033.0, 88.0, 2217.0],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 946,
+       "id": 0,
+       "stage_no": -1,
+       "point": [26.1757, 15.2844],
+       "world_pos": [11757.0, 4460.0, -47156.0],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 952,
+       "id": 0,
+       "stage_no": -1,
+       "point": [23.985, 16.6849],
+       "world_pos": [-10150.0, 1101.0, -33151.0],
+       "disp_wide_map": false,
+       "quest_id": 20160,
+       "quest_id_name": "The Lost Hometown"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

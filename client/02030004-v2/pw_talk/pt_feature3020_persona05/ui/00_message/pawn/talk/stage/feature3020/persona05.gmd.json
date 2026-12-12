@@ -1,0 +1,25 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "壊れずに残っている家具もありますし\r\nこの塔はつい最近まで人が使っていたと\r\n考えるのが妥当でしょうね",
+      "時には暗き地の底も、冒険譚には\r\n必要な一幕\r\nさぁ行く手の魔物を倒し、進みましょう",
+      "採取できそうなものや宝箱なんかも\r\n探せばあるかもしれませんね"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "62a6fae4904e176f7168d7933723b1db40f762ebc4c8abd98c7bd84dd5907d0f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1229861083,
+       "hash_b": 3809428444,
+       "name": "q20080007_00_265",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1229861083,
+       "hash_b": 3809428444,
+       "name": "q20080007_00_265",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1229861083,
+       "hash_b": 3809428444,
+       "name": "q20080007_00_265",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1229861083,
+       "hash_b": 3809428444,
+       "name": "q20080007_00_265",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2876619661,
+       "hash_b": 2260019672,
+       "name": "q20080007_00_1139",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2892975753,
+       "hash_b": 2497913876,
+       "name": "q20080007_00_1046",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2437631663,
+       "hash_b": 1493025595,
+       "name": "q20080007_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Evil Draws Near",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "詳細ははっきりしないが、何らかの助けを欲する者が\r\n<NAME AREA>にいるらしい",
+      "なんだかえらく、慌てた男を見かけたけれど\r\nありゃぁなにか一大事かもな\r\n村の近くだったから、声を掛ければ良かったな\r\n誰か代わりに見てきてくれないかな",
+      "Search for the enemy at the specified location",
+      "Defeat the enemies gathering near the village",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

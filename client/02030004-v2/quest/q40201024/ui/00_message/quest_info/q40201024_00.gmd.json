@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a5e40a582ff6141f695cf293899f5d7f61a31c90f58b795f3bff5d781b9e7948"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 26639089,
+       "hash_b": 2386575658,
+       "name": "q40201024_00_364",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 26639089,
+       "hash_b": 2386575658,
+       "name": "q40201024_00_364",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】亡都メルゴダ：物資供給",
+      "ここメルゴダでは資材の確保が困難であり、常に枯渇の危機にさらされています\r\n少しでも<LQIM>の備蓄に余裕ができれば、皆の生活も楽になるかと思うのですが――\r\n火急の用ではございませんので、お気の向かれた時にでも<LQVA>個ほど手に入れていただけないでしょうか"
+     ]
+    }
+   }
+  }
+ }
+}

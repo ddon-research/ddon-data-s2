@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ca8f91a42e425d1fcea39354b4942a2b8a68c07f8a4de3fdd9f44e69a0dca0f8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2987444026,
+       "hash_b": 2586321163,
+       "name": "q21014014_00_554",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2987444026,
+       "hash_b": 2586321163,
+       "name": "q21014014_00_554",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2987444026,
+       "hash_b": 2586321163,
+       "name": "q21014014_00_554",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2987444026,
+       "hash_b": 2586321163,
+       "name": "q21014014_00_554",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2080215473,
+       "hash_b": 2355108881,
+       "name": "q21014014_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3819444166,
+       "hash_b": 3685453230,
+       "name": "q21014014_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2238230079,
+       "hash_b": 1952970985,
+       "name": "q21014014_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1037439805,
+       "hash_b": 1635136980,
+       "name": "q21014014_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Water Grove Wayfarers",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "ここの森の勇敢な戦士たちは\r\n森の復興を願うがゆえにその強さを過信し\r\n少しばかり焦りすぎているのではないだろうか\r\n焦りは油断に繋がる\r\n何事も慎重かつ注意深くいることこそ真の戦士だ",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

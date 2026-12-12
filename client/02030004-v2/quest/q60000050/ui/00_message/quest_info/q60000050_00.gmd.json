@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3f816867131f4811c3b0a1b96bf23a212ebe56c8e6e7fe13946118aa6fbf6f49"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4200370329,
+       "hash_b": 3611120781,
+       "name": "q60000050_00_37",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4200370329,
+       "hash_b": 3611120781,
+       "name": "q60000050_00_37",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2026914789,
+       "hash_b": 4062078044,
+       "name": "q60000050_00_1219",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking the Master: Fighter",
+      "ジョブマスター・ヴァネッサに\r\nファイター求道試練の許可をもらいに行く",
+      "Talk to Vanessa at Gritten Fort"
+     ]
+    }
+   }
+  }
+ }
+}

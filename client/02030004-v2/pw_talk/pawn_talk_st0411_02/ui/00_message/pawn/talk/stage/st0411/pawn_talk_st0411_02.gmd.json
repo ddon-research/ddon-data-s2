@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "メルゴダ護政区――\r\n昔は、白竜神殿みたいに大勢の人が\r\n暮らしていたのでしょうか",
+      "かなり崩壊が進んでいます\r\n落ちたり転ばないよう、注意しないと――",
+      "うぅ――\r\n錬金の魔物がたくさん潜んでいそうです",
+      "き、気を付けていきましょう\r\n何が出るか――！",
+      "何か役に立ちそうなものがあれば――",
+      "大丈夫です\r\nこんなとこ、こ、怖いわけじゃ――"
+     ]
+    }
+   }
+  }
+ }
+}

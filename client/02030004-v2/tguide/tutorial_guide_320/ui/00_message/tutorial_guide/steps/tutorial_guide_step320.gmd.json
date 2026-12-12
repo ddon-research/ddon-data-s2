@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fcd341dffed9d5ca35b2c7ede4d19fb69b3edfb2229ceb7147e189089a18e6f2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2966730952,
+       "hash_b": 2338898730,
+       "name": "TUTORIAL_STEP_501",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3277534224,
+       "hash_b": 1932816875,
+       "name": "TUTORIAL_STEP_502",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "《ある探検家の軌跡》\r\n\r\n<COL ffdc78>未知の大陸を旅した探検家の手がかりが\r\n日記の切れ端として世界中に散りばめられています</COL>\r\n\r\n探検家の思いを受け継ぎ、手がかりを集めることで\r\n彼らが追い求め、魅了されたものへ\r\n近づくことができます\r\n\r\n何か見つけることがあれば\r\n積極的に内容を確認してみましょう",
+      "《クランダンジョン》\r\n\r\n<COL ffdc78>手がかりをクラン拠点で共有することで\r\nクランダンジョンを探索できるようになります</COL>\r\n\r\n探索できるダンジョンは、クランメンバーが\r\n見つけた手がかりに対応して増えていきます\r\n\r\nすべての手がかりを見つけて\r\n隠された宝物を目指しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

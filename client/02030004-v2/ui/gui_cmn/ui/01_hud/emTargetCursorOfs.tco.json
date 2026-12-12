@@ -1,0 +1,20 @@
+{
+ "class": "rTargetCursorOffset",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "target_cursor_offset": {
+    "V272": {
+     "records": {
+      "elided": "numeric array",
+      "count": 379,
+      "item_shape": "object id,joint_no,offset_from_joint",
+      "sha256": "6a8b83559f36ab1ba41475edd3651e8f7ec5ecd088b9c0e6fc3e2dfb660f6619"
+     }
+    }
+   }
+  }
+ }
+}

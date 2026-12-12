@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "396ea65b0dd3f272411a784dce5a4ff7341fe398d2998baf93027edab34c508c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1745432092,
+       "hash_b": 1553275470,
+       "name": "q40000115_00_115",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1745432092,
+       "hash_b": 1553275470,
+       "name": "q40000115_00_115",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Preparation Is Key",
+      "備えはしておいてし過ぎるということはない\r\nやや在庫が薄くなっている<LQIM>をそろそろ補充しておきたいのだ\r\n数はそうだな、<LQVA>個もあれば十分だろう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,931 @@
+{
+ "class": "rStageCustomPartsEx",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_custom_parts_ex": {
+    "V5": {
+     "param": {
+      "delta": -100.0,
+      "offset_y": 0.0
+     },
+     "infos": [
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m00",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_00_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_00_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l00",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_00_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m00",
+        "occluder": "",
+        "area_no": 0,
+        "kind": 1,
+        "size": 23,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4294967040,
+        "efc_color_zone": 1968648531523190312,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m00",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030172397894133,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m00",
+        "zone_unit_ctrl": [1968648530794920497, 1968648529798912117, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om00",
+         "scr\\pd\\pd004\\etc\\pd004_light00",
+         null
+        ],
+        "zone_status": 0,
+        "comment": [143, 111, 147, 252, 130, 232, 140, 251, 49, 40, 144, 133, 41]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m01",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_01_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_01_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l01",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_01_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m01",
+        "occluder": "",
+        "area_no": 1,
+        "kind": 1,
+        "size": 40,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4294943545,
+        "efc_color_zone": 1968648531875958462,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m01",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030172615526755,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m01",
+        "zone_unit_ctrl": [1968648532624083623, 1968648529044138211, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om01",
+         "scr\\pd\\pd004\\etc\\pd004_light01",
+         null
+        ],
+        "zone_status": 0,
+        "comment": [143, 111, 147, 252, 130, 232, 140, 251, 50, 40, 144, 133, 41]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m02",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_02_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_02_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l02",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_02_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m02",
+        "occluder": "",
+        "area_no": 2,
+        "kind": 1,
+        "size": 34,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4294955775,
+        "efc_color_zone": 1968648529878900484,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m02",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030174913534169,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m02",
+        "zone_unit_ctrl": [1968648530091203357, 1968648531577944409, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om02",
+         "scr\\pd\\pd004\\etc\\pd004_light02",
+         null
+        ],
+        "zone_status": 0,
+        "comment": [143, 111, 147, 252, 130, 232, 140, 251, 51]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m03",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_03_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_03_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l03",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_03_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m03",
+        "occluder": "",
+        "area_no": 3,
+        "kind": 4,
+        "size": 70,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4294910719,
+        "efc_color_zone": 0,
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030174125336655,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m03",
+        "zone_unit_ctrl": [1968648528765479819, 1968648531829524943, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om03",
+         "scr\\pd\\pd004\\etc\\pd004_light03",
+         null
+        ],
+        "zone_status": 0,
+        "comment": [131, 104, 131, 147, 149, 116, 130, 171, 49, 40, 144, 133, 41]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m04",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_04_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_04_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l04",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_04_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m04",
+        "occluder": "",
+        "area_no": 4,
+        "kind": 4,
+        "size": 73,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4294930687,
+        "efc_color_zone": 0,
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030172340436460,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m04",
+        "zone_unit_ctrl": [1968648530747588136, 1968648529848015980, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om04",
+         "scr\\pd\\pd004\\etc\\pd004_light04",
+         null
+        ],
+        "zone_status": 0,
+        "comment": [131, 104, 131, 147, 149, 116, 130, 171, 50, 40, 144, 133, 41]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m05",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_05_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_05_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l05",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_05_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m05",
+        "occluder": "",
+        "area_no": 5,
+        "kind": 2,
+        "size": 66,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4294944511,
+        "efc_color_zone": 0,
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030172659387770,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m05",
+        "zone_unit_ctrl": [1968648532676759230, 1968648528991923450, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om05",
+         "scr\\pd\\pd004\\etc\\pd004_light05",
+         null
+        ],
+        "zone_status": 0,
+        "comment": [146, 202, 152, 72]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m06",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_06_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_06_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l06",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_06_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m06",
+        "occluder": "",
+        "area_no": 6,
+        "kind": 4,
+        "size": 70,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4281532210,
+        "efc_color_zone": 1968648529768028957,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m06",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030174924790976,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m06",
+        "zone_unit_ctrl": [1968648530109374212, 1968648531558399296, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om06",
+         "scr\\pd\\pd004\\etc\\pd004_light06",
+         null
+        ],
+        "zone_status": 1968648530505425961,
+        "zone_status_path": "scr\\pd\\pd004\\etc\\pd004_wet06",
+        "comment": [131, 104, 131, 147, 149, 116, 130, 171, 51, 40, 144, 133, 41]
+       },
+       "area_params": [
+        {
+         "use_all_filter": true,
+         "filter_no": 0,
+         "pattern_no": 0,
+         "area_hit_shapes": [
+          {
+           "name": [145, 229, 140, 94, 144, 237, 147, 172, 143, 234],
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [1267.5183, -820.207, -4884.831, 0.0, 1267.5183, 2000.0, -4884.831, 0.0, 2562.5178, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m07",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_07_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_07_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l07",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_07_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m07",
+        "occluder": "",
+        "area_no": 7,
+        "kind": 4,
+        "size": 70,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4281532210,
+        "efc_color_zone": 1968648529080232843,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m07",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030174102645846,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m07",
+        "zone_unit_ctrl": [1968648528750489490, 1968648531843927510, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om07",
+         "scr\\pd\\pd004\\etc\\pd004_light07",
+         null
+        ],
+        "zone_status": 1968648528609268927,
+        "zone_status_path": "scr\\pd\\pd004\\etc\\pd004_wet07",
+        "comment": [131, 104, 131, 147, 149, 116, 130, 171, 52, 40, 144, 133, 41]
+       },
+       "area_params": [
+        {
+         "use_all_filter": true,
+         "filter_no": 0,
+         "pattern_no": 0,
+         "area_hit_shapes": [
+          {
+           "name": [141, 197, 137, 156],
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [-3055.6938, -2545.6323, -3944.5889, 0.0, -3055.6938, 1671.2634, -3944.5889, 0.0, 1938.4956, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          },
+          {
+           "name": [142, 232, 145, 79],
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [-1551.6995, -2622.0745, -2086.6018, 0.0, -1551.6995, -250.72998, -2086.6018, 0.0, 1676.3325, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m08",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_08_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_08_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l08",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_08_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m08",
+        "occluder": "",
+        "area_no": 8,
+        "kind": 4,
+        "size": 140,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4281532210,
+        "efc_color_zone": 1968648531502904858,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m08",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030172232577479,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m08",
+        "zone_unit_ctrl": [1968648530624754179, 1968648529972416583, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om08",
+         "scr\\pd\\pd004\\etc\\pd004_light08",
+         null
+        ],
+        "zone_status": 1968648531034425646,
+        "zone_status_path": "scr\\pd\\pd004\\etc\\pd004_wet08",
+        "comment": [131, 104, 131, 147, 149, 116, 130, 171, 53, 40, 144, 133, 41]
+       },
+       "area_params": [
+        {
+         "use_all_filter": true,
+         "filter_no": 0,
+         "pattern_no": 0,
+         "area_hit_shapes": [
+          {
+           "name": [141, 197, 144, 91, 149, 148],
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [8665.076, -1233.7881, -4597.3936, 0.0, 8665.076, 3470.4648, -4597.3936, 0.0, 2624.9453, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          },
+          {
+           "name": [146, 202, 152, 72],
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [1975.5134, -227.99658, -1447.154, 0.0, 1975.5134, 2000.0, -1447.154, 0.0, 794.9951, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        },
+        {
+         "use_all_filter": true,
+         "filter_no": 0,
+         "pattern_no": 1,
+         "area_hit_shapes": [
+          {
+           "name": [141, 76, 138, 212, 142, 232, 145, 79],
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [3330.826, -1179.2236, -3112.3853, 0.0, 3089.4536, 2000.0, -3112.3853, 0.0, 1992.7803, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          },
+          {
+           "name": [141, 76, 138, 212, 137, 156],
+           "check_angle": 0.0,
+           "check_range": 0.0,
+           "check_toward": 0.0,
+           "angle_flag": false,
+           "toward_flag": false,
+           "shape_type": 3,
+           "zone": {
+            "decay": 1.0,
+            "is_native_data": 0,
+            "kind": {
+             "cylinder": {
+              "cylinder": [2270.6035, -1088.3591, -4513.0347, 0.0, 2270.6035, 2000.0, -4513.0347, 0.0, 1722.2742, -431602080.0, -431602080.0, -431602080.0]
+             }
+            }
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m09",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_09_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_09_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l09",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_09_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m09",
+        "occluder": "",
+        "area_no": 9,
+        "kind": 2,
+        "size": 50,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4284809215,
+        "efc_color_zone": 1968648531653953164,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m09",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030172517712209,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m09",
+        "zone_unit_ctrl": [1968648532520632981, 1968648529150664913, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om09",
+         "scr\\pd\\pd004\\etc\\pd004_light09",
+         null
+        ],
+        "zone_status": 1968648532393064888,
+        "zone_status_path": "scr\\pd\\pd004\\etc\\pd004_wet09",
+        "comment": [146, 202, 152, 72, 50, 40, 144, 133, 41]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m10",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_10_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_10_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l10",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_10_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m10",
+        "occluder": "",
+        "area_no": 10,
+        "kind": 2,
+        "size": 65,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4284809215,
+        "efc_color_zone": 1968648531104468841,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m10",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030171976681652,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m10",
+        "zone_unit_ctrl": [1968648530914118512, 1968648529682983220, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om10",
+         "scr\\pd\\pd004\\etc\\pd004_light10",
+         null
+        ],
+        "zone_status": 0,
+        "comment": [146, 202, 152, 72, 51]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "scr\\pd\\pd004\\sdl\\pd004_m11",
+        "sbc": [
+         {
+          "scr": "scr\\pd\\pd004\\collision\\pd004_11_h00",
+          "eff": "scr\\pd\\pd004\\collision\\pd004_11_e00"
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "scr\\pd\\pd004\\sdl\\pd004_l11",
+        "navi_mesh": "scr\\pd\\pd004\\etc\\pd004_11_nav",
+        "epv": "effect\\epv\\st\\pd\\pd004\\p_pd004_m11",
+        "occluder": "",
+        "area_no": 11,
+        "kind": 2,
+        "size": 70,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4284809215,
+        "efc_color_zone": 1968648532027293695,
+        "efc_color_zone_path": "effect\\zon\\pd\\c_pd004_m11",
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 2469030172765157410,
+        "sound_area_info_path": "sound\\etc\\pd004\\pd004_m11",
+        "zone_unit_ctrl": [1968648532239596518, 1968648529431648674, 0],
+        "zone_unit_ctrl_path": [
+         "scr\\pd\\pd004\\etc\\pd004_om11",
+         "scr\\pd\\pd004\\etc\\pd004_light11",
+         null
+        ],
+        "zone_status": 1968648532632092875,
+        "zone_status_path": "scr\\pd\\pd004\\etc\\pd004_wet11",
+        "comment": [146, 202, 152, 72, 52, 40, 144, 133, 41]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "",
+        "sbc": [
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "",
+        "navi_mesh": "",
+        "epv": "",
+        "occluder": "",
+        "area_no": 12,
+        "kind": 64,
+        "size": 20,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4278190080,
+        "efc_color_zone": 0,
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 0,
+        "zone_unit_ctrl": [0, 0, 0],
+        "zone_status": 0,
+        "comment": [139, 243, 148, 146, 50, 48, 130, 141]
+       },
+       "area_params": []
+      },
+      {
+       "info": {
+        "model": "",
+        "sbc": [
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         },
+         {
+          "scr": "",
+          "eff": ""
+         }
+        ],
+        "light": "",
+        "navi_mesh": "",
+        "epv": "",
+        "occluder": "",
+        "area_no": 13,
+        "kind": 64,
+        "size": 50,
+        "offset_z": 0.0,
+        "epv_index_always": 0,
+        "epv_index_day": 1,
+        "epv_index_night": 2,
+        "color": 4278190080,
+        "efc_color_zone": 0,
+        "efc_ctrl_zone": 0,
+        "indoor_zone_scr": 0,
+        "indoor_zone_efc": 0,
+        "light_and_fog_zone": 0,
+        "sound_area_info": 0,
+        "zone_unit_ctrl": [0, 0, 0],
+        "zone_status": 0,
+        "comment": [139, 243, 148, 146, 53, 48, 130, 141]
+       },
+       "area_params": []
+      }
+     ],
+     "filters": [
+      {
+       "filter": "scr\\pd\\pd004\\sdl\\pd004_f01"
+      },
+      {
+       "filter": "scr\\pd\\pd004\\sdl\\pd004_f02"
+      }
+     ],
+     "color_fogs": [
+      {
+       "base": {
+        "height_start": 100.0,
+        "height_end": 0.0,
+        "height_density": 1.0,
+        "height_color": [1.0, 1.0, 1.0],
+        "start": 600.0,
+        "end": 4000.0,
+        "density": 0.4,
+        "color": [0.06, 0.094958, 0.1],
+        "diffuse_blend_factor": 1.0
+       },
+       "night": {
+        "height_start": 100.0,
+        "height_end": 0.0,
+        "height_density": 1.0,
+        "height_color": [1.0, 1.0, 1.0],
+        "start": 600.0,
+        "end": 4000.0,
+        "density": 0.4,
+        "color": [0.035, 0.041555, 0.065],
+        "diffuse_blend_factor": 1.0
+       }
+      },
+      {
+       "base": {
+        "height_start": 100.0,
+        "height_end": 0.0,
+        "height_density": 1.0,
+        "height_color": [1.0, 1.0, 1.0],
+        "start": 1000.0,
+        "end": 6000.0,
+        "density": 0.5,
+        "color": [0.028, 0.05008, 0.052],
+        "diffuse_blend_factor": 1.0
+       },
+       "night": {
+        "height_start": 100.0,
+        "height_end": 0.0,
+        "height_density": 1.0,
+        "height_color": [1.0, 1.0, 1.0],
+        "start": 1000.0,
+        "end": 6000.0,
+        "density": 0.5,
+        "color": [0.028, 0.05008, 0.052],
+        "diffuse_blend_factor": 1.0
+       }
+      }
+     ],
+     "hemi_sph_lights": [
+      {
+       "light_color": [0.108, 0.13008, 0.132],
+       "rev_color": [0.00475, 0.00521, 0.00525],
+       "night_color": [0.108, 0.13008, 0.132],
+       "night_rev_color": [0.00475, 0.00521, 0.00525]
+      },
+      {
+       "light_color": [0.102, 0.13512, 0.138],
+       "rev_color": [0.00475, 0.00521, 0.00525],
+       "night_color": [0.08, 0.087111, 0.12],
+       "night_rev_color": [0.00475, 0.00521, 0.00525]
+      }
+     ],
+     "infi_lights": [
+      {
+       "light_color": [0.076, 0.08336, 0.084],
+       "night_color": [0.076, 0.079911, 0.084]
+      },
+      {
+       "light_color": [0.092, 0.10672, 0.108],
+       "night_color": [0.092, 0.10672, 0.108]
+      }
+     ],
+     "patterns": [
+      {
+       "color_fog_no": 1,
+       "hemi_sph_light_no": 0,
+       "infi_light_no": 1
+      },
+      {
+       "color_fog_no": 0,
+       "hemi_sph_light_no": 1,
+       "infi_light_no": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

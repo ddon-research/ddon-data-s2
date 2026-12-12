@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bc665aa2f8ba2e7a1936b3544dd64ffd56f1770fcd812354d470f01e66781e79"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1968425116,
+       "hash_b": 4035826703,
+       "name": "q60000006_00_23",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1968425116,
+       "hash_b": 4035826703,
+       "name": "q60000006_00_23",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 663897440,
+       "hash_b": 1123326701,
+       "name": "q60000006_00_1093",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1490606759,
+       "hash_b": 1056401553,
+       "name": "q60000006_00_1094",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3230489808,
+       "hash_b": 1765603630,
+       "name": "q60000006_00_1095",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2093270946,
+       "hash_b": 1517410448,
+       "name": "q60000006_00_1150",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3834724821,
+       "hash_b": 230312239,
+       "name": "q60000006_00_1151",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2535378189,
+       "hash_b": 4125555694,
+       "name": "q60000006_00_1152",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 256592762,
+       "hash_b": 2720885329,
+       "name": "q60000006_00_1153",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1879168189,
+       "hash_b": 3727595565,
+       "name": "q60000006_00_1154",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2651661665,
+       "hash_b": 1920100203,
+       "name": "q60000006_00_1249",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3509269553,
+       "hash_b": 2919175267,
+       "name": "q60000006_00_1250",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3897840330,
+       "hash_b": 2313488786,
+       "name": "q60000006_00_1155",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3147367320,
+       "hash_b": 1768359180,
+       "name": "q60000006_00_1179",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Shield Sage Tactics Trial: A Magick Shield",
+      "In order to learn the basic tactics of Shield Sage,\r\nchallenge the trial of the Training Chapel",
+      "Speak with White Knight at the base of the cliff before Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "Attack the enemy with Shield Blow",
+      "Change your current Elemental Attribute",
+      "Use the \"Attract\" skill to get the enemy's attention",
+      "Auto-block with your Greatshield",
+      "Block an enemy attack to charge your Force Gauge",
+      "Fill your Force Gauge, then attack the enemy with Force Burst",
+      "Fill in your Force Gauge and enchant",
+      "Defeat the remaining Goblins in the inner sanctum",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 11,
+       "mess_id": 889,
+       "id": 511181,
+       "stage_no": -1,
+       "point": [17.161825, 27.905828],
+       "world_pos": [-78381.74, 6649.8433, 79058.27],
+       "disp_wide_map": false,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

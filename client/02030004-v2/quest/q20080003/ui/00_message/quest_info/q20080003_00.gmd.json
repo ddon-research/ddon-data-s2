@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e6265c9f3f78846896c942b7571a42b114bf980c40dc27336bcf1cf93357e349"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3931484739,
+       "hash_b": 649781425,
+       "name": "q20080003_00_263",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3931484739,
+       "hash_b": 649781425,
+       "name": "q20080003_00_263",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3931484739,
+       "hash_b": 649781425,
+       "name": "q20080003_00_263",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3931484739,
+       "hash_b": 649781425,
+       "name": "q20080003_00_263",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 553495385,
+       "hash_b": 2238571638,
+       "name": "q20080003_00_1038",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2080890378,
+       "hash_b": 1697648705,
+       "name": "q20080003_00_804",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3584625020,
+       "hash_b": 1584171959,
+       "name": "q20080003_00_1100",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1308397323,
+       "hash_b": 161946120,
+       "name": "q20080003_00_1101",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3612078961,
+       "hash_b": 811031875,
+       "name": "q20080003_00_828",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Perilous Labyrinth",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>からの噂では\r\n腕に覚えのある者を、求める人物がいるそうだ",
+      "死王の迷宮を知っているか？\r\nここらじゃ有名な超難所だよ\r\n腕に覚えのある者たちが、名を上げようと\r\n挑んでは消えていく恐ろしい場所さ\r\n興味があるってんなら、そうだな\r\nあの男にでも聞いてみるといい",
+      "＜死王の迷宮＞３ヶ所の敵集団を討伐する",
+      "Report to the requester",
+      "Defeat the enemies in the other locations (2 left)",
+      "Defeat the enemies in the other locations (1 left)",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

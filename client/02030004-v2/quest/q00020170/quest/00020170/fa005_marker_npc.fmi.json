@@ -1,0 +1,106 @@
+{
+ "class": "rFieldAreaMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_area_marker_info": {
+    "V1": {
+     "field_area_id": 5,
+     "field_area_id_name": "Phindym",
+     "marker_info_list": [
+      {
+       "pos": [-55154.098, 5611.2065, 51698.766],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-54940.25, 5620.9766, 51807.906],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-55401.008, 5601.235, 51810.46],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-55211.945, 5609.5425, 51807.156],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-54935.12, 5620.3115, 51844.906],
+       "stage_no": 121,
+       "stage_no_name": "Elan Water Grove",
+       "stage_no_area_name": "Elan Water Grove",
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-41320.062, -152.43956, -12607.717],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 0
+      },
+      {
+       "pos": [-41053.555, -150.86644, -12422.361],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 1
+      },
+      {
+       "pos": [-41587.457, -169.55338, -12665.326],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 2
+      },
+      {
+       "pos": [-41334.23, -144.25586, -12887.495],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 3
+      },
+      {
+       "pos": [-41005.363, -126.86743, -12648.023],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 4
+      },
+      {
+       "pos": [-41334.004, -155.3505, -12318.151],
+       "stage_no": 120,
+       "stage_no_name": "Farana Plains",
+       "stage_no_area_name": "Farana Plains",
+       "group_no": 0,
+       "unique_id": 5
+      }
+     ]
+    }
+   }
+  }
+ }
+}

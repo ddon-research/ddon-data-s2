@@ -1,0 +1,43 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 102,
+     "title_gmd_idx_text": "Acquiring Combat Manuevers",
+     "category_gmd_idx": 10,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 46
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 47
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 167
+      },
+      {
+       "text_gmd_idx": 3,
+       "image_id": 168
+      },
+      {
+       "text_gmd_idx": 4,
+       "image_id": 169
+      },
+      {
+       "text_gmd_idx": 5,
+       "image_id": 47
+      }
+     ]
+    }
+   }
+  }
+ }
+}

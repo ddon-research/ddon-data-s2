@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e3b585c2716fd8fabac2bbb47775393db1bd4796c2daad81bb07d65502e2572e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1776736822,
+       "hash_b": 2012893669,
+       "name": "q40000259_00_259",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1776736822,
+       "hash_b": 2012893669,
+       "name": "q40000259_00_259",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "錬成の媒介",
+      "錬成の媒介に必要な品――<LQIM>が足りなくなりそうだな\r\nどうにか<LQVA>個は工面しておきたいところだが、身の安全を第一でな"
+     ]
+    }
+   }
+  }
+ }
+}

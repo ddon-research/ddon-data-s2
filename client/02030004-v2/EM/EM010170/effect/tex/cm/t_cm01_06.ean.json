@@ -1,0 +1,109 @@
+{
+ "class": "rEffectAnim",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "effect_anim": {
+    "V20120224": {
+     "option_flag": 0,
+     "sequences": [
+      {
+       "index": {
+        "default_anim_flag": 0,
+        "default_pat_center": [128, 128],
+        "con_pat_base_point": [0, 0],
+        "con_pat_col_num": 1,
+        "con_pat_total_num": 1,
+        "con_pat_size_w": 256,
+        "con_pat_size_h": 256
+       },
+       "pats": [
+        {
+         "u": 0,
+         "v": 0,
+         "w": 256,
+         "h": 256,
+         "u0": 0.0,
+         "v0": 0.0,
+         "u1": 0.5,
+         "v1": 1.0
+        }
+       ]
+      },
+      {
+       "index": {
+        "default_anim_flag": 0,
+        "default_pat_center": [64, 64],
+        "con_pat_base_point": [256, 0],
+        "con_pat_col_num": 1,
+        "con_pat_total_num": 1,
+        "con_pat_size_w": 128,
+        "con_pat_size_h": 128
+       },
+       "pats": [
+        {
+         "u": 256,
+         "v": 0,
+         "w": 128,
+         "h": 128,
+         "u0": 0.5,
+         "v0": 0.0,
+         "u1": 0.75,
+         "v1": 0.5
+        }
+       ]
+      },
+      {
+       "index": {
+        "default_anim_flag": 0,
+        "default_pat_center": [64, 64],
+        "con_pat_base_point": [384, 0],
+        "con_pat_col_num": 1,
+        "con_pat_total_num": 1,
+        "con_pat_size_w": 128,
+        "con_pat_size_h": 128
+       },
+       "pats": [
+        {
+         "u": 384,
+         "v": 0,
+         "w": 128,
+         "h": 128,
+         "u0": 0.75,
+         "v0": 0.0,
+         "u1": 1.0,
+         "v1": 0.5
+        }
+       ]
+      },
+      {
+       "index": {
+        "default_anim_flag": 0,
+        "default_pat_center": [64, 32],
+        "con_pat_base_point": [256, 128],
+        "con_pat_col_num": 1,
+        "con_pat_total_num": 1,
+        "con_pat_size_w": 128,
+        "con_pat_size_h": 64
+       },
+       "pats": [
+        {
+         "u": 256,
+         "v": 128,
+         "w": 128,
+         "h": 64,
+         "u0": 0.5,
+         "v0": 0.5,
+         "u1": 0.75,
+         "v1": 0.75
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1a172131719b2d75a43d95bb05e03b216ae035383340b92a52981e16fb155c4b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3829605609,
+       "hash_b": 3993501501,
+       "name": "q60110002_00_74",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3829605609,
+       "hash_b": 3993501501,
+       "name": "q60110002_00_74",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 243926495,
+       "hash_b": 2266952102,
+       "name": "q60110002_00_1445",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2097514759,
+       "hash_b": 2135049063,
+       "name": "q60110002_00_1446",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3847229296,
+       "hash_b": 680121048,
+       "name": "q60110002_00_1447",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Eastern Zandora Trial: The Death Knight's Cursed Treasure",
+      "ザンドラ東部の問題解決のため\r\n死王の迷宮の深部に挑み\r\n亡霊騎士と呪われし秘宝の正体を確かめる",
+      "死王の迷宮にて呪われし秘宝を探す",
+      "迷宮の亡霊騎士とその従者を討伐する",
+      "Report to Nadia in Zoma village"
+     ]
+    }
+   }
+  }
+ }
+}

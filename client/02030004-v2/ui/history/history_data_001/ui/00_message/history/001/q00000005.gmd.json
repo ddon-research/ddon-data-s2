@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "424246fb45ccbf4b6b15f42ad06d6e3592699fca478ecac9ef6fb7f06ff96073"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3697878469,
+       "hash_b": 167467548,
+       "name": "HISTORY_STEP_27",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　アーク調査隊が予定を過ぎても戻らなかったため覚\r\n者のひとりが派遣された\r\n\r\n　負傷者はあったが、全員帰還することができてまず\r\nは胸を撫で下ろしている。調査団長に任命されたクラ\r\nウスが好奇心に負けたことが原因だ。その結果、団員\r\nと護衛隊を危険に晒してしまったようだ\r\n\r\n　クラウスの性格からして悪意などなかったことはわ\r\nかっている。厳重注意ということで関係者の理解を得\r\nられたことと考えている\r\n\r\n　さて、正式な報告書に先駆けて聞いたところによる\r\nと、アークは明らかな人工物であり、内部には不可思\r\n議な装置が設置されていたとのこと\r\n\r\n　アーク及び装置の目的は不明だが、人工物とあれ\r\nば、作った者がいるはずだ。とある名前が頭に浮かん\r\nだが、今しばらく黙っていよう。まだ謎が多い\r\n\r\n　その者の名を出すことは謎を増やすだけで解明の足\r\nしにはならないだろう"
+     ]
+    }
+   }
+  }
+ }
+}

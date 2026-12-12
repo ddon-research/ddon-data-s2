@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ce6164d3040959eb51366c8153f0758d0a7835ca6f34a186babccaf43753f046"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3122478180,
+       "hash_b": 2569391640,
+       "name": "q21016013_00_585",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3122478180,
+       "hash_b": 2569391640,
+       "name": "q21016013_00_585",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3122478180,
+       "hash_b": 2569391640,
+       "name": "q21016013_00_585",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3122478180,
+       "hash_b": 2569391640,
+       "name": "q21016013_00_585",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3983256457,
+       "hash_b": 3949975471,
+       "name": "q21016013_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1967009278,
+       "hash_b": 3164882448,
+       "name": "q21016013_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 335451143,
+       "hash_b": 325595991,
+       "name": "q21016013_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2873108741,
+       "hash_b": 108658282,
+       "name": "q21016013_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "鈍腕の好学者",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "この地へ来る覚者はみな腕自慢かと思いきや、\r\n女子供や学者崩れみたいなモンもおるじゃないか！\r\nそんなことで本当にフィンダムを救えるのかのう？\r\n全く――ワシらの脚だけは引っ張ってくれるなよ",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

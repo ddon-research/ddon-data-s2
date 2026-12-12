@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "73e26730b1799369106a64858572bc160996530d2bb2a735c760251f9af6615a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 650077755,
+       "hash_b": 2387835661,
+       "name": "q50209000_00_50",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 650077755,
+       "hash_b": 2387835661,
+       "name": "q50209000_00_50",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1314539462,
+       "hash_b": 1108690702,
+       "name": "q50209000_00_2072",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3591356849,
+       "hash_b": 366925489,
+       "name": "q50209000_00_2073",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "1st Anniversary: White Dragon Cup",
+      "竜の翼たる歴戦の覚者たちよ\r\n研磨されし己が力をもって\r\n集う脅威を切り伏せよ",
+      "制限時間内に現れる敵を全滅する",
+      "最後の敵を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

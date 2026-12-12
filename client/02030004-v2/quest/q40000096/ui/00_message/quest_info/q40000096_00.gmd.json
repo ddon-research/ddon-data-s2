@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "72016089bd05c45573cb66387f740a6d487ee4c059ff787530afc9fb52c7366f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2331699432,
+       "hash_b": 2129589429,
+       "name": "q40000096_00_96",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2331699432,
+       "hash_b": 2129589429,
+       "name": "q40000096_00_96",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Securing Goods",
+      "もう少ししたら、あたしも他へ行こうと思ってまして\r\nでも商品の確保が不十分なんです。ほら、せっかくボルド鉱山に滞在してるんだし、<LQIM>をもう<LQVA>個くらいは持っておきたいじゃないですか\r\n誰か、入手を頼まれてくれませんか？"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b987ce72843d0b3e728485ebe11659a48ea9db6d8281ee71d8b485bcb736a48d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1967674442,
+       "hash_b": 3588459734,
+       "name": "q40200034_00_335",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1967674442,
+       "hash_b": 3588459734,
+       "name": "q40200034_00_335",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "報告に添えるサンプル分",
+      "神殿へサンプルとして送ろうとしていた<LQIM>が、荷物の中で潰されていた\r\n急ぎとはいえ、潰れたものを送るわけにはいかん\r\n誰か<LQVA>個持っていないか？"
+     ]
+    }
+   }
+  }
+ }
+}

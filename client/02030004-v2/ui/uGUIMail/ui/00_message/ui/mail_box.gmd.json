@@ -1,0 +1,262 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f97a49dce9c19167c6265258fe12eb9a793c68adcfa2cbd777aac35e32e2a10b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 859709763,
+       "hash_b": 825053826,
+       "name": "sendmail_title_sendmail_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1738554188,
+       "hash_b": 1898736998,
+       "name": "sendmail_title_sendmail_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4210720882,
+       "hash_b": 284374803,
+       "name": "sendmail_button_send",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2445390706,
+       "hash_b": 2332290882,
+       "name": "sendmail_title_address_en",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1017424295,
+       "hash_b": 995576464,
+       "name": "sendmail_title_address_jp",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1143182767,
+       "hash_b": 452527314,
+       "name": "sendmail_footer_destination",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1556800778,
+       "hash_b": 3290742857,
+       "name": "sendmail_footer_number",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1586842546,
+       "hash_b": 3485430053,
+       "name": "sendmail_button_del_address",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2434238883,
+       "hash_b": 3092840526,
+       "name": "receivedmail_title_receivedmail_en",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2314773877,
+       "hash_b": 3816311927,
+       "name": "receivedmail_title_receivedmail_jp",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3589323876,
+       "hash_b": 1050119406,
+       "name": "receivedmail_button_get_all",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1926448983,
+       "hash_b": 1632679358,
+       "name": "receivedmail_button_reply",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1991175569,
+       "hash_b": 3526981266,
+       "name": "mail_msg_time_minute",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 4204541091,
+       "hash_b": 56715372,
+       "name": "mail_msg_time_hour",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4170279839,
+       "hash_b": 3197903384,
+       "name": "mail_msg_time_day",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3068897625,
+       "hash_b": 3176905255,
+       "name": "mail_title_mail_en",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 819778888,
+       "hash_b": 2416791183,
+       "name": "mail_title_mail_jp",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 389379499,
+       "hash_b": 2953277822,
+       "name": "mail_tab_unfiled",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2520882563,
+       "hash_b": 1369323555,
+       "name": "mail_tab_receivedmail",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2975287837,
+       "hash_b": 3328706255,
+       "name": "mail_tab_notificationmail",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3433813981,
+       "hash_b": 1566651608,
+       "name": "mail_button_mailcreation",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2432032753,
+       "hash_b": 1173499940,
+       "name": "mail_button_getallitem",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1322190948,
+       "hash_b": 2496832992,
+       "name": "mail_header_reception",
+       "link": 3
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2020909490,
+       "hash_b": 3534788951,
+       "name": "mail_header_update",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 270726373,
+       "hash_b": 1559307919,
+       "name": "mail_msg_0_mail",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 1735487105,
+       "hash_b": 3768860748,
+       "name": "mail_btnguide_delete_all_read_mail",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Send Mail",
+      "Send Mail",
+      "Send",
+      "Addressee",
+      "Addressee",
+      "Total:",
+      "",
+      "Delete Addressee",
+      "Received Mail",
+      "受信メール",
+      "Receive All",
+      "Reply",
+      "<VAL> minutes",
+      "<VAL> hours",
+      "<VAL> days",
+      "Mail",
+      "Mail",
+      "Unread / Unclaimed",
+      "Friend Mail",
+      "Notifications",
+      "Send Mail",
+      "Receive All Items",
+      "Number: ",
+      "Update",
+      "There is no mail.",
+      "Delete All Read Mail"
+     ]
+    }
+   }
+  }
+ }
+}

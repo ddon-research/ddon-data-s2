@@ -1,0 +1,208 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f25b6c6c645b97e8a3db1bc7ec288bccdd1b76cf581318e2bf031ac02e3f600e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2439214590,
+       "hash_b": 3206403787,
+       "name": "COMLIST_MSG_BLACK_LIST",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 128550264,
+       "hash_b": 3007866278,
+       "name": "COMLIST_MSG_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3602507138,
+       "hash_b": 4063905366,
+       "name": "COMLIST_MSG_CLAN",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1438993383,
+       "hash_b": 2780430763,
+       "name": "COMLIST_MSG_REGIST_NUMOFPEAPLE",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3059514457,
+       "hash_b": 4233479899,
+       "name": "COMLIST_MSG_BETWEEN_APPLICATION",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3581988671,
+       "hash_b": 2707178777,
+       "name": "COMLIST_MSG_WAIT_APPROVAL",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3094429339,
+       "hash_b": 1491064944,
+       "name": "COMLIST_MSG_PLAYER_NAME",
+       "link": 2
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1763332673,
+       "hash_b": 726315551,
+       "name": "COMLIST_MSG_JOB_LV",
+       "link": 17
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1609164092,
+       "hash_b": 17805459,
+       "name": "COMLIST_MSG_LOBBY_ID",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1184080446,
+       "hash_b": 754409387,
+       "name": "COMLIST_MSG_PARTY_PL_NUM",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2100129502,
+       "hash_b": 261189897,
+       "name": "COMLIST_MSG_COMMENT",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2642365793,
+       "hash_b": 3354314230,
+       "name": "COMLIST_MSG_COMMUNITY_LIST",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2249426538,
+       "hash_b": 1526706810,
+       "name": "COMLIST_MSG_COMM_LIST_JP",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 609011798,
+       "hash_b": 358252035,
+       "name": "COMLIST_MSG_FRIEND_LIST",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1505818995,
+       "hash_b": 3001091669,
+       "name": "COMLIST_MSG_ACTIVE_LIST",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 3663295967,
+       "hash_b": 803392891,
+       "name": "COMLIST_MSG_RECENT_LIST",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1414009248,
+       "hash_b": 654547977,
+       "name": "COMLIST_MSG_ANA_0_FRIEND",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 4076132238,
+       "hash_b": 2661323812,
+       "name": "COMLIST_MSG_ANA_0_ACTIVE",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 3487034265,
+       "hash_b": 818321815,
+       "name": "COMLIST_MSG_ANA_0_RECENT",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 559391936,
+       "hash_b": 2904705576,
+       "name": "COMLIST_MSG_ANA_0_BLACK",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Blacklist",
+      "Friend",
+      "Clan",
+      "Number",
+      "Pending",
+      "Pending",
+      "Name",
+      "Job Level",
+      "World",
+      "Party",
+      "Comment",
+      "Community List",
+      "Community List",
+      "Friends",
+      "Online",
+      "Recent",
+      "No friends",
+      "No online friends or clanmates",
+      "No recent players",
+      "Nobody has been blacklisted"
+     ]
+    }
+   }
+  }
+ }
+}

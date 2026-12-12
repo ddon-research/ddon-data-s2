@@ -1,0 +1,11 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\01_hud\\charges",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

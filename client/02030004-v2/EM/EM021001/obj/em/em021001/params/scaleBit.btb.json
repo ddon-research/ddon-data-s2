@@ -1,0 +1,26 @@
+{
+ "class": "rBitTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "bit_table": {
+    "V2": {
+     "records": [
+      {
+       "bit_data": 15,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      },
+      {
+       "bit_data": 240,
+       "command_type": 0,
+       "command_type_name": "COMMAND_SET"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2f77bb32aa69d175eff6cfe342f43324d8fe0ed01ea49388f74b507d226dcc60"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3290411280,
+       "hash_b": 4138075877,
+       "name": "q60200005_00_149",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3290411280,
+       "hash_b": 4138075877,
+       "name": "q60200005_00_149",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3974995844,
+       "hash_b": 2694289137,
+       "name": "q60200005_00_2140",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1958222323,
+       "hash_b": 4150003534,
+       "name": "q60200005_00_2141",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1749885505,
+       "hash_b": 2103230096,
+       "name": "q60200005_00_2139",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Banging the Gates of the Clan Hall",
+      "キビザからの依頼で\r\n覚者である友人を手助けする",
+      "Examine the Clan Quest Board that has been installed in the tavern",
+      "Report to <NPC 1011> in Relay Station District",
+      "Relay the message to <NPC 530> in the Shopping District"
+     ]
+    }
+   }
+  }
+ }
+}

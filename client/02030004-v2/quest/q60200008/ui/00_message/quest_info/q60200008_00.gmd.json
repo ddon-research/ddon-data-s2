@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c35fe69ebf22eca7fede9ab014ee0c2be0681d7acab2b41e378b7e4ec51f6343"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1198304917,
+       "hash_b": 1200716235,
+       "name": "q60200008_00_142",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1198304917,
+       "hash_b": 1200716235,
+       "name": "q60200008_00_142",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2286978444,
+       "hash_b": 3891044840,
+       "name": "q60200008_00_1977",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4002430069,
+       "hash_b": 1210111151,
+       "name": "q60200008_00_1978",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Treasure Lying in the Frontier 3",
+      "アイザックの依頼で、「橋向かいの坑道」\r\n「ガルドノック廃水廊」「幽玄の霊堂」\r\nのどれか1か所へ向かい、最奥の宝箱を調べてくる",
+      "指定されたダンジョンのうち1か所で、最奥の宝箱を調べる",
+      "Report to Isaac"
+     ]
+    }
+   }
+  }
+ }
+}

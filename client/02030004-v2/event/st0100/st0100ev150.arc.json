@@ -1,0 +1,106 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "event\\st0100\\ev150\\fsm\\n1905",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\st0100ev150",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\n0011",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\n0532",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_ingamedemo\\bgm_st0100_ev150",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600k",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0100\\ev150",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\event\\st0100\\ev150",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\sdl\\st0100ev150_day",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\sdl\\st0100ev150_night",
+   "type_id": 1275967545,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600c",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600d",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600a",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600b",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600j",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\st0100ev150",
+   "type_id": 314818471,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600g",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600h",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600e",
+   "type_id": 1723094544,
+   "quality": 2
+  },
+  {
+   "path": "event\\st0100\\ev150\\fsm\\em010600f",
+   "type_id": 1723094544,
+   "quality": 2
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "89b0731e440c5afe9a13ac6b1267155fc42b55eb80916345400977102fcecac7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 395701358,
+       "hash_b": 1518848907,
+       "name": "TUTORIAL_STEP_173",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1085399292,
+       "hash_b": 693562846,
+       "name": "TUTORIAL_STEP_396",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "弓による攻撃では通常の矢とは別に「爆矢」による\r\n射撃も行うことができます\r\n\r\n<PADM>　【<KC WEAPON_MAIN>】爆矢構え<KEYM>　弓構えから【<ICON MOUSE_WHL_4>前後】構え変更（弓射ち／爆矢構え切替）\r\n　（初期設定の場合）</KEYM>\r\n　爆矢構えから【<KC SHOOT>】仕込み爆矢射ち",
+      "また、射撃の威力は敵との距離で変化します\r\n\r\n<COL ffdc78>狙撃照準カーソルで敵を捕えた時、\r\nオレンジ色のラインがカーソル中央に合う距離が\r\n射撃の《最適距離》です</COL>\r\n\r\nその距離から矢を放つことで\r\n最も大きなダメージを与えることができます"
+     ]
+    }
+   }
+  }
+ }
+}

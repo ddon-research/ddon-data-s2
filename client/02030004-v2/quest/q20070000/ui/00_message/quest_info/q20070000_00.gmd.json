@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8a005c2932cbf193b3263897ef2eebed3ff493abebb8d8c8d8221a8b488fea8e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 66953204,
+       "hash_b": 2056334779,
+       "name": "q20070000_00_149",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 66953204,
+       "hash_b": 2056334779,
+       "name": "q20070000_00_149",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 66953204,
+       "hash_b": 2056334779,
+       "name": "q20070000_00_149",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 66953204,
+       "hash_b": 2056334779,
+       "name": "q20070000_00_149",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2359385808,
+       "hash_b": 963345699,
+       "name": "q20070000_00_838",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2062080368,
+       "hash_b": 3953175477,
+       "name": "q20070000_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3517248523,
+       "hash_b": 3200771767,
+       "name": "q20070000_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking Vengeance",
+      "依頼者の願いを聞き入れ\r\n対象の敵を討伐する",
+      "詳細ははっきりしないが、何らかの助けを欲する者が\r\n<NAME AREA>にいるらしい",
+      "ここ最近、気になる女の子がいるんだよね\r\nアンニュイ顔して見た感じ、戦士のようだけれど\r\nこれがなかなかの美人でさ\r\nいつも声をかけるんだけれど、なかなかつれなくてさ\r\nあー、彼女の助けになれればなぁ",
+      "Search for the specified enemy",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

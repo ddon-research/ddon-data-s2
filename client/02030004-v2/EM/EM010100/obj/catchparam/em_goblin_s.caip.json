@@ -1,0 +1,37 @@
+{
+ "class": "rCaughtInfoParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "caught_info_param": {
+    "V15": {
+     "records": [
+      {
+       "catch_type": 1,
+       "catch_type_name": "CATCH_TYPE_HUMAN_BEARDOWN",
+       "caught_action_tbl_no": 2,
+       "const_offset_pos": [0.0, 0.0, 0.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      },
+      {
+       "catch_type": 10,
+       "catch_type_name": "CATCH_TYPE_BIND_ANCHOR",
+       "caught_action_tbl_no": 3,
+       "const_offset_pos": [0.0, 0.0, 0.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      },
+      {
+       "catch_type": 17,
+       "catch_type_name": "CATCH_TYPE_JOB03_CS14",
+       "caught_action_tbl_no": 2,
+       "const_offset_pos": [0.0, 0.0, 0.0],
+       "const_offset_angle": [0.0, 0.0, 0.0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

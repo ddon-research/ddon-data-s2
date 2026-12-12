@@ -1,0 +1,892 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2b223b3059fda0e8e9f477b2e36f072de53f246bf2937ee48766dbc1ffa446b2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1845018315,
+       "hash_b": 1472306094,
+       "name": "gacha_msg_holding_goldenstone",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3688457086,
+       "hash_b": 205779557,
+       "name": "gacha_msg_holding_ticket",
+       "link": 35
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1127207777,
+       "hash_b": 159801630,
+       "name": "gacha_msg_num_goldenstone",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3875877910,
+       "hash_b": 1417305223,
+       "name": "gacha_msg_num_ticket",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4153365268,
+       "hash_b": 234823391,
+       "name": "gacha_msg_draw",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1521136931,
+       "hash_b": 1424009338,
+       "name": "gacha_msg_multi_draw",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3044790384,
+       "hash_b": 3870721600,
+       "name": "gacha_msg_no_stone_todaraw",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 851547941,
+       "hash_b": 2947853691,
+       "name": "gacha_msg_no_stone_tomultidraw",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 712273201,
+       "hash_b": 1772321718,
+       "name": "gacha_msg_no_ticket_todaraw",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1013218114,
+       "hash_b": 4218462857,
+       "name": "gacha_msg_no_ticket_tomultidraw",
+       "link": 4
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 915700431,
+       "hash_b": 1554913387,
+       "name": "gacha_msg_buy_goldenstone",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1121184583,
+       "hash_b": 3750765886,
+       "name": "gacha_msg_itemclass_s",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 919411150,
+       "hash_b": 2410692727,
+       "name": "gacha_msg_itemclass_a",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2528961844,
+       "hash_b": 3874858880,
+       "name": "gacha_msg_itemclass_b",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 4136874338,
+       "hash_b": 3251176749,
+       "name": "gacha_msg_itemclass_c",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 221125249,
+       "hash_b": 880699502,
+       "name": "gacha_msg_itemclass_d",
+       "link": 88
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 1360546850,
+       "hash_b": 2133665341,
+       "name": "gacha_msg_class_s",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2312506097,
+       "hash_b": 2891189620,
+       "name": "gacha_msg_class_a",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 4200171049,
+       "hash_b": 1409859509,
+       "name": "gacha_msg_class_b",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1644953694,
+       "hash_b": 63122954,
+       "name": "gacha_msg_class_c",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 491167641,
+       "hash_b": 2143345782,
+       "name": "gacha_msg_class_d",
+       "link": 26
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 4131722821,
+       "hash_b": 3514142098,
+       "name": "gacha_msg_view_web",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3296150566,
+       "hash_b": 451611283,
+       "name": "gacha_msg_brief_gacha",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 79524460,
+       "hash_b": 2465449595,
+       "name": "gacha_msg_contents_view",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 3057023332,
+       "hash_b": 2004667269,
+       "name": "gacha_msg_detail",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 4009232598,
+       "hash_b": 1946949573,
+       "name": "gacha_msg_isdraw_by_a_stone",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3220008913,
+       "hash_b": 3259894775,
+       "name": "gacha_msg_isdraw_by_stones",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1793028783,
+       "hash_b": 1742386989,
+       "name": "gacha_msg_isdraw_by_a_ticket",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2685922254,
+       "hash_b": 3318270571,
+       "name": "gacha_msg_isdraw_by_tickets",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 2456267818,
+       "hash_b": 69251037,
+       "name": "gacha_msg_one_more_draw",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1282575628,
+       "hash_b": 2663538420,
+       "name": "gacha_msg_quit",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1309842972,
+       "hash_b": 3606927077,
+       "name": "gacha_msg_total_num",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 4289152686,
+       "hash_b": 1455210011,
+       "name": "gacha_msg_sale_info",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1668859452,
+       "hash_b": 2897053999,
+       "name": "gacha_msg_num",
+       "link": 3
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 2380874339,
+       "hash_b": 441870872,
+       "name": "gacha_msg_post",
+       "link": 5
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3691251498,
+       "hash_b": 1400929729,
+       "name": "gacha_msg_preview_goldenstone",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 4253025955,
+       "hash_b": 390780142,
+       "name": "gacha_msg_title_j",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 2604711770,
+       "hash_b": 3095830953,
+       "name": "gacha_msg_title_e",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 120860080,
+       "hash_b": 2921988483,
+       "name": "gacha_msg_pray",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1717484726,
+       "hash_b": 1612727497,
+       "name": "gacha_msg_load_fail",
+       "link": 21
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3616602072,
+       "hash_b": 240122154,
+       "name": "gacha_msg_use_stone",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 138482524,
+       "hash_b": 2605887877,
+       "name": "gacha_msg_use_ticket",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1277115920,
+       "hash_b": 3806843401,
+       "name": "gacha_msg_rate",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 476068610,
+       "hash_b": 480168485,
+       "name": "gacha_msg_rate_num",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 284862469,
+       "hash_b": 2713727135,
+       "name": "gacha_msg_caution",
+       "link": -1
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 4189828577,
+       "hash_b": 1480233556,
+       "name": "gacha_msg_ana_send_box",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 3329669490,
+       "hash_b": 2804051331,
+       "name": "gacha_msg_ana_ng_box_full",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3985296027,
+       "hash_b": 1267023431,
+       "name": "gacha_msg_ana_ng_gs_lack",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 588067416,
+       "hash_b": 720915652,
+       "name": "gacha_msg_ana_ng_ticket_lack",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 4053887458,
+       "hash_b": 2107853394,
+       "name": "gacha_msg_disable_gp",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3751983737,
+       "hash_b": 3248615793,
+       "name": "gacha_msg_disable_ticket",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 3466771415,
+       "hash_b": 288425219,
+       "name": "gacha_msg_diable_gp_to_gacha",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 890549208,
+       "hash_b": 4175864971,
+       "name": "gacha_msg_diable_ticket_to_gacha",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 2514772902,
+       "hash_b": 3346708865,
+       "name": "gacha_msg_annotation",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 1138310624,
+       "hash_b": 1062485252,
+       "name": "gacha_msg_title_box_e",
+       "link": 6
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 268187697,
+       "hash_b": 678904686,
+       "name": "gacha_msg_title_box_j",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1586098266,
+       "hash_b": 701764125,
+       "name": "gacha_msg_result",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 1292611600,
+       "hash_b": 1675251928,
+       "name": "gacha_msg_draw_gp",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 3066171824,
+       "hash_b": 3371059844,
+       "name": "gacha_msg_draw_ticket",
+       "link": 18
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3626357718,
+       "hash_b": 1416374862,
+       "name": "gacha_msg_draw_free",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 3339000383,
+       "hash_b": 871590483,
+       "name": "gacha_msg_reset",
+       "link": 0
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 862177186,
+       "hash_b": 1863273747,
+       "name": "gacha_msg_pray_trial",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 4069661759,
+       "hash_b": 948030712,
+       "name": "gacha_msg_pray_select",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 4149356041,
+       "hash_b": 2225329594,
+       "name": "gacha_msg_free",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 4089087566,
+       "hash_b": 1653259027,
+       "name": "gacha_msg_itemclass_name",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 1849340806,
+       "hash_b": 2500364228,
+       "name": "gacha_msg_pray_limit",
+       "link": 52
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 434946600,
+       "hash_b": 2267901703,
+       "name": "gacha_msg_box_state",
+       "link": 41
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 1577947368,
+       "hash_b": 3103044910,
+       "name": "gacha_msg_annotation2",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 4274984979,
+       "hash_b": 650164856,
+       "name": "gacha_msg_supplemental",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 2275793755,
+       "hash_b": 3493690173,
+       "name": "gacha_msg_number_of_acquisition_per_times",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 3340149916,
+       "hash_b": 54915869,
+       "name": "gacha_msg_remaining",
+       "link": 51
+      },
+      {
+       "index": 71,
+       "same_hash_different_name": false,
+       "hash_a": 2348419890,
+       "hash_b": 2211866148,
+       "name": "gacha_msg_result_ng",
+       "link": 0
+      },
+      {
+       "index": 72,
+       "same_hash_different_name": false,
+       "hash_a": 3412872652,
+       "hash_b": 2094221899,
+       "name": "gacha_msg_getitem",
+       "link": 0
+      },
+      {
+       "index": 73,
+       "same_hash_different_name": false,
+       "hash_a": 1704326371,
+       "hash_b": 1578485922,
+       "name": "gacha_msg_getnum",
+       "link": 16
+      },
+      {
+       "index": 74,
+       "same_hash_different_name": false,
+       "hash_a": 3239224860,
+       "hash_b": 3126528319,
+       "name": "gacha_msg_dialog_select_playnum",
+       "link": 82
+      },
+      {
+       "index": 75,
+       "same_hash_different_name": false,
+       "hash_a": 2442308136,
+       "hash_b": 1160407902,
+       "name": "gacha_msg_dialog_start_conf",
+       "link": 0
+      },
+      {
+       "index": 76,
+       "same_hash_different_name": false,
+       "hash_a": 2145024090,
+       "hash_b": 2096891407,
+       "name": "gacha_msg_dialog_start_conf_play_num",
+       "link": 0
+      },
+      {
+       "index": 77,
+       "same_hash_different_name": false,
+       "hash_a": 3162080226,
+       "hash_b": 1246074128,
+       "name": "gacha_msg_dialog_start_conf_play_trial",
+       "link": 0
+      },
+      {
+       "index": 78,
+       "same_hash_different_name": false,
+       "hash_a": 1203164983,
+       "hash_b": 297414879,
+       "name": "gacha_msg_dialog_start_conf_pay_gp",
+       "link": 0
+      },
+      {
+       "index": 79,
+       "same_hash_different_name": false,
+       "hash_a": 2509827781,
+       "hash_b": 2419511800,
+       "name": "gacha_msg_dialog_start_conf_pay_ticket",
+       "link": 0
+      },
+      {
+       "index": 80,
+       "same_hash_different_name": false,
+       "hash_a": 3049290149,
+       "hash_b": 349140323,
+       "name": "gacha_msg_dialog_start_conf_pay_free",
+       "link": 0
+      },
+      {
+       "index": 81,
+       "same_hash_different_name": false,
+       "hash_a": 3065874670,
+       "hash_b": 124096539,
+       "name": "gacha_msg_dialog_error_01",
+       "link": 78
+      },
+      {
+       "index": 82,
+       "same_hash_different_name": false,
+       "hash_a": 3722654892,
+       "hash_b": 3909697197,
+       "name": "gacha_msg_dialog_error_02",
+       "link": 0
+      },
+      {
+       "index": 83,
+       "same_hash_different_name": false,
+       "hash_a": 1308205741,
+       "hash_b": 3006094143,
+       "name": "gacha_msg_dialog_error_03",
+       "link": 0
+      },
+      {
+       "index": 84,
+       "same_hash_different_name": false,
+       "hash_a": 190729256,
+       "hash_b": 4003554688,
+       "name": "gacha_msg_dialog_error_04",
+       "link": 0
+      },
+      {
+       "index": 85,
+       "same_hash_different_name": false,
+       "hash_a": 359692735,
+       "hash_b": 2414426185,
+       "name": "gacha_msg_dialog_gp_lack",
+       "link": 0
+      },
+      {
+       "index": 86,
+       "same_hash_different_name": false,
+       "hash_a": 3447998153,
+       "hash_b": 1379388933,
+       "name": "gacha_msg_jump_onlineshop",
+       "link": 8
+      },
+      {
+       "index": 87,
+       "same_hash_different_name": false,
+       "hash_a": 2084790623,
+       "hash_b": 1782093313,
+       "name": "gacha_msg_dialog_reset_conf",
+       "link": 0
+      },
+      {
+       "index": 88,
+       "same_hash_different_name": false,
+       "hash_a": 1085793764,
+       "hash_b": 1015084689,
+       "name": "gacha_msg_dialog_reset_success",
+       "link": 0
+      },
+      {
+       "index": 89,
+       "same_hash_different_name": false,
+       "hash_a": 1941389031,
+       "hash_b": 1218075972,
+       "name": "gacha_msg_draw_lot",
+       "link": 0
+      },
+      {
+       "index": 90,
+       "same_hash_different_name": false,
+       "hash_a": 464733276,
+       "hash_b": 2566566250,
+       "name": "gacha_msg_sp_price",
+       "link": 64
+      },
+      {
+       "index": 91,
+       "same_hash_different_name": false,
+       "hash_a": 431863156,
+       "hash_b": 896006651,
+       "name": "gacha_msg_sp_price_end",
+       "link": 0
+      },
+      {
+       "index": 92,
+       "same_hash_different_name": false,
+       "hash_a": 980396435,
+       "hash_b": 960626607,
+       "name": "gacha_msg_dialog_select_price",
+       "link": 0
+      },
+      {
+       "index": 93,
+       "same_hash_different_name": false,
+       "hash_a": 2604980777,
+       "hash_b": 3028615186,
+       "name": "gacha_msg_dialog_error_05",
+       "link": 0
+      },
+      {
+       "index": 94,
+       "same_hash_different_name": false,
+       "hash_a": 3165294153,
+       "hash_b": 3869997504,
+       "name": "gacha_msg_annotation_box",
+       "link": 0
+      },
+      {
+       "index": 95,
+       "same_hash_different_name": false,
+       "hash_a": 1567102239,
+       "hash_b": 1060093716,
+       "name": "gacha_msg_normal_price_limit",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "所持黄金石",
+      "所持シルバーチケット",
+      "<VAL>個",
+      "<VAL>枚",
+      "Draw",
+      "まわす(<VAL>連続)",
+      "黄金石が不足しています。ロットを1回まわすには、黄金石<VAL>個が必要です",
+      "黄金石が不足しています。ロットを<VAL>連続でまわすには、黄金石<VAL>個が必要です",
+      "チケットが不足しています。ロットを1回まわすには、チケット<VAL>枚が必要です",
+      "チケットが不足しています。ロットを<VAL>連続でまわすには、チケット<VAL>枚が必要です",
+      "Buy Golden Gemstones",
+      "S Grade Items",
+      "A Grade Items",
+      "B Grade Items",
+      "C Grade Items",
+      "D Grade Items",
+      "S Grade",
+      "A Grade",
+      "B Grade",
+      "C Grade",
+      "D Grade",
+      "View Lot Details in Browser",
+      "Lot Overview",
+      "Contents",
+      "Details",
+      "黄金石<VAL>個を消費して、\r\nロットを1回まわします。よろしいですか？",
+      "黄金石<VAL>個を消費して、\r\nロットを<VAL>連続でまわします。よろしいですか？",
+      "チケット<VAL>枚を消費して、\r\nロットを1回まわします。よろしいですか？",
+      "チケット<VAL>枚を消費して、\r\nロットを<VAL>連続でまわします。よろしいですか？",
+      "Draw Again",
+      "Exit",
+      "<VAL>/<VAL>",
+      "SALE!",
+      "<VAL>",
+      "Item Post",
+      "Check Golden Gemstones",
+      "Treasure Lot",
+      "Treasure Lot",
+      "<VAL> draws",
+      "画像の読み込みに失敗しました",
+      "×<VAL> pieces used",
+      "×<VAL> tickets used",
+      "Chances",
+      "<VAL>%",
+      "Items acquired in the lot will be sent via item post.",
+      "いいものは出たかしら？\r\n獲得したアイテムはアイテムポストに送っておくね",
+      "アイテムポストの空きが不足しているため、トレジャーズロットをまわすことができません",
+      "You don't have enough Golden Gemstones to draw from the Treasure Lot.",
+      "You don't have enough Silver Tickets to draw from the Treasure Lot.",
+      "Golden Gemstones can't be used",
+      "Tickets can't be used",
+      "Golden Gemstones cannot be used for this Treasure Lot",
+      "Silver Tickets cannot be used for this Treasure Lot",
+      "※提供確率は小数点第3位を四捨五入して表示しています\r\n　このため、合計が100%にならない場合もございます",
+      "Box Treasure Lot",
+      "Box Treasure Lot",
+      "Received Results",
+      "Use GG",
+      "Use ST",
+      "Use Free",
+      "Reset",
+      "お試しプレイ",
+      "<VAL> plays (you can choose the following)",
+      "Free",
+      "Grade items",
+      "※プレイ回数制限",
+      "Box Status",
+      "提供割合は小数点第3位を四捨五入して表示しています\r\nこのため、合計が100%にならない場合もございます",
+      "Extra",
+      "Per",
+      "Remaining",
+      "まだ一度もロットをまわしていない、もしくは\r\n別のロットをまわしたため、獲得情報がありません",
+      "Item earned",
+      "Num earned",
+      "Please select play type",
+      "Are you sure you want to draw this lot?\r\n\r\nLot Name: <VAL>\r\nPlay Type: <VAL>\r\nPayment Method: <VAL>",
+      "%d Plays",
+      "Trial",
+      "%d Golden Gemstones",
+      "%d Silver Tickets",
+      "Free",
+      "プレイ回数制限があります。これ以上はまわせません",
+      "ボックスロット内の残り数が<VAL>個です\r\n選択中のプレイタイプではまわせません",
+      "シルバーチケットが足りません",
+      "アイテムが受け取れない可能性があります\r\nアイテムポストを十分に空けてください",
+      "黄金石が不足しています\r\n選択中のロットをまわすには<COL ffdc78>黄金石<VAL>個</COL>が必要です\r\n(所持数：<VAL>)",
+      "オンラインショップを開く",
+      "ボックスをリセットします。よろしいですか？\r\n<COL aa1414>※一度リセットすると元に戻せません</COL>",
+      "ボックスをリセットしました",
+      "Draw Lot",
+      "Special price (<VAL> times available)",
+      "Thank you for your use",
+      "Please select payment method",
+      "回数制限のため、\r\n選択した支払い方法ではまわせません",
+      "排出率は均一です",
+      "（あと<VAL>回利用可能）"
+     ]
+    }
+   }
+  }
+ }
+}

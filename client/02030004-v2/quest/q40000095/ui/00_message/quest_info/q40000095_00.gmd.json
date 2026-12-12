@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "de5f1f733f243cefd7e6c974af004d25ebcf7d7946204dda1ec4c1d79f85650a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 850115197,
+       "hash_b": 2415304755,
+       "name": "q40000095_00_95",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 850115197,
+       "hash_b": 2415304755,
+       "name": "q40000095_00_95",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Water of Paradise",
+      "キノザ鉱泉は本当に、何回浸かっても生き返る！\r\n今、密かに<LQIM>を持ち込んで湯に入れたりしてるんだが、これがなかなか効くんだよ！\r\nしかし手持ちが減ってきてな\r\n追加で<LQVA>個、送ってくれないか？"
+     ]
+    }
+   }
+  }
+ }
+}

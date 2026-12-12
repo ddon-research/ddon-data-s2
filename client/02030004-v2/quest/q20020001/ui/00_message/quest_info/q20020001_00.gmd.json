@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "aad21c3e6d603c6e03bc8b1ba47c6a4fff9e7f5947425d655cbb8f8240f71635"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 736706786,
+       "hash_b": 3767954616,
+       "name": "q20020001_00_34",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 736706786,
+       "hash_b": 3767954616,
+       "name": "q20020001_00_34",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 736706786,
+       "hash_b": 3767954616,
+       "name": "q20020001_00_34",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 736706786,
+       "hash_b": 3767954616,
+       "name": "q20020001_00_34",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2053108983,
+       "hash_b": 3353046432,
+       "name": "q20020001_00_822",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 970464800,
+       "hash_b": 378693335,
+       "name": "q20020001_00_806",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 872998602,
+       "hash_b": 1067654583,
+       "name": "q20020001_00_824",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3299417375,
+       "hash_b": 4193285777,
+       "name": "q20020001_00_825",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 238688033,
+       "hash_b": 1752485306,
+       "name": "q20020001_00_826",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Missing Report",
+      "依頼者の願いを聞き入れ\r\n指定の物品を集める",
+      "先日から<NAME AREA>で\r\n世もなく嘆きの節をもらす者がいると伝わっている",
+      "騎士団のひとが、なにか落ち着きのない様子で\r\nそわそわしてるのを見かけたの\r\n落し物でもしちゃったのかな？\r\n助けてあげたかったけど、大事な買い物の\r\n途中だったから――ごめんなさい、団員さん",
+      "Search for the Arisen that has not returned from surveying",
+      "Defeat the enemy encountered",
+      "Talk to the wounded Arisen",
+      "Deliver the report to the requester",
+      "Deliver the report to Vanessa"
+     ]
+    }
+   }
+  }
+ }
+}

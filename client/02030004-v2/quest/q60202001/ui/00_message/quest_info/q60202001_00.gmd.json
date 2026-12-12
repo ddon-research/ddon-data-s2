@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9a33517679f0291224a3de0eb07d980207445973a5574a9ea6339e24c41490da"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3966470540,
+       "hash_b": 24012750,
+       "name": "q60202001_00_120",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3966470540,
+       "hash_b": 24012750,
+       "name": "q60202001_00_120",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2930136078,
+       "hash_b": 2063926979,
+       "name": "q60202001_00_1804",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 921948793,
+       "hash_b": 751736700,
+       "name": "q60202001_00_1805",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3521956809,
+       "hash_b": 117896383,
+       "name": "q60202001_00_1803",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Breya Coast Trial: A Great White Thunder",
+      "ブリア海岸の問題解決のため\r\nモルトバ遺跡に棲みついた\r\nリンドブルムを討伐する",
+      "モルトバ遺跡に棲みついたリンドブルムの様子を確認する",
+      "リンドブルムを討伐する",
+      "Report to O'Neill in Rotes village"
+     ]
+    }
+   }
+  }
+ }
+}

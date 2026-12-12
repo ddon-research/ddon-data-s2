@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f74b5d8f06e19c4198f3da61d5c8a0ba5f80fb68cee0557b3be5b97694d4b337"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3427055365,
+       "hash_b": 176335362,
+       "name": "NORMAL_SKILL_INFO_02_24",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 979821236,
+       "hash_b": 2514089174,
+       "name": "NORMAL_SKILL_INFO_02_25",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4218493478,
+       "hash_b": 4014281195,
+       "name": "NORMAL_SKILL_INFO_02_26",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 223563671,
+       "hash_b": 1881034559,
+       "name": "NORMAL_SKILL_INFO_02_27",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 696967471,
+       "hash_b": 2124033515,
+       "name": "NORMAL_SKILL_INFO_02_32",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3752375454,
+       "hash_b": 3787551551,
+       "name": "NORMAL_SKILL_INFO_02_33",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2130270671,
+       "hash_b": 998258871,
+       "name": "NORMAL_SKILL_INFO_02_28",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2296056958,
+       "hash_b": 2765842019,
+       "name": "NORMAL_SKILL_INFO_02_29",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 515853324,
+       "hash_b": 2606601730,
+       "name": "NORMAL_SKILL_INFO_02_30",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3902609853,
+       "hash_b": 67553494,
+       "name": "NORMAL_SKILL_INFO_02_31",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1205975913,
+       "hash_b": 1852071032,
+       "name": "NORMAL_SKILL_INFO_02_36",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2982407896,
+       "hash_b": 4047438508,
+       "name": "NORMAL_SKILL_INFO_02_37",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3261724800,
+       "hash_b": 3131143460,
+       "name": "NORMAL_SKILL_INFO_02_38",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 877374769,
+       "hash_b": 637152240,
+       "name": "NORMAL_SKILL_INFO_02_39",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Perform consecutive Dagger attacks.",
+      "攻撃範囲の広い回し蹴りを連続して繰り出す",
+      "ダガーによる素早い連続斬りを繰り出す\r\nボタンの連打で攻撃回数が増加する\r\n<COL ffdc78>LV UPでより攻撃回数が増加する\r\n＜阿修羅斬り＞に進化</COL>",
+      "ダガーによるさらに高速の連続斬りを繰り出す\r\nボタンの連打で攻撃回数が増加する",
+      "空中でダガーによる連撃を繰り出す",
+      "空中でダガーによる回転攻撃を繰り出す\r\n高所から行うことで威力が上昇し気絶させやすくなる",
+      "シーカーロープを構えて狙いをつける\r\n空中でも発動可能",
+      "構えたシーカーロープを狙った対象に放つ\r\n空中でも発動可能",
+      "身を跳び退かせ、敵の攻撃を避ける",
+      "腰を落とした姿勢で構え、\r\n近接してきた仲間を上方に放りあげる",
+      "空中で壁蹴りを行い、より遠方にジャンプする",
+      "While jumping, perform a double jump.",
+      "しがみついた状態から、素早い連続斬りを繰り出す\r\nボタンの連打で攻撃回数が増加する\r\n<COL ffdc78>LV UPでより攻撃回数が増加する\r\n＜大乱斬り＞に進化</COL>",
+      "しがみついた状態から、\r\nより素早い連続斬りを繰り出す\r\nボタンの連打で攻撃回数が増加する"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "af54f6855bf5e466ad5fa1c4eaf6f87c59b5365334e26f2ad5d88da1bcc548a2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 506454781,
+       "hash_b": 2266478035,
+       "name": "TUTORIAL_STEP_107",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2256168074,
+       "hash_b": 3504088172,
+       "name": "TUTORIAL_STEP_106",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 209934346,
+       "hash_b": 220865756,
+       "name": "TUTORIAL_STEP_489",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《ジョブマスター》修練が可能になりました！</COL>\r\n\r\n<COL ffdc78>《ジョブマスター》</COL>とは、ジョブの基礎を\r\n修めた者に、より高レベルのスキルやアビリティを\r\n教えてくれる各ジョブのエキスパートです\r\n\r\n<COL ffdc78>レベル１８に達したなら神殿《宿場区》の\r\nレンテンを訪れましょう\r\n彼が訓練官としてあなたを紹介してくれるでしょう</COL>",
+      "ジョブマスターは《ジョブ修練》を達成\r\nすることで、課題に対応する戦技の\r\nレベル上限をさらに引き上げてくれます\r\n\r\n※レベル上限は戦技によって異なります\r\n\r\n特に、カスタムスキルはレベル６に\r\n強化することで性能や攻撃回数などが\r\n大幅に強化されるようになります",
+      "<COL ffdc78>さらに、世界には神殿に伝えられていない\r\nジョブも存在するようです</COL>\r\n\r\nジョブマスターとの出会いが、新たなジョブ\r\nへの入門になることもあるでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "446fc1f0818c6e2f5cda4bb9c8ff9e2f805e9880d800feefa124cc35a58bcdc3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3885033443,
+       "hash_b": 3070009706,
+       "name": "q21000095_00_368",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3885033443,
+       "hash_b": 3070009706,
+       "name": "q21000095_00_368",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3885033443,
+       "hash_b": 3070009706,
+       "name": "q21000095_00_368",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3885033443,
+       "hash_b": 3070009706,
+       "name": "q21000095_00_368",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3864872420,
+       "hash_b": 2858111383,
+       "name": "q21000095_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Treasures: 轟きし咆哮",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "禁域のどこかに、凶悪な魔物が出たらしい\r\n倒せば、いくらばかりか金銭がもらえるらしい\r\nこうしちゃいられねえ、誰か俺と手を組んで\r\n魔物狩りとしゃれこまないか？\r\n当然、取り分は全部俺のものだがな",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

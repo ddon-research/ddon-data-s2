@@ -1,0 +1,905 @@
+{
+ "class": "rStageJoint",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_joint": {
+    "V19": {
+     "param": {
+      "start_x": -300000.0,
+      "start_z": -500000.0,
+      "delta_x": 10000.0,
+      "delta_z": 10000.0,
+      "area_num_x": 50,
+      "area_num_z": 80,
+      "area": {
+       "elided": "numeric array",
+       "count": 4000,
+       "item_shape": "number",
+       "sha256": "4ee65b561e49c8e0bb28c31664dba101d35a729e3a2e17deb954a491a8418ee4"
+      }
+     },
+     "infos": [
+      {
+       "model": "scr\\fd\\sdl\\ma000_m00",
+       "sbc": [
+        {
+         "scr": "scr\\fd\\collision\\ma000_00_h00",
+         "eff": "scr\\fd\\collision\\ma000_00_e00"
+        },
+        {
+         "scr": "scr\\fd\\collision\\ma000_01_h00",
+         "eff": ""
+        },
+        {
+         "scr": "scr\\fd\\collision\\ma000_02_h00",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "scr\\fd\\etc\\st0101_nav",
+       "plant_tree": "scr\\st0100\\etc\\st0100_ma000",
+       "snd_info": "sound\\etc\\st0101\\st0101_00",
+       "joint": [11, 23, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294901760,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma000_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [11, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294901875,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma001_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [23, 20, 19, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma002_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [19, 13, 18, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4285530367,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma003_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [18, 17, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4278219007,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja004_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [12, 16, 14, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4278255615,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja005_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [14, 15, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4278255360,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma006_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [20, 21, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4278222080,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma007_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [22, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4278222205,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma008_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [22, 21, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4278210184,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma009_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [15, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4278190216,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ma010_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "scr\\fd\\sdl\\ja000_m00",
+       "sbc": [
+        {
+         "scr": "scr\\fd\\collision\\ja000_00_h00",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja000_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "scr\\fd\\sdl\\ja001_m00",
+       "sbc": [
+        {
+         "scr": "scr\\fd\\collision\\ja001_00_h00",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [0, 5, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja001_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "scr\\fd\\sdl\\ja002_m00",
+       "sbc": [
+        {
+         "scr": "scr\\fd\\collision\\ja002_00_h00",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [0, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja002_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [5, 6, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja003_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [6, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja004_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [5, 17, 18, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja005_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [16, 18, 4, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja006_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [17, 16, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4278255615,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja007_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [2, 3, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja008_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [2, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja009_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [7, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja010_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [8, 9, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja011_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "scr\\fd\\sdl\\ja012_m00",
+       "sbc": [
+        {
+         "scr": "scr\\fd\\collision\\ja012_00_h00",
+         "eff": "scr\\fd\\collision\\ja012_00_e00"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "scr\\fd\\etc\\st0101_nav",
+       "plant_tree": "scr\\st0100\\etc\\st0100_ja012",
+       "snd_info": "sound\\etc\\st0101\\st0101_23",
+       "joint": [0, 2, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "effect\\epv\\st\\st\\st0100\\p_ja012_00",
+       "epv_index_always": 0,
+       "epv_index_day": 1,
+       "epv_index_night": 2,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      }
+     ],
+     "persistent_info": {
+      "model": "",
+      "sbc": [
+       {
+        "scr": "",
+        "eff": ""
+       },
+       {
+        "scr": "",
+        "eff": ""
+       },
+       {
+        "scr": "",
+        "eff": ""
+       }
+      ],
+      "light": "",
+      "navi_mesh": "",
+      "plant_tree": "",
+      "snd_info": "",
+      "joint": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+      "color": 4294967295,
+      "epv": "",
+      "epv_index_always": -1,
+      "epv_index_day": -1,
+      "epv_index_night": -1,
+      "efc_color_zone": 0,
+      "efc_ctrl_zone": 0,
+      "indoor_zone_scr": 0,
+      "indoor_zone_efc": 0,
+      "light_and_fog_zone": 0,
+      "zone_unit_ctrl": [0, 0, 0],
+      "zone_status": 0,
+      "comment": ""
+     }
+    }
+   }
+  }
+ }
+}

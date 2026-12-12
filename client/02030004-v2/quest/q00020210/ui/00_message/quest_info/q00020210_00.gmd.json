@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ccfe4f8fdb408ea60580323014a2637044065c6483af5a8107c66c1e448eaf74"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2402298600,
+       "hash_b": 3784115921,
+       "name": "q00020210_00_53",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2402298600,
+       "hash_b": 3784115921,
+       "name": "q00020210_00_53",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3283564612,
+       "hash_b": 898882835,
+       "name": "q00020210_00_2143",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1541586483,
+       "hash_b": 1649953964,
+       "name": "q00020210_00_2142",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1512333906,
+       "hash_b": 1027334426,
+       "name": "q00020210_00_2469",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 352482050,
+       "hash_b": 3803615762,
+       "name": "q00020210_00_2470",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2371351925,
+       "hash_b": 3044869037,
+       "name": "q00020210_00_2471",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4275599789,
+       "hash_b": 1294053740,
+       "name": "q00020210_00_2472",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1720582106,
+       "hash_b": 451551443,
+       "name": "q00020210_00_2473",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 432496669,
+       "hash_b": 1726599855,
+       "name": "q00020210_00_2474",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1462218028,
+       "hash_b": 3859221521,
+       "name": "q00020210_00_2146",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2173476314,
+       "hash_b": 2217575768,
+       "name": "q00020210_00_2438",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 433658797,
+       "hash_b": 3555071207,
+       "name": "q00020210_00_2439",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3480365915,
+       "hash_b": 2982976942,
+       "name": "q00020210_00_2147",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Spirit Land",
+      "聖域の門から精霊の地へ向かう",
+      "Head to \"Sanctuary Gate\" in Farana Plains",
+      "樹内の＜始まりの洞＞を目指す",
+      "Defeat the enemy encountered",
+      "＜始まりの洞＞を目指して樹内を進む",
+      "Defeat the enemy encountered",
+      "＜始まりの洞＞を目指して樹内を進む",
+      "Defeat the enemy encountered",
+      "＜始まりの洞＞を目指して樹内を進む",
+      "芯脈を蝕む魔物を倒す",
+      "Speak with Cecily",
+      "＜集いの間＞にある礎を解放する",
+      "Return to Audience Chamber and report to Joseph"
+     ]
+    }
+   }
+  }
+ }
+}

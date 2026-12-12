@@ -1,0 +1,32 @@
+{
+ "class": "rShakeCtrl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "shake_ctrl": {
+    "V15": {
+     "head": {
+      "frame": 10.0,
+      "cycle": 15.0,
+      "rate": 0.5
+     },
+     "records": [
+      {
+       "jnt_no": 0,
+       "shake_rot": 10.0,
+       "shake_axis": 5.0,
+       "shake_trans": 10.0,
+       "jnt_no_child": -1,
+       "child_rate": 1.0,
+       "axis": 1,
+       "flag": 1,
+       "ik": 12
+      }
+     ]
+    }
+   }
+  }
+ }
+}

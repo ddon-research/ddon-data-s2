@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ab9fc7aa8461c25f610fa9edf6ec62e007f9c89eb70b5c002ab2a8758942376c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1107018867,
+       "hash_b": 806935885,
+       "name": "q40200028_00_329",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1107018867,
+       "hash_b": 806935885,
+       "name": "q40200028_00_329",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "息抜きも必要",
+      "これを読んだ隊員へ\r\n<LQEM>を<LQVA>体討伐してみないか\r\nたまには何も考えずに暴れてみるのも気分転換になると思うんだが、どうだ？\r\n達成できた者には先着順で俺から賞金を出そう"
+     ]
+    }
+   }
+  }
+ }
+}

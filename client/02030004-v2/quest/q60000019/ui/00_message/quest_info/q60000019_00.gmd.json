@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c3e244e9c35fc940af6f43d2fa7658468ac5f97d7aa246c83250b75d02ee6295"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 711643759,
+       "hash_b": 3094889412,
+       "name": "q60000019_00_47",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 711643759,
+       "hash_b": 3094889412,
+       "name": "q60000019_00_47",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1562436856,
+       "hash_b": 3726521573,
+       "name": "q60000019_00_1235",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 783247392,
+       "hash_b": 641893924,
+       "name": "q60000019_00_1236",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3069898327,
+       "hash_b": 1904809883,
+       "name": "q60000019_00_1237",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3493484462,
+       "hash_b": 3729089244,
+       "name": "q60000019_00_1238",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1215287769,
+       "hash_b": 2307847011,
+       "name": "q60000019_00_1239",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4190274743,
+       "hash_b": 453747419,
+       "name": "q60000019_00_1263",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3436145692,
+       "hash_b": 1413864194,
+       "name": "q60000019_00_1240",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3221913347,
+       "hash_b": 3491404735,
+       "name": "q60000019_00_1244",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1419438699,
+       "hash_b": 59656893,
+       "name": "q60000019_00_1241",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Hunter Tactics Trial: Break Attack",
+      "In order to learn the fundamentals of combat,\r\nchallenge the trial of the Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "敵にしがみついて矢じり斬りで攻撃せよ",
+      "しがみつき中に敵の振りほどき（黄）から耐えろ",
+      "しがみつき中に敵の引きはがし（赤）から離脱せよ",
+      "攻撃して敵を怒らせよ",
+      "怒った敵を揺さぶって疲れさせろ",
+      "Defeat the Cyclops",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

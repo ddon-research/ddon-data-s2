@@ -1,0 +1,26 @@
+{
+ "class": "rEnemyBloodStain",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_blood_stain": {
+    "V1": {
+     "records": [
+      {
+       "blood_stain_type": 1,
+       "blood_stain_type_name": "ENEMY_BLOOD_STAIN_TYPE_REGION",
+       "hp_rate_lv1": 0.7,
+       "hp_rate_lv2": 0.5,
+       "hp_rate_lv3": 0.3,
+       "region_no_lv1": 7,
+       "region_no_lv2": 8,
+       "region_no_lv3": 9
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c051273c1019d95ae559e0f5f27941c513c5efdf9edff6b7296c74919c3d308e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 707750361,
+       "hash_b": 4181020923,
+       "name": "q00000013_00_13",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 707750361,
+       "hash_b": 4181020923,
+       "name": "q00000013_00_13",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 324192723,
+       "hash_b": 434130872,
+       "name": "q00000013_00_998",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4041728816,
+       "hash_b": 545894973,
+       "name": "q00000013_00_1209",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3824366086,
+       "hash_b": 3753059486,
+       "name": "q00000013_00_999",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 29171127,
+       "hash_b": 305097274,
+       "name": "q00000013_00_1548",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 419994938,
+       "hash_b": 1366825970,
+       "name": "q00000013_00_1496",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2582158272,
+       "hash_b": 1172634501,
+       "name": "q00000013_00_1549",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2170362701,
+       "hash_b": 112429645,
+       "name": "q00000013_00_1497",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3094536603,
+       "hash_b": 3075878436,
+       "name": "q00000013_00_1000",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 539453420,
+       "hash_b": 3768434587,
+       "name": "q00000013_00_1001",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1403579188,
+       "hash_b": 415305050,
+       "name": "q00000013_00_1002",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Stolen Heart",
+      "さらわれたメイリーフを奪還する",
+      "Talk to Leo",
+      "Talk to Leo again",
+      "Talk to Scherzo at Gritten Fort to obtain information",
+      "Go to the Temple of Purification",
+      "Find the key to the control room on the second floor",
+      "Turn off the flow of water from the control room",
+      "Go to the location behind the waterfall",
+      "Defeat the mysterious abductor",
+      "Go to the entrance of the Temple of Purification",
+      "Report back to Leo in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

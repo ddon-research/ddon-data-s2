@@ -1,0 +1,154 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "56b6392be1a40a2d19ec5cb96912ab35c4702797a745d7873e0ad38d34afcd6b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1966728853,
+       "hash_b": 3300603658,
+       "name": "NORMAL_SKILL_COMMAND_02_24",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1823657282,
+       "hash_b": 2749934748,
+       "name": "NORMAL_SKILL_COMMAND_02_25",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1177530683,
+       "hash_b": 169607206,
+       "name": "NORMAL_SKILL_COMMAND_02_26",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1604623084,
+       "hash_b": 1833933744,
+       "name": "NORMAL_SKILL_COMMAND_02_27",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 950915643,
+       "hash_b": 1428688341,
+       "name": "NORMAL_SKILL_COMMAND_02_32",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 556202476,
+       "hash_b": 846960195,
+       "name": "NORMAL_SKILL_COMMAND_02_33",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3746305905,
+       "hash_b": 251301665,
+       "name": "NORMAL_SKILL_COMMAND_02_28",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3334945958,
+       "hash_b": 1772688567,
+       "name": "NORMAL_SKILL_COMMAND_02_29",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 196838805,
+       "hash_b": 2609855225,
+       "name": "NORMAL_SKILL_COMMAND_02_30",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 305180226,
+       "hash_b": 4242317679,
+       "name": "NORMAL_SKILL_COMMAND_02_31",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1585544551,
+       "hash_b": 320300492,
+       "name": "NORMAL_SKILL_COMMAND_02_36",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1191859888,
+       "hash_b": 1950678618,
+       "name": "NORMAL_SKILL_COMMAND_02_37",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3353533229,
+       "hash_b": 401730251,
+       "name": "NORMAL_SKILL_COMMAND_02_38",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3731484922,
+       "hash_b": 1889694045,
+       "name": "NORMAL_SKILL_COMMAND_02_39",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<KC ATTACK1>を連続して押す",
+      "<KC ATTACK1>後、少し遅らせて<KC ATTACK1>を連続して押す",
+      "<KC ATTACK2>を連続して押す",
+      "<KC ATTACK2>を連続して押す",
+      "空中で<KC ATTACK1>を連続して押す",
+      "空中で<KC ATTACK2>を押す",
+      "<KC WEAPON_SUB>を押す",
+      "<KC WEAPON_SUB>を押しながら<KC THROW_ROPE>を押す",
+      "<KC ROLLING>を押す",
+      "<KC CATAPULT>を押す",
+      "<PADM>空中で壁に対して逆に左スティックを倒しながら<KC JUMP>を押す<KEYM>空中で壁に対して逆に移動キーを押しながら<KC JUMP>を押す",
+      "空中で<KC JUMP>を押す",
+      "しがみつき中に<KC ATTACK1>を連続して押す",
+      "しがみつき中に<KC ATTACK1>を連続して押す"
+     ]
+    }
+   }
+  }
+ }
+}

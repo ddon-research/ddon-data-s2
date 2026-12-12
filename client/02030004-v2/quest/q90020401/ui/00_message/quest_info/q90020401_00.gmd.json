@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d9418479ccfc3bf9c1718a3a8c557d4522ba009e34e3251208355e3291dcd97b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1245940806,
+       "hash_b": 1092080798,
+       "name": "q90020401_00_95",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1245940806,
+       "hash_b": 1092080798,
+       "name": "q90020401_00_95",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1245940806,
+       "hash_b": 1092080798,
+       "name": "q90020401_00_95",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1245940806,
+       "hash_b": 1092080798,
+       "name": "q90020401_00_95",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "呼び覚まされし竜",
+      "フィンダムの未来を賭けた精霊竜との戦いは\r\n芯なる樹の樹内で起きた出来事のひとつとして\r\nこの聖なる不思議な場所に記憶された\r\n再びその戦いの中に身を投じ、覚者として\r\n壮絶な試練を乗り越えよ",
+      "呼び覚まされし竜《最終報酬》",
+      ""
+     ]
+    }
+   }
+  }
+ }
+}

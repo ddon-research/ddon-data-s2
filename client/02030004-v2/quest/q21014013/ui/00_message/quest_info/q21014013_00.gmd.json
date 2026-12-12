@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "091998f62dac629aebaf0f8f5b9e0ba8cc28e0e8d5811f93bf893f20511495c5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 926617788,
+       "hash_b": 1709438723,
+       "name": "q21014013_00_553",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 926617788,
+       "hash_b": 1709438723,
+       "name": "q21014013_00_553",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 926617788,
+       "hash_b": 1709438723,
+       "name": "q21014013_00_553",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 926617788,
+       "hash_b": 1709438723,
+       "name": "q21014013_00_553",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3344926558,
+       "hash_b": 1053346910,
+       "name": "q21014013_00_1226",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1594491177,
+       "hash_b": 1761828321,
+       "name": "q21014013_00_1227",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 969586896,
+       "hash_b": 3335465126,
+       "name": "q21014013_00_1228",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2171864530,
+       "hash_b": 3554600347,
+       "name": "q21014013_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "覚者隊の失態",
+      "【迅速救助クエスト】\r\n依頼者が求める人物を捜索し\r\n迅速に救助する",
+      "何者かからの、迅速な救援を求める声が\r\n<NAME AREA>から届いているようだ",
+      "新たな大陸の調査任務、それもわかるんだが\r\n俺たちだっていきなり知らない土地で\r\n知らない魔物と戦うには心の準備ってもんが――\r\nま、神殿のお偉いさん方にはとてもこんなこと\r\n言えないけどな",
+      "依頼者の求める人物を捜索する",
+      "魔物を迅速に討伐し捜索対象を救助する",
+      "捜索対象の安否を確認する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

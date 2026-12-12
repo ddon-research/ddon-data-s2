@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d0982a40cae3973df019b9cfe70afddef29880cb7f5c684c9864b421d3850463"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1411089049,
+       "hash_b": 69320011,
+       "name": "q40200085_00_423",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1411089049,
+       "hash_b": 69320011,
+       "name": "q40200085_00_423",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "日頃の討伐努力",
+      "この辺りも昔と比べてずいぶん危険になったものだ\r\n常日頃から危険な獣を少しずつ減らしていくことが大事だぞ\r\n例えば、今日は<LQEM>を<LQVA>体減らしておく――とかだな"
+     ]
+    }
+   }
+  }
+ }
+}

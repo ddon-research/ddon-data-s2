@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "401059066296dde48f568a3148d3cc71c8c2ae2c56ab76053ce5a57b76a5efd4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 915513903,
+       "hash_b": 3784733460,
+       "name": "kc_title_en",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2304731220,
+       "hash_b": 1363936694,
+       "name": "kc_title_jp",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3294414235,
+       "hash_b": 3862709165,
+       "name": "kc_cap_category",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2762329594,
+       "hash_b": 356992263,
+       "name": "kc_bt_initialization",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2611685422,
+       "hash_b": 3934272346,
+       "name": "kc_cap_operating",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1346909781,
+       "hash_b": 2261369659,
+       "name": "kc_pulldown_unspecified",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4126360114,
+       "hash_b": 2900086774,
+       "name": "kc_ng_can_not_be_changed",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4017706765,
+       "hash_b": 232675346,
+       "name": "kc_pulldown_number",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 373309723,
+       "hash_b": 811839093,
+       "name": "kc_pulldown_group",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1111408919,
+       "hash_b": 233641722,
+       "name": "kc_pulldown_setting",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4148625139,
+       "hash_b": 3176193116,
+       "name": "kc_ng_overlap",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2841886828,
+       "hash_b": 1433362198,
+       "name": "kc_attention_disable_2stroke",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 626048242,
+       "hash_b": 3615322083,
+       "name": "kc_announce_please_enter_the_key",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2011903814,
+       "hash_b": 444825613,
+       "name": "kc_bt_undo",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 855744783,
+       "hash_b": 1043047152,
+       "name": "kc_bt_all_blank",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Key Config",
+      "Key Config",
+      "Category",
+      "Default Keys",
+      "Operation Description",
+      "Unspecified",
+      "This key can't be changed",
+      "Sorted by Number",
+      "Sorted by Group",
+      "Sorted by Current Key Config",
+      "Overlapping with %s",
+      "You can't register with Shift key or Ctrl key at the same time",
+      "Please press the key you want to set",
+      "Undo",
+      "Blank Keys"
+     ]
+    }
+   }
+  }
+ }
+}

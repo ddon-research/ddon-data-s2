@@ -1,0 +1,24 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "うぅ――すごく侵食が進んだ魔物は\r\n胞子をまく量も多いみたいです\r\n気を付けてください――",
+      "か、覚者さま、抗侵薬の予備はありますか？\r\n侵食魔が出るかも――"
+     ]
+    }
+   }
+  }
+ }
+}

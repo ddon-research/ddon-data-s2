@@ -1,0 +1,4738 @@
+{
+ "class": "rStageMap",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "stage_map": {
+    "V1": {
+     "records": [
+      {
+       "stage_no": 100,
+       "stage_no_name": "Lestania",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 24,
+       "offset_y": 0.0,
+       "stage_flag": 34,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "ma000_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 1,
+         "size": 0.0,
+         "model_name": "ma001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 2,
+         "size": 0.0,
+         "model_name": "ma002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 3,
+         "size": 0.0,
+         "model_name": "ma003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": 0.0,
+         "model_name": "ma004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": 0.0,
+         "model_name": "ma005_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": 0.0,
+         "model_name": "ma006_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 7,
+         "size": 0.0,
+         "model_name": "ma007_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": 0.0,
+         "model_name": "ma008_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 9,
+         "size": 0.0,
+         "model_name": "ma009_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": 0.0,
+         "model_name": "ma010_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 11,
+         "size": 0.0,
+         "model_name": "ja000_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 12,
+         "size": 0.0,
+         "model_name": "ja001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 13,
+         "size": 0.0,
+         "model_name": "ja002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 14,
+         "size": 0.0,
+         "model_name": "ja003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 15,
+         "size": 0.0,
+         "model_name": "ja004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 16,
+         "size": 0.0,
+         "model_name": "ja005_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 17,
+         "size": 0.0,
+         "model_name": "ja006_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 18,
+         "size": 0.0,
+         "model_name": "ja007_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 19,
+         "size": 0.0,
+         "model_name": "ja008_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 20,
+         "size": 0.0,
+         "model_name": "ja009_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 21,
+         "size": 0.0,
+         "model_name": "ja010_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 22,
+         "size": 0.0,
+         "model_name": "ja011_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 23,
+         "size": 0.0,
+         "model_name": "ja012_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 200,
+       "stage_no_name": "The White Dragon Temple",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "lb000_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 201,
+       "stage_no_name": "Audience Chamber",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 128,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "lb001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 202,
+       "stage_no_name": "Craft Room",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1408,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "lb002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 203,
+       "stage_no_name": "Cave Harbor",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "lb003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 300,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 301,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 302,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 303,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 304,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 305,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 306,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 307,
+       "stage_no_name": "Flavell's Shop",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 308,
+       "stage_no_name": "Lone House in the Forest",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 310,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 311,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 312,
+       "stage_no_name": "Pedro's General Store",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 313,
+       "stage_no_name": "Yanks' Weapon Shop",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 314,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 315,
+       "stage_no_name": "Ivan's Lodge",
+       "stage_no_area_name": "Mysree Grove",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 321,
+       "stage_no_name": "Eterna's Outfitter",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 322,
+       "stage_no_name": "White Deer Inn",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 330,
+       "stage_no_name": "Black Grape Inn",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 331,
+       "stage_no_name": "Sea Dragon Inn",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm000_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 340,
+       "stage_no_name": "Supply Store",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 341,
+       "stage_no_name": "Forest Ruins Cellar",
+       "stage_no_area_name": "Mysree Grove",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 342,
+       "stage_no_name": "Abandoned House Cellar",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 343,
+       "stage_no_name": "Supply Store Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 344,
+       "stage_no_name": "Wine Cellar Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 345,
+       "stage_no_name": "Lighthouse Underground Stores",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 350,
+       "stage_no_name": "Seaside Cellar",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 351,
+       "stage_no_name": "Beach Underground Stores",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 352,
+       "stage_no_name": "Underground Stores",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 353,
+       "stage_no_name": "Cell",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 354,
+       "stage_no_name": "Ruins Site Cellar",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 355,
+       "stage_no_name": "Plains Abandoned House Cellar",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 356,
+       "stage_no_name": "Ruins Cellar",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 357,
+       "stage_no_name": "Dry Underground Stores",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 358,
+       "stage_no_name": "Ruins Site Cellar",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 3072,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 360,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 361,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 362,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 363,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 364,
+       "stage_no_name": "House",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 365,
+       "stage_no_name": "Lighthouse Keeper's House",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 370,
+       "stage_no_name": "Singing Winds Inn",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 371,
+       "stage_no_name": "Raul's Arms and Armor Workshop",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 372,
+       "stage_no_name": "Brandon's Armor Shop",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 373,
+       "stage_no_name": "Lone House in the Valley",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 380,
+       "stage_no_name": "Red Crystal Inn",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 381,
+       "stage_no_name": "Sleeping Wolf Inn",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm001_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 600,
+       "stage_no_name": "Casey's General Store",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 601,
+       "stage_no_name": "Hermit's House",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 602,
+       "stage_no_name": "Specialist Trading Post",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 9216,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 610,
+       "stage_no_name": "Oswald's Armor Shop",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 611,
+       "stage_no_name": "Mergodan Residence",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 9216,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 612,
+       "stage_no_name": "Mergodan Residence",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 9216,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 613,
+       "stage_no_name": "Old Capital Ruins",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 620,
+       "stage_no_name": "Golden Tankard Inn",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 621,
+       "stage_no_name": "An Alchemist's Home",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 9216,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 622,
+       "stage_no_name": "Theodor's Alchemy Workshop",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 9216,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m22",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 623,
+       "stage_no_name": "Elixir Refining Chamber",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 9216,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 624,
+       "stage_no_name": "Old Capital Ruins",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 400,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm105_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 401,
+       "stage_no_name": "Glowworm Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm101_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 402,
+       "stage_no_name": "Gardnox Fortress",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm102_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 403,
+       "stage_no_name": "Dreed Castle",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm103_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 404,
+       "stage_no_name": "Erte Deenan",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm104_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 405,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 16,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm105_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 406,
+       "stage_no_name": "Volden Large Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm106_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 407,
+       "stage_no_name": "Dragon's Nest",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 16,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm107_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 408,
+       "stage_no_name": "Temple of Purification",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm108_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 409,
+       "stage_no_name": "The Golden Palace",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 16,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm109_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 410,
+       "stage_no_name": "Mergoda Ruins: Lower Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 8192,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm110_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 411,
+       "stage_no_name": "Mergoda Security District",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm111_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 412,
+       "stage_no_name": "Pawn Cathedral",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1024,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm112_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 413,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm113_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 414,
+       "stage_no_name": "Kinoza Mineral Springs",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm114_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 415,
+       "stage_no_name": "Temple of Purification South Chamber",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm108_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 416,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 16,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm113_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 417,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm105_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 418,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 8192,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm110_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 500,
+       "stage_no_name": "Hidell Catacombs",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 6,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 15,
+         "size": -7300.0,
+         "model_name": "pd000_m15",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": -6400.0,
+         "model_name": "pd000_m06",
+         "connect_pos": [0.0, -400.0, -7300.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8100.0,
+         "model_name": "pd000_m07",
+         "connect_pos": [0.0, -800.0, -13700.0]
+        },
+        {
+         "area_no": 4,
+         "size": -8200.0,
+         "model_name": "pd000_m04",
+         "connect_pos": [0.0, -1200.0, -21800.0]
+        },
+        {
+         "area_no": 8,
+         "size": -15000.0,
+         "model_name": "pd000_m08",
+         "connect_pos": [0.0, -1600.0, -30000.0]
+        },
+        {
+         "area_no": 1,
+         "size": -5200.0,
+         "model_name": "pd000_m01",
+         "connect_pos": [0.0, -2000.0, -45000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 501,
+       "stage_no_name": "Abandoned Boneyard",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 2,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 18,
+         "size": -6700.0,
+         "model_name": "pd000_m18",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 2,
+         "size": -10600.0,
+         "model_name": "pd000_m02",
+         "connect_pos": [0.0, -400.0, -6700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 502,
+       "stage_no_name": "Blocked Passage",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 5,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 18,
+         "size": -6700.0,
+         "model_name": "pd000_m18",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": -6400.0,
+         "model_name": "pd000_m06",
+         "connect_pos": [0.0, -400.0, -6700.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8100.0,
+         "model_name": "pd000_m07",
+         "connect_pos": [0.0, -800.0, -13100.0]
+        },
+        {
+         "area_no": 10,
+         "size": -15100.0,
+         "model_name": "pd000_m10",
+         "connect_pos": [0.0, -1200.0, -21200.0]
+        },
+        {
+         "area_no": 1,
+         "size": -5200.0,
+         "model_name": "pd000_m01",
+         "connect_pos": [0.0, -1600.0, -36300.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 503,
+       "stage_no_name": "Small Cave Tombs",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 4,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 18,
+         "size": -6700.0,
+         "model_name": "pd000_m18",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 12,
+         "size": -11000.0,
+         "model_name": "pd000_m12",
+         "connect_pos": [0.0, -400.0, -6700.0]
+        },
+        {
+         "area_no": 5,
+         "size": -8900.0,
+         "model_name": "pd000_m05",
+         "connect_pos": [0.0, -800.0, -17700.0]
+        },
+        {
+         "area_no": 3,
+         "size": -4600.0,
+         "model_name": "pd000_m03",
+         "connect_pos": [0.0, -1200.0, -26600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 504,
+       "stage_no_name": "Abandoned Underground Passage",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 10,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 18,
+         "size": -6700.0,
+         "model_name": "pd000_m18",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 12,
+         "size": -11000.0,
+         "model_name": "pd000_m12",
+         "connect_pos": [0.0, -400.0, -6700.0]
+        },
+        {
+         "area_no": 4,
+         "size": -8200.0,
+         "model_name": "pd000_m04",
+         "connect_pos": [0.0, -800.0, -17700.0]
+        },
+        {
+         "area_no": 11,
+         "size": -7200.0,
+         "model_name": "pd000_m11",
+         "connect_pos": [0.0, -1200.0, -25900.0]
+        },
+        {
+         "area_no": 9,
+         "size": -7200.0,
+         "model_name": "pd000_m09",
+         "connect_pos": [0.0, -1600.0, -33100.0]
+        },
+        {
+         "area_no": 10,
+         "size": -15100.0,
+         "model_name": "pd000_m10",
+         "connect_pos": [0.0, -2000.0, -40300.0]
+        },
+        {
+         "area_no": 5,
+         "size": -8900.0,
+         "model_name": "pd000_m05",
+         "connect_pos": [0.0, -2400.0, -55400.0]
+        },
+        {
+         "area_no": 11,
+         "size": -7200.0,
+         "model_name": "pd000_m11",
+         "connect_pos": [0.0, -2800.0, -64300.0]
+        },
+        {
+         "area_no": 12,
+         "size": -11000.0,
+         "model_name": "pd000_m12",
+         "connect_pos": [0.0, -3200.0, -71500.0]
+        },
+        {
+         "area_no": 16,
+         "size": -6000.0,
+         "model_name": "pd000_m16",
+         "connect_pos": [0.0, -3600.0, -82500.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 505,
+       "stage_no_name": "Catacombs",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 5,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 13,
+         "size": -8400.0,
+         "model_name": "pd000_m13",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": -15000.0,
+         "model_name": "pd000_m08",
+         "connect_pos": [0.0, -400.0, -8400.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8100.0,
+         "model_name": "pd000_m07",
+         "connect_pos": [0.0, -800.0, -23400.0]
+        },
+        {
+         "area_no": 11,
+         "size": -7200.0,
+         "model_name": "pd000_m11",
+         "connect_pos": [0.0, -1200.0, -31500.0]
+        },
+        {
+         "area_no": 1,
+         "size": -5200.0,
+         "model_name": "pd000_m01",
+         "connect_pos": [0.0, -1600.0, -38700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 506,
+       "stage_no_name": "Betland Cemetery",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 4,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 13,
+         "size": -8400.0,
+         "model_name": "pd000_m13",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8100.0,
+         "model_name": "pd000_m07",
+         "connect_pos": [0.0, -400.0, -8400.0]
+        },
+        {
+         "area_no": 6,
+         "size": -6400.0,
+         "model_name": "pd000_m06",
+         "connect_pos": [0.0, -800.0, -16500.0]
+        },
+        {
+         "area_no": 3,
+         "size": -4600.0,
+         "model_name": "pd000_m03",
+         "connect_pos": [0.0, -1200.0, -22900.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 507,
+       "stage_no_name": "Dead Lord's Labyrinth",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 10,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 13,
+         "size": -8400.0,
+         "model_name": "pd000_m13",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -8200.0,
+         "model_name": "pd000_m04",
+         "connect_pos": [0.0, -400.0, -8400.0]
+        },
+        {
+         "area_no": 8,
+         "size": -15000.0,
+         "model_name": "pd000_m08",
+         "connect_pos": [0.0, -800.0, -16600.0]
+        },
+        {
+         "area_no": 6,
+         "size": -6400.0,
+         "model_name": "pd000_m06",
+         "connect_pos": [0.0, -1200.0, -31600.0]
+        },
+        {
+         "area_no": 10,
+         "size": -15100.0,
+         "model_name": "pd000_m10",
+         "connect_pos": [0.0, -1600.0, -38000.0]
+        },
+        {
+         "area_no": 9,
+         "size": -7200.0,
+         "model_name": "pd000_m09",
+         "connect_pos": [0.0, -2000.0, -53100.0]
+        },
+        {
+         "area_no": 4,
+         "size": -8200.0,
+         "model_name": "pd000_m04",
+         "connect_pos": [0.0, -2400.0, -60300.0]
+        },
+        {
+         "area_no": 12,
+         "size": -11000.0,
+         "model_name": "pd000_m12",
+         "connect_pos": [0.0, -2800.0, -68500.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8100.0,
+         "model_name": "pd000_m07",
+         "connect_pos": [0.0, -3200.0, -79500.0]
+        },
+        {
+         "area_no": 0,
+         "size": -9900.0,
+         "model_name": "pd000_m00",
+         "connect_pos": [0.0, -3600.0, -87600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 508,
+       "stage_no_name": "Shrine of Resentment",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 5,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 15,
+         "size": -7300.0,
+         "model_name": "pd000_m15",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -8900.0,
+         "model_name": "pd000_m05",
+         "connect_pos": [0.0, -400.0, -7300.0]
+        },
+        {
+         "area_no": 12,
+         "size": -11000.0,
+         "model_name": "pd000_m12",
+         "connect_pos": [0.0, -800.0, -16200.0]
+        },
+        {
+         "area_no": 6,
+         "size": -6400.0,
+         "model_name": "pd000_m06",
+         "connect_pos": [0.0, -1200.0, -27200.0]
+        },
+        {
+         "area_no": 1,
+         "size": -5200.0,
+         "model_name": "pd000_m01",
+         "connect_pos": [0.0, -1600.0, -33600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 509,
+       "stage_no_name": "Empty Chapel",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 4,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 18,
+         "size": -6700.0,
+         "model_name": "pd000_m18",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": -15100.0,
+         "model_name": "pd000_m10",
+         "connect_pos": [0.0, -400.0, -6700.0]
+        },
+        {
+         "area_no": 9,
+         "size": -7200.0,
+         "model_name": "pd000_m09",
+         "connect_pos": [0.0, -800.0, -21800.0]
+        },
+        {
+         "area_no": 2,
+         "size": -10600.0,
+         "model_name": "pd000_m02",
+         "connect_pos": [0.0, -1200.0, -29000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 510,
+       "stage_no_name": "Hobolic Cave",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 20,
+         "size": -8000.0,
+         "model_name": "pd001_m20",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 16,
+         "size": -6200.0,
+         "model_name": "pd001_m16",
+         "connect_pos": [0.0, 0.0, -8000.0]
+        },
+        {
+         "area_no": 21,
+         "size": -7500.0,
+         "model_name": "pd001_m21",
+         "connect_pos": [0.0, 0.0, -14200.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 511,
+       "stage_no_name": "Miners' Secret Route",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -8000.0,
+         "model_name": "pd001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": -6400.0,
+         "model_name": "pd001_m08",
+         "connect_pos": [0.0, 0.0, -8000.0]
+        },
+        {
+         "area_no": 17,
+         "size": -7800.0,
+         "model_name": "pd001_m17",
+         "connect_pos": [0.0, 0.0, -14400.0]
+        },
+        {
+         "area_no": 18,
+         "size": -4200.0,
+         "model_name": "pd001_m18",
+         "connect_pos": [0.0, 0.0, -22200.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 512,
+       "stage_no_name": "Forest People's Tunnel",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -4200.0,
+         "model_name": "pd001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 13,
+         "size": -7200.0,
+         "model_name": "pd001_m13",
+         "connect_pos": [0.0, 0.0, -4200.0]
+        },
+        {
+         "area_no": 12,
+         "size": -8000.0,
+         "model_name": "pd001_m12",
+         "connect_pos": [0.0, 0.0, -11400.0]
+        },
+        {
+         "area_no": 14,
+         "size": -8200.0,
+         "model_name": "pd001_m14",
+         "connect_pos": [0.0, 0.0, -19400.0]
+        },
+        {
+         "area_no": 19,
+         "size": -8000.0,
+         "model_name": "pd001_m19",
+         "connect_pos": [0.0, 0.0, -27600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 513,
+       "stage_no_name": "Roaring Tide Cave",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -8000.0,
+         "model_name": "pd001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 12,
+         "size": -8000.0,
+         "model_name": "pd001_m12",
+         "connect_pos": [0.0, 0.0, -8000.0]
+        },
+        {
+         "area_no": 10,
+         "size": -12000.0,
+         "model_name": "pd001_m10",
+         "connect_pos": [0.0, 0.0, -16000.0]
+        },
+        {
+         "area_no": 13,
+         "size": -7200.0,
+         "model_name": "pd001_m13",
+         "connect_pos": [0.0, 0.0, -28000.0]
+        },
+        {
+         "area_no": 5,
+         "size": -5800.0,
+         "model_name": "pd001_m05",
+         "connect_pos": [0.0, 0.0, -35200.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 514,
+       "stage_no_name": "Howling Wind Cave",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -4200.0,
+         "model_name": "pd001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 17,
+         "size": -7800.0,
+         "model_name": "pd001_m17",
+         "connect_pos": [0.0, 0.0, -4200.0]
+        },
+        {
+         "area_no": 10,
+         "size": -12000.0,
+         "model_name": "pd001_m10",
+         "connect_pos": [0.0, 0.0, -12000.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8500.0,
+         "model_name": "pd001_m07",
+         "connect_pos": [0.0, 0.0, -24000.0]
+        },
+        {
+         "area_no": 6,
+         "size": -7000.0,
+         "model_name": "pd001_m06",
+         "connect_pos": [0.0, 0.0, -32500.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 515,
+       "stage_no_name": "Cliff Tunnels",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -4200.0,
+         "model_name": "pd001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 15,
+         "size": -8100.0,
+         "model_name": "pd001_m15",
+         "connect_pos": [0.0, 0.0, -4200.0]
+        },
+        {
+         "area_no": 16,
+         "size": -6200.0,
+         "model_name": "pd001_m16",
+         "connect_pos": [0.0, 0.0, -12300.0]
+        },
+        {
+         "area_no": 17,
+         "size": -7800.0,
+         "model_name": "pd001_m17",
+         "connect_pos": [0.0, 0.0, -18500.0]
+        },
+        {
+         "area_no": 3,
+         "size": -7500.0,
+         "model_name": "pd001_m03",
+         "connect_pos": [0.0, 0.0, -26300.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 516,
+       "stage_no_name": "Volden Narrow Tunnels",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 6,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -8000.0,
+         "model_name": "pd001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 17,
+         "size": -7800.0,
+         "model_name": "pd001_m17",
+         "connect_pos": [0.0, 0.0, -8000.0]
+        },
+        {
+         "area_no": 16,
+         "size": -6200.0,
+         "model_name": "pd001_m16",
+         "connect_pos": [0.0, 0.0, -15800.0]
+        },
+        {
+         "area_no": 9,
+         "size": -7200.0,
+         "model_name": "pd001_m09",
+         "connect_pos": [0.0, 0.0, -22000.0]
+        },
+        {
+         "area_no": 12,
+         "size": -8000.0,
+         "model_name": "pd001_m12",
+         "connect_pos": [0.0, 0.0, -29200.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7600.0,
+         "model_name": "pd001_m04",
+         "connect_pos": [0.0, 0.0, -37200.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 517,
+       "stage_no_name": "Bandit Hideout",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -4200.0,
+         "model_name": "pd001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8500.0,
+         "model_name": "pd001_m07",
+         "connect_pos": [0.0, 0.0, -4200.0]
+        },
+        {
+         "area_no": 8,
+         "size": -6400.0,
+         "model_name": "pd001_m08",
+         "connect_pos": [0.0, 0.0, -12700.0]
+        },
+        {
+         "area_no": 16,
+         "size": -6200.0,
+         "model_name": "pd001_m16",
+         "connect_pos": [0.0, 0.0, -19100.0]
+        },
+        {
+         "area_no": 3,
+         "size": -7500.0,
+         "model_name": "pd001_m03",
+         "connect_pos": [0.0, 0.0, -25300.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 518,
+       "stage_no_name": "Fiend's Cavern",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -8000.0,
+         "model_name": "pd001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 2,
+         "size": -7500.0,
+         "model_name": "pd001_m02",
+         "connect_pos": [0.0, 0.0, -8000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 519,
+       "stage_no_name": "Southern Wall Fissure",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 9,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -4200.0,
+         "model_name": "pd001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 11,
+         "size": -8000.0,
+         "model_name": "pd001_m11",
+         "connect_pos": [0.0, 0.0, -4200.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8500.0,
+         "model_name": "pd001_m07",
+         "connect_pos": [0.0, 0.0, -12200.0]
+        },
+        {
+         "area_no": 10,
+         "size": -12000.0,
+         "model_name": "pd001_m10",
+         "connect_pos": [0.0, 0.0, -20700.0]
+        },
+        {
+         "area_no": 9,
+         "size": -7200.0,
+         "model_name": "pd001_m09",
+         "connect_pos": [0.0, 0.0, -32700.0]
+        },
+        {
+         "area_no": 17,
+         "size": -7800.0,
+         "model_name": "pd001_m17",
+         "connect_pos": [0.0, 0.0, -39900.0]
+        },
+        {
+         "area_no": 12,
+         "size": -8000.0,
+         "model_name": "pd001_m12",
+         "connect_pos": [0.0, 0.0, -47700.0]
+        },
+        {
+         "area_no": 11,
+         "size": -8000.0,
+         "model_name": "pd001_m11",
+         "connect_pos": [0.0, 0.0, -55700.0]
+        },
+        {
+         "area_no": 6,
+         "size": -7000.0,
+         "model_name": "pd001_m06",
+         "connect_pos": [0.0, 0.0, -63700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 520,
+       "stage_no_name": "Secret Bowmaker's Home",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 4,
+         "size": -19000.0,
+         "model_name": "pd002_m04",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 521,
+       "stage_no_name": "Le Karvas Patiro",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 3,
+         "size": -19000.0,
+         "model_name": "pd002_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -11000.0,
+         "model_name": "pd002_m05",
+         "connect_pos": [0.0, 0.0, -19000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 522,
+       "stage_no_name": "Le Karvas Lotana",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -23000.0,
+         "model_name": "pd002_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -11000.0,
+         "model_name": "pd002_m05",
+         "connect_pos": [0.0, 0.0, -23000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 523,
+       "stage_no_name": "Le Karvas Salto",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -16000.0,
+         "model_name": "pd002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": -12000.0,
+         "model_name": "pd002_m06",
+         "connect_pos": [0.0, 0.0, -16000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 524,
+       "stage_no_name": "Le Karvas Arma",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 2,
+         "size": -28000.0,
+         "model_name": "pd002_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": -12000.0,
+         "model_name": "pd002_m10",
+         "connect_pos": [0.0, 0.0, -28000.0]
+        },
+        {
+         "area_no": 8,
+         "size": -11000.0,
+         "model_name": "pd002_m08",
+         "connect_pos": [0.0, 0.0, -40000.0]
+        },
+        {
+         "area_no": 6,
+         "size": -12000.0,
+         "model_name": "pd002_m06",
+         "connect_pos": [0.0, 0.0, -51000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 525,
+       "stage_no_name": "Dark Green Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 3,
+         "size": -19000.0,
+         "model_name": "pd002_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": -12000.0,
+         "model_name": "pd002_m06",
+         "connect_pos": [0.0, 0.0, -19000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 526,
+       "stage_no_name": "Sacred Spring Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -16000.0,
+         "model_name": "pd002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -11000.0,
+         "model_name": "pd002_m05",
+         "connect_pos": [0.0, 0.0, -16000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 527,
+       "stage_no_name": "Greenleaf Terrace",
+       "stage_no_area_name": "Mysree Grove",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -23000.0,
+         "model_name": "pd002_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": -12000.0,
+         "model_name": "pd002_m10",
+         "connect_pos": [0.0, 0.0, -23000.0]
+        },
+        {
+         "area_no": 6,
+         "size": -12000.0,
+         "model_name": "pd002_m06",
+         "connect_pos": [0.0, 0.0, -35000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 528,
+       "stage_no_name": "Sunset Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -23000.0,
+         "model_name": "pd002_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 9,
+         "size": -11000.0,
+         "model_name": "pd002_m09",
+         "connect_pos": [0.0, 0.0, -23000.0]
+        },
+        {
+         "area_no": 6,
+         "size": -12000.0,
+         "model_name": "pd002_m06",
+         "connect_pos": [0.0, 0.0, -34000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 529,
+       "stage_no_name": "Moonlight Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 2,
+         "size": -28000.0,
+         "model_name": "pd002_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -11000.0,
+         "model_name": "pd002_m05",
+         "connect_pos": [0.0, 0.0, -28000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 530,
+       "stage_no_name": "Dreed Drainage Channels",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -3000.0,
+         "model_name": "pd003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": -9500.0,
+         "model_name": "pd003_m08",
+         "connect_pos": [0.0, 0.0, -3000.0]
+        },
+        {
+         "area_no": 5,
+         "size": -5000.0,
+         "model_name": "pd003_m05",
+         "connect_pos": [0.0, 0.0, -12500.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 531,
+       "stage_no_name": "Cesspool",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -3000.0,
+         "model_name": "pd003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": -5600.0,
+         "model_name": "pd003_m06",
+         "connect_pos": [0.0, 0.0, -3000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 532,
+       "stage_no_name": "Underground Side Entrance",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 10,
+         "size": -5500.0,
+         "model_name": "pd003_m10",
+         "connect_pos": [0.0, 0.0, -12900.0]
+        },
+        {
+         "area_no": 15,
+         "size": -3000.0,
+         "model_name": "pd003_m15",
+         "connect_pos": [0.0, 0.0, -18400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 533,
+       "stage_no_name": "Foul Water Channel",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -3000.0,
+         "model_name": "pd003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": -5500.0,
+         "model_name": "pd003_m10",
+         "connect_pos": [0.0, 0.0, -3000.0]
+        },
+        {
+         "area_no": 11,
+         "size": -4600.0,
+         "model_name": "pd003_m11",
+         "connect_pos": [0.0, 0.0, -8500.0]
+        },
+        {
+         "area_no": 5,
+         "size": -5000.0,
+         "model_name": "pd003_m05",
+         "connect_pos": [0.0, 0.0, -13100.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 534,
+       "stage_no_name": "North Drainage Channel",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 9,
+         "size": -6400.0,
+         "model_name": "pd003_m09",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 2,
+         "size": -6900.0,
+         "model_name": "pd003_m02",
+         "connect_pos": [0.0, 0.0, -11800.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 535,
+       "stage_no_name": "Knights' Old Route",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -3000.0,
+         "model_name": "pd003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 7,
+         "size": -7600.0,
+         "model_name": "pd003_m07",
+         "connect_pos": [0.0, 0.0, -3000.0]
+        },
+        {
+         "area_no": 12,
+         "size": -7700.0,
+         "model_name": "pd003_m12",
+         "connect_pos": [0.0, 0.0, -10600.0]
+        },
+        {
+         "area_no": 16,
+         "size": -5000.0,
+         "model_name": "pd003_m16",
+         "connect_pos": [0.0, 0.0, -18300.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 536,
+       "stage_no_name": "Balcony",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -6600.0,
+         "model_name": "pd003_m04",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 537,
+       "stage_no_name": "Purified Water Section",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": -9500.0,
+         "model_name": "pd003_m08",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 6,
+         "size": -5600.0,
+         "model_name": "pd003_m06",
+         "connect_pos": [0.0, 0.0, -14900.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 538,
+       "stage_no_name": "Knights' Old Storehouse",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 12,
+         "size": -7700.0,
+         "model_name": "pd003_m12",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 2,
+         "size": -6900.0,
+         "model_name": "pd003_m02",
+         "connect_pos": [0.0, 0.0, -13100.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 539,
+       "stage_no_name": "Lakeside Cellar",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -6600.0,
+         "model_name": "pd003_m04",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 540,
+       "stage_no_name": "Fort's Old Well",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2300.0,
+         "model_name": "pd004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 541,
+       "stage_no_name": "Tel's Withered Well",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -4000.0,
+         "model_name": "pd004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7300.0,
+         "model_name": "pd004_m04",
+         "connect_pos": [0.0, 0.0, -4000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 542,
+       "stage_no_name": "Village's Abandoned Well",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2300.0,
+         "model_name": "pd004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 543,
+       "stage_no_name": "旧鉱泉湧き口〈128〉",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 2,
+         "size": -3400.0,
+         "model_name": "pd004_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6500.0,
+         "model_name": "pd004_m03",
+         "connect_pos": [0.0, 0.0, -3400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 544,
+       "stage_no_name": "Common Waterhole",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2300.0,
+         "model_name": "pd004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 545,
+       "stage_no_name": "Decaying Well",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -4000.0,
+         "model_name": "pd004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6500.0,
+         "model_name": "pd004_m03",
+         "connect_pos": [0.0, 0.0, -4000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 546,
+       "stage_no_name": "Keening Well",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 2,
+         "size": -3400.0,
+         "model_name": "pd004_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -6600.0,
+         "model_name": "pd004_m05",
+         "connect_pos": [0.0, 0.0, -3400.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7300.0,
+         "model_name": "pd004_m04",
+         "connect_pos": [0.0, 0.0, -10000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 547,
+       "stage_no_name": "Sage's Old Well",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -4000.0,
+         "model_name": "pd004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7300.0,
+         "model_name": "pd004_m04",
+         "connect_pos": [0.0, 0.0, -4000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 548,
+       "stage_no_name": "Lighthouse Old Well",
+       "stage_no_area_name": "Breya Coast",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -4000.0,
+         "model_name": "pd004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -6600.0,
+         "model_name": "pd004_m05",
+         "connect_pos": [0.0, 0.0, -4000.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7300.0,
+         "model_name": "pd004_m04",
+         "connect_pos": [0.0, 0.0, -10600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 549,
+       "stage_no_name": "Abandoned Well on Hidell Road",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -4000.0,
+         "model_name": "pd004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6500.0,
+         "model_name": "pd004_m03",
+         "connect_pos": [0.0, 0.0, -4000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 550,
+       "stage_no_name": "Training Chapel",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 3080,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2400.0,
+         "model_name": "pd005_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 2,
+         "size": -3400.0,
+         "model_name": "pd005_m02",
+         "connect_pos": [0.0, 0.0, -2400.0]
+        },
+        {
+         "area_no": 1,
+         "size": -6800.0,
+         "model_name": "pd005_m01",
+         "connect_pos": [0.0, 0.0, -5800.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 551,
+       "stage_no_name": "Valley Chapel",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 3080,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2400.0,
+         "model_name": "pd005_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 3,
+         "size": -4300.0,
+         "model_name": "pd005_m03",
+         "connect_pos": [0.0, 0.0, -2400.0]
+        },
+        {
+         "area_no": 1,
+         "size": -6800.0,
+         "model_name": "pd005_m01",
+         "connect_pos": [0.0, 0.0, -6700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 552,
+       "stage_no_name": "Mysree Grove Shrine",
+       "stage_no_area_name": "Mysree Grove",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 3080,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2400.0,
+         "model_name": "pd005_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 1,
+         "size": -6800.0,
+         "model_name": "pd005_m01",
+         "connect_pos": [0.0, 0.0, -2400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 553,
+       "stage_no_name": "Summit Chapel",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 3080,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2400.0,
+         "model_name": "pd005_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 2,
+         "size": -3400.0,
+         "model_name": "pd005_m02",
+         "connect_pos": [0.0, 0.0, -2400.0]
+        },
+        {
+         "area_no": 3,
+         "size": -4300.0,
+         "model_name": "pd005_m03",
+         "connect_pos": [0.0, 0.0, -5800.0]
+        },
+        {
+         "area_no": 1,
+         "size": -6800.0,
+         "model_name": "pd005_m01",
+         "connect_pos": [0.0, 0.0, -10100.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 554,
+       "stage_no_name": "Zandora Wastelands Shrine",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 3080,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2400.0,
+         "model_name": "pd005_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 2,
+         "size": -3400.0,
+         "model_name": "pd005_m02",
+         "connect_pos": [0.0, 0.0, -2400.0]
+        },
+        {
+         "area_no": 1,
+         "size": -6800.0,
+         "model_name": "pd005_m01",
+         "connect_pos": [0.0, 0.0, -5800.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 560,
+       "stage_no_name": "The Rift",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 72,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -17200.0,
+         "model_name": "pd006_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": -9000.0,
+         "model_name": "pd006_m08",
+         "connect_pos": [0.0, 0.0, -17200.0]
+        },
+        {
+         "area_no": 4,
+         "size": -19500.0,
+         "model_name": "pd006_m04",
+         "connect_pos": [0.0, 0.0, -26200.0]
+        },
+        {
+         "area_no": 2,
+         "size": -14400.0,
+         "model_name": "pd006_m02",
+         "connect_pos": [0.0, 0.0, -45700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 562,
+       "stage_no_name": "The Rift",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -17200.0,
+         "model_name": "pd006_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": -9000.0,
+         "model_name": "pd006_m08",
+         "connect_pos": [0.0, 0.0, -17200.0]
+        },
+        {
+         "area_no": 7,
+         "size": -20000.0,
+         "model_name": "pd006_m07",
+         "connect_pos": [0.0, 0.0, -26200.0]
+        },
+        {
+         "area_no": 4,
+         "size": -19500.0,
+         "model_name": "pd006_m04",
+         "connect_pos": [0.0, 0.0, -46200.0]
+        },
+        {
+         "area_no": 2,
+         "size": -14400.0,
+         "model_name": "pd006_m02",
+         "connect_pos": [0.0, 0.0, -65700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 570,
+       "stage_no_name": "The Ark",
+       "parts_num": 5,
+       "offset_y": -900.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 7,
+         "size": -13300.0,
+         "model_name": "pd007_m02",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -12200.0,
+         "model_name": "pd007_m12",
+         "connect_pos": [0.0, -900.0, -13300.0]
+        },
+        {
+         "area_no": 1,
+         "size": -17300.0,
+         "model_name": "pd007_m06",
+         "connect_pos": [0.0, -1800.0, -25500.0]
+        },
+        {
+         "area_no": 2,
+         "size": -16700.0,
+         "model_name": "pd007_m07",
+         "connect_pos": [0.0, -2700.0, -42800.0]
+        },
+        {
+         "area_no": 0,
+         "size": -11600.0,
+         "model_name": "pd007_m04",
+         "connect_pos": [0.0, -3600.0, -59500.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 571,
+       "stage_no_name": "The Second Ark",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 4,
+       "offset_y": -900.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 11,
+         "size": -17000.0,
+         "model_name": "pd007_m03",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 12,
+         "size": -15500.0,
+         "model_name": "pd007_m08",
+         "connect_pos": [0.0, -900.0, -17000.0]
+        },
+        {
+         "area_no": 6,
+         "size": -7200.0,
+         "model_name": "pd007_m09",
+         "connect_pos": [0.0, -1800.0, -32500.0]
+        },
+        {
+         "area_no": 5,
+         "size": -18400.0,
+         "model_name": "pd007_m05",
+         "connect_pos": [0.0, -2700.0, -39700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 572,
+       "stage_no_name": "The Third Ark",
+       "parts_num": 6,
+       "offset_y": -900.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 9,
+         "size": -13300.0,
+         "model_name": "pd007_m01",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 2,
+         "size": -16700.0,
+         "model_name": "pd007_m07",
+         "connect_pos": [0.0, -900.0, -13300.0]
+        },
+        {
+         "area_no": 4,
+         "size": -12200.0,
+         "model_name": "pd007_m12",
+         "connect_pos": [0.0, -1800.0, -30000.0]
+        },
+        {
+         "area_no": 10,
+         "size": -18600.0,
+         "model_name": "pd007_m10",
+         "connect_pos": [0.0, -2700.0, -42200.0]
+        },
+        {
+         "area_no": 3,
+         "size": -11200.0,
+         "model_name": "pd007_m11",
+         "connect_pos": [0.0, -3600.0, -60800.0]
+        },
+        {
+         "area_no": 5,
+         "size": -18400.0,
+         "model_name": "pd007_m05",
+         "connect_pos": [0.0, -4500.0, -72000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 580,
+       "stage_no_name": "Lakebottom Connecting Passage",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 9,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -3000.0,
+         "model_name": "pd003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 11,
+         "size": -4600.0,
+         "model_name": "pd003_m11",
+         "connect_pos": [0.0, 0.0, -3000.0]
+        },
+        {
+         "area_no": 10,
+         "size": -5500.0,
+         "model_name": "pd003_m10",
+         "connect_pos": [0.0, 0.0, -7600.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6000.0,
+         "model_name": "pd003_m03",
+         "connect_pos": [0.0, 0.0, -13100.0]
+        },
+        {
+         "area_no": 13,
+         "size": -6000.0,
+         "model_name": "pd003_m13",
+         "connect_pos": [0.0, 0.0, -19100.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -25100.0]
+        },
+        {
+         "area_no": 7,
+         "size": -7600.0,
+         "model_name": "pd003_m07",
+         "connect_pos": [0.0, 0.0, -32600.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -40200.0]
+        },
+        {
+         "area_no": 15,
+         "size": -3000.0,
+         "model_name": "pd003_m15",
+         "connect_pos": [0.0, 0.0, -47700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 581,
+       "stage_no_name": "War Demons' Hideout",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 6,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -3000.0,
+         "model_name": "pd003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -3000.0]
+        },
+        {
+         "area_no": 11,
+         "size": -4600.0,
+         "model_name": "pd003_m11",
+         "connect_pos": [0.0, 0.0, -10500.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -15100.0]
+        },
+        {
+         "area_no": 12,
+         "size": -7700.0,
+         "model_name": "pd003_m12",
+         "connect_pos": [0.0, 0.0, -22600.0]
+        },
+        {
+         "area_no": 4,
+         "size": -6600.0,
+         "model_name": "pd003_m04",
+         "connect_pos": [0.0, 0.0, -30300.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 582,
+       "stage_no_name": "Dreed Waterway Ruins",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": -5500.0,
+         "model_name": "pd003_m10",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -10900.0]
+        },
+        {
+         "area_no": 5,
+         "size": -5000.0,
+         "model_name": "pd003_m05",
+         "connect_pos": [0.0, 0.0, -18400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 583,
+       "stage_no_name": "Kinoza Flood Control Channel",
+       "stage_no_area_name": "Volden Mines",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 11,
+         "size": -4600.0,
+         "model_name": "pd003_m11",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 13,
+         "size": -6000.0,
+         "model_name": "pd003_m13",
+         "connect_pos": [0.0, 0.0, -10000.0]
+        },
+        {
+         "area_no": 9,
+         "size": -6400.0,
+         "model_name": "pd003_m09",
+         "connect_pos": [0.0, 0.0, -16000.0]
+        },
+        {
+         "area_no": 6,
+         "size": -5600.0,
+         "model_name": "pd003_m06",
+         "connect_pos": [0.0, 0.0, -22400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 584,
+       "stage_no_name": "Lynwood Underground Waterway",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -3000.0,
+         "model_name": "pd003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6000.0,
+         "model_name": "pd003_m03",
+         "connect_pos": [0.0, 0.0, -3000.0]
+        },
+        {
+         "area_no": 12,
+         "size": -7700.0,
+         "model_name": "pd003_m12",
+         "connect_pos": [0.0, 0.0, -9000.0]
+        },
+        {
+         "area_no": 7,
+         "size": -7600.0,
+         "model_name": "pd003_m07",
+         "connect_pos": [0.0, 0.0, -16700.0]
+        },
+        {
+         "area_no": 5,
+         "size": -5000.0,
+         "model_name": "pd003_m05",
+         "connect_pos": [0.0, 0.0, -24300.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 585,
+       "stage_no_name": "Knights' Old Guardhouse",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 13,
+         "size": -6000.0,
+         "model_name": "pd003_m13",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 2,
+         "size": -6900.0,
+         "model_name": "pd003_m02",
+         "connect_pos": [0.0, 0.0, -11400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 586,
+       "stage_no_name": "Betland Underground Passage",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 11,
+         "size": -4600.0,
+         "model_name": "pd003_m11",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 13,
+         "size": -6000.0,
+         "model_name": "pd003_m13",
+         "connect_pos": [0.0, 0.0, -10000.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -16000.0]
+        },
+        {
+         "area_no": 16,
+         "size": -5000.0,
+         "model_name": "pd003_m16",
+         "connect_pos": [0.0, 0.0, -23500.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 587,
+       "stage_no_name": "Tegor Flood Control Channel",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 6,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 7,
+         "size": -7600.0,
+         "model_name": "pd003_m07",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 13,
+         "size": -6000.0,
+         "model_name": "pd003_m13",
+         "connect_pos": [0.0, 0.0, -13000.0]
+        },
+        {
+         "area_no": 8,
+         "size": -9500.0,
+         "model_name": "pd003_m08",
+         "connect_pos": [0.0, 0.0, -19000.0]
+        },
+        {
+         "area_no": 9,
+         "size": -6400.0,
+         "model_name": "pd003_m09",
+         "connect_pos": [0.0, 0.0, -28500.0]
+        },
+        {
+         "area_no": 5,
+         "size": -5000.0,
+         "model_name": "pd003_m05",
+         "connect_pos": [0.0, 0.0, -34900.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 588,
+       "stage_no_name": "Mergoda Flood Channels",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 13,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": -5500.0,
+         "model_name": "pd003_m10",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 11,
+         "size": -4600.0,
+         "model_name": "pd003_m11",
+         "connect_pos": [0.0, 0.0, -10900.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6000.0,
+         "model_name": "pd003_m03",
+         "connect_pos": [0.0, 0.0, -15500.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -21500.0]
+        },
+        {
+         "area_no": 7,
+         "size": -7600.0,
+         "model_name": "pd003_m07",
+         "connect_pos": [0.0, 0.0, -29000.0]
+        },
+        {
+         "area_no": 14,
+         "size": -7500.0,
+         "model_name": "pd003_m14",
+         "connect_pos": [0.0, 0.0, -36600.0]
+        },
+        {
+         "area_no": 9,
+         "size": -6400.0,
+         "model_name": "pd003_m09",
+         "connect_pos": [0.0, 0.0, -44100.0]
+        },
+        {
+         "area_no": 13,
+         "size": -6000.0,
+         "model_name": "pd003_m13",
+         "connect_pos": [0.0, 0.0, -50500.0]
+        },
+        {
+         "area_no": 8,
+         "size": -9500.0,
+         "model_name": "pd003_m08",
+         "connect_pos": [0.0, 0.0, -56500.0]
+        },
+        {
+         "area_no": 12,
+         "size": -7700.0,
+         "model_name": "pd003_m12",
+         "connect_pos": [0.0, 0.0, -66000.0]
+        },
+        {
+         "area_no": 10,
+         "size": -5500.0,
+         "model_name": "pd003_m10",
+         "connect_pos": [0.0, 0.0, -73700.0]
+        },
+        {
+         "area_no": 15,
+         "size": -3000.0,
+         "model_name": "pd003_m15",
+         "connect_pos": [0.0, 0.0, -79200.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 589,
+       "stage_no_name": "Blue Waterway",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 6,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -3000.0,
+         "model_name": "pd003_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 9,
+         "size": -6400.0,
+         "model_name": "pd003_m09",
+         "connect_pos": [0.0, 0.0, -3000.0]
+        },
+        {
+         "area_no": 9,
+         "size": -6400.0,
+         "model_name": "pd003_m09",
+         "connect_pos": [0.0, 0.0, -9400.0]
+        },
+        {
+         "area_no": 9,
+         "size": -6400.0,
+         "model_name": "pd003_m09",
+         "connect_pos": [0.0, 0.0, -15800.0]
+        },
+        {
+         "area_no": 7,
+         "size": -7600.0,
+         "model_name": "pd003_m07",
+         "connect_pos": [0.0, 0.0, -22200.0]
+        },
+        {
+         "area_no": 4,
+         "size": -6600.0,
+         "model_name": "pd003_m04",
+         "connect_pos": [0.0, 0.0, -29800.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 590,
+       "stage_no_name": "Mysree Limestone Cave",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 8,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -8000.0,
+         "model_name": "pd001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 14,
+         "size": -8200.0,
+         "model_name": "pd001_m14",
+         "connect_pos": [0.0, 0.0, -8000.0]
+        },
+        {
+         "area_no": 12,
+         "size": -8000.0,
+         "model_name": "pd001_m12",
+         "connect_pos": [0.0, 0.0, -16200.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8500.0,
+         "model_name": "pd001_m07",
+         "connect_pos": [0.0, 0.0, -24200.0]
+        },
+        {
+         "area_no": 8,
+         "size": -6400.0,
+         "model_name": "pd001_m08",
+         "connect_pos": [0.0, 0.0, -32700.0]
+        },
+        {
+         "area_no": 14,
+         "size": -8200.0,
+         "model_name": "pd001_m14",
+         "connect_pos": [0.0, 0.0, -39100.0]
+        },
+        {
+         "area_no": 13,
+         "size": -7200.0,
+         "model_name": "pd001_m13",
+         "connect_pos": [0.0, 0.0, -47300.0]
+        },
+        {
+         "area_no": 2,
+         "size": -7500.0,
+         "model_name": "pd001_m02",
+         "connect_pos": [0.0, 0.0, -54500.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 591,
+       "stage_no_name": "Demon's Den",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -4200.0,
+         "model_name": "pd001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 13,
+         "size": -7200.0,
+         "model_name": "pd001_m13",
+         "connect_pos": [0.0, 0.0, -4200.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7600.0,
+         "model_name": "pd001_m04",
+         "connect_pos": [0.0, 0.0, -11400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 592,
+       "stage_no_name": "Hunters' Secret Passage",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 5,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -8000.0,
+         "model_name": "pd001_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 17,
+         "size": -7800.0,
+         "model_name": "pd001_m17",
+         "connect_pos": [0.0, 0.0, -8000.0]
+        },
+        {
+         "area_no": 11,
+         "size": -8000.0,
+         "model_name": "pd001_m11",
+         "connect_pos": [0.0, 0.0, -15800.0]
+        },
+        {
+         "area_no": 14,
+         "size": -8200.0,
+         "model_name": "pd001_m14",
+         "connect_pos": [0.0, 0.0, -23800.0]
+        },
+        {
+         "area_no": 18,
+         "size": -4200.0,
+         "model_name": "pd001_m18",
+         "connect_pos": [0.0, 0.0, -32000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 700,
+       "stage_no_name": "Sacred Tree Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 3,
+         "size": -19000.0,
+         "model_name": "pd002_m03",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": -12000.0,
+         "model_name": "pd002_m06",
+         "connect_pos": [0.0, 0.0, -19000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 701,
+       "stage_no_name": "Divine Blossom Terrace",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -16000.0,
+         "model_name": "pd002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": -11000.0,
+         "model_name": "pd002_m08",
+         "connect_pos": [0.0, 0.0, -16000.0]
+        },
+        {
+         "area_no": 10,
+         "size": -12000.0,
+         "model_name": "pd002_m10",
+         "connect_pos": [0.0, 0.0, -27000.0]
+        },
+        {
+         "area_no": 6,
+         "size": -12000.0,
+         "model_name": "pd002_m06",
+         "connect_pos": [0.0, 0.0, -39000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 710,
+       "stage_no_name": "Old Underground Laboratory",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -5400.0,
+         "model_name": "pd003_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 12,
+         "size": -7700.0,
+         "model_name": "pd003_m12",
+         "connect_pos": [0.0, 0.0, -5400.0]
+        },
+        {
+         "area_no": 13,
+         "size": -6000.0,
+         "model_name": "pd003_m13",
+         "connect_pos": [0.0, 0.0, -13100.0]
+        },
+        {
+         "area_no": 4,
+         "size": -6600.0,
+         "model_name": "pd003_m04",
+         "connect_pos": [0.0, 0.0, -19100.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 720,
+       "stage_no_name": "Sealed Old Well",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 2,
+         "size": -3400.0,
+         "model_name": "pd004_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7300.0,
+         "model_name": "pd004_m04",
+         "connect_pos": [0.0, 0.0, -3400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 721,
+       "stage_no_name": "Partly-Dug Well",
+       "stage_no_area_name": "Dowe Valley",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 2,
+         "size": -3400.0,
+         "model_name": "pd004_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -6600.0,
+         "model_name": "pd004_m05",
+         "connect_pos": [0.0, 0.0, -3400.0]
+        },
+        {
+         "area_no": 5,
+         "size": -6600.0,
+         "model_name": "pd004_m05",
+         "connect_pos": [0.0, 0.0, -10000.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6500.0,
+         "model_name": "pd004_m03",
+         "connect_pos": [0.0, 0.0, -16600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 722,
+       "stage_no_name": "Groaning Old Well",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 2,
+         "size": -3400.0,
+         "model_name": "pd004_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7300.0,
+         "model_name": "pd004_m04",
+         "connect_pos": [0.0, 0.0, -3400.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 723,
+       "stage_no_name": "Neophyte's Cellar",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2300.0,
+         "model_name": "pd004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 724,
+       "stage_no_name": "Water Channel Ruins",
+       "stage_no_area_name": "Eastern Zandora",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -4000.0,
+         "model_name": "pd004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -6600.0,
+         "model_name": "pd004_m05",
+         "connect_pos": [0.0, 0.0, -4000.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6500.0,
+         "model_name": "pd004_m03",
+         "connect_pos": [0.0, 0.0, -10600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 725,
+       "stage_no_name": "Deep Water's Edge",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 3,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -4000.0,
+         "model_name": "pd004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": -6600.0,
+         "model_name": "pd004_m05",
+         "connect_pos": [0.0, 0.0, -4000.0]
+        },
+        {
+         "area_no": 3,
+         "size": -6500.0,
+         "model_name": "pd004_m03",
+         "connect_pos": [0.0, 0.0, -10600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 726,
+       "stage_no_name": "Bower Old Well",
+       "stage_no_area_name": "Mysree Grove",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2300.0,
+         "model_name": "pd004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 727,
+       "stage_no_name": "Fairy's Withered Well",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 2,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 1,
+         "size": -4000.0,
+         "model_name": "pd004_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -7300.0,
+         "model_name": "pd004_m04",
+         "connect_pos": [0.0, 0.0, -4000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 730,
+       "stage_no_name": "Underground Crypt",
+       "stage_no_area_name": "Northern Betland Plains",
+       "parts_num": 4,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 15,
+         "size": -7300.0,
+         "model_name": "pd000_m15",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -8200.0,
+         "model_name": "pd000_m04",
+         "connect_pos": [0.0, -400.0, -7300.0]
+        },
+        {
+         "area_no": 11,
+         "size": -7200.0,
+         "model_name": "pd000_m11",
+         "connect_pos": [0.0, -800.0, -15500.0]
+        },
+        {
+         "area_no": 1,
+         "size": -5200.0,
+         "model_name": "pd000_m01",
+         "connect_pos": [0.0, -1200.0, -22700.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 101,
+       "stage_no_name": "Battlefield outside Gritten Fort",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 24,
+       "offset_y": 0.0,
+       "stage_flag": 34,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "ma000_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 1,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 2,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 3,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 5,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 7,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 9,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 11,
+         "size": 0.0,
+         "model_name": "ja000_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 12,
+         "size": 0.0,
+         "model_name": "ja001_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 13,
+         "size": 0.0,
+         "model_name": "ja002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 14,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 15,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 16,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 17,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 18,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 19,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 20,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 21,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 22,
+         "size": 0.0,
+         "model_name": "",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 23,
+         "size": 0.0,
+         "model_name": "ja012_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 728,
+       "stage_no_name": "旧水汲み場〈231〉",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -2300.0,
+         "model_name": "pd004_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 625,
+       "stage_no_name": "Mergoda Residential Area",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 9216,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm002_m02",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 731,
+       "stage_no_name": "Hidell Catacombs Depths",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 5,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 18,
+         "size": -6700.0,
+         "model_name": "pd000_m18",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 9,
+         "size": -7200.0,
+         "model_name": "pd000_m09",
+         "connect_pos": [0.0, -400.0, -6700.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8100.0,
+         "model_name": "pd000_m07",
+         "connect_pos": [0.0, -800.0, -13900.0]
+        },
+        {
+         "area_no": 11,
+         "size": -7200.0,
+         "model_name": "pd000_m11",
+         "connect_pos": [0.0, -1200.0, -22000.0]
+        },
+        {
+         "area_no": 2,
+         "size": -10600.0,
+         "model_name": "pd000_m02",
+         "connect_pos": [0.0, -1600.0, -29200.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 732,
+       "stage_no_name": "Hidell Catacombs Innermost Depths",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 5,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 13,
+         "size": -8400.0,
+         "model_name": "pd000_m13",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 10,
+         "size": -15100.0,
+         "model_name": "pd000_m10",
+         "connect_pos": [0.0, -400.0, -8400.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8100.0,
+         "model_name": "pd000_m07",
+         "connect_pos": [0.0, -800.0, -23500.0]
+        },
+        {
+         "area_no": 12,
+         "size": -11000.0,
+         "model_name": "pd000_m12",
+         "connect_pos": [0.0, -1200.0, -31600.0]
+        },
+        {
+         "area_no": 0,
+         "size": -9900.0,
+         "model_name": "pd000_m00",
+         "connect_pos": [0.0, -1600.0, -42600.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 576,
+       "stage_no_name": "The Ark",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 4,
+       "offset_y": -900.0,
+       "stage_flag": 1032,
+       "n_array": [
+        {
+         "area_no": 7,
+         "size": -13300.0,
+         "model_name": "pd007_m02",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 4,
+         "size": -12200.0,
+         "model_name": "pd007_m12",
+         "connect_pos": [0.0, -900.0, -13300.0]
+        },
+        {
+         "area_no": 2,
+         "size": -16700.0,
+         "model_name": "pd007_m07",
+         "connect_pos": [0.0, -1800.0, -25500.0]
+        },
+        {
+         "area_no": 0,
+         "size": -11600.0,
+         "model_name": "pd007_m04",
+         "connect_pos": [0.0, -2700.0, -42200.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 419,
+       "stage_no_name": "Ancient Place of Rituals",
+       "stage_no_area_name": "Mysree Forest",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm113_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 420,
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm110_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 421,
+       "stage_no_name": "Mergoda Ruins: Royal Palace Level",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm110_m01",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 422,
+       "stage_no_name": "The Golden Palace",
+       "stage_no_area_name": "Mergoda Ruins",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm109_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 702,
+       "stage_no_name": "青静の遺跡〈290〉",
+       "stage_no_area_name": "Deenan Woods",
+       "parts_num": 4,
+       "offset_y": 0.0,
+       "stage_flag": 8,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": -16000.0,
+         "model_name": "pd002_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        },
+        {
+         "area_no": 8,
+         "size": -11000.0,
+         "model_name": "pd002_m08",
+         "connect_pos": [0.0, 0.0, -16000.0]
+        },
+        {
+         "area_no": 10,
+         "size": -12000.0,
+         "model_name": "pd002_m10",
+         "connect_pos": [0.0, 0.0, -27000.0]
+        },
+        {
+         "area_no": 6,
+         "size": -12000.0,
+         "model_name": "pd002_m06",
+         "connect_pos": [0.0, 0.0, -39000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 733,
+       "stage_no_name": "冥き大地下墓地〈293〉",
+       "stage_no_area_name": "Hidell Plains",
+       "parts_num": 6,
+       "offset_y": -400.0,
+       "stage_flag": 2056,
+       "n_array": [
+        {
+         "area_no": 15,
+         "size": -7300.0,
+         "model_name": "pd000_m15",
+         "connect_pos": [0.0, -0.0, 0.0]
+        },
+        {
+         "area_no": 6,
+         "size": -6400.0,
+         "model_name": "pd000_m06",
+         "connect_pos": [0.0, -400.0, -7300.0]
+        },
+        {
+         "area_no": 7,
+         "size": -8100.0,
+         "model_name": "pd000_m07",
+         "connect_pos": [0.0, -800.0, -13700.0]
+        },
+        {
+         "area_no": 4,
+         "size": -8200.0,
+         "model_name": "pd000_m04",
+         "connect_pos": [0.0, -1200.0, -21800.0]
+        },
+        {
+         "area_no": 8,
+         "size": -15000.0,
+         "model_name": "pd000_m08",
+         "connect_pos": [0.0, -1600.0, -30000.0]
+        },
+        {
+         "area_no": 1,
+         "size": -5200.0,
+         "model_name": "pd000_m01",
+         "connect_pos": [0.0, -2000.0, -45000.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 423,
+       "stage_no_name": "Gritten Fort",
+       "stage_no_area_name": "Betland Plains",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 0,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm105_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      },
+      {
+       "stage_no": 424,
+       "stage_no_name": "Mergoda Security District",
+       "stage_no_area_name": "Zandora Wastelands",
+       "parts_num": 1,
+       "offset_y": 0.0,
+       "stage_flag": 16,
+       "n_array": [
+        {
+         "area_no": 0,
+         "size": 0.0,
+         "model_name": "rm111_m00",
+         "connect_pos": [0.0, 0.0, 0.0]
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

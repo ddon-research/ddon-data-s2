@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "daca91eb0f3b9f4f26a7b0ff05718abbc4c87f442e8ed53e8eb313d009282d96"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3540947332,
+       "hash_b": 613843457,
+       "name": "q60120002_00_52",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3540947332,
+       "hash_b": 613843457,
+       "name": "q60120002_00_52",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 903736847,
+       "hash_b": 438862062,
+       "name": "q60120002_00_1451",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1179804375,
+       "hash_b": 3799265839,
+       "name": "q60120002_00_1452",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3725059232,
+       "hash_b": 3049235344,
+       "name": "q60120002_00_1453",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mergoda Ruins Trial: The Secret Arts' Lost Progeny",
+      "亡都メルゴダの問題解決のため\r\n王宮層メルガン・アルケミデアに向かい\r\n脅威の源を排除する",
+      "王宮層メルガン・アルケミデアで脅威の源を探る",
+      "脅威の源クローン・ズールを討伐する",
+      "Report to Beatrix in Mergoda Residential Area"
+     ]
+    }
+   }
+  }
+ }
+}

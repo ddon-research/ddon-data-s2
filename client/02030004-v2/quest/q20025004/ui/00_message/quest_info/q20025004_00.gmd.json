@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ed36504db1c0bebbf7be652797ff2083fbeca8679fa7f3b675c544d231f7efd8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2881649153,
+       "hash_b": 2576873365,
+       "name": "q20025004_00_89",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2881649153,
+       "hash_b": 2576873365,
+       "name": "q20025004_00_89",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2881649153,
+       "hash_b": 2576873365,
+       "name": "q20025004_00_89",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2881649153,
+       "hash_b": 2576873365,
+       "name": "q20025004_00_89",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3884005242,
+       "hash_b": 925087043,
+       "name": "q20025004_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Silver Fiend (他クエで名称流用中)",
+      "Defeat the enemy encountered",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "騎士団に入りまだ１ヵ月ですが\r\n気合いは高まるばかりです！\r\n命じられた観察眼の鍛錬も欠かしておりません！\r\nおかげで本日も、憎き魔物どもとおぼしき気配を\r\n察知することができました！\r\n速やかに報告し、対策を講じたいと思います！",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

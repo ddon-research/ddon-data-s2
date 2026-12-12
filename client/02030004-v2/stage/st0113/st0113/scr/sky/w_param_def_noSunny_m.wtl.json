@@ -1,0 +1,98 @@
+{
+ "class": "rWeatherParamInfoTbl",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "weather_param_info_tbl": {
+    "V12": {
+     "records": [
+      {
+       "weather_param_sun_color": [14.460001, 15.0, 13.500002],
+       "weather_param_mie_scattering": [7.554876, 7.554876, 7.554876],
+       "weather_param_mie_density": 1.0,
+       "weather_param_cloud_height": 3000.0,
+       "weather_param_cloudiness": 0.15,
+       "weather_param_cloud_thickness": 100.0,
+       "weather_param_cloud_scattering": 0.2,
+       "weather_param_cloud_eccentricity": 0.4,
+       "weather_param_sun_intensity_rate": 1.0,
+       "weather_param_env_map_base_scale": 0.5,
+       "weather_param_fog_density": 0.9,
+       "weather_param_moon_l_rate": 1.0,
+       "weather_id": 2,
+       "weather_sound_volume": 0.5,
+       "weather_star_intensity": 30.0,
+       "light_main_intensity_scale": 3.6,
+       "light_main_satuation_scale": 1.0,
+       "light_sub_day_color": [0.05, 0.105, 0.15],
+       "light_hemi_day_color": [0.21, 0.336, 0.39],
+       "light_hemi_day_rev_color": [0.042, 0.0672, 0.078],
+       "mp_fog_param": {
+        "class": "rWeatherFogInfo",
+        "path": "scr\\sky\\fog_def_m_c"
+       },
+       "clouds": [
+        {
+         "mp_model": {
+          "class": "rModel",
+          "path": "scr\\sky\\sky_cloudy"
+         },
+         "color_type": 0,
+         "sun_color_scale": 0.1,
+         "saturation_scale": 0.2,
+         "intensity_scale": 1.0,
+         "fog_mul_rate": 1.0,
+         "fog_add_rate": 1.0,
+         "view_type": 0
+        }
+       ]
+      },
+      {
+       "weather_param_sun_color": [8.1, 8.460002, 9.0],
+       "weather_param_mie_scattering": [7.554877, 7.554877, 7.554877],
+       "weather_param_mie_density": 1.0,
+       "weather_param_cloud_height": 3000.0,
+       "weather_param_cloudiness": 0.75,
+       "weather_param_cloud_thickness": 120.0,
+       "weather_param_cloud_scattering": 0.3,
+       "weather_param_cloud_eccentricity": 0.4,
+       "weather_param_sun_intensity_rate": 1.0,
+       "weather_param_env_map_base_scale": 0.25,
+       "weather_param_fog_density": 0.9,
+       "weather_param_moon_l_rate": 0.2,
+       "weather_id": 3,
+       "weather_sound_volume": 0.0,
+       "weather_star_intensity": 1.0,
+       "light_main_intensity_scale": 1.26,
+       "light_main_satuation_scale": 1.0,
+       "light_sub_day_color": [0.0486, 0.06114, 0.0714],
+       "light_hemi_day_color": [0.042, 0.0744, 0.078],
+       "light_hemi_day_rev_color": [0.028, 0.0496, 0.052],
+       "mp_fog_param": {
+        "class": "rWeatherFogInfo",
+        "path": "scr\\sky\\fog_def_m_r"
+       },
+       "clouds": [
+        {
+         "mp_model": {
+          "class": "rModel",
+          "path": "scr\\sky\\sky_cloudy"
+         },
+         "color_type": 0,
+         "sun_color_scale": 0.1,
+         "saturation_scale": 0.2,
+         "intensity_scale": 1.0,
+         "fog_mul_rate": 1.0,
+         "fog_add_rate": 1.0,
+         "view_type": 0
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

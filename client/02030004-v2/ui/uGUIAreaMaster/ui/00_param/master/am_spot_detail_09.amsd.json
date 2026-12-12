@@ -1,0 +1,1051 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 467,
+       "spot_id_name": "Northern Betland Plains",
+       "item_array": [
+        {
+         "item_id": 7830,
+         "item_id_name": "Energy Liquid•7830",
+         "item_id_description": "液体系のクラフト用素材\r\nエネルギーに満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7848,
+         "item_id_name": "Blue Alluvial Gold•7848",
+         "item_id_description": "砂系のクラフト用素材\r\n青みがかった金属を含んだ細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7969,
+         "item_id_name": "Sequoia Wood•7969",
+         "item_id_description": "木材系のクラフト用素材\r\n非常に大きく育った巨木の木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9064,
+         "item_id_name": "Northern Oregano•9064",
+         "item_id_description": "草花系のクラフト用素材\r\n北部の荒れ地に根付いたハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7990,
+         "item_id_name": "Bluecurrant•7990",
+         "item_id_description": "草花系のクラフト用素材\r\n青い果汁と効能の詰まった小果実",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7997,
+         "item_id_name": "Fiend's Perch•7997",
+         "item_id_description": "キノコ系のクラフト用素材\r\n深い森の奥地にのみ生育する大キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 6,
+         "enemy_group_id_name": "Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 7,
+         "enemy_group_id_name": "Hobgoblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 8,
+         "enemy_group_id_name": "Sling Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 40,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 64,
+         "enemy_group_id_name": "Mist Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 63,
+         "enemy_group_id_name": "Mist Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 61,
+         "enemy_group_id_name": "Mist Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 42,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 76,
+         "enemy_group_id_name": "Armored Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 14,
+         "enemy_group_id_name": "Orc Battler",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 157,
+         "enemy_group_id_name": "Orc Bringer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 158,
+         "enemy_group_id_name": "Orc Trooper",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 114,
+         "enemy_group_id_name": "Rabbit",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 5,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 113,
+         "enemy_group_id_name": "Buck",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 20,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 112,
+         "enemy_group_id_name": "Doe",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 20,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 109,
+         "enemy_group_id_name": "Boar",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 108,
+         "enemy_group_id_name": "Pig",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 10,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 172,
+         "enemy_group_id_name": "Piglet",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 5,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 473,
+       "spot_id_name": "Gardnox Fortress",
+       "item_array": [
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7847,
+         "item_id_name": "Hematite Sand•7847",
+         "item_id_description": "砂系のクラフト用素材\r\n赤みのある鉄分を含んだ硬い砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7862,
+         "item_id_name": "Mithril Ore•7862",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白銀色の輝きを放つ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9064,
+         "item_id_name": "Northern Oregano•9064",
+         "item_id_description": "草花系のクラフト用素材\r\n北部の荒れ地に根付いたハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7978,
+         "item_id_name": "Red Sage•7978",
+         "item_id_description": "草花系のクラフト用素材\r\n鮮やかな赤い葉と薬効をもつハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7997,
+         "item_id_name": "Fiend's Perch•7997",
+         "item_id_description": "キノコ系のクラフト用素材\r\n深い森の奥地にのみ生育する大キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 6,
+         "enemy_group_id_name": "Hobgoblin",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 9,
+         "enemy_group_id_name": "Hobgoblin Leader",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 53,
+         "enemy_group_id_name": "Stout Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 57,
+         "enemy_group_id_name": "Snow Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 69,
+         "enemy_group_id_name": "Worm",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 161,
+         "enemy_group_id_name": "Goblin Bomber",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 76,
+         "enemy_group_id_name": "Armored Cyclops",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 14,
+         "enemy_group_id_name": "Orc Battler",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 157,
+         "enemy_group_id_name": "Orc Bringer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 158,
+         "enemy_group_id_name": "Orc Trooper",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 13,
+         "enemy_group_id_name": "Captain Orc",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 497,
+       "spot_id_name": "Betland Underground Passage",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7852,
+         "item_id_name": "Sandcrystal•7852",
+         "item_id_description": "砂系のクラフト用素材\r\n水晶が砕けてできた透明の粒子",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7848,
+         "item_id_name": "Blue Alluvial Gold•7848",
+         "item_id_description": "砂系のクラフト用素材\r\n青みがかった金属を含んだ細かい砂",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7862,
+         "item_id_name": "Mithril Ore•7862",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白銀色の輝きを放つ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7861,
+         "item_id_name": "Hematite•7861",
+         "item_id_description": "鉱石系のクラフト用素材\r\n赤みを帯びた金属を含む頑丈な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7998,
+         "item_id_name": "Moonlight Mushroom•7998",
+         "item_id_description": "キノコ系のクラフト用素材\r\n暗い場所に育ち淡い光を放つキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 156,
+         "enemy_group_id_name": "Orc Banger",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 14,
+         "enemy_group_id_name": "Orc Battler",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 157,
+         "enemy_group_id_name": "Orc Bringer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 158,
+         "enemy_group_id_name": "Orc Trooper",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 13,
+         "enemy_group_id_name": "Captain Orc",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 110,
+         "enemy_group_id_name": "Giant Rat",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 20,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 498,
+       "spot_id_name": "Underground Crypt",
+       "item_array": [
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 9064,
+         "item_id_name": "Northern Oregano•9064",
+         "item_id_description": "草花系のクラフト用素材\r\n北部の荒れ地に根付いたハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7862,
+         "item_id_name": "Mithril Ore•7862",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白銀色の輝きを放つ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7904,
+         "item_id_name": "Topaz•7904",
+         "item_id_description": "宝石系のクラフト用素材\r\n橙色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7981,
+         "item_id_name": "Moonglow•7981",
+         "item_id_description": "草花系のクラフト用素材\r\n洞窟内など暗いところでのみ自生する",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 40,
+         "enemy_group_id_name": "Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 36,
+         "enemy_group_id_name": "Skeleton Sorcerer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 53,
+         "enemy_group_id_name": "Stout Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 48,
+         "enemy_group_id_name": "Frost Corpse Punisher",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 45,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 563,
+       "spot_id_name": "Knights' Old Storehouse",
+       "item_array": [
+        {
+         "item_id": 7726,
+         "item_id_name": "Marbled Beast-Steak•7726",
+         "item_id_description": "肉系のクラフト用素材\r\nグルメ垂涎の高級食材。生食できない",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7862,
+         "item_id_name": "Mithril Ore•7862",
+         "item_id_description": "鉱石系のクラフト用素材\r\n白銀色の輝きを放つ貴重な鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7857,
+         "item_id_name": "Silver Ore•7857",
+         "item_id_description": "鉱石系のクラフト用素材\r\n銀（シルバー）製品の元となる鉱石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7997,
+         "item_id_name": "Fiend's Perch•7997",
+         "item_id_description": "キノコ系のクラフト用素材\r\n深い森の奥地にのみ生育する大キノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7998,
+         "item_id_name": "Moonlight Mushroom•7998",
+         "item_id_description": "キノコ系のクラフト用素材\r\n暗い場所に育ち淡い光を放つキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 50,
+         "enemy_group_id_name": "Mudman",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 16,
+         "enemy_group_id_name": "Slime",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 20,
+         "enemy_group_id_name": "Ooze",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 14,
+         "enemy_group_id_name": "Orc Battler",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 43,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 567,
+       "spot_id_name": "Tegor Flood Control Channel",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7898,
+         "item_id_name": "Emerald•7898",
+         "item_id_description": "宝石系のクラフト用素材\r\n緑色に輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7899,
+         "item_id_name": "Sapphire•7899",
+         "item_id_description": "宝石系のクラフト用素材\r\n青く輝く美しい宝石",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7984,
+         "item_id_name": "Deenan Hyssop•7984",
+         "item_id_description": "草花系のクラフト用素材\r\nディナン地方に自生している植物",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9064,
+         "item_id_name": "Northern Oregano•9064",
+         "item_id_description": "草花系のクラフト用素材\r\n北部の荒れ地に根付いたハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9063,
+         "item_id_name": "Coconut-Scented Milkcap•9063",
+         "item_id_description": "キノコ系のクラフト用素材\r\n闇夜のような濃い紫紺色のキノコ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 39,
+         "enemy_group_id_name": "Skeleton Knight",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 52,
+         "enemy_group_id_name": "Sword Undead",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 47,
+         "enemy_group_id_name": "Frost Corpse Torturer",
+         "enemy_named_id": 358,
+         "enemy_named_id_name": "Tegol the Immortal",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 18,
+         "enemy_group_id_name": "Blob",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 72,
+         "enemy_group_id_name": "Troll",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 79,
+         "enemy_group_id_name": "Chimera",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 361,
+         "enemy_named_id_name": "Pit ",
+         "level": 49,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 49,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 602,
+       "spot_id_name": "Decaying Well",
+       "item_array": [
+        {
+         "item_id": 7830,
+         "item_id_name": "Energy Liquid•7830",
+         "item_id_description": "液体系のクラフト用素材\r\nエネルギーに満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 41,
+         "enemy_group_id_name": "Blue Newt",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 44,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 703,
+       "spot_id_name": "Gardnox Wastewater Tunnel",
+       "item_array": [
+        {
+         "item_id": 11792,
+         "item_id_name": "Strong Silk Thread•11792",
+         "item_id_description": "雑多なクラフト用素材\r\nホラアナカイコの繭から作った強度のある糸",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11791,
+         "item_id_name": "Cave Silkworm•11791",
+         "item_id_description": "雑多なクラフト用素材\r\n暗いところを好む、糸を吐くイモムシ",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 32,
+         "enemy_group_id_name": "Wolf",
+         "enemy_named_id": 837,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 185,
+         "enemy_group_id_name": "Infected Direwolf",
+         "enemy_named_id": 837,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 242,
+         "enemy_group_id_name": "Manticore",
+         "enemy_named_id": 838,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 96,
+         "enemy_group_id_name": "Ghoul",
+         "enemy_named_id": 1069,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 156,
+         "enemy_group_id_name": "Orc Banger",
+         "enemy_named_id": 837,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 257,
+         "enemy_group_id_name": "Infected Orc Soldier",
+         "enemy_named_id": 837,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 284,
+         "enemy_group_id_name": "Infected Orc Aimer",
+         "enemy_named_id": 837,
+         "level": 65,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 285,
+         "enemy_group_id_name": "Infected Orc Banger",
+         "enemy_named_id": 837,
+         "level": 65,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 641,
+       "spot_id_name": "Fortress Front: Barbed Line",
+       "item_array": [
+        {
+         "item_id": 10675,
+         "item_id_name": "Unspecified Armor",
+         "item_id_description": "何らかの「防具」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 10676,
+         "item_id_name": "Unspecified Jewelry",
+         "item_id_description": "何らかの「ジュエリー」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 75,
+         "enemy_group_id_name": "Colossus",
+         "enemy_named_id": 267,
+         "enemy_named_id_name": "Assault Colossus",
+         "level": 43,
+         "rank": 3
+        },
+        {
+         "enemy_group_id": 157,
+         "enemy_group_id_name": "Orc Bringer",
+         "enemy_named_id": 235,
+         "enemy_named_id_name": "Orc Spy",
+         "level": 43,
+         "rank": 3
+        },
+        {
+         "enemy_group_id": 158,
+         "enemy_group_id_name": "Orc Trooper",
+         "enemy_named_id": 236,
+         "enemy_named_id_name": "Orc Spy",
+         "level": 43,
+         "rank": 3
+        },
+        {
+         "enemy_group_id": 12,
+         "enemy_group_id_name": "General Orc",
+         "enemy_named_id": 234,
+         "enemy_named_id_name": "Battle-Ready Platoon Leader",
+         "level": 45,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 642,
+       "spot_id_name": "Demon Dog Kennel",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 30,
+         "enemy_group_id_name": "Grimwarg",
+         "enemy_named_id": 237,
+         "enemy_named_id_name": "強化養成ワーグ",
+         "level": 46,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 157,
+         "enemy_group_id_name": "Orc Bringer",
+         "enemy_named_id": 239,
+         "enemy_named_id_name": "魔犬飼育担当兵",
+         "level": 46,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 13,
+         "enemy_group_id_name": "Captain Orc",
+         "enemy_named_id": 238,
+         "enemy_named_id_name": "魔犬飼育担当兵長",
+         "level": 48,
+         "rank": 7
+        }
+       ]
+      },
+      {
+       "spot_id": 643,
+       "spot_id_name": "Gardnox Patrol Area",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 23,
+         "enemy_group_id_name": "Behemoth",
+         "enemy_named_id": 240,
+         "enemy_named_id_name": "Bifang Military Dragon Behemoth",
+         "level": 52,
+         "rank": 9
+        }
+       ]
+      },
+      {
+       "spot_id": 730,
+       "spot_id_name": "War Demons' Encampment",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 157,
+         "enemy_group_id_name": "Orc Bringer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 65,
+         "rank": 12
+        },
+        {
+         "enemy_group_id": 257,
+         "enemy_group_id_name": "Infected Orc Soldier",
+         "enemy_named_id": 899,
+         "enemy_named_id_name": "Infection Resisting War Demon",
+         "level": 65,
+         "rank": 12
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

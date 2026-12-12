@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9da48783f7d1e31883bfe10a459839603000a9c1154dca4afdef5df265515b49"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3632176521,
+       "hash_b": 1842009718,
+       "name": "q40000242_00_242",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3632176521,
+       "hash_b": 1842009718,
+       "name": "q40000242_00_242",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "錬魔注意報告",
+      "あちら方のメルガンや錬魔が騒がしいな\r\n特に<LQEM>は注意したほうが良さそうだ\r\n<LQVA>体は消しておかねば、資源探しの障害になるぞ"
+     ]
+    }
+   }
+  }
+ }
+}

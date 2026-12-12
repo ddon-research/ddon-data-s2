@@ -1,0 +1,196 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "sound\\stream\\bgm\\bgm_lobby\\20bgm_lobby",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\eq\\snd_int_eq_list",
+   "type_id": 725659279,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\cv\\snd_int_di_set",
+   "type_id": 51767327,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_system\\20bgm_system",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix000_ini",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix301_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix302_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix303_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix304_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix305_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix306_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix307_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix308_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix309_pl",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix501_battle",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix502_battle",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix503_battle",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix504_battle",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix505_quest",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix506_quest",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix507_quest",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix508_quest",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix509_quest",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix401_demo",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix402_demo",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix403_demo",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix404_demo",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix405_demo",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix406_demo",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix407_demo",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix101_battle_start",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\smx\\mix102_battle_end",
+   "type_id": 821851231,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\submix\\snd_submixer_set",
+   "type_id": 966840790,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_lobby\\bgm_lobby",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\rv\\snd_reverb_list",
+   "type_id": 590226060,
+   "quality": 2
+  },
+  {
+   "path": "sound\\stream\\bgm\\bgm_system\\bgm_system",
+   "type_id": 377338879,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\cv\\snd_int_cv_set",
+   "type_id": 248348148,
+   "quality": 2
+  },
+  {
+   "path": "sound\\set\\option",
+   "type_id": 1799154948,
+   "quality": 2
+  }
+ ]
+}

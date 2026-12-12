@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "2fb1dc9db1ddfd636c45c461dd2a1f02f5a214757b9cbfd16631418d1eaaf564"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 556092316,
+       "hash_b": 3023891077,
+       "name": "TUTORIAL_STEP_539",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2777019993,
+       "hash_b": 1777844964,
+       "name": "TUTORIAL_STEP_540",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "覚者として日々を過ごしていると、メールを通して\r\n様々なイベントの通知などが送られてきます\r\n\r\nメールの内容は\r\n【<KC UI_GAME_MENU>】ゲームメニュー<COL ffdc78>《コミュニケーション》の\r\n《メール》</COL>から確認することができます\r\n\r\nまた、メールにアイテムが添付されていた場合は\r\n【<KC UI_GAME_MENU>】ゲームメニュー<COL ffdc78>《キャラクター》の\r\n《アイテムポスト》</COL>から受け取ることができます",
+      "イベントによっては<COL ffdc78>《イベントコード入力》</COL>による\r\nアイテムの受け取り方法もあります\r\n\r\nイベントコードを入手する事があれば\r\n【<KC UI_GAME_MENU>】ゲームメニュー<COL ffdc78>《オンラインショップ》の\r\n《イベントコード入力》</COL>から入力してみましょう\r\n\r\nなお、コード入力によるアイテムの受け取りについても\r\nメールを介して《アイテムポスト》から\r\n確認することができます"
+     ]
+    }
+   }
+  }
+ }
+}

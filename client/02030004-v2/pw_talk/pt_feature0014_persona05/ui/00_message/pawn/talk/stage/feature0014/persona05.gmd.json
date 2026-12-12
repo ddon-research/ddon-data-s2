@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "風光明媚とは正にこのこと――\r\n清らかな眺めではありませんか",
+      "いかがです、穏やかな川のせせらぎに\r\nしばし耳を傾けてみるというのは――\r\nあまりに集中して魔物の接近を許すことのないよう\r\n気を付けなければなりませんがね",
+      "フィンダムの草花は色鮮やかですね\r\nこの地の魔物が派手な体色をしているのも頷けます",
+      "どうやら、周辺に村が無いせいか\r\n他にこの風景を楽しむ人はいないようですね――",
+      "覚者殿、この見事な風景\r\nぜひとも侵食から守り抜きたいものですね"
+     ]
+    }
+   }
+  }
+ }
+}

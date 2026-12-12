@@ -1,0 +1,80 @@
+{
+ "class": "rGUIDogmaOrb",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "g_u_i_dogma_orb": {
+    "V1": {
+     "records": [
+      {
+       "element_id": 289,
+       "param_type": 3,
+       "param_id": 0,
+       "param_value": 2,
+       "require_orb": 1250,
+       "icon_no": 120
+      },
+      {
+       "element_id": 290,
+       "param_type": 2,
+       "param_id": 0,
+       "param_value": 15,
+       "require_orb": 1000,
+       "icon_no": 121
+      },
+      {
+       "element_id": 291,
+       "param_type": 3,
+       "param_id": 0,
+       "param_value": 4,
+       "require_orb": 2000,
+       "icon_no": 122
+      },
+      {
+       "element_id": 292,
+       "param_type": 2,
+       "param_id": 234,
+       "param_value": 20,
+       "require_orb": 1500,
+       "icon_no": 123
+      },
+      {
+       "element_id": 293,
+       "param_type": 4,
+       "param_id": 0,
+       "param_value": 2,
+       "require_orb": 1300,
+       "icon_no": 124
+      },
+      {
+       "element_id": 294,
+       "param_type": 3,
+       "param_id": 0,
+       "param_value": 3,
+       "require_orb": 1500,
+       "icon_no": 125
+      },
+      {
+       "element_id": 295,
+       "param_type": 2,
+       "param_id": 0,
+       "param_value": 15,
+       "require_orb": 1250,
+       "icon_no": 126
+      },
+      {
+       "element_id": 296,
+       "param_type": 4,
+       "param_id": 0,
+       "param_value": 3,
+       "require_orb": 1600,
+       "icon_no": 127
+      }
+     ]
+    }
+   }
+  }
+ }
+}

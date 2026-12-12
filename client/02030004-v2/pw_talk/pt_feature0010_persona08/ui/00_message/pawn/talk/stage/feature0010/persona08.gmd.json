@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ザンドラ禁域か――\r\nこんなレスタニアのはずれにまで\r\nマスターにお供できるなんて、嬉しく思います",
+      "それにしても荒廃してるわね\r\nもし魔物を一掃しても、こんな土地に\r\n村なんて作れそうにないわ",
+      "それにしても荒廃してるわね\r\nもし魔物を一掃しても、こんな土地に\r\n村なんて作れそうにないわ",
+      "北の端にある大滝《メルゴダの深淵》\r\n禊の神殿より壮観だと聞いたことがあるの\r\n星空の下、マスターと眺めてみたいわ",
+      "――ん、マスター\r\nなかなか険しい道ですね\r\nボルドと同じくらい山道が多いかも"
+     ]
+    }
+   }
+  }
+ }
+}

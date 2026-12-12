@@ -1,0 +1,103 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [2647.0786, 4325.9487, 2216.3687, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-1343.4995, -166.871, -1161.0588, 0.0],
+       "low": 556,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [2647.0786, 4325.9487, 2216.3687, 0.0],
+       "vertex_base": 2224,
+       "quant_offset": [-1343.4995, -166.871, -1161.0588, 0.0],
+       "low": 143,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [2647.0786, 4325.9487, 2216.3687, 0.0],
+       "vertex_base": 2796,
+       "quant_offset": [-1343.4995, -166.871, -1161.0588, 0.0],
+       "low": 92,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [2522.7332, 3742.178, 0.0, 0.0],
+       "vertex_base": 3164,
+       "quant_offset": [-1261.3666, 205.4197, 0.0, 0.0],
+       "low": 18,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": true,
+       "high": 12
+      },
+      {
+       "quant_scale": [0.0, 0.0, 0.0, 0.0],
+       "vertex_base": 3236,
+       "quant_offset": [0.0, 0.0, 0.0, 0.0],
+       "low": 24,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": true,
+       "high": 12
+      },
+      {
+       "quant_scale": [2320.0254, 3406.1826, 2216.3687, 0.0],
+       "vertex_base": 3332,
+       "quant_offset": [-1103.7415, 552.0885, -1161.0588, 0.0],
+       "low": 1687,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 2520,
+       "item_shape": "object origin,weight",
+       "sha256": "5d79fbf8e2213670c3c0bc9ac2fc5d2bdf5755dcf5908149cccd0322e6b93427"
+      }
+     }
+    }
+   }
+  }
+ }
+}

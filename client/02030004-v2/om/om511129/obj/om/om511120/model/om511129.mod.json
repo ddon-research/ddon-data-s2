@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 770,
+     "polygon_num": 348,
+     "texture_num": 0,
+     "bounding_sphere": [25.946266, 66.76691, -3.1040573, 245.76193],
+     "bounding_box": [-180.479, -3.413273, -132.02866, 0.0, 232.37154, 136.94708, 125.82054, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [25.946266, 66.76691, -3.1040573, 253.2947]
+      }
+     ],
+     "materials": [
+      "SCR000_AlbdNrmlSpclr__6"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 770,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 1044,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 769,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [25.946266, 66.76691, -3.1040573, 245.76193],
+         "aabb": [-180.479, -3.413273, -132.02866, 0.0, 232.37154, 136.94708, 125.82054, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 25.946266, 66.76691, -3.1040573, 1.0, 206.42526, 70.180176, 128.92459, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:18480-bytes:sha256-of-text:34c298e77cffd93f",
+     "indices": "omitted:base64:2088-bytes:sha256-of-text:1beef91a4e9e4831"
+    }
+   }
+  }
+ }
+}

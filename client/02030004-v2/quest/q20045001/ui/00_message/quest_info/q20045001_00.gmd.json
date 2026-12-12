@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "51006e3dad2c23bad2a2492f26ee8ad734cf3f790dd997dfc930d00953d97228"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 249319481,
+       "hash_b": 2435491344,
+       "name": "q20045001_00_113",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 249319481,
+       "hash_b": 2435491344,
+       "name": "q20045001_00_113",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 249319481,
+       "hash_b": 2435491344,
+       "name": "q20045001_00_113",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 249319481,
+       "hash_b": 2435491344,
+       "name": "q20045001_00_113",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2915264968,
+       "hash_b": 4266961701,
+       "name": "q20045001_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Messenger from the Underworld",
+      "Defeat the enemy encountered",
+      "いま<NAME AREA>では\r\n不安をあおる物音が断続的に響いているらしい",
+      "もっと安全な街道を開拓しようと\r\n普段は通らない土地を横断しようとしたけど\r\nやっぱりそう上手くはいかないものだね\r\nあちこちから魔物の気配がするよ\r\nいったん宿屋に戻って、いつもの道で出直そうかな",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

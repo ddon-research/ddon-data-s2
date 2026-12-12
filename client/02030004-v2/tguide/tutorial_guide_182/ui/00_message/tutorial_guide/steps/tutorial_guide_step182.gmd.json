@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "26fcd3d6303512c566b9fa090d66bafdcef34b303a05da47c3bbcb26bffc8549"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2106607240,
+       "hash_b": 1897201265,
+       "name": "TUTORIAL_STEP_178",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3087109317,
+       "hash_b": 1402991129,
+       "name": "TUTORIAL_STEP_331",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3415080989,
+       "hash_b": 2881700056,
+       "name": "TUTORIAL_STEP_332",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "冒険中に敵の攻撃などで<COL ffdc78>《死亡状態》</COL>に\r\nなってしまった場合でも\r\n白竜から授かった<COL ffdc78>《復活力》</COL>を使うことで\r\n覚者はその場で起き上がることができます",
+      "<COL ffdc78>《復活力》は現実時間の１日１回、\r\n最大３個まで神殿にいる\r\n《復活力／ログインスタンプ》係官オフィリアから\r\n受け取ることができます</COL>\r\n\r\nその日の授与分は日ごとにリセット\r\nされ、再び受け取れるようになります\r\n\r\n１日１回、復活力は忘れず受け取りましょう",
+      "なお、<OPCS>の効果により\r\n<COL ffdc78>《復活力》は１日何度でも\r\n受け取ることができるようになります</COL>"
+     ]
+    }
+   }
+  }
+ }
+}

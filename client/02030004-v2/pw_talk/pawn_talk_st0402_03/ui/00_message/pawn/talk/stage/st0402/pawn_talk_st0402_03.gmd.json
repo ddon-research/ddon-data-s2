@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "さぁマスター！\r\n有象無象のオーク兵など\r\n蹴散らして進みましょう！！",
+      "くっ――、さすがオークどもの居城\r\n汚水に棘付き罠に、おぞましくて\r\n厄介なものだらけですね、ここは",
+      "鍵がなければ、たしかに\r\n砦への侵入は難しそうですね\r\nこの外堀や壁を見ると――",
+      "周りを探せばアイテムや使えるものが\r\n落ちてるかもしれませんよ！",
+      "どこからオークが来ようが\r\nねじ伏せるのみっ！",
+      "さぁ！！　臆せずガンガン進みましょう！"
+     ]
+    }
+   }
+  }
+ }
+}

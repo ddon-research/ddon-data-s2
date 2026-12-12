@@ -1,0 +1,82 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\Chat_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "33401e8829fa8849ee3cf29894f718de29b365a99123984875188c73909941c0",
+    "zlib": "eJzNlF9IHEccx8fTmEQ9ozHGokU2eUmfQshDoVUM6+54t9e9O7ldPfShy3k73q2eu8YduSiUooeFloqNgUISAyHFEhQSTCDpHx+kD21fCm1S6UND2nIliaRQSJQGpEl+uze5xFhLqy3tD77Mbz7z+818Z3dZX1BEnsIC9GzUMMmAh0HbIVfJMRolXe76+J0fzZnS0cUn9U73h8kHgS/rfi7bxZgH9OoX3luJqTfuvshYodNLxn8du5648RJjRaAF77b5hgffolcY2wbqnZg5o9bouJmxYhD5pa/iorWvSmbM8bXc8VPgVnt1l8bYDtBI+u1P6zzDkz2M7QRNN8xZL1QvrB5jrAT07hy/iGtf7h9jrBR0byDBX6hfHDvBWBlIbzzeOXTz+6KzbC8v6P7JIwWjP6zsm2V15aCGptUeT+dE7VXGnGfx5pW6A1OG58rnjFWAet77uPPSJ+9I3zBW6fi7W750dAV/dpOx3aCvf7sxXy/d/mqZsSrQ4Whl96nXe6WHjO0BfdTx3dRk21J/WUHuzGrQ79PXzmW8S2Ite7V7QfML7xcl63z7D6193fmoQP9O7N5C7wZW3W/p70bVBtz7F3qr0ebD+TZ2bLJ3+xbO3fMHrISNezfo8fzJfsXov4myTfQ4/5DKf+j80i30PoJA/5Moem4eVHwaFiVV8If4IHanEaxInVgLuJMWWY2IWHbzUFjlm2XMi6Lgzze6CVQw5GuTRAwLqiT42Ra57d1UwWqLJKs4wmYyFlRWpeCQ6IwB5kEIR0Q2CYXz3tolHJXDPjeXQq1tqqLykZwHwZ+3I/h5NRgWMXISLV/rIC3Q6pY8vQTUhHxYU8M5G1HHrMbW4Maa0or51zRei/olGa+jLTgK1oVwSFQQNikZ4OLJmGmSFGfG+giKENsYJogfINyQNcjZgyxJx0zKUYvTSYpQwtGkYT9pPII6oCAOuUW5mK5zMXOoz4I+tm4jrBsUiblOIQdRNjOSzXyQzVzOZsazmdnsyIXbV88vnX7LLc5XKYTm/XUbKbALKEXiFAZTR37DptbAkGugb9CmHHFvFFtzp4Oo3SBpTrYSSDL7B+naE2CkXNDSCcqOjCIe7D+zYiYIJxKbGmaMGpaJlLRB48mnFbk72/0k1st1W87B6aSRghPXrTS283ITZ5O4Zer2QfQYdHBZXQAA"
+   }
+  },
+  {
+   "path": "ui\\01_chat\\chat00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33712
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 36184
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 61576
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 239696
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_02_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 457968
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_03_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 685000
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn_04_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 913704
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_jpn",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 1129472
+  },
+  {
+   "path": "ui\\00_common\\checklist",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1159472
+  },
+  {
+   "path": "ui\\00_common\\checkbox",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1162208
+  },
+  {
+   "path": "ui\\01_chat\\chat",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 1163504
+  }
+ ]
+}

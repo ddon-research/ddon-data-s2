@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ef36f7d84593d065ecc14ffa1050b1fe4d9e4fde3dbed77f66fa2a39f1746f3c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4180115697,
+       "hash_b": 4096818807,
+       "name": "q40000146_00_146",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4180115697,
+       "hash_b": 4096818807,
+       "name": "q40000146_00_146",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Notice",
+      "<LQEM>、要チュウイダ\r\nワレワレゴブリンの城ヲ乗っ取る気かも知レン\r\n王ノ心配ト癇癪が高まル前二、手ヲ打たネバ\r\n<LQVA>匹コロシ手柄ヲ上げタ者にハ、ソレなリ褒美デル"
+     ]
+    }
+   }
+  }
+ }
+}

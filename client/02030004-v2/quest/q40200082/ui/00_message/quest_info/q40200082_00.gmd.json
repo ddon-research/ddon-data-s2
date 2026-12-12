@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ee8988b8ad5dfb17fb05fbba6b1294dca704479209b46c4cf68748f5cd5adcec"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2773857993,
+       "hash_b": 1413860185,
+       "name": "q40200082_00_420",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2773857993,
+       "hash_b": 1413860185,
+       "name": "q40200082_00_420",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "一人歩きの不安",
+      "外に出る時はいつも<LQEM>を警戒してるんです\r\nこの前も<LQVA>匹ほど見かけて――\r\nいつも一緒にいて、守ってくれる人がいれば\r\n安心なんですけどね"
+     ]
+    }
+   }
+  }
+ }
+}

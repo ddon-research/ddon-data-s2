@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9cb5fa645c159afb3e90f5a3fcd334488922d943891f9f36c24b7cfd54dfe88a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3243412953,
+       "hash_b": 932247614,
+       "name": "q20005013_00_531",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3243412953,
+       "hash_b": 932247614,
+       "name": "q20005013_00_531",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3243412953,
+       "hash_b": 932247614,
+       "name": "q20005013_00_531",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3243412953,
+       "hash_b": 932247614,
+       "name": "q20005013_00_531",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2737249905,
+       "hash_b": 3105586150,
+       "name": "q20005013_00_1205",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2327951064,
+       "hash_b": 3378150825,
+       "name": "q20005013_00_1213",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3489756246,
+       "hash_b": 457387002,
+       "name": "q20005013_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【怪盗乱魔】狂騒の兆し",
+      "依頼者の願いを聞き入れ\r\n力を貸す",
+      "”怪盗団”と呼ばれる者たちが今\r\n<NAME AREA>界隈を騒がせているらしい",
+      "”怪盗団”という得体の知れない者達が\r\n人々の話題を攫っているようだ\r\n彼らを追い求めるのなら\r\nハイデル平原へ足を運んでみれば\r\n何か得られるかもしれない",
+      "指定された場所へ向かい調査する",
+      "妨害する敵を排除する",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

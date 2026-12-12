@@ -1,0 +1,31 @@
+{
+ "class": "rTutorialDialogMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tutorial_dialog_message": {
+    "V2": {
+     "title_gmd_idx": 227,
+     "title_gmd_idx_text": "Withdrawing",
+     "category_gmd_idx": 501,
+     "page_info": [
+      {
+       "text_gmd_idx": 0,
+       "image_id": 205
+      },
+      {
+       "text_gmd_idx": 1,
+       "image_id": 206
+      },
+      {
+       "text_gmd_idx": 2,
+       "image_id": 206
+      }
+     ]
+    }
+   }
+  }
+ }
+}

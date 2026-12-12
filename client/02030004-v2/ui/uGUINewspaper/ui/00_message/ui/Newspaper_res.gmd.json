@@ -1,0 +1,667 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0d0e09e5fa5bafed750f0314ece567e01c8c7a5745d253e232f95605cd7425ae"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1627384854,
+       "hash_b": 3755771184,
+       "name": "np_msg_icon_new",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1639787423,
+       "hash_b": 2709321073,
+       "name": "np_msg_icon_recommended",
+       "link": 55
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3002969078,
+       "hash_b": 2165920927,
+       "name": "np_msg_icon_party",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2005480494,
+       "hash_b": 3673883675,
+       "name": "np_msg_menutitle_area",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1328729149,
+       "hash_b": 2592530269,
+       "name": "np_msg_text_area",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2436511278,
+       "hash_b": 1779373244,
+       "name": "np_msg_category_news",
+       "link": 44
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1965514982,
+       "hash_b": 3897641623,
+       "name": "np_msg_fit",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2793816218,
+       "hash_b": 82748800,
+       "name": "np_msg_lv",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2943674735,
+       "hash_b": 840706802,
+       "name": "np_msg_heard",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3031753346,
+       "hash_b": 710526541,
+       "name": "np_msg_reward",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2716544565,
+       "hash_b": 2523763320,
+       "name": "np_msg_limit",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2119605814,
+       "hash_b": 2521965115,
+       "name": "np_msg_sercret_reward",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2042500839,
+       "hash_b": 3446118318,
+       "name": "np_msg_reward_rim",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3514792918,
+       "hash_b": 3699930220,
+       "name": "np_msg_reward_g",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1210239436,
+       "hash_b": 478112266,
+       "name": "np_msg_reward_exp",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2839024247,
+       "hash_b": 4258141305,
+       "name": "np_msg_nothing",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 212304570,
+       "hash_b": 2761040559,
+       "name": "np_msg_dialog_jump_check",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 3477250343,
+       "hash_b": 1842749428,
+       "name": "np_msg_dialoig_jump_norim",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 602303235,
+       "hash_b": 2897928612,
+       "name": "np_msg_decision_decide",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1258443095,
+       "hash_b": 2366904618,
+       "name": "np_msg_decision_cansel",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3312356409,
+       "hash_b": 3313970345,
+       "name": "np_msg_article_event",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 3676893647,
+       "hash_b": 114680978,
+       "name": "np_msg_title",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 2529714406,
+       "hash_b": 1561207345,
+       "name": "np_msg_guid_others",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3677928426,
+       "hash_b": 131625606,
+       "name": "np_msg_state_partin",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 540773245,
+       "hash_b": 1417729542,
+       "name": "np_msg_state_nopartin",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 4166311899,
+       "hash_b": 3959975150,
+       "name": "np_msg_subtitle_event",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3391698876,
+       "hash_b": 2869546043,
+       "name": "np_msg_tab_ranking",
+       "link": 13
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 449508475,
+       "hash_b": 1822788989,
+       "name": "np_msg_rab_reward",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 250018522,
+       "hash_b": 3955920895,
+       "name": "np_msg_pt",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3933146154,
+       "hash_b": 2248572607,
+       "name": "np_msg_ranking",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 1834932400,
+       "hash_b": 4253585807,
+       "name": "np_msg_name",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 207034904,
+       "hash_b": 3142311786,
+       "name": "np_msg_clan",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 2896303342,
+       "hash_b": 2605574642,
+       "name": "np_msg_reward_boarder",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1328799851,
+       "hash_b": 1206931329,
+       "name": "np_msg_reward_ranking",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 3734242070,
+       "hash_b": 3085864087,
+       "name": "np_msg_rate",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 3363582156,
+       "hash_b": 3341090379,
+       "name": "np_msg_rate_period",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3918471233,
+       "hash_b": 2415626318,
+       "name": "np_msg_noreward",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 421127264,
+       "hash_b": 3139049642,
+       "name": "np_msg_update",
+       "link": 1
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 3261381239,
+       "hash_b": 3231641276,
+       "name": "np_msg_starting",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 449007645,
+       "hash_b": 2624829455,
+       "name": "np_msg_hoursago",
+       "link": 31
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 969419112,
+       "hash_b": 609558741,
+       "name": "np_msg_term",
+       "link": 7
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 543876704,
+       "hash_b": 3325288791,
+       "name": "np_msg_pt_period",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 423801820,
+       "hash_b": 2207832031,
+       "name": "np_msg_icon_ending",
+       "link": 49
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 335123553,
+       "hash_b": 2435980492,
+       "name": "np_msg_noquickpt",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 3809767528,
+       "hash_b": 2182414424,
+       "name": "np_msg_mypoint",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 1866696378,
+       "hash_b": 1291704032,
+       "name": "np_msg_area_select",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 1994362263,
+       "hash_b": 57896740,
+       "name": "np_msg_condition",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 1958221422,
+       "hash_b": 2688394607,
+       "name": "np_msg_period",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 1203456950,
+       "hash_b": 535466804,
+       "name": "np_msg_period_start",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 4001418494,
+       "hash_b": 2500448181,
+       "name": "np_msg_period_end",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3999844136,
+       "hash_b": 507311737,
+       "name": "np_msg_rank",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 2017428525,
+       "hash_b": 3618918544,
+       "name": "np_msg_abst",
+       "link": 0
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 3798380985,
+       "hash_b": 2117235538,
+       "name": "np_msg_entry_point",
+       "link": 0
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 3537517738,
+       "hash_b": 761426322,
+       "name": "np_msg_reward_info",
+       "link": 0
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 954626114,
+       "hash_b": 4206570869,
+       "name": "np_msg_func_disable",
+       "link": 0
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 2292938870,
+       "hash_b": 4123205482,
+       "name": "np_msg_ability_reward",
+       "link": 0
+      },
+      {
+       "index": 56,
+       "same_hash_different_name": false,
+       "hash_a": 1372552109,
+       "hash_b": 2561572594,
+       "name": "np_msg_total",
+       "link": 0
+      },
+      {
+       "index": 57,
+       "same_hash_different_name": false,
+       "hash_a": 2183253,
+       "hash_b": 651900950,
+       "name": "np_msg_no_ranking",
+       "link": 0
+      },
+      {
+       "index": 58,
+       "same_hash_different_name": false,
+       "hash_a": 3789457732,
+       "hash_b": 164864109,
+       "name": "np_msg_no_quest",
+       "link": 38
+      },
+      {
+       "index": 59,
+       "same_hash_different_name": false,
+       "hash_a": 3637028893,
+       "hash_b": 955797072,
+       "name": "np_msg_dailybonus",
+       "link": 0
+      },
+      {
+       "index": 60,
+       "same_hash_different_name": false,
+       "hash_a": 4066808580,
+       "hash_b": 767695668,
+       "name": "np_msg_dailybonus_bo",
+       "link": 29
+      },
+      {
+       "index": 61,
+       "same_hash_different_name": false,
+       "hash_a": 3785839932,
+       "hash_b": 2216351228,
+       "name": "np_msg_guide_partybonus",
+       "link": 0
+      },
+      {
+       "index": 62,
+       "same_hash_different_name": false,
+       "hash_a": 1809614475,
+       "hash_b": 4117645748,
+       "name": "np_msg_just",
+       "link": 0
+      },
+      {
+       "index": 63,
+       "same_hash_different_name": false,
+       "hash_a": 2007744557,
+       "hash_b": 4164745149,
+       "name": "np_msg_pt_period_more",
+       "link": 0
+      },
+      {
+       "index": 64,
+       "same_hash_different_name": false,
+       "hash_a": 1430712168,
+       "hash_b": 3928685494,
+       "name": "np_msg_state_preparation",
+       "link": 0
+      },
+      {
+       "index": 65,
+       "same_hash_different_name": false,
+       "hash_a": 4253267264,
+       "hash_b": 4132729925,
+       "name": "np_msg_state_ranking",
+       "link": 0
+      },
+      {
+       "index": 66,
+       "same_hash_different_name": false,
+       "hash_a": 2512686291,
+       "hash_b": 3181219069,
+       "name": "np_msg_state_receiving",
+       "link": 0
+      },
+      {
+       "index": 67,
+       "same_hash_different_name": false,
+       "hash_a": 1617648941,
+       "hash_b": 653292061,
+       "name": "np_msg_reward_item_num",
+       "link": 0
+      },
+      {
+       "index": 68,
+       "same_hash_different_name": false,
+       "hash_a": 952272616,
+       "hash_b": 1209178372,
+       "name": "np_msg_no_gm",
+       "link": 0
+      },
+      {
+       "index": 69,
+       "same_hash_different_name": false,
+       "hash_a": 2213324238,
+       "hash_b": 629507308,
+       "name": "np_msg_event_select",
+       "link": 0
+      },
+      {
+       "index": 70,
+       "same_hash_different_name": false,
+       "hash_a": 1604031234,
+       "hash_b": 3862854203,
+       "name": "np_msg_andmore",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "最近公開",
+      "Bonus",
+      "Party",
+      "Area Select Menu",
+      "Area Select",
+      "Today's Party Bonus",
+      "推奨",
+      "LV.",
+      "目撃文",
+      "初回報酬",
+      "Until <DATE>",
+      "Hidden Reward",
+      "<VAL RIM>",
+      "<VAL GOLD>",
+      "<VAL XP>",
+      "---",
+      "You will teleport to <NAME AREA>.\r\nRift Crystal Cost: <VAL RIM>\r\nRift Crystal Total: <VAL RIM>",
+      "You do not have enough Rift Crystals.\r\nRift Crystal Cost: <VAL RIM>\r\nRift Crystal Total: <VAL RIM>",
+      "OK",
+      "Cancel",
+      "Event Information",
+      "Lestania News",
+      "Other Event Information",
+      "Participating",
+      "Accepting Participants",
+      "Information",
+      "Ranking",
+      "Rewards",
+      "pt",
+      "Ranking",
+      "Name",
+      "Clan",
+      "Total Score Rewards",
+      "Ranking Reward",
+      "<VAL>",
+      "<VAL>位～<VAL>位",
+      "報酬なし",
+      "集計日: <DATE>",
+      "開始直後",
+      "<VAL> 時間前",
+      "<DATE> - <DATE>",
+      "<VAL>pt - <VAL>pt",
+      "Ending",
+      "新聞クイックパーティは現在利用できません",
+      "Score",
+      "Area Select",
+      "Conditions",
+      "Event Time",
+      "From <DATE>",
+      "until <DATE>",
+      "位",
+      "Overview",
+      "Entry Location",
+      "High Score Example Rewards",
+      "この機能は現在使用できません",
+      "Augment: ",
+      "Total",
+      "Current rankings have not been published",
+      "現在クエストの配信はありません",
+      "■ <COL ffdc78>\"Today's Party Bonus\"</COL> Details\r\n\r\nBonus Condition:\r\n　・Complete the target World Quest with other\r\n　　players. With a full party, clear the\r\n　　quest <VAL> times.\r\n　　(Hybrid party with player and pawn is OK)\r\n\r\nBonus Content:\r\n　・The quest reward (XP/G/R/AP) will be\r\n　　increased.\r\n　・The bonus may be penalized/disabled if\r\n　　level difference is high/quests are not\r\n　　on the same progress.\r\n\r\n　※Target quest will change daily.\r\n　※Within the quest log, you can check the\r\n　　details of the bonuses.",
+      "■<COL ffdc78>\"Today's Party Bonus\"</COL> Details\r\n\r\n＜Bonus Condition＞\r\n　・Complete the target World Quest with other\r\n　　players. With a full party, clear the\r\n　　quest <VAL> times.\r\n　　(Hybrid party with players and pawns is OK)\r\n\r\n＜Bonus Content＞\r\n　<COL ffdc78>★Today, \"</COL><VAL BO><COL ffdc78> Blood Orbs\" will be added!</COL>\r\n　・The quest reward (XP/G/R/AP) will be increased.\r\n　・The bonus may be penalized/disabled if level\r\n　　difference is high/quests are not\r\n　　on the same progress.\r\n\r\n　※Target quest will change daily.\r\n　※Within the quest log, you can check the\r\n　　details of the bonuses.",
+      "Party Bonus Information",
+      "適正",
+      "<VAL>pt or more",
+      "Preparing",
+      "Veteran Analysis",
+      "Reward Claim",
+      " × ",
+      "現在開催されていません",
+      "Event Select",
+      "and more..."
+     ]
+    }
+   }
+  }
+ }
+}

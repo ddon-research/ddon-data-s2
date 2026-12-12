@@ -1,0 +1,334 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9af2331096061c5fdfbeeba83369839a50c7aba7187a3cfc25b267230b0aff00"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1431318874,
+       "hash_b": 2197353994,
+       "name": "button_guide_touch_catch",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2780493215,
+       "hash_b": 1980278580,
+       "name": "button_guide_touch_check",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 535124393,
+       "hash_b": 820221524,
+       "name": "button_guide_touch_talk",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 494562935,
+       "hash_b": 1716041515,
+       "name": "button_guide_touch_rescue",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3727309566,
+       "hash_b": 2441399187,
+       "name": "button_guide_touch_restore",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2369830379,
+       "hash_b": 3983364619,
+       "name": "button_guide_touch_sitdown",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4234529661,
+       "hash_b": 631875529,
+       "name": "button_guide_touch_standup",
+       "link": 3
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3005786173,
+       "hash_b": 1238356088,
+       "name": "button_guide_touch_bathin",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2724530415,
+       "hash_b": 380937572,
+       "name": "button_guide_touch_bathout",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 725421520,
+       "hash_b": 3184253611,
+       "name": "button_guide_lr_endure",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4129621779,
+       "hash_b": 2144513728,
+       "name": "button_guide_circle_dismount",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3122845946,
+       "hash_b": 492554036,
+       "name": "button_guide_circle_putback",
+       "link": 23
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 4074033272,
+       "hash_b": 3082190794,
+       "name": "button_guide_cross_jump",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 831151458,
+       "hash_b": 671637849,
+       "name": "button_guide_cross_qjump",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3085709976,
+       "hash_b": 4265727672,
+       "name": "button_guide_cross_detach",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1125093777,
+       "hash_b": 1244733652,
+       "name": "button_guide_triangle_shake",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3138954832,
+       "hash_b": 1886080145,
+       "name": "button_guide_triangle_throw",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2301405388,
+       "hash_b": 2549031537,
+       "name": "button_guide_square_kick",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1093099025,
+       "hash_b": 174355933,
+       "name": "button_guide_l1_skill",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 2439243062,
+       "hash_b": 2699492877,
+       "name": "button_guide_r1_skill",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1747313789,
+       "hash_b": 3350994431,
+       "name": "button_guide_lr_shift",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1139548074,
+       "hash_b": 916529229,
+       "name": "button_guide_l2_commu",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1157293350,
+       "hash_b": 3370747031,
+       "name": "button_guide_r2_multi",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3378563202,
+       "hash_b": 787833259,
+       "name": "button_guide_circle_breakaway",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1565153722,
+       "hash_b": 973149396,
+       "name": "button_guide_fire_hunter",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3989160190,
+       "hash_b": 2880222198,
+       "name": "button_guide_fire_elementsarcher",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 2294474770,
+       "hash_b": 1449895287,
+       "name": "button_guide_decide",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 868762104,
+       "hash_b": 1667277910,
+       "name": "button_guide_cancel",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 686095082,
+       "hash_b": 2674181633,
+       "name": "button_guide_move",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 968738819,
+       "hash_b": 3434875832,
+       "name": "button_guide_change_stance",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 4037743421,
+       "hash_b": 3860897335,
+       "name": "button_guide_stance_bow",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 3840691552,
+       "hash_b": 892495966,
+       "name": "button_guide_cancel_magic",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 1207294171,
+       "hash_b": 1022527227,
+       "name": "button_guide_put",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 2164814546,
+       "hash_b": 1640677184,
+       "name": "button_guide_palet_change",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Grab",
+      "Examine",
+      "Talk",
+      "Rescue",
+      "Revive",
+      "Sit",
+      "Stand",
+      "Get In Bath",
+      "Get Out Of Bath",
+      "Resist",
+      "Dismount",
+      "Put Back",
+      "Jump",
+      "Quick Jump",
+      "Detach",
+      "Shake",
+      "Throw",
+      "Kick",
+      "Skill",
+      "Skill",
+      "Shift",
+      "Communication",
+      "Multi Shortcut Palette",
+      "Withdraw",
+      "Shoot",
+      "Shoot",
+      "OK",
+      "Cancel",
+      "Move",
+      "(Standing) Change Stance",
+      "Ready",
+      "Release",
+      "Put",
+      "(Hold) Switch Skills"
+     ]
+    }
+   }
+  }
+ }
+}

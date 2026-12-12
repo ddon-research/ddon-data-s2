@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "156bd386c384422a5ca0140576df469be705465964facb9ef7c132ef2a719743"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2065017791,
+       "hash_b": 438480283,
+       "name": "q40200138_00_476",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2065017791,
+       "hash_b": 438480283,
+       "name": "q40200138_00_476",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "独自の修理材",
+      "寝床の手入れ、<LQIM><LQVA>個いる\r\n持ってるの買おう"
+     ]
+    }
+   }
+  }
+ }
+}

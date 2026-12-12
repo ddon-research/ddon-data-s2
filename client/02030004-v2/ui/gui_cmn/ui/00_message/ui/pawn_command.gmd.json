@@ -1,0 +1,406 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c3eb032fe056536c22c0d1cd6f280d927cb747f1bc64c2e7049eb63320189c4a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1625770242,
+       "hash_b": 1641761603,
+       "name": "pawn_command_610",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2420552407,
+       "hash_b": 2810716261,
+       "name": "pawn_command_611",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1523955945,
+       "hash_b": 906795854,
+       "name": "pawn_command_612",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2859746108,
+       "hash_b": 4032819304,
+       "name": "pawn_command_613",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 344107732,
+       "hash_b": 3463768921,
+       "name": "pawn_command_614",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3827519745,
+       "hash_b": 136806527,
+       "name": "pawn_command_615",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 783309631,
+       "hash_b": 2577611604,
+       "name": "pawn_command_616",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3725697258,
+       "hash_b": 1609584754,
+       "name": "pawn_command_617",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 2284621486,
+       "hash_b": 3858042166,
+       "name": "pawn_command_618",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2022536571,
+       "hash_b": 598107664,
+       "name": "pawn_command_619",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2706163619,
+       "hash_b": 3455465144,
+       "name": "pawn_command_620",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1374502006,
+       "hash_b": 195386782,
+       "name": "pawn_command_621",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2608739912,
+       "hash_b": 2585913013,
+       "name": "pawn_command_622",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1809829277,
+       "hash_b": 1551011219,
+       "name": "pawn_command_623",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3576243317,
+       "hash_b": 1650038434,
+       "name": "pawn_command_624",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 629727136,
+       "hash_b": 2752183684,
+       "name": "pawn_command_625",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 4011578782,
+       "hash_b": 898516655,
+       "name": "pawn_command_626",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 532295243,
+       "hash_b": 4091358601,
+       "name": "pawn_command_627",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 1233584143,
+       "hash_b": 1238921421,
+       "name": "pawn_command_628",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 3106339802,
+       "hash_b": 2408258539,
+       "name": "pawn_command_629",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 1459961859,
+       "hash_b": 524148782,
+       "name": "pawn_command_630",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2812591062,
+       "hash_b": 3647900424,
+       "name": "pawn_command_631",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1832366568,
+       "hash_b": 1223307299,
+       "name": "pawn_command_632",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 2643872317,
+       "hash_b": 2394512133,
+       "name": "pawn_command_633",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 593535957,
+       "hash_b": 2962374708,
+       "name": "pawn_command_634",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 3552663552,
+       "hash_b": 1992370962,
+       "name": "pawn_command_635",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 424825406,
+       "hash_b": 3880095801,
+       "name": "pawn_command_636",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3925060075,
+       "hash_b": 555154207,
+       "name": "pawn_command_637",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 3217983407,
+       "hash_b": 2601756251,
+       "name": "pawn_command_638",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 1332706426,
+       "hash_b": 1564527997,
+       "name": "pawn_command_639",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 3582853159,
+       "hash_b": 2392431480,
+       "name": "pawn_command_9499",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1598156599,
+       "hash_b": 2655365926,
+       "name": "pawn_command_10850",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 4288962553,
+       "hash_b": 3192917239,
+       "name": "pawn_command_10851",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3321596138,
+       "hash_b": 3731809412,
+       "name": "pawn_command_10852",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1696479268,
+       "hash_b": 4269491029,
+       "name": "pawn_command_10853",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2974033612,
+       "hash_b": 504575074,
+       "name": "pawn_command_10854",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 295802370,
+       "hash_b": 1040618419,
+       "name": "pawn_command_10855",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 738083089,
+       "hash_b": 1580760000,
+       "name": "pawn_command_10856",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2333864415,
+       "hash_b": 2116934673,
+       "name": "pawn_command_10857",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 1480292992,
+       "hash_b": 1167692783,
+       "name": "pawn_command_10858",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 4175350350,
+       "hash_b": 1703687230,
+       "name": "pawn_command_10859",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 3687182654,
+       "hash_b": 1462351176,
+       "name": "pawn_command_10860",
+       "link": 27
+      }
+     ],
+     "messages": [
+      "Prioritize Recovery",
+      "Attack",
+      "Support",
+      "Follow",
+      "Observe",
+      "Wait",
+      "Change Target",
+      "Heal",
+      "Cure Debilitations",
+      "Heavy Attacks",
+      "Use Taunt Skills",
+      "Strengthen Player",
+      "Weaken Enemy",
+      "Enchant",
+      "Bind Enemy",
+      "Flinch Enemy",
+      "Fire-attribute Actions",
+      "Ice-attribute Actions",
+      "Lightning-attribute Actions",
+      "Holy-attribute Actions",
+      "Dark-attribute Actions",
+      "Slash-attribute Actions",
+      "Strike-attribute Actions",
+      "Pierce-attribute Actions",
+      "Throw",
+      "Activate Quick Charge",
+      "Activate Energy Spot",
+      "Activate Solid Riser",
+      "Activate Hands of God",
+      "Cancel Order",
+      "Shake Command",
+      "Prioritize Small Enemies",
+      "Prioritize Large Enemies",
+      "Prioritize Ground Enemies",
+      "Prioritize Flying Enemies",
+      "Stamina Recovery",
+      "Expose Secret Core",
+      "Prioritize Secret Core Attacks",
+      "Debilitate: Immobilize",
+      "Debilitate: Sustained Damage",
+      "Debilitate: Lowered Status",
+      "Debilitate: Special Status"
+     ]
+    }
+   }
+  }
+ }
+}

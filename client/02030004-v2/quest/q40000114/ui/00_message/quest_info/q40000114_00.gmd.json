@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a94b1d33ba17bf6ade5e41b3d634dc7d4bff90c4edae83b868005c35cfe8e042"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3576148080,
+       "hash_b": 2014152342,
+       "name": "q40000114_00_114",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3576148080,
+       "hash_b": 2014152342,
+       "name": "q40000114_00_114",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Back Pain Remedy",
+      "どうにも、ずっと腰の調子が悪くて――\r\nここらの民間療法で<LQIM>を燻した粉を患部に乗せると、その熱と効能で治りが早くなると聞いたので試してみたいんだ\r\n<LQVA>個届けてくれると助かるよ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 120,
+     "stage_no_name": "Farana Plains",
+     "stage_no_area_name": "Farana Plains",
+     "info_list": [
+      {
+       "pos": [-10119.343, 1103.2161, -32443.781],
+       "group_no": 1,
+       "unique_id": 1
+      },
+      {
+       "pos": [-9703.006, 1164.5144, -31886.35],
+       "group_no": 1,
+       "unique_id": 0
+      },
+      {
+       "pos": [-10452.747, 1113.2557, -32018.184],
+       "group_no": 1,
+       "unique_id": 2
+      },
+      {
+       "pos": [-10027.005, 1105.6475, -32039.707],
+       "group_no": 1,
+       "unique_id": 3
+      },
+      {
+       "pos": [-10006.434, 1114.0657, -33198.16],
+       "group_no": 3,
+       "unique_id": 0
+      },
+      {
+       "pos": [-9822.026, 1158.743, -33058.797],
+       "group_no": 3,
+       "unique_id": 1
+      },
+      {
+       "pos": [-10497.57, 1086.4766, -32953.277],
+       "group_no": 3,
+       "unique_id": 2
+      },
+      {
+       "pos": [-10446.319, 1093.3186, -33333.53],
+       "group_no": 3,
+       "unique_id": 3
+      },
+      {
+       "pos": [-33815.125, 1094.0901, -17447.512],
+       "group_no": 4,
+       "unique_id": 0
+      },
+      {
+       "pos": [-34135.19, 1099.8721, -17601.021],
+       "group_no": 4,
+       "unique_id": 1
+      },
+      {
+       "pos": [-34872.023, 1116.2122, -17619.479],
+       "group_no": 4,
+       "unique_id": 2
+      },
+      {
+       "pos": [-33953.336, 1103.4664, -17084.98],
+       "group_no": 4,
+       "unique_id": 3
+      },
+      {
+       "pos": [-34204.832, 1099.1296, -17838.209],
+       "group_no": 4,
+       "unique_id": 4
+      }
+     ]
+    }
+   }
+  }
+ }
+}

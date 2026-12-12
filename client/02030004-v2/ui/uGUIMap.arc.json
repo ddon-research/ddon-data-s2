@@ -1,0 +1,94 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\map",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "23c184c61094d3a2b909099da548984bffecb89984a41eb84a2827d957a62de3",
+    "zlib": "eJxz93VhYGJmZEAGAlA8BSh8AkizA3FIakVJeGoSWD5F98zGWcFK+jD1IN3Wy94kpchMExGGijEBccvir787d6bPVYOKMQPx7oaLM5eHa0y1hoqxAPFmY55CvpJHUwOgYqxAXJuU/qFWIfpnKlSMDYj3sG8K9W5de6QGKgZyl9YXgy2VEyNPToWKcQDxWdPdd/y3LZq4CSrGCcSV/1fsLI7R8DwPFeMCqW3J57n5QmPzC6gYNxAf3B9ccvibuPZ/qBgPEGu6eu/b8/3DXRloMPEC8aPPU09rJHy5bwIV4wOFy3Yty02KbiVBUDF+ID6htk7DZfb5wjKkIOZA8tNgBPwU6mchUh1yquNloD5gpVA/DwNtATeU5mIYGoCZCDWcRJrFR6Q6Jhzi/4GAgYaAnUbm5iYWxOem5pWC6JLMkpzUVEyhLBQhIC6pLEgtxiaYi00wB0UwvTQzJTW+Kj8/F4twWmZOSWoRFonc/LLU5NKi4nxckgU5iZVYdSYlJmenY7MrOSOxBJsTilJTcxOLsrEalpyTX5yKRbykKDGvuCCxKDWvBLtNeemETIaoyUnMS2HwTSwAY5/85MQcBrfM1JwUBvec/CQgJwoUbo+b5z1u3vO4aTWIbJ76uGnx4+bVj5v2A7lPl3Q+m72FwRkSVI+bpz9uXvO4acnjZiDa83z57qfdUxkeN20Ca1zwuHnh4+bux81LQdzG1c86dj9u6mZwBoVLeGJlQX5mXomChkd+TopCSb5CUCoomDUZnMFB4F+QmJxZUglSDHS2ghvQawq+EL855+eVZOaBQgIAJQFTRgAAAAAAAA=="
+   }
+  },
+  {
+   "path": "ui\\02_map\\mmap00_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33456
+  },
+  {
+   "path": "ui\\02_map\\mmap02_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 53640
+  },
+  {
+   "path": "ui\\02_map\\mmap03_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 58992
+  },
+  {
+   "path": "ui\\02_map\\mmap04_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 127824
+  },
+  {
+   "path": "ui\\02_map\\mmap05_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 192704
+  },
+  {
+   "path": "ui\\02_gpshop\\gpshop01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 251904
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly_00_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 263640
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly_01_ID_HQ",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 283632
+  },
+  {
+   "path": "ui\\00_font\\ddo_font_img_fly",
+   "type_id": 759571968,
+   "quality": 2,
+   "offset": 298056
+  },
+  {
+   "path": "ui\\02_map\\map01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 298424
+  },
+  {
+   "path": "ui\\02_map\\mmapicon_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 365896
+  },
+  {
+   "path": "ui\\00_common\\icon_map",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 382576
+  },
+  {
+   "path": "ui\\02_map\\menu_map",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 388440
+  }
+ ]
+}

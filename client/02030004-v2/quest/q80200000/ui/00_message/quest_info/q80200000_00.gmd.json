@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "93bc7b0f575b4ab33d31a12d352cf015e4e65c45415378c4f568dad38ce6db06"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2177242125,
+       "hash_b": 3916379378,
+       "name": "q80200000_00_1",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2177242125,
+       "hash_b": 3916379378,
+       "name": "q80200000_00_1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 493326573,
+       "hash_b": 1446946012,
+       "name": "q80200000_00_2466",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Elementary Vegetable Dish",
+      "",
+      "Deliver a \"<ITEM 9407>\" to the Partner Pawn"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "71fba0585cb8f1bd64de286a6324dd11aa6b8747b597b718fd3e5042e770faef"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3835875192,
+       "hash_b": 3825371976,
+       "name": "q90000405_00_60",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3835875192,
+       "hash_b": 3825371976,
+       "name": "q90000405_00_60",
+       "link": 4
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1699622939,
+       "hash_b": 1738123302,
+       "name": "q90000405_00_1296",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4246451820,
+       "hash_b": 810695065,
+       "name": "q90000405_00_1297",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3835875192,
+       "hash_b": 3825371976,
+       "name": "q90000405_00_60",
+       "link": 5
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3835875192,
+       "hash_b": 3825371976,
+       "name": "q90000405_00_60",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Ancient Warrior",
+      "古の祭祀場にて魔物出現への対処を開始している\r\n騎士団討伐隊も死力を尽くしてこれに当たっているが\r\n強力な魔物らを制するには覚者の協力が不可欠だ\r\nなお深部で感知されている強力な個体の波動に\r\n一部乱れのようなものが認められたらしい\r\nもし攻勢をかける好機ならば、より応援が必要だ",
+      "錬魔具と溶命石を攻撃し、黄金竜を撃退せよ",
+      "迅速に撃退し、60000pt以上獲得を目指せ",
+      "Ancient Warrior (Result Reward)",
+      "古の祭祀場で魔物出現に対処中である\r\n強力な敵個体も検知した、騎士団員は\r\n総力を尽くしているが覚者の協力が必須だ"
+     ]
+    }
+   }
+  }
+ }
+}

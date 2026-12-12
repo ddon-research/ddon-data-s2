@@ -1,0 +1,126 @@
+{
+ "class": "rEmSoundTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_sound_table": {
+    "V261": {
+     "records": [
+      {
+       "idx": 1,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 214,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 2,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 215,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 3,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 216,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 4,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 217,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 5,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 218,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 6,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 219,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 4294967295,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 220,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 4294967295,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 221,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 9,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 222,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 10,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 15,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      },
+      {
+       "idx": 11,
+       "sound_res_no": 0,
+       "sound_no": 501,
+       "attach_flag": true,
+       "request_type": 0,
+       "bone_no": 19,
+       "offset_pos": [0.0, 0.0, 0.0],
+       "die_is_no_call": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

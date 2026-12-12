@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "baf9036bac18ce7685073c77784eafa2625748705179a415f892a0ea20b8bc0b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1054233404,
+       "hash_b": 1712484659,
+       "name": "q40000036_00_36",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1054233404,
+       "hash_b": 1712484659,
+       "name": "q40000036_00_36",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Souvenirs",
+      "土産がわりに故郷の家族に<LQIM>を<LQVA>個送ろうかと思ってるんだ\r\nしかし、私はしばらく砦の守りで手が空きそうもない\r\nすまないが持っている者がいたら、分けてほしいのだ"
+     ]
+    }
+   }
+  }
+ }
+}

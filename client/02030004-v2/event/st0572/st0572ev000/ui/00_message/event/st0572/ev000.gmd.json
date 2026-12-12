@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "それ以上近づくな\r\nやり合いたいわけではない",
+      "騎士団長に傷を負わせてそれだけか\r\n釈明くらいしてみろ",
+      "言葉など証の役には立たない！\r\n時間の無駄だ",
+      "騎士団をそこまで下に見ていたとはな\r\n見損なったぞ",
+      "俺はまだ俺のままだという確信がある\r\nこの手応えがあるうちは俺に任せてくれ"
+     ]
+    }
+   }
+  }
+ }
+}

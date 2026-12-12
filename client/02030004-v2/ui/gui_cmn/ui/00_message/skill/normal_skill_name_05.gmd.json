@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "345478c644bdf771da20cb5b4d5bb99362c6236eab0aab1ae524379f6a2dfd62"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4126103950,
+       "hash_b": 1801966675,
+       "name": "NORMAL_SKILL_NAME_05_70",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1362875084,
+       "hash_b": 4073956363,
+       "name": "NORMAL_SKILL_NAME_05_83",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3269129389,
+       "hash_b": 2392879034,
+       "name": "NORMAL_SKILL_NAME_05_72",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 888709404,
+       "hash_b": 301674862,
+       "name": "NORMAL_SKILL_NAME_05_73",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2609120200,
+       "hash_b": 2073667008,
+       "name": "NORMAL_SKILL_NAME_05_74",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1839617657,
+       "hash_b": 3837983508,
+       "name": "NORMAL_SKILL_NAME_05_75",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2897325803,
+       "hash_b": 2656968233,
+       "name": "NORMAL_SKILL_NAME_05_76",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1519647578,
+       "hash_b": 17121533,
+       "name": "NORMAL_SKILL_NAME_05_77",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 691662082,
+       "hash_b": 1251686261,
+       "name": "NORMAL_SKILL_NAME_05_78",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3743135923,
+       "hash_b": 3586156961,
+       "name": "NORMAL_SKILL_NAME_05_79",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2418813534,
+       "hash_b": 2286895414,
+       "name": "NORMAL_SKILL_NAME_05_80",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1712226287,
+       "hash_b": 387194850,
+       "name": "NORMAL_SKILL_NAME_05_81",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3667844768,
+       "hash_b": 2520076913,
+       "name": "NORMAL_SKILL_NAME_05_91",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Shield Blow",
+      "Shield Strike",
+      "Element Change",
+      "Penta Element Change",
+      "Force Guard",
+      "Shield Lock",
+      "Force Gain",
+      "Force Burst",
+      "Attract",
+      "More Attract",
+      "Force Enchantment",
+      "Shield Sequence",
+      "Weak Light"
+     ]
+    }
+   }
+  }
+ }
+}

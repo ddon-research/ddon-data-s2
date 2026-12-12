@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "08951760f03ee7331349f1e3ab320aabb7177abb5faac24b26fbb197b3bd0623"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 489017890,
+       "hash_b": 2426370795,
+       "name": "TUTORIAL_STEP_69",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ゲームを中断したいときは\r\n【<KC UI_GAME_MENU>】ゲームメニュー《オプション》\r\nから<COL ffdc78>《ゲーム中断》</COL>を選んでください\r\n\r\nログアウト時には\r\nそれまでのプレイ記録が自動保存されます\r\n\r\n再開時は、最後に居た場所ではなく\r\n白竜神殿《中央広場》からスタートします"
+     ]
+    }
+   }
+  }
+ }
+}

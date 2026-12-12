@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "クエスト受注前会話",
+      "クエスト受注後会話",
+      "当たり敵討伐後会話",
+      "ハズレ敵討伐後会話",
+      "クリア後会話",
+      "プレイヤーが死亡状態になるとハズレ敵がっ"
+     ]
+    }
+   }
+  }
+ }
+}

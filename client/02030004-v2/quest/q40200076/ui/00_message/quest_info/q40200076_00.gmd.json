@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f48c03a9e87168b860a373deabec99f70c3e7d5a3ccd327f95f6f2590acad002"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3224759253,
+       "hash_b": 2405761188,
+       "name": "q40200076_00_414",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3224759253,
+       "hash_b": 2405761188,
+       "name": "q40200076_00_414",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "突然の入り用",
+      "<LQIM><LQVA>個\r\nすまないが急いでいる\r\n早めに都合できるなら買い取らせてくれ"
+     ]
+    }
+   }
+  }
+ }
+}

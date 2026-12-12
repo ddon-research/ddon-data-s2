@@ -1,0 +1,79 @@
+{
+ "class": "rSwingModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "swing_model": {
+    "V3805": {
+     "dummy": 0,
+     "prim_quant_info": [
+      {
+       "quant_scale": [610.1022, 654.47327, 513.11383, 0.0],
+       "vertex_base": 0,
+       "quant_offset": [-274.47583, -121.4249, -209.2213, 0.0],
+       "low": 1044,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [610.1022, 654.47327, 513.11383, 0.0],
+       "vertex_base": 4176,
+       "quant_offset": [-274.47583, -121.4249, -209.2213, 0.0],
+       "low": 560,
+       "stride": 0,
+       "default_constants": true,
+       "swing_shader": false,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [537.2062, 464.71268, 427.36523, 0.0],
+       "vertex_base": 6416,
+       "quant_offset": [-274.47583, 47.083527, -192.0532, 0.0],
+       "low": 105,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      },
+      {
+       "quant_scale": [477.16547, 435.0367, 254.6719, 0.0],
+       "vertex_base": 6836,
+       "quant_offset": [-251.6266, 98.01169, -106.367836, 0.0],
+       "low": 21,
+       "stride": 4,
+       "default_constants": false,
+       "swing_shader": true,
+       "bit26": false,
+       "shader_variant": false,
+       "high": 12
+      }
+     ],
+     "swing_mode": 3,
+     "frequency_factor": 1.0,
+     "high_precision_mode": 0,
+     "adjust_position": 1,
+     "adjust_normal_tangent": 0,
+     "use_world_position": 0,
+     "vertices": {
+      "standard": {
+       "elided": "numeric array",
+       "count": 1730,
+       "item_shape": "object origin,weight",
+       "sha256": "95c096ef9a9ec756caa59d1454a07fee47b9fd83e7404c2dbbf74aa6640e94e5"
+      }
+     }
+    }
+   }
+  }
+ }
+}

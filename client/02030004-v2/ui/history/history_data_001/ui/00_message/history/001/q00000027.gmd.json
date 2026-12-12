@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f93a390926fcb5ed4697778310e70c454cb2154c51d216f0f318ef620f0dec5c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4163244822,
+       "hash_b": 4198374275,
+       "name": "HISTORY_STEP_31",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　元より稀少ではあったが、この数年は特に《ブラッ\r\nドオーブ》が減っている。《ブラッドオーブ》が無け\r\nれば白竜の石化は進むばかりだ\r\n\r\n　探索の人員と機会を少しでも増やすようにレオ並び\r\nにゲルトには依頼済みだ。わたしも覚者たちにはひと\r\n声かけるようにしている\r\n\r\n　一方で、《ブラッドオーブ》に頼らず白竜の回復を\r\n促す方法を探そうという動きがある。提唱者はレオ\r\nだ\r\n\r\n　彼は古文書に答えを探すつもりらしい。何か方策が\r\n見つかれば良いが、古文書の内容は玉石混淆。研究に\r\n習熟した者でなければ単なる思いつきの記述を信じ、\r\n無駄な時間や犠牲を払うことになるだろう\r\n\r\n　入手した古文書の解析はクラウスに命じたようだ\r\nが、まだまだ未熟者。しっかりと指導してやらねば"
+     ]
+    }
+   }
+  }
+ }
+}

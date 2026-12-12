@@ -1,0 +1,18 @@
+{
+ "class": "rQuestMarkerInfo",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "quest_marker_info": {
+    "V1": {
+     "stage_no": 801,
+     "stage_no_name": "Expedition Garrison",
+     "stage_no_area_name": "Bloodbane Isle",
+     "info_list": []
+    }
+   }
+  }
+ }
+}

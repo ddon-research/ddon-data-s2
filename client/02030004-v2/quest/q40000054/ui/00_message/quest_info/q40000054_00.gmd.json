@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "bab11d14f5fd47615382b06cfb38e028889928ad43e2e3ef1c496631351dbfb2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 880583849,
+       "hash_b": 2037999754,
+       "name": "q40000054_00_54",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 880583849,
+       "hash_b": 2037999754,
+       "name": "q40000054_00_54",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Fertilizer Ingredients",
+      "ここしばらく、どうも畑の状態が良くない\r\nフェデルコに相談したら、土を良くする必要がありそうだと言われたんで肥料を変えようと思う\r\n<LQIM>を<LQVA>個、細かく砕いて入れようと思うんだが融通してくれないか"
+     ]
+    }
+   }
+  }
+ }
+}

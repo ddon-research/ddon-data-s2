@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "さすが、災いにより滅びた地――！\r\nいかにも禍々しい雰囲気です",
+      "マスター、ご注意を！\r\nこの辺りはアーク同様、遺された旧時代の\r\n魔物どもがうようよいるようです！",
+      "ううむ！　到底思えませんね\r\nこの地が、かつてレスタニアの中心だったとは",
+      "マスター、標の祠を中心に\r\n周囲を探索しましょう！",
+      "山道から落下したら一大事！\r\nこのエリアはかなりの高低差です"
+     ]
+    }
+   }
+  }
+ }
+}

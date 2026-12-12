@@ -1,0 +1,677 @@
+{
+ "class": "rAreaMasterSpotDetailData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "area_master_spot_detail_data": {
+    "V4": {
+     "records": [
+      {
+       "spot_id": 480,
+       "spot_id_name": "Mergoda Ruins",
+       "item_array": [
+        {
+         "item_id": 7833,
+         "item_id_name": "Alkahest•7833",
+         "item_id_description": "液体系のクラフト用素材\r\n錬金術で生み出された謎の液体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9159,
+         "item_id_name": "Alchemic Wood•9159",
+         "item_id_description": "木材系のクラフト用素材\r\n錬金術により人工的に作られた超硬度木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7964,
+         "item_id_name": "White Wood•7964",
+         "item_id_description": "木材系のクラフト用素材\r\n白く非常に硬質で折れにくい木材",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 9065,
+         "item_id_name": "Zandoratalis•9065",
+         "item_id_description": "草花系のクラフト用素材\r\n大陸北部のザンドラ地方でのみ育つ\r\n特殊なハーブ",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8033,
+         "item_id_name": "Aliment Extractant•8033",
+         "item_id_description": "雑多なクラフト用素材\r\n錬金術師が薬の調合に使用する媒体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8025,
+         "item_id_name": "Chipped Gold Lump•8025",
+         "item_id_description": "雑多なクラフト用素材\r\n錬魔に刺さっていた欠けた金属杭",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 28,
+         "enemy_group_id_name": "Alchemized Wolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 33,
+         "enemy_group_id_name": "Alchemized Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 56,
+         "enemy_group_id_name": "Alchemized Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 175,
+         "enemy_group_id_name": "Mergan Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 65,
+         "enemy_group_id_name": "Mergan Seeker",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 148,
+         "enemy_group_id_name": "Mergan Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 149,
+         "enemy_group_id_name": "Mergan Healer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 150,
+         "enemy_group_id_name": "Mergan Defender",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 151,
+         "enemy_group_id_name": "Mergan Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 153,
+         "enemy_group_id_name": "Mergan Element Archer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 116,
+         "enemy_group_id_name": "Alchemized Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 82,
+         "enemy_group_id_name": "Goliath",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 667,
+       "spot_id_name": "Mergoda Ruins: Lower Level",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 28,
+         "enemy_group_id_name": "Alchemized Wolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 56,
+         "enemy_group_id_name": "Alchemized Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 175,
+         "enemy_group_id_name": "Mergan Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 65,
+         "enemy_group_id_name": "Mergan Seeker",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 148,
+         "enemy_group_id_name": "Mergan Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 149,
+         "enemy_group_id_name": "Mergan Healer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 150,
+         "enemy_group_id_name": "Mergan Defender",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 151,
+         "enemy_group_id_name": "Mergan Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 116,
+         "enemy_group_id_name": "Alchemized Goblin Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 50,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 668,
+       "spot_id_name": "Mergoda Ruins: Royal Palace Level",
+       "item_array": [],
+       "enemy_array": [
+        {
+         "enemy_group_id": 28,
+         "enemy_group_id_name": "Alchemized Wolf",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 33,
+         "enemy_group_id_name": "Alchemized Skeleton",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 56,
+         "enemy_group_id_name": "Alchemized Harpy",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 148,
+         "enemy_group_id_name": "Mergan Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 151,
+         "enemy_group_id_name": "Mergan Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 153,
+         "enemy_group_id_name": "Mergan Element Archer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 52,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 82,
+         "enemy_group_id_name": "Goliath",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 702,
+       "spot_id_name": "Secret Proving Ground",
+       "item_array": [
+        {
+         "item_id": 11804,
+         "item_id_name": "Glitter Mohair•11804",
+         "item_id_description": "布系のクラフト用素材\r\n角度によって光がちらつく豪奢な布",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 11803,
+         "item_id_name": "Gold-Stained Animal Fur•11803",
+         "item_id_description": "毛系のクラフト用素材\r\n一本一本に微細な金が混じった奇妙な毛",
+         "is_feature": true,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7833,
+         "item_id_name": "Alkahest•7833",
+         "item_id_description": "液体系のクラフト用素材\r\n錬金術で生み出された謎の液体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8033,
+         "item_id_name": "Aliment Extractant•8033",
+         "item_id_description": "雑多なクラフト用素材\r\n錬金術師が薬の調合に使用する媒体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 115,
+         "enemy_group_id_name": "Skull Lord",
+         "enemy_named_id": 1081,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 191,
+         "enemy_group_id_name": "Frost Skeleton",
+         "enemy_named_id": 849,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 175,
+         "enemy_group_id_name": "Mergan Fighter",
+         "enemy_named_id": 849,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 151,
+         "enemy_group_id_name": "Mergan Mage",
+         "enemy_named_id": 849,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 153,
+         "enemy_group_id_name": "Mergan Element Archer",
+         "enemy_named_id": 849,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 134,
+         "enemy_group_id_name": "Alchemized Goblin",
+         "enemy_named_id": 849,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 82,
+         "enemy_group_id_name": "Goliath",
+         "enemy_named_id": 1081,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 90,
+         "enemy_group_id_name": "Alchemy Eye",
+         "enemy_named_id": 849,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 259,
+         "enemy_group_id_name": "Frost Machina",
+         "enemy_named_id": 850,
+         "level": 68,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 37,
+         "enemy_group_id_name": "Skeleton Mage",
+         "enemy_named_id": 849,
+         "level": 68,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 875,
+       "spot_id_name": "Mergodan Residence",
+       "item_array": [
+        {
+         "item_id": 8033,
+         "item_id_name": "Aliment Extractant•8033",
+         "item_id_description": "雑多なクラフト用素材\r\n錬金術師が薬の調合に使用する媒体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8026,
+         "item_id_name": "Mysterious Gold Lump•8026",
+         "item_id_description": "雑多なクラフト用素材\r\n不思議な意匠の施された金属杭",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 175,
+         "enemy_group_id_name": "Mergan Fighter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 148,
+         "enemy_group_id_name": "Mergan Hunter",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        },
+        {
+         "enemy_group_id": 151,
+         "enemy_group_id_name": "Mergan Mage",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 53,
+         "rank": 1
+        }
+       ]
+      },
+      {
+       "spot_id": 501,
+       "spot_id_name": "An Alchemist's Home",
+       "item_array": [
+        {
+         "item_id": 7833,
+         "item_id_name": "Alkahest•7833",
+         "item_id_description": "液体系のクラフト用素材\r\n錬金術で生み出された謎の液体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 7830,
+         "item_id_name": "Energy Liquid•7830",
+         "item_id_description": "液体系のクラフト用素材\r\nエネルギーに満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8025,
+         "item_id_name": "Chipped Gold Lump•8025",
+         "item_id_description": "雑多なクラフト用素材\r\n錬魔に刺さっていた欠けた金属杭",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 149,
+         "enemy_group_id_name": "Mergan Healer",
+         "enemy_named_id": 0,
+         "enemy_named_id_name": "----",
+         "level": 51,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 153,
+         "enemy_group_id_name": "Mergan Element Archer",
+         "enemy_named_id": 384,
+         "enemy_named_id_name": "錬魔士ヒエニムス",
+         "level": 53,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 94,
+         "enemy_group_id_name": "Crystal Eye",
+         "enemy_named_id": 385,
+         "enemy_named_id_name": "高純度ストーンアイ",
+         "level": 51,
+         "rank": 2
+        },
+        {
+         "enemy_group_id": 92,
+         "enemy_group_id_name": "Lapis Eye",
+         "enemy_named_id": 385,
+         "enemy_named_id_name": "高純度ストーンアイ",
+         "level": 51,
+         "rank": 2
+        }
+       ]
+      },
+      {
+       "spot_id": 502,
+       "spot_id_name": "Elixir Refining Chamber",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        },
+        {
+         "item_id": 7830,
+         "item_id_name": "Energy Liquid•7830",
+         "item_id_description": "液体系のクラフト用素材\r\nエネルギーに満ちた不思議な雫",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8033,
+         "item_id_name": "Aliment Extractant•8033",
+         "item_id_description": "雑多なクラフト用素材\r\n錬金術師が薬の調合に使用する媒体",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        },
+        {
+         "item_id": 8025,
+         "item_id_name": "Chipped Gold Lump•8025",
+         "item_id_description": "雑多なクラフト用素材\r\n錬魔に刺さっていた欠けた金属杭",
+         "is_feature": false,
+         "is_cannot_pawn_take": false
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 148,
+         "enemy_group_id_name": "Mergan Hunter",
+         "enemy_named_id": 381,
+         "enemy_named_id_name": "不死薬被検者",
+         "level": 53,
+         "rank": 4
+        },
+        {
+         "enemy_group_id": 149,
+         "enemy_group_id_name": "Mergan Healer",
+         "enemy_named_id": 381,
+         "enemy_named_id_name": "不死薬被検者",
+         "level": 53,
+         "rank": 4
+        },
+        {
+         "enemy_group_id": 150,
+         "enemy_group_id_name": "Mergan Defender",
+         "enemy_named_id": 381,
+         "enemy_named_id_name": "不死薬被検者",
+         "level": 53,
+         "rank": 4
+        },
+        {
+         "enemy_group_id": 151,
+         "enemy_group_id_name": "Mergan Mage",
+         "enemy_named_id": 386,
+         "enemy_named_id_name": "霊薬師セルギウス",
+         "level": 55,
+         "rank": 4
+        },
+        {
+         "enemy_group_id": 152,
+         "enemy_group_id_name": "Mergan Warrior",
+         "enemy_named_id": 381,
+         "enemy_named_id_name": "不死薬被検者",
+         "level": 53,
+         "rank": 4
+        }
+       ]
+      },
+      {
+       "spot_id": 610,
+       "spot_id_name": "Alchemy Laboratory",
+       "item_array": [
+        {
+         "item_id": 10672,
+         "item_id_name": "Unspecified Material",
+         "item_id_description": "何らかの「素材」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 134,
+         "enemy_group_id_name": "Alchemized Goblin",
+         "enemy_named_id": 277,
+         "enemy_named_id_name": "Synthetic Alchemized Goblin",
+         "level": 50,
+         "rank": 3
+        },
+        {
+         "enemy_group_id": 94,
+         "enemy_group_id_name": "Crystal Eye",
+         "enemy_named_id": 278,
+         "enemy_named_id_name": "Synthetic Eye",
+         "level": 51,
+         "rank": 3
+        }
+       ]
+      },
+      {
+       "spot_id": 611,
+       "spot_id_name": "Palace Plaza",
+       "item_array": [
+        {
+         "item_id": 10676,
+         "item_id_name": "Unspecified Jewelry",
+         "item_id_description": "何らかの「ジュエリー」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": [
+        {
+         "enemy_group_id": 151,
+         "enemy_group_id_name": "Mergan Mage",
+         "enemy_named_id": 279,
+         "enemy_named_id_name": "Mergan Engineer",
+         "level": 56,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 153,
+         "enemy_group_id_name": "Mergan Element Archer",
+         "enemy_named_id": 279,
+         "enemy_named_id_name": "Mergan Engineer",
+         "level": 56,
+         "rank": 7
+        },
+        {
+         "enemy_group_id": 10,
+         "enemy_group_id_name": "Gigant Machina",
+         "enemy_named_id": 280,
+         "enemy_named_id_name": "Giga Machina Custom",
+         "level": 57,
+         "rank": 7
+        }
+       ]
+      },
+      {
+       "spot_id": 612,
+       "spot_id_name": "Mergan Alchemdia",
+       "item_array": [
+        {
+         "item_id": 10673,
+         "item_id_name": "Unspecified Crest",
+         "item_id_description": "何らかの「クレスト」アイテムが入手できます",
+         "is_feature": false,
+         "is_cannot_pawn_take": true
+        }
+       ],
+       "enemy_array": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

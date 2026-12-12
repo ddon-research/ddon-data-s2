@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dc5f02b470ae2a05ffd93ab893e11e43489773f0564c09621c237651c24c5b1a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 389673693,
+       "hash_b": 876319422,
+       "name": "q60050001_00_61",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 389673693,
+       "hash_b": 876319422,
+       "name": "q60050001_00_61",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2567536589,
+       "hash_b": 688795966,
+       "name": "q60050001_00_1406",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 22870458,
+       "hash_b": 2126880897,
+       "name": "q60050001_00_1407",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1738293315,
+       "hash_b": 3507082694,
+       "name": "q60050001_00_1408",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Dowe Valley Trial: Echoes",
+      "ダウ渓谷の問題解決のため\r\n風鳴り洞窟を調査し、響く歌の正体を\r\n突きとめる",
+      "風鳴り洞窟へ向かい歌の正体を確認する",
+      "歌の正体である敵を討伐する",
+      "Report to Hayden in Jingen village"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "18f6aa8ce401df925464588875d561e6b96f45faabbe5d8239a04c230c7d88d3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3094160213,
+       "hash_b": 3428857749,
+       "name": "q20095006_00_205",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3094160213,
+       "hash_b": 3428857749,
+       "name": "q20095006_00_205",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3094160213,
+       "hash_b": 3428857749,
+       "name": "q20095006_00_205",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3094160213,
+       "hash_b": 3428857749,
+       "name": "q20095006_00_205",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 41727945,
+       "hash_b": 2741934792,
+       "name": "q20095006_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "殺戮の魔道鉄騎",
+      "Defeat the enemy encountered",
+      "<NAME AREA>方面から\r\n原因不明の怪音や震動が続いているとの報せがあった",
+      "いや、ほんと不思議な話だよ\r\nあんな大きな地鳴りの音が、辺りの山々にこだまして\r\nこれは山が崩れると、必死で身を伏せていたんだが\r\n地鳴りは移動して去って行っちまったんだ\r\nとにかくあの場所には気をつけることだね",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

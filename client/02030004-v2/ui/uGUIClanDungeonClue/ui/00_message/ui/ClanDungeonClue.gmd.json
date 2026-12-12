@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5b9cd9da35e2e274aa17e6892ab95c034aa426c9f443545ebb0e4916de785c85"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3029451281,
+       "hash_b": 2429561981,
+       "name": "clue_list",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4221697547,
+       "hash_b": 603916711,
+       "name": "about_clue_detail",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3658698284,
+       "hash_b": 1755561983,
+       "name": "about_clue",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "手がかり一覧",
+      "発見した探検家の軌跡は\r\n書棚にしまっておくように致します\r\nこの棚に古い書物が戻る度\r\n宝殿への道が拓かれることでしょう　",
+      "探検の書棚について"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\PopRimStone_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "bc9971e0a1af12d28d3d58327e553208154ed980af648bfa61ffc6d625af9e13",
+    "zlib": "eJzFlNlrE1EUxm9T7WZbra1dXOrUP0BalyqKljFN0tRMEiexpUqJk/RGh2Qm6WRimwelFRHEDRQq9EkEi4LbS4sKghuCqBRRcCO40rogrrhQar0zOS1N0sQURQ98nDO/79y5cy6XMTC1SJOehsbHbFCPBqFqYmWS2o7b5UbsVP3My6f6Anjh1dF+ZbUlx6KtO9NRMhcYWYoOf7PTO8QT35cDSydy3dx9nhv80WQDNoWo8M32Zx3Dd163AptK1LTB3742q95/CFgG0SV2v/VJf+ePY8CU77p28ejGG8e9RX3Asoj8LzZ89XSf89wGlk00tPBVx4eX2TWvgeUQudtr5jRvfnRlKow/jehd7z7hepmnqwJYLtG8u0+/6d25z1cByyPqKmc7w6UX+5qA5RPVGqil/UMfdwaBTSdadmtXaeeD5oEDwGYQncahx236+XtPACtQzuBndfn7l8MXrgGbSXQkXHa55yleHQZWSBSu6R14g/wVX4AVEVWXr1ywiR9oyNRE2CyiipH8bfeeFZ+kgBUr+144eF/6WLV+BbAS5ZtXdVe+HflU0ACslKjqM+1/1D/YKwArIxo8JjQ//HL26h5go5GOUovcFHqyUOoxJYWeMvRnkZPEK0X/JkZI/KOtkOY3fkkCnj2JPaajyUVeCj0FkPNj+MwE/dNingshp6H4KB5Xz4CciVIP5V+Wgf5uFKH/F7Mgs0bGYbVYHYzN4KjT0bU61sFAEeVp62iW1tpVu96yJqFnakho2dYaTaaE7lgd1cE46Jg1jGO9NQqor43feRSrubIyiVeVxFuUxFucxFuSxFsa5Vkazer8ap7Q0RtZm31ih2aMpqYJLSvdaI4y1tjNDpuOZrV1McdZa4npZBwGnVm5CPFHDwZDm3QTO3pdnBfZNO7SANaytN6e/GYYWWTDnOTaQmklXsYSz6F6nxPZ/NjFu0NUg8/FybxPpEx4K/Yim4f3epEBiy1YQjQpGV5EWolzy9AQqdW2ALJKvpagS11O3odbkK41yPsFLMqUTtzCiS6s1OPouiDn5eUQ0vrEQFDgnF6sIFGOsIBMWbHk9kmCshRZ2kQsUWZOwEjPS8RUSxM3Wlm5NjFSRQZEDNfOC0EB0WKI1F6yDAtKgvmdIUqdfOxp3Cxj52GUsUCxnOhBvwC21LxqAAAAAA=="
+   }
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33768
+  },
+  {
+   "path": "ui\\00_common\\checkbox",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 59160
+  },
+  {
+   "path": "ui\\00_common\\pulldown",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 60456
+  },
+  {
+   "path": "ui\\00_common\\icon_button_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 63408
+  },
+  {
+   "path": "ui\\00_common\\icon_button",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 66392
+  },
+  {
+   "path": "ui\\00_common\\numbox",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 68624
+  },
+  {
+   "path": "ui\\03_rimstone\\pop_rimstone",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 71088
+  }
+ ]
+}

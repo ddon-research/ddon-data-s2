@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 719,
+     "polygon_num": 700,
+     "texture_num": 0,
+     "bounding_sphere": [3.1460762, -194.63737, -0.6557703, 210.23444],
+     "bounding_box": [-21.48056, -403.43256, -24.15781, 0.0, 27.772713, 14.15782, 22.84627, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [3.1460762, -194.63737, -0.6557703, 211.55199]
+      }
+     ],
+     "materials": [
+      "SCR001_AlbedoNormal__25"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 719,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": true,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 3626594344,
+       "index_ofs": 0,
+       "index_num": 2100,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 718,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [3.1460762, -194.63737, -0.6557703, 210.23444],
+         "aabb": [-21.48056, -403.43256, -24.15781, 0.0, 27.772713, 14.15782, 22.84627, 0.0],
+         "obb": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.1460762, -194.63737, -0.6557703, 1.0, 24.626637, 208.7952, 23.50204, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:17256-bytes:sha256-of-text:f75b3a4cbaa84a9d",
+     "indices": "omitted:base64:4200-bytes:sha256-of-text:827498c780584d9a"
+    }
+   }
+  }
+ }
+}

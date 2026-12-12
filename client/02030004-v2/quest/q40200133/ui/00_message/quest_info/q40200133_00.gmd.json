@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "14d26067df20018e1c22adc64691a03c6565c302c25bea7589bfa8b4f9687fb0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 312134551,
+       "hash_b": 2747207197,
+       "name": "q40200133_00_471",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 312134551,
+       "hash_b": 2747207197,
+       "name": "q40200133_00_471",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "ハフの秘密の畑",
+      "畑の手入れに使う<LQIM><LQVA>個欲しいヨ\r\nお礼ちゃんとする\r\nお礼用意して待ってる――"
+     ]
+    }
+   }
+  }
+ }
+}

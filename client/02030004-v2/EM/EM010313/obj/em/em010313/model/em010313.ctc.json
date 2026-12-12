@@ -1,0 +1,183 @@
+{
+ "class": "rCnsTinyChain",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "tiny_chain": {
+    "V22": {
+     "id": 0,
+     "pri": 1000,
+     "attr": 0,
+     "step_time": 0.016666,
+     "gravity_scaling": 1.0,
+     "global_damping": 0.0,
+     "global_trans_force_coef": 1.0,
+     "spring_scaling": 1.0,
+     "wind_scaling": 1.0,
+     "solve_str_num": 1,
+     "solve_ang_num": 1,
+     "solve_mdl_col_num": 1,
+     "solve_sel_col_num": 1,
+     "solve_scr_col_num": 1,
+     "solve_chn_col_num": 1,
+     "groups": [
+      {
+       "node_num": 3,
+       "attr": 256,
+       "col_attribute": 4294967295,
+       "col_group": 1,
+       "col_type": 1,
+       "gravity": [0.0, -900.0, 0.0, 0.0],
+       "damping": 0.02,
+       "trans_force_coef": 1.0,
+       "spring_coef": 0.015,
+       "wind_coef": 1.0,
+       "limit_force": 100.0,
+       "friction_coef": 0.0,
+       "reflect_coef": 0.1
+      },
+      {
+       "node_num": 3,
+       "attr": 256,
+       "col_attribute": 4294967295,
+       "col_group": 1,
+       "col_type": 1,
+       "gravity": [0.0, -900.0, 0.0, 0.0],
+       "damping": 0.02,
+       "trans_force_coef": 1.0,
+       "spring_coef": 0.015,
+       "wind_coef": 1.0,
+       "limit_force": 100.0,
+       "friction_coef": 0.0,
+       "reflect_coef": 0.1
+      }
+     ],
+     "nodes": [
+      {
+       "joint_no": 210,
+       "attr": 0,
+       "attach": 1,
+       "rot_mode": 0,
+       "angle_mode": 1,
+       "ref_jnt_no": 0,
+       "shape_object": 1,
+       "shape_scroll": 1,
+       "r": 5.0,
+       "angle_axis": [
+        [-0.0, -0.642787, -0.766044, 0.0],
+        [1.0, -0.0, -0.0, 0.0],
+        [-0.0, -0.766044, 0.642787, 0.0],
+        [2888.363, 121.10001, 456.34393, 1.0]
+       ],
+       "angle_limit": 2.094395,
+       "mass": 1.0,
+       "elastic_coef": 1.0
+      },
+      {
+       "joint_no": 211,
+       "attr": 0,
+       "attach": 0,
+       "rot_mode": 0,
+       "angle_mode": 1,
+       "ref_jnt_no": 0,
+       "shape_object": 1,
+       "shape_scroll": 1,
+       "r": 5.0,
+       "angle_axis": [
+        [-0.0, -1.0, -0.0, 0.0],
+        [1.0, -0.0, 0.0, 0.0],
+        [0.0, -0.0, 1.0, 0.0],
+        [2887.6548, 79.354095, 456.34164, 1.0]
+       ],
+       "angle_limit": 3.141593,
+       "mass": 1.0,
+       "elastic_coef": 1.0
+      },
+      {
+       "joint_no": 212,
+       "attr": 0,
+       "attach": 0,
+       "rot_mode": 0,
+       "angle_mode": 1,
+       "ref_jnt_no": 0,
+       "shape_object": 1,
+       "shape_scroll": 1,
+       "r": 5.0,
+       "angle_axis": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+       ],
+       "angle_limit": 0.785398,
+       "mass": 1.0,
+       "elastic_coef": 1.0
+      },
+      {
+       "joint_no": 213,
+       "attr": 0,
+       "attach": 1,
+       "rot_mode": 0,
+       "angle_mode": 1,
+       "ref_jnt_no": 0,
+       "shape_object": 1,
+       "shape_scroll": 1,
+       "r": 5.0,
+       "angle_axis": [
+        [-0.0, -0.642788, -0.766044, 0.0],
+        [1.0, -0.0, -0.0, 0.0],
+        [0.0, -0.766044, 0.642788, 0.0],
+        [2862.363, 121.10001, 456.34393, 1.0]
+       ],
+       "angle_limit": 2.094395,
+       "mass": 1.0,
+       "elastic_coef": 1.0
+      },
+      {
+       "joint_no": 214,
+       "attr": 0,
+       "attach": 0,
+       "rot_mode": 0,
+       "angle_mode": 1,
+       "ref_jnt_no": 0,
+       "shape_object": 1,
+       "shape_scroll": 1,
+       "r": 5.0,
+       "angle_axis": [
+        [-0.0, -1.0, 0.0, 0.0],
+        [1.0, -0.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+       ],
+       "angle_limit": 3.141593,
+       "mass": 1.0,
+       "elastic_coef": 1.0
+      },
+      {
+       "joint_no": 215,
+       "attr": 0,
+       "attach": 0,
+       "rot_mode": 0,
+       "angle_mode": 1,
+       "ref_jnt_no": 0,
+       "shape_object": 1,
+       "shape_scroll": 1,
+       "r": 5.0,
+       "angle_axis": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+       ],
+       "angle_limit": 0.785398,
+       "mass": 1.0,
+       "elastic_coef": 1.0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

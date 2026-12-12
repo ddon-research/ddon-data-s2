@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5222ede01c04909901789ae3c86c34c195baab6a4e426624cd5f03e060455ab4"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 949164406,
+       "hash_b": 266943942,
+       "name": "AREA_RANK_REWARD_291",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3666135599,
+       "hash_b": 246896957,
+       "name": "AREA_RANK_REWARD_292",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 844724519,
+       "hash_b": 243104404,
+       "name": "AREA_RANK_REWARD_293",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3319425756,
+       "hash_b": 202084555,
+       "name": "AREA_RANK_REWARD_294",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 755489236,
+       "hash_b": 214020962,
+       "name": "AREA_RANK_REWARD_295",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3473934989,
+       "hash_b": 228579225,
+       "name": "AREA_RANK_REWARD_296",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 667793797,
+       "hash_b": 223736880,
+       "name": "AREA_RANK_REWARD_297",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 4217842490,
+       "hash_b": 158466855,
+       "name": "AREA_RANK_REWARD_298",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 330995762,
+       "hash_b": 163061902,
+       "name": "AREA_RANK_REWARD_299",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 894882580,
+       "hash_b": 92938663,
+       "name": "AREA_RANK_REWARD_300",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3716898844,
+       "hash_b": 88080910,
+       "name": "AREA_RANK_REWARD_301",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1067234117,
+       "hash_b": 69101301,
+       "name": "AREA_RANK_REWARD_302",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3611361357,
+       "hash_b": 81020252,
+       "name": "AREA_RANK_REWARD_303",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 549589942,
+       "hash_b": 111324931,
+       "name": "AREA_RANK_REWARD_304",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 3357515966,
+       "hash_b": 107515050,
+       "name": "AREA_RANK_REWARD_305",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "New powerful enemy at \"<SPOT 938>\"\r\nUnblock area \"<SPOT 907>\"",
+      "New powerful enemy at \"<SPOT 939>\"",
+      "Unblock area \"<SPOT 906>\"",
+      "New powerful enemy at \"<SPOT 941>\"\r\nRestore path \"Morfall North Gate\"",
+      "New powerful enemy at \"<SPOT 941>\"",
+      "New powerful enemy at \"<SPOT 942>\"",
+      "New collectable item \"Wijnruit\" appears",
+      "Unblock area \"<SPOT 908>\"",
+      "Support goods rank up",
+      "封鎖エリアの開放《<SPOT 909>》\r\n新たな強敵が出現《<SPOT 937>》\r\n封鎖交通路が復旧《深層へ続く崖崩れ》",
+      "New powerful enemy at \"<SPOT 943>\"",
+      "封鎖エリアが開放《<SPOT 910>》\r\n封鎖交通路が復旧《<SPOT 944>へ続く崖崩れ》",
+      "New powerful enemy at \"<SPOT 944>\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3890956455f0b844955d3a475ffdeb2db533cd462b2227037ebf2bfe8e6453f3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1437764012,
+       "hash_b": 226499083,
+       "name": "q60000009_00_26",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1437764012,
+       "hash_b": 226499083,
+       "name": "q60000009_00_26",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2322939558,
+       "hash_b": 2519837790,
+       "name": "q60000009_00_1106",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 304134353,
+       "hash_b": 3254402529,
+       "name": "q60000009_00_1107",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2854852764,
+       "hash_b": 1004590153,
+       "name": "q60000009_00_1164",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 846995179,
+       "hash_b": 1814775286,
+       "name": "q60000009_00_1165",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1273669705,
+       "hash_b": 1562187760,
+       "name": "q60000009_00_1536",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1106481715,
+       "hash_b": 2490890039,
+       "name": "q60000009_00_1166",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3651540036,
+       "hash_b": 3283904136,
+       "name": "q60000009_00_1167",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1684518090,
+       "hash_b": 2405602640,
+       "name": "q60000009_00_1256",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 4231148221,
+       "hash_b": 3634955503,
+       "name": "q60000009_00_1257",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3211177405,
+       "hash_b": 1819284431,
+       "name": "q60000009_00_1168",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 657664970,
+       "hash_b": 1002144368,
+       "name": "q60000009_00_1169",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 1746221722,
+       "hash_b": 3828806008,
+       "name": "q60000009_00_1170",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 392144221,
+       "hash_b": 2553611012,
+       "name": "q60000009_00_1177",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1960837416,
+       "hash_b": 1849051302,
+       "name": "q60000009_00_1108",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Element Archer Tactics Trial: A Magick Bow",
+      "In order to learn the basic tactics of Element Archer,\r\nchallenge the trial of the Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "闘波の魔眼で敵２体を捉えよ",
+      "Attack the enemy with Seeker Arrow",
+      "最適距離から闘波の魔眼で敵を３秒以上捉え攻撃せよ",
+      "闘波の魔眼の集中力を最大まで溜めて攻撃せよ",
+      "仲間に助真の魔眼を成功せよ",
+      "仲間の体力を助真の矢で回復せよ",
+      "癒しの装で自分の体力を回復せよ",
+      "前蹴りで敵に攻撃せよ",
+      "最奥の敵にしがみつき奮わせ直魔矢をせよ",
+      "敵怒り中に助真の構えでシークレットコアを発見せよ",
+      "Defeat the Cyclops",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

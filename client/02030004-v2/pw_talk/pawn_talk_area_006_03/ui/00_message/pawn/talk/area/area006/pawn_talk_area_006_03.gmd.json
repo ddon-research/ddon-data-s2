@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "湖の周囲に森が広がっていますね\r\nぐるっと探索していきましょう！",
+      "マスター、森の各所に点々と\r\n遺跡があるようです！\r\nなかなか秀麗な門構えですよ",
+      "イニアス湖には多くの水棲生物がいますが――\r\nビリビリ帯電しているヤツが多いようです\r\n厄介ですね",
+      "深い森に生えている植物やキノコは\r\n効き目が強そうです\r\nたっぷり持ち帰りましょう！",
+      "ここまで来たらさらに森深くへと\r\n足を伸ばしたくなりますね！"
+     ]
+    }
+   }
+  }
+ }
+}

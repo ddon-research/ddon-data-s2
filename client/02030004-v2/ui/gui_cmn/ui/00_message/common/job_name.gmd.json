@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "9a59c2bf97f24f5ad8ff8310ae11599a0f73bb906932a6db43e508cdf78da20c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2156323548,
+       "hash_b": 774701933,
+       "name": "JOB_NAME_0",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 906956170,
+       "hash_b": 125726629,
+       "name": "JOB_NAME_1",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 920926769,
+       "hash_b": 2089540349,
+       "name": "JOB_NAME_2",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2154681703,
+       "hash_b": 1440265781,
+       "name": "JOB_NAME_3",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 926045511,
+       "hash_b": 2338369613,
+       "name": "JOB_NAME_4",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2176563729,
+       "hash_b": 2721307781,
+       "name": "JOB_NAME_5",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2169540010,
+       "hash_b": 3653659101,
+       "name": "JOB_NAME_6",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 936993532,
+       "hash_b": 4036298005,
+       "name": "JOB_NAME_7",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 882805675,
+       "hash_b": 3217515372,
+       "name": "JOB_NAME_8",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2182571261,
+       "hash_b": 2526285732,
+       "name": "JOB_NAME_9",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 872709403,
+       "hash_b": 2931960584,
+       "name": "JOB_NAME_10",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "None",
+      "Fighter",
+      "Seeker",
+      "Hunter",
+      "Priest",
+      "Shield Sage",
+      "Sorcerer",
+      "Warrior",
+      "Element Archer",
+      "Alchemist",
+      "Spirit Lancer"
+     ]
+    }
+   }
+  }
+ }
+}

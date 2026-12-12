@@ -1,0 +1,26 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "かなり昔の用水路みたいですね\r\n使えれば、井戸がなくても便利そうなのに",
+      "覚者さま、緑のヘドロに入っちゃだめですよ！\r\nそういうとこは毒ですから！",
+      "本当にじめじめしてますね\r\nいかにも魔物が好きそうな所です",
+      "覚者さま、どんどん先にいきましょう！\r\n水路の先はどうなっているんでしょう"
+     ]
+    }
+   }
+  }
+ }
+}

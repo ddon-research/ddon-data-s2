@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 48,
+     "polygon_num": 32,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, -560.0, -4300.001, 1397.8418],
+     "bounding_box": [-1291.4368, -560.0, -5591.4385, 0.0, 1291.4368, -560.0, -3008.5632, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, -560.0, -4300.001, 1826.3679]
+      }
+     ],
+     "materials": [
+      "SCR031_D3_lake__22"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 48,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 28,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 1236594729,
+       "index_ofs": 0,
+       "index_num": 96,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 47,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, -560.0, -4300.001, 1397.8418],
+         "aabb": [-1291.4368, -560.0, -5591.4385, 0.0, 1291.4368, -560.0, -3008.5632, 0.0],
+         "obb": [0.10464314, 0.0, 0.9945098, 0.0, 0.9945098, 0.0, -0.10464314, 0.0, 0.0, 1.0, 0.0, 0.0, 0.000061035156, -560.0, -4300.0005, 1.0, 1340.323, 1340.3235, 0.0, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:1344-bytes:sha256-of-text:370021531702c1ee",
+     "indices": "AwAAAAIAAgAAAAEAAQAAACEAAQAhACIABQAmAAQABAAmACUAJQAmACMAJQAjACQACAApAAcABwApAAYABgApACcABgAnACgACwAJAAoACgAJACwALAAJACoALAAqACsADgAMAA0ADQAMAC8ALwAMAC0ALwAtAC4AEgAPABEAEQAPABAAEAAPABoAEAAaABsAFgATABUAFQATABQAFAATABwAFAAcAB0AGQAXABgAGAAXACAAIAAXAB4AIAAeAB8A"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a57fc5354a25f950fd900a9a4556d93d0b8cc7d0828162b9a43cc8112c49e2aa"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1559130544,
+       "hash_b": 2510984370,
+       "name": "q40000183_00_183",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1559130544,
+       "hash_b": 2510984370,
+       "name": "q40000183_00_183",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "How Tiresome!",
+      "<LQEM>がはびこってるせいで、お宝がありそうなのに遺跡巡りに行けないんだよ\r\nああ、いやだいやだ――。誰か<LQVA>体討伐してくれよ"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "class": "rStageCustom",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_custom": {
+    "V9": {
+     "parts": {
+      "class": "rStageCustomPartsEx",
+      "path": "scr\\pd\\pd011\\etc\\pd011_ver2"
+     },
+     "areas": [
+      {
+       "area_no": 18,
+       "filter_no": 0,
+       "group_no": -1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

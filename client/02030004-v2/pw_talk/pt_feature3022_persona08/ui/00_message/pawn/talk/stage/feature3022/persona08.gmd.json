@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "今もきれいだけど、何だか寂しい神殿ね\r\n――集う人々がいないせいかしら",
+      "ここの柱って、大きな岩から切り出して\r\nきたものなのかしら――",
+      "かつての神殿を魔族がゾロゾロ歩いてるなんて\r\nこんなのおかしいと思いません、マスター？",
+      "マスター、注意してね\r\n敵がどこから来るか分からないし",
+      "せっかくだし、見つけたアイテムは\r\nもらっておきましょう\r\n神殿だもの、高価な品が手に入るかも"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "6988360d7afe189ead6765b419ed96e68398b83abb3244c15e486efc9a0131e5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 808109442,
+       "hash_b": 721151253,
+       "name": "TUTORIAL_STEP_493",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1331714629,
+       "hash_b": 1459099497,
+       "name": "TUTORIAL_STEP_494",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3610631218,
+       "hash_b": 20154070,
+       "name": "TUTORIAL_STEP_495",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "侵食魔の上位種となる<COL ffdc78>《狂侵魔》</COL>が\r\n新たに現れるようになりました\r\n\r\nこの狂侵魔は、凶暴性が増す《侵食核》の脅威が\r\nさらに高まっているほか、\r\nその体からは <COL ffdc78>《触芽》</COL>という\r\nのたうつツタのようなものが飛び出しています\r\n\r\n狂侵魔が攻撃を行うと、それに合わせて《触芽》も\r\n同時に攻撃を仕掛けてくるので注意が必要です",
+      "<COL ffdc78>《触芽》は、ヒーラー職の\r\n癒し効果を持つスキルを接触させると\r\n一時的に触手の活動を停止させることができます</COL>\r\n\r\n触芽の活動が停止している間は、狂侵魔への\r\nダメージを一時的に与えやすい状態になっているため\r\nアタッカー職はその間を見逃さず攻撃しましょう\r\n\r\nまた、<COL ffdc78>活動が停止している触芽の本数が多いほど\r\n与えられるダメージ量が増加</COL>します",
+      "ヒーラー職の活躍により\r\n効率よく狂侵魔を討伐できるようになります\r\n\r\nシークレットコアを発現させる時の要領で\r\n積極的に触芽の動きを止めていきましょう"
+     ]
+    }
+   }
+  }
+ }
+}

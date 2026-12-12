@@ -1,0 +1,379 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "feb5995b2e019ad0f571d75cefa62c929d6e866eee540b7cf30952d88cb51061"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 546737512,
+       "hash_b": 1602789395,
+       "name": "RIM_MSG_TITLE_M_TITLE00",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3602176217,
+       "hash_b": 3235118791,
+       "name": "RIM_MSG_TITLE_M_TITLE01",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 490429024,
+       "hash_b": 37200306,
+       "name": "RIM_MSG_SELECT_M_SECTION00",
+       "link": 32
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 78672311,
+       "hash_b": 1701067300,
+       "name": "RIM_MSG_SELECT_M_SECTION01",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 774704590,
+       "hash_b": 3432027806,
+       "name": "RIM_MSG_SELECT_M_SECTION02",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 933635609,
+       "hash_b": 2881686792,
+       "name": "RIM_MSG_SELECT_M_SECTION03",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2065167676,
+       "hash_b": 1141426603,
+       "name": "RIM_MSG_SELECT_M_SECTION04",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3778521849,
+       "hash_b": 1263045312,
+       "name": "RIM_MSG_RANKLIST_M_SERACH",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4262404740,
+       "hash_b": 3796270136,
+       "name": "RIM_MSG_RANKLIST_M_PAWN_SEARCH",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2543058818,
+       "hash_b": 3682651207,
+       "name": "RIM_MSG_RANKLIST_M_PAWN02",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 126445955,
+       "hash_b": 2175052245,
+       "name": "RIM_MSG_RANKLIST_M_PAWN03",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1093568262,
+       "hash_b": 3693647722,
+       "name": "RIM_MSG_RANKLIST_M_PAWN04",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3509850375,
+       "hash_b": 2248995576,
+       "name": "RIM_MSG_RANKLIST_M_PAWN05",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 3127553349,
+       "hash_b": 1751145550,
+       "name": "RIM_MSG_RANKLIST_M_PAWN06",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 983748705,
+       "hash_b": 4068800101,
+       "name": "RIM_MSG_RANKLIST_M_SPECIAL",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 4046874999,
+       "hash_b": 132518238,
+       "name": "RIM_MSG_RANKLIST_M_COMMU",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 4235944621,
+       "hash_b": 1899872966,
+       "name": "RIM_INST_MSG_BTN00",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2905345680,
+       "hash_b": 3302299903,
+       "name": "RIM_MSG_TAB_SEARCH",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2627027310,
+       "hash_b": 1402513554,
+       "name": "RIM_MSG_TAB_MAIN",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 337431352,
+       "hash_b": 15503724,
+       "name": "RIM_MSG_TAB_SUPPORT",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3268887815,
+       "hash_b": 385576419,
+       "name": "RIM_MSG_PAWN_STATE_NONE",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 4101931990,
+       "hash_b": 728351406,
+       "name": "RIM_MSG_PAWN_STATE_LOST",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 1202310294,
+       "hash_b": 2469161966,
+       "name": "RIM_MSG_PAWN_STATE_CRAFT",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 551823279,
+       "hash_b": 1960703729,
+       "name": "RIM_MSG_PAWN_STATE_PARTY",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 4017333386,
+       "hash_b": 2985923482,
+       "name": "RIM_MSG_COST_FORMAT",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 604579718,
+       "hash_b": 2212417053,
+       "name": "RIM_MSG_LEVEL_RANGE",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 1654447851,
+       "hash_b": 593187389,
+       "name": "RIM_MSG_SELECT_M_SECTION05",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 1208066706,
+       "hash_b": 2326789767,
+       "name": "RIM_MSG_SELECT_M_SECTION06",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 1368033605,
+       "hash_b": 3992741137,
+       "name": "RIM_MSG_SELECT_M_SECTION07",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3695484010,
+       "hash_b": 2512207464,
+       "name": "RIM_MSG_NO_COST",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2999878246,
+       "hash_b": 312752028,
+       "name": "RIM_MSG_MAIN_PAWN_COUNT",
+       "link": 5
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 2401491776,
+       "hash_b": 82798021,
+       "name": "RIM_MSG_SUPPORT_PAWN_COUNT",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 1428826215,
+       "hash_b": 2155698284,
+       "name": "RIM_MSG_SEARCH_PAWN_NOT_FOUND",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 1805870025,
+       "hash_b": 788432242,
+       "name": "RIM_MSG_MAIN_PAWN_NOT_FOUND",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 793284125,
+       "hash_b": 3441113187,
+       "name": "RIM_MSG_SUPPORT_PAWN_NOT_FOUND",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2344221379,
+       "hash_b": 2622262127,
+       "name": "RIM_MSG_TAB_LOST",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 966839651,
+       "hash_b": 1207355719,
+       "name": "RIM_MSG_CHOICE_CATEGORY",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3512861912,
+       "hash_b": 2387177856,
+       "name": "RIM_MSG_SELECT_M_SECTION08",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 4001240893,
+       "hash_b": 988768433,
+       "name": "RIM_MSG_LOST_PAWN_NOT_FOUND",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Riftstone",
+      "Riftstone",
+      "Name",
+      "Job / Craft Level",
+      "Privacy",
+      "Status",
+      "Rating",
+      "Search",
+      "Pawn Search",
+      "Master Craft Pawns",
+      "Official Pawns",
+      "Friend Pawns",
+      "Clan Pawns",
+      "Favorites",
+      "Special",
+      "Community",
+      "Search Criteria",
+      "Pawn Search",
+      "Main Pawns",
+      "Support Pawns",
+      "Standby",
+      "Lost",
+      "Crafting",
+      "Party Member",
+      "<VAL> <COL 5f5fffff>R</COL>",
+      "Lv <VAL>-<VAL>",
+      "Remaining Adventure / Craft",
+      "Hire Cost",
+      "History",
+      "Free",
+      "Contract Status",
+      "Hire Status",
+      "No pawns found.",
+      "You have not made a contract with any pawns.",
+      "You have not hired any pawns.",
+      "Lost Pawns",
+      "Please choose from the categories on the left.",
+      "Rescue Cost",
+      "You do not have any lost pawns."
+     ]
+    }
+   }
+  }
+ }
+}

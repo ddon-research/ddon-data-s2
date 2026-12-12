@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "dab0464612d7b9b960a48c57a3f02153b1d78c4777cc2dcdecf224f2d628247c"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4035638750,
+       "hash_b": 1901045832,
+       "name": "TUTORIAL_STEP_175",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2447844460,
+       "hash_b": 601814102,
+       "name": "TUTORIAL_STEP_327",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "大盾で受けた敵の攻撃は攻力に変換し、\r\nフォースゲージに溜めて使うことで\r\n魔法属性攻撃や、エンチャントが行えます\r\n攻撃、支援に属性技を使い分けましょう\r\n\r\n＜フォース属性選択＞\r\n<PADM>　【<KC ATTACK2>】＋【左スティック】<KEYM>　【<KC ATTACK2>】＋【<ICON MOUSE>移動で選択】</KEYM>\r\n　　　　　　エレメントチェンジ（属性切替）",
+      "フォースゲージを使うことで、属性攻撃や支援が\r\n可能です。体力ゲージ下のフォースゲージの\r\n色と本数で使用回数、蓄積状況を確認しましょう\r\n\r\n＜フォース操作＞\r\n　【<KC SKILL_NORMAL2>】フォースバースト（属性攻撃）\r\n　【<KC SKILL_NORMAL1>】フォースエンチャント（属性付与）"
+     ]
+    }
+   }
+  }
+ }
+}

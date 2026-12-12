@@ -1,0 +1,56 @@
+{
+ "class": "rEmScaleTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "em_scale_table": {
+    "V257": {
+     "records": [
+      {
+       "bone_no": 131,
+       "frame": 15.0,
+       "scale": [1.0, 1.0, 1.0]
+      },
+      {
+       "bone_no": 132,
+       "frame": 15.0,
+       "scale": [1.0, 1.0, 1.0]
+      },
+      {
+       "bone_no": 236,
+       "frame": 15.0,
+       "scale": [1.0, 1.0, 1.0]
+      },
+      {
+       "bone_no": 237,
+       "frame": 15.0,
+       "scale": [1.0, 1.0, 1.0]
+      },
+      {
+       "bone_no": 131,
+       "frame": 15.0,
+       "scale": [3.0, 3.0, 3.0]
+      },
+      {
+       "bone_no": 132,
+       "frame": 15.0,
+       "scale": [3.0, 3.0, 3.0]
+      },
+      {
+       "bone_no": 236,
+       "frame": 15.0,
+       "scale": [3.0, 3.0, 3.0]
+      },
+      {
+       "bone_no": 237,
+       "frame": 15.0,
+       "scale": [3.0, 3.0, 3.0]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

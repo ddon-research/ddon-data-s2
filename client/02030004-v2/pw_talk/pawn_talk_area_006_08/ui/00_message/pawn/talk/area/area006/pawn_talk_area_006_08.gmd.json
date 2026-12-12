@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "綺麗な森と湖よね――\r\nトカゲが多いのが玉にキズだけど",
+      "マスター、探索の時は\r\n浅瀬を渡っていきません？\r\n足首がひんやりして気持ちいいし",
+      "森民の住居――\r\nこの辺りにある古い遺跡群は、そんな風に\r\n呼ばれていたそうよ",
+      "かなり森の奥深くだもの\r\n獣だって強力なのがうようよいるでしょう\r\nまぁ、さらに南はもっとでしょうけど――",
+      "さすがに、ミスリウじゃあまり見ない\r\n動植物が多そうね\r\nいい素材も手に入るかもしれません"
+     ]
+    }
+   }
+  }
+ }
+}

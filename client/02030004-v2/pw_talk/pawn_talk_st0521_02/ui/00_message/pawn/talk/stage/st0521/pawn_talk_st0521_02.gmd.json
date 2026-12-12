@@ -1,0 +1,29 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "綺麗な遺跡ですね\r\nすごく――緑が輝いていて",
+      "森の魔物が棲みついているようです\r\nご注意ください",
+      "植物や虫をあしらった模様が\r\nいたるところにありますね",
+      "こういう遺跡で不思議な扉を見ました\r\n床パネルが、ホタル石みたいに光っていました",
+      "こんな繊細な装飾――！\r\nすごい技術です",
+      "か、覚者さま\r\n十分周囲に警戒を――",
+      "何か役に立ちそうなものがあれば――"
+     ]
+    }
+   }
+  }
+ }
+}

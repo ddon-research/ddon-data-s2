@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "42c5de5892dd547f32e90315850818c2df4e6838779cc3ed86484b470eb50778"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3632062306,
+       "hash_b": 3798443711,
+       "name": "AREA_RANK_REWARD_126",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 815885418,
+       "hash_b": 3803022614,
+       "name": "AREA_RANK_REWARD_127",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3960209109,
+       "hash_b": 3867832833,
+       "name": "AREA_RANK_REWARD_128",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 81153501,
+       "hash_b": 3862974888,
+       "name": "AREA_RANK_REWARD_129",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3373345296,
+       "hash_b": 1339145766,
+       "name": "AREA_RANK_REWARD_130",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 567056664,
+       "hash_b": 1327209871,
+       "name": "AREA_RANK_REWARD_131",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3285928513,
+       "hash_b": 1313208692,
+       "name": "AREA_RANK_REWARD_132",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 721877321,
+       "hash_b": 1318050525,
+       "name": "AREA_RANK_REWARD_133",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3699763890,
+       "hash_b": 1291399298,
+       "name": "AREA_RANK_REWARD_134",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 878205370,
+       "hash_b": 1278415659,
+       "name": "AREA_RANK_REWARD_135",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1532775421,
+       "hash_b": 1569116297,
+       "name": "AREA_RANK_REWARD_221",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 3108739236,
+       "hash_b": 1557705842,
+       "name": "AREA_RANK_REWARD_222",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 1368796076,
+       "hash_b": 1544722395,
+       "name": "AREA_RANK_REWARD_223",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2786408535,
+       "hash_b": 1583644036,
+       "name": "AREA_RANK_REWARD_224",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 768167366,
+       "hash_b": 779096837,
+       "name": "AREA_RANK_REWARD_332",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Distribution of support goods",
+      "Unblock area \"Betland Underground Passage\"",
+      "New powerful enemy at \"Fortress Front: Barbed Line\"",
+      "Unblock area \"Underground Crypt\"",
+      "Support goods rank up",
+      "Open \"Flocwald Bridge\" gate",
+      "New powerful enemy at \"Demon Dog Kennel\"",
+      "Unblock area \"Tegor Flood Control Channel\"",
+      "New powerful enemy at \"Gardnox Patrol Area\"",
+      "Support goods rank up",
+      "Release \"Northern Betland Plains\" Portcrystals",
+      "New powerful enemy at \"War Demons' Encampment\"",
+      "Unblock area \"Gardnox Wastewater Tunnel\"",
+      "New powerful enemy at \"Gardnox Wastewater Tunnel\"",
+      "Support goods rank up"
+     ]
+    }
+   }
+  }
+ }
+}

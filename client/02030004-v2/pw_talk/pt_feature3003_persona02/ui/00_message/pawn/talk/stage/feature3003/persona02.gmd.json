@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "――水が流れているみたいです\r\nそのせいか、少し涼しいですね",
+      "こういう場所ですし、ピッケルがあれば\r\n鉱石を掘れるかも――",
+      "覚者さま、あの。ご注意を\r\nこういう洞窟って、鍾乳石が降ってきたり\r\n岩の崩落とかもあるみたいですから",
+      "す、少しずつ、慎重に――",
+      "洞窟は特に、魔獣や鬼の住処になることが\r\n多いそうです――"
+     ]
+    }
+   }
+  }
+ }
+}

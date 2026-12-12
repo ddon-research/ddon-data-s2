@@ -1,0 +1,2585 @@
+{
+ "class": "rStageJoint",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_joint": {
+    "V19": {
+     "param": {
+      "start_x": -250000.0,
+      "start_z": -200000.0,
+      "delta_x": 10000.0,
+      "delta_z": 10000.0,
+      "area_num_x": 50,
+      "area_num_z": 45,
+      "area": {
+       "elided": "numeric array",
+       "count": 2250,
+       "item_shape": "number",
+       "sha256": "79639ce8799a2463a9808b318eb527638ec1f3adf88402598743924bd888c74c"
+      }
+     },
+     "infos": [
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg018"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [1, 5, 6, 7, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg019"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [0, 2, 6, 7, 8, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg020"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [1, 7, 8, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg028"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [4, 9, 10, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg029",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg029"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [3, 5, 9, 10, 11, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg030",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg030"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [0, 4, 6, 10, 11, 12, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg031",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg031"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [0, 1, 5, 7, 11, 12, 13, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg032",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg032"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [0, 1, 2, 6, 8, 12, 13, 14, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg033"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [1, 2, 7, 13, 14, 15, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg041",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg041"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [3, 4, 10, 16, 17, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg042",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg042"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [3, 4, 5, 9, 11, 16, 17, 18, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg043",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg043"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [4, 5, 6, 10, 12, 17, 18, 19, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg044",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg044"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [5, 6, 7, 11, 13, 18, 19, 20, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg045",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg045"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [6, 7, 8, 12, 14, 19, 20, 21, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg046"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [7, 8, 13, 15, 20, 21, 22, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg047"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [8, 14, 21, 22, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg054",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg054"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [9, 10, 17, 23, 24, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg055",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg055"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [9, 10, 11, 16, 18, 23, 24, 25, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg056",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg056"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [10, 11, 12, 17, 19, 24, 25, 26, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg057",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg057"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [11, 12, 13, 18, 20, 25, 26, 27, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg058",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg058"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [12, 13, 14, 19, 21, 26, 27, 28, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg059",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg059"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [13, 14, 15, 20, 22, 27, 28, 29, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg060"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [14, 15, 21, 28, 29, 30, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg067"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [16, 17, 24, 32, 33, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg068",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg068"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [16, 17, 18, 23, 25, 32, 33, 34, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg069",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg069"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [17, 18, 19, 24, 26, 33, 34, 35, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg070",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg070"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [18, 19, 20, 25, 27, 34, 35, 36, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg071",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg071"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [19, 20, 21, 26, 28, 35, 36, 37, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg072",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg072"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [20, 21, 22, 27, 29, 36, 37, 38, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg073",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg073"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [21, 22, 28, 30, 37, 38, 39, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg074",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg074"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [22, 29, 31, 38, 39, 40, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg075",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg075"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [30, 39, 40, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg080"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [23, 24, 33, 41, 42, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg081",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg081"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [23, 24, 25, 32, 34, 41, 42, 43, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg082",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg082"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [24, 25, 26, 33, 35, 42, 43, 44, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg083",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg083"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [25, 26, 27, 34, 36, 43, 44, 45, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg084",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg084"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [26, 27, 28, 35, 37, 44, 45, 46, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg085",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg085"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [27, 28, 29, 36, 38, 45, 46, 47, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg086",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg086"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [28, 29, 30, 37, 39, 46, 47, 48, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg087",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg087"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [29, 30, 31, 38, 40, 47, 48, 49, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg088",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg088"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [30, 31, 39, 48, 49, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg093",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg093"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [32, 33, 42, 50, 51, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg094",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg094"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [32, 33, 34, 41, 43, 50, 51, 52, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg095",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg095"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [33, 34, 35, 42, 44, 51, 52, 53, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg096",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg096"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [34, 35, 36, 43, 45, 52, 53, 54, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg097",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg097"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [35, 36, 37, 44, 46, 53, 54, 55, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg098",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg098"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [36, 37, 38, 45, 47, 54, 55, 56, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg099",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg099"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [37, 38, 39, 46, 48, 55, 56, 57, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg100"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [38, 39, 40, 47, 49, 56, 57, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg101"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [39, 40, 48, 57, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg106"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [41, 42, 51, 58, 59, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg107",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg107"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [41, 42, 43, 50, 52, 58, 59, 60, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg108",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg108"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [42, 43, 44, 51, 53, 59, 60, 61, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg109",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg109"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [43, 44, 45, 52, 54, 60, 61, 62, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg110",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg110"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [44, 45, 46, 53, 55, 61, 62, 63, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg111",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg111"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [45, 46, 47, 54, 56, 62, 63, 64, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg112"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [46, 47, 48, 55, 57, 63, 64, 65, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg113"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [47, 48, 49, 56, 64, 65, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg119"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [50, 51, 59, 66, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg120"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [50, 51, 52, 58, 60, 66, 67, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg121",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg121"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [51, 52, 53, 59, 61, 66, 67, 68, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg122",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg122"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [52, 53, 54, 60, 62, 67, 68, 69, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg123",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg123"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [53, 54, 55, 61, 63, 68, 69, 70, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg124",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg124"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [54, 55, 56, 62, 64, 69, 70, 71, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg125"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [55, 56, 57, 63, 65, 70, 71, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg126"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [56, 57, 64, 71, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg133"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [58, 59, 60, 67, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg134",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg134"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [59, 60, 61, 66, 68, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg135",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg135"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [60, 61, 62, 67, 69, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg136",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg136"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [61, 62, 63, 68, 70, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294967295,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg137"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [62, 63, 64, 69, 71, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      },
+      {
+       "model": "",
+       "sbc": [
+        {
+         "scr": "",
+         "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg138"
+        },
+        {
+         "scr": "",
+         "eff": ""
+        },
+        {
+         "scr": "",
+         "eff": ""
+        }
+       ],
+       "light": "",
+       "navi_mesh": "",
+       "plant_tree": "",
+       "snd_info": "",
+       "joint": [63, 64, 65, 70, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+       "color": 4294902015,
+       "epv": "",
+       "epv_index_always": -1,
+       "epv_index_day": -1,
+       "epv_index_night": -1,
+       "efc_color_zone": 0,
+       "efc_ctrl_zone": 0,
+       "indoor_zone_scr": 0,
+       "indoor_zone_efc": 0,
+       "light_and_fog_zone": 0,
+       "zone_unit_ctrl": [0, 0, 0],
+       "zone_status": 0,
+       "comment": ""
+      }
+     ],
+     "persistent_info": {
+      "model": "scr\\sfd\\sfd001\\sdl\\sfd001_m01",
+      "sbc": [
+       {
+        "scr": "scr\\sfd\\sfd001\\collision\\sfd001_01_hg999",
+        "eff": "scr\\sfd\\sfd001\\collision\\sfd001_01_eg999"
+       },
+       {
+        "scr": "",
+        "eff": ""
+       },
+       {
+        "scr": "",
+        "eff": ""
+       }
+      ],
+      "light": "scr\\sfd\\sfd001\\sdl\\sfd001_l01",
+      "navi_mesh": "",
+      "plant_tree": "",
+      "snd_info": "",
+      "joint": [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+      "color": 4294967295,
+      "epv": "",
+      "epv_index_always": -1,
+      "epv_index_day": -1,
+      "epv_index_night": -1,
+      "efc_color_zone": 0,
+      "efc_ctrl_zone": 0,
+      "indoor_zone_scr": 0,
+      "indoor_zone_efc": 0,
+      "light_and_fog_zone": 0,
+      "zone_unit_ctrl": [0, 0, 0],
+      "zone_status": 0,
+      "comment": ""
+     }
+    }
+   }
+  }
+ }
+}

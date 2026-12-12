@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "3df53106cbeaeecd6833ec2987312aa9e38ed1ed2f62563776b213ccc0c2fd2d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1621043639,
+       "hash_b": 1652888855,
+       "name": "q60000020_00_84",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1621043639,
+       "hash_b": 1652888855,
+       "name": "q60000020_00_84",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 369752966,
+       "hash_b": 2591995728,
+       "name": "q60000020_00_1757",
+       "link": -1
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1892237951,
+       "hash_b": 900907543,
+       "name": "q60000020_00_1758",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3902587912,
+       "hash_b": 1652118440,
+       "name": "q60000020_00_1759",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3778588971,
+       "hash_b": 182905784,
+       "name": "q60000020_00_1760",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Gathering in the Clan Tavern (Continued)",
+      "クランの新たな魅力について\r\nクラン酒場にいるキビザから話を聞く",
+      "Perform a Clan Search from Clan Management in the Game Menu",
+      "Report to Kibiza",
+      "Check the Area List in the Game Menu",
+      "Report back to Kibiza"
+     ]
+    }
+   }
+  }
+ }
+}

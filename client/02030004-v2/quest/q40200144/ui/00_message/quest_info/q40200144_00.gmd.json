@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "217f877c3e8c4d940756f601b998032ad57d3532b39aa77c5f4997e71729eba3"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 939709953,
+       "hash_b": 3709112350,
+       "name": "q40200144_00_482",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 939709953,
+       "hash_b": 3709112350,
+       "name": "q40200144_00_482",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "壊された籠",
+      "集めた資材を持ちかえる途中で\r\n<LQEM>に籠を壊されてしまって――\r\nまた集め直しかと思うと少し気が重いよ\r\n<LQVA>匹くらいいたかな――みんなも気を付けてな"
+     ]
+    }
+   }
+  }
+ }
+}

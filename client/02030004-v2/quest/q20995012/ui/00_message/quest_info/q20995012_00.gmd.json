@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "7b6d4b84d8902f5ce37afe6e58b904fdc3c982f733c477e30c87ef7530319135"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1906426064,
+       "hash_b": 3458409619,
+       "name": "q20995012_00_430",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1906426064,
+       "hash_b": 3458409619,
+       "name": "q20995012_00_430",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1906426064,
+       "hash_b": 3458409619,
+       "name": "q20995012_00_430",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1906426064,
+       "hash_b": 3458409619,
+       "name": "q20995012_00_430",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4283169579,
+       "hash_b": 1354592977,
+       "name": "q20995012_00_1180",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1730051420,
+       "hash_b": 125231982,
+       "name": "q20995012_00_1181",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 345108868,
+       "hash_b": 4280963503,
+       "name": "q20995012_00_1182",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Urgent Inspection: Mergoda Ruins Treasure Expedition",
+      "探索者から話を聞き\r\n探索の障害排除に協力する",
+      "<NAME AREA>は\r\nここ数日異様な気配に満ちているらしい",
+      "貴重な財宝を探し求める者が\r\n様々な場所をうろついているようだ\r\n各地にて覚者の協力を求めているとの事",
+      "Investigate the specified location",
+      "Defeat the encountered dangerous enemy",
+      "Report back to the Seeker"
+     ]
+    }
+   }
+  }
+ }
+}

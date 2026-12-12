@@ -1,0 +1,163 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "05cdb12276ac34260863f7159710f1259b7293be07dcc2680af0037cd57a21e9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2381208258,
+       "hash_b": 3596773018,
+       "name": "q90000114_00_39",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2381208258,
+       "hash_b": 3596773018,
+       "name": "q90000114_00_39",
+       "link": 13
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3270610155,
+       "hash_b": 1101061288,
+       "name": "q90000114_00_1366",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1520700060,
+       "hash_b": 376130839,
+       "name": "q90000114_00_1367",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1013232485,
+       "hash_b": 3114743888,
+       "name": "q90000114_00_1368",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2538148387,
+       "hash_b": 3054736017,
+       "name": "q90000114_00_1471",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3838222075,
+       "hash_b": 1313808464,
+       "name": "q90000114_00_1472",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2090014860,
+       "hash_b": 428126703,
+       "name": "q90000114_00_1473",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 64587595,
+       "hash_b": 1703363475,
+       "name": "q90000114_00_1474",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2609643836,
+       "hash_b": 843895340,
+       "name": "q90000114_00_1475",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3892547044,
+       "hash_b": 3390071021,
+       "name": "q90000114_00_1476",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1884687251,
+       "hash_b": 2648437074,
+       "name": "q90000114_00_1477",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 378974826,
+       "hash_b": 840401941,
+       "name": "q90000114_00_1478",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2381208258,
+       "hash_b": 3596773018,
+       "name": "q90000114_00_39",
+       "link": 14
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2381208258,
+       "hash_b": 3596773018,
+       "name": "q90000114_00_39",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Battle for Gritten Fort: Uphill Battle",
+      "敵の主力部隊が進出してくる本格大規模戦闘だ\r\n好戦的で戦技に長けた尖兵が前線に投入され\r\n確実に致命傷を負わせにかかってきている\r\nすばやく的確な決断が必須となるだろう\r\n一瞬たりとも気を抜くな",
+      "Escort Gurdolin and defeat the enemy at the target locations",
+      "Aim to aquire 6000pt or more",
+      "急襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "急襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した急襲部隊を撃破で戦功ボーナス",
+      "強襲部隊が出現、戦功ボーナスのチャンス",
+      "発見した強襲部隊を撃破で戦功ボーナス",
+      "強襲部隊の本隊を誘い出した。戦功ボーナスのチャンス",
+      "発見した強襲部隊を撃破で戦功ボーナス",
+      "大隊長を撃破し、防衛を完遂せよ",
+      "Battle for Gritten Fort: Uphill Battle (Result Reward)",
+      "主力部隊との大規模戦闘だ\r\n好戦的な尖兵の投入により、難易度は増している\r\n一瞬の気の緩みが致命傷になると心得よ"
+     ]
+    }
+   }
+  }
+ }
+}

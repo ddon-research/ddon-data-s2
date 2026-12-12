@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "30b21b22a602082ff6bdf1e2eebfb863c0f88a5780d92701d429c8e02b5b9a50"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3665841865,
+       "hash_b": 3268129233,
+       "name": "q60204000_00_109",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3665841865,
+       "hash_b": 3268129233,
+       "name": "q60204000_00_109",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3074962240,
+       "hash_b": 3564288558,
+       "name": "q60204000_00_1895",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3301425048,
+       "hash_b": 741214447,
+       "name": "q60204000_00_1896",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 790476087,
+       "hash_b": 2209950609,
+       "name": "q60204000_00_1894",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Volden Mines Trial: A Forlorn Complaint",
+      "ボルド鉱山の問題解決のため\r\nボルド大坑道の噂を調査し\r\n脅威となる魔物を討伐する",
+      "ボルド大坑道の噂の真偽を調査する",
+      "Defeat the demonic threat",
+      "Report to Roy in Kinoza Mineral Springs"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,484 @@
+{
+ "class": "rJointOrder",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "joint_order": {
+    "V3": {
+     "records": [
+      {
+       "num": [
+        {
+         "mp_joint_table_i": 0
+        },
+        {
+         "mp_joint_table_i": 76
+        },
+        {
+         "mp_joint_table_i": 2
+        },
+        {
+         "mp_joint_table_i": 77
+        },
+        {
+         "mp_joint_table_i": 9
+        },
+        {
+         "mp_joint_table_i": 10
+        },
+        {
+         "mp_joint_table_i": 11
+        },
+        {
+         "mp_joint_table_i": 12
+        },
+        {
+         "mp_joint_table_i": 69
+        },
+        {
+         "mp_joint_table_i": 71
+        },
+        {
+         "mp_joint_table_i": 61
+        },
+        {
+         "mp_joint_table_i": 60
+        },
+        {
+         "mp_joint_table_i": 58
+        },
+        {
+         "mp_joint_table_i": 5
+        },
+        {
+         "mp_joint_table_i": 6
+        },
+        {
+         "mp_joint_table_i": 7
+        },
+        {
+         "mp_joint_table_i": 8
+        },
+        {
+         "mp_joint_table_i": 68
+        },
+        {
+         "mp_joint_table_i": 70
+        },
+        {
+         "mp_joint_table_i": 57
+        },
+        {
+         "mp_joint_table_i": 56
+        },
+        {
+         "mp_joint_table_i": 54
+        },
+        {
+         "mp_joint_table_i": 80
+        },
+        {
+         "mp_joint_table_i": 81
+        },
+        {
+         "mp_joint_table_i": 82
+        },
+        {
+         "mp_joint_table_i": 140
+        },
+        {
+         "mp_joint_table_i": 145
+        },
+        {
+         "mp_joint_table_i": 136
+        },
+        {
+         "mp_joint_table_i": 156
+        },
+        {
+         "mp_joint_table_i": 157
+        },
+        {
+         "mp_joint_table_i": 158
+        },
+        {
+         "mp_joint_table_i": 159
+        },
+        {
+         "mp_joint_table_i": 146
+        },
+        {
+         "mp_joint_table_i": 160
+        },
+        {
+         "mp_joint_table_i": 163
+        },
+        {
+         "mp_joint_table_i": 164
+        },
+        {
+         "mp_joint_table_i": 147
+        },
+        {
+         "mp_joint_table_i": 1
+        },
+        {
+         "mp_joint_table_i": 13
+        },
+        {
+         "mp_joint_table_i": 14
+        },
+        {
+         "mp_joint_table_i": 15
+        },
+        {
+         "mp_joint_table_i": 16
+        },
+        {
+         "mp_joint_table_i": 17
+        },
+        {
+         "mp_joint_table_i": 31
+        },
+        {
+         "mp_joint_table_i": 63
+        },
+        {
+         "mp_joint_table_i": 62
+        },
+        {
+         "mp_joint_table_i": 18
+        },
+        {
+         "mp_joint_table_i": 19
+        },
+        {
+         "mp_joint_table_i": 20
+        },
+        {
+         "mp_joint_table_i": 21
+        },
+        {
+         "mp_joint_table_i": 47
+        },
+        {
+         "mp_joint_table_i": 65
+        },
+        {
+         "mp_joint_table_i": 64
+        },
+        {
+         "mp_joint_table_i": 72
+        },
+        {
+         "mp_joint_table_i": 73
+        },
+        {
+         "mp_joint_table_i": 90
+        },
+        {
+         "mp_joint_table_i": 91
+        },
+        {
+         "mp_joint_table_i": 92
+        },
+        {
+         "mp_joint_table_i": 93
+        },
+        {
+         "mp_joint_table_i": 94
+        },
+        {
+         "mp_joint_table_i": 95
+        },
+        {
+         "mp_joint_table_i": 96
+        },
+        {
+         "mp_joint_table_i": 97
+        },
+        {
+         "mp_joint_table_i": 98
+        },
+        {
+         "mp_joint_table_i": 99
+        },
+        {
+         "mp_joint_table_i": 100
+        },
+        {
+         "mp_joint_table_i": 101
+        },
+        {
+         "mp_joint_table_i": 212
+        },
+        {
+         "mp_joint_table_i": 213
+        },
+        {
+         "mp_joint_table_i": 214
+        },
+        {
+         "mp_joint_table_i": 215
+        },
+        {
+         "mp_joint_table_i": 216
+        }
+       ]
+      },
+      {
+       "num": [
+        {
+         "mp_joint_table_i": 0
+        },
+        {
+         "mp_joint_table_i": 76
+        },
+        {
+         "mp_joint_table_i": 2
+        },
+        {
+         "mp_joint_table_i": 77
+        },
+        {
+         "mp_joint_table_i": 9
+        },
+        {
+         "mp_joint_table_i": 10
+        },
+        {
+         "mp_joint_table_i": 11
+        },
+        {
+         "mp_joint_table_i": 12
+        },
+        {
+         "mp_joint_table_i": 69
+        },
+        {
+         "mp_joint_table_i": 5
+        },
+        {
+         "mp_joint_table_i": 6
+        },
+        {
+         "mp_joint_table_i": 7
+        },
+        {
+         "mp_joint_table_i": 8
+        },
+        {
+         "mp_joint_table_i": 68
+        },
+        {
+         "mp_joint_table_i": 1
+        },
+        {
+         "mp_joint_table_i": 13
+        },
+        {
+         "mp_joint_table_i": 14
+        },
+        {
+         "mp_joint_table_i": 15
+        },
+        {
+         "mp_joint_table_i": 16
+        },
+        {
+         "mp_joint_table_i": 17
+        },
+        {
+         "mp_joint_table_i": 31
+        },
+        {
+         "mp_joint_table_i": 18
+        },
+        {
+         "mp_joint_table_i": 19
+        },
+        {
+         "mp_joint_table_i": 20
+        },
+        {
+         "mp_joint_table_i": 21
+        },
+        {
+         "mp_joint_table_i": 47
+        }
+       ]
+      },
+      {
+       "num": [
+        {
+         "mp_joint_table_i": 0
+        },
+        {
+         "mp_joint_table_i": 76
+        },
+        {
+         "mp_joint_table_i": 2
+        },
+        {
+         "mp_joint_table_i": 77
+        },
+        {
+         "mp_joint_table_i": 9
+        },
+        {
+         "mp_joint_table_i": 10
+        },
+        {
+         "mp_joint_table_i": 11
+        },
+        {
+         "mp_joint_table_i": 12
+        },
+        {
+         "mp_joint_table_i": 69
+        },
+        {
+         "mp_joint_table_i": 5
+        },
+        {
+         "mp_joint_table_i": 6
+        },
+        {
+         "mp_joint_table_i": 7
+        },
+        {
+         "mp_joint_table_i": 8
+        },
+        {
+         "mp_joint_table_i": 68
+        },
+        {
+         "mp_joint_table_i": 1
+        },
+        {
+         "mp_joint_table_i": 13
+        },
+        {
+         "mp_joint_table_i": 14
+        },
+        {
+         "mp_joint_table_i": 15
+        },
+        {
+         "mp_joint_table_i": 16
+        },
+        {
+         "mp_joint_table_i": 17
+        },
+        {
+         "mp_joint_table_i": 31
+        },
+        {
+         "mp_joint_table_i": 18
+        },
+        {
+         "mp_joint_table_i": 19
+        },
+        {
+         "mp_joint_table_i": 20
+        },
+        {
+         "mp_joint_table_i": 21
+        },
+        {
+         "mp_joint_table_i": 47
+        }
+       ]
+      },
+      {
+       "num": [
+        {
+         "mp_joint_table_i": 0
+        },
+        {
+         "mp_joint_table_i": 2
+        },
+        {
+         "mp_joint_table_i": 77
+        },
+        {
+         "mp_joint_table_i": 9
+        },
+        {
+         "mp_joint_table_i": 10
+        },
+        {
+         "mp_joint_table_i": 11
+        },
+        {
+         "mp_joint_table_i": 12
+        },
+        {
+         "mp_joint_table_i": 69
+        },
+        {
+         "mp_joint_table_i": 5
+        },
+        {
+         "mp_joint_table_i": 6
+        },
+        {
+         "mp_joint_table_i": 7
+        },
+        {
+         "mp_joint_table_i": 8
+        },
+        {
+         "mp_joint_table_i": 68
+        },
+        {
+         "mp_joint_table_i": 1
+        }
+       ]
+      },
+      {
+       "num": [
+        {
+         "mp_joint_table_i": 0
+        }
+       ]
+      },
+      {
+       "num": [
+        {
+         "mp_joint_table_i": 0
+        },
+        {
+         "mp_joint_table_i": 76
+        },
+        {
+         "mp_joint_table_i": 2
+        },
+        {
+         "mp_joint_table_i": 77
+        },
+        {
+         "mp_joint_table_i": 80
+        },
+        {
+         "mp_joint_table_i": 81
+        },
+        {
+         "mp_joint_table_i": 82
+        },
+        {
+         "mp_joint_table_i": 140
+        }
+       ]
+      },
+      {
+       "num": []
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "class": "rAcquirement-rNormalSkillData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "acquirement_normal_skill_data": {
+    "V5": {
+     "records": [
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 20,
+       "index": 1,
+       "msg_index": 0,
+       "category": 1,
+       "pre_skill_index": 0,
+       "slot_no": 1
+      },
+      {
+       "need_jp": 500,
+       "need_lv": 9,
+       "skill_no": 1,
+       "icon_id": 21,
+       "index": 2,
+       "msg_index": 1,
+       "category": 1,
+       "pre_skill_index": 0,
+       "slot_no": 2
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 20,
+       "index": 3,
+       "msg_index": 2,
+       "category": 1,
+       "pre_skill_index": 0,
+       "slot_no": 3
+      },
+      {
+       "need_jp": 800,
+       "need_lv": 13,
+       "skill_no": 2,
+       "icon_id": 20,
+       "index": 4,
+       "msg_index": 3,
+       "category": 1,
+       "pre_skill_index": 3,
+       "slot_no": 3
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 20,
+       "index": 9,
+       "msg_index": 4,
+       "category": 2,
+       "pre_skill_index": 0,
+       "slot_no": 4
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 20,
+       "index": 10,
+       "msg_index": 5,
+       "category": 2,
+       "pre_skill_index": 0,
+       "slot_no": 5
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 40,
+       "index": 5,
+       "msg_index": 6,
+       "category": 4,
+       "pre_skill_index": 0,
+       "slot_no": 6
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 11,
+       "index": 6,
+       "msg_index": 7,
+       "category": 4,
+       "pre_skill_index": 0,
+       "slot_no": 7
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 11,
+       "index": 7,
+       "msg_index": 8,
+       "category": 1,
+       "pre_skill_index": 0,
+       "slot_no": 8
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 52,
+       "index": 8,
+       "msg_index": 9,
+       "category": 1,
+       "pre_skill_index": 0,
+       "slot_no": 9
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 10,
+       "index": 13,
+       "msg_index": 10,
+       "category": 2,
+       "pre_skill_index": 0,
+       "slot_no": 10
+      },
+      {
+       "need_jp": 900,
+       "need_lv": 16,
+       "skill_no": 3,
+       "icon_id": 10,
+       "index": 14,
+       "msg_index": 11,
+       "category": 2,
+       "pre_skill_index": 0,
+       "slot_no": 11
+      },
+      {
+       "need_jp": 0,
+       "need_lv": 0,
+       "skill_no": 0,
+       "icon_id": 20,
+       "index": 15,
+       "msg_index": 12,
+       "category": 3,
+       "pre_skill_index": 0,
+       "slot_no": 12
+      },
+      {
+       "need_jp": 800,
+       "need_lv": 13,
+       "skill_no": 2,
+       "icon_id": 20,
+       "index": 16,
+       "msg_index": 13,
+       "category": 3,
+       "pre_skill_index": 15,
+       "slot_no": 12
+      }
+     ]
+    }
+   }
+  }
+ }
+}

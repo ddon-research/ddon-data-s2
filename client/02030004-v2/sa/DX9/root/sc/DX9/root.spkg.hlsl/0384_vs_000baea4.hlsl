@@ -1,0 +1,56 @@
+float4 CBFog__packed0 : register(c10);
+float4 CBFog__packed1 : register(c11);
+float4 CBFog__packed2 : register(c12);
+float4 CBFog__packed5 : register(c13);
+float4 CBViewProjection__packed4 : register(c9);
+float2 fScreenHalfPixelOffset : register(c8);
+row_major float4x4 fViewI : register(c5);
+row_major float4x4 fViewProj : register(c1);
+
+void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGENT0, in float4 v3 : BINORMAL0, out float4 o0 : POSITION0, out float4 o1 : TEXCOORD0, out float4 o2 : TEXCOORD1)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    r0.x = fViewProj[0].w;
+    r0.y = fViewProj[1].w;
+    r0.z = fViewProj[2].w;
+    r0.w = fViewProj[3].w;
+    r1.xyz = v0.xyz;
+    r1.xyz = fViewI[2].xyz * -v3.xxx + r1.xyz;
+    r1.w = 1.0;
+    r0.x = dot(r1, r0);
+    r0.x = 1.0 / r0.x;
+    r0.yzw = fViewProj[1].xyw * v0.yyy;
+    r0.yzw = v0.xxx * fViewProj[0].xyw + r0.yzw;
+    r0.yzw = v0.zzz * fViewProj[2].xyw + r0.yzw;
+    r0.yzw = r0.yzw + fViewProj[3].xyw;
+    r2.x = r0.w * fViewProj[0].z;
+    r2.y = r0.w * fViewProj[1].z;
+    r2.z = r0.w * fViewProj[2].z;
+    r2.w = r0.w * fViewProj[3].z;
+    r2 = r0.xxxx * r2;
+    o0.z = dot(r1, r2);
+    r1.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
+    r0.x = dot(r1.xyz, r1.xyz);
+    r0.x = rsqrt(r0.x);
+    r0.x = 1.0 / r0.x;
+    r1.x = lerp(r0.x, r0.w, CBFog__packed5.x);
+    r0.x = r1.x + -CBFog__packed1.z;
+    r0.x = saturate(r0.x * CBFog__packed1.w);
+    r0.x = r0.x * CBFog__packed0.w;
+    r1.x = -CBFog__packed1.x + v0.y;
+    r1.x = saturate(r1.x * CBFog__packed1.y);
+    r1.x = r1.x * CBFog__packed2.w;
+    r0.x = max(r0.x, r1.x);
+    r0.x = -r0.x + 1.0;
+    r1.x = 32768.0 + v3.y;
+    r1.x = r1.x * 0.00390625;
+    r1.xyz = r1.xxx * v1.xyz;
+    r1.w = v1.w;
+    o1 = r0.xxxx * r1;
+    o0.x = fScreenHalfPixelOffset.x * -r0.w + r0.y;
+    o0.y = fScreenHalfPixelOffset.y * r0.w + r0.z;
+    o0.w = r0.w;
+    o2 = float4(0.00024414063, 0.00024414063, 0.0, 0.0) * v2.xyxx;
+}

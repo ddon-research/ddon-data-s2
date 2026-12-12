@@ -1,0 +1,415 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a20aeffc17aa2627ade431619acfabec800e6f602258b6fdd90ea3da19f87346"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 958220726,
+       "hash_b": 2474659322,
+       "name": "REWARD_MSG_LB_CONTENTS",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3159951165,
+       "hash_b": 3857230375,
+       "name": "REWARD_MSG_LB_REWARD_NUMBER",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1652335852,
+       "hash_b": 1681537317,
+       "name": "REWARD_MSG_LB_POCKET_G",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2516356364,
+       "hash_b": 3928698932,
+       "name": "REWARD_MSG_LB_POCKET_R",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 472938461,
+       "hash_b": 1215099728,
+       "name": "REWARD_MSG_LB_POCKET_BO",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2744285618,
+       "hash_b": 3526843058,
+       "name": "REWARD_MSG_LB_SOUKO",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2897710107,
+       "hash_b": 2663960014,
+       "name": "REWARD_MSG_TAB_COMSUME",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 973445238,
+       "hash_b": 536231424,
+       "name": "REWARD_MSG_TAB_MATERIAL",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1487703988,
+       "hash_b": 2436042988,
+       "name": "REWARD_MSG_TAB_EQUIPMENT",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 1528904544,
+       "hash_b": 1081224525,
+       "name": "REWARD_MSG_TAB_JOB",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 3485200437,
+       "hash_b": 3463186906,
+       "name": "REWARD_MSG_LB_STUFF",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2739604968,
+       "hash_b": 957475772,
+       "name": "REWARD_MSG_NOTION_ITEMOVER",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 2130959947,
+       "hash_b": 1692921056,
+       "name": "REWARD_MSG_NOTION_PLZ_PICK",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 2765590912,
+       "hash_b": 1412114105,
+       "name": "REWARD_MSG_NOTION_PLZ_ONE",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 2621013473,
+       "hash_b": 221183145,
+       "name": "REWARD_MSG_REWARD_COMMON",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 1423349277,
+       "hash_b": 2365747960,
+       "name": "REWARD_MSG_REWARD_PREMIAM",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 2003413890,
+       "hash_b": 2548592460,
+       "name": "REWARD_MSG_BUTTON_ALLGET",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 2098886183,
+       "hash_b": 4048353877,
+       "name": "REWARD_MSG_BUTTON_END",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2283776984,
+       "hash_b": 31542851,
+       "name": "REWARD_MSG_BUTTON_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 1735793112,
+       "hash_b": 2964359163,
+       "name": "REWARD_MSG_NOTION_ALLGET",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3889984417,
+       "hash_b": 744789755,
+       "name": "REWARD_MSG_NOTION_BUY",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 2550143362,
+       "hash_b": 649701108,
+       "name": "REWARD_MSG_NOTION_CANCEL",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 3621626450,
+       "hash_b": 274463727,
+       "name": "REWARD_MSG_YES",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 3574595107,
+       "hash_b": 1761799050,
+       "name": "REWARD_MSG_NO",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1738349394,
+       "hash_b": 2991987294,
+       "name": "REWARD_MSG_NOTION_FAILURE",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 4232819032,
+       "hash_b": 2100539654,
+       "name": "REWARD_MSG_NOTION_FINISH",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 599282780,
+       "hash_b": 50746901,
+       "name": "REWARD_MSG_ANNOUNCE_QCLEAR",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 829510125,
+       "hash_b": 2440909632,
+       "name": "REWARD_MSG_REWARD_BONUS",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2871469168,
+       "hash_b": 37950381,
+       "name": "REWARD_MSG_STOP_PLZ_PICK",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3226020890,
+       "hash_b": 2536811018,
+       "name": "REWARD_MSG_STOP_ITEMOVER",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2720886625,
+       "hash_b": 2351420857,
+       "name": "REWARD_MSG_KIND_RANKING",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1282235789,
+       "hash_b": 1632030164,
+       "name": "REWARD_MSG_KIND_BORDER",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 3999874821,
+       "hash_b": 2929092128,
+       "name": "REWARD_MSG_KIND_QUEST",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 3493036861,
+       "hash_b": 1701638717,
+       "name": "REWARD_MSG_NOTICE_SELL",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 891805676,
+       "hash_b": 471938644,
+       "name": "REWARD_MSG_TITLE",
+       "link": 31
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2906320068,
+       "hash_b": 3656355133,
+       "name": "REWARD_MSG_TITLE_SUB",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3832750884,
+       "hash_b": 3770920210,
+       "name": "REWARD_MSG_KIND_SUPPORT",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 1486311277,
+       "hash_b": 3003075915,
+       "name": "REWARD_MSG_NO_REWOARD",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2748724199,
+       "hash_b": 3813172418,
+       "name": "REWARD_MSG_ALL_DELETE",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 3508689370,
+       "hash_b": 723964529,
+       "name": "REWARD_MSG_REWARD_PARTS",
+       "link": 25
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 4232471591,
+       "hash_b": 3250386653,
+       "name": "REWARD_MSG_GM_TITLE_SUB",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 2492880308,
+       "hash_b": 1400061967,
+       "name": "REWARD_MSG_RECEIVE_LIMIT",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1629813580,
+       "hash_b": 698346341,
+       "name": "REWARD_MSG_OTHER_REWARD_NOTICE",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Contents",
+      "Reward Total:",
+      "所持金",
+      "所持リム",
+      "Blood Orbs",
+      "Storage Box",
+      "Consume Item",
+      "Raw Material",
+      "武具",
+      "Special Item",
+      "<VAL>/100",
+      "保管ボックスがあふれてしまうため受け取りできません",
+      "Please select a reward.",
+      "Please choose one.",
+      "Basic Reward",
+      "<OPCS> Reward",
+      "Receive All",
+      "Receive Partial",
+      "Cancel",
+      "Do you want to receive all the rewards?",
+      "Random Rewards that were not checked will be sold.\r\n(Select Rewards not checked will be lost.)\r\nAre you sure?\r\nTotal Sale: <VAL G>",
+      "Receive reward canceled.",
+      "Yes",
+      "No",
+      "Failed to accept rewards.",
+      "Received rewards.\r\n(Items sent to the storage box.)",
+      "Quest rewards have been placed into your storage box.",
+      "Bonus Reward",
+      "Some Select Rewards were not checked.\r\nNot all items will be received.",
+      "The storage box is full.\r\nNot all items will be received.",
+      "Ranking Reward",
+      "Total Score Reward",
+      "Quest Reward",
+      "Random Rewards that were not checked will be sold.\r\n(Select Rewards not checked will be lost.)\r\nAre you sure?\r\nTotal Sale: <VAL GOLD>",
+      "Reward",
+      "Rewards Received",
+      "Assist Reward",
+      "There are currently no rewards.",
+      "Rewards have been sold.",
+      "部位破壊報酬",
+      "Grand Mission Final Rewards Received",
+      "受け取り期限まで",
+      "特別報酬あり"
+     ]
+    }
+   }
+  }
+ }
+}

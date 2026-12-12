@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "abcab43e84f77bddab59c42ee5280aba2a13afe21ea69348028db566bd122444"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 221571688,
+       "hash_b": 1441181356,
+       "name": "q90000120_00_77",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 221571688,
+       "hash_b": 1441181356,
+       "name": "q90000120_00_77",
+       "link": 6
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2404623853,
+       "hash_b": 2120089253,
+       "name": "q90000120_00_1632",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 386278298,
+       "hash_b": 697724698,
+       "name": "q90000120_00_1633",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 4242286901,
+       "hash_b": 2248232036,
+       "name": "q90000120_00_1631",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1749859421,
+       "hash_b": 1435868518,
+       "name": "q90000120_00_1634",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 221571688,
+       "hash_b": 1441181356,
+       "name": "q90000120_00_77",
+       "link": 7
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 221571688,
+       "hash_b": 1441181356,
+       "name": "q90000120_00_77",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Battle for Gritten Fort: Recapture Battle",
+      "オーク軍も全ての兵力を使って砦へ攻め込んできた\r\n現状、砦のいたる所が魔物で溢れかえっている\r\nこの大規模戦闘に勝利する術はあるのか、\r\n覚者の誰もが知る由もないだろう\r\n全員の力を最大限に発揮し、グリッテン砦最大の\r\n危機を突破せよ！",
+      "Defeat the enemy at the target locations",
+      "大挙襲来した魔物を全て撃退せよ",
+      "総大将を撃破し、砦防衛を完遂せよ",
+      "新たに現れた魔物を討伐し、戦功ボーナスを得よ",
+      "Battle for Gritten Fort: Recapture Battle (Result Reward)",
+      "オーク軍に砦の全てが占領された大規模戦闘だ\r\n己の技量だけで全魔物を退けることは叶わない\r\n力と知の限りを尽くし、グリッテン砦最大の\r\n危機を突破せよ！"
+     ]
+    }
+   }
+  }
+ }
+}

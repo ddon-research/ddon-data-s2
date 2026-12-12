@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c2836c5523ee7af539f36587725b23a224fd06a79423d04b09f822957749ee5a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1011916610,
+       "hash_b": 2877077872,
+       "name": "q40000196_00_196",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1011916610,
+       "hash_b": 2877077872,
+       "name": "q40000196_00_196",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Blend Cocktail",
+      "荒くれさんと仲良くするには、美味しいお酒が一番！\r\n私のオリジナルカクテルで、隠し味に<LQIM>を漬けておくリキュールがあるの\r\n予備の確保に、<LQVA>個取ってきてくれない？"
+     ]
+    }
+   }
+  }
+ }
+}

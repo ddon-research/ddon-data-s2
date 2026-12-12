@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "20da941bfa87fcdc57b27f9c134fdcbe4579712b73c68db65c25b565ab0b9925"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2788497535,
+       "hash_b": 1380321915,
+       "name": "q20080005_00_261",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2788497535,
+       "hash_b": 1380321915,
+       "name": "q20080005_00_261",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2788497535,
+       "hash_b": 1380321915,
+       "name": "q20080005_00_261",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2788497535,
+       "hash_b": 1380321915,
+       "name": "q20080005_00_261",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 54769672,
+       "hash_b": 4075584265,
+       "name": "q20080005_00_1043",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2702813350,
+       "hash_b": 326920068,
+       "name": "q20080005_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 173376989,
+       "hash_b": 1176185478,
+       "name": "q20080005_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Wings of Darkness",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\nサラミスの願いを聞き入れ\r\n噂の調査を行う",
+      "夜間、<NAME AREA>で発生する問題に対し\r\n助力を求める人物がいるようだ",
+      "<COL ffdc78>【 敵出現：夜 】</COL>\r\nねぇ、ここらで噂になっている\r\n闇夜に潜む翼の話――\r\n今日も酒癖の悪いサラミスが\r\n噂の中身を調査させようと\r\nうそぶきながら、覚者を捜しているみたい",
+      "Defeat the cause of the rumors",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

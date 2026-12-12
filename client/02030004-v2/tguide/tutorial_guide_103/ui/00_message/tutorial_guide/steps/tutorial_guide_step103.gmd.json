@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a43c9a1f9da990f29ee55d137fed24f19bf88110680bf7dd70cf27e1673e8544"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1787559001,
+       "hash_b": 791609698,
+       "name": "TUTORIAL_STEP_20",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3007991425,
+       "hash_b": 3246346698,
+       "name": "TUTORIAL_STEP_19",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2685990503,
+       "hash_b": 3198925385,
+       "name": "TUTORIAL_STEP_23",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL 78f5ff>《グランドミッション》へ参加可能になりました！</COL>\r\n\r\n<COL ffdc78>《グランドミッション》は\r\n期間限定で開催され、\r\n最大８人までのパーティーを組んで\r\n挑戦する大規模コンテンツです</COL>\r\n\r\n開催時期や内容は《レスタニアニュース》で\r\n告知されるので、チェックしましょう",
+      "これら専用のパーティーを組むコンテンツは、\r\n担当ＮＰＣに話しかけることで\r\n<COL ffdc78>《エントリーボード》</COL>から参加申請できます\r\n\r\n<COL ffdc78>　＜グランドミッションパーティー時の制限＞\r\n　　　※結成時は白竜神殿への帰還・集合になり\r\n　　　　フィールドへ移動できません\r\n　　　※申請後も転職は可能ですが、\r\n　　　　パーティー結成時に\r\n　　　　登録ジョブへ強制変更されます\r\n　　　　（その後の再転職は可能です）</COL>",
+      "グランドミッションに参加すると\r\n<COL ffdc78>終了時の戦果に応じて\r\n《リザルト報酬》が獲得できます</COL>\r\n\r\nまた開催中は繰り返しミッションに参加可能で、\r\nその総合戦果に応じた評価、“累計スコア報酬”\r\n《スペシャルリワード》が与えられます\r\n\r\nより高い報酬を目指しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

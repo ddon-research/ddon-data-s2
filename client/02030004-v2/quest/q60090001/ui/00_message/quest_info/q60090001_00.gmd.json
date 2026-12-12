@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b17095b74ab1cf75d8ef2e8d1b75dbacf3b4bb3db1459022ddbfcf9d13fa275b"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 525782021,
+       "hash_b": 1890531556,
+       "name": "q60090001_00_69",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 525782021,
+       "hash_b": 1890531556,
+       "name": "q60090001_00_69",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2770507981,
+       "hash_b": 1051569100,
+       "name": "q60090001_00_1430",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1031216826,
+       "hash_b": 1768307315,
+       "name": "q60090001_00_1431",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1324913250,
+       "hash_b": 2436532402,
+       "name": "q60090001_00_1432",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Northern Betland Plains Trial: The Crypt's Shadow",
+      "バートランド平原北部の問題解決のため\r\n地下納骨堂に向かい、使える装具の有無や\r\n魔物がいないか調べる",
+      "地下納骨堂にて魔物や装具がないか調べる",
+      "Defeat the demonic threat",
+      "Report to Sunny in Drawan village"
+     ]
+    }
+   }
+  }
+ }
+}

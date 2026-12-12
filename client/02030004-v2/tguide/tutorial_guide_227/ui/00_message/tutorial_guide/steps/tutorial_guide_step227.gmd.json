@@ -1,0 +1,55 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "ef0ebeeb1f76482249c27af3c046e3df44cca5100f633748727ce0f2b6aad9b7"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1672049485,
+       "hash_b": 3934885467,
+       "name": "TUTORIAL_STEP_360",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4227659066,
+       "hash_b": 3175221220,
+       "name": "TUTORIAL_STEP_361",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2289269218,
+       "hash_b": 1159640357,
+       "name": "TUTORIAL_STEP_362",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "グランドミッションなど特定コンテンツを\r\nなんらかの事情でやむなく途中離脱したい場合、\r\nゲームメニュー《クエスト》の<COL ffdc78>《コンテンツ中断》</COL>\r\nから参加しているパーティーメンバーに\r\nコンテンツ途中離脱の提案が行えます\r\n\r\n<COL ffdc78>メンバーから提案があった時は\r\n《ワールドアナウンス》で通知が届きます</COL>",
+      "<COL ffdc78>途中離脱するかしないかは\r\nパーティーメンバーの投票で決まり\r\n投票者中、過半数を占めた方が採用されます</COL>\r\n\r\n離脱の提案アナウンスが届いた場合は\r\n【<KC UI_GAME_MENU>】ゲームメニューで【<KC UI_X>】\r\nを押し、投票画面を呼び出して投票してください",
+      "なお、投票は一定時間で締め切られるため\r\nご注意ください\r\n\r\n反対多数で提案が拒否された場合は\r\n一定時間、再提案できなくなりますので\r\nその点もご留意ください"
+     ]
+    }
+   }
+  }
+ }
+}

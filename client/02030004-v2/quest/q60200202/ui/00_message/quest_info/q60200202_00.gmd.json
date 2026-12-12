@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a613b2edc23ff1972ff0b7c47fc69d1d7e6775e5d914e4df686290c1e6e9c750"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4265970638,
+       "hash_b": 169028078,
+       "name": "q60200202_00_196",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4265970638,
+       "hash_b": 169028078,
+       "name": "q60200202_00_196",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 526959919,
+       "hash_b": 2274548593,
+       "name": "q60200202_00_2708",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2268939096,
+       "hash_b": 3495512782,
+       "name": "q60200202_00_2709",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3357233672,
+       "hash_b": 265566662,
+       "name": "q60200202_00_2710",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 1347343487,
+       "hash_b": 1478469753,
+       "name": "q60200202_00_2711",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 599873703,
+       "hash_b": 2688752312,
+       "name": "q60200202_00_2712",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3572394426,
+       "hash_b": 2245296152,
+       "name": "q60200202_00_2768",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3147095760,
+       "hash_b": 4152920839,
+       "name": "q60200202_00_2713",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3302899991,
+       "hash_b": 2341173627,
+       "name": "q60200202_00_2714",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1552664416,
+       "hash_b": 3695241412,
+       "name": "q60200202_00_2715",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 2392405627,
+       "hash_b": 3100046046,
+       "name": "q60200202_00_2730",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 788810680,
+       "hash_b": 605837829,
+       "name": "q60200202_00_2716",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "クラウスとジョゼフ",
+      "クラウスの頼みごとを聞く",
+      "ジョゼフの元へ行く",
+      "Speak with Joseph",
+      "Speak with Klaus",
+      "モルフォールのガラダの元へ相談に向かう",
+      "各地のエリアマスターを訪ね、うち２ヶ所で植物を採取する",
+      "あと一つ植物を探し採取する",
+      "Report to Garada",
+      "新たな植物採取のため＜ヴァルテブル・ホール＞へ向かう",
+      "植物に誘われし魔物を討伐する",
+      "植物を採取する",
+      "謁見の間に帰還する"
+     ]
+    }
+   }
+  }
+ }
+}

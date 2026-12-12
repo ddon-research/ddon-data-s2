@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "c0ec78df23be610f4f7d62487e710d388314fcd0ea13d340776d41720bc9a366"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1038853373,
+       "hash_b": 2899783100,
+       "name": "q40000250_00_250",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1038853373,
+       "hash_b": 2899783100,
+       "name": "q40000250_00_250",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Area Order: Mergoda Demon Extermination",
+      "エリアマスターとしての依頼にございます\r\nあの恐ろしき<LQEM>が<LQVA>体、活性化し付近を彷徨っているというのです\r\nどうか対処の手段をお持ちの方は、居住区に危険が及ぶ前に退ける助力を――"
+     ]
+    }
+   }
+  }
+ }
+}

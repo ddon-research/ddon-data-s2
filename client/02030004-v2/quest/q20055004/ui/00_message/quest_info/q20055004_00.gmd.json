@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fcaec930a399e8e1206be0b363a8ae5eeac798dd00beb31886e387a7ddf2d255"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2005466752,
+       "hash_b": 794624243,
+       "name": "q20055004_00_137",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2005466752,
+       "hash_b": 794624243,
+       "name": "q20055004_00_137",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2005466752,
+       "hash_b": 794624243,
+       "name": "q20055004_00_137",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2005466752,
+       "hash_b": 794624243,
+       "name": "q20055004_00_137",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2534419878,
+       "hash_b": 2439644849,
+       "name": "q20055004_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Abductors' True Nature",
+      "Defeat the enemy encountered",
+      "<NAME AREA>から緊急報告\r\n至急、魔物らしき脅威を排除されたし、とのこと",
+      "年頃の娘が、騎士崩れの若造と\r\n危険な場所に行きたがって困っている\r\n昨日ははるか森の奥、壁が光る洞窟だとかに\r\n日暮れ近くまで入り浸っていたというから\r\nきつく叱ってやったよ\r\nあそこは魔物の巣だというのに、愚かな娘だ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

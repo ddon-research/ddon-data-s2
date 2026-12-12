@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "693e989dfff56bf97c81b4d4642c90f7e1c9e5f63f9f5282e24f75bb3d3f1b17"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2730180358,
+       "hash_b": 1153470686,
+       "name": "q20030004_00_241",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2730180358,
+       "hash_b": 1153470686,
+       "name": "q20030004_00_241",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2730180358,
+       "hash_b": 1153470686,
+       "name": "q20030004_00_241",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2730180358,
+       "hash_b": 1153470686,
+       "name": "q20030004_00_241",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3552824404,
+       "hash_b": 1955236692,
+       "name": "q20030004_00_917",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2457175774,
+       "hash_b": 2065454668,
+       "name": "q20030004_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2248073744,
+       "hash_b": 3465532944,
+       "name": "q20030004_00_918",
+       "link": -1
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 2896079645,
+       "hash_b": 3867995550,
+       "name": "q20030004_00_920",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Undying Pride",
+      "ゲルトの願いを聞き入れ\r\n騎士団の所有物回収を手伝う",
+      "<NAME AREA>に\r\n覚者に会って相談に乗ってほしい人物がいるという",
+      "多くの覚者は騎士団員を誤解している\r\n覚者への対抗意識も「自分たちこそ白竜と民の未来を\r\n守る盾」という思いが現れたものなのだ\r\nゲルト団長はとくにその思いが強い\r\nあの悲劇を乗り越えた当人としては――おっと\r\nこれ以上は余計なことだな",
+      "Defeat the enemy at the Knights' Old Guardhouse",
+      "Defeat the enemy encountered",
+      "捨てられた騎士団の所有物を探す",
+      "Report to Gerd"
+     ]
+    }
+   }
+  }
+ }
+}

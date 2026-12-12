@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ここ連日、探索から戻らぬ隊員が\r\n増えているとのことだ",
+      "どうも嫌な予感がしてたまらん\r\n老人の思い過ごしであればいいのだが",
+      "ともかく事の真相を確かめるために\r\n調査に協力して欲しい",
+      "段取りについての詳細は神殿にいる\r\n情報に長けた覚者、アイザックを尋ねてくれ",
+      "よろしく頼んだぞ"
+     ]
+    }
+   }
+  }
+ }
+}

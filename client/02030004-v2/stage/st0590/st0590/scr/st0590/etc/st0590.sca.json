@@ -1,0 +1,68 @@
+{
+ "class": "rStageCustom",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "stage_custom": {
+    "V9": {
+     "parts": {
+      "class": "rStageCustomPartsEx",
+      "path": "scr\\pd\\pd001\\etc\\pd001_ver2"
+     },
+     "areas": [
+      {
+       "area_no": 1,
+       "area_no_name": "Hidell Plains",
+       "filter_no": 0,
+       "group_no": -1
+      },
+      {
+       "area_no": 14,
+       "area_no_name": "Elan Water Grove",
+       "filter_no": 0,
+       "group_no": -1
+      },
+      {
+       "area_no": 12,
+       "area_no_name": "Mergoda Ruins",
+       "filter_no": 0,
+       "group_no": -1
+      },
+      {
+       "area_no": 7,
+       "area_no_name": "Deenan Woods",
+       "filter_no": 0,
+       "group_no": -1
+      },
+      {
+       "area_no": 8,
+       "area_no_name": "Betland Plains",
+       "filter_no": 0,
+       "group_no": -1
+      },
+      {
+       "area_no": 14,
+       "area_no_name": "Elan Water Grove",
+       "filter_no": 0,
+       "group_no": -1
+      },
+      {
+       "area_no": 13,
+       "area_no_name": "Bloodbane Isle",
+       "filter_no": 0,
+       "group_no": -1
+      },
+      {
+       "area_no": 2,
+       "area_no_name": "Breya Coast",
+       "filter_no": 0,
+       "group_no": -1
+      }
+     ]
+    }
+   }
+  }
+ }
+}

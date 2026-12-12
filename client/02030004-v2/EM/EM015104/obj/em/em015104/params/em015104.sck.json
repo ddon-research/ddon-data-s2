@@ -1,0 +1,187 @@
+{
+ "class": "rStatusCheck",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "status_check": {
+    "V4": {
+     "records": [
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 1,
+       "result": 1,
+       "type_": 3,
+       "system_param": [0.0, 100.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": true
+      },
+      {
+       "group": 1,
+       "result": 2,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 5,
+       "result": 9,
+       "type_": 3,
+       "system_param": [0.0, 100.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": true
+      },
+      {
+       "group": 5,
+       "result": 11,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      },
+      {
+       "group": 6,
+       "result": 10,
+       "type_": 3,
+       "system_param": [0.0, 100.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": true
+      },
+      {
+       "group": 6,
+       "result": 12,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      },
+      {
+       "group": -1,
+       "result": -1,
+       "type_": 12,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": false,
+       "type_reverse": false
+      },
+      {
+       "group": 8,
+       "result": 16,
+       "type_": 3,
+       "system_param": [0.0, 100.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": true
+      },
+      {
+       "group": 8,
+       "result": 23,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      },
+      {
+       "group": 9,
+       "result": 17,
+       "type_": 3,
+       "system_param": [0.0, 100.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": true
+      },
+      {
+       "group": 9,
+       "result": 24,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      },
+      {
+       "group": 10,
+       "result": 18,
+       "type_": 3,
+       "system_param": [0.0, 100.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": true
+      },
+      {
+       "group": 10,
+       "result": 25,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      },
+      {
+       "group": 11,
+       "result": 19,
+       "type_": 3,
+       "system_param": [0.0, 100.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": true
+      },
+      {
+       "group": 11,
+       "result": 26,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      },
+      {
+       "group": 12,
+       "result": 20,
+       "type_": 3,
+       "system_param": [0.0, 100.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": true
+      },
+      {
+       "group": 12,
+       "result": 27,
+       "type_": 3,
+       "system_param": [0.0, 0.0, 0.0],
+       "result_add": false,
+       "result_over": true,
+       "type_reverse": false
+      }
+     ]
+    }
+   }
+  }
+ }
+}

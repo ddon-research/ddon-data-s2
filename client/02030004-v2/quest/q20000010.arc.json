@@ -1,0 +1,64 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\quest\\q20000010",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20000010",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33448
+  },
+  {
+   "path": "ui\\00_message\\examine_message\\quest\\quest_examine_q20000010",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 33464
+  },
+  {
+   "path": "ui\\00_message\\quest\\q20000010",
+   "type_id": 322508730,
+   "quality": 2,
+   "offset": 33496
+  },
+  {
+   "path": "quest\\20000010\\st0100_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2,
+   "offset": 34184
+  },
+  {
+   "path": "quest\\20000010\\q20000010_st0100",
+   "type_id": 1921309429,
+   "quality": 2,
+   "offset": 34224
+  },
+  {
+   "path": "ui\\00_param\\quest_text\\q20000010_00",
+   "type_id": 323398500,
+   "quality": 2,
+   "offset": 34888
+  },
+  {
+   "path": "quest\\20000010\\fa001_marker_npc",
+   "type_id": 447335827,
+   "quality": 2,
+   "offset": 34928
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q20000010_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 34960,
+   "stream": {
+    "sha256": "36e09e120a20080b5d3c2ca2cd049b98bc2c9f22aa463306bc36ac1377cef555",
+    "zlib": "eJztUUtvUlEQPtCHCSkmxoXbGzduAU1sE2OCoakL66JgXDbYnkZsC/ZCfeyYS5+A0mprtUQpMYUWmlJfialIV/4K48IMFy4r17rROYdLNI27xg1xkjmZ830z38ycMzDoYdYOC/vTjpl+l9xibcY+fi9ynd+Q/Pkdy3fW8yMmYovpLewExVbTW9hpijtMb2FnzV6dAv/sjXy54rzsMbEu8q8Di++LPcdPXTOxbvL1W59ObrsDl8bYf2s362LtY52svaz7H+n+JDtK/ZTLIczpGHY4hl3OviMDvX2uQ4Cr9xDgOMd8N7niU/13+ARXz4QV70hoOsKqleeNjbIRnUXYbWSfIsyg9siAFwgP9NlN1JJ2m16qGK+yxNdW3wly62G1vITwDLUEu3DVPdivuIf63RcRigglu80o7CEkZPpyLfWWKvQKqb9EyEn1hGyWbMaoLSDMIWyw6v6+SI1vIywLArZEhuB2SbaRpvo1Qkg/V9AX5vWDGKVXP8wj5I2DFYRVmlXWkaZWz4jREQpSY412iKf1VByBRls3lj4asTlRAem/VthtNJCEFxvwuF4sUQ89vYdavJFdoa5yErkMZPTNN7VoXoBRQI1WikqNlN1Wn8kauScyN1PPg3g58TJJ4/UOanRdlAM31098KwPzcj6u0J8oEfooHuSTAR5W/M3rpF8d56PKRGjEHwmEgszDx7j/d+Z9Ouk7gxGu8lE2xG+HVCJDklf51DQPE8N+AZLHYlg="
+   }
+  }
+ ]
+}

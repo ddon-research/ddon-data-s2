@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "昔はきれいな神殿だったんだろうなぁ――\r\nでもぼく、白竜神殿の方が好きです\r\nだって人がいっぱいいますから！",
+      "扉や柱にも模様が刻まれてますよ\r\n自然の岩から作ったのかなぁ――",
+      "ここ、魔族が多いですね\r\nそのかわりに侵食魔や獣が全然いないや",
+      "宝箱とか道具とかいい素材とか\r\nあったら全部持って帰りましょう！",
+      "どこから何が襲ってきても\r\nきっとぼくがお守りしますね！"
+     ]
+    }
+   }
+  }
+ }
+}

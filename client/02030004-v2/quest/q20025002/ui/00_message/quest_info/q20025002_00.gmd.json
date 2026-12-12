@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "cf31af2493cb7baad666635808e2c76d0c0db98152512225096e02a27015a832"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1632384548,
+       "hash_b": 1228486929,
+       "name": "q20025002_00_309",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1632384548,
+       "hash_b": 1228486929,
+       "name": "q20025002_00_309",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1632384548,
+       "hash_b": 1228486929,
+       "name": "q20025002_00_309",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1632384548,
+       "hash_b": 1228486929,
+       "name": "q20025002_00_309",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 835653836,
+       "hash_b": 564456653,
+       "name": "q20025002_00_1159",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2953883781,
+       "hash_b": 2778790473,
+       "name": "q20025002_00_1150",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2883689798,
+       "hash_b": 1138712457,
+       "name": "q20025002_00_804",
+       "link": 9
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 946562543,
+       "hash_b": 1228625117,
+       "name": "q20025002_00_1160",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1540012586,
+       "hash_b": 171432247,
+       "name": "q20025002_00_1152",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 2883689798,
+       "hash_b": 1138712457,
+       "name": "q20025002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeking Fiend Wing Membrane",
+      "依頼者の願いを聞き入れ\r\n力を貸す",
+      "<NAME AREA>からの報告によると\r\n魔物の勢力が一時的に増し、危険な状況にあるという",
+      "《第三のアーク》でどうも不穏な動きがあるらしい\r\n神殿の危機に結びつきかねない事態を重く見た\r\n上層部が調査隊を送ったようだがまだ戻らない\r\nこりゃ、調査隊の調査隊を送るしかないんじゃ\r\nないか？　おまけに、北の地でも同時に似たような\r\n報告があるというし、いよいよまずいな",
+      "＜第三のアーク＞で邪悪な気配の源を探る",
+      "Defeat the enemy encountered",
+      "Report to the requester",
+      "＜メルゴダ護政区＞でさらなる邪悪な気配の源を探る",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

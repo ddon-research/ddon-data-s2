@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "f39b6f89510c1b65e18c0b8bc6abe46b22c3515fb59ed0fc317c587b9926364d"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 184510653,
+       "hash_b": 1530196634,
+       "name": "HISTORY_STEP_88",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "　嵐は一夜のうちに、レスタニアの各地に――人々に\r\n深い傷を残した\r\n\r\n　これほどの厄災は白竜の記憶にもないという。未だ\r\n被害の全容は不明だが、失意の中の民たちに白竜の加\r\n護があらんことを願う\r\n\r\n　さて、被害状況の報告をとりまとめる前にブリア海\r\n岸における変事について記しておく\r\n\r\n　ブリア海岸に魔物の死骸が打ち上げられたが、正体\r\nが不明であったことから調査のために覚者を派遣した\r\n\r\n　覚者たちは死骸の検分の最中に、ひとりの若い娘が\r\n行き倒れているのを発見し、生死の確認を試みたとこ\r\nろ、次の瞬間には見知らぬ土地にいることに気づいた\r\nのだという\r\n\r\n　その地で覚者たちは黒い鎧の騎士の襲撃を受け絶体\r\n絶命の危機に陥ったが、白竜が飛ばした気によって無\r\n事に救出され、帰還した\r\n\r\n　娘は神殿に保護されるも未だ意識を取り戻さず、早\r\n々の回復を期待したい\r\n\r\n　また、海岸の死骸と同等と思しき魔物を覚者たち\r\nは、謎の大地で目撃しており、これもまた、レスタニ\r\nアの危機に繋がる懸念である"
+     ]
+    }
+   }
+  }
+ }
+}

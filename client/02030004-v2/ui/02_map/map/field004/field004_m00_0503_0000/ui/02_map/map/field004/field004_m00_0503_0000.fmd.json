@@ -1,0 +1,71 @@
+{
+ "class": "rFieldMapData",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "field_map_data": {
+    "V18": {
+     "data": [
+      {
+       "kind": 11,
+       "mess_id": 909,
+       "id": 511183,
+       "stage_no": -1,
+       "point": [15.898361, 13.653697],
+       "world_pos": [-91016.39, 1835.5858, -63463.03],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 11,
+       "mess_id": 908,
+       "id": 511182,
+       "stage_no": -1,
+       "point": [17.574024, 14.284419],
+       "world_pos": [-74259.76, 2019.1106, -57155.81],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 883,
+       "id": 0,
+       "stage_no": -1,
+       "point": [16.5701, 15.0586],
+       "world_pos": [-84299.0, 5960.0, -49414.0],
+       "disp_wide_map": true,
+       "quest_id": 20170,
+       "quest_id_name": "The Village of Soldiers"
+      },
+      {
+       "kind": 7,
+       "mess_id": 943,
+       "id": 0,
+       "stage_no": -1,
+       "point": [18.0062, 12.816391],
+       "world_pos": [-69938.0, 2949.0, -71836.09],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      },
+      {
+       "kind": 7,
+       "mess_id": 937,
+       "id": 0,
+       "stage_no": -1,
+       "point": [17.0906, 12.0708],
+       "world_pos": [-79094.0, 3335.0, -79292.0],
+       "disp_wide_map": false,
+       "quest_id": 20180,
+       "quest_id_name": "Homecoming"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

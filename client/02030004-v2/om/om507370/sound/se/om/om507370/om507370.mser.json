@@ -1,0 +1,338 @@
+{
+ "class": "rSoundMotionSe",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "xfs": {
+   "sound_motion_se": {
+    "V15": {
+     "minor_version": 9,
+     "objects": [
+      {
+       "dti": 1897090369,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "mAutoDelete",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 160,
+         "bytes": "pointer",
+         "count": 0,
+         "disable": false,
+         "kind": 2,
+         "name": "mpArray",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      },
+      {
+       "dti": 1559030710,
+       "init": false,
+       "properties": [
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 9,
+         "name": "UniqueID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 6,
+         "name": "ReqType",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 9,
+         "name": "SeReqNo_1",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 9,
+         "name": "SeReqNo_2",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 2
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 9,
+         "name": "SeReqNo_3",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 10,
+         "name": "SeJointID",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "SeJointAttachFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 16
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 20,
+         "name": "Offset",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "UpMarginY",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 4
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 12,
+         "name": "DownMarginY",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 0,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 3,
+         "name": "AttributeSeFlag",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        },
+        {
+         "attr": 32,
+         "bytes": {
+          "fixed": 1
+         },
+         "count": 0,
+         "disable": false,
+         "kind": 4,
+         "name": "FreeArea",
+         "offset": 0,
+         "setcount": 0,
+         "setter": 0
+        }
+       ],
+       "reserved": 0
+      }
+     ],
+     "reserved": 0,
+     "root": {
+      "$class": "MtArray",
+      "mAutoDelete": true,
+      "mpArray": [
+       {
+        "$class": "rSoundMotionSe::cSoundMotionSeData",
+        "AttributeSeFlag": false,
+        "DownMarginY": -10.0,
+        "FreeArea": [0, 0],
+        "Offset": [0.0, 0.0, 0.0, 0.0],
+        "ReqType": 0,
+        "SeJointAttachFlag": true,
+        "SeJointID": -1,
+        "SeReqNo_1": 97,
+        "SeReqNo_2": 97,
+        "SeReqNo_3": 97,
+        "UniqueID": 97,
+        "UpMarginY": 10.0
+       },
+       {
+        "$class": "rSoundMotionSe::cSoundMotionSeData",
+        "AttributeSeFlag": false,
+        "DownMarginY": -10.0,
+        "FreeArea": [0, 0],
+        "Offset": [0.0, 0.0, 0.0, 0.0],
+        "ReqType": 0,
+        "SeJointAttachFlag": true,
+        "SeJointID": -1,
+        "SeReqNo_1": 98,
+        "SeReqNo_2": 98,
+        "SeReqNo_3": 98,
+        "UniqueID": 98,
+        "UpMarginY": 10.0
+       },
+       {
+        "$class": "rSoundMotionSe::cSoundMotionSeData",
+        "AttributeSeFlag": false,
+        "DownMarginY": -10.0,
+        "FreeArea": [0, 0],
+        "Offset": [0.0, 0.0, 0.0, 0.0],
+        "ReqType": 0,
+        "SeJointAttachFlag": true,
+        "SeJointID": -1,
+        "SeReqNo_1": 99,
+        "SeReqNo_2": 99,
+        "SeReqNo_3": 99,
+        "UniqueID": 99,
+        "UpMarginY": 10.0
+       },
+       {
+        "$class": "rSoundMotionSe::cSoundMotionSeData",
+        "AttributeSeFlag": false,
+        "DownMarginY": -10.0,
+        "FreeArea": [0, 0],
+        "Offset": [0.0, 0.0, 0.0, 0.0],
+        "ReqType": 0,
+        "SeJointAttachFlag": true,
+        "SeJointID": -1,
+        "SeReqNo_1": 0,
+        "SeReqNo_2": -1,
+        "SeReqNo_3": -1,
+        "UniqueID": 0,
+        "UpMarginY": 10.0
+       },
+       {
+        "$class": "rSoundMotionSe::cSoundMotionSeData",
+        "AttributeSeFlag": false,
+        "DownMarginY": -10.0,
+        "FreeArea": [0, 0],
+        "Offset": [0.0, 0.0, 0.0, 0.0],
+        "ReqType": 0,
+        "SeJointAttachFlag": true,
+        "SeJointID": -1,
+        "SeReqNo_1": 0,
+        "SeReqNo_2": -1,
+        "SeReqNo_3": -1,
+        "UniqueID": 0,
+        "UpMarginY": 10.0
+       },
+       {
+        "$class": "rSoundMotionSe::cSoundMotionSeData",
+        "AttributeSeFlag": false,
+        "DownMarginY": -10.0,
+        "FreeArea": [0, 0],
+        "Offset": [0.0, 0.0, 0.0, 0.0],
+        "ReqType": 0,
+        "SeJointAttachFlag": true,
+        "SeJointID": -1,
+        "SeReqNo_1": 100,
+        "SeReqNo_2": 100,
+        "SeReqNo_3": 100,
+        "UniqueID": 100,
+        "UpMarginY": 10.0
+       },
+       {
+        "$class": "rSoundMotionSe::cSoundMotionSeData",
+        "AttributeSeFlag": false,
+        "DownMarginY": -10.0,
+        "FreeArea": [0, 0],
+        "Offset": [0.0, 0.0, 0.0, 0.0],
+        "ReqType": 0,
+        "SeJointAttachFlag": true,
+        "SeJointID": -1,
+        "SeReqNo_1": 110,
+        "SeReqNo_2": 110,
+        "SeReqNo_3": 110,
+        "UniqueID": 110,
+        "UpMarginY": 10.0
+       },
+       {
+        "$class": "rSoundMotionSe::cSoundMotionSeData",
+        "AttributeSeFlag": false,
+        "DownMarginY": -10.0,
+        "FreeArea": [0, 0],
+        "Offset": [0.0, 0.0, 0.0, 0.0],
+        "ReqType": 0,
+        "SeJointAttachFlag": true,
+        "SeJointID": -1,
+        "SeReqNo_1": 120,
+        "SeReqNo_2": 120,
+        "SeReqNo_3": 120,
+        "UniqueID": 120,
+        "UpMarginY": 10.0
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

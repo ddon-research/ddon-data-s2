@@ -1,0 +1,64 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0ad3983209c6f1b684b2203ab83505072d7787a858800811d458646fbc2381d8"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3564235193,
+       "hash_b": 1866302788,
+       "name": "TUTORIAL_STEP_401",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2818467169,
+       "hash_b": 2539730821,
+       "name": "TUTORIAL_STEP_402",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1068229398,
+       "hash_b": 3232409146,
+       "name": "TUTORIAL_STEP_403",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1088519377,
+       "hash_b": 3165213766,
+       "name": "TUTORIAL_STEP_404",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "メインクエスト中、ボスに勝てない時は\r\n《復活力》や《黄金石》を使うことで\r\n倒れたとしても戦闘を続けられます\r\n\r\n<COL ffdc78>閉鎖空間での戦闘時は《拠点に戻る》\r\nを選択した場合であっても、例外的に《弱化》に\r\nかかるもののその場で復活可能です</COL>",
+      "勝ち目がなく、準備し出直したい場合は\r\nゲームメニュー《クエスト》の<COL ffdc78>《コンテンツ中断》</COL>\r\nから参加しているパーティーメンバーに\r\n途中離脱の提案が行えます\r\n\r\n<COL ffdc78>メンバーから提案があった時は\r\n《ワールドアナウンス》で通知が届きます</COL>",
+      "<COL ffdc78>途中離脱するかしないかは\r\nパーティーメンバーの投票で決まり\r\n投票者中、過半数を占めた方が採用されます</COL>\r\n\r\n離脱の提案アナウンスが届いた場合は\r\n【<KC UI_GAME_MENU>】ゲームメニューで【<KC UI_X>】\r\nを押し、投票画面を呼び出して投票してください",
+      "なお、投票は一定時間で締め切られるため\r\nご注意ください\r\n\r\n反対多数で提案が拒否された場合は\r\n一定時間提案できなくなりますのでその点も\r\nご留意ください"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "5c6a29d5e3dc84d811b93ece4f751070830995e05c6c847f43f649bf818bdbd9"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2142632832,
+       "hash_b": 1102604187,
+       "name": "q21000087_00_406",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2142632832,
+       "hash_b": 1102604187,
+       "name": "q21000087_00_406",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2142632832,
+       "hash_b": 1102604187,
+       "name": "q21000087_00_406",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2142632832,
+       "hash_b": 1102604187,
+       "name": "q21000087_00_406",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1554994802,
+       "hash_b": 3030816661,
+       "name": "q21000087_00_1170",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Door of Dragon Force: A Monstrous Encounter",
+      "【危険区域クエスト】\r\nダンジョン内の危険区域へ繋がる扉の鍵を作り\r\n凶悪な魔物を討伐する",
+      "<NAME AREA>のダンジョン内部は、特別な\r\n鍵を持った者だけが入れる場所があるらしい",
+      "うーい！　だから俺が倒したって言ってんだろう\r\nでっけー怪物がいたからよーう\r\n俺のこの鉄拳でぶっ倒してやったのさ！\r\nうえ？　頭の包帯は何かって？　勲章だよ、勲章\r\n鉄拳を食らわした後の記憶はまったくないんだがな",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

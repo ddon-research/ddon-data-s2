@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "1297f46a985b063348413dd205455522e50fe5045bec2f6586db4927a61cde2e"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2676133127,
+       "hash_b": 889432206,
+       "name": "q40000027_00_27",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2676133127,
+       "hash_b": 889432206,
+       "name": "q40000027_00_27",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Sparring Contest",
+      "おまえ達の鍛え方を試してやろう\r\n十分な力を付けていると自負するなら<LQEM>を<LQVA>体自力で倒してこい\r\n討伐報告を楽しみにしているぞ\r\n達成者ゼロの場合は訓練しなおしてやる。覚悟しておけ"
+     ]
+    }
+   }
+  }
+ }
+}

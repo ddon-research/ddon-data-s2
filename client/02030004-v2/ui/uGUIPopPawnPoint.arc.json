@@ -1,0 +1,35 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\rim_stone_sp",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "4d20cc01850cf14aef3f26bc38c0f4f3d59269689d0ffa68758dfb82e0a62ac7",
+    "zlib": "eJxz93VhYGJmZEAGXFBcAcR1QCl2IB2SWlESnpoElp9jfD5Yb8IVTZh6kO5U/9z9zGyscTxQMSYg1j/zK7BkT/kxCagYMxBf2xCxN1Jr2UYVqBgLEP86syT89rnHugZQMVaQ2g1su79FGEXZQMXYgNjTeGJo4yOHQx5QMZC7Nvgb71xTMnFrCFSMA4gDzkpEH9HdpZgAFeME4pUbd21/uTs7LIcBN2BioA0AuYmNDH3/gQCXHAvDKKAHYEdic+JQw0xF+1gZaA8YGUZBUXFBfG5xeryBgQES2xCJbYTENkZimyCxTZHYZkhscyS2BRLbkiEoNa8kMUchID8zr0TBMScnvyQXKMLgk5pWopBfllqkgKygmME5Pw8oWKJQkq/glZ+EKlqcmZ+nEJRYkvp+zyxDBa8ABVsFmzBHH4WgADuG93vmMjgWpSpU5pcqFJdCGeWJeSCTeLmSYaZmpBanotpoz8vFy8XwuKHh2baOF5t2P25e87h58+Om/Y+bVz9unvu4aQmI29wBtBJmF0S5jbO/j0JaWkqyuYXd895NT/dNf9y043Hz8sfN05D1AVXCtHoF2NnoA3WBDEBxggLUeakpMLcgG47d2KZJCjBDFaDWNwLRPjA5H24PAOmy/3MA"
+   }
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\numbox",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_common\\pulldown_skill",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\03_rimstone\\pop_pawnpoint",
+   "type_id": 580158356,
+   "quality": 2
+  }
+ ]
+}

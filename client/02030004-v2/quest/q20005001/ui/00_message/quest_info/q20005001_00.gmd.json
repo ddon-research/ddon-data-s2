@@ -1,0 +1,109 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "835d14f4473de6d205a068fb9c85caaeeb9d0adfc4161f7a5aeec77e320b3fa6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3992680421,
+       "hash_b": 4095721538,
+       "name": "q20005001_00_62",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3992680421,
+       "hash_b": 4095721538,
+       "name": "q20005001_00_62",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3992680421,
+       "hash_b": 4095721538,
+       "name": "q20005001_00_62",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3992680421,
+       "hash_b": 4095721538,
+       "name": "q20005001_00_62",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2819794627,
+       "hash_b": 1394967974,
+       "name": "q20005001_00_806",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 195936906,
+       "hash_b": 737465831,
+       "name": "q20005001_00_854",
+       "link": 7
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 963410515,
+       "hash_b": 1368725673,
+       "name": "q20005001_00_828",
+       "link": 8
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 195936906,
+       "hash_b": 737465831,
+       "name": "q20005001_00_854",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 963410515,
+       "hash_b": 1368725673,
+       "name": "q20005001_00_828",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Confrontation with Scouts",
+      "Defeat the enemy encountered",
+      "不確実な情報だが、<NAME AREA>から\r\n狂暴な魔物のしわざと思われる被害報告があった",
+      "いままで家族全員、つつましくやってきました\r\n多くを望まず、日々祈りを欠かさず――\r\nそれなのに、この３日だけで６回ですよ！\r\n魔物の影に追われ、声に怯え、気配に身を竦ませ――\r\nいったい私たちがどんな罪を犯したのですか！\r\nもうこの地に留まる事はできません",
+      "Defeat the enemy encountered",
+      "Search for the remaining enemies",
+      "Defeat the enemy encountered",
+      "Search for the remaining enemies",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

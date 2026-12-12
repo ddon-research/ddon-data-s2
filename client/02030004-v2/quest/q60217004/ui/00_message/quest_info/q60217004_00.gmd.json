@@ -1,0 +1,82 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "e16744939565e258ae0039ef524b718a91350512ac0bd661b62d632fd219d0cf"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 700823679,
+       "hash_b": 4254896213,
+       "name": "q60217004_00_179",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 700823679,
+       "hash_b": 4254896213,
+       "name": "q60217004_00_179",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2823397669,
+       "hash_b": 863286872,
+       "name": "q60217004_00_2403",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3607314146,
+       "hash_b": 1333216292,
+       "name": "q60217004_00_2404",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 1331083413,
+       "hash_b": 415028635,
+       "name": "q60217004_00_2405",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 807151442,
+       "hash_b": 1690249191,
+       "name": "q60217004_00_2402",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Kingal Canyon Trial: 望まれし変革",
+      "エリアマスターから事件の詳細を聞き\r\n問題解決に挑む",
+      "Confirm details from <NPC 2708> in <SPOT 879>",
+      "問題となる場所を調査する",
+      "諸悪の根源となる魔物を討伐する",
+      "Report to <NPC 2700> in <SPOT 879>"
+     ]
+    }
+   }
+  }
+ }
+}

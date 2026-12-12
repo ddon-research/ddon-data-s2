@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b8ac536f36e21c541a3e06d0843a5518466d1ca67057f0fb095af3383e6fa4b6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1232513344,
+       "hash_b": 848287725,
+       "name": "q40201013_00_353",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1232513344,
+       "hash_b": 848287725,
+       "name": "q40201013_00_353",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ダウ渓谷：治安維持討伐",
+      "ジンゲンに長期滞在される覚者様へ\r\n最近<LQEM>が増えているようです\r\nご滞在の間に<LQIM>体ほどの討伐をお願いできぬでしょうか\r\n自然と共生するこの地ではありますが、だからこそ村周辺の魔物の数には気を配っているのです"
+     ]
+    }
+   }
+  }
+ }
+}

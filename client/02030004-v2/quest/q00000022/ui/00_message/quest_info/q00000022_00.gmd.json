@@ -1,0 +1,118 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fe1e5023e7dec600f19b156ccc542aae952b5b4e8234bcccfdd08fa7c3e7c1f2"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3267531059,
+       "hash_b": 456679175,
+       "name": "q00000022_00_22",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3267531059,
+       "hash_b": 456679175,
+       "name": "q00000022_00_22",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 3996942769,
+       "hash_b": 1810929373,
+       "name": "q00000022_00_1043",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2797074602,
+       "hash_b": 1226886284,
+       "name": "q00000022_00_1207",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2440437366,
+       "hash_b": 401826977,
+       "name": "q00000022_00_1044",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 153327617,
+       "hash_b": 1077474590,
+       "name": "q00000022_00_1045",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 2058097881,
+       "hash_b": 3093579743,
+       "name": "q00000022_00_1046",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 3580422239,
+       "hash_b": 612616149,
+       "name": "q00000022_00_1596",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 1295871528,
+       "hash_b": 1934120554,
+       "name": "q00000022_00_1597",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3808006830,
+       "hash_b": 4021278304,
+       "name": "q00000022_00_1047",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Dwellers of the Golden Land",
+      "Explore the land of Mergoda with Klaus",
+      "Rendezvous with Klaus at the gate in the Mergoda Security District",
+      "Speak with Klaus",
+      "Explore the land of Mergoda",
+      "Defeat the Alchemized Griffin",
+      "Go to Theodor's Workshop",
+      "Seek out Beatrix, the Area Master",
+      "Speak to Theodor in Theodor's workshop",
+      "Report back to Joseph in Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

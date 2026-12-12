@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "d09928f03d7fcd2285debed1809113fba7597b2fdde65e11e3380898b5a0c639"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3263305738,
+       "hash_b": 475182580,
+       "name": "q40200045_00_383",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3263305738,
+       "hash_b": 475182580,
+       "name": "q40200045_00_383",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "木陰から飛び出すもの",
+      "先日、ディリスが<LQEM>に追われて帰ってきました\r\n今回は何とか逃げ切れましたが、危険性が高まっていることは確かです\r\n<LQVA>体の討伐をお願いします"
+     ]
+    }
+   }
+  }
+ }
+}

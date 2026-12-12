@@ -1,0 +1,77 @@
+{
+ "class": "rModel",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "model": {
+    "V210": {
+     "vertex_num": 237,
+     "polygon_num": 206,
+     "texture_num": 0,
+     "bounding_sphere": [0.0, 6.038031, -0.14227867, 10.698833],
+     "bounding_box": [-3.879721, 0.044055, -10.063326, 0.0, 3.879721, 12.032007, 9.778769, 0.0],
+     "model_info": {
+      "middist": 1000,
+      "lowdist": 3000,
+      "light_group": 1,
+      "memory": 0,
+      "reserved": 0
+     },
+     "joints": [],
+     "parts": [
+      {
+       "no": 0,
+       "reserved": [0, 0, 0],
+       "boundary": [0.0, 6.038031, -0.14227867, 12.223223]
+      }
+     ],
+     "materials": [
+      "VFX000M_Al_D__4"
+     ],
+     "primitives": [
+      {
+       "draw_mode": 65535,
+       "vertex_num": 237,
+       "parts_no": 0,
+       "material_no": 0,
+       "lod": 255,
+       "disp": true,
+       "shape": false,
+       "sort": false,
+       "weight_num": 0,
+       "alphapri": 0,
+       "vertex_stride": 24,
+       "topology": 3,
+       "binormal_flip": false,
+       "bridge": false,
+       "vertex_ofs": 0,
+       "vertex_base": 0,
+       "inputlayout": 545087543,
+       "index_ofs": 0,
+       "index_num": 618,
+       "index_base": 0,
+       "envelope": 0,
+       "connect_id": 1,
+       "min_index": 0,
+       "max_index": 236,
+       "boundary": 0,
+       "boundaries": [
+        {
+         "joint": 255,
+         "reserved": [0, 0, 0],
+         "sphere": [0.0, 6.038031, -0.14227867, 10.698833],
+         "aabb": [-3.879721, 0.044055, -10.063326, 0.0, 3.879721, 12.032007, 9.778769, 0.0],
+         "obb": [-0.0003169702, 0.27958107, 0.960122, 0.0, 0.0018810971, 0.96012056, -0.27958, 0.0, 0.99999815, -0.0017174642, 0.0008302487, 0.0, -0.00059898524, 4.7484493, 0.58211035, 1.0, 10.310103, 5.300222, 3.8797138, 0.0]
+        }
+       ]
+      }
+     ],
+     "vertices": "omitted:base64:5688-bytes:sha256-of-text:646bc571aa74b69b",
+     "indices": "omitted:base64:1236-bytes:sha256-of-text:4e20bcad2afd599b"
+    }
+   }
+  }
+ }
+}

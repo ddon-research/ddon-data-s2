@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "8d11f0a2c5a3283e1e127a65995784efa4e2dde085bd6d381966bc4a05725668"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2448565208,
+       "hash_b": 2430796007,
+       "name": "q20040002_00_41",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2448565208,
+       "hash_b": 2430796007,
+       "name": "q20040002_00_41",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2448565208,
+       "hash_b": 2430796007,
+       "name": "q20040002_00_41",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2448565208,
+       "hash_b": 2430796007,
+       "name": "q20040002_00_41",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3676026904,
+       "hash_b": 3368460946,
+       "name": "q20040002_00_978",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2495006677,
+       "hash_b": 4269727609,
+       "name": "q20040002_00_828",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 1073408686,
+       "hash_b": 2870579835,
+       "name": "q20040002_00_804",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Territorial Dispute",
+      "ギルスタンの願いを聞き入れ\r\n対象の敵を討伐する",
+      "<NAME AREA>からの噂では\r\n腕に覚えのある者を、求める人物がいるそうだ",
+      "鉱山にはゴブリンどもが陣取っている洞窟がある\r\n普通の人間なら近付いても危険しかないが\r\n覚者なら彼らの長と話ができるかも知れない\r\n噂によれば、長はなかなかの知恵者で\r\n強い戦士との会話を楽しむこともあるらしい\r\n――とはいえ、試すには勇気がいる話だな",
+      "Defeat the enemy outside of the cave",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

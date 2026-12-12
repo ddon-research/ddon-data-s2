@@ -1,0 +1,91 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "b1d309ff94ff859f8434bb8aa335d990ede7b8b3eaf498782caedfb486bb6af5"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1531980266,
+       "hash_b": 763931007,
+       "name": "q21016008_00_580",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 1531980266,
+       "hash_b": 763931007,
+       "name": "q21016008_00_580",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1531980266,
+       "hash_b": 763931007,
+       "name": "q21016008_00_580",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 1531980266,
+       "hash_b": 763931007,
+       "name": "q21016008_00_580",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3629551812,
+       "hash_b": 2622139471,
+       "name": "q21016008_00_1171",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 802045078,
+       "hash_b": 1456870010,
+       "name": "q21016008_00_1229",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 864852587,
+       "hash_b": 870158129,
+       "name": "q21016008_00_1173",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "蝕鳥たちの舞",
+      "【討伐クエスト】\r\nエリアに出現した怪しい魔物を探し\r\n問題の原因となる敵を討伐する",
+      "<NAME AREA>には今、怪しい気配のする\r\n魔物たちが出現しているらしい",
+      "息子は鳥が好きなのです\r\n幼い頃から鳥の魔物に近寄っては\r\nよく怒られていました\r\nしかし、最近は侵食されたおぞましい姿の鳥が増え\r\n――息子も悲しそうです",
+      "Defeat the monster encountered",
+      "新たに現れた魔物を即時討伐して危機を回避",
+      "残る魔物を討伐する"
+     ]
+    }
+   }
+  }
+ }
+}

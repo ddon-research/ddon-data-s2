@@ -1,0 +1,40 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_param\\quest_text\\q60200016_00",
+   "type_id": 323398500,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200016\\q60200016_st0200",
+   "type_id": 1921309429,
+   "quality": 2
+  },
+  {
+   "path": "quest\\60200016\\st0200_marker_npc",
+   "type_id": 1251156012,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60200016",
+   "type_id": 606843546,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest\\q60200016",
+   "type_id": 322508730,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\quest_info\\q60200016_00",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "c5592f4af76c2bad9423771e1c691c0c68a2b6cac710e66992d7ad1b33348925",
+    "zlib": "eJxz93VhYGJmZEAGTFCsBMTWQMwOxCGpFSXhqUlg+XKZJpPujRU9IDYjFMPEBBmoA/4DAcMoGAWjYEiCQjMDIwMDA0OzeAODeENLY0wBn8z0jBKFRIWA0tyC7Mw8BZ/EvJLUojx7hpez2x43NT5unP+4setF/+Snayc8bpr0ZNeSZ/2zHzfOfNzUzQAAFqs1lAAAAAAAAAA="
+   }
+  }
+ ]
+}

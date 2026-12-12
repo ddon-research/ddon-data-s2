@@ -1,0 +1,203 @@
+{
+ "class": "rAIPawnEmParam",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "a_i_pawn_em_param": {
+    "V15": {
+     "head": {
+      "distance": 500.0,
+      "range_size": 100.0,
+      "root_point": 1
+     },
+     "records": [
+      {
+       "em_status_no": 4294967295,
+       "weak_attr_flag": [80, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [1, 0],
+       "active_core_region_no": -1,
+       "add_prio": 5,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4294967295,
+       "weak_attr_flag": [80, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [2, 0],
+       "active_core_region_no": -1,
+       "add_prio": 4,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4294967295,
+       "weak_attr_flag": [80, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [2, 0],
+       "active_core_region_no": -1,
+       "add_prio": 4,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4294967295,
+       "weak_attr_flag": [64, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 3,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4294967295,
+       "weak_attr_flag": [8, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 2,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4294967295,
+       "weak_attr_flag": [16777214, 525312, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 1,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": true,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4294967295,
+       "weak_attr_flag": [32768, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": -2,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": true,
+       "attack_no_interval": false,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4,
+       "weak_attr_flag": [536870976, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [1, 0],
+       "active_core_region_no": -1,
+       "add_prio": 14,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": true,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4,
+       "weak_attr_flag": [536870976, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [2, 0],
+       "active_core_region_no": -1,
+       "add_prio": 13,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": true,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4,
+       "weak_attr_flag": [536870976, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [2, 0],
+       "active_core_region_no": -1,
+       "add_prio": 13,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": true,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4,
+       "weak_attr_flag": [536870976, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 12,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": true,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4,
+       "weak_attr_flag": [536870928, 0, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 11,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": false,
+       "attack_no_interval": true,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      },
+      {
+       "em_status_no": 4,
+       "weak_attr_flag": [16777214, 525312, 0, 0],
+       "disable_attr_flag": [0, 0, 0, 0],
+       "target_pos_flag": [0, 0],
+       "active_core_region_no": -1,
+       "add_prio": 10,
+       "ai_pawn_em_param_flag": [0],
+       "flg_default_attr": true,
+       "attack_no_interval": true,
+       "layer": -1,
+       "active_mask_effect_resion_no": -1,
+       "em_sp_status": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

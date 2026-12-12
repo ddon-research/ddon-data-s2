@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "fec3b25b7ca7402c395b482b6be4dcf40c88a880f97fbeacdaa702d69ca62821"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 252794078,
+       "hash_b": 974089998,
+       "name": "q20105003_00_155",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 252794078,
+       "hash_b": 974089998,
+       "name": "q20105003_00_155",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 252794078,
+       "hash_b": 974089998,
+       "name": "q20105003_00_155",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 252794078,
+       "hash_b": 974089998,
+       "name": "q20105003_00_155",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 2375904528,
+       "hash_b": 1355039990,
+       "name": "q20105003_00_806",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "When the Black Fowl Crows",
+      "Defeat the enemy encountered",
+      "<NAME AREA>方面から\r\n原因不明の怪音や震動が続いているとの報せがあった",
+      "先日、あの場所に出かけた時のことなんだが\r\n今でも脳裏にこびりついて離れない\r\n動物を絞めたようなつんざく魔物の\r\n禍々しい咆哮――\r\nあれ以来、一小節も譜面が進みやしないよ",
+      "Defeat the enemy encountered"
+     ]
+    }
+   }
+  }
+ }
+}

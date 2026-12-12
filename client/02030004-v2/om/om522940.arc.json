@@ -1,0 +1,16 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "obj\\om\\om522940\\collision\\om522940_h00",
+   "type_id": 1375500191,
+   "quality": 2
+  },
+  {
+   "path": "obj\\om\\om522940\\collision\\om522940_e00",
+   "type_id": 1375500191,
+   "quality": 2
+  }
+ ]
+}

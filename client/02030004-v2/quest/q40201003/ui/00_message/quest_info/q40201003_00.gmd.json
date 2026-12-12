@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "71767cf5ea8adbbcd6616528c5a726717583e1ad2d9588341f5b481880927ddd"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 231713453,
+       "hash_b": 3131250071,
+       "name": "q40201003_00_343",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 231713453,
+       "hash_b": 3131250071,
+       "name": "q40201003_00_343",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "【週期要請】ブリア海岸：治安維持討伐",
+      "ローテスでの長期討伐を頼む！\r\n<LQEM>を<LQVA>体討伐してくれないか\r\n美味い魚を食べながら、ゆっくり討伐していってくれればいいさ"
+     ]
+    }
+   }
+  }
+ }
+}

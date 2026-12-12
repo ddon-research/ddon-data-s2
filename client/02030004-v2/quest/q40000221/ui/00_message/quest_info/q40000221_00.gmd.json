@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "db518a920fe6ab7d1a8a2d97250425844037bc55180b707c39e88cc6314b7a87"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2224764755,
+       "hash_b": 2255221376,
+       "name": "q40000221_00_221",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2224764755,
+       "hash_b": 2255221376,
+       "name": "q40000221_00_221",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Mark of the Newly Arisen",
+      "ここへは、我々ポーンと未契約の覚者が訪れることもある\r\n彼らにとって<LQEM>の存在は大きな障害となろう\r\n近場を彷徨う<LQVA>体の排除を頼みたい\r\nもっとも、それしき己で払えねば資格はないかもしれぬ"
+     ]
+    }
+   }
+  }
+ }
+}

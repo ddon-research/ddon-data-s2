@@ -1,0 +1,22 @@
+{
+ "class": "rEnemyLocalShelTable",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "tbl2": {
+   "enemy_local_shel_table": {
+    "V260": {
+     "records": [
+      {
+       "idx": 1,
+       "shell_no": 22,
+       "die_is_no_call": true,
+       "sync_flag_max32": 0
+      }
+     ]
+    }
+   }
+  }
+ }
+}

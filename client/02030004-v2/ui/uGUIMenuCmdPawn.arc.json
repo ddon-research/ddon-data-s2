@@ -1,0 +1,40 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\00_message\\ui\\MenuCmdPawn_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "offset": 32768,
+   "stream": {
+    "sha256": "762fe4f75083dd41c847015e9f1a0b7d8d9e9c1b32ff9d23311d0f94c00fab27",
+    "zlib": "eJxz93VhYGJmZEAG3FD8HIjjgZgdiENSK0rCU5PA8vMfnL9wjzf+CEw9SPf0YCGLcr2pR0ShYkxAfK6B9VaP1+mjWlAxZiA+ZnzDSDWT8ag9VIwFiCsXFr0zmqd2MAQqxgrEhULr2WbvfXMwEyrGBsT77vFd7/om+bYOKgZy17bcy/bKVy+/nQwV4wDi9/uO3L2xsffNCqgYJ8gvvJKmhZPc3+yFinEBsYzcrEN6FYbvLkHF/gMBwxABoHBjGmA3sFPZPE6G4QkYGQYXYEZis+JQw0VD+9kY6As4iFTnm5pX6pybEpBYnhdflFocb2xhaoJN0BSboBk2QXNsghbYBC2xCJoZYBM0xCZohE3QGJugCQOIp+BflJJahMx0TixJTc8vqmQAc4sZfBOTi/IZXCtSk0tLUhmCS5NygWYxBKWmZxaXpBYpBGfkF5UApRj8vYFa85JTcxg0/PLzUjUZAPB7rCkAAAAA"
+   }
+  },
+  {
+   "path": "ui\\07_localize\\jpn\\word_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 33192
+  },
+  {
+   "path": "ui\\00_common\\menu01_ID",
+   "type_id": 606035435,
+   "quality": 2,
+   "offset": 266024
+  },
+  {
+   "path": "ui\\00_common\\icon_shortcut",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 291416
+  },
+  {
+   "path": "ui\\02_pawnorder\\pawnorder",
+   "type_id": 580158356,
+   "quality": 2,
+   "offset": 292208
+  }
+ ]
+}

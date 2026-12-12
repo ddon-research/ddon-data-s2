@@ -1,0 +1,532 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "88061e7e1a0e8899eba620576ceefe4dd748634b74862105edf041a87e2fcd5f"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2363284722,
+       "hash_b": 895491128,
+       "name": "ARISENCARD_BACKGROUND_INFO_1",
+       "link": 49
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2967332388,
+       "hash_b": 547246146,
+       "name": "ARISENCARD_BACKGROUND_INFO_2",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2765950870,
+       "hash_b": 741632916,
+       "name": "ARISENCARD_BACKGROUND_INFO_3",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3370095496,
+       "hash_b": 191023286,
+       "name": "ARISENCARD_BACKGROUND_INFO_4",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3705633338,
+       "hash_b": 130610016,
+       "name": "ARISENCARD_BACKGROUND_INFO_5",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 3772661996,
+       "hash_b": 305577754,
+       "name": "ARISENCARD_BACKGROUND_INFO_6",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4108233054,
+       "hash_b": 513574092,
+       "name": "ARISENCARD_BACKGROUND_INFO_7",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 953907408,
+       "hash_b": 1553725790,
+       "name": "ARISENCARD_BACKGROUND_INFO_8",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 752587106,
+       "hash_b": 1345438344,
+       "name": "ARISENCARD_BACKGROUND_INFO_9",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3454929528,
+       "hash_b": 1048575741,
+       "name": "ARISENCARD_BACKGROUND_INFO_10",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 2257181158,
+       "hash_b": 475277458,
+       "name": "ARISENCARD_BACKGROUND_INFO_11",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1528933700,
+       "hash_b": 2049462819,
+       "name": "ARISENCARD_BACKGROUND_INFO_12",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 273055450,
+       "hash_b": 1476625484,
+       "name": "ARISENCARD_BACKGROUND_INFO_13",
+       "link": 0
+      },
+      {
+       "index": 13,
+       "same_hash_different_name": false,
+       "hash_a": 989872705,
+       "hash_b": 3067127617,
+       "name": "ARISENCARD_BACKGROUND_INFO_14",
+       "link": 0
+      },
+      {
+       "index": 14,
+       "same_hash_different_name": false,
+       "hash_a": 1885835743,
+       "hash_b": 2499506478,
+       "name": "ARISENCARD_BACKGROUND_INFO_15",
+       "link": 0
+      },
+      {
+       "index": 15,
+       "same_hash_different_name": false,
+       "hash_a": 2916083069,
+       "hash_b": 4068936607,
+       "name": "ARISENCARD_BACKGROUND_INFO_16",
+       "link": 0
+      },
+      {
+       "index": 16,
+       "same_hash_different_name": false,
+       "hash_a": 3869783779,
+       "hash_b": 3500989936,
+       "name": "ARISENCARD_BACKGROUND_INFO_17",
+       "link": 0
+      },
+      {
+       "index": 17,
+       "same_hash_different_name": false,
+       "hash_a": 4215512139,
+       "hash_b": 4098902980,
+       "name": "ARISENCARD_BACKGROUND_INFO_18",
+       "link": 0
+      },
+      {
+       "index": 18,
+       "same_hash_different_name": false,
+       "hash_a": 2955169749,
+       "hash_b": 3598425515,
+       "name": "ARISENCARD_BACKGROUND_INFO_19",
+       "link": 0
+      },
+      {
+       "index": 19,
+       "same_hash_different_name": false,
+       "hash_a": 4125843656,
+       "hash_b": 2189361565,
+       "name": "ARISENCARD_BACKGROUND_INFO_20",
+       "link": 0
+      },
+      {
+       "index": 20,
+       "same_hash_different_name": false,
+       "hash_a": 3196891990,
+       "hash_b": 2689914866,
+       "name": "ARISENCARD_BACKGROUND_INFO_21",
+       "link": 0
+      },
+      {
+       "index": 21,
+       "same_hash_different_name": false,
+       "hash_a": 1663354868,
+       "hash_b": 3324554563,
+       "name": "ARISENCARD_BACKGROUND_INFO_22",
+       "link": 0
+      },
+      {
+       "index": 22,
+       "same_hash_different_name": false,
+       "hash_a": 675484778,
+       "hash_b": 3825433388,
+       "name": "ARISENCARD_BACKGROUND_INFO_23",
+       "link": 0
+      },
+      {
+       "index": 23,
+       "same_hash_different_name": false,
+       "hash_a": 50669809,
+       "hash_b": 181426209,
+       "name": "ARISENCARD_BACKGROUND_INFO_24",
+       "link": 0
+      },
+      {
+       "index": 24,
+       "same_hash_different_name": false,
+       "hash_a": 1214446447,
+       "hash_b": 687574606,
+       "name": "ARISENCARD_BACKGROUND_INFO_25",
+       "link": 0
+      },
+      {
+       "index": 25,
+       "same_hash_different_name": false,
+       "hash_a": 2513080269,
+       "hash_b": 1317532927,
+       "name": "ARISENCARD_BACKGROUND_INFO_26",
+       "link": 0
+      },
+      {
+       "index": 26,
+       "same_hash_different_name": false,
+       "hash_a": 3735903315,
+       "hash_b": 1823220368,
+       "name": "ARISENCARD_BACKGROUND_INFO_27",
+       "link": 0
+      },
+      {
+       "index": 27,
+       "same_hash_different_name": false,
+       "hash_a": 3276207867,
+       "hash_b": 1213248676,
+       "name": "ARISENCARD_BACKGROUND_INFO_28",
+       "link": 0
+      },
+      {
+       "index": 28,
+       "same_hash_different_name": false,
+       "hash_a": 2283873637,
+       "hash_b": 1786471115,
+       "name": "ARISENCARD_BACKGROUND_INFO_29",
+       "link": 0
+      },
+      {
+       "index": 29,
+       "same_hash_different_name": false,
+       "hash_a": 3793205592,
+       "hash_b": 1599100546,
+       "name": "ARISENCARD_BACKGROUND_INFO_30",
+       "link": 0
+      },
+      {
+       "index": 30,
+       "same_hash_different_name": false,
+       "hash_a": 2842716870,
+       "hash_b": 2105245933,
+       "name": "ARISENCARD_BACKGROUND_INFO_31",
+       "link": 0
+      },
+      {
+       "index": 31,
+       "same_hash_different_name": false,
+       "hash_a": 1960320612,
+       "hash_b": 453507676,
+       "name": "ARISENCARD_BACKGROUND_INFO_32",
+       "link": 0
+      },
+      {
+       "index": 32,
+       "same_hash_different_name": false,
+       "hash_a": 1069534714,
+       "hash_b": 959196211,
+       "name": "ARISENCARD_BACKGROUND_INFO_33",
+       "link": 0
+      },
+      {
+       "index": 33,
+       "same_hash_different_name": false,
+       "hash_a": 351924577,
+       "hash_b": 3623817022,
+       "name": "ARISENCARD_BACKGROUND_INFO_34",
+       "link": 0
+      },
+      {
+       "index": 34,
+       "same_hash_different_name": false,
+       "hash_a": 1604199167,
+       "hash_b": 4124367185,
+       "name": "ARISENCARD_BACKGROUND_INFO_35",
+       "link": 0
+      },
+      {
+       "index": 35,
+       "same_hash_different_name": false,
+       "hash_a": 2184599133,
+       "hash_b": 2477302752,
+       "name": "ARISENCARD_BACKGROUND_INFO_36",
+       "link": 0
+      },
+      {
+       "index": 36,
+       "same_hash_different_name": false,
+       "hash_a": 3377563075,
+       "hash_b": 2978182543,
+       "name": "ARISENCARD_BACKGROUND_INFO_37",
+       "link": 0
+      },
+      {
+       "index": 37,
+       "same_hash_different_name": false,
+       "hash_a": 3568971627,
+       "hash_b": 2508186555,
+       "name": "ARISENCARD_BACKGROUND_INFO_38",
+       "link": 0
+      },
+      {
+       "index": 38,
+       "same_hash_different_name": false,
+       "hash_a": 2682125557,
+       "hash_b": 3075749332,
+       "name": "ARISENCARD_BACKGROUND_INFO_39",
+       "link": 0
+      },
+      {
+       "index": 39,
+       "same_hash_different_name": false,
+       "hash_a": 2246161832,
+       "hash_b": 554694940,
+       "name": "ARISENCARD_BACKGROUND_INFO_40",
+       "link": 0
+      },
+      {
+       "index": 40,
+       "same_hash_different_name": false,
+       "hash_a": 3464914486,
+       "hash_b": 52703091,
+       "name": "ARISENCARD_BACKGROUND_INFO_41",
+       "link": 0
+      },
+      {
+       "index": 41,
+       "same_hash_different_name": false,
+       "hash_a": 321786516,
+       "hash_b": 1700287938,
+       "name": "ARISENCARD_BACKGROUND_INFO_42",
+       "link": 0
+      },
+      {
+       "index": 42,
+       "same_hash_different_name": false,
+       "hash_a": 1481228554,
+       "hash_b": 1198752685,
+       "name": "ARISENCARD_BACKGROUND_INFO_43",
+       "link": 0
+      },
+      {
+       "index": 43,
+       "same_hash_different_name": false,
+       "hash_a": 1930427793,
+       "hash_b": 2845876384,
+       "name": "ARISENCARD_BACKGROUND_INFO_44",
+       "link": 0
+      },
+      {
+       "index": 44,
+       "same_hash_different_name": false,
+       "hash_a": 946351631,
+       "hash_b": 2341172943,
+       "name": "ARISENCARD_BACKGROUND_INFO_45",
+       "link": 0
+      },
+      {
+       "index": 45,
+       "same_hash_different_name": false,
+       "hash_a": 3854588589,
+       "hash_b": 3992390782,
+       "name": "ARISENCARD_BACKGROUND_INFO_46",
+       "link": 0
+      },
+      {
+       "index": 46,
+       "same_hash_different_name": false,
+       "hash_a": 2930215219,
+       "hash_b": 3487357457,
+       "name": "ARISENCARD_BACKGROUND_INFO_47",
+       "link": 0
+      },
+      {
+       "index": 47,
+       "same_hash_different_name": false,
+       "hash_a": 3008111515,
+       "hash_b": 3944762405,
+       "name": "ARISENCARD_BACKGROUND_INFO_48",
+       "link": 0
+      },
+      {
+       "index": 48,
+       "same_hash_different_name": false,
+       "hash_a": 4163629061,
+       "hash_b": 3372980810,
+       "name": "ARISENCARD_BACKGROUND_INFO_49",
+       "link": 0
+      },
+      {
+       "index": 49,
+       "same_hash_different_name": false,
+       "hash_a": 2451401784,
+       "hash_b": 4230000131,
+       "name": "ARISENCARD_BACKGROUND_INFO_50",
+       "link": 0
+      },
+      {
+       "index": 50,
+       "same_hash_different_name": false,
+       "hash_a": 3648700326,
+       "hash_b": 3725293676,
+       "name": "ARISENCARD_BACKGROUND_INFO_51",
+       "link": 0
+      },
+      {
+       "index": 51,
+       "same_hash_different_name": false,
+       "hash_a": 80923396,
+       "hash_b": 3094807261,
+       "name": "ARISENCARD_BACKGROUND_INFO_52",
+       "link": 2
+      },
+      {
+       "index": 52,
+       "same_hash_different_name": false,
+       "hash_a": 1337268378,
+       "hash_b": 2589775026,
+       "name": "ARISENCARD_BACKGROUND_INFO_53",
+       "link": 1
+      },
+      {
+       "index": 53,
+       "same_hash_different_name": false,
+       "hash_a": 1693656065,
+       "hash_b": 1955592127,
+       "name": "ARISENCARD_BACKGROUND_INFO_54",
+       "link": 4
+      },
+      {
+       "index": 54,
+       "same_hash_different_name": false,
+       "hash_a": 798291871,
+       "hash_b": 1453597136,
+       "name": "ARISENCARD_BACKGROUND_INFO_55",
+       "link": 3
+      },
+      {
+       "index": 55,
+       "same_hash_different_name": false,
+       "hash_a": 4064052029,
+       "hash_b": 819485537,
+       "name": "ARISENCARD_BACKGROUND_INFO_56",
+       "link": 6
+      }
+     ],
+     "messages": [
+      "Available by default",
+      "Available by default",
+      "Available by default",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Available by default",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Available by default",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Available by default",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements",
+      "Accomplish <VAL> achievements"
+     ]
+    }
+   }
+  }
+ }
+}

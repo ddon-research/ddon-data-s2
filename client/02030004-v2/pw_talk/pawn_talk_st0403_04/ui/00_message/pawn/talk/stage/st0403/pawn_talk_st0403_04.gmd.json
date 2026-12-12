@@ -1,0 +1,28 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "ドリード城には地下牢、城主の間のほか\r\n多数の水路や部屋が存在する\r\n一度の調査で全て回るのは困難",
+      "城の鍵は、おそらく城内に存在すると予想\r\nしかし場所までは解りかねる",
+      "ここは、かつての白衛騎士団の本拠地\r\nそれも３００年より以前のこと",
+      "こういった場所は魔物にとって\r\nかっこうの住処\r\n主よ、常に臨戦態勢を",
+      "有用なものがあれば、入手を",
+      "十分周囲に警戒を――"
+     ]
+    }
+   }
+  }
+ }
+}

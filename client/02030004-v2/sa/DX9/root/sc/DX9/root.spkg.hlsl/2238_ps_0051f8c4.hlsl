@@ -1,0 +1,57 @@
+sampler2D SSPoint__tSoftBodySrcTex1 : register(s0);
+sampler2D SSPoint__tSoftBodySrcTex4 : register(s1);
+row_major float3x4 fSbDiffMatrix : register(c7);
+row_major float3x4 fSbLWMatrix : register(c4);
+row_major float3x4 fWorld : register(c1);
+
+void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : COLOR1)
+{
+    float4 r0;
+    float4 r1;
+    float4 r2;
+    float4 r3;
+    float4 r4;
+    float4 r5;
+    float4 r6;
+    float4 r7;
+    r0 = fSbLWMatrix[1];
+    r1 = r0.yyyy * fWorld[1];
+    r1 = r0.xxxx * fWorld[0] + r1;
+    r1 = r0.zzzz * fWorld[2] + r1;
+    r0 = r0.wwww * float4(0.0, 0.0, 0.0, 1.0) + r1;
+    r1 = r0 * fSbDiffMatrix[0].yyyy;
+    r2 = fSbLWMatrix[0];
+    r3 = r2.yyyy * fWorld[1];
+    r3 = r2.xxxx * fWorld[0] + r3;
+    r3 = r2.zzzz * fWorld[2] + r3;
+    r2 = r2.wwww * float4(0.0, 0.0, 0.0, 1.0) + r3;
+    r1 = fSbDiffMatrix[0].xxxx * r2 + r1;
+    r3 = fSbLWMatrix[2];
+    r4 = r3.yyyy * fWorld[1];
+    r4 = r3.xxxx * fWorld[0] + r4;
+    r4 = r3.zzzz * fWorld[2] + r4;
+    r3 = r3.wwww * float4(0.0, 0.0, 0.0, 1.0) + r4;
+    r1 = fSbDiffMatrix[0].zzzz * r3 + r1;
+    r4.xy = float2(1.0, 0.0);
+    r1 = fSbDiffMatrix[0].wwww * r4.yyyx + r1;
+    r5 = float4(1.0, 1.0, 0.0, 0.0) * v0.xyxx;
+    r6 = tex2Dlod(SSPoint__tSoftBodySrcTex1, r5);
+    r5 = tex2Dlod(SSPoint__tSoftBodySrcTex4, r5);
+    r7 = r6.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
+    oC0.w = r6.w;
+    oC0.x = dot(r1, r7);
+    oC1.x = dot(r1.xyz, r5.xyz);
+    r1 = r0 * fSbDiffMatrix[1].yyyy;
+    r0 = r0 * fSbDiffMatrix[2].yyyy;
+    r0 = fSbDiffMatrix[2].xxxx * r2 + r0;
+    r1 = fSbDiffMatrix[1].xxxx * r2 + r1;
+    r1 = fSbDiffMatrix[1].zzzz * r3 + r1;
+    r0 = fSbDiffMatrix[2].zzzz * r3 + r0;
+    r0 = fSbDiffMatrix[2].wwww * r4.yyyx + r0;
+    r1 = fSbDiffMatrix[1].wwww * r4.yyyx + r1;
+    oC0.y = dot(r1, r7);
+    oC1.y = dot(r1.xyz, r5.xyz);
+    oC1.z = dot(r0.xyz, r5.xyz);
+    oC0.z = dot(r0, r7);
+    oC1.w = 0.0;
+}

@@ -1,0 +1,25 @@
+{
+ "kind": "ARCC",
+ "version": 7,
+ "entries": [
+  {
+   "path": "ui\\07_localize\\jpn\\word_ID_jpn",
+   "type_id": 606035435,
+   "quality": 2
+  },
+  {
+   "path": "ui\\02_partymake\\quick_party",
+   "type_id": 580158356,
+   "quality": 2
+  },
+  {
+   "path": "ui\\00_message\\ui\\quick_party_res",
+   "type_id": 606843546,
+   "quality": 2,
+   "stream": {
+    "sha256": "68f94842dc3080c1377394362c0573fe0b86045933bbefa46b441f59819a148f",
+    "zlib": "eJxz93VhYGJmZEAGTFCsDsReQMwOxCGpFSXhqUlg+dUbxFJ6ZJzYYepBujltVQ9a3d3DIsowCoY6YGQYBcjgPxAwjAKSQGFpZnJ2fEFiUUllfG5iSXJGZl46imBRamJKJUNwamIRWE4hLb9IIVEBrFRPT4/hyY6Gp+tmPZvZ9HLa5KdtrY8bVz/bNe1p08yn63qe7Gp73Dj9ceOyx439jxsXPG6c+rixhQEAXXFGVAA="
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "このエリアは敵地、オークの本拠地――\r\nどうか油断なきよう",
+      "辺境にも、覚者さまを頼みとする\r\n民はまだ残っているようです\r\nなんとかしてあげたいですね",
+      "この辺りで取れる素材は、レスタニアでも\r\n流通が少ないそうです",
+      "バートランド平原北部は、覚者隊も\r\nうかつに手を出せぬ地と聞きます",
+      "オーク達は戦力として魔獣や巨人族を使役する\r\n場合もあるとか――恐ろしいですね"
+     ]
+    }
+   }
+  }
+ }
+}

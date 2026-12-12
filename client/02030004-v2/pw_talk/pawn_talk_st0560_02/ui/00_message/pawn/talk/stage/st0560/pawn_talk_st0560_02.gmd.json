@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "異界の狭間――\r\n自分から戻りたい場所ではありませんね",
+      "奥には恐ろしい敵がいるんです\r\n早く救出してあげないと――！",
+      "自分がここへ送られることのないよう\r\n気を付けないと――",
+      "覚者さま、狭間に堕ちたポーンは\r\n正気を失っています。た、倒すしか――",
+      "ここでさまようポーンは、自分の覚者さまの\r\nお顔も覚えていないのでしょうか――"
+     ]
+    }
+   }
+  }
+ }
+}

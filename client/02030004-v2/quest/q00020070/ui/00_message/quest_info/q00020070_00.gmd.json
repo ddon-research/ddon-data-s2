@@ -1,0 +1,145 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "4aa2aef2fd7954b368a4ce6998173996a17f238bcc2ad1cebd99bb9316d1d773"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 344649369,
+       "hash_b": 2210936903,
+       "name": "q00020070_00_42",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 344649369,
+       "hash_b": 2210936903,
+       "name": "q00020070_00_42",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 255102463,
+       "hash_b": 1681937743,
+       "name": "q00020070_00_1685",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 2092630311,
+       "hash_b": 2619139982,
+       "name": "q00020070_00_1686",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3840837456,
+       "hash_b": 3419895345,
+       "name": "q00020070_00_1687",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2184068777,
+       "hash_b": 1679491958,
+       "name": "q00020070_00_1688",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 444315870,
+       "hash_b": 869307081,
+       "name": "q00020070_00_1689",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1432201614,
+       "hash_b": 3965575617,
+       "name": "q00020070_00_1690",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 3439865849,
+       "hash_b": 3147198590,
+       "name": "q00020070_00_1691",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 3196560161,
+       "hash_b": 1137361599,
+       "name": "q00020070_00_1692",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 651306326,
+       "hash_b": 335631104,
+       "name": "q00020070_00_1693",
+       "link": 0
+      },
+      {
+       "index": 11,
+       "same_hash_different_name": false,
+       "hash_a": 1503181457,
+       "hash_b": 1745002876,
+       "name": "q00020070_00_1694",
+       "link": 0
+      },
+      {
+       "index": 12,
+       "same_hash_different_name": false,
+       "hash_a": 3251453158,
+       "hash_b": 1070149827,
+       "name": "q00020070_00_1695",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "The Fate of Lestania",
+      "Eliminate the infected demons that\r\nare attacking all over Lestania",
+      "Go to the church ruins near Drawan which is under attack",
+      "Defeat the enemy encountered",
+      "Go the emerging corruption infestation in Eastern Zandora",
+      "Defeat the enemy encountered",
+      "Return to the Audience Chamber to gather more information",
+      "Go to Theodor to assist the city of Mergoda",
+      "Seek out the emerging corruption infestation in Mergoda",
+      "Defeat the enemy encountered",
+      "Go the emerging corruption infestation in the Mergoda square",
+      "Defeat the enemy encountered",
+      "Report back to the Audience Chamber"
+     ]
+    }
+   }
+  }
+ }
+}

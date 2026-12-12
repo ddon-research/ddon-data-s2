@@ -1,0 +1,100 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a01ce5d21e09ca33c70baf812892ca1505a899678ecf926fe2f00128835fcb73"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 4294135040,
+       "hash_b": 42010175,
+       "name": "q21000023_00_335",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 4294135040,
+       "hash_b": 42010175,
+       "name": "q21000023_00_335",
+       "link": 2
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 4294135040,
+       "hash_b": 42010175,
+       "name": "q21000023_00_335",
+       "link": 3
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 4294135040,
+       "hash_b": 42010175,
+       "name": "q21000023_00_335",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 176769480,
+       "hash_b": 2725859057,
+       "name": "q21000023_00_1166",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2463944639,
+       "hash_b": 4122140494,
+       "name": "q21000023_00_1167",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 4095505990,
+       "hash_b": 1518250505,
+       "name": "q21000023_00_1168",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1816784945,
+       "hash_b": 229981110,
+       "name": "q21000023_00_1169",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "A Path Hardened by Cold Winds",
+      "【納品討伐クエスト】\r\n依頼者に高価なアイテムを渡し\r\n珍しい敵の居場所を聞き出す",
+      "<NAME AREA>にいる何者かが\r\nエリア内で取得できる珍しいアイテムを求めている",
+      "不気味なもんだよ？\r\n水路の一部だけが凍ってたんだから――\r\nやっぱりこの島は何かがおかしいね、うん\r\nなんで水路なんて見に行ったかって？\r\nそりゃあ任務をサボ――いや、なんでもないよ",
+      "Deliver <SQDI NAME> x<SQDI NUM> to the requester (need: <SQDI DNUM>)",
+      "指定された場所へ魔物を探しに行く",
+      "Defeat the enemy encountered",
+      "Report to the requester"
+     ]
+    }
+   }
+  }
+ }
+}

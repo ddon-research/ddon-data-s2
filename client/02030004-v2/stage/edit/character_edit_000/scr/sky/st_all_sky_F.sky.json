@@ -1,0 +1,51 @@
+{
+ "class": "rSky",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "sky": {
+    "V6": {
+     "sun_color": [21.600006, 23.490002, 27.0, 0.0],
+     "rayleigh_scattering_base": 0.000933,
+     "ramda": [700.0, 546.1, 435.8, 0.0],
+     "starry_ambient_color": [0.0, 0.0, 0.0, 0.0],
+     "obliquity": 23.4,
+     "spin_direction": 0,
+     "ecliptic_longitude": 90,
+     "latitude": 47.0,
+     "sun_multiplier": 1.0,
+     "earth_radius": 6367.0,
+     "atmosphere_height": 100.0,
+     "atmosphere_average_density_height": 25.0,
+     "aerosol_height": 10.0,
+     "aerosol_average_density_height": 2.5,
+     "secondary_scattering": 0.0,
+     "sun_body_size": 0.1,
+     "sun_radius": 1392000.0,
+     "sun_distance": 149597870.0,
+     "sun_texture": "scr\\sky\\sun",
+     "starry_sky_color": [
+      [0.0595, 0.06559, 0.0805, 0.0],
+      [0.0595, 0.06559, 0.0805, 0.0],
+      [0.225, 0.26, 0.275, 0.0],
+      [0.225, 0.26, 0.275, 0.0]
+     ],
+     "starry_sky_color_t1": 0.66,
+     "starry_sky_color_t2": 0.1,
+     "moon_age": 0.0,
+     "moon_fluctuation_amplitude": 5.1454,
+     "moon_fluctuation_phase": 0.0,
+     "moon_color": [5.375, 6.862501, 9.625, 0.0],
+     "moon_multiplier": 1.0,
+     "moon_body_size": 0.2,
+     "moon_radius": 1737.15,
+     "moon_distance": 384400.0,
+     "earth_shine": 0.0,
+     "moon_texture": "scr\\sky\\moon_BM"
+    }
+   }
+  }
+ }
+}

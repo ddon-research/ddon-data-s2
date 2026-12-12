@@ -1,0 +1,27 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": [],
+     "indices": [],
+     "messages": [
+      "いやね――この咽せる感じ\r\n雰囲気も不気味だし",
+      "マスター、よければあたしの\r\n傍にいらしてね\r\n亡者からお守りしますから",
+      "あ！　何か今、踏んじゃったわ\r\nあまり考えないようにしましょう",
+      "死肉に群がる強力な魔物がいても\r\nおかしくないわね――\r\n十分警戒しましょう",
+      "墓荒らしと言われたくはないけれど\r\nマスターの役に立つものもあるかもしれないわ\r\n宝箱とか、お供えとか――"
+     ]
+    }
+   }
+  }
+ }
+}

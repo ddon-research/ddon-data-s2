@@ -1,0 +1,127 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "726c63bd513c2436ca1074c5b8934e30ad5413fa16fdd5e719f3e3ed4cb792f0"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 2762792518,
+       "hash_b": 1978930532,
+       "name": "q60000005_00_22",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 2762792518,
+       "hash_b": 1978930532,
+       "name": "q60000005_00_22",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 2680625285,
+       "hash_b": 3091653148,
+       "name": "q60000005_00_1090",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 127049458,
+       "hash_b": 4019024803,
+       "name": "q60000005_00_1091",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3984012014,
+       "hash_b": 3498223150,
+       "name": "q60000005_00_1145",
+       "link": 0
+      },
+      {
+       "index": 5,
+       "same_hash_different_name": false,
+       "hash_a": 2667101750,
+       "hash_b": 685642991,
+       "name": "q60000005_00_1146",
+       "link": 0
+      },
+      {
+       "index": 6,
+       "same_hash_different_name": false,
+       "hash_a": 3447878187,
+       "hash_b": 660028644,
+       "name": "q60000005_00_1248",
+       "link": 0
+      },
+      {
+       "index": 7,
+       "same_hash_different_name": false,
+       "hash_a": 1617789368,
+       "hash_b": 3503943703,
+       "name": "q60000005_00_1148",
+       "link": 0
+      },
+      {
+       "index": 8,
+       "same_hash_different_name": false,
+       "hash_a": 4164421583,
+       "hash_b": 2266128808,
+       "name": "q60000005_00_1149",
+       "link": 0
+      },
+      {
+       "index": 9,
+       "same_hash_different_name": false,
+       "hash_a": 899414253,
+       "hash_b": 127582718,
+       "name": "q60000005_00_1180",
+       "link": 0
+      },
+      {
+       "index": 10,
+       "same_hash_different_name": false,
+       "hash_a": 1948062250,
+       "hash_b": 399622498,
+       "name": "q60000005_00_1092",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Seeker Tactics Trial: A Whirlwind",
+      "In order to learn the basic tactics of Seeker,\r\nchallenge the trial of the Training Chapel",
+      "Speak with Wilson in Training Chapel",
+      "Attack the enemy with Carve",
+      "Attack the enemy with Hundred Kisses",
+      "敵の攻撃を転身で回避せよ",
+      "敵にロープ投げを成功せよ",
+      "最奥の敵にしがみついて乱斬りせよ",
+      "Defeat the Cyclops",
+      "Collect the proof of completing the trial",
+      "Report back to Renton in the White Dragon Temple"
+     ]
+    }
+   }
+  }
+ }
+}

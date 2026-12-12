@@ -1,0 +1,73 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "11d76d1253ff6f5953981567f41ae2772fa6a2695cb9e2212a9572ff7b397826"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3239297030,
+       "hash_b": 456847863,
+       "name": "q60213001_00_129",
+       "link": 1
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 3239297030,
+       "hash_b": 456847863,
+       "name": "q60213001_00_129",
+       "link": 0
+      },
+      {
+       "index": 2,
+       "same_hash_different_name": false,
+       "hash_a": 1385591104,
+       "hash_b": 2713694033,
+       "name": "q60213001_00_1940",
+       "link": 0
+      },
+      {
+       "index": 3,
+       "same_hash_different_name": false,
+       "hash_a": 3401840439,
+       "hash_b": 4134813422,
+       "name": "q60213001_00_1941",
+       "link": 0
+      },
+      {
+       "index": 4,
+       "same_hash_different_name": false,
+       "hash_a": 3593915525,
+       "hash_b": 2088011568,
+       "name": "q60213001_00_1939",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "Bloodbane Isle Trial: A Frenzied Abomination",
+      "魔赤島の問題解決のため\r\n翼風高原へ向かい\r\n侵食ゴアサイクロプスを討伐する",
+      "翼風高原で侵食ゴアサイクロプスを発見する",
+      "Defeat the enemy encountered",
+      "Report to Bertrand in Expedition Garrison"
+     ]
+    }
+   }
+  }
+ }
+}

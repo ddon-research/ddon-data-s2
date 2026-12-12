@@ -1,0 +1,37 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "0503f6aa3cd07f58cb1c867efb0653b8b2d67d396bbd29d9703062b41f67638a"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 1516341497,
+       "hash_b": 563654463,
+       "name": "TUTORIAL_STEP_347",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "<COL ffdc78>《太古の強者》</COL>は\r\n最大８人のパーティーを結成してミスリウ森林\r\nに存在する《古の祭祀場》に現れた脅威と\r\n戦うグランドミッションです\r\n\r\n仲間と協力し何度も挑んで、完全撃破と\r\nより高いスコア獲得を目指しましょう"
+     ]
+    }
+   }
+  }
+ }
+}

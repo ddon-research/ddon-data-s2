@@ -1,0 +1,46 @@
+{
+ "class": "rGUIMessage",
+ "layout": "pc",
+ "build": "02030004",
+ "enriched": true,
+ "data": {
+  "class": {
+   "gui_message": {
+    "V10302": {
+     "language_id": 0,
+     "language_id_name": "LANGUAGE_JAPANESE",
+     "update_time": 0,
+     "package_name": "TextWeb",
+     "hash_table": {
+      "elided": "numeric array",
+      "count": 256,
+      "item_shape": "number",
+      "sha256": "a957ce1c7f0e9779ae4102bd0d5553a6b36ef95212e61061c80c6fd1330ca8b6"
+     },
+     "indices": [
+      {
+       "index": 0,
+       "same_hash_different_name": false,
+       "hash_a": 3849806021,
+       "hash_b": 2071596174,
+       "name": "TUTORIAL_STEP_16",
+       "link": 0
+      },
+      {
+       "index": 1,
+       "same_hash_different_name": false,
+       "hash_a": 566381310,
+       "hash_b": 3469244296,
+       "name": "TUTORIAL_STEP_189",
+       "link": 0
+      }
+     ],
+     "messages": [
+      "各クエストには、そのクエストがクリア可能かどうかの\r\n指標となる<COL ffdc78>《推奨レベル》</COL>が設定されています\r\n\r\nエリア難度、登場する敵レベルの目安となるため、\r\n自分のレベルに見合ったクエストに挑みましょう\r\n\r\n<COL ffdc78>また、ジョブレベルだけではなく装備品もレベルに\r\n見合っていることが前提です</COL>",
+      "なおワールドクエストやメインクエストにおいては\r\n仲間やポーンも含め、パーティー４人全員が\r\n《推奨レベル》に適正である事も重要です\r\n\r\n装備品がレベルに見合わない場合もクリア難度は\r\n上がるため、挑む前には準備も整えましょう"
+     ]
+    }
+   }
+  }
+ }
+}

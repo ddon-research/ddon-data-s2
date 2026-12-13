@@ -59,6 +59,22 @@ This section follows an item from the catalogue's loading to the moment it chang
 
 The client files hold no recipe. The class `rCraftRecipe` (`cCraftRecipe`: `mRecipeId`, `mItemId`, `mCreateTime`, `mCreateNum`, `mGold`, `mExp`, `mRank`, `mNpcAction`, `mIsBaggage`, `cMaterialData` of `mItemId`, `mNum`, `mIsSp`) mirrors `CDataMDataCraftRecipe` field for field, but no file of the dump is one and it is not among the 291 resource roots; the recipes come from the server.
 
+### Who the equipment notices dress
+
+Three answers can change what a character wears, and they do not treat the player's own character alike:
+
+- **`CHANGE_CHARACTER_EQUIP_NTC`** (handler 0x3104A0) passes its lists to `sItemManager::setEquipToServer` (0x7DAB50). For the character forms, that function compares the notice's character with the player's own and, when they match, skips to its end: the notice dresses other players' characters, never the player's own. A real 2.3 client confirmed it: the own character's worn set and Status panel stayed as they were.
+- **`CHANGE_CHARACTER_EQUIP_RES`** (0x30F1A0) only stores the list. The change is the client's own request (`sGUIExt::requestChangeEquip` 0x7A0220), so an answer the client did not ask for applies nothing.
+- **`CHANGE_JOB_NTC`** (0x31FC70) applies to every context of the character, the player's own included: the job's data and stats, the worn set (`sItemManager::setEquipContext` 0x7DB170), the set custom skills and abilities (each list reset, then set), the core skills and job items it lists (added, never removed), then the status and the job's archive. A server that must dress the player's own character sends this notice for the current job.
+
+### Quest rewards
+
+A quest's gold and rim arrive before its completion notice, in `S2C_UPDATE_CHARACTER_ITEM_NOTICE` (10.10.16, handler 0x315B80) with `m_usUpdateType` 16, no items and two wallet entries (`CDataUpdateWalletPoint`: type 1 gold, type 2 rim, each with the new balance and the amount added). Season 3 recordings show it for main and board quests alike, as the server's answer to the last `QUEST_PROGRESS_REQ` and 1 to 28 packets before `QUEST_COMPLETE_NTC` ([the order](quests.md#listing-ordering-and-clearing)). The same update type, with items and no wallet entries, follows each collection from the reward box. *Not seen in a 2.3 recording; the client's name for type 16 is not known.*
+
+### Crafting and the pawn
+
+A craft starts from a pawn. The craft menu first asks the server for the crafts under way (`cNetGameServer::getCraftProgressList`), then shows the player's own pawns to choose from (`cMenuCraftMyPawnList::moveCraftMyPawnList` 0x10D190); a character with no pawn has no one to craft. The recipe list is asked from the server, category by category (`cMenuGetCraftRecipeToServer::moveGetCraftRecipeToServer` 0x1337C0, `sCraftManager::reqCraftRecipe` 0x765D30), and arrives as the `CDataMDataCraftRecipe` records above. A quest step that waits on a craft passes at once: the check `checkCraft` (159, 0x1B2E80) returns true ([the commands the client runs alone](../../reference/quests/lists-and-orders.md#check-and-result-commands)).
+
 ## The resources
 
 The items read one large catalogue and a set of tables beside it, for weapons, crafting and equipment. The table gives every class the items read, with its path. The counts are files of the [PC client](../../reference/glossary.md#pc-client), build 02030004; "loose" are the files the extractor wrote out of their archives.

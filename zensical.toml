@@ -240,6 +240,7 @@ nav = [
       { "Session packets" = "reference/session/packets.md" },
     ] },
     { "Other packets" = "reference/other-packets.md" },
+    { "Released contents" = "reference/released-contents.md" },
     { "GUI screens" = "reference/gui/screens.md" },
     { "Formats" = [
       { "Archive (ARC, ARCC, ARCS)" = "reference/formats/archive.md" },

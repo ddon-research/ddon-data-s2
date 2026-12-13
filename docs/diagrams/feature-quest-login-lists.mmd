@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant S as Server
+    participant C as Client (sQuestManagerExt)
+    S->>C: QUEST_JOIN_LOBBY_QUEST_INFO_NTC (cleared main and tutorial ids)
+    Note over C: callbackJoinLobbyQuestInfo replaces mClearedMainQuestList and mClearedTutorialQuestList
+    C->>S: GET_QUEST_COMPLETE_LIST_REQ, type 9 (at each stage load)
+    S->>C: GET_QUEST_COMPLETE_LIST_RES, type 9
+    C->>S: GET_MAIN_QUEST_LIST_REQ, GET_TUTORIAL_QUEST_LIST_REQ
+    S->>C: the lists, each entry with its order conditions
+    Note over C: getEnableOrderList tests each condition against the cleared lists

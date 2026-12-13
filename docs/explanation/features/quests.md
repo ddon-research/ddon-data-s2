@@ -90,9 +90,33 @@ The step functions are stubs or inlined copies (copies the compiler folded into 
 5. **Progress.** When a check passes, `moveQuestProgress` tells the server through `cQuestSvReqQuestProgress` (its locals: `isSoloParty`, `isMainQuest`, `canProgress`, `canLeaderProgress` and the request), which goes out as `C2S_QUEST_PROGRESS_REQ` (`m_unKeyId`, `m_unQuestScheduleId`, `m_usProcessNo`, `m_unProgressCharacterId`). In a party only the leader's progress counts (`cQuestSvReqLeaderQuestProgress`, `mIsLeaderOnly`, `LEADER_ONLY_COMMAND_CHECK_TABLE`).
 6. **The answer.** `S2C_QUEST_PROGRESS_RES` (`m_ucQuestProgressResult`, `m_QuestProcessStateList`), or `S2C_QUEST_PROGRESS_NOTICE` for a party member, carries the next blocks, and the process executes again (`callbackProgress(errorCode)`, whose locals walk the new `CQuestProcessState`s). A process with nothing left ends (`STATUS_PROCESS_END`), and the server's `S2C_QUEST_COMPLETE_NOTICE` closes the quest with its reward counts.
 
-One link in this chain is missing: which command id selects which function. The dispatchers `executeCheckCommand(const cQuestCommand*)` and `executeResultCommand(const cQuestCommand*)` are an inlined copy and a stub, and DWARF does not name the table between them, so this page cannot give it. Of the 309 command functions with code (211 `check*` and 98 `result*`), 233 have rendered bodies and 76 are stubs.
+One link in this chain is missing: which command id selects which function. The dispatchers `executeCheckCommand(const cQuestCommand*)` and `executeResultCommand(const cQuestCommand*)` are an inlined copy and a stub, and DWARF does not name the table between them. IDA finds the two tables, `pCheckfuncTable` and `pResultfuncTable`, which select a function by the command's number; [the reference](../../reference/quests/lists-and-orders.md#check-and-result-commands) gives their addresses and the commands the client runs on its own. Of the 309 command functions with code (211 `check*` and 98 `result*`), 233 have rendered bodies and 76 are stubs.
 
 The NPCs' own scripts take part in the loop too. A quest NPC's [rAIFSM](../../reference/resource-classes/ai-and-fsm/rAIFSM.md) both reads and writes the quest's flags: its orders check them (`checkMyQuestFlag`, 10 orders in `n0005.fsm` of quest 1) and raise them (`MainQstFlagOn`, 7), and the quest's checks then read what the script raised (`checkMyQstFlagOnFromFsm`, `cQuestPersonalData::mQuestFlagFsm`). So an NPC can move a quest on simply by finishing its own scene.
+
+## Listing, ordering and clearing
+
+This section tells how a character comes to see a quest, why the client may refuse to let it be ordered, and what the client remembers once it is cleared. It matters to anyone serving quests: the client holds no quest of its own, so every quest it shows, and every quest it refuses, follows from the lists the server sends. [Quest lists, order conditions and clears](../../reference/quests/lists-and-orders.md) gives every handler, condition and command with its address.
+
+**Three kinds, one shape.** A main quest, a tutorial quest (the personal quests and the job trials) and a world quest (a set quest of one area) arrive in three lists, `GET_MAIN_QUEST_LIST`, `GET_TUTORIAL_QUEST_LIST` and `GET_SET_QUEST_LIST`. Each list entry is the same `CDataQuestList`, and each manager registers it through the same `cQuestManagerBase::registTask`, so the three run their steps alike; only the list, the way they are ordered and what their clear leaves behind differ. A main or tutorial quest is ordered by talking to its NPC: a check of the order block makes the talk show the order screen, and the accept lets the block's check pass, so the client goes straight on to `QUEST_PROGRESS`. A world quest is ordered with `QUEST_ORDER`. The client keeps a listed main quest across stages and servers and drops it only at its completion.
+
+**The order conditions gate the order.** Each list entry carries the quest's [order conditions](../../reference/glossary.md#order-condition): a level, a party of one, a main or tutorial quest cleared, an area master's rank, any trial of a tutorial group cleared. The client tests them itself (`nQuest::getEnableOrderList`) before it lets the quest be ordered. A condition that fails turns the quest's icon to the red no-entry mark and makes the client write that the quest "can no longer progress".
+
+**The cleared lists feed the conditions.** The client tests a cleared quest against its own lists of cleared main and tutorial quests (`sQuestManagerExt::mClearedMainQuestList`, `mClearedTutorialQuestList`). At login, only the lobby's quest notice fills them; later, the client asks the complete list again after each main quest's clear. The diagram shows the login. The arrows are packets between the server and the client, in time order from top to bottom.
+
+```mermaid
+--8<-- "diagrams/feature-quest-login-lists.mmd"
+```
+
+So a server that sends the lobby notice with empty lists leaves every quest that waits on a clear unorderable after a relog, even though the server itself knows the quest is cleared. A real 2.3 client showed this for main quest 3, which waits on quest 2.
+
+**A clear arrives in a fixed order.** The rewards come first, then the completion. The diagram follows one main quest's clear as a season 3 recording shows it: the client's last progress request, the server's answers in their order, and the client's follow-up requests. The arrows are packets in time order. The 2.3 client has not yet been recorded clearing a quest on an original server, so the order is season 3's.
+
+```mermaid
+--8<-- "diagrams/feature-quest-clear.mmd"
+```
+
+The item notice before the completion carries the gold and rim as wallet entries, with update type 16 ([Items](items.md#quest-rewards)). `QUEST_COMPLETE_NOTICE` ends the quest. For a main quest, the client then asks its complete list and its main quest list again, which brings the next quest of the line. A world quest's clear instead counts for its area, which a tutorial quest's step can wait on.
 
 ## The resources
 

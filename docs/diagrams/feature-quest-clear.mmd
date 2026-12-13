@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C->>S: QUEST_PROGRESS_REQ (the last block's checks met)
+    S->>C: UPDATE_CHARACTER_ITEM_NOTICE, update type 16 (gold and rim)
+    S->>C: REWARD_BOX_LIST_NUM_NTC, the job experience notices
+    S->>C: CANCEL_PRIORITY_QUEST_RES, SET_PRIORITY_QUEST_NTC
+    S->>C: QUEST_COMPLETE_NTC
+    C->>S: QUEST_COMPLETE_FLAG_CLEAR_REQ
+    C->>S: GET_QUEST_COMPLETE_LIST_REQ type 3, GET_MAIN_QUEST_LIST_REQ (a main quest)

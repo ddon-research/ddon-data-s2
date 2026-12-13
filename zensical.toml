@@ -165,6 +165,7 @@ nav = [
     { "Quests" = [
       { "Quest numbers and their files" = "reference/quests/numbers.md" },
       { "Quest enums" = "reference/quests/enums.md" },
+      { "Quest lists, order conditions and clears" = "reference/quests/lists-and-orders.md" },
     ] },
     { "World" = [
       { "Stages, areas and warp points" = "reference/world/stages.md" },

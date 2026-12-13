@@ -120,6 +120,22 @@
 
 *[lands]: the largest division of the world: three lands, Lestania, Bloodbane Isle and Phindym, which hold the areas
 
+*[Layout flag]: a numbered flag that makes a quest's group of NPCs or objects stand on a stage while it is on
+
+*[Layout flags]: a numbered flag that makes a quest's group of NPCs or objects stand on a stage while it is on
+
+*[layout flag]: a numbered flag that makes a quest's group of NPCs or objects stand on a stage while it is on
+
+*[layout flags]: a numbered flag that makes a quest's group of NPCs or objects stand on a stage while it is on
+
+*[Layout-flag]: a numbered flag that makes a quest's group of NPCs or objects stand on a stage while it is on
+
+*[Layout-flags]: a numbered flag that makes a quest's group of NPCs or objects stand on a stage while it is on
+
+*[layout-flag]: a numbered flag that makes a quest's group of NPCs or objects stand on a stage while it is on
+
+*[layout-flags]: a numbered flag that makes a quest's group of NPCs or objects stand on a stage while it is on
+
 *[Lestania]: the continent the game is set on: land 1, and stage 100, one open field cut into cells that holds its towns…
 
 *[Lestanias]: the continent the game is set on: land 1, and stage 100, one open field cut into cells that holds its towns…
@@ -139,6 +155,22 @@
 *[My Room]: the player's own room, which they furnish and share with their partner pawn
 
 *[My Rooms]: the player's own room, which they furnish and share with their partner pawn
+
+*[Order condition]: a condition a quest's list entry carries and the client tests before it lets the quest be ordered, such as a level…
+
+*[Order conditions]: a condition a quest's list entry carries and the client tests before it lets the quest be ordered, such as a level…
+
+*[order condition]: a condition a quest's list entry carries and the client tests before it lets the quest be ordered, such as a level…
+
+*[order conditions]: a condition a quest's list entry carries and the client tests before it lets the quest be ordered, such as a level…
+
+*[Order-condition]: a condition a quest's list entry carries and the client tests before it lets the quest be ordered, such as a level…
+
+*[Order-conditions]: a condition a quest's list entry carries and the client tests before it lets the quest be ordered, such as a level…
+
+*[order-condition]: a condition a quest's list entry carries and the client tests before it lets the quest be ordered, such as a level…
+
+*[order-conditions]: a condition a quest's list entry carries and the client tests before it lets the quest be ordered, such as a level…
 
 *[Pawn]: a companion character that fights beside the Arisen under the AI
 
@@ -223,6 +255,22 @@
 *[White Dragon Temple]: a lobby, stage 200; the White Dragon is also an enemy group
 
 *[White Dragon Temples]: a lobby, stage 200; the White Dragon is also an enemy group
+
+*[World-manage quest]: a quest with no text, numbered from 70000000, whose layout flags place the world's NPCs and objects as the story moves on…
+
+*[World-manage quests]: a quest with no text, numbered from 70000000, whose layout flags place the world's NPCs and objects as the story moves on…
+
+*[world-manage quest]: a quest with no text, numbered from 70000000, whose layout flags place the world's NPCs and objects as the story moves on…
+
+*[world-manage quests]: a quest with no text, numbered from 70000000, whose layout flags place the world's NPCs and objects as the story moves on…
+
+*[World-manage-quest]: a quest with no text, numbered from 70000000, whose layout flags place the world's NPCs and objects as the story moves on…
+
+*[World-manage-quests]: a quest with no text, numbered from 70000000, whose layout flags place the world's NPCs and objects as the story moves on…
+
+*[world-manage-quest]: a quest with no text, numbered from 70000000, whose layout flags place the world's NPCs and objects as the story moves on…
+
+*[world-manage-quests]: a quest with no text, numbered from 70000000, whose layout flags place the world's NPCs and objects as the story moves on…
 
 *[Class prefix]: the letters that start a class's name and say its kind: r a resource, c any other class, cp a component of a unit (inferred), s a system, u a unit…
 

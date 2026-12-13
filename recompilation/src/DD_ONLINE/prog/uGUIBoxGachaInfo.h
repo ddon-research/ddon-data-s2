@@ -732,6 +732,9 @@ inline void* uGUIBoxGachaInfo::cLotList::operator new(size_t sz, void* p_addr) {
 inline uGUIBoxGachaInfo::cLotList::cLotList() : mpInstImgLoadAnm(static_cast<cGUIInstAnimation*>(nullptr)), mpObjMsgComment(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgName(static_cast<cGUIObjMessage*>(nullptr)), mpObjTexRefIcon(static_cast<cGUIObjTextureRef*>(nullptr)), mpObjNullIcon(static_cast<cGUIObjNull*>(nullptr)), mpInstAnm(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNullLotlist(static_cast<cGUIInstNull*>(nullptr)) {
 }
 
+inline uGUIBoxGachaInfo::stCommon::stCommon() : mpInstGPBtnAnm(static_cast<cGUIInstAnimation*>(nullptr)), mpInstResetBtnAnm(static_cast<cGUIInstAnimation*>(nullptr)), mpObjMsgHeaderSub(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnmHeader(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNullTxt(static_cast<cGUIInstNull*>(nullptr)), mpInstScrNull(static_cast<cGUIInstNull*>(nullptr)) {
+}
+
 inline void* uGUIBoxGachaInfo::cSumList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

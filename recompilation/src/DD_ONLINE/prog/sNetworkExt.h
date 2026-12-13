@@ -709,12 +709,24 @@ inline void sNetworkExt::setLeaveOnTheWayTimer(f32 timer) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../XFramework/sMain.h"
 
+inline t64 sNetworkExt::getWorldServerTimeSec() const {
+    return mWorldServerTime.getTime();
+}
+
+inline void sNetworkExt::setClanApprovedNum(u32 num) {
+    mClanApprovedNum = num;
+}
+
 inline void sNetworkExt::setClanInvitedNum(u32 num) {
     mClanInvitedNum = num;
 }
 
 inline void sNetworkExt::setIsApplyClan(bool flag) {
     mIsApplyClan = flag;
+}
+
+inline void sNetworkExt::setIsClanScoutEntry(bool flag) {
+    mIsClanScoutEntry = flag;
 }
 
 inline MtAllocator* sNetworkExt::getAllocator() {

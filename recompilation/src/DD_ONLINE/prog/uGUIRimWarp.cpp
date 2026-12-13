@@ -675,7 +675,7 @@ u32 uGUIRimWarp::evCtrlMouseClick(cControl::Message* msg) {
     }
 }
 
-__attribute__((weak)) MtObject* uGUIRimWarp::MyDTI::newInstance() const {
+MtObject* uGUIRimWarp::MyDTI::newInstance() const {
     return new (16u) uGUIRimWarp;
 }
 

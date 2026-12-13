@@ -32,7 +32,6 @@
 #include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cContextPlayerInfo.h"
-#include "cCycle01QuestManager.h"
 #include "cCycle04QuestManager.h"
 #include "cCycleQuestManagerBase.h"
 #include "cCycleQuestSubCategoryManager.h"
@@ -58,7 +57,6 @@
 #include "cQuestPhaseState.h"
 #include "cQuestResourceLoadManager.h"
 #include "cQuestResourceManager.h"
-#include "cQuestSvNotice.h"
 #include "cQuestSvNoticeManager.h"
 #include "cQuestSvRequest.h"
 #include "cQuestSvRequestManager.h"
@@ -5498,11 +5496,6 @@ void sQuestManagerExt::finishEnemyDivideAction() {
     cQuestPhaseState::finishEnemyDivideAction(static_cast<cQuestPhaseManager*>(v3_4)->getQuestPhaseState());
 }
 
-sQuestManagerExt::sQuestManagerExt() {
-    DDON_STUB("sQuestManagerExt::sQuestManagerExt")
-    /* stub */
-}
-
 __attribute__((noinline)) sQuestManagerExt::~sQuestManagerExt() {
     DDON_STUB("sQuestManagerExt::~sQuestManagerExt")
     /* stub */
@@ -5514,7 +5507,7 @@ sQuestManagerExt::MyDTI sQuestManagerExt::DTI("sQuestManagerExt", &::cSystem::DT
 
 sQuestManagerExt* sQuestManagerExt::mpInstance;
 
-__attribute__((weak)) MtObject* sQuestManagerExt::MyDTI::newInstance() const {
+MtObject* sQuestManagerExt::MyDTI::newInstance() const {
     return new (16u) sQuestManagerExt;
 }
 

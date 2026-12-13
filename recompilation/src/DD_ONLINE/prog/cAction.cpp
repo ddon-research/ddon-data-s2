@@ -165,6 +165,10 @@ __attribute__((weak)) bool cAction::isActionMotionEnd(MOT_TYPE type) {
     return {};
 }
 
+inline cAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cAction::MyDTI cAction::DTI("cAction", &::MtObject::DTI, 40ul, 0u, 0u);
+
 MtObject* cAction::MyDTI::newInstance() const {
     return new (16u) cAction;
 }

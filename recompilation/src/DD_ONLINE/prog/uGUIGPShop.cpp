@@ -2197,7 +2197,7 @@ void uGUIGPShop::funcErrorGetCAPCallBackAfterBrowser(nError::ERROR_CODE Error) {
     mIsGetCAPSuccess = false;
 }
 
-__attribute__((weak)) MtObject* uGUIGPShop::MyDTI::newInstance() const {
+MtObject* uGUIGPShop::MyDTI::newInstance() const {
     return new (16u) uGUIGPShop;
 }
 

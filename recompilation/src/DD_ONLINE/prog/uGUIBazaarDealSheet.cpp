@@ -542,7 +542,7 @@ inline uGUIBazaarDealSheet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uGUIBazaarDealSheet::MyDTI uGUIBazaarDealSheet::DTI("uGUIBazaarDealSheet", &::uGUIBase::DTI, 6032ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBazaarDealSheet::MyDTI::newInstance() const {
+MtObject* uGUIBazaarDealSheet::MyDTI::newInstance() const {
     return new (16u) uGUIBazaarDealSheet;
 }
 
@@ -550,7 +550,7 @@ const MtDTI& uGUIBazaarDealSheet::cDealData::getDTI() const {
     return uGUIBazaarDealSheet::cDealData::DTI;
 }
 
-inline uGUIBazaarDealSheet::cDealData::cDealData() : mpInstDealNull(static_cast<cGUIInstance*>(nullptr)) {
+uGUIBazaarDealSheet::cDealData::cDealData() : mpInstDealNull(static_cast<cGUIInstance*>(nullptr)) {
     memset(static_cast<void*>(&mpInstAnimDealList), 0, 156ul);
 }
 

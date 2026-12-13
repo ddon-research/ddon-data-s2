@@ -287,18 +287,6 @@ inline void* CDataEntryItemParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataEntryItemParam::CDataEntryItemParam() {
-    this->m_bPasswordOn = false;
-    this->m_bPawnOn = false;
-    this->m_ucItemRankType = 0;
-    this->m_usRequiredItemRank = 0;
-    this->m_nBottomEntryJobLevel = 0;
-    this->m_nTopEntryJobLevel = 0;
-    this->m_unItemRankCheckRoleType = 0;
-    this->m_usMinEntryNum = 0;
-    this->m_usMaxEntryNum = 0;
-}
-
 inline void* CDataEntryMemberData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -326,6 +314,9 @@ inline CDataEntryRecruitJob::CDataEntryRecruitJob() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline CDataEntryItemParam::CDataEntryItemParam() : m_bPasswordOn(false), m_bPawnOn(false), m_nBottomEntryJobLevel(0), m_nTopEntryJobLevel(0), m_usRequiredItemRank(0), m_ucItemRankType(0), m_unItemRankCheckRoleType(0), m_usMinEntryNum(0), m_usMaxEntryNum(0) {
+}
 
 inline MtAllocator* CDataEntryBoardItemSearchParameter::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataEntryBoardItemSearchParameter::DTI);
@@ -370,6 +361,15 @@ template <> inline int nPacket::Read<CDataEntryRecruitData>(CPacket& packet, CDa
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataEntryMemberData>(CPacket& packet, CDataEntryMemberData& d) {
+    if (::nPacket::Read(packet, d.m_usID) != 0) {
+        if (::nPacket::Read(packet, d.m_bIsReady) != 0) {
+            return ::nPacket::Read(packet, d.m_CharacterListElement) != 0;
+        }
+    }
+    return 0;
+}
+
 template <>
 inline int nPacket::Read<CDataEntryItemParam>(CPacket& packet, CDataEntryItemParam& d) {
     if (::nPacket::Read(packet, d.m_bPasswordOn) != 0) {
@@ -388,6 +388,21 @@ inline int nPacket::Read<CDataEntryItemParam>(CPacket& packet, CDataEntryItemPar
                                 }
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataEntryItem>(CPacket& packet, CDataEntryItem& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_Param) != 0) {
+            if (::nPacket::Read(packet, d.m_EntryMemberList) != 0) {
+                if (::nPacket::Read(packet, d.m_usBoardRequiredAvgItemRank) != 0) {
+                    if (::nPacket::Read(packet, d.m_usTimeOut) != 0) {
+                        return ::nPacket::Read(packet, d.m_unLeaderPartyId) != 0;
                     }
                 }
             }

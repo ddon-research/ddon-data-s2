@@ -39,11 +39,6 @@ const MtDTI& uPointShadow::getDTI() const {
     return uPointShadow::DTI;
 }
 
-uPointShadow::uPointShadow() {
-    DDON_STUB("uPointShadow::uPointShadow")
-    /* stub */
-}
-
 uPointShadow::~uPointShadow() {
     if (mSharedTexture.mRenderTarget != nullptr) {
         mSharedTexture.mRenderTarget->release();
@@ -322,9 +317,8 @@ inline uPointShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uPointShadow::MyDTI uPointShadow::DTI("uPointShadow", &::uShadow::DTI, 752ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uPointShadow::MyDTI::newInstance() const {
-    DDON_STUB("uPointShadow::MyDTI::newInstance")
-    return nullptr;
+MtObject* uPointShadow::MyDTI::newInstance() const {
+    return new (16u) uPointShadow;
 }
 
 uSpotShadow::~uSpotShadow() {
@@ -1042,11 +1036,6 @@ const MtDTI& uSpotShadow::getDTI() const {
     return uSpotShadow::DTI;
 }
 
-uSpotShadow::uSpotShadow() {
-    DDON_STUB("uSpotShadow::uSpotShadow")
-    /* stub */
-}
-
 __attribute__((weak)) void uSpotShadow::moveAfter() {
     DDON_STUB("uSpotShadow::moveAfter")
     /* stub */
@@ -1220,8 +1209,7 @@ inline uSpotShadow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uSpotShadow::MyDTI uSpotShadow::DTI("uSpotShadow", &::uShadow::DTI, 896ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uSpotShadow::MyDTI::newInstance() const {
-    DDON_STUB("uSpotShadow::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSpotShadow::MyDTI::newInstance() const {
+    return new (16u) uSpotShadow;
 }
 

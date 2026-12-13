@@ -79,11 +79,6 @@ void* sScenario::operator new(size_t sz, u32 align) {
     return sScenario::getAllocator()->memAlloc(sz, align, sScenario::DTI.getID());
 }
 
-sScenario::sScenario() {
-    DDON_STUB("sScenario::sScenario")
-    /* stub */
-}
-
 sScenario::~sScenario() {
     // Approximate from the ELF
     final();
@@ -354,8 +349,7 @@ inline sScenario::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 sScenario::MyDTI sScenario::DTI("sScenario", &::cSystem::DTI, 352ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sScenario::MyDTI::newInstance() const {
-    DDON_STUB("sScenario::MyDTI::newInstance")
-    return nullptr;
+MtObject* sScenario::MyDTI::newInstance() const {
+    return new (16u) sScenario;
 }
 

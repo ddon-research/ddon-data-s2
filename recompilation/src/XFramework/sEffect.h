@@ -421,6 +421,10 @@ inline void sEffect::setCollisionParamFilter(u32 Filter) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* sEffect::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sEffect::DTI)->memAlloc(sz, align, ::sEffect::DTI.::MtDTI::mID);
+}
+
 inline void sEffect::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sEffect::DTI)->memFree(p_addr);
 }

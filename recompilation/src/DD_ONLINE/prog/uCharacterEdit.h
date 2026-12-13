@@ -940,6 +940,12 @@ inline void* uCharacterEditBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uCharacterEditBase::stTemp::stTemp() {
+    this->mVoice = 0;
+    this->mPersonal = 0;
+    this->mSpeechFreq = 0;
+}
+
 inline void* uCharacterEditCamera::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1041,6 +1047,12 @@ inline void uCharacterEdit::notifyChangeScr_Off() {
 
 inline void uCharacterEdit::setParlorEquipData(nCharacterData::stEquipData& data) {
     this->mPalorParam.mEquipData.::nCharacterData::stEquipData::copyData(data);
+}
+
+inline uCharacterEdit::cParlorParam::cParlorParam() {
+    this->mpEditParam = new (16u) ::cEditParam;
+    this->mJob = static_cast<nHuman::JOB_ENUM>(255);
+    this->mEquipData.::nCharacterData::stEquipData::setDefaultData();
 }
 
 inline void uCharacterEditBase::operator delete(void* p_addr) {

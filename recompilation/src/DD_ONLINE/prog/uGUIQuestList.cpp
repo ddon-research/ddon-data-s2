@@ -597,7 +597,7 @@ bool uGUIQuestList::questListSort(const nQuest::cGUIListData* pA, const nQuest::
     }
 }
 
-__attribute__((weak)) MtObject* uGUIQuestList::MyDTI::newInstance() const {
+MtObject* uGUIQuestList::MyDTI::newInstance() const {
     return new (16u) uGUIQuestList;
 }
 

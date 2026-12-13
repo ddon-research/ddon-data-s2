@@ -1,6 +1,5 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <string.h>
 #include "rSoundDirectionalCurve.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
@@ -19,11 +18,6 @@ __attribute__((weak)) void rSoundDirectionalCurveXml::usage() {
 
 const MtDTI& rSoundDirectionalCurveXml::getDTI() const {
     return rSoundDirectionalCurveXml::DTI;
-}
-
-rSoundDirectionalCurveXml::rSoundDirectionalCurveXml() {
-    DDON_STUB("rSoundDirectionalCurveXml::rSoundDirectionalCurveXml")
-    /* stub */
 }
 
 rSoundDirectionalCurveXml::~rSoundDirectionalCurveXml() {
@@ -63,9 +57,8 @@ inline rSoundDirectionalCurveXml::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 rSoundDirectionalCurveXml::MyDTI rSoundDirectionalCurveXml::DTI("rSoundDirectionalCurveXml", &::cResource::DTI, 152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundDirectionalCurveXml::MyDTI::newInstance() const {
-    DDON_STUB("rSoundDirectionalCurveXml::MyDTI::newInstance")
-    return nullptr;
+MtObject* rSoundDirectionalCurveXml::MyDTI::newInstance() const {
+    return new (16u) rSoundDirectionalCurveXml;
 }
 
 const MtDTI& rSoundDirectionalCurveXml::Curve::getDTI() const {

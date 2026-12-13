@@ -32,6 +32,7 @@ class MtUI;
 class aStage;
 class cEquipData;
 class cGUIUtility;
+class cNetGameServer;
 class cSeedGameSvConnection;
 class cpJob02;
 namespace nCharacterData { struct stCharacterName; }
@@ -77,6 +78,7 @@ class cCharacterData : public MtObject
 {
     friend class aStage;
     friend class cGUIUtility;
+    friend class cNetGameServer;
     friend class cSeedGameSvConnection;
     friend class cpJob02;
     friend class nSessionManager::cNetSessionManager;
@@ -1109,6 +1111,17 @@ inline void cCharacterData::stPawnData::setLv(u16 lv) {
 
 inline void* cCharacterData::operator new(size_t sz, u32 align) {
     return cCharacterData::getAllocator()->memAlloc(sz, align, cCharacterData::DTI.getID());
+}
+
+inline void cCharacterData::setValidInfo(cCharacterData::stCharacterData::VALID_INFO validBit) {
+    mCharData.mValidInfoBit |= validBit;
+}
+
+inline void cCharacterData::stCardAchievement::setDefaultData() {
+    for (s32 i = 0; i < 6; i++) {
+        mCategoryNum[i] = 0;
+        mCategoryMaxNum[i] = 0;
+    }
 }
 
 inline MtAllocator* cCharacterData::getAllocator() {

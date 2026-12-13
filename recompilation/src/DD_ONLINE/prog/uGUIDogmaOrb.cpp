@@ -2,11 +2,9 @@
 #include <new>
 #include <string.h>
 #include "uGUIDogmaOrb.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
@@ -1126,8 +1124,7 @@ inline uGUIDogmaOrb::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uGUIDogmaOrb::MyDTI uGUIDogmaOrb::DTI("uGUIDogmaOrb", &::uGUIBase::DTI, 18576ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIDogmaOrb::MyDTI::newInstance() const {
-    DDON_STUB("uGUIDogmaOrb::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIDogmaOrb::MyDTI::newInstance() const {
+    return new (16u) uGUIDogmaOrb;
 }
 

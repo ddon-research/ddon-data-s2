@@ -309,11 +309,6 @@ const MtDTI& AHShapePolygon::getDTI() const {
     return AHShapePolygon::DTI;
 }
 
-AHShapePolygon::AHShapePolygon() {
-    DDON_STUB("AHShapePolygon::AHShapePolygon")
-    /* stub */
-}
-
 __attribute__((noinline)) AHShapePolygon::~AHShapePolygon() {
     // Approximate from the ELF
     if (mPosList.mLength != 0) {
@@ -412,9 +407,8 @@ inline AHShapePolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 AHShapePolygon::MyDTI AHShapePolygon::DTI("AHShapePolygon", &::AreaHitShape::DTI, 192ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* AHShapePolygon::MyDTI::newInstance() const {
-    DDON_STUB("AHShapePolygon::MyDTI::newInstance")
-    return nullptr;
+MtObject* AHShapePolygon::MyDTI::newInstance() const {
+    return new (16u) AHShapePolygon;
 }
 
 const MtDTI& AHShapePolygon::PosUnit::getDTI() const {

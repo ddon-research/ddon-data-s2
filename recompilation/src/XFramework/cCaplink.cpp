@@ -133,11 +133,6 @@ void* nCaplink::Object::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::Object::DTI)->memAlloc(sz, align, ::nCaplink::Object::DTI.mID);
 }
 
-nCaplink::Object::Object() {
-    DDON_STUB("nCaplink::Object::Object")
-    /* stub */
-}
-
 __attribute__((noinline)) nCaplink::Object::~Object() {
     DDON_STUB("nCaplink::Object::~Object")
     /* stub */
@@ -517,9 +512,8 @@ nCaplink::HttpRequestContext* nCaplink::Object::sReqCtxList[16];
 
 s32 nCaplink::Object::sPlatformId;
 
-__attribute__((weak)) MtObject* nCaplink::Object::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::Object::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::Object::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::Object;
 }
 
 __attribute__((weak)) void nCaplink::Object::cWebsocketClientListener::onOpen(cWebsocketClient::Handshake handshake) {

@@ -172,7 +172,7 @@ __attribute__((weak)) void uGUIMenuCmdPawn::updateScrollListDisp(uGUIBase::cScro
 __attribute__((weak)) void uGUIMenuCmdPawn::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
-__attribute__((weak)) MtObject* uGUIMenuCmdPawn::MyDTI::newInstance() const {
+MtObject* uGUIMenuCmdPawn::MyDTI::newInstance() const {
     return new (16u) uGUIMenuCmdPawn;
 }
 

@@ -422,9 +422,8 @@ inline uGUIQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUIQuestInfo::MyDTI uGUIQuestInfo::DTI("uGUIQuestInfo", &::uGUIBase::DTI, 8032ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQuestInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestInfo(0u);
 }
 
 uGUIQuestInfo::stDetail::stDetail() {

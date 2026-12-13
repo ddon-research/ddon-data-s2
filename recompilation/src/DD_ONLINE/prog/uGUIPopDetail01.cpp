@@ -31,7 +31,6 @@
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rItemList.h"
-#include "sContextManager.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
 #include "sItemManager.h"
@@ -454,9 +453,8 @@ inline uGUIPopDetail01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIPopDetail01::MyDTI uGUIPopDetail01::DTI("uGUIPopDetail01", &::uGUIPopBase::DTI, 19648ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopDetail01::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopDetail01::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopDetail01::MyDTI::newInstance() const {
+    return new (16u) uGUIPopDetail01(static_cast<uGUIBase*>(nullptr), false);
 }
 
 const MtDTI& uGUIPopDetail01::cDupParam::getDTI() const {

@@ -36,11 +36,6 @@ void* sEnvMapManager::operator new(size_t sz, u32 align) {
     return sEnvMapManager::getAllocator()->memAlloc(sz, align, sEnvMapManager::DTI.getID());
 }
 
-sEnvMapManager::sEnvMapManager() {
-    DDON_STUB("sEnvMapManager::sEnvMapManager")
-    /* stub */
-}
-
 sEnvMapManager::~sEnvMapManager() {
     if (mapManagedEnvMap[0] != nullptr) {
         delete mapManagedEnvMap[0];
@@ -62,9 +57,8 @@ sEnvMapManager::MyDTI sEnvMapManager::DTI("sEnvMapManager", &::cSystem::DTI, 40u
 
 sEnvMapManager* sEnvMapManager::mpInstance;
 
-__attribute__((weak)) MtObject* sEnvMapManager::MyDTI::newInstance() const {
-    DDON_STUB("sEnvMapManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sEnvMapManager::MyDTI::newInstance() const {
+    return new (16u) sEnvMapManager;
 }
 
 const MtDTI& sEnvMapManager::cManageEnvMapBase::getDTI() const {

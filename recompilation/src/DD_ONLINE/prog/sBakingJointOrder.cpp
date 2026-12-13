@@ -78,11 +78,6 @@ void* sBakingJointOrder::operator new(size_t sz, u32 align) {
     return sBakingJointOrder::getAllocator()->memAlloc(sz, align, sBakingJointOrder::DTI.getID());
 }
 
-sBakingJointOrder::sBakingJointOrder() {
-    DDON_STUB("sBakingJointOrder::sBakingJointOrder")
-    /* stub */
-}
-
 __attribute__((noinline)) sBakingJointOrder::~sBakingJointOrder() {
     DDON_STUB("sBakingJointOrder::~sBakingJointOrder")
     /* stub */
@@ -349,9 +344,8 @@ inline sBakingJointOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 sBakingJointOrder::MyDTI sBakingJointOrder::DTI("sBakingJointOrder", &::cSystem::DTI, 0x8B9240ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sBakingJointOrder::MyDTI::newInstance() const {
-    DDON_STUB("sBakingJointOrder::MyDTI::newInstance")
-    return nullptr;
+MtObject* sBakingJointOrder::MyDTI::newInstance() const {
+    return new (16u) sBakingJointOrder;
 }
 
 void sBakingJointOrder::BakeJointThread::execute(void* pcontext) {

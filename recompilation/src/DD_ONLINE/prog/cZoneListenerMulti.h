@@ -448,6 +448,10 @@ inline void cZoneListenerMulti::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cZoneListenerMulti::DTI)->memFree(p_addr);
 }
 
+inline void* cZoneMultiListener::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cZoneMultiListener::DTI)->memAlloc(sz, align, ::cZoneMultiListener::DTI.::MtDTI::getID());
+}
+
 inline void cZoneMultiListener::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cZoneMultiListener::DTI)->memFree(p_addr);
 }

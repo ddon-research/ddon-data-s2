@@ -578,6 +578,10 @@ inline MtAllocator* cGatherItemList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGatherItemList::DTI);
 }
 
+inline void* cGatherItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGatherItemList::DTI)->memAlloc(sz, align, ::cGatherItemList::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* cpOmFell::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmFell::DTI);
 }

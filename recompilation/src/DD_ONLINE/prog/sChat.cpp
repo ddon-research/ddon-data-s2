@@ -8,7 +8,6 @@
 #include "Protocol/PacketData/Community.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -44,11 +43,6 @@ const MtDTI& sChat::getDTI() const {
 
 void* sChat::operator new(size_t sz, u32 align) {
     return sChat::getAllocator()->memAlloc(sz, align, sChat::DTI.getID());
-}
-
-sChat::sChat() {
-    DDON_STUB("sChat::sChat")
-    /* stub */
 }
 
 __attribute__((noinline)) sChat::~sChat() {
@@ -226,7 +220,7 @@ sChat::MyDTI sChat::DTI("sChat", &::cSystem::DTI, 0x1E7E8ul, 0u, 0u);
 
 sChat* sChat::mpInstance;
 
-__attribute__((weak)) MtObject* sChat::MyDTI::newInstance() const {
+MtObject* sChat::MyDTI::newInstance() const {
     return new (16u) sChat;
 }
 

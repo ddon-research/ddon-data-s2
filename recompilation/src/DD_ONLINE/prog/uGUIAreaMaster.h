@@ -1111,6 +1111,9 @@ inline void uGUIAreaMaster::setupPawnExpedition() {
     this->mIsPawnExpeditionReqSuccess = true;
 }
 
+inline uGUIAreaMaster::stCommon::stCommon() : mpObjMsgHead04(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHead03(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHead02(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHead01(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHead00(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitleSub(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgAreaName(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgRankVal(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgRank(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnimListHeader(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNullSign(static_cast<cGUIInstNull*>(nullptr)) {
+}
+
 inline uGUIAreaMaster::stListHeader::stListHeader() {
 }
 
@@ -1185,6 +1188,23 @@ inline uGUIAreaMaster::stDeliverItem::stDeliverItem() {
 }
 
 inline uGUIAreaMaster::stMoneyItem::stMoneyItem() {
+}
+
+inline uGUIAreaMaster::stQuickPartyItem::stQuickPartyItem() {
+    this->mpObjNullPointer = nullptr;
+    this->mpInstAnimIcon = nullptr;
+    this->mpInstAnim = nullptr;
+    this->mpInstNull = nullptr;
+}
+
+inline uGUIAreaMaster::stMap::stMap() : mpObjMsgPosY(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgPosX(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)), mpInstNullMiniMapOffset(static_cast<cGUIInstNull*>(nullptr)), mpInstNullMiniMap(static_cast<cGUIInstNull*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
+    this->mIsDrawMap = false;
+    this->mFirstDraw = 10;
+    this->mIsFirstDraw = false;
+}
+
+inline uGUIAreaMaster::stPointList::stPointList() : mpObjTexTipLeft(static_cast<cGUIObjTexture*>(nullptr)), mpObjTexTipCenter(static_cast<cGUIObjTexture*>(nullptr)), mpObjMsgTip(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgNextUnit(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgNextVal(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgNext(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnimTip(static_cast<cGUIInstAnimation*>(nullptr)) {
+    this->mIsRequestQuestName = false;
 }
 
 inline uGUIAreaMaster::stVariable::stVariable() {

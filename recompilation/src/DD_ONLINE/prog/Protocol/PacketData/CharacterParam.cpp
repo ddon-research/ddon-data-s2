@@ -1,7 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "CharacterParam.h"
-#include "Achievement.h"
 #include "Character.h"
 #include "CharacterCommon.h"
 #include "CharacterEdit.h"
@@ -9,7 +8,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
@@ -23,11 +21,6 @@ const MtDTI& CDataCharacterInfo::getDTI() const {
 
 __attribute__((weak)) void CDataCharacterInfo::operator delete(void* p_addr) {
     CDataCharacterInfo::getAllocator()->memFree(p_addr);
-}
-
-CDataCharacterInfo::CDataCharacterInfo() {
-    DDON_STUB("CDataCharacterInfo::CDataCharacterInfo")
-    /* stub */
 }
 
 inline CDataCharacterInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -654,8 +654,26 @@ inline void* sShadow::Resource::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sShadow::Resource::Resource() {
+    this->mDepthStencilMap = nullptr;
+    this->mTempMap = nullptr;
+    this->mDepthMap = nullptr;
+    this->mShadowMapSize = 0;
+    this->mShadowMapType = 0;
+}
+
 inline void* sShadow::ViewConsistentResource::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline sShadow::ViewConsistentResource::ViewConsistentResource() {
+    this->mDepthStencilMapCache = nullptr;
+    this->mDepthMapCache = nullptr;
+    this->mShadowMapSize = 0;
+    this->mShadowMapType = 0;
+    this->mResourceType = 2;
+    this->mUsed = false;
+    this->mIndex = 0xFFFFFFFF;
 }
 
 inline void* sShadow::Node::operator new(size_t sz, void* p_addr) {
@@ -692,8 +710,16 @@ inline void sShadow::ResourceGroup::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sShadow::ResourceGroup::DTI)->memFree(p_addr);
 }
 
+inline void* sShadow::Resource::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sShadow::Resource::DTI)->memAlloc(sz, align, ::sShadow::Resource::DTI.::MtDTI::mID);
+}
+
 inline void sShadow::Resource::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sShadow::Resource::DTI)->memFree(p_addr);
+}
+
+inline void* sShadow::ViewConsistentResource::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sShadow::ViewConsistentResource::DTI)->memAlloc(sz, align, ::sShadow::ViewConsistentResource::DTI.::MtDTI::mID);
 }
 
 inline void sShadow::ViewConsistentResource::operator delete(void* p_addr) {

@@ -27,11 +27,6 @@
 #define DDON_STUB(name)
 #endif
 
-nNetwork::Transport::Transport() {
-    DDON_STUB("nNetwork::Transport::Transport")
-    /* stub */
-}
-
 __attribute__((noinline)) nNetwork::Transport::~Transport() {
     DDON_STUB("nNetwork::Transport::~Transport")
     /* stub */
@@ -176,9 +171,8 @@ inline nNetwork::Transport::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 nNetwork::Transport::MyDTI nNetwork::Transport::DTI("nNetwork::Transport", &::MtObject::DTI, 1048ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::Transport::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::Transport::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::Transport::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::Transport;
 }
 
 const MtDTI& nNetwork::Transport::ForwardQueue::getDTI() const {

@@ -47,11 +47,6 @@ __attribute__((weak)) void uGUIClanStatus::setHistoryListItems(const uGUIClanSta
     /* stub */
 }
 
-uGUIClanStatus::uGUIClanStatus() {
-    DDON_STUB("uGUIClanStatus::uGUIClanStatus")
-    /* stub */
-}
-
 __attribute__((noinline)) uGUIClanStatus::~uGUIClanStatus() {
     // Approximate from the ELF
     if (mpGUIAreaInfo == nullptr) {

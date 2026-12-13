@@ -61,11 +61,6 @@ __attribute__((weak)) void* uEffect::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uEffect::DTI)->memAlloc(sz, align, uEffect::DTI.mID);
 }
 
-uEffect::uEffect() {
-    DDON_STUB("uEffect::uEffect")
-    /* stub */
-}
-
 uEffect::~uEffect() {
     this->uEffect::releaseGenerator();
 }
@@ -531,9 +526,8 @@ __attribute__((weak)) MtVector3 uEffect::calcDir(const MtVector3& Rot, u32 Order
     __builtin_unreachable();
 }
 
-__attribute__((weak)) uEffect* uEffect::openEffect() {
-    DDON_STUB("uEffect::openEffect")
-    return nullptr;
+uEffect* uEffect::openEffect() {
+    return new (16u) uEffect;
 }
 
 void uEffect::restart() {

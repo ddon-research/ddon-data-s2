@@ -1318,6 +1318,18 @@ inline CDataPawnExpeditionInformation::CDataPawnExpeditionInformation() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataClanServerParam::CDataClanServerParam() {
+    m_unID = 0;
+    m_usLv = 0;
+    m_usMemberNum = 0;
+    m_bIsSystemRestriction = false;
+    m_bIsClanBaseRelease = false;
+    m_bCanClanBaseRelease = false;
+    m_unTotalClanPoint = 0;
+    m_unMoneyClanPoint = 0;
+    m_unNextClanPoint = 0;
+}
+
 inline MtAllocator* CDataBattleResultInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataBattleResultInfo::DTI);
 }

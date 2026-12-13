@@ -1373,6 +1373,10 @@ inline void cGUIObj2D::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIObj2D::DTI)->memFree(p_addr);
 }
 
+inline void* cGUIObjChildAnimationRoot::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjChildAnimationRoot::DTI)->memAlloc(sz, align, ::cGUIObjChildAnimationRoot::DTI.::MtDTI::mID);
+}
+
 inline void cGUIObjColorAdjust::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIObjColorAdjust::DTI)->memFree(p_addr);
 }
@@ -1383,6 +1387,14 @@ inline void cGUIObjMessage::operator delete(void* p_addr) {
 
 inline void cGUIObjNull::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIObjNull::DTI)->memFree(p_addr);
+}
+
+inline void* cGUIObjPolygon::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjPolygon::DTI)->memAlloc(sz, align, ::cGUIObjPolygon::DTI.::MtDTI::mID);
+}
+
+inline void* cGUIObjScissorMask::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIObjScissorMask::DTI)->memAlloc(sz, align, ::cGUIObjScissorMask::DTI.::MtDTI::mID);
 }
 
 inline void cGUIObjScissorMask::operator delete(void* p_addr) {

@@ -276,6 +276,9 @@ inline u32 uGUIPopItemSelect::getSelectResult() {
     return this->mSelectResult;
 }
 
+inline uGUIPopItemSelect::stMain::stMain() : mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)) {
+}
+
 inline void* uGUIPopItemSelect::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

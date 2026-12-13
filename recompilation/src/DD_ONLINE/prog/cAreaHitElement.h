@@ -514,6 +514,10 @@ inline AHShapeCylinder::AHShapeCylinder() {
     this->mRadius = 200.0f;
 }
 
+inline void* AHShapePolygon::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::AHShapePolygon::DTI)->memAlloc(sz, align, ::AHShapePolygon::DTI.::MtDTI::getID());
+}
+
 inline void AHShapePolygon::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::AHShapePolygon::DTI)->memFree(p_addr);
 }

@@ -136,7 +136,7 @@ inline cCamExParamAnim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cCamExParamAnim::MyDTI cCamExParamAnim::DTI("cCamExParamAnim", &::cCamExParam::DTI, 512ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCamExParamAnim::MyDTI::newInstance() const {
+MtObject* cCamExParamAnim::MyDTI::newInstance() const {
     return new (16u) cCamExParamAnim;
 }
 
@@ -191,11 +191,6 @@ cCamImpAnimTar::~cCamImpAnimTar() {
 
 const MtDTI& cCamImpAnim::getDTI() const {
     return cCamImpAnim::DTI;
-}
-
-cCamImpAnim::cCamImpAnim() {
-    DDON_STUB("cCamImpAnim::cCamImpAnim")
-    /* stub */
 }
 
 cCamImpAnim::~cCamImpAnim() {

@@ -747,7 +747,7 @@ inline uGUIArisenCardPop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uGUIArisenCardPop::MyDTI uGUIArisenCardPop::DTI("uGUIArisenCardPop", &::uGUIBase::DTI, 11856ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIArisenCardPop::MyDTI::newInstance() const {
+MtObject* uGUIArisenCardPop::MyDTI::newInstance() const {
     return new (16u) uGUIArisenCardPop;
 }
 

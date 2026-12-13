@@ -160,13 +160,8 @@ inline MtNet::Utility::PS4::Match::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 MtNet::Utility::PS4::Match::MyDTI MtNet::Utility::PS4::Match::DTI("Match", &::MtNetObject::DTI, 120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtNet::Utility::PS4::Match::MyDTI::newInstance() const {
-    void* t1 = ::MtNet::Utility::PS4::Match::operator new(sizeof(::MtNet::Utility::PS4::Match), 16u);
-    // workaround
-    new (t1) ::MtNetObject();
-    alignas(::MtNet::Utility::PS4::Match) unsigned char t2[sizeof(::MtNet::Utility::PS4::Match)];
-    *static_cast<void**>(t1) = *reinterpret_cast<void**>(new (t2) ::MtNet::Utility::PS4::Match(*static_cast<::MtNet::Utility::PS4::Match*>(t1)));
-    return static_cast<::MtObject*>(t1);
+MtObject* MtNet::Utility::PS4::Match::MyDTI::newInstance() const {
+    return new (16u) ::MtNet::Utility::PS4::Match;
 }
 
 const MtDTI& MtNet::Utility::PS4::MtNetString::getDTI() const {
@@ -184,9 +179,8 @@ inline MtNet::Utility::PS4::MtNetString::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 MtNet::Utility::PS4::MtNetString::MyDTI MtNet::Utility::PS4::MtNetString::DTI("MtNetString", &::MtNetObject::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtNet::Utility::PS4::MtNetString::MyDTI::newInstance() const {
-    DDON_STUB("MtNet::Utility::PS4::MtNetString::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtNet::Utility::PS4::MtNetString::MyDTI::newInstance() const {
+    return new (16u) ::MtNet::Utility::PS4::MtNetString;
 }
 
 MtNet::Utility::PS4::WebApi::~WebApi() {

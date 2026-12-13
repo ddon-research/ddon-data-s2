@@ -667,7 +667,7 @@ __attribute__((weak)) void uGUIMap::changeSubMenuDispState() {
     /* stub */
 }
 
-__attribute__((weak)) MtObject* uGUIMap::MyDTI::newInstance() const {
+MtObject* uGUIMap::MyDTI::newInstance() const {
     return new (16u) uGUIMap;
 }
 

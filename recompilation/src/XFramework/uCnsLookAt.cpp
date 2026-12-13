@@ -3,7 +3,6 @@
 #include "uCnsLookAt.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -21,11 +20,6 @@ __attribute__((weak)) void uCnsLookAt::usage() {
 
 const MtDTI& uCnsLookAt::getDTI() const {
     return uCnsLookAt::DTI;
-}
-
-uCnsLookAt::uCnsLookAt() {
-    DDON_STUB("uCnsLookAt::uCnsLookAt")
-    /* stub */
 }
 
 uCnsLookAt::~uCnsLookAt() {
@@ -344,8 +338,7 @@ inline uCnsLookAt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 uCnsLookAt::MyDTI uCnsLookAt::DTI("uCnsLookAt", &::uConstraint::DTI, 208ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsLookAt::MyDTI::newInstance() const {
-    DDON_STUB("uCnsLookAt::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsLookAt::MyDTI::newInstance() const {
+    return new (16u) uCnsLookAt;
 }
 

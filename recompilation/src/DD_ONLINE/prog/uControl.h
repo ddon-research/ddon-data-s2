@@ -24,6 +24,7 @@ class cContextInterface;
 class cGroupParam;
 class cPlayerLoadManager;
 class cQuestPersonalData;
+class cSeedGameSvConnection;
 class cTagArcLoad;
 class cpLayout;
 namespace nLayout { struct stLayoutID; }
@@ -61,6 +62,7 @@ class uControl : public cUnit
     friend class cAction;
     friend class cPlayerLoadManager;
     friend class cQuestPersonalData;
+    friend class cSeedGameSvConnection;
     friend class cpLayout;
     friend class sControlManager;
     friend class sNpcManager;

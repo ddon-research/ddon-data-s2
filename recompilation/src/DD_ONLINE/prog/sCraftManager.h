@@ -362,6 +362,7 @@ public:
     class cCraftPawnCtrl : public MtObject
     {
         friend class cMenuCraftMenu;
+        friend class cSeedGameSvConnection;
         friend class sCraftManager;
         friend class uGUICraft;
         friend class uStageCraftPawnCtrl;
@@ -705,6 +706,7 @@ public:
 public:
     class cCraftUpGrade : public MtObject
     {
+        friend class cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -1425,6 +1427,14 @@ inline sCraftManager::PawnCost::PawnCost() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline sCraftManager::cCraftPawnCtrl* sCraftManager::getCraftCtrl() {
+    return &mCraftCtrl;
+}
+
+inline void sCraftManager::cCraftPawnCtrl::setMakeGreatSuccess(bool isGreatSuccess) {
+    mIsMakeGreatSuccess = isGreatSuccess;
+}
+
 inline MtAllocator* sCraftManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sCraftManager::DTI);
 }
@@ -1469,6 +1479,10 @@ inline sCraftManager::CreateItem::CreateItem() {
     this->mCreateStartTime.mTime = 0;
     this->mRecipeNo = 0;
     this->mPawnNo = 0;
+}
+
+inline void* sCraftManager::cCraftPawnCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCraftManager::cCraftPawnCtrl::DTI)->memAlloc(sz, align, ::sCraftManager::cCraftPawnCtrl::DTI.::MtDTI::getID());
 }
 
 inline void sCraftManager::cCraftPawnCtrl::operator delete(void* p_addr) {

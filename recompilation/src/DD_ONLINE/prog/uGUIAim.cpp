@@ -1,12 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <string.h>
 #include "uGUIAim.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -309,7 +307,7 @@ inline uGUIAim::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 uGUIAim::MyDTI uGUIAim::DTI("uGUIAim", &::uGUIBase::DTI, 3456ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIAim::MyDTI::newInstance() const {
+MtObject* uGUIAim::MyDTI::newInstance() const {
     return new (16u) uGUIAim;
 }
 

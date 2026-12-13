@@ -155,6 +155,11 @@ inline sEnemyManager* sEnemyManager::getInstance() {
     return ::sEnemyManager::mpInstance;
 }
 
+inline sEnemyManager::cEnemyDistanceInfo::cEnemyDistanceInfo() {
+    this->mNearestDistance = 10000.0f;
+    this->mNearestDistanceSuperErosion = 10000.0f;
+}
+
 inline sEnemyManager::cEnemyDistanceInfo::~cEnemyDistanceInfo() {
 }
 

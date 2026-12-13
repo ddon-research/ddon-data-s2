@@ -980,9 +980,8 @@ u32 uGUICharacter::callbackCmd01(MtObject* pCaller, MtObject* pDummy) {
     return 0;
 }
 
-__attribute__((weak)) MtObject* uGUICharacter::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacter::MyDTI::newInstance() const {
+    return new (16u) uGUICharacter;
 }
 
 const MtDTI& uGUICharacter::cSkillInfo::getDTI() const {

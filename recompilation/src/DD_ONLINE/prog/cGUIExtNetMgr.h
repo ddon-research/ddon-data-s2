@@ -364,12 +364,33 @@ inline void* cGUIExtNetMgr::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cGUIExtNetMgr::clearAbilityReceiveFlags() {
+    mData.ReceiveAbilityParam = 0;
+    mData.ReceiveAbility = false;
+    mData.ReceiveAbilityCost = false;
+    mData.ReceivePawnAbility = false;
+    mData.ReceivePawnAbilityCost = false;
+}
+
+inline void cGUIExtNetMgr::clearCustomSkillReceiveFlags() {
+    mData.ReceiveCustomSkill = false;
+    mData.ReceivePawnCustomSkill = false;
+    for (u32 i = 0; i < 10; i++) {
+        mData.ReceiveCustomSkillParam[i] = false;
+    }
+}
+
 inline MtAllocator* cGUIExtNetMgr::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cGUIExtNetMgr::DTI);
 }
 
 inline void* cGUIExtNetMgr::operator new(size_t sz, u32 align) {
     return cGUIExtNetMgr::getAllocator()->memAlloc(sz, align, cGUIExtNetMgr::DTI.getID());
+}
+
+inline void cGUIExtNetMgr::setCogId(MT_CTSTR pId) {
+    mData.CogId.format("%s", pId);
+    mData.ReceiveGetCogId = true;
 }
 
 inline void cGUIExtNetMgr::operator delete(void* p_addr) {

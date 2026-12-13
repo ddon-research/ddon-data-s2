@@ -58,11 +58,6 @@ void* uSimSoftBody::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uSimSoftBody::DTI)->memAlloc(sz, align, uSimSoftBody::DTI.mID);
 }
 
-uSimSoftBody::uSimSoftBody() {
-    DDON_STUB("uSimSoftBody::uSimSoftBody")
-    /* stub */
-}
-
 __attribute__((noinline)) uSimSoftBody::~uSimSoftBody() {
     // Approximate from the ELF
     clear();
@@ -535,8 +530,7 @@ inline uSimSoftBody::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uSimSoftBody::MyDTI uSimSoftBody::DTI("uSimSoftBody", &::cUnit::DTI, 3696ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uSimSoftBody::MyDTI::newInstance() const {
-    DDON_STUB("uSimSoftBody::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSimSoftBody::MyDTI::newInstance() const {
+    return new (16u) uSimSoftBody;
 }
 

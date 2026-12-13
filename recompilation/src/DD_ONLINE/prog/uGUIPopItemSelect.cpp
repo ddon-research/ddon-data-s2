@@ -373,20 +373,12 @@ u32 uGUIPopItemSelect::evCtrlAdjustCursor(cControl::Message* msg) {
                                     if (t10 == t11) {
                                         cMatrix* t12 = mpMatrixCtrl;
                                         const s32 col = t12->getCurrentColumn();
-                                        if (t2 != nGUIExt::TRG_DOWN) {
-                                            s32 t13 = t12->getRow();
-                                            unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
-                                            s32 t15 = t12->mColumn;
-                                            t12->setCurrentPos(col + (t15 * (t13 - 1)), false);
-                                            setInputEvent(68u);
-                                            return 0;
-                                        } else {
-                                            unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
-                                            s32 t15 = t12->mColumn;
-                                            t12->setCurrentPos(col, false);
-                                            setInputEvent(68u);
-                                            return 0;
-                                        }
+                                        s32 t13 = t12->getRow();
+                                        unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
+                                        s32 t15 = t12->mColumn;
+                                        t12->setCurrentPos(col + (t15 * (t13 - 1)), false);
+                                        setInputEvent(68u);
+                                        return 0;
                                     } else {
                                         setInputEvent(68u);
                                         return 0;
@@ -395,20 +387,12 @@ u32 uGUIPopItemSelect::evCtrlAdjustCursor(cControl::Message* msg) {
                                     if (t1 == t3) {
                                         cMatrix* t12 = mpMatrixCtrl;
                                         const s32 col = t12->getCurrentColumn();
-                                        if (t2 != nGUIExt::TRG_DOWN) {
-                                            s32 t13 = t12->getRow();
-                                            unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
-                                            s32 t15 = t12->mColumn;
-                                            t12->setCurrentPos(col + (t15 * (t13 - 1)), false);
-                                            setInputEvent(68u);
-                                            return 0;
-                                        } else {
-                                            unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
-                                            s32 t15 = t12->mColumn;
-                                            t12->setCurrentPos(col, false);
-                                            setInputEvent(68u);
-                                            return 0;
-                                        }
+                                        s32 t13 = t12->getRow();
+                                        unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
+                                        s32 t15 = t12->mColumn;
+                                        t12->setCurrentPos(col + (t15 * (t13 - 1)), false);
+                                        setInputEvent(68u);
+                                        return 0;
                                     } else {
                                         setInputEvent(68u);
                                         return 0;
@@ -418,20 +402,12 @@ u32 uGUIPopItemSelect::evCtrlAdjustCursor(cControl::Message* msg) {
                                 if (t1 == t3) {
                                     cMatrix* t12 = mpMatrixCtrl;
                                     const s32 col = t12->getCurrentColumn();
-                                    if (t2 != nGUIExt::TRG_DOWN) {
-                                        s32 t13 = t12->getRow();
-                                        unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
-                                        s32 t15 = t12->mColumn;
-                                        t12->setCurrentPos(col + (t15 * (t13 - 1)), false);
-                                        setInputEvent(68u);
-                                        return 0;
-                                    } else {
-                                        unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
-                                        s32 t15 = t12->mColumn;
-                                        t12->setCurrentPos(col, false);
-                                        setInputEvent(68u);
-                                        return 0;
-                                    }
+                                    s32 t13 = t12->getRow();
+                                    unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
+                                    s32 t15 = t12->mColumn;
+                                    t12->setCurrentPos(col + (t15 * (t13 - 1)), false);
+                                    setInputEvent(68u);
+                                    return 0;
                                 } else {
                                     setInputEvent(68u);
                                     return 0;
@@ -447,20 +423,11 @@ u32 uGUIPopItemSelect::evCtrlAdjustCursor(cControl::Message* msg) {
                             if (t10 == t11) {
                                 cMatrix* t12 = mpMatrixCtrl;
                                 const s32 col = t12->getCurrentColumn();
-                                if (t2 != nGUIExt::TRG_DOWN) {
-                                    s32 t13 = t12->getRow();
-                                    unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
-                                    s32 t15 = t12->mColumn;
-                                    t12->setCurrentPos(col + (t15 * (t13 - 1)), false);
-                                    setInputEvent(68u);
-                                    return 0;
-                                } else {
-                                    unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
-                                    s32 t15 = t12->mColumn;
-                                    t12->setCurrentPos(col, false);
-                                    setInputEvent(68u);
-                                    return 0;
-                                }
+                                unsigned long t14 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t12) + 0);
+                                s32 t15 = t12->mColumn;
+                                t12->setCurrentPos(col, false);
+                                setInputEvent(68u);
+                                return 0;
                             } else {
                                 setInputEvent(68u);
                                 return 0;
@@ -688,9 +655,8 @@ inline uGUIPopItemSelect::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uGUIPopItemSelect::MyDTI uGUIPopItemSelect::DTI("uGUIPopItemSelect", &::uGUIBase::DTI, 17936ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopItemSelect::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopItemSelect::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopItemSelect::MyDTI::newInstance() const {
+    return new (16u) uGUIPopItemSelect;
 }
 
 const MtDTI& uGUIPopItemSelect::cListItem::getDTI() const {

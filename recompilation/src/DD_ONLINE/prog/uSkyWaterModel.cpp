@@ -33,11 +33,6 @@ const MtDTI& uSkyWaterModel::getDTI() const {
     return uSkyWaterModel::DTI;
 }
 
-uSkyWaterModel::uSkyWaterModel() {
-    DDON_STUB("uSkyWaterModel::uSkyWaterModel")
-    /* stub */
-}
-
 uSkyWaterModel::~uSkyWaterModel() {
     if (mpOrgDiffuseColor != nullptr) {
         MtMemoryAllocator::getAllocator(uSkyWaterModel::DTI)->memFree(static_cast<void*>(mpOrgDiffuseColor));
@@ -141,8 +136,7 @@ inline uSkyWaterModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uSkyWaterModel::MyDTI uSkyWaterModel::DTI("uSkyWaterModel", &::uScrBaseModel::DTI, 4752ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uSkyWaterModel::MyDTI::newInstance() const {
-    DDON_STUB("uSkyWaterModel::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSkyWaterModel::MyDTI::newInstance() const {
+    return new (16u) uSkyWaterModel;
 }
 

@@ -5,7 +5,6 @@
 #include "../MT/MtColor.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
 #include "cDraw.h"
@@ -120,8 +119,8 @@ u32 nGUI::Draw::PassTable[5] = {0, 1, 2, 3, 3};
 
 SO_HANDLE nGUI::Draw::DepthStencil[5][5] = {{3937673656, 3937673656, 3937673656, 3937673656, 3937673656}, {3937673656, 140235488, 1195365089, 2736906978, 3274040035}, {2100257211, 810619327, 2351592164, 2020389605, 2539672294}, {2842149308, 3617456573, 3011216103, 4111213288, 2491437801}, {3088290233, 3356123582, 155509482, 4225639147, 2034823916}};
 
-__attribute__((weak)) MtObject* nGUI::Draw::MyDTI::newInstance() const {
-    DDON_STUB("nGUI::Draw::MyDTI::newInstance")
-    return nullptr;
+MtObject* nGUI::Draw::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nGUI::Draw;
 }
 

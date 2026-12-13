@@ -7,7 +7,6 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
-#include "../../MT/MtString.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "cGUIUtility.h"
@@ -185,7 +184,7 @@ inline uGUICaplinkMailNotice::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUICaplinkMailNotice::MyDTI uGUICaplinkMailNotice::DTI("uGUICaplinkMailNotice", &::uGUIBase::DTI, 4592ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkMailNotice::MyDTI::newInstance() const {
+MtObject* uGUICaplinkMailNotice::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkMailNotice;
 }
 

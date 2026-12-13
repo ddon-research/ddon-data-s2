@@ -8,7 +8,6 @@
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -576,7 +575,7 @@ u32 uUIMockUp::mRefCount;
 
 uUIMockUp* uUIMockUp::mMockUpList[5];
 
-__attribute__((weak)) MtObject* uUIMockUp::MyDTI::newInstance() const {
+MtObject* uUIMockUp::MyDTI::newInstance() const {
     return new (16u) uUIMockUp;
 }
 

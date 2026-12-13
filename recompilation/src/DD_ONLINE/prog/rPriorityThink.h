@@ -4502,6 +4502,10 @@ inline MtAllocator* cPrioThkIO::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cPrioThkIO::DTI);
 }
 
+inline void* cPrioThkIO::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cPrioThkIO::DTI)->memAlloc(sz, align, ::cPrioThkIO::DTI.::MtDTI::getID());
+}
+
 inline void* rPriorityThink::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::rPriorityThink::DTI)->memAlloc(sz, align, ::rPriorityThink::DTI.::MtDTI::getID());
 }

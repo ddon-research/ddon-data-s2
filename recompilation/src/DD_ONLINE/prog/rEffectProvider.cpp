@@ -393,19 +393,12 @@ rEffectProvider::EffectElement* rEffectProvider::INFO_EFFECT::getEffectElement(s
     return nullptr;
 }
 
-rEffectProvider::EffectParam* rEffectProvider::INFO_EFFECT::getEffectParam(s32 IndexNo, s32 ElementNo) const {
-    if ((IndexNo | ElementNo) > -1) {
-        if (IndexNo < static_cast<int>(mEffectIndexNum)) {
-            if ((&mpEffectIndex[IndexNo]) != nullptr) {
-                if (ElementNo > -1) {
-                    if (ElementNo < static_cast<int>(mpEffectIndex[IndexNo].mEffectElementNum)) {
-                        return ((&mpEffectIndex[IndexNo].mpEffectElement[ElementNo]) == nullptr) ? static_cast<rEffectProvider::EffectParam*>(nullptr) : (&mpEffectIndex[IndexNo].mpEffectElement[ElementNo].mEffectParam);
-                    }
-                }
-            }
+__attribute__((weak)) rEffectProvider::EffectParam* rEffectProvider::INFO_EFFECT::getEffectParam(s32 IndexNo, s32 ElementNo) const {
+        rEffectProvider::EffectElement* pEffectElement = getEffectElement(IndexNo, ElementNo);
+        if (pEffectElement == nullptr) {
+            return nullptr;
         }
-    }
-    return nullptr;
+        return pEffectElement->getEffectParam();
 }
 
 inline rEffectProvider::INFO_EFFECT::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

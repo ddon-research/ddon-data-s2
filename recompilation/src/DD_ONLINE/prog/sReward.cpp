@@ -29,11 +29,6 @@ void* sReward::operator new(size_t sz, u32 align) {
     return sReward::getAllocator()->memAlloc(sz, align, sReward::DTI.getID());
 }
 
-sReward::sReward() {
-    DDON_STUB("sReward::sReward")
-    /* stub */
-}
-
 __attribute__((noinline)) sReward::~sReward() {
     DDON_STUB("sReward::~sReward")
     /* stub */
@@ -403,9 +398,8 @@ sReward::MyDTI sReward::DTI("sReward", &::cSystem::DTI, 200ul, 0u, 0u);
 
 sReward* sReward::mpInstance;
 
-__attribute__((weak)) MtObject* sReward::MyDTI::newInstance() const {
-    DDON_STUB("sReward::MyDTI::newInstance")
-    return nullptr;
+MtObject* sReward::MyDTI::newInstance() const {
+    return new (16u) sReward;
 }
 
 const MtDTI& sReward::cAvailableReward::getDTI() const {

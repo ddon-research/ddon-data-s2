@@ -347,11 +347,6 @@ void* uGUIMyRoomPopup::operator new(size_t sz, u32 align) {
     return uGUIMyRoomPopup::getAllocator()->memAlloc(sz, align, uGUIMyRoomPopup::DTI.getID());
 }
 
-uGUIMyRoomPopup::uGUIMyRoomPopup() {
-    DDON_STUB("uGUIMyRoomPopup::uGUIMyRoomPopup")
-    /* stub */
-}
-
 void uGUIMyRoomPopup::setTitle(MT_CTSTR title) {
     // Approximate from the ELF
     if (!isAttachedResource()) {
@@ -575,9 +570,8 @@ inline uGUIMyRoomPopup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIMyRoomPopup::MyDTI uGUIMyRoomPopup::DTI("uGUIMyRoomPopup", &::uGUIMyRoomBase::DTI, 19392ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMyRoomPopup::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMyRoomPopup::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMyRoomPopup::MyDTI::newInstance() const {
+    return new (16u) uGUIMyRoomPopup;
 }
 
 __attribute__((weak)) void uGUIMyRoomPopup::cList::setup(uGUIMyRoomPopup& owner) {

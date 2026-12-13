@@ -1604,7 +1604,7 @@ inline uGUICharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uGUICharacterEdit::MyDTI uGUICharacterEdit::DTI("uGUICharacterEdit", &::uGUIsMenuBase::DTI, 11344ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICharacterEdit::MyDTI::newInstance() const {
+MtObject* uGUICharacterEdit::MyDTI::newInstance() const {
     return new (16u) uGUICharacterEdit;
 }
 

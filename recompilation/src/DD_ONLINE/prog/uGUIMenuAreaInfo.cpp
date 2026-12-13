@@ -332,7 +332,7 @@ __attribute__((weak)) void uGUIMenuAreaInfo::updateScrollListHide(uGUIBase::cScr
     /* stub */
 }
 
-__attribute__((weak)) MtObject* uGUIMenuAreaInfo::MyDTI::newInstance() const {
+MtObject* uGUIMenuAreaInfo::MyDTI::newInstance() const {
     return new (16u) uGUIMenuAreaInfo;
 }
 

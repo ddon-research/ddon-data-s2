@@ -353,6 +353,7 @@ class uGUIArisenCardPop;
 class uGUIClanScout;
 class uGUIClanSearch;
 class uGUIGPShop;
+class uGUIJobExam;
 
 // Declarations
 namespace nUserSession { class CPacket_S2C_ABILITY_SET_NTC; }
@@ -1639,6 +1640,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ACTIVATE_JOB_ORDER_RES : public ::CPacketDataBase
     {
+        friend class ::uGUIJobExam;
     public:
         class MyDTI;
     public:
@@ -1862,6 +1864,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_APPROVE_FRIEND_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -2324,6 +2327,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -2370,6 +2374,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -4034,6 +4039,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -5150,6 +5156,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CLAN_GET_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -5981,6 +5988,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -7972,6 +7980,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CUSTOM_SKILL_SET_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -8953,6 +8962,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_DELIVER_ITEM_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -9350,6 +9360,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ENEMY_DIE_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -9616,6 +9627,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12909,6 +12921,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_BLACK_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -13768,6 +13781,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
         friend class ::sCraftManager;
     public:
         class MyDTI;
@@ -15427,6 +15441,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15561,6 +15576,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -16753,6 +16769,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_NORA_PAWN_DATA_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18712,6 +18729,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -21650,6 +21668,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -22043,6 +22062,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -23535,6 +23555,7 @@ namespace nUserSession {
     class CPacket_S2C_MAIL_GET_LIST_DATA_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -23708,6 +23729,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_MAIL_SEND_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -24537,6 +24559,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES : public ::CPacketDataBase
     {
+        friend class ::cNetGameServer;
     public:
         class MyDTI;
     public:
@@ -25313,6 +25336,7 @@ namespace nUserSession {
     class CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
         friend class nSessionManager::cNetSessionManager;
         friend class ::sQuestManagerExt;
     public:
@@ -25958,6 +25982,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -26143,6 +26168,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PARTY_SEARCH_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -26750,6 +26776,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -27637,6 +27664,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -29873,6 +29901,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_RANDOM_STAGE_GET_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -31559,6 +31588,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_SEND_TELL_MSG_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -33518,6 +33548,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_START_DEATH_PENALTY_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -33650,6 +33681,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -34021,6 +34053,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_SWITCH_STORAGE_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -34156,6 +34189,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -34203,6 +34237,7 @@ namespace nUserSession {
     class CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -34377,6 +34412,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_SYSTEM_MAIL_SEND_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -36296,19 +36332,8 @@ inline void* nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::operator new(size_t 
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::CPacket_S2C_APPLY_FRIEND_NOTICE() {
-    this->m_usError = 0;
-    this->m_bIsReceived = false;
-}
-
 inline void* nUserSession::CPacket_S2C_APPLY_FRIEND_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_APPLY_FRIEND_RES::CPacket_S2C_APPLY_FRIEND_RES() {
-    this->m_usError = 0;
-    this->m_nResult = 0;
-    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::operator new(size_t sz, void* p_addr) {
@@ -36657,10 +36682,6 @@ inline void* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::oper
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
-    this->m_bIsReceived = false;
-}
-
 inline MtTypedArray<CDataEquipJobItem>& nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::EquipJobItemList() {
     return this->m_EquipJobItemList;
 }
@@ -36690,20 +36711,12 @@ inline void* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::operator new(
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
-    this->m_bIsReceived = false;
-}
-
 inline MtTypedArray<CDataS2CCharacterEquipInfo>& nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::CharacterEquipList() {
     return this->m_CharacterEquipList;
 }
 
 inline void* nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
-    this->m_bIsReceived = false;
 }
 
 inline MtTypedArray<CDataS2CCharacterEquipInfo>& nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::CharacterEquipList() {
@@ -37151,12 +37164,6 @@ inline nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::CPacket_S2C_CLAN_INVITE
 
 inline void* nUserSession::CPacket_S2C_CLAN_INVITE_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_CLAN_INVITE_NTC::CPacket_S2C_CLAN_INVITE_NTC() {
-    this->m_usError = 0;
-    this->m_unClanId = 0;
-    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_CLAN_INVITE_RES::operator new(size_t sz, void* p_addr) {
@@ -38159,18 +38166,12 @@ inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::operator new
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ullBoardID(0ul) {
-}
-
 inline CEntryItem& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::EntryItem() {
     return this->m_EntryItem;
 }
 
 inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
 }
 
 inline CEntryItem& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::EntryItem() {
@@ -38202,18 +38203,12 @@ inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::operato
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC() : m_usError(static_cast<u16>(0)), m_ullBoardID(0ul) {
-}
-
 inline CEntryItem& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::EntryItemData() {
     return this->m_EntryItemData;
 }
 
 inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
 }
 
 inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::operator new(size_t sz, void* p_addr) {
@@ -38230,18 +38225,12 @@ inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::operato
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ullBoardID(0ul) {
-}
-
 inline CEntryItem& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::EntryItemData() {
     return this->m_EntryItemData;
 }
 
 inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ullBoardID(0ul) {
 }
 
 inline CEntryItem& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::EntryItemData() {
@@ -38324,18 +38313,12 @@ inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::operato
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE() : m_usError(static_cast<u16>(0)), m_ullBoardID(0ul) {
-}
-
 inline CEntryItem& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::EntryItem() {
     return this->m_EntryItem;
 }
 
 inline void* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ullBoardID(0ul) {
 }
 
 inline CEntryItem& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::EntryItem() {
@@ -39180,10 +39163,6 @@ inline void* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::operat
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
-    this->m_bIsReceived = false;
-}
-
 inline MtTypedArray<CDataCycleContentsStateList>& nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::CycleContentsStateList() {
     return this->m_CycleContentsStateList;
 }
@@ -39546,12 +39525,6 @@ inline void* nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::operator
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE() {
-    this->m_usError = 0;
-    this->m_unCharacterID = 0;
-    this->m_bIsReceived = false;
-}
-
 inline void* nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -39652,13 +39625,6 @@ inline nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::CPacket_S2C_GET_MESSAGE_SE
 
 inline void* nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::CPacket_S2C_GET_MYPAWN_DATA_RES() {
-    this->m_usError = 0;
-    this->m_nResult = 0;
-    this->m_unPawnID = 0;
-    this->m_bIsReceived = false;
 }
 
 inline CPawnInfo& nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::PawnInfo() {
@@ -39895,10 +39861,6 @@ inline void* nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::operator new(s
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC() : m_usError(static_cast<u16>(0)), m_unCharacterId(0u), m_unPawnId(0u) {
-    this->m_bIsReceived = false;
-}
-
 inline void* nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -39957,13 +39919,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::CPacket_S2C_GET_P
 
 inline void* nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::CPacket_S2C_GET_PAWN_PROFILE_NOTICE() {
-    this->m_usError = 0;
-    this->m_unCharacterId = 0;
-    this->m_unPawnId = 0;
-    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::operator new(size_t sz, void* p_addr) {
@@ -40038,10 +39993,6 @@ inline void* nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::operator new(size
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::CPacket_S2C_GET_POST_ITEM_LIST_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
-    this->m_bIsReceived = false;
-}
-
 inline MtTypedArray<CDataItemList>& nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::ItemList() {
     return this->m_ItemList;
 }
@@ -40068,12 +40019,6 @@ inline nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::CPacket_S2C_GET_QU
 
 inline void* nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES() {
-    this->m_usError = 0;
-    this->m_nResult = 0;
-    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::operator new(size_t sz, void* p_addr) {
@@ -40206,13 +40151,6 @@ inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_GET_RELEASE_WARP_
 
 inline void* nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::CPacket_S2C_GET_RENTED_PAWN_DATA_RES() {
-    this->m_usError = 0;
-    this->m_nResult = 0;
-    this->m_unPawnID = 0;
-    this->m_bIsReceived = false;
 }
 
 inline CPawnInfo& nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::PawnInfo() {
@@ -40394,10 +40332,6 @@ inline nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::CPacket_S2C_GET_STAGE_LIST_
     this->m_bIsReceived = false;
 }
 
-inline StageInfoVec& nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::StageInfoList() {
-    return this->m_StageInfoList;
-}
-
 inline void* nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -40412,10 +40346,6 @@ inline nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::CPacket_S2C_GET_STAY_PRICE_
 
 inline void* nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
-    this->m_bIsReceived = false;
 }
 
 inline MtTypedArray<CDataItemList>& nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::ItemList() {
@@ -42442,10 +42372,6 @@ inline void* nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::operator new(size_t s
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::CPacket_S2C_QUEST_LOG_INFO_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
-    this->m_bIsReceived = false;
-}
-
 inline void* nUserSession::CPacket_S2C_QUEST_MASTER_DATA_RELOAD_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -43135,11 +43061,6 @@ inline void* nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::operator new(size_t s
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::CPacket_S2C_SET_CONTEXT_NOTICE() {
-    this->m_usError = 0;
-    this->m_bIsReceived = false;
-}
-
 inline void* nUserSession::CPacket_S2C_SET_FAVORITE_PAWN_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -43781,10 +43702,6 @@ inline void* nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::operator ne
     return p_addr;
 }
 
-inline nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE() : m_usError(static_cast<u16>(0)), m_usUpdateType(static_cast<u16>(0)) {
-    this->m_bIsReceived = false;
-}
-
 inline void* nUserSession::CPacket_S2C_UPDATE_CHARACTER_JOB_POINT_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -43885,10 +43802,6 @@ inline CEquipPreset& nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::EquipPre
 
 inline void* nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
-}
-
-inline nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::CPacket_S2C_UPDATE_EXP_MODE_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
-    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::operator new(size_t sz, void* p_addr) {
@@ -44120,10 +44033,6 @@ inline nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::CPacket_S2C_WEATHER_
     this->m_bIsReceived = false;
 }
 
-inline MtTypedArray<CDataWeatherSchedule>& nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::WeatherSchedule() {
-    return this->m_WeatherSchedule;
-}
-
 inline void* nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -44137,6 +44046,22 @@ inline nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::CPacket_S2C_WEATHER_UPDA
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::AchievementIdList() {
+    return m_AchievementIdList;
+}
+
+inline s32 nUserSession::CPacket_S2C_ACHIEVEMENT_COMPLETE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_AchievementIdList) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
 
 inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES() {
     m_usError = 0;
@@ -44250,6 +44175,19 @@ inline s32 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::Result() c
     return m_nResult;
 }
 
+inline s32 nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_RewardList) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::Error() const {
     return m_usError;
 }
@@ -44279,6 +44217,28 @@ inline s32 nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::Result() co
     return m_nResult;
 }
 
+inline MtTypedArray<CDataAbilityLevelBaseParam>& nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::AbilityParamList() {
+    return m_AbilityParamList;
+}
+
+inline s32 nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_SkillParamList) != 0) {
+            if (::nPacket::Read(*pPacket, m_AbilityParamList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline MtTypedArray<CDataSkillLevelBaseParam>& nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::SkillParamList() {
+    return m_SkillParamList;
+}
+
 inline u16 nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::Error() const {
     return m_usError;
 }
@@ -44305,6 +44265,140 @@ inline s32 nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::ReadPacket(CPacket* pPa
 
 inline s32 nUserSession::CPacket_S2C_ADD_BLACK_LIST_RES::Result() const {
     return m_nResult;
+}
+
+inline CFriendInfo& nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::ApprovingFriendInfo() {
+    return m_ApprovingFriendInfo;
+}
+
+inline nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::CPacket_S2C_APPLY_FRIEND_NOTICE() : m_usError(static_cast<u16>(0)) {
+    m_bIsReceived = false;
+}
+
+inline s32 nUserSession::CPacket_S2C_APPLY_FRIEND_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ApprovingFriendInfo.m_CharacterListElement) != 0) {
+            if (::nPacket::Read(*pPacket, m_ApprovingFriendInfo.m_ucPendingStatus) != 0) {
+                if (::nPacket::Read(*pPacket, m_ApprovingFriendInfo.m_unFriendNo) != 0) {
+                    if (::nPacket::Read(*pPacket, m_ApprovingFriendInfo.m_bFavorite) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline CFriendInfo& nUserSession::CPacket_S2C_APPLY_FRIEND_RES::ApplingFriendInfo() {
+    return m_ApplingFriendInfo;
+}
+
+inline nUserSession::CPacket_S2C_APPLY_FRIEND_RES::CPacket_S2C_APPLY_FRIEND_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_APPLY_FRIEND_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_APPLY_FRIEND_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ApplingFriendInfo.m_CharacterListElement) != 0) {
+                if (::nPacket::Read(*pPacket, m_ApplingFriendInfo.m_ucPendingStatus) != 0) {
+                    if (::nPacket::Read(*pPacket, m_ApplingFriendInfo.m_unFriendNo) != 0) {
+                        if (::nPacket::Read(*pPacket, m_ApplingFriendInfo.m_bFavorite) != 0) {
+                            m_bIsReceived = true;
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_APPLY_FRIEND_RES::Result() const {
+    return m_nResult;
+}
+
+inline CFriendInfo& nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::FriendInfo() {
+    return m_FriendInfo;
+}
+
+inline b8 nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::IsApproved() const {
+    return m_bIsApproved;
+}
+
+inline s32 nUserSession::CPacket_S2C_APPROVE_FRIEND_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_bIsApproved) != 0) {
+            if (::nPacket::Read(*pPacket, m_FriendInfo.m_CharacterListElement) != 0) {
+                if (::nPacket::Read(*pPacket, m_FriendInfo.m_ucPendingStatus) != 0) {
+                    if (::nPacket::Read(*pPacket, m_FriendInfo.m_unFriendNo) != 0) {
+                        if (::nPacket::Read(*pPacket, m_FriendInfo.m_bFavorite) != 0) {
+                            m_bIsReceived = true;
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_FriendInfo.m_CharacterListElement) != 0) {
+                if (::nPacket::Read(*pPacket, m_FriendInfo.m_ucPendingStatus) != 0) {
+                    if (::nPacket::Read(*pPacket, m_FriendInfo.m_unFriendNo) != 0) {
+                        if (::nPacket::Read(*pPacket, m_FriendInfo.m_bFavorite) != 0) {
+                            m_bIsReceived = true;
+                            return 1;
+                        }
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_APPROVE_FRIEND_RES::Result() const {
+    return m_nResult;
+}
+
+inline MtTypedArray<CDataAreaRank>& nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::AreaRankList() {
+    return m_AreaRankList;
+}
+
+inline s32 nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_AreaRankList) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline u16 nUserSession::CPacket_S2C_AREA_WARP_RES::Error() const {
@@ -44393,6 +44487,46 @@ inline s32 nUserSession::CPacket_S2C_BAZAAR_GET_EXHIBIT_POSSIBLE_NUM_RES::ReadPa
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
             if (::nPacket::Read(*pPacket, m_unNum) != 0) {
                 if (::nPacket::Read(*pPacket, m_unAdd) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unItemId) != 0) {
+                if (::nPacket::Read(*pPacket, m_BazaarItemHistoryList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unItemId) != 0) {
+                if (::nPacket::Read(*pPacket, m_BazaarItemList) != 0) {
                     m_bIsReceived = true;
                     return 1;
                 }
@@ -44673,6 +44807,26 @@ inline s32 nUserSession::CPacket_S2C_CANCEL_CRAFT_RES::ReadPacket(CPacket* pPack
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_CANCEL_FRIEND_APPLICATION_RES::Result() const {
+    return m_nResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_CANCEL_PRIORITY_QUEST_RES::Error() const {
     return m_usError;
 }
@@ -44709,6 +44863,115 @@ inline s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::Rea
     }
 }
 
+inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES() {
+    m_usError = 0;
+    m_unResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_EquipJobItemList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::Result() const {
+    return m_unResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::CharacterID() const {
+    return m_unCharacterID;
+}
+
+inline s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_EquipItemList) != 0) {
+                if (::nPacket::Read(*pPacket, m_VisualEquipItemList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES() {
+    m_usError = 0;
+    m_unResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CharacterEquipList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::Result() const {
+    return m_unResult;
+}
+
+inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES() {
+    m_usError = 0;
+    m_unResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CharacterEquipList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::Result() const {
+    return m_unResult;
+}
+
 inline s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
@@ -44723,6 +44986,86 @@ inline s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::ReadPack
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_EquipJobItemList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::Result() const {
+    return m_unResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::Error() const {
+    return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::PawnID() const {
+    return m_unPawnID;
+}
+
+inline s32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_CharacterEquipList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::Result() const {
+    return m_unResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::Error() const {
+    return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::PawnID() const {
+    return m_unPawnID;
+}
+
+inline s32 nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_CharacterEquipList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::Result() const {
+    return m_unResult;
 }
 
 inline nUserSession::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE() {
@@ -44741,6 +45084,18 @@ inline s32 nUserSession::CPacket_S2C_CHARACTER_ADD_WALLET_POINT_NOTICE::ReadPack
                     }
                 }
             }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_CharacterReleaseElementList) != 0) {
+            m_bIsReceived = true;
+            return 1;
         }
         return m_usError != 0;
     } else {
@@ -44924,6 +45279,28 @@ inline s32 nUserSession::CPacket_S2C_CHECK_QUEST_DISTRIBUTION_RES::ReadPacket(CP
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unClanID) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_APPROVE_JOIN_RES::Result() const {
+    return m_nResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_CLAN_BASE_RELEASE_RES::Error() const {
     return m_usError;
 }
@@ -45102,6 +45479,32 @@ inline s32 nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::Result() const {
     return m_nResult;
 }
 
+inline nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::CPacket_S2C_CLAN_GET_INFO_RES() {
+    m_usError = 0;
+    m_nResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_GET_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CreateParam.m_ClanUserParam) != 0) {
+                if (::nPacket::Read(*pPacket, m_CreateParam.m_ClanServerParam) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::Error() const {
     return m_usError;
 }
@@ -45229,6 +45632,38 @@ inline s32 nUserSession::CPacket_S2C_CLAN_INVITE_ACCEPT_RES::ReadPacket(CPacket*
     }
 }
 
+inline nUserSession::CPacket_S2C_CLAN_INVITE_NTC::CPacket_S2C_CLAN_INVITE_NTC() : m_usError(static_cast<u16>(0)), m_unClanId(0) {
+    m_bIsReceived = false;
+}
+
+inline CCharacterListElement& nUserSession::CPacket_S2C_CLAN_INVITE_NTC::CharacterListElement() {
+    return m_CharacterListElement;
+}
+
+inline u32 nUserSession::CPacket_S2C_CLAN_INVITE_NTC::ClanId() const {
+    return m_unClanId;
+}
+
+inline const char* nUserSession::CPacket_S2C_CLAN_INVITE_NTC::ClanName() const {
+    return m_wstrClanName.ptr();
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_INVITE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unClanId) != 0) {
+            if (::nPacket::Read(*pPacket, m_wstrClanName) != 0) {
+                if (::nPacket::Read(*pPacket, m_CharacterListElement) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_CLAN_INVITE_RES::Error() const {
     return m_usError;
 }
@@ -45318,6 +45753,55 @@ inline s32 nUserSession::CPacket_S2C_CLAN_LEAVE_MEMBER_RES::Result() const {
     return m_nResult;
 }
 
+inline u32 nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::ClanLV() const {
+    return m_unClanLV;
+}
+
+inline u32 nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::NextClanPoint() const {
+    return m_unNextClanPoint;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_LEVEL_UP_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unClanLV) != 0) {
+            if (::nPacket::Read(*pPacket, m_unNextClanPoint) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline CClanMemberInfo& nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::MemberInfo() {
+    return m_MemberInfo;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(*pPacket, m_unClanID) == 0) {
+        if (m_usError == 0) {
+            return 0;
+        }
+        return 1;
+    }
+    if (::nPacket::Read(*pPacket, m_MemberInfo) == 0) {
+        if (m_usError == 0) {
+            return 0;
+        }
+        return 1;
+    }
+    m_bIsReceived = true;
+    return 1;
+}
+
 inline u16 nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::Error() const {
     return m_usError;
 }
@@ -45334,6 +45818,58 @@ inline s32 nUserSession::CPacket_S2C_CLAN_NEGOTIATE_MASTER_RES::ReadPacket(CPack
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_PawnInfo) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::Error() const {
+    return m_usError;
+}
+
+inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::MemberPartnerPawnList() {
+    return m_MemberPartnerPawnList;
+}
+
+inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::MyPartnerPawnList() {
+    return m_MyPartnerPawnList;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_MyPartnerPawnList) != 0) {
+                if (::nPacket::Read(*pPacket, m_MemberPartnerPawnList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_LIST_GET_RES::Result() const {
+    return m_nResult;
 }
 
 inline u32 nUserSession::CPacket_S2C_CLAN_POINT_ADD_NTC::ClanPoint() const {
@@ -45410,6 +45946,32 @@ inline s32 nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::ReadPacket(CPacket*
 }
 
 inline s32 nUserSession::CPacket_S2C_CLAN_REGISTER_JOIN_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::Error() const {
+    return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::InviteID() const {
+    return m_unInviteID;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unInviteID) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES::Result() const {
     return m_nResult;
 }
 
@@ -45527,6 +46089,24 @@ inline s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::ReadP
 
 inline s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::Result() const {
     return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_MyEntries) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline s32 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC::ReadPacket(CPacket* pPacket) {
@@ -45673,6 +46253,70 @@ inline s32 nUserSession::CPacket_S2C_CLAN_SET_MEMBER_RANK_RES::ReadPacket(CPacke
     }
 }
 
+inline u32 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::ClanPoint() const {
+    return m_unClanPoint;
+}
+
+inline u16 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::Error() const {
+    return m_usError;
+}
+
+inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::LineupBuffList() {
+    return m_LineupBuffList;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unClanPoint) != 0) {
+                if (::nPacket::Read(*pPacket, m_LineupBuffList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES::Result() const {
+    return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::ClanPoint() const {
+    return m_unClanPoint;
+}
+
+inline u16 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::Error() const {
+    return m_usError;
+}
+
+inline MtTypedArray<CDataCommonU32>& nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::LineupFunctionList() {
+    return m_LineupFunctionList;
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unClanPoint) != 0) {
+                if (::nPacket::Read(*pPacket, m_LineupFunctionList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES::Result() const {
+    return m_nResult;
+}
+
 inline s32 nUserSession::CPacket_S2C_CLAN_UPDATE_NTC::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         m_bIsReceived = true;
@@ -45701,6 +46345,35 @@ inline s32 nUserSession::CPacket_S2C_CLAN_UPDATE_RES::ReadPacket(CPacket* pPacke
 
 inline s32 nUserSession::CPacket_S2C_CLAN_UPDATE_RES::Result() const {
     return m_nResult;
+}
+
+inline const char* nUserSession::CPacket_S2C_COG_GET_ID_RES::CogId() const {
+    return m_wstrCogId.ptr();
+}
+
+inline u16 nUserSession::CPacket_S2C_COG_GET_ID_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_COG_GET_ID_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_wstrCogId) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_COG_GET_ID_RES::Result() const {
+    return m_unResult;
 }
 
 inline u16 nUserSession::CPacket_S2C_COG_GET_SESSION_KEY_RES::Error() const {
@@ -45772,6 +46445,23 @@ inline s32 nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_GET_RES::ReadPac
             return 1;
         }
         return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_UpdateCharacterList) != 0) {
+            if (::nPacket::Read(*pPacket, m_UpdateMatchinfProfileList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
     } else {
         return 0;
     }
@@ -45866,6 +46556,28 @@ inline s32 nUserSession::CPacket_S2C_CRITICAL_ERROR_NOTICE::ReadPacket(CPacket* 
         if (::nPacket::Read(*pPacket, m_nErrorNo) != 0) {
             m_bIsReceived = true;
             return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::CharacterId() const {
+    return m_unCharacterId;
+}
+
+inline s32 nUserSession::CPacket_S2C_CUSTOM_SKILL_SET_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_CustomSkillData.m_ucSlotNo) != 0) {
+                if (::nPacket::Read(*pPacket, m_CustomSkillData.m_unAcquirementNo) != 0) {
+                    if (::nPacket::Read(*pPacket, m_CustomSkillData.m_ucAcquirementLv) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
         }
         return m_usError != 0;
     } else {
@@ -46168,6 +46880,24 @@ inline s32 nUserSession::CPacket_S2C_DELETE_MYPAWN_RES::ReadPacket(CPacket* pPac
     }
 }
 
+inline s32 nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_DeliveredItemRecord.m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_DeliveredItemRecord.m_unQuestScheduleId) != 0) {
+                if (::nPacket::Read(*pPacket, m_DeliveredItemRecord.m_usProcessNo) != 0) {
+                    if (::nPacket::Read(*pPacket, m_DeliveredItemRecord.m_DeliveredItemList) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_DELIVER_ITEM_RES::Error() const {
     return m_usError;
 }
@@ -46224,6 +46954,28 @@ inline s32 nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::ReadPacket(CPacket* pP
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_DLC_USE_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_DLC_USE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_Boughts) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_DLC_USE_RES::Result() const {
+    return m_nResult;
+}
+
 inline const char* nUserSession::CPacket_S2C_EJECTION_NTC::Message() const {
     return m_wstrMessage.ptr();
 }
@@ -46269,6 +47021,28 @@ inline s32 nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::Result()
     return m_nResult;
 }
 
+inline s32 nUserSession::CPacket_S2C_ENEMY_DIE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_LayoutId.m_unStageID) != 0) {
+            if (::nPacket::Read(*pPacket, m_LayoutId.m_ucLayerNo) != 0) {
+                if (::nPacket::Read(*pPacket, m_LayoutId.m_unGroupID) != 0) {
+                    if (::nPacket::Read(*pPacket, m_unSetId) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_ENEMY_DIE_NTC::SetId() const {
+    return m_unSetId;
+}
+
 inline b8 nUserSession::CPacket_S2C_ENEMY_GROUP_DESTROY_NTC::IsAreaBoss() const {
     return m_bIsAreaBoss;
 }
@@ -46282,6 +47056,26 @@ inline s32 nUserSession::CPacket_S2C_ENEMY_GROUP_DESTROY_NTC::ReadPacket(CPacket
                         m_bIsReceived = true;
                         return 1;
                     }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline CStageLayoutID& nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::LayoutId() {
+    return m_LayoutId;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENEMY_GROUP_RESET_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_LayoutId.m_unStageID) != 0) {
+            if (::nPacket::Read(*pPacket, m_LayoutId.m_ucLayerNo) != 0) {
+                if (::nPacket::Read(*pPacket, m_LayoutId.m_unGroupID) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
                 }
             }
         }
@@ -46327,6 +47121,100 @@ inline s32 nUserSession::CPacket_S2C_ENEMY_STAGE_BOSS_ANNIHILATE_NTC::ReadPacket
     }
 }
 
+inline s32 nUserSession::CPacket_S2C_ENEMY_SUB_GROUP_APPEAR_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_LayoutId.m_unStageID) != 0) {
+            if (::nPacket::Read(*pPacket, m_LayoutId.m_ucLayerNo) != 0) {
+                if (::nPacket::Read(*pPacket, m_LayoutId.m_unGroupID) != 0) {
+                    if (::nPacket::Read(*pPacket, m_ucSubGroupId) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CHANGE_MEMBER_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(*pPacket, m_bEntryFlag) == 0) {
+        return m_usError != 0;
+    }
+    if (::nPacket::Read(*pPacket, m_MemberData) == 0) {
+        return m_usError != 0;
+    }
+    m_bIsReceived = true;
+    return 1;
+}
+
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ullBoardID(static_cast<u64>(0)) {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ullBoardID) != 0) {
+                if (::nPacket::Read(*pPacket, m_EntryItem) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_CREATE_RES::Result() const {
+    return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_EntryItem) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_ENTRY_RES::Result() const {
+    return m_nResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_RES::Error() const {
     return m_usError;
 }
@@ -46368,6 +47256,64 @@ inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_FORCE_START_RES::ReadPacke
     }
 }
 
+inline u64 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::BoardID() const {
+    return m_ullBoardID;
+}
+
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC() : m_usError(static_cast<u16>(0)), m_ullBoardID(static_cast<u64>(0)) {
+    m_bIsReceived = false;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ullBoardID) != 0) {
+            if (::nPacket::Read(*pPacket, m_EntryItemData) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
+    m_bIsReceived = false;
+}
+
+inline CEntryItem& nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::EntryItemData() {
+    return m_EntryItemData;
+}
+
+inline u16 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_EntryItemData) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_CHANGE_RES::Result() const {
+    return m_nResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::Error() const {
     return m_usError;
 }
@@ -46382,6 +47328,72 @@ inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_LOCK_RES::ReadPacket(
     } else {
         return 0;
     }
+}
+
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ullBoardID(static_cast<u64>(0)) {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ullBoardID) != 0) {
+                if (::nPacket::Read(*pPacket, m_EntryItemData) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_MYSELF_RES::Result() const {
+    return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ullBoardID(static_cast<u64>(0)) {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ullBoardID) != 0) {
+                if (::nPacket::Read(*pPacket, m_EntryItemData) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INFO_RES::Result() const {
+    return m_nResult;
 }
 
 inline u64 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_INVITE_NTC::BoardID() const {
@@ -46534,6 +47546,60 @@ inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_READY_RES::ReadPacket(CPac
     } else {
         return 0;
     }
+}
+
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE() : m_usError(static_cast<u16>(0)), m_ullBoardID(static_cast<u64>(0)) {
+    m_bIsReceived = false;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ullBoardID) != 0) {
+            if (::nPacket::Read(*pPacket, m_EntryItem) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ullBoardID(static_cast<u64>(0)) {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ullBoardID) != 0) {
+                if (::nPacket::Read(*pPacket, m_EntryItem) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RECREATE_RES::Result() const {
+    return m_nResult;
 }
 
 inline s32 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -46728,6 +47794,15 @@ inline s32 nUserSession::CPacket_S2C_FINISH_CRAFT_NOTICE::ReadPacket(CPacket* pP
     }
 }
 
+inline s32 nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        m_bIsReceived = true;
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
 inline s32 nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_OTHER_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
@@ -46736,6 +47811,15 @@ inline s32 nUserSession::CPacket_S2C_FINISH_DEATH_PENALTY_OTHER_NOTICE::ReadPack
         } else {
             return m_usError != 0;
         }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_FINISH_LANTERN_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        m_bIsReceived = true;
+        return 1;
     } else {
         return 0;
     }
@@ -46763,6 +47847,24 @@ inline s32 nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::ReadPacket(CPacket* pP
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_FortDefenseNoticeDataList) != 0) {
             if (::nPacket::Read(*pPacket, m_QuestContentsSituationInfoDetailList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline CFortDefensePlayStartData& nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::FortDefensePlayStartData() {
+    return m_FortDefensePlayStartData;
+}
+
+inline s32 nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_FortDefensePlayStartData.m_Common) != 0) {
+            if (::nPacket::Read(*pPacket, m_FortDefensePlayStartData.m_unWarSituationLevel) != 0) {
                 m_bIsReceived = true;
                 return 1;
             }
@@ -47013,6 +48115,57 @@ inline s32 nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::Result() 
     return m_nResult;
 }
 
+inline u32 nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::CharacterID() const {
+    return m_unCharacterID;
+}
+
+inline CAllContextPlayer& nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::Context() {
+    return m_Context;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_ALL_PLAYER_CONTEXT_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_Context) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline MtTypedArray<CDataAreaBaseInfo>& nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::AreaBaseInfoList() {
+    return m_AreaBaseInfoList;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_AreaBaseInfoList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::Result() const {
+    return m_nResult;
+}
+
 inline nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::CPacket_S2C_GET_AREA_BONUS_LIST_RES() {
     m_usError = 0;
     m_nResult = 0;
@@ -47226,6 +48379,24 @@ inline s32 nUserSession::CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES::Result()
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_BLACK_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_BLACK_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_BlackList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_CAPLINK_ACHIEVE_REWARD_RES::Error() const {
     return m_usError;
 }
@@ -47297,6 +48468,122 @@ inline s32 nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::ReadPacket(C
     }
 }
 
+inline MtTypedArray<CDataAchieveCategoryStatus>& nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::AchieveCategoryStatusList() {
+    return m_AchieveCategoryStatusList;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_AchieveCategoryStatusList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC() : m_usError(static_cast<u16>(0)), m_unCharacterID(0), m_unBinarySize(0), m_ucBinaryData() {
+    m_bIsReceived = false;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_unBinarySize) != 0) {
+                for (u32 t0 = 0; t0 < 512u; ++t0) {
+                    if (::nPacket::Read(*pPacket, m_ucBinaryData[t0]) == 0) {
+                        return m_usError != 0;
+                    }
+                }
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline auto nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::Bin() -> u8(&)[1024] {
+    return m_ucBin;
+}
+
+inline nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_ucBin() {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ucBin) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::Result() const {
+    return m_nResult;
+}
+
+inline MtTypedArray<CDataHistoryElement>& nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::HistoryElementList() {
+    return m_HistoryElementList;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_HistoryElementList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline MtTypedArray<CDataJobOrbTreeStatus>& nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::JobOrbStatusList() {
+    return m_JobOrbStatusList;
+}
+
+inline MtTypedArray<CDataOrbPageStatus>& nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::OrbStatusList() {
+    return m_OrbStatusList;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_OrbStatusList) != 0) {
+                if (::nPacket::Read(*pPacket, m_JobOrbStatusList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline s32 nUserSession::CPacket_S2C_GET_CHEAT_INFO_REQ::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         m_bIsReceived = true;
@@ -47324,6 +48611,31 @@ inline s32 nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::ReadPa
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_SkillRateList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::Result() const {
+    return m_nResult;
+}
+
 inline nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES() {
     m_usError = 0;
     m_nResult = 0;
@@ -47349,6 +48661,28 @@ inline s32 nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::ReadPack
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CraftProductInfo) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_INFO_RES::Result() const {
     return m_nResult;
 }
 
@@ -47456,6 +48790,58 @@ inline s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES:
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCycleContentsScheduleId) != 0) {
+                if (::nPacket::Read(*pPacket, m_QuestContentsSituationInfoList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES() {
+    m_usError = 0;
+    m_nResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CycleContentsStateList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::Result() const {
+    return m_nResult;
+}
+
 inline nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES() {
     m_usError = 0;
     m_nResult = 0;
@@ -47512,6 +48898,31 @@ inline s32 nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::Result() const
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_EquipPresetList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::Result() const {
+    return m_unResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_EXP_MODE_RES::Error() const {
     return m_usError;
 }
@@ -47528,6 +48939,30 @@ inline s32 nUserSession::CPacket_S2C_GET_EXP_MODE_RES::ReadPacket(CPacket* pPack
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_FavoritePawnList) != 0) {
+                if (::nPacket::Read(*pPacket, m_FavoriteRentedPawnList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::Result() const {
+    return m_nResult;
 }
 
 inline u16 nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::Error() const {
@@ -47661,6 +49096,28 @@ inline u32 nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::Result() const {
     return m_unResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ucResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_wstrValue) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline const char* nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_STR_RES::Value() const {
+    return m_wstrValue;
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::Error() const {
     return m_usError;
 }
@@ -47681,6 +49138,24 @@ inline s32 nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::ReadPacket(CP
 
 inline u32 nUserSession::CPacket_S2C_GET_INSTANT_KEY_VALUE_UL_RES::Value() const {
     return m_unValue;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_SortData) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES() {
@@ -47708,6 +49183,35 @@ inline s32 nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::ReadPacket(CPack
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ucJobID) != 0) {
+                if (::nPacket::Read(*pPacket, m_ActiveJobOrderList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::Result() const {
     return m_nResult;
 }
 
@@ -47841,6 +49345,56 @@ inline s32 nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::Result() const 
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_LegendPawnList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE() : m_usError(0), m_unCharacterID(0), m_Context(), m_bIsReceived(false) {
+}
+
+inline u32 nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::CharacterID() const {
+    return m_unCharacterID;
+}
+
+inline CLobbyContextPlayer& nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::Context() {
+    return m_Context;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_LOBBY_PLAYER_CONTEXT_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_Context) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::Error() const {
     return m_usError;
 }
@@ -47867,6 +49421,28 @@ inline s32 nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::ReadPacket(CPac
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_LOGIN_ANNOUNCEMENT_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_PawnList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::Result() const {
     return m_nResult;
 }
 
@@ -47988,6 +49564,85 @@ inline s32 nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::ReadPacket(CPacket* pP
     }
 }
 
+inline nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::CPacket_S2C_GET_MYPAWN_DATA_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_unPawnID(0) {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::Error() const {
+    return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::PawnID() const {
+    return m_unPawnID;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_PawnInfo) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_MYPAWN_DATA_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_PawnInfo) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_NoraPawnList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::Result() const {
+    return m_nResult;
+}
+
 inline nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES() {
     m_usError = 0;
     m_nResult = 0;
@@ -48063,6 +49718,28 @@ inline s32 nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_OfficialPawnList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::Result() const {
+    return m_nResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::Error() const {
     return m_usError;
 }
@@ -48083,6 +49760,81 @@ inline s32 nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::ReadPacket(C
 
 inline s32 nUserSession::CPacket_S2C_GET_ORB_GAIN_EXTEND_PARAM_RES::Result() const {
     return m_nResult;
+}
+
+inline CPartyContextPawn& nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::Context() {
+    return m_Context;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+            if (::nPacket::Read(*pPacket, m_Context) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_Context) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PARTY_MYPAWN_CONTEXT_RES::Result() const {
+    return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::CharacterID() const {
+    return m_unCharacterID;
+}
+
+inline CPartyContextPlayer& nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::Context() {
+    return m_Context;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PARTY_PLAYER_CONTEXT_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_Context) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
 inline u16 nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::Error() const {
@@ -48113,6 +49865,56 @@ inline s32 nUserSession::CPacket_S2C_GET_PARTY_QUEST_PROGRESS_INFO_RES::Result()
     return m_nResult;
 }
 
+inline CPartyContextPawn& nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::Context() {
+    return m_Context;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+            if (::nPacket::Read(*pPacket, m_Context) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_Context) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PARTY_RENTED_PAWN_CONTEXT_RES::Result() const {
+    return m_nResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::Error() const {
     return m_usError;
 }
@@ -48139,6 +49941,60 @@ inline s32 nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::ReadPacket(CPack
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_PAWN_ABILITY_COST_RES::Result() const {
+    return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC() {
+    m_usError = 0;
+    m_unCharacterId = 0;
+    m_unPawnId = 0;
+    m_bIsReceived = false;
+}
+
+inline MtTypedArray<CDataPawnHistory>& nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::PawnHistoryList() {
+    return m_PawnHistoryList;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnId) != 0) {
+                if (::nPacket::Read(*pPacket, m_PawnHistoryList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_PawnHistoryList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::Result() const {
     return m_nResult;
 }
 
@@ -48227,6 +50083,30 @@ inline s32 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::ReadPacket
 
 inline s32 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::Result() const {
     return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::CPacket_S2C_GET_PAWN_PROFILE_NOTICE() : m_usError(static_cast<u16>(0)), m_unCharacterId(0), m_unPawnId(0) {
+    m_bIsReceived = false;
+}
+
+inline CPawnProfile& nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::PawnProfile() {
+    return m_PawnProfile;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PAWN_PROFILE_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnId) != 0) {
+                if (::nPacket::Read(*pPacket, m_PawnProfile) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline u16 nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::Error() const {
@@ -48345,6 +50225,63 @@ inline s32 nUserSession::CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES::Result() c
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline MtTypedArray<CDataJobPlayPoint>& nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::PlayPointList() {
+    return m_PlayPointList;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_PlayPointList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::CPacket_S2C_GET_POST_ITEM_LIST_RES() {
+    m_usError = 0;
+    m_nResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ItemList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::Result() const {
+    return m_nResult;
+}
+
 inline nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES() {
     m_usError = 0;
     m_nResult = 0;
@@ -48430,6 +50367,34 @@ inline s32 nUserSession::CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES::Result() const
     return m_nResult;
 }
 
+inline nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES() {
+    m_usError = 0;
+    m_nResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_QuestListDetail) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::Result() const {
+    return m_nResult;
+}
+
 inline s32 nUserSession::CPacket_S2C_GET_QUEST_LAYOUT_FLAG_RES::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_bValue) != 0) {
@@ -48511,6 +50476,24 @@ inline u64 nUserSession::CPacket_S2C_GET_REAL_TIME_RES::RealTime() const {
     return m_ullRealTime;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RECENT_CHARACTER_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_RecentCharacterList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES() {
     m_usError = 0;
     m_nResult = 0;
@@ -48539,6 +50522,108 @@ inline s32 nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::Result
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::Error() const {
+    return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::PawnID() const {
+    return m_unPawnID;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_PawnInfo) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_DATA_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_RegisterdPawnList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_RegisterdPawnList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ReleaseAcquirementParamList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::Result() const {
+    return m_nResult;
+}
+
 inline nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES() {
     m_usError = 0;
     m_nResult = 0;
@@ -48564,6 +50649,112 @@ inline s32 nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::ReadPacke
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ReleaseAcquirementParamList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_WarpPointReleaseList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RELEASE_WARP_POINT_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::CPacket_S2C_GET_RENTED_PAWN_DATA_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_unPawnID(0) {
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::Error() const {
+    return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::PawnID() const {
+    return m_unPawnID;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_PawnInfo) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RENTED_PAWN_DATA_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_RentedPawnList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::Result() const {
     return m_nResult;
 }
 
@@ -48980,6 +51171,35 @@ inline s32 nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::Result() const {
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ucResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_StageInfoList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u8 nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::Result() const {
+    return m_ucResult;
+}
+
+inline StageInfoVec& nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::StageInfoList() {
+    return m_StageInfoList;
+}
+
 inline u16 nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::Error() const {
     return m_usError;
 }
@@ -49006,6 +51226,34 @@ inline s32 nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::ReadPacket(CPacket* pPa
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_STAY_PRICE_RES::Result() const {
+    return m_nResult;
+}
+
+inline nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES() {
+    m_usError = 0;
+    m_nResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ItemList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::Result() const {
     return m_nResult;
 }
 
@@ -49063,6 +51311,50 @@ inline s32 nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::ReadPacket(CPa
 }
 
 inline s32 nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_UNLOCKED_EDIT_PARTS_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_MalePartsList) != 0) {
+                if (::nPacket::Read(*pPacket, m_FemalePartsList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_MalePartsList) != 0) {
+                if (::nPacket::Read(*pPacket, m_FemalePartsList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_GET_UNLOCKED_PAWN_EDIT_PARTS_LIST_RES::Result() const {
     return m_nResult;
 }
 
@@ -49365,6 +51657,32 @@ inline u32 nUserSession::CPacket_S2C_GP_EDIT_GET_GP_PRICE_RES::Result() const {
     return m_unResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_VoiceList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::Result() const {
+    return m_unResult;
+}
+
+inline MtTypedArray<CDataEditParam>& nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::VoiceList() {
+    return m_VoiceList;
+}
+
 inline u16 nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::Error() const {
     return m_usError;
 }
@@ -49606,6 +51924,24 @@ inline s32 nUserSession::CPacket_S2C_GROUP_CHAT_BREAKUP_GROUP_NTC::ReadPacket(CP
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_GROUP_CHAT_GET_MEMBER_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_GroupMemberList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_GROUP_CHAT_INVITE_CHARACTER_RES::Error() const {
     return m_usError;
 }
@@ -49693,6 +52029,26 @@ inline s32 nUserSession::CPacket_S2C_GROUP_CHAT_LEAVE_CHARACTER_RES::Result() co
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unStageId) != 0) {
+                if (::nPacket::Read(*pPacket, m_Values) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline s32 nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         m_bIsReceived = true;
@@ -49700,6 +52056,26 @@ inline s32 nUserSession::CPacket_S2C_INSTANCE_AREA_RESET_NTC::ReadPacket(CPacket
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_JOIN_PARTY_MYPAWN_RES::Result() const {
+    return m_nResult;
 }
 
 inline s32 nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -49712,6 +52088,63 @@ inline s32 nUserSession::CPacket_S2C_JOIN_PARTY_PAWN_NOTICE::ReadPacket(CPacket*
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_JOIN_PARTY_RENTED_PAWN_RES::Result() const {
+    return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_LEADER_WARP_NTC::CharacterID() const {
+    return m_unCharacterID;
+}
+
+inline u32 nUserSession::CPacket_S2C_LEADER_WARP_NTC::DestPointID() const {
+    return m_unDestPointID;
+}
+
+inline u16 nUserSession::CPacket_S2C_LEADER_WARP_NTC::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_LEADER_WARP_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_unDestPointID) != 0) {
+                if (::nPacket::Read(*pPacket, m_unRestSecond) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_LEADER_WARP_NTC::RestSecond() const {
+    return m_unRestSecond;
 }
 
 inline u16 nUserSession::CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES::Error() const {
@@ -49779,6 +52212,35 @@ inline s32 nUserSession::CPacket_S2C_LOBBY_CHAT_MSG_RES::ReadPacket(CPacket* pPa
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_LOBBY_JOIN_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_LOBBY_JOIN_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, m_LobbyMemberInfoList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_LOBBY_JOIN_RES::Result() const {
+    return m_nResult;
 }
 
 inline u16 nUserSession::CPacket_S2C_LOBBY_LEAVE_RES::Error() const {
@@ -49938,6 +52400,24 @@ inline s32 nUserSession::CPacket_S2C_MAIL_DELETE_RES::Result() const {
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_MailInfo) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_MAIL_GET_LIST_FOOT_RES::Error() const {
     return m_usError;
 }
@@ -50006,6 +52486,18 @@ inline s32 nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::ReadPacket(CPacket* pPac
 
 inline s32 nUserSession::CPacket_S2C_MAIL_GET_TEXT_RES::Result() const {
     return m_nResult;
+}
+
+inline s32 nUserSession::CPacket_S2C_MAIL_SEND_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_MailInfo) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline u16 nUserSession::CPacket_S2C_MAIL_SEND_RES::Error() const {
@@ -50210,6 +52702,27 @@ inline s32 nUserSession::CPacket_S2C_NETCAFE_ERROR_NTC::ReadPacket(CPacket* pPac
     }
 }
 
+inline u32 nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::CharacterId() const {
+    return m_unCharacterId;
+}
+
+inline s32 nUserSession::CPacket_S2C_NORMAL_SKILL_LEARN_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_NormalSkillData.m_ucSkillNo) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
 inline s32 nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_ucListNum) != 0) {
@@ -50220,6 +52733,35 @@ inline s32 nUserSession::CPacket_S2C_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_NUM_NOT
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unRemainSec) != 0) {
+                if (::nPacket::Read(*pPacket, m_bIsMax) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTNER_PAWN_NEXT_PRESENT_TIME_GET_RES::Result() const {
+    return m_nResult;
 }
 
 inline u16 nUserSession::CPacket_S2C_PARTNER_PAWN_SET_RES::Error() const {
@@ -50392,6 +52934,35 @@ inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_CANCEL_RES::ReadPacket(CPacket
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_usTimeoutSec) != 0) {
+                if (::nPacket::Read(*pPacket, m_PartyInfo) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::Result() const {
+    return m_nResult;
+}
+
 inline u32 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_NTC::CharacterID() const {
     return m_unCharacterID;
 }
@@ -50419,6 +52990,31 @@ inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_CANCEL_RES::ReadPacket(C
             return 1;
         }
         return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::CharacterID() const {
+    return m_unCharacterID;
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_ENTRY_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_unNowMember) != 0) {
+                if (::nPacket::Read(*pPacket, m_unMaxMember) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
     } else {
         return 0;
     }
@@ -50469,6 +53065,34 @@ inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_FAIL_NTC::Result() const {
     return m_nResult;
 }
 
+inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(*pPacket, m_MemberMinimum) == 0) {
+        if (m_usError == 0) {
+            return 0;
+        }
+    } else {
+        m_bIsReceived = true;
+    }
+    return 1;
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_PartyInfo) != 0) {
+            if (::nPacket::Read(*pPacket, m_usTimeoutSec) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_PREPARE_ACCEPT_NTC::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         m_bIsReceived = true;
@@ -50505,6 +53129,27 @@ inline s32 nUserSession::CPacket_S2C_PARTY_INVITE_REFUSE_RES::ReadPacket(CPacket
             return 1;
         }
         return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTY_JOIN_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unLeaderCharacterID) != 0) {
+            if (::nPacket::Read(*pPacket, m_unHostCharacterID) != 0) {
+                if (::nPacket::Read(*pPacket, m_PartyMember) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
     } else {
         return 0;
     }
@@ -50592,6 +53237,30 @@ inline s32 nUserSession::CPacket_S2C_PARTY_MEMBER_SESSION_STATUS_NTC::ReadPacket
     }
 }
 
+inline u32 nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::CharacterId() const {
+    return m_unCharacterId;
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_ucIndex) != 0) {
+                if (::nPacket::Read(*pPacket, m_ucValue) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u8 nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_NTC::Value() const {
+    return m_ucValue;
+}
+
 inline u16 nUserSession::CPacket_S2C_PARTY_MEMBER_SET_VALUE_RES::Error() const {
     return m_usError;
 }
@@ -50620,6 +53289,24 @@ inline s32 nUserSession::CPacket_S2C_PARTY_QUEST_PROGRESS_NOTICE::ReadPacket(CPa
                         }
                     }
                 }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_PARTY_SEARCH_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_PARTY_SEARCH_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_PartyList) != 0) {
+                m_bIsReceived = true;
+                return 1;
             }
         }
         return m_usError != 0;
@@ -50747,6 +53434,26 @@ inline s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_CHARGE_SALLY_COUNT_RES::Rea
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnRewardBoxId) != 0) {
+                if (::nPacket::Read(*pPacket, m_GatheringItemList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_PAWN_EXPEDITION_SALLY_RES::Error() const {
     return m_usError;
 }
@@ -50800,6 +53507,31 @@ inline s32 nUserSession::CPacket_S2C_PAWN_GOLDEN_REVIVE_RES::Result() const {
     return m_nResult;
 }
 
+inline u16 nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ReleasedRewardList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::Result() const {
+    return m_nResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::Error() const {
     return m_usError;
 }
@@ -50816,6 +53548,31 @@ inline s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::ReadPacket(
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_RewardList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::Result() const {
+    return m_nResult;
 }
 
 inline s32 nUserSession::CPacket_S2C_PAWN_LIKABILITY_UP_NTC::ReadPacket(CPacket* pPacket) {
@@ -50904,6 +53661,40 @@ inline s32 nUserSession::CPacket_S2C_PAWN_REVIVE_NOTICE::ReadPacket(CPacket* pPa
     } else {
         return 0;
     }
+}
+
+inline const char* nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::Address() const {
+    return m_wstrAddress;
+}
+
+inline nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES() {
+    m_usError = 0;
+    m_nResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_wstrAddress) != 0) {
+                if (::nPacket::Read(*pPacket, m_wstrToken) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline const char* nUserSession::CPacket_S2C_PHOTO_GET_AUTH_ADDRESS_RES::Token() const {
+    return m_wstrToken;
 }
 
 inline u16 nUserSession::CPacket_S2C_PING_RES::Error() const {
@@ -51314,6 +54105,38 @@ inline s32 nUserSession::CPacket_S2C_QUEST_ENABLE_NOTICE::ReadPacket(CPacket* pP
     }
 }
 
+inline nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::CPacket_S2C_QUEST_LOG_INFO_RES() {
+    m_usError = 0;
+    m_nResult = 0;
+    m_bIsReceived = false;
+}
+
+inline LightQuestClearListVec& nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::ClanQuestClearNumList() {
+    return m_ClanQuestClearNumList;
+}
+
+inline u16 nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ClanQuestClearNumList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::Result() const {
+    return m_nResult;
+}
+
 inline s32 nUserSession::CPacket_S2C_QUEST_MASTER_DATA_RELOAD_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         m_bIsReceived = true;
@@ -51556,6 +54379,20 @@ inline s32 nUserSession::CPacket_S2C_QUICK_PARTY_UNREADY_NTC::ReadPacket(CPacket
     }
 }
 
+inline s32 nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_RaidBossInfo.m_unRaidBossID) != 0) {
+            if (::nPacket::Read(*pPacket, m_RaidBossInfo.m_RegionInfoList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::CPacket_S2C_RAID_BOSS_NOTICE() {
     m_usError = 0;
     m_bIsReceived = false;
@@ -51567,6 +54404,28 @@ inline s32 nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::ReadPacket(CPacket* pPack
             if (::nPacket::Read(*pPacket, m_QuestContentsSituationInfoDetailList) != 0) {
                 m_bIsReceived = true;
                 return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline CRaidBossPlayStartData& nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::RaidBossPlayStartData() {
+    return m_RaidBossPlayStartData;
+}
+
+inline s32 nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_RaidBossPlayStartData.m_Common) != 0) {
+            if (::nPacket::Read(*pPacket, m_RaidBossPlayStartData.m_ClearTimePointBonusList) != 0) {
+                if (::nPacket::Read(*pPacket, m_RaidBossPlayStartData.m_RaidBossEnemyParam) != 0) {
+                    if (::nPacket::Read(*pPacket, m_RaidBossPlayStartData.m_HasRegionBreakRewardList) != 0) {
+                        m_bIsReceived = true;
+                        return 1;
+                    }
+                }
             }
         }
         return m_usError != 0;
@@ -51605,6 +54464,26 @@ inline s32 nUserSession::CPacket_S2C_RANDOM_STAGE_CLEAR_INFO_RES::ReadPacket(CPa
             if (::nPacket::Read(*pPacket, m_unStageID) != 0) {
                 m_bIsReceived = true;
                 return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unStageID) != 0) {
+                if (::nPacket::Read(*pPacket, m_Infos) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
             }
         }
         return m_usError != 0;
@@ -51810,6 +54689,97 @@ inline s32 nUserSession::CPacket_S2C_RELEASE_SET_QUEST_AREA_NOTICE::ReadPacket(C
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unWarpPointID) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::Result() const {
+    return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_RELEASE_WARP_POINT_RES::WarpPointID() const {
+    return m_unWarpPointID;
+}
+
+inline u16 nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unRemoveCharacterID) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::RemoveCharacterID() const {
+    return m_unRemoveCharacterID;
+}
+
+inline s32 nUserSession::CPacket_S2C_REMOVE_BLACK_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline u32 nUserSession::CPacket_S2C_REMOVE_FRIEND_NTC::CharacterId() const {
+    return m_unCharacterId;
+}
+
+inline s32 nUserSession::CPacket_S2C_REMOVE_FRIEND_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_REMOVE_FRIEND_RES::Result() const {
+    return m_nResult;
+}
+
 inline nUserSession::CPacket_S2C_RENTAL_PAWN_LOST_NOTICE::CPacket_S2C_RENTAL_PAWN_LOST_NOTICE() {
     m_usError = 0;
     m_unPawnID = 0;
@@ -51878,6 +54848,39 @@ inline s32 nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::ReadPacket(CPa
 }
 
 inline s32 nUserSession::CPacket_S2C_REPORT_SITE_GET_ADDRESS_RES::Result() const {
+    return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_RESERVE_SERVER_RES::Error() const {
+    return m_usError;
+}
+
+inline u16 nUserSession::CPacket_S2C_RESERVE_SERVER_RES::GameServerUniqueID() const {
+    return m_usGameServerUniqueID;
+}
+
+inline s32 nUserSession::CPacket_S2C_RESERVE_SERVER_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_usGameServerUniqueID) != 0) {
+                if (::nPacket::Read(*pPacket, m_ReserveInfoList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_RESERVE_SERVER_RES::Result() const {
     return m_nResult;
 }
 
@@ -52018,6 +55021,24 @@ inline s32 nUserSession::CPacket_S2C_SEND_LEADER_WAIT_ORDER_QUEST_LIST_RES::Read
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_SEND_TELL_MSG_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_CharacterBaseInfo) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_SERVER_UI_COMMAND_RES::Error() const {
     return m_usError;
 }
@@ -52059,6 +55080,19 @@ inline s32 nUserSession::CPacket_S2C_SET_ARISEN_PROFILE_RES::ReadPacket(CPacket*
             return 1;
         }
         return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_SET_CAPLINK_ACHIEVE_USER_STATE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_CaplinkAchievementID) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        } else {
+            return m_usError != 0;
+        }
     } else {
         return 0;
     }
@@ -52111,6 +55145,27 @@ inline s32 nUserSession::CPacket_S2C_SET_CONTEXT_BASE_NOTICE::ReadPacket(CPacket
             }
         }
         return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::CPacket_S2C_SET_CONTEXT_NOTICE() : m_usError(static_cast<u16>(0)) {
+    m_bIsReceived = false;
+}
+
+inline CContextSetInfo& nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::Context() {
+    return m_Context;
+}
+
+inline s32 nUserSession::CPacket_S2C_SET_CONTEXT_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_Context) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        } else {
+            return m_usError != 0;
+        }
     } else {
         return 0;
     }
@@ -52336,6 +55391,35 @@ inline s32 nUserSession::CPacket_S2C_SET_ONLINE_STATUS_RES::ReadPacket(CPacket* 
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ucResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_SetAcquirementParamList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline u8 nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::Result() const {
+    return m_ucResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_SET_PAWN_PROFILE_COMMENT_RES::Error() const {
     return m_usError;
 }
@@ -52368,6 +55452,38 @@ inline s32 nUserSession::CPacket_S2C_SET_PAWN_PROFILE_RES::ReadPacket(CPacket* p
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::PawnID() const {
+    return m_unPawnID;
+}
+
+inline s32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_SetAcquirementParamList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::Result() const {
+    return m_nResult;
+}
+
+inline MtTypedArray<CDataSetAcquirementParam>& nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::SetAcquirementParamList() {
+    return m_SetAcquirementParamList;
+}
+
 inline u16 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES::Error() const {
     return m_usError;
 }
@@ -52377,6 +55493,46 @@ inline s32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NAME_RES::ReadPacket(CPa
         if (::nPacket::Read(*pPacket, m_nResult) != 0) {
             m_bIsReceived = true;
             return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline MtTypedArray<CDataContextAcquirementData>& nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::AbilityDataList() {
+    return m_AbilityDataList;
+}
+
+inline u32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::CharacterId() const {
+    return m_unCharacterId;
+}
+
+inline s32 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_AbilityDataList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::PawnId() const {
+    return m_unPawnId;
+}
+
+inline s32 nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unPawnId) != 0) {
+            if (::nPacket::Read(*pPacket, m_AbilityDataList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
         }
         return m_usError != 0;
     } else {
@@ -52510,6 +55666,18 @@ inline s32 nUserSession::CPacket_S2C_START_CRAFT_RES::ReadPacket(CPacket* pPacke
     }
 }
 
+inline s32 nUserSession::CPacket_S2C_START_DEATH_PENALTY_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unRemainTime) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline s32 nUserSession::CPacket_S2C_START_DEATH_PENALTY_OTHER_NOTICE::ReadPacket(CPacket* pPacket) {
     if (::nPacket::Read(*pPacket, m_usError) != 0) {
         if (::nPacket::Read(*pPacket, m_unCharacterID) != 0) {
@@ -52520,6 +55688,50 @@ inline s32 nUserSession::CPacket_S2C_START_DEATH_PENALTY_OTHER_NOTICE::ReadPacke
     } else {
         return 0;
     }
+}
+
+inline u8 nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::ColorNo() const {
+    return m_ucColorNo;
+}
+
+inline u16 nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ucColorNo) != 0) {
+                if (::nPacket::Read(*pPacket, m_CurrentEquip) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_START_EQUIP_COLOR_CHANGE_RES::Result() const {
+    return m_nResult;
+}
+
+inline s32 nUserSession::CPacket_S2C_START_LANTERN_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unRemainTime) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_START_LANTERN_NOTICE::RemainTime() const {
+    return m_unRemainTime;
 }
 
 inline s32 nUserSession::CPacket_S2C_START_LANTERN_OTHER_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -52635,6 +55847,30 @@ inline s32 nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::Result() const {
     return m_nResult;
 }
 
+inline b8 nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::IsStart() const {
+    return m_bIsStart;
+}
+
+inline s32 nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_bIsStart) != 0) {
+                if (::nPacket::Read(*pPacket, m_ChangeList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::Result() const {
+    return m_nResult;
+}
+
 inline u16 nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::Error() const {
     return m_usError;
 }
@@ -52659,6 +55895,44 @@ inline s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::ReadPacket(CPacket*
 
 inline s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_DELETE_RES::Result() const {
     return m_nResult;
+}
+
+inline u16 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ullId) != 0) {
+                if (::nPacket::Read(*pPacket, m_AttachmentList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                }
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u16 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_MailInfo) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
 }
 
 inline u16 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_FOOT_RES::Error() const {
@@ -52693,6 +55967,63 @@ inline s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_HEAD_RES::ReadPacket(C
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_ullId) != 0) {
+                if (::nPacket::Read(*pPacket, m_MailTextInfo) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_TEXT_RES::Result() const {
+    return m_nResult;
+}
+
+inline s32 nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_MailInfo) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_TimeGainQuestPlayStartData.m_Common) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline CTimeGainQuestPlayStartData& nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::TimeGainQuestPlayStartData() {
+    return m_TimeGainQuestPlayStartData;
 }
 
 inline s32 nUserSession::CPacket_S2C_TIME_UPDATE_NOTICE::ReadPacket(CPacket* pPacket) {
@@ -52790,6 +56121,78 @@ inline s32 nUserSession::CPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES::Result() c
     return m_nResult;
 }
 
+inline nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE() {
+    m_usError = 0;
+    m_usUpdateType = 0;
+    m_bIsReceived = false;
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_usUpdateType) != 0) {
+            if (::nPacket::Read(*pPacket, m_UpdateItemList) != 0) {
+                if (::nPacket::Read(*pPacket, m_UpdateWallet) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline MtTypedArray<CDataItemUpdateResult>& nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::UpdateItemList() {
+    return m_UpdateItemList;
+}
+
+inline u16 nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::UpdateType() const {
+    return m_usUpdateType;
+}
+
+inline CWallet& nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::UpdateWallet() {
+    return m_UpdateWallet;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::CharacterId() const {
+    return m_unCharacterId;
+}
+
+inline CEditInfo& nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::EditInfo() {
+    return m_EditInfo;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::PawnId() const {
+    return m_unPawnId;
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_EDIT_PARAM_NOTICE::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unCharacterId) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnId) != 0) {
+                if (::nPacket::Read(*pPacket, m_EditInfo) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES::Error() const {
     return m_usError;
 }
@@ -52805,6 +56208,60 @@ inline s32 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_NAME_RES::ReadPacket(CP
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_unResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_EquipPreset) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::Result() const {
+    return m_unResult;
+}
+
+inline nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::CPacket_S2C_UPDATE_EXP_MODE_RES() {
+    m_usError = 0;
+    m_nResult = 0;
+    m_bIsReceived = false;
+}
+
+inline u16 nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::Error() const {
+    return m_usError;
+}
+
+inline MtTypedArray<CDataJobPlayPoint>& nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::PlayPointList() {
+    return m_PlayPointList;
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_PlayPointList) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::Result() const {
+    return m_nResult;
 }
 
 inline u16 nUserSession::CPacket_S2C_UPDATE_HIDE_CHARACTER_HEAD_ARMOR_RES::Error() const {
@@ -52891,6 +56348,28 @@ inline s32 nUserSession::CPacket_S2C_UPDATE_MATCHING_PROFILE_NOTICE::ReadPacket(
     }
 }
 
+inline u16 nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::Error() const {
+    return m_usError;
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unGP) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            }
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES::Result() const {
+    return m_nResult;
+}
+
 inline u32 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::PawnID() const {
     return m_unPawnID;
 }
@@ -52907,6 +56386,43 @@ inline s32 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_NOTICE::ReadPacke
     } else {
         return 0;
     }
+}
+
+inline u16 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::Error() const {
+    return m_usError;
+}
+
+inline u32 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::PawnID() const {
+    return m_unPawnID;
+}
+
+inline MtTypedArray<CDataPawnReaction>& nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::PawnReactionList() {
+    return m_PawnReactionList;
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_nResult) != 0) {
+            if (::nPacket::Read(*pPacket, m_unPawnID) != 0) {
+                if (::nPacket::Read(*pPacket, m_PawnReactionList) != 0) {
+                    m_bIsReceived = true;
+                    return 1;
+                } else {
+                    return m_usError != 0;
+                }
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline s32 nUserSession::CPacket_S2C_UPDATE_PAWN_REACTION_LIST_RES::Result() const {
+    return m_nResult;
 }
 
 inline u16 nUserSession::CPacket_S2C_UPDATE_PAWN_SHARE_RANGE_RES::Error() const {
@@ -52973,6 +56489,20 @@ inline s32 nUserSession::CPacket_S2C_UPDATE_REVIVE_POINT_NOTICE::ReadPacket(CPac
     } else {
         return 0;
     }
+}
+
+inline s32 nUserSession::CPacket_S2C_URL_GET_LIST_RES::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) == 0) {
+        return 0;
+    }
+    if (::nPacket::Read(*pPacket, m_nResult) == 0 || ::nPacket::Read(*pPacket, m_URLInfoList) == 0) {
+        if (m_usError == 0) {
+            return 0;
+        }
+    } else {
+        m_bIsReceived = true;
+    }
+    return 1;
 }
 
 inline s32 nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::ReadPacket(CPacket* pPacket) {
@@ -53103,6 +56633,31 @@ inline s32 nUserSession::CPacket_S2C_WARP_RES::ReadPacket(CPacket* pPacket) {
     } else {
         return 0;
     }
+}
+
+inline s32 nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_WeatherLoop) != 0) {
+            if (::nPacket::Read(*pPacket, m_WeatherSchedule) != 0) {
+                m_bIsReceived = true;
+                return 1;
+            } else {
+                return m_usError != 0;
+            }
+        } else {
+            return m_usError != 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+inline const MtTypedArray<CDataWeatherLoop>& nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::WeatherLoop() const {
+    return m_WeatherLoop;
+}
+
+inline MtTypedArray<CDataWeatherSchedule>& nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::WeatherSchedule() {
+    return m_WeatherSchedule;
 }
 
 inline s32 nUserSession::CPacket_S2C_WEATHER_UPDATE_NOTICE::ReadPacket(CPacket* pPacket) {

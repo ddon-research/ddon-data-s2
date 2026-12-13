@@ -1,10 +1,8 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <string.h>
 #include "cpSequenceCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -25,11 +23,6 @@ const MtDTI& cpSequenceCtrl::getDTI() const {
 
 void* cpSequenceCtrl::operator new(size_t sz, u32 align) {
     return cpSequenceCtrl::getAllocator()->memAlloc(sz, align, cpSequenceCtrl::DTI.getID());
-}
-
-cpSequenceCtrl::cpSequenceCtrl() {
-    DDON_STUB("cpSequenceCtrl::cpSequenceCtrl")
-    /* stub */
 }
 
 cpSequenceCtrl::~cpSequenceCtrl() {
@@ -180,8 +173,7 @@ inline cpSequenceCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cpSequenceCtrl::MyDTI cpSequenceCtrl::DTI("cpSequenceCtrl", &::cpComponent::DTI, 1120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpSequenceCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpSequenceCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpSequenceCtrl::MyDTI::newInstance() const {
+    return new (16u) cpSequenceCtrl;
 }
 

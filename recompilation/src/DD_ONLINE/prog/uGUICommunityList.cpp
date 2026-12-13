@@ -465,18 +465,12 @@ void uGUICommunityList::loop() {
     }
 }
 
-__attribute__((weak)) MtObject* uGUICommunityList::MyDTI::newInstance() const {
-    DDON_STUB("uGUICommunityList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICommunityList::MyDTI::newInstance() const {
+    return new (16u) uGUICommunityList(0u, 15u, 0u, false);
 }
 
 const MtDTI& uGUICommunityList::cTabData::getDTI() const {
     return uGUICommunityList::cTabData::DTI;
-}
-
-uGUICommunityList::cTabData::cTabData() {
-    DDON_STUB("uGUICommunityList::cTabData::cTabData")
-    /* stub */
 }
 
 __attribute__((noinline)) uGUICommunityList::cTabData::~cTabData() {
@@ -615,9 +609,8 @@ inline uGUICommunityList::cTabData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 uGUICommunityList::cTabData::MyDTI uGUICommunityList::cTabData::DTI("uGUICommunityList::cTabData", &::MtObject::DTI, 2320ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICommunityList::cTabData::MyDTI::newInstance() const {
-    DDON_STUB("uGUICommunityList::cTabData::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICommunityList::cTabData::MyDTI::newInstance() const {
+    return new (16u) uGUICommunityList::cTabData;
 }
 
 const MtDTI& uGUICommunityList::cTabDataInData::getDTI() const {

@@ -1659,9 +1659,8 @@ inline sSoundExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 sSoundExt::MyDTI sSoundExt::DTI("sSoundExt", &::sSound::DTI, 0x483E0ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sSoundExt::MyDTI::newInstance() const {
-    DDON_STUB("sSoundExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sSoundExt::MyDTI::newInstance() const {
+    return new (16u) sSoundExt(0u, 0u, static_cast<sSound::SOUNDDRIVER_INIT_PARAM*>(nullptr));
 }
 
 const MtDTI& sSoundExt::cVoiceRequest::getDTI() const {

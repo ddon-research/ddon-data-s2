@@ -3507,14 +3507,6 @@ inline void* CDataContentsPlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataContentsPlayStartData::CDataContentsPlayStartData() {
-    this->m_ucStartPos = 0;
-    this->m_unQuestId = 0;
-    this->m_unBaseLevel = 0;
-    this->m_unKeyId = 0;
-    this->m_unQuestScheduleId = 0;
-}
-
 inline void* CDataCycleContentsExtraReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -4284,6 +4276,14 @@ inline CDataWorldManageQuestOrderList::CDataWorldManageQuestOrderList() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataContentsPlayStartData::CDataContentsPlayStartData() {
+    m_unKeyId = 0;
+    m_unQuestScheduleId = 0;
+    m_unQuestId = 0;
+    m_unBaseLevel = 0;
+    m_ucStartPos = 0;
+}
+
 inline CDataCycleContentsPlayEnd::CDataCycleContentsPlayEnd() {
     m_unGold = 0;
     m_unExp = 0;
@@ -4305,6 +4305,22 @@ inline CDataCycleContentsPlayEnd::CDataCycleContentsPlayEnd() {
     m_bHasRegionBreakReward = false;
     m_bIsUpdateTechnicalScore = false;
     m_bIsCreateRanking = false;
+}
+
+inline CDataQuestListDetail::CDataQuestListDetail() {
+    m_unAreaId = 0;
+    m_unDetailMsgId = 0;
+    m_unBaseAreaPoint = 0;
+    m_unBaseExp = 0;
+    m_unBaseGold = 0;
+    m_unBaseRim = 0;
+    m_usExpRatio = 100;
+    m_usGoldRatio = 100;
+    m_usRimRatio = 100;
+    m_usLeaderCompleteNum = 0;
+    m_usRepeatRewardType = 0;
+    m_ucRepeatRewardValue = 0;
+    m_ucRepeatRewardCompleteNum = 0;
 }
 
 inline MtAllocator* CDataAreaBonus::getAllocator() {
@@ -5357,6 +5373,16 @@ template <> inline int nPacket::Read<CDataHasRegionBreakReward>(CPacket& packet,
     return ::nPacket::Read(packet, d.m_ucRegionNo) != 0;
 }
 
+template <> inline int nPacket::Write<CDataOrderConditionInfo>(CPacket& packet, const CDataOrderConditionInfo& d) {
+    if (::nPacket::Write(packet, d.m_unQuestScheduleId) != 0) {
+        if (::nPacket::Write(packet, d.m_bCanProgress) != 0) {
+            *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+            return 1;
+        }
+    }
+    return 0;
+}
+
 template <> inline int nPacket::Read<CDataOrderConditionInfo>(CPacket& packet, CDataOrderConditionInfo& d) {
     if (::nPacket::Read(packet, d.m_unQuestScheduleId) != 0) {
         return ::nPacket::Read(packet, d.m_bCanProgress) != 0;
@@ -5398,4 +5424,18 @@ inline int nPacket::Read<CDataQuestPartyBonusInfo>(CPacket& packet, CDataQuestPa
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataOrderConditionInfo>(CPacket& packet, const MtTypedArray<CDataOrderConditionInfo>& mtar) {
+    u32 num = mtar.mLength;
+    if (num > mtar.mBufsiz) {
+        return 0;
+    }
+    int ret = ::nPacket::Write(packet, num);
+    if (ret > 0) {
+        for (u32 i = 0; i < num; i++) {
+            ::nPacket::Write(packet, *mtar[i]);
+        }
+    }
+    return ret;
 }

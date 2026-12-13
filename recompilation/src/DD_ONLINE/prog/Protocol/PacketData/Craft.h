@@ -1045,6 +1045,21 @@ inline int nPacket::Read<CDataCraftProgress>(CPacket& packet, CDataCraftProgress
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataCraftProductInfo>(CPacket& packet, CDataCraftProductInfo& d) {
+    if (::nPacket::Read(packet, d.m_unItemID) != 0) {
+        if (::nPacket::Read(packet, d.m_unItemNum) != 0) {
+            if (::nPacket::Read(packet, d.m_ucPlusValue) != 0) {
+                if (::nPacket::Read(packet, d.m_unExp) != 0) {
+                    if (::nPacket::Read(packet, d.m_unExtraBonus) != 0) {
+                        return ::nPacket::Read(packet, d.m_bIsGreatSuccess) != 0;
+                    }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 template <> inline int nPacket::Read<CDataMDataCraftMaterial>(CPacket& packet, CDataMDataCraftMaterial& d) {
     if (::nPacket::Read(packet, d.m_unItemID) != 0) {
         if (::nPacket::Read(packet, d.m_unNum) != 0) {
@@ -1105,6 +1120,24 @@ template <> inline int nPacket::Read<CDataCraftSkillAnalyzeResult>(CPacket& pack
                 return ::nPacket::Read(packet, d.m_unValue2) != 0;
             }
         }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataEquipSlot>(CPacket& packet, CDataEquipSlot& d) {
+    if (::nPacket::Read(packet, d.m_unCharacterId) != 0) {
+        if (::nPacket::Read(packet, d.m_unPawnId) != 0) {
+            if (::nPacket::Read(packet, d.m_ucEquipType) != 0) {
+                return ::nPacket::Read(packet, d.m_ucEquipSlotNo) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataCurrentEquipInfo>(CPacket& packet, CDataCurrentEquipInfo& d) {
+    if (::nPacket::Read(packet, d.m_wstrItemUID) != 0) {
+        return ::nPacket::Read(packet, d.m_EquipSlot) != 0;
     }
     return 0;
 }

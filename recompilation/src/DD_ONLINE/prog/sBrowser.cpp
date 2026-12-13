@@ -25,10 +25,8 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/nDrawBuffer.h"
-#include "../../XFramework/nDrawRasterizerState.h"
 #include "../../XFramework/nDrawResource.h"
 #include "../../XFramework/nDrawTexture.h"
-#include "../../XFramework/nDrawVertexBuffer.h"
 #include "../../XFramework/rGUIFont.h"
 #include "../../XFramework/rTexture.h"
 #include "sArchiveManager.h"
@@ -36,7 +34,6 @@
 #include "sGUIExt.h"
 #include "sKeyboardInterface.h"
 #include "../../XFramework/sRender.h"
-#include "../../XFramework/sUnit.h"
 #include "../middleware/snj_browser_ps3/sdk/wave/target/win32/snj_browser.h"
 #include "../middleware/snj_browser_ps3/sdk/wave/target/win32/snj_browser_common.h"
 #include "../../generated/shared/texture.h"
@@ -56,11 +53,6 @@ const MtDTI& sBrowser::getDTI() const {
 
 void* sBrowser::operator new(size_t sz, u32 align) {
     return sBrowser::getAllocator()->memAlloc(sz, align, sBrowser::DTI.getID());
-}
-
-sBrowser::sBrowser() {
-    DDON_STUB("sBrowser::sBrowser")
-    /* stub */
 }
 
 __attribute__((noinline)) sBrowser::~sBrowser() {
@@ -372,9 +364,8 @@ inline sBrowser::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 sBrowser::MyDTI sBrowser::DTI("sBrowser", &::cSystem::DTI, 43496ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sBrowser::MyDTI::newInstance() const {
-    DDON_STUB("sBrowser::MyDTI::newInstance")
-    return nullptr;
+MtObject* sBrowser::MyDTI::newInstance() const {
+    return new (16u) sBrowser;
 }
 
 template MtTypedArray<cBrowserRequest>::~MtTypedArray();

@@ -273,9 +273,8 @@ inline uGUIPopPartyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 uGUIPopPartyList::MyDTI uGUIPopPartyList::DTI("uGUIPopPartyList", &::uGUIBase::DTI, 8880ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopPartyList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopPartyList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopPartyList::MyDTI::newInstance() const {
+    return new (16u) uGUIPopPartyList(uGUIPopPartyList::PR_PLAYER_SEARCH);
 }
 
 const MtDTI& uGUIPopPartyList::cJob::getDTI() const {

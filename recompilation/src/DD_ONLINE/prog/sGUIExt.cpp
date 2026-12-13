@@ -6904,7 +6904,7 @@ alignas(4) unsigned char sGUIExt_CRAFT_COLOR_BLACK_bytes[4] __asm__("_ZN7sGUIExt
 
 alignas(16) unsigned char sGUIExt_NPC_QUEST_INFO_POS_bytes[16] __asm__("_ZN7sGUIExt18NPC_QUEST_INFO_POSE") = {0x00, 0x00, 0xc2, 0x42, 0x00, 0x00, 0xe4, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 
-__attribute__((weak)) MtObject* sGUIExt::MyDTI::newInstance() const {
+MtObject* sGUIExt::MyDTI::newInstance() const {
     return new (16u) sGUIExt;
 }
 
@@ -7009,9 +7009,8 @@ inline sGUIExt::cRatingEmoteInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 sGUIExt::cRatingEmoteInfo::MyDTI sGUIExt::cRatingEmoteInfo::DTI("sGUIExt::cRatingEmoteInfo", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sGUIExt::cRatingEmoteInfo::MyDTI::newInstance() const {
-    DDON_STUB("sGUIExt::cRatingEmoteInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGUIExt::cRatingEmoteInfo::MyDTI::newInstance() const {
+    return new (16u) sGUIExt::cRatingEmoteInfo;
 }
 
 const MtDTI& sGUIExt::cChat::getDTI() const {
@@ -7173,11 +7172,6 @@ __attribute__((weak)) void sGUIExt::cDivItemIcon::cItemIcon::loadTexture() {
 
 const MtDTI& sGUIExt::cMap::getDTI() const {
     return sGUIExt::cMap::DTI;
-}
-
-sGUIExt::cMap::cMap() {
-    DDON_STUB("sGUIExt::cMap::cMap")
-    /* stub */
 }
 
 sGUIExt::cMap::~cMap() {
@@ -7789,9 +7783,8 @@ inline sGUIExt::cMap::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 sGUIExt::cMap::MyDTI sGUIExt::cMap::DTI("sGUIExt::cMap", &::MtObject::DTI, 976ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sGUIExt::cMap::MyDTI::newInstance() const {
-    DDON_STUB("sGUIExt::cMap::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGUIExt::cMap::MyDTI::newInstance() const {
+    return new (16u) sGUIExt::cMap;
 }
 
 sGUIExt::cMap::cMapGrid::~cMapGrid() {
@@ -7835,11 +7828,6 @@ MtObject* sGUIExt::cMap::cMarkerSave::MyDTI::newInstance() const {
 
 const MtDTI& sGUIExt::cSCM::getDTI() const {
     return sGUIExt::cSCM::DTI;
-}
-
-sGUIExt::cSCM::cSCM() {
-    DDON_STUB("sGUIExt::cSCM::cSCM")
-    /* stub */
 }
 
 __attribute__((noinline)) sGUIExt::cSCM::~cSCM() {
@@ -8063,18 +8051,12 @@ inline sGUIExt::cSCM::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 sGUIExt::cSCM::MyDTI sGUIExt::cSCM::DTI("sGUIExt::cSCM", &::MtObject::DTI, 688ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sGUIExt::cSCM::MyDTI::newInstance() const {
-    DDON_STUB("sGUIExt::cSCM::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGUIExt::cSCM::MyDTI::newInstance() const {
+    return new (16u) sGUIExt::cSCM;
 }
 
 const MtDTI& sGUIExt::cChatMacro::getDTI() const {
     return sGUIExt::cChatMacro::DTI;
-}
-
-sGUIExt::cChatMacro::cChatMacro() {
-    DDON_STUB("sGUIExt::cChatMacro::cChatMacro")
-    /* stub */
 }
 
 __attribute__((noinline)) sGUIExt::cChatMacro::~cChatMacro() {
@@ -8549,9 +8531,8 @@ inline sGUIExt::cChatMacro::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 sGUIExt::cChatMacro::MyDTI sGUIExt::cChatMacro::DTI("sGUIExt::cChatMacro", &::MtObject::DTI, 1920ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sGUIExt::cChatMacro::MyDTI::newInstance() const {
-    DDON_STUB("sGUIExt::cChatMacro::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGUIExt::cChatMacro::MyDTI::newInstance() const {
+    return new (16u) sGUIExt::cChatMacro;
 }
 
 const MtDTI& sGUIExt::cJpegDecode::getDTI() const {

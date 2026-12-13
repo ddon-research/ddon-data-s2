@@ -76,11 +76,6 @@ void* cOmControl::operator new(size_t sz, u32 align) {
     return cOmControl::getAllocator()->memAlloc(sz, align, cOmControl::DTI.getID());
 }
 
-cOmControl::cOmControl() {
-    DDON_STUB("cOmControl::cOmControl")
-    /* stub */
-}
-
 __attribute__((noinline)) cOmControl::~cOmControl() {
     DDON_STUB("cOmControl::~cOmControl")
     /* stub */
@@ -518,18 +513,12 @@ inline cOmControl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cOmControl::MyDTI cOmControl::DTI("cOmControl", &::MtObject::DTI, 928ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cOmControl::MyDTI::newInstance() const {
-    DDON_STUB("cOmControl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cOmControl::MyDTI::newInstance() const {
+    return new (16u) cOmControl;
 }
 
 const MtDTI& cOmControl::InputLot::getDTI() const {
     return cOmControl::InputLot::DTI;
-}
-
-cOmControl::InputLot::InputLot() {
-    DDON_STUB("cOmControl::InputLot::InputLot")
-    /* stub */
 }
 
 cOmControl::InputLot::~InputLot() {
@@ -539,9 +528,8 @@ inline cOmControl::InputLot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 cOmControl::InputLot::MyDTI cOmControl::InputLot::DTI("cOmControl::InputLot", &::MtObject::DTI, 656ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cOmControl::InputLot::MyDTI::newInstance() const {
-    DDON_STUB("cOmControl::InputLot::MyDTI::newInstance")
-    return nullptr;
+MtObject* cOmControl::InputLot::MyDTI::newInstance() const {
+    return new (16u) cOmControl::InputLot;
 }
 
 const MtDTI& cOmTreeControl::getDTI() const {

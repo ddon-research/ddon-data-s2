@@ -87,11 +87,6 @@ void* cpCorePointCtrl::operator new(size_t sz, u32 align) {
     return cpCorePointCtrl::getAllocator()->memAlloc(sz, align, cpCorePointCtrl::DTI.getID());
 }
 
-cpCorePointCtrl::cpCorePointCtrl() {
-    DDON_STUB("cpCorePointCtrl::cpCorePointCtrl")
-    /* stub */
-}
-
 cpCorePointCtrl::~cpCorePointCtrl() {
 }
 
@@ -516,7 +511,7 @@ inline cpCorePointCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cpCorePointCtrl::MyDTI cpCorePointCtrl::DTI("cpCorePointCtrl", &::cpComponent::DTI, 784ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpCorePointCtrl::MyDTI::newInstance() const {
+MtObject* cpCorePointCtrl::MyDTI::newInstance() const {
     return new (16u) cpCorePointCtrl;
 }
 

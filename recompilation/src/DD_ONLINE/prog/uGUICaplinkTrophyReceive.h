@@ -317,6 +317,17 @@ inline void uGUICaplinkTrophyReceive::clearRequest(u32 flag) {
     this->mRequestFlag = this->mRequestFlag & 0xFFFFFFFEu;
 }
 
+inline uGUICaplinkTrophyReceive::stVariable::stVariable() {
+    this->mParam_ofst_caption_y = 0;
+    this->mParam_cr_list_x = 0;
+    this->mParam_ofst_star_x = 0;
+    this->mParam_size_difficulty_y = 0;
+    this->mParam_ofst_rewarditem_y = 0;
+    this->mParam_size_caption_y = 0;
+    this->mParam_ofst_list_item_x = 0;
+    this->mParam_ofst_list_y = 0;
+}
+
 inline void* uGUICaplinkTrophyReceive::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -547,7 +547,7 @@ uGUIMissionResult::MyDTI uGUIMissionResult::DTI("uGUIMissionResult", &::uGUIBase
 
 alignas(4) unsigned char uGUIMissionResult_mChargeEffectTable_bytes[12] __asm__("_ZN17uGUIMissionResult18mChargeEffectTableE") = {0x18, 0x00, 0x00, 0x00, 0x27, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00};
 
-__attribute__((weak)) MtObject* uGUIMissionResult::MyDTI::newInstance() const {
+MtObject* uGUIMissionResult::MyDTI::newInstance() const {
     return new (16u) uGUIMissionResult;
 }
 

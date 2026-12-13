@@ -227,11 +227,6 @@ void* sWeatherManager::operator new(size_t sz, u32 align) {
     return sWeatherManager::getAllocator()->memAlloc(sz, align, sWeatherManager::DTI.getID());
 }
 
-sWeatherManager::sWeatherManager() {
-    DDON_STUB("sWeatherManager::sWeatherManager")
-    /* stub */
-}
-
 __attribute__((noinline)) sWeatherManager::~sWeatherManager() {
     DDON_STUB("sWeatherManager::~sWeatherManager")
     /* stub */
@@ -1480,7 +1475,7 @@ sWeatherManager::MyDTI sWeatherManager::DTI("sWeatherManager", &::cSystem::DTI, 
 
 sWeatherManager* sWeatherManager::mpInstance;
 
-__attribute__((weak)) MtObject* sWeatherManager::MyDTI::newInstance() const {
+MtObject* sWeatherManager::MyDTI::newInstance() const {
     return new (16u) sWeatherManager;
 }
 

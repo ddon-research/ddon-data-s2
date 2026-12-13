@@ -46,11 +46,6 @@ void* uModel::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uModel::DTI)->memAlloc(sz, align, uModel::DTI.mID);
 }
 
-uModel::uModel() {
-    DDON_STUB("uModel::uModel")
-    /* stub */
-}
-
 __attribute__((noinline)) uModel::~uModel() {
     DDON_STUB("uModel::~uModel")
     /* stub */
@@ -483,9 +478,8 @@ inline uModel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 
 uModel::MyDTI uModel::DTI("uModel", &::uBaseModel::DTI, 8032ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uModel::MyDTI::newInstance() const {
-    DDON_STUB("uModel::MyDTI::newInstance")
-    return nullptr;
+MtObject* uModel::MyDTI::newInstance() const {
+    return new (16u) uModel;
 }
 
 const MtDTI& uModel::Joint::getDTI() const {

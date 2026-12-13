@@ -35,11 +35,6 @@ void* MtNetRanking::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(MtNetRanking::DTI)->memAlloc(sz, align, MtNetRanking::DTI.mID);
 }
 
-MtNetRanking::MtNetRanking() {
-    DDON_STUB("MtNetRanking::MtNetRanking")
-    /* stub */
-}
-
 MtNetRanking::MtNetRanking(MtNetContext* context) {
     DDON_STUB("MtNetRanking::MtNetRanking")
     /* stub */
@@ -261,9 +256,8 @@ inline MtNetRanking::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 MtNetRanking::MyDTI MtNetRanking::DTI("MtNetRanking", &::MtNetObject::DTI, 0x16E38ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtNetRanking::MyDTI::newInstance() const {
-    DDON_STUB("MtNetRanking::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtNetRanking::MyDTI::newInstance() const {
+    return new (16u) MtNetRanking;
 }
 
 MtNetRanking::ScoreList::~ScoreList() {

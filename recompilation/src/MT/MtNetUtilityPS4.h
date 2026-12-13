@@ -607,8 +607,14 @@ inline void* MtNet::Utility::PS4::Match::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline MtNet::Utility::PS4::Match::Match() {
+}
+
 inline void* MtNet::Utility::PS4::MtNetString::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline MtNet::Utility::PS4::MtNetString::MtNetString() {
 }
 
 inline void* MtNet::Utility::PS4::MtNetThread::operator new(size_t sz, void* p_addr) {
@@ -633,6 +639,10 @@ inline void* MtNet::Utility::PS4::BlockList::operator new(size_t sz, u32 align) 
 
 inline void MtNet::Utility::PS4::Match::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtNet::Utility::PS4::Match::DTI)->memFree(p_addr);
+}
+
+inline void* MtNet::Utility::PS4::MtNetString::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::MtNet::Utility::PS4::MtNetString::DTI)->memAlloc(sz, align, ::MtNet::Utility::PS4::MtNetString::DTI.::MtDTI::mID);
 }
 
 inline void MtNet::Utility::PS4::MtNetString::operator delete(void* p_addr) {

@@ -50,11 +50,6 @@ void* cDDMaterialCtrl::operator new(size_t sz, u32 align) {
     return cDDMaterialCtrl::getAllocator()->memAlloc(sz, align, cDDMaterialCtrl::DTI.getID());
 }
 
-cDDMaterialCtrl::cDDMaterialCtrl() {
-    DDON_STUB("cDDMaterialCtrl::cDDMaterialCtrl")
-    /* stub */
-}
-
 __attribute__((noinline)) cDDMaterialCtrl::~cDDMaterialCtrl() {
     DDON_STUB("cDDMaterialCtrl::~cDDMaterialCtrl")
     /* stub */
@@ -337,7 +332,7 @@ inline cDDMaterialCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cDDMaterialCtrl::MyDTI cDDMaterialCtrl::DTI("cDDMaterialCtrl", &::MtObject::DTI, 4784ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::MyDTI::newInstance() const {
+MtObject* cDDMaterialCtrl::MyDTI::newInstance() const {
     return new (16u) cDDMaterialCtrl;
 }
 
@@ -2362,18 +2357,12 @@ const MtDTI& cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::getDTI() cons
     return cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::cShaderDataMaterialEnchantCraftFire() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::cShaderDataMaterialEnchantCraftFire")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::MyDTI cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::DTI("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::getDTI() const {
@@ -2422,63 +2411,40 @@ const MtDTI& cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::getDTI() const
     return cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::cShaderDataMaterialEnchantCraftIce() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::cShaderDataMaterialEnchantCraftIce")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::MyDTI cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::DTI("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::getDTI() const {
     return cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::cShaderDataMaterialEnchantCraftThunder() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::cShaderDataMaterialEnchantCraftThunder")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::MyDTI cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::DTI("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::getDTI() const {
     return cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::cShaderDataMaterialEnchantCraftHoly() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::cShaderDataMaterialEnchantCraftHoly")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::MyDTI cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::DTI("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::getDTI() const {
     return cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::DTI;
-}
-
-cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::cShaderDataMaterialEnchantCraftDark() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::cShaderDataMaterialEnchantCraftDark")
-    /* stub */
 }
 
 __attribute__((weak)) void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::setCommonState(cDDMaterialCtrl::TitleMaterial* pm, rModel* pBaseModel, const u32 index) {
@@ -2490,9 +2456,8 @@ inline cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::MyDTI::MyDTI(MT_CTS
 
 cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::MyDTI cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::DTI("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark", &::cDDMaterialCtrl::cShaderDataMaterial::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::getDTI() const {
@@ -2566,18 +2531,12 @@ const MtDTI& cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::getDTI() cons
     return cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::cShaderDataMaterialElementEnemyFire() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::cShaderDataMaterialElementEnemyFire")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::MyDTI cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::DTI("cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire", &::cDDMaterialCtrl::cShaderDataMaterialElementEnemy::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialElementEnemy::getDTI() const {
@@ -2623,72 +2582,48 @@ const MtDTI& cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::getDTI() const
     return cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::cShaderDataMaterialElementEnemyIce() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::cShaderDataMaterialElementEnemyIce")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::MyDTI cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::DTI("cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce", &::cDDMaterialCtrl::cShaderDataMaterialElementEnemy::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::getDTI() const {
     return cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::cShaderDataMaterialElementEnemyThunder() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::cShaderDataMaterialElementEnemyThunder")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::MyDTI cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::DTI("cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder", &::cDDMaterialCtrl::cShaderDataMaterialElementEnemy::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::getDTI() const {
     return cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::cShaderDataMaterialElementEnemyHoly() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::cShaderDataMaterialElementEnemyHoly")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::MyDTI cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::DTI("cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly", &::cDDMaterialCtrl::cShaderDataMaterialElementEnemy::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::getDTI() const {
     return cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::DTI;
 }
 
-cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::cShaderDataMaterialElementEnemyDark() {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::cShaderDataMaterialElementEnemyDark")
-    /* stub */
-}
-
 inline cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::MyDTI cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::DTI("cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark", &::cDDMaterialCtrl::cShaderDataMaterialElementEnemy::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::MyDTI::newInstance() const {
-    DDON_STUB("cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::MyDTI::newInstance")
-    return nullptr;
+MtObject* cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::MyDTI::newInstance() const {
+    return new (16u) cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark;
 }
 
 const MtDTI& cDDMaterialCtrl::cShaderDataMaterialOmBlink::getDTI() const {

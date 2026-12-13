@@ -637,6 +637,10 @@ inline void* uSpotShadow::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* uPointShadow::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uPointShadow::DTI)->memAlloc(sz, align, ::uPointShadow::DTI.::MtDTI::mID);
+}
+
 inline void uPointShadow::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uPointShadow::DTI)->memFree(p_addr);
 }
@@ -647,6 +651,10 @@ inline void uShadow::operator delete(void* p_addr) {
 
 inline void uShadow::cHardwareDispCtrlShadow::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uShadow::cHardwareDispCtrlShadow::DTI)->memFree(p_addr);
+}
+
+inline void* uSpotShadow::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uSpotShadow::DTI)->memAlloc(sz, align, ::uSpotShadow::DTI.::MtDTI::mID);
 }
 
 inline void uSpotShadow::operator delete(void* p_addr) {

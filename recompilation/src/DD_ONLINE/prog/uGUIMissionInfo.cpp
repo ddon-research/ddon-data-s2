@@ -461,7 +461,7 @@ inline uGUIMissionInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIMissionInfo::MyDTI uGUIMissionInfo::DTI("uGUIMissionInfo", &::uGUIsMenuBase::DTI, 5264ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMissionInfo::MyDTI::newInstance() const {
+MtObject* uGUIMissionInfo::MyDTI::newInstance() const {
     return new (16u) uGUIMissionInfo;
 }
 

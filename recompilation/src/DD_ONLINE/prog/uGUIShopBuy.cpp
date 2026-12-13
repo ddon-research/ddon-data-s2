@@ -1155,7 +1155,7 @@ inline uGUIShopBuy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uGUIShopBuy::MyDTI uGUIShopBuy::DTI("uGUIShopBuy", &::uGUIBase::DTI, 0xFF0ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIShopBuy::MyDTI::newInstance() const {
+MtObject* uGUIShopBuy::MyDTI::newInstance() const {
     return new (16u) uGUIShopBuy;
 }
 

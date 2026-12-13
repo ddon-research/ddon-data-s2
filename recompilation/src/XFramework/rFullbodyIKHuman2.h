@@ -157,6 +157,10 @@ inline void* rFullbodyIKHuman2::JointAssign::operator new(size_t sz, void* p_add
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* rFullbodyIKHuman2::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rFullbodyIKHuman2::DTI)->memAlloc(sz, align, ::rFullbodyIKHuman2::DTI.::MtDTI::mID);
+}
+
 inline void rFullbodyIKHuman2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rFullbodyIKHuman2::DTI)->memFree(p_addr);
 }

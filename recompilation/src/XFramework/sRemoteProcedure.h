@@ -229,6 +229,10 @@ inline sRemoteProcedure::cTemporaryRemoteCall::cTemporaryRemoteCall() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* sRemoteProcedure::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sRemoteProcedure::DTI)->memAlloc(sz, align, ::sRemoteProcedure::DTI.::MtDTI::mID);
+}
+
 inline void sRemoteProcedure::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sRemoteProcedure::DTI)->memFree(p_addr);
 }

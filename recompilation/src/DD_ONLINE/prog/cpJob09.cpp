@@ -149,11 +149,6 @@ void* cpJob09::operator new(size_t sz, u32 align) {
     return cpJob09::getAllocator()->memAlloc(sz, align, cpJob09::DTI.getID());
 }
 
-cpJob09::cpJob09() {
-    DDON_STUB("cpJob09::cpJob09")
-    /* stub */
-}
-
 cpJob09::~cpJob09() {
     // Approximate from the ELF
 }
@@ -1566,9 +1561,8 @@ inline cpJob09::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 cpJob09::MyDTI cpJob09::DTI("cpJob09", &::cpJobBase::DTI, 544ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpJob09::MyDTI::newInstance() const {
-    DDON_STUB("cpJob09::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpJob09::MyDTI::newInstance() const {
+    return new (16u) cpJob09;
 }
 
 const MtDTI& cpJob09::cAlchemyEvaluationData::getDTI() const {

@@ -452,7 +452,7 @@ inline uGUIGauge::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 uGUIGauge::MyDTI uGUIGauge::DTI("uGUIGauge", &::uGUIBase::DTI, 7072ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGauge::MyDTI::newInstance() const {
+MtObject* uGUIGauge::MyDTI::newInstance() const {
     return new (16u) uGUIGauge;
 }
 

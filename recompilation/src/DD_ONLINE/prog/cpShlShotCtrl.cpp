@@ -54,11 +54,6 @@ void* cpShlShotCtrl::operator new(size_t sz, u32 align) {
     return cpShlShotCtrl::getAllocator()->memAlloc(sz, align, cpShlShotCtrl::DTI.getID());
 }
 
-cpShlShotCtrl::cpShlShotCtrl() {
-    DDON_STUB("cpShlShotCtrl::cpShlShotCtrl")
-    /* stub */
-}
-
 __attribute__((noinline)) cpShlShotCtrl::~cpShlShotCtrl() {
     DDON_STUB("cpShlShotCtrl::~cpShlShotCtrl")
     /* stub */
@@ -164,7 +159,7 @@ inline cpShlShotCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cpShlShotCtrl::MyDTI cpShlShotCtrl::DTI("cpShlShotCtrl", &::cpComponent::DTI, 352ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpShlShotCtrl::MyDTI::newInstance() const {
+MtObject* cpShlShotCtrl::MyDTI::newInstance() const {
     return new (16u) cpShlShotCtrl;
 }
 

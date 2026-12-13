@@ -354,6 +354,15 @@ inline cpJob05::ForceGaugeInfo::ForceGaugeInfo() {
     this->mNowGauge_Gi = 0.0f;
 }
 
+inline cpJob05::cSaintWallInfo::cSaintWallInfo() {
+    this->mLevel = static_cast<cpJob05::cSaintWallInfo::WALL_LEVEL>(0);
+    this->mIsActive = false;
+    this->mIsDefense = false;
+    this->mTimer = 0.0f;
+    this->mIsGuardEff = false;
+    this->mIsGuardLoopEff = false;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

@@ -227,7 +227,7 @@ void uGUIMenuTutorial::updateScrollListDispCaption(uGUIBase::cScrollListItemBase
 __attribute__((weak)) void uGUIMenuTutorial::updateScrollListHide(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
-__attribute__((weak)) MtObject* uGUIMenuTutorial::MyDTI::newInstance() const {
+MtObject* uGUIMenuTutorial::MyDTI::newInstance() const {
     return new (16u) uGUIMenuTutorial;
 }
 

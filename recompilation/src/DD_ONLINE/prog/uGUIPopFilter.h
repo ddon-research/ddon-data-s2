@@ -400,6 +400,21 @@ inline void* uGUIPopFilter::cData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPopFilter::stMain::stMain() {
+    this->mpInstBtn1 = nullptr;
+    this->mpInstBtn0 = nullptr;
+    this->mpInstMsgHeader = nullptr;
+    this->mpInstJobIcon = nullptr;
+    this->mpInstResetBtn = nullptr;
+    this->mpInstPullDown = nullptr;
+    this->mpInstCheckBox = nullptr;
+    this->mpInstNumBox = nullptr;
+    this->mpObjCol = nullptr;
+    this->mpInstScrool = nullptr;
+    this->mpInstScissorMask = nullptr;
+    this->mpInstFooter = nullptr;
+}
+
 inline void* uGUIPopFilter::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -418,6 +433,10 @@ inline void uGUIPopFilter::operator delete(void* p_addr) {
 
 inline void uGUIPopFilter::cData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopFilter::cData::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopFilter::cListItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopFilter::cListItem::DTI)->memAlloc(sz, align, ::uGUIPopFilter::cListItem::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopFilter::cListItem::operator delete(void* p_addr) {

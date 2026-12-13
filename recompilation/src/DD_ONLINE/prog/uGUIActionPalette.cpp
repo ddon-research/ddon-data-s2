@@ -5,7 +5,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProfiler.h"
 #include "../../MT/MtString.h"
@@ -284,7 +283,7 @@ inline uGUIActionPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uGUIActionPalette::MyDTI uGUIActionPalette::DTI("uGUIActionPalette", &::uGUIBase::DTI, 10432ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIActionPalette::MyDTI::newInstance() const {
+MtObject* uGUIActionPalette::MyDTI::newInstance() const {
     return new (16u) uGUIActionPalette;
 }
 

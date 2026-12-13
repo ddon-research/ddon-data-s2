@@ -6,7 +6,6 @@
 #include "sDialogBase.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtNetObject.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
@@ -36,11 +35,6 @@ const MtDTI& sDialogBase::getDTI() const {
 
 void* sDialogBase::operator new(size_t sz, u32 align) {
     return sDialogBase::getAllocator()->memAlloc(sz, align, sDialogBase::DTI.getID());
-}
-
-sDialogBase::sDialogBase() {
-    DDON_STUB("sDialogBase::sDialogBase")
-    /* stub */
 }
 
 sDialogBase::~sDialogBase() {
@@ -182,8 +176,7 @@ sDialogBase* sDialogBase::mpInstance;
 
 alignas(4) unsigned char sDialogBase_convReturnMsgNoTbl_bytes[56] __asm__("_ZN11sDialogBase18convReturnMsgNoTblE") = {0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x11, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x12, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00, 0x13, 0x00, 0x00, 0x00, 0x0d, 0x00, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x0e, 0x00, 0x00, 0x00, 0x15, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff};
 
-__attribute__((weak)) MtObject* sDialogBase::MyDTI::newInstance() const {
-    DDON_STUB("sDialogBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* sDialogBase::MyDTI::newInstance() const {
+    return new (16u) sDialogBase;
 }
 

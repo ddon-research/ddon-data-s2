@@ -941,45 +941,6 @@ inline void* CDataContextSetAdditional::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataContextSetAdditional::CDataContextSetAdditional() {
-    this->m_nMasterIndex = 0;
-    this->m_bMasterChangeFlag = false;
-    this->m_usActAtkAdjustUniqueID = 0;
-    this->m_unActFreeWork = 0;
-    this->m_usUseRegionBit = 0;
-    this->m_ullHpWhite = 0;
-    this->m_usCommonWork = 0;
-    this->m_usCustomWork = 0;
-    this->m_ucActReqPrio = 0;
-    this->m_fAngleY = 0.0f;
-    this->m_unActNo = 0;
-    this->m_fMoveSpeed = 0.0f;
-    this->m_fMoveAngle = 0.0f;
-    this->m_fEnchantRate = 0.0f;
-    this->m_fAilmentDamage = 0.0f;
-    this->m_unClimbEnemyID = 0;
-    this->m_nJointNo = 0;
-    this->m_usNodeIndex = 0;
-    this->m_usGeomIndex = 0;
-    this->m_unTargetUID = 0;
-    this->m_unEnemyStatusGroupNoNum = 0;
-    this->m_ullEnemyBitCtrlCollision = 0;
-    this->m_ucEnemyCtrlRegionSelectNo = 0;
-    this->m_ullAttackParamUIDForDmVec = 0;
-    this->m_bIsEnemyWaitting = false;
-    this->m_bIsEnemyStartWait = false;
-    this->m_unEnemyBitCtrlSyncBit = 0;
-    this->m_ullEnemyBitCtrlMontage = 0;
-    this->m_ullEnemyBitCtrlScale = 0;
-    this->m_ullEnemyBitCtrlWorkRate = 0;
-    this->m_ullEnemyBitCtrlParts = 0;
-    this->m_unCatchTargetUID = 0;
-    this->m_unQuestID = 0;
-    this->m_ucCatchType = 0;
-    this->m_ucCatchJointNo = 0;
-    this->m_unStateLive = 0;
-}
-
 inline void* CDataContextSetBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1056,8 +1017,21 @@ inline CDataVector3::CDataVector3() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataContextBase::CDataContextBase() : m_nMemberIndex(0), m_unPawnId(0), m_nStageNo(0), m_nStartPosNo(0), m_Pos(), m_fAngleY(0.0f), m_ucSex(0), m_ucColor(0), m_wstrFirstName(), m_wstrLastName(), m_ContextEquipPerformanceList(), m_ContextEquipVisualList(), m_ContextEquipJobItemList(), m_bHideEquipHead(false), m_bHideEquipLantern(false), m_ucHmType(0), m_ucPawnType(0), m_unCharacterId(0), m_bSetWaitFlag(false), m_ContextNormalSkillList(), m_ContextSkillList(), m_ContextAbilityList(), m_unAbilityCostSum(0), m_unAbilityCostMax(0) {
+}
+
+inline CDataContextPlayerInfo::CDataContextPlayerInfo() : m_ucJob(0), m_fHP(0.0f), m_fMaxHP(0.0f), m_fWhiteHP(0.0f), m_fStamina(0.0f), m_fMaxStamina(0.0f), m_fWeight(0.0f), m_usLv(0), m_ullExp(0), m_unAtk(0), m_unDef(0), m_unMAtk(0), m_unMDef(0), m_unStrength(0), m_unDownPower(0), m_unShakePower(0), m_unStanPower(0), m_unConstitution(0), m_unGuts(0), m_ullJobPoint(0), m_unGainHp(0), m_unGainStamina(0), m_unGainAttack(0), m_unGainDefense(0), m_unGainMagicAttack(0), m_unGainMagicDefense(0), m_unActNo(0), m_ucRevivePoint(0), m_ucCustomSkillGroup(0), m_JobList(), m_ChargeEffectList(), m_OcdActiveList(), m_CliffPos(), m_CliffNormal(), m_CliffStartPos(), m_CliffStartOldPos(), m_ucCatchType(0), m_ucCatchJointNo(0), m_unCatchTargetUID(0), m_usCustomWork(0) {
+}
+
+inline CDataContextSetAdditional::CDataContextSetAdditional() : m_nMasterIndex(0), m_bMasterChangeFlag(false), m_fMoveSpeed(0.0f), m_fMoveAngle(0.0f), m_fAngleY(0.0f), m_unActNo(0u), m_ucActReqPrio(static_cast<u8>(0)), m_usActAtkAdjustUniqueID(static_cast<u16>(0)), m_unActFreeWork(0u), m_usUseRegionBit(static_cast<u16>(0)), m_ullHpWhite(static_cast<u64>(0)), m_usCommonWork(static_cast<u16>(0)), m_usCustomWork(static_cast<u16>(0)), m_fEnchantRate(0.0f), m_fAilmentDamage(0.0f), m_unClimbEnemyID(0u), m_nJointNo(0), m_usNodeIndex(static_cast<u16>(0)), m_usGeomIndex(static_cast<u16>(0)), m_unTargetUID(0u), m_unEnemyStatusGroupNoNum(0u), m_ullEnemyBitCtrlCollision(static_cast<u64>(0)), m_ucEnemyCtrlRegionSelectNo(static_cast<u8>(0)), m_ullEnemyBitCtrlParts(static_cast<u64>(0)), m_ullEnemyBitCtrlWorkRate(static_cast<u64>(0)), m_ullEnemyBitCtrlScale(static_cast<u64>(0)), m_ullEnemyBitCtrlMontage(static_cast<u64>(0)), m_unEnemyBitCtrlSyncBit(0u), m_bIsEnemyWaitting(false), m_bIsEnemyStartWait(false), m_ullAttackParamUIDForDmVec(static_cast<u64>(0)), m_unStateLive(0u), m_ucCatchType(static_cast<u8>(0)), m_ucCatchJointNo(static_cast<u8>(0)), m_unCatchTargetUID(0u), m_unQuestID(0u) {
+}
+
 inline MtAllocator* CDataAllContextPlayer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAllContextPlayer::DTI);
+}
+
+inline void* CDataAllContextPlayer::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataAllContextPlayer::DTI)->memAlloc(sz, align, ::CDataAllContextPlayer::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataContextBase::getAllocator() {
@@ -1152,8 +1126,16 @@ inline MtAllocator* CDataPartyContextPawn::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyContextPawn::DTI);
 }
 
+inline void* CDataPartyContextPawn::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPartyContextPawn::DTI)->memAlloc(sz, align, ::CDataPartyContextPawn::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataPartyContextPlayer::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyContextPlayer::DTI);
+}
+
+inline void* CDataPartyContextPlayer::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPartyContextPlayer::DTI)->memAlloc(sz, align, ::CDataPartyContextPlayer::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataVector3::getAllocator() {
@@ -1200,6 +1182,54 @@ template <> inline int nPacket::Read<CDataOcdImmuneLv>(CPacket& packet, CDataOcd
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataContextPawnInfo>(CPacket& packet, CDataContextPawnInfo& d) {
+    return ::nPacket::Read(packet, d.m_PawnReactionList) != 0;
+}
+
+template <> inline int nPacket::Read<CDataLobbyContextPlayer>(CPacket& packet, CDataLobbyContextPlayer& d) {
+    if (::nPacket::Read(packet, d.m_Base) != 0) {
+        if (::nPacket::Read(packet, d.m_PlayerInfo) != 0) {
+            return ::nPacket::Read(packet, d.m_EditInfo) != 0;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPartyContextPlayer>(CPacket& packet, CDataPartyContextPlayer& d) {
+    if (::nPacket::Read(packet, d.m_Base) != 0) {
+        if (::nPacket::Read(packet, d.m_PlayerInfo) != 0) {
+            if (::nPacket::Read(packet, d.m_ResistInfo) != 0) {
+                return ::nPacket::Read(packet, d.m_EditInfo) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataAllContextPlayer>(CPacket& packet, CDataAllContextPlayer& d) {
+    if (::nPacket::Read(packet, d.m_Base) != 0) {
+        if (::nPacket::Read(packet, d.m_PlayerInfo) != 0) {
+            if (::nPacket::Read(packet, d.m_ResistInfo) != 0) {
+                return ::nPacket::Read(packet, d.m_EditInfo) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataPartyContextPawn>(CPacket& packet, CDataPartyContextPawn& d) {
+    if (::nPacket::Read(packet, d.m_Base) != 0) {
+        if (::nPacket::Read(packet, d.m_PlayerInfo) != 0) {
+            if (::nPacket::Read(packet, d.m_PawnInfo) != 0) {
+                if (::nPacket::Read(packet, d.m_ResistInfo) != 0) {
+                    return ::nPacket::Read(packet, d.m_EditInfo) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 template <> inline int nPacket::Write<CDataContextSetBase>(CPacket& packet, const CDataContextSetBase& d) {
     if (::nPacket::Write(packet, d.m_unID) != 0) {
         if (::nPacket::Write(packet, d.m_unUniqueID) != 0) {
@@ -1212,6 +1242,26 @@ template <> inline int nPacket::Write<CDataContextSetBase>(CPacket& packet, cons
                 }
             }
         }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataContextSetBase>(CPacket& packet, CDataContextSetBase& d) {
+    if (::nPacket::Read(packet, d.m_unID) != 0) {
+        if (::nPacket::Read(packet, d.m_unUniqueID) != 0) {
+            if (::nPacket::Read(packet, d.m_nStageNo) != 0) {
+                if (::nPacket::Read(packet, d.m_nEncountArea) != 0) {
+                    return ::nPacket::Read(packet, d.m_nMasterIndex) != 0;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataContextSetInfo>(CPacket& packet, CDataContextSetInfo& d) {
+    if (::nPacket::Read(packet, d.m_Base) != 0) {
+        return ::nPacket::Read(packet, d.m_Additional) != 0;
     }
     return 0;
 }

@@ -26,11 +26,6 @@ const MtDTI& cCraftRecipe::getDTI() const {
     return cCraftRecipe::DTI;
 }
 
-cCraftRecipe::cCraftRecipe() {
-    DDON_STUB("cCraftRecipe::cCraftRecipe")
-    /* stub */
-}
-
 __attribute__((noinline)) cCraftRecipe::~cCraftRecipe() {
     DDON_STUB("cCraftRecipe::~cCraftRecipe")
     /* stub */
@@ -438,9 +433,8 @@ alignas(4) unsigned char cCraftRecipe_mCategoryTbl_bytes[36] __asm__("_ZN12cCraf
 
 alignas(4) unsigned char cCraftRecipe_mEquipCategoryTbl_bytes[36] __asm__("_ZN12cCraftRecipe17mEquipCategoryTblE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00};
 
-__attribute__((weak)) MtObject* cCraftRecipe::MyDTI::newInstance() const {
-    DDON_STUB("cCraftRecipe::MyDTI::newInstance")
-    return nullptr;
+MtObject* cCraftRecipe::MyDTI::newInstance() const {
+    return new (16u) cCraftRecipe;
 }
 
 const MtDTI& cCraftRecipe::cCraftRecipeList::getDTI() const {

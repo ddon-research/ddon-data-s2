@@ -173,11 +173,6 @@ const MtDTI& cZoneMultiListener::getDTI() const {
     return cZoneMultiListener::DTI;
 }
 
-cZoneMultiListener::cZoneMultiListener() {
-    DDON_STUB("cZoneMultiListener::cZoneMultiListener")
-    /* stub */
-}
-
 __attribute__((weak)) void cZoneMultiListener::moveMultiListener(cZoneMultiStack* pStack) {
     DDON_STUB("cZoneMultiListener::moveMultiListener")
     /* stub */
@@ -206,9 +201,8 @@ inline cZoneMultiListener::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cZoneMultiListener::MyDTI cZoneMultiListener::DTI("cZoneMultiListener", &::cZoneListener::DTI, 1168ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cZoneMultiListener::MyDTI::newInstance() const {
-    DDON_STUB("cZoneMultiListener::MyDTI::newInstance")
-    return nullptr;
+MtObject* cZoneMultiListener::MyDTI::newInstance() const {
+    return new (16u) cZoneMultiListener;
 }
 
 const MtDTI& cZoneMultiStack::getDTI() const {

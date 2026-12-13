@@ -732,3 +732,5 @@ template int nPacket::Read(CPacket&, MtTypedArray<CDataJewelryEquipLimit>&);
 
 template int nPacket::Read(CPacket&, MtTypedArray<CDataGameServerListInfo>&);
 
+static auto ddon_emit_0x01a322d0 __attribute__((used)) = static_cast<auto (*)(CPacket&, const MtTypedArray<CDataGetDispelItem>&) -> int>(&nPacket::Write<CDataGetDispelItem>);
+

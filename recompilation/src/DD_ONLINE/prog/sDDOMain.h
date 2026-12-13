@@ -435,6 +435,10 @@ inline void* sDDOMain::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* sDDOMain::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sDDOMain::DTI)->memAlloc(sz, align, ::sDDOMain::DTI.::MtDTI::getID());
+}
+
 inline void sDDOMain::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sDDOMain::DTI)->memFree(p_addr);
 }

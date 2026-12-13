@@ -297,11 +297,6 @@ const cShlParamBase* uShlBase::getShlParam() const {
     return mpShlParam2;
 }
 
-uShlBase::uShlBase() {
-    DDON_STUB("uShlBase::uShlBase")
-    /* stub */
-}
-
 uShlBase::~uShlBase() {
     // Approximate from the ELF
 }

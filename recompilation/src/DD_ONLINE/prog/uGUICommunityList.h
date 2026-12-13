@@ -677,6 +677,10 @@ inline void uGUICommunityList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICommunityList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUICommunityList::cTabData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabData::DTI)->memAlloc(sz, align, ::uGUICommunityList::cTabData::DTI.::MtDTI::getID());
+}
+
 inline void uGUICommunityList::cTabData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cTabData::DTI)->memFree(p_addr);
 }

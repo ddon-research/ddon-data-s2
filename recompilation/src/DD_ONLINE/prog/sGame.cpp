@@ -22,7 +22,6 @@
 #include "../../MT/MtSynchronize.h"
 #include "../../MT/MtTime.h"
 #include "aStage.h"
-#include "../../XFramework/cAISvUserProcess.h"
 #include "cArcLoader.h"
 #include "../../XFramework/cArea.h"
 #include "cCharacterData.h"
@@ -33,20 +32,14 @@
 #include "cCycleQuestSubCategoryManager.h"
 #include "cEditParam.h"
 #include "cEndContentsManager.h"
-#include "cFSMBase.h"
-#include "cFSMCore.h"
-#include "cFSMOrder.h"
-#include "cFSMUnit.h"
 #include "cGUIUtility.h"
 #include "cGameTime.h"
 #include "cNetBase.h"
 #include "cNetGameServer.h"
 #include "cNetSessionManager.h"
 #include "cPRTManager.h"
-#include "cPlayPointInfo.h"
 #include "cQuestEventArg.h"
 #include "cQuestEventManager.h"
-#include "../../XFramework/cRemoteProcedure.h"
 #include "../../XFramework/cResource.h"
 #include "cStageCtrl.h"
 #include "../../XFramework/cSystem.h"
@@ -77,7 +70,6 @@
 #include "../../XFramework/rTexture.h"
 #include "rWeaponResTable.h"
 #include "rWepCateResTbl.h"
-#include "../../XFramework/sAI.h"
 #include "sAIPawnTalkMgr.h"
 #include "sArchiveManager.h"
 #include "../../XFramework/sArea.h"
@@ -237,11 +229,6 @@ const MtDTI& sGame::getDTI() const {
 
 void* sGame::operator new(size_t sz, u32 align) {
     return sGame::getAllocator()->memAlloc(sz, align, sGame::DTI.getID());
-}
-
-sGame::sGame() {
-    DDON_STUB("sGame::sGame")
-    /* stub */
 }
 
 __attribute__((noinline)) sGame::~sGame() {
@@ -2038,7 +2025,7 @@ inline sGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, 
 
 sGame::MyDTI sGame::DTI("sGame", &::cSystem::DTI, 14312ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sGame::MyDTI::newInstance() const {
+MtObject* sGame::MyDTI::newInstance() const {
     return new (16u) sGame;
 }
 

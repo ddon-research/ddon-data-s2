@@ -430,6 +430,10 @@ inline nSessionManager::MyListener* nSessionManager::cNetSessionManager::getList
     return &mListener[session_id];
 }
 
+inline u32 nSessionManager::cNetSessionManager::getPartyReqCharId(s32 index) {
+    return this->mPartyReqInfo[index].m_LeaderBaseInfo.m_unCharacterID;
+}
+
 inline void* nSessionManager::MyListener::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nSessionManager::MyListener::DTI)->memAlloc(sz, align, ::nSessionManager::MyListener::DTI.::MtDTI::getID());
 }

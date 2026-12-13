@@ -689,9 +689,8 @@ inline sShadow::Resource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 sShadow::Resource::MyDTI sShadow::Resource::DTI("sShadow::Resource", &::MtObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sShadow::Resource::MyDTI::newInstance() const {
-    DDON_STUB("sShadow::Resource::MyDTI::newInstance")
-    return nullptr;
+MtObject* sShadow::Resource::MyDTI::newInstance() const {
+    return new (16u) sShadow::Resource;
 }
 
 const MtDTI& sShadow::ViewConsistentResource::getDTI() const {
@@ -711,9 +710,8 @@ inline sShadow::ViewConsistentResource::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 sShadow::ViewConsistentResource::MyDTI sShadow::ViewConsistentResource::DTI("sShadow::ViewConsistentResource", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sShadow::ViewConsistentResource::MyDTI::newInstance() const {
-    DDON_STUB("sShadow::ViewConsistentResource::MyDTI::newInstance")
-    return nullptr;
+MtObject* sShadow::ViewConsistentResource::MyDTI::newInstance() const {
+    return new (16u) sShadow::ViewConsistentResource;
 }
 
 const MtDTI& sShadow::Node::getDTI() const {

@@ -417,8 +417,7 @@ inline cGUIMessageAnalyzer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 cGUIMessageAnalyzer::MyDTI cGUIMessageAnalyzer::DTI("cGUIMessageAnalyzer", &::MtObject::DTI, 184ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cGUIMessageAnalyzer::MyDTI::newInstance() const {
-    DDON_STUB("cGUIMessageAnalyzer::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIMessageAnalyzer::MyDTI::newInstance() const {
+    return new (16u) cGUIMessageAnalyzer;
 }
 

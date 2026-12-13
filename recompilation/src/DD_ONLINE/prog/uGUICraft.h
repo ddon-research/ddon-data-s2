@@ -1273,6 +1273,9 @@ inline void* uGUICraft::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUICraft::stMain::stMain() : mpObjMsgHeader03(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader02(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader01(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgHeader00(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgGuide(static_cast<cGUIObjMessage*>(nullptr)), mpObjNullHeader(static_cast<cGUIObjNull*>(nullptr)), mpInstAnimHeader(static_cast<cGUIInstAnimation*>(nullptr)), mpInstAnimWindowFrame(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
+}
+
 inline uGUICraft::stOrderCreateNum::stOrderCreateNum() {
 }
 
@@ -1288,6 +1291,45 @@ inline void* uGUICraft::cAddListItem::operator new(size_t sz, void* p_addr) {
 }
 
 inline uGUICraft::stSkillParam::stSkillParam() {
+}
+
+inline uGUICraft::stFilter::stFilter() {
+    this->mJobBit = 0x7FE;
+    this->mItemRankMin = 1;
+    this->mItemRankMax = 99;
+    this->mEquipLevelMin = 1;
+    this->mEquipLevelMax = 99;
+    this->mSex = 0;
+    this->mIsModify = false;
+    this->mUseItemRank = false;
+    this->mUseEquipLevel = false;
+}
+
+inline uGUICraft::stVariable::stVariable() {
+    this->mParam_cr_memberlist_y = 0;
+    this->mParam_cr_materiallist_y = 0;
+    this->mParam_headerspace = 0;
+    this->mParam_materialicon_x = 0;
+    this->mParam_btnsize_l = 0;
+    this->mParam_itemlistheader = 0;
+    this->mParam_cr_itemlistcate_y = 0;
+    this->mParam_btnsize_s = 0;
+    this->mParam_dialogbtn00_x = 0;
+    this->mParam_dialogbtn01_x = 0;
+    this->mParam_icon_item00 = 0;
+    this->mParam_icon_item01 = 0;
+    this->mParam_cr_receiptlist_x = 0;
+    this->mParam_rarity = 0;
+    this->mParam_receiptlist = 0;
+    this->mParam_cr_materiallist_x = 0;
+    this->mParam_cr_memberlist_x = 0;
+    this->mParam_materiallist = 0;
+    this->mParam_cr_itemlistcate_x = 0;
+    this->mParam_cr_itemlistname_x = 0;
+    this->mParam_itemlistname = 0;
+    this->mParam_memberlist = 0;
+    this->mParam_pawnlist = 0;
+    this->mParam_itemlistcate = 0;
 }
 
 inline void* uGUICraft::cListInfo::operator new(size_t sz, void* p_addr) {

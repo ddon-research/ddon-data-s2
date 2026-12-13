@@ -6,13 +6,11 @@
 #include "uMockUpModel.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../MT/MtSynchronize.h"
 #include "cCharacterData.h"
 #include "cComponentManager.h"
-#include "cContextInstance.h"
 #include "cContextInterface.h"
 #include "cDelegate.h"
 #include "cEditParam.h"
@@ -43,10 +41,8 @@
 #include "rMotionParam.h"
 #include "rWeaponResTable.h"
 #include "sArchiveManager.h"
-#include "sContextManager.h"
 #include "sItemManager.h"
 #include "uArmor.h"
-#include "../../XFramework/uBaseModel.h"
 #include "uDDOModel.h"
 #include "../../XFramework/uModel.h"
 #include "uWeapon.h"
@@ -56,11 +52,6 @@
 
 const MtDTI& uMockUpModel::getDTI() const {
     return uMockUpModel::DTI;
-}
-
-uMockUpModel::uMockUpModel() {
-    DDON_STUB("uMockUpModel::uMockUpModel")
-    /* stub */
 }
 
 __attribute__((noinline)) uMockUpModel::~uMockUpModel() {

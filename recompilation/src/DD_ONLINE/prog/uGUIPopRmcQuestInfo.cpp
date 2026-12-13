@@ -5,7 +5,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "Protocol/PacketData/Quest.h"
@@ -153,7 +152,7 @@ inline uGUIPopRmcQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uGUIPopRmcQuestInfo::MyDTI uGUIPopRmcQuestInfo::DTI("uGUIPopRmcQuestInfo", &::uGUIBase::DTI, 4704ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopRmcQuestInfo::MyDTI::newInstance() const {
+MtObject* uGUIPopRmcQuestInfo::MyDTI::newInstance() const {
     return new (16u) uGUIPopRmcQuestInfo;
 }
 

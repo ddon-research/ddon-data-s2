@@ -275,6 +275,10 @@ inline void sScreenShot::setGetAuthAddr(bool flg) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void sScreenShot::setAuthAddrReqSucces(bool flg) {
+    mIsAuthAddrReqSucces = flg;
+}
+
 inline MtAllocator* sScreenShot::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sScreenShot::DTI);
 }

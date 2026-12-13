@@ -5,7 +5,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
@@ -120,7 +119,7 @@ inline uGUIPopCnvWnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUIPopCnvWnd::MyDTI uGUIPopCnvWnd::DTI("uGUIPopCnvWnd", &::uGUIBase::DTI, 27136ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopCnvWnd::MyDTI::newInstance() const {
+MtObject* uGUIPopCnvWnd::MyDTI::newInstance() const {
     return new (16u) uGUIPopCnvWnd;
 }
 

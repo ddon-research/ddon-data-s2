@@ -2,12 +2,10 @@
 #include <new>
 #include <_pthread.h>
 #include <stdlib.h>
-#include <string.h>
 #include "sObjCollision.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -49,11 +47,6 @@ const MtDTI& sObjCollision::getDTI() const {
 
 void* sObjCollision::operator new(size_t sz, u32 align) {
     return sObjCollision::getAllocator()->memAlloc(sz, align, sObjCollision::DTI.getID());
-}
-
-sObjCollision::sObjCollision() {
-    DDON_STUB("sObjCollision::sObjCollision")
-    /* stub */
 }
 
 sObjCollision::~sObjCollision() {
@@ -1398,7 +1391,7 @@ sObjCollision::MyDTI sObjCollision::DTI("sObjCollision", &::cSystem::DTI, 0x8412
 
 sObjCollision* sObjCollision::mpInstance;
 
-__attribute__((weak)) MtObject* sObjCollision::MyDTI::newInstance() const {
+MtObject* sObjCollision::MyDTI::newInstance() const {
     return new (16u) sObjCollision;
 }
 

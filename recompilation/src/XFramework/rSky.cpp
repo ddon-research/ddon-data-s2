@@ -193,9 +193,8 @@ inline rSky::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u
 
 rSky::MyDTI rSky::DTI("rSky", &::cResource::DTI, 384ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSky::MyDTI::newInstance() const {
-    void* t0 = MtMemoryAllocator::getAllocator(rSky::DTI)->memAlloc(sizeof(rSky), 16u, rSky::DTI.getID());
-    return new (t0) rSky;
+MtObject* rSky::MyDTI::newInstance() const {
+    return new (16u) rSky;
 }
 
 const MtDTI& rStarCatalog::getDTI() const {

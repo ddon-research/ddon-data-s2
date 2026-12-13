@@ -5,7 +5,6 @@
 #include "nNetworkCallback.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemory.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtNetDevice.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
@@ -15,11 +14,6 @@
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
-
-nNetwork::Callback::Callback() {
-    DDON_STUB("nNetwork::Callback::Callback")
-    /* stub */
-}
 
 __attribute__((noinline)) nNetwork::Callback::~Callback() {
     DDON_STUB("nNetwork::Callback::~Callback")
@@ -97,9 +91,8 @@ inline nNetwork::Callback::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 nNetwork::Callback::MyDTI nNetwork::Callback::DTI("nNetwork::Callback", &::MtObject::DTI, 6120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::Callback::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::Callback::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::Callback::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::Callback;
 }
 
 const MtDTI& nNetwork::Callback::Entry::getDTI() const {

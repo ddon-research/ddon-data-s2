@@ -3,7 +3,6 @@
 #include "cpEnemyReact.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "cHitInfoAfter.h"
@@ -36,11 +35,6 @@ const MtDTI& cpEnemyReact::getDTI() const {
 
 void* cpEnemyReact::operator new(size_t sz, u32 align) {
     return cpEnemyReact::getAllocator()->memAlloc(sz, align, cpEnemyReact::DTI.getID());
-}
-
-cpEnemyReact::cpEnemyReact() {
-    DDON_STUB("cpEnemyReact::cpEnemyReact")
-    /* stub */
 }
 
 __attribute__((noinline)) cpEnemyReact::~cpEnemyReact() {
@@ -360,8 +354,7 @@ inline cpEnemyReact::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cpEnemyReact::MyDTI cpEnemyReact::DTI("cpEnemyReact", &::cpComponent::DTI, 720ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpEnemyReact::MyDTI::newInstance() const {
-    DDON_STUB("cpEnemyReact::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpEnemyReact::MyDTI::newInstance() const {
+    return new (16u) cpEnemyReact;
 }
 

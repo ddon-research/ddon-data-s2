@@ -146,6 +146,10 @@ inline u32 uCnsLookAt::getUpvector() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* uCnsLookAt::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCnsLookAt::DTI)->memAlloc(sz, align, ::uCnsLookAt::DTI.::MtDTI::mID);
+}
+
 inline void uCnsLookAt::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsLookAt::DTI)->memFree(p_addr);
 }

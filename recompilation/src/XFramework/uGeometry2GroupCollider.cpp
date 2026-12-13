@@ -6,7 +6,6 @@
 #include "../MT/MtCollisionUtil.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -28,11 +27,6 @@ __attribute__((weak)) void uGeometry2GroupCollider::usage() {
 
 const MtDTI& uGeometry2GroupCollider::getDTI() const {
     return uGeometry2GroupCollider::DTI;
-}
-
-uGeometry2GroupCollider::uGeometry2GroupCollider() {
-    DDON_STUB("uGeometry2GroupCollider::uGeometry2GroupCollider")
-    /* stub */
 }
 
 uGeometry2GroupCollider::~uGeometry2GroupCollider() {
@@ -105,8 +99,7 @@ inline uGeometry2GroupCollider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 uGeometry2GroupCollider::MyDTI uGeometry2GroupCollider::DTI("uGeometry2GroupCollider", &::uGeometry2Base::DTI, 336ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGeometry2GroupCollider::MyDTI::newInstance() const {
-    DDON_STUB("uGeometry2GroupCollider::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGeometry2GroupCollider::MyDTI::newInstance() const {
+    return new (16u) uGeometry2GroupCollider;
 }
 

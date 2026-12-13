@@ -155,6 +155,12 @@ inline void* uGUIPopRmcQuestInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPopRmcQuestInfo::stVar::stVar() {
+    this->mBaseSize = 0;
+    this->mOneLineOffset = 0;
+    this->mChargeSize = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

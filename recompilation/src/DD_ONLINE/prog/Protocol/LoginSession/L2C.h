@@ -1383,6 +1383,18 @@ inline s32 nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::Result() const {
     return m_nResult;
 }
 
+inline s32 nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::ReadPacket(CPacket* pPacket) {
+    if (::nPacket::Read(*pPacket, m_usError) != 0) {
+        if (::nPacket::Read(*pPacket, m_ErrorMessage) != 0) {
+            m_bIsReceived = true;
+            return 1;
+        }
+        return m_usError != 0;
+    } else {
+        return 0;
+    }
+}
+
 inline u16 nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_RES::Error() const {
     return m_usError;
 }

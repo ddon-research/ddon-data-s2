@@ -326,7 +326,7 @@ inline uCnsTinyChain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uCnsTinyChain::MyDTI uCnsTinyChain::DTI("uCnsTinyChain", &::uCnsGroup::DTI, 992ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsTinyChain::MyDTI::newInstance() const {
+MtObject* uCnsTinyChain::MyDTI::newInstance() const {
     return new (16u) uCnsTinyChain;
 }
 

@@ -1168,6 +1168,12 @@ inline u32 uDDOModel::getTouchedTargetNum() const {
     return static_cast<unsigned int>(this->mTouchedArray.mBufferPt);
 }
 
+inline uDDOModel::cOutLineController::cOutLineController() {
+    this->mOutLineNo = 0;
+    this->mTimer = 0.0f;
+    this->mpParent = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

@@ -5,7 +5,6 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtEaseCurve.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "cContextInterface.h"
@@ -214,7 +213,7 @@ inline cpHmHeadCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cpHmHeadCtrl::MyDTI cpHmHeadCtrl::DTI("cpHmHeadCtrl", &::cpComponent::DTI, 1648ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpHmHeadCtrl::MyDTI::newInstance() const {
+MtObject* cpHmHeadCtrl::MyDTI::newInstance() const {
     return new (16u) cpHmHeadCtrl;
 }
 

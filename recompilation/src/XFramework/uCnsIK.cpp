@@ -375,9 +375,8 @@ inline uCnsIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 
 uCnsIK::MyDTI uCnsIK::DTI("uCnsIK", &::uConstraint::DTI, 3872ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsIK::MyDTI::newInstance() const {
-    DDON_STUB("uCnsIK::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCnsIK::MyDTI::newInstance() const {
+    return new (16u) uCnsIK;
 }
 
 const MtDTI& uCnsIK::JointInfo::getDTI() const {

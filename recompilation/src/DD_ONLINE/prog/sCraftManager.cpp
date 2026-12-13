@@ -66,11 +66,6 @@ void* sCraftManager::operator new(size_t sz, u32 align) {
     return sCraftManager::getAllocator()->memAlloc(sz, align, sCraftManager::DTI.getID());
 }
 
-sCraftManager::sCraftManager() {
-    DDON_STUB("sCraftManager::sCraftManager")
-    /* stub */
-}
-
 __attribute__((noinline)) sCraftManager::~sCraftManager() {
     DDON_STUB("sCraftManager::~sCraftManager")
     /* stub */
@@ -1334,7 +1329,7 @@ sCraftManager* sCraftManager::mpInstance;
 
 alignas(4) unsigned char sCraftManager_mEquipCategoryTbl_bytes[40] __asm__("_ZN13sCraftManager17mEquipCategoryTblE") = {0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00, 0x07, 0x00, 0x00, 0x00, 0x09, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x00};
 
-__attribute__((weak)) MtObject* sCraftManager::MyDTI::newInstance() const {
+MtObject* sCraftManager::MyDTI::newInstance() const {
     return new (16u) sCraftManager;
 }
 
@@ -1389,11 +1384,6 @@ MtObject* sCraftManager::CreateItem::MyDTI::newInstance() const {
 
 const MtDTI& sCraftManager::cCraftPawnCtrl::getDTI() const {
     return sCraftManager::cCraftPawnCtrl::DTI;
-}
-
-sCraftManager::cCraftPawnCtrl::cCraftPawnCtrl() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::cCraftPawnCtrl")
-    /* stub */
 }
 
 __attribute__((noinline)) sCraftManager::cCraftPawnCtrl::~cCraftPawnCtrl() {
@@ -2082,9 +2072,8 @@ inline sCraftManager::cCraftPawnCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 sCraftManager::cCraftPawnCtrl::MyDTI sCraftManager::cCraftPawnCtrl::DTI("sCraftManager::cCraftPawnCtrl", &::MtObject::DTI, 480ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCraftManager::cCraftPawnCtrl::MyDTI::newInstance() const {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCraftManager::cCraftPawnCtrl::MyDTI::newInstance() const {
+    return new (16u) sCraftManager::cCraftPawnCtrl;
 }
 
 const MtDTI& sCraftManager::cCraftRankUp::getDTI() const {

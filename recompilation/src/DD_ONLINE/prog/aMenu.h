@@ -264,6 +264,10 @@ inline rSoundRequest* aMenu::getMenuSe() {
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 
+inline void* aMenu::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::aMenu::DTI)->memAlloc(sz, align, ::aMenu::DTI.::MtDTI::getID());
+}
+
 inline void aMenu::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::aMenu::DTI)->memFree(p_addr);
 }

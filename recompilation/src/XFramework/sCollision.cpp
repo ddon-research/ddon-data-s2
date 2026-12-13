@@ -1678,11 +1678,6 @@ const MtDTI& sCollision::cSbcArrayBP::getDTI() const {
     return sCollision::cSbcArrayBP::DTI;
 }
 
-sCollision::cSbcArrayBP::cSbcArrayBP() {
-    DDON_STUB("sCollision::cSbcArrayBP::cSbcArrayBP")
-    /* stub */
-}
-
 __attribute__((noinline)) sCollision::cSbcArrayBP::~cSbcArrayBP() {
     DDON_STUB("sCollision::cSbcArrayBP::~cSbcArrayBP")
     /* stub */
@@ -1789,9 +1784,8 @@ inline sCollision::cSbcArrayBP::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 sCollision::cSbcArrayBP::MyDTI sCollision::cSbcArrayBP::DTI("sCollision::cSbcArrayBP", &::sCollision::cColArray::DTI, 17976ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCollision::cSbcArrayBP::MyDTI::newInstance() const {
-    DDON_STUB("sCollision::cSbcArrayBP::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCollision::cSbcArrayBP::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcArrayBP;
 }
 
 const MtDTI& sCollision::cSbcArrayBP::cDBVTMaster::getDTI() const {
@@ -2190,11 +2184,6 @@ const MtDTI& sCollision::SbcObject::getDTI() const {
     return sCollision::SbcObject::DTI;
 }
 
-sCollision::SbcObject::SbcObject() {
-    DDON_STUB("sCollision::SbcObject::SbcObject")
-    /* stub */
-}
-
 __attribute__((noinline)) sCollision::SbcObject::~SbcObject() {
     DDON_STUB("sCollision::SbcObject::~SbcObject")
     /* stub */
@@ -2255,9 +2244,8 @@ inline sCollision::SbcObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 sCollision::SbcObject::MyDTI sCollision::SbcObject::DTI("sCollision::SbcObject", &::MtObject::DTI, 8456ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCollision::SbcObject::MyDTI::newInstance() const {
-    DDON_STUB("sCollision::SbcObject::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCollision::SbcObject::MyDTI::newInstance() const {
+    return new (16u) sCollision::SbcObject;
 }
 
 const MtDTI& sCollision::SbcObject::cRegisterInfo::getDTI() const {
@@ -2281,11 +2269,6 @@ MtObject* sCollision::SbcObject::cRegisterInfo::MyDTI::newInstance() const {
 
 const MtDTI& sCollision::cSbcSkinMesh::getDTI() const {
     return sCollision::cSbcSkinMesh::DTI;
-}
-
-sCollision::cSbcSkinMesh::cSbcSkinMesh() {
-    DDON_STUB("sCollision::cSbcSkinMesh::cSbcSkinMesh")
-    /* stub */
 }
 
 __attribute__((noinline)) sCollision::cSbcSkinMesh::~cSbcSkinMesh() {
@@ -2406,9 +2389,8 @@ inline sCollision::cSbcSkinMesh::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 sCollision::cSbcSkinMesh::MyDTI sCollision::cSbcSkinMesh::DTI("sCollision::cSbcSkinMesh", &::MtObject::DTI, 1384ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCollision::cSbcSkinMesh::MyDTI::newInstance() const {
-    DDON_STUB("sCollision::cSbcSkinMesh::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCollision::cSbcSkinMesh::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcSkinMesh;
 }
 
 const MtDTI& sCollision::cSbcSkinMesh::cRegisterInfo::getDTI() const {
@@ -3022,11 +3004,6 @@ const MtDTI& sCollision::NodeList::getDTI() const {
     return sCollision::NodeList::DTI;
 }
 
-sCollision::NodeList::NodeList() {
-    DDON_STUB("sCollision::NodeList::NodeList")
-    /* stub */
-}
-
 __attribute__((noinline)) sCollision::NodeList::~NodeList() {
     DDON_STUB("sCollision::NodeList::~NodeList")
     /* stub */
@@ -3237,9 +3214,8 @@ inline sCollision::NodeList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 sCollision::NodeList::MyDTI sCollision::NodeList::DTI("sCollision::NodeList", &::MtObject::DTI, 4640ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCollision::NodeList::MyDTI::newInstance() const {
-    DDON_STUB("sCollision::NodeList::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCollision::NodeList::MyDTI::newInstance() const {
+    return new (16u) sCollision::NodeList;
 }
 
 const MtDTI& sCollision::Param::getDTI() const {

@@ -376,11 +376,6 @@ void* cContextInstHm::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cContextInstHm::cContextInstHm() {
-    DDON_STUB("cContextInstHm::cContextInstHm")
-    /* stub */
-}
-
 __attribute__((weak)) void cContextInstHm::createProperty(MtPropertyList& s) {
     this->cContextInstChar::createProperty(s);
     s << MtProperty(static_cast<MtObject*>(this), "HumanType", &mHumanType, 1u, 0u);
@@ -445,9 +440,8 @@ inline cContextInstHm::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cContextInstHm::MyDTI cContextInstHm::DTI("cContextInstHm", &::cContextInstChar::DTI, 16784ul, 0x50070000u, 0u);
 
-__attribute__((weak)) MtObject* cContextInstHm::MyDTI::newInstance() const {
-    DDON_STUB("cContextInstHm::MyDTI::newInstance")
-    return nullptr;
+MtObject* cContextInstHm::MyDTI::newInstance() const {
+    return new (16u) cContextInstHm;
 }
 
 const MtDTI& cContextInstNpc::getDTI() const {

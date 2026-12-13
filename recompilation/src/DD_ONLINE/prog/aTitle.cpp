@@ -2,11 +2,9 @@
 #include <new>
 #include <stdio.h>
 #include "aTitle.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtFile.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
@@ -59,11 +57,6 @@
 
 const MtDTI& aTitle::getDTI() const {
     return aTitle::DTI;
-}
-
-aTitle::aTitle() {
-    DDON_STUB("aTitle::aTitle")
-    /* stub */
 }
 
 __attribute__((noinline)) aTitle::~aTitle() {
@@ -217,8 +210,7 @@ inline aTitle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 
 aTitle::MyDTI aTitle::DTI("aTitle", &::cAreaExt::DTI, 528ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* aTitle::MyDTI::newInstance() const {
-    DDON_STUB("aTitle::MyDTI::newInstance")
-    return nullptr;
+MtObject* aTitle::MyDTI::newInstance() const {
+    return new (16u) aTitle;
 }
 

@@ -404,9 +404,8 @@ inline uGUICaplinkProfile::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUICaplinkProfile::MyDTI uGUICaplinkProfile::DTI("uGUICaplinkProfile", &::uGUIBase::DTI, 7632ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkProfile::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkProfile::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkProfile::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkProfile(0u);
 }
 
 const MtDTI& uGUICaplinkProfile::cListItem::getDTI() const {

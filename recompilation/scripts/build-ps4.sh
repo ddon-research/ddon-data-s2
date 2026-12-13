@@ -30,14 +30,17 @@ compile() {
 }
 
 running=0
-while IFS= read -r unit; do
-  compile "$unit" &
+# The list is read through its own descriptor, and each job's stdin is /dev/null: with
+# the jobs inheriting the loop's stdin, one MSYS run read the list's line
+# `generated/shared/sampler.cpp` as `cpp` and `enerated/shared/sampler.cpp`.
+while IFS= read -r unit <&3; do
+  compile "$unit" < /dev/null &
   running=$((running + 1))
   if [ "$running" -ge "${JOBS:-8}" ]; then
     wait -n
     running=$((running - 1))
   fi
-done < "$root/cmake/units.txt"
+done 3< "$root/cmake/units.txt"
 wait
 
 units="$(wc -l < "$root/cmake/units.txt")"

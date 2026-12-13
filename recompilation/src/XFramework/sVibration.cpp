@@ -5,7 +5,6 @@
 #include "sVibration.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -22,11 +21,6 @@
 
 const MtDTI& sVibration::getDTI() const {
     return sVibration::DTI;
-}
-
-sVibration::sVibration() {
-    DDON_STUB("sVibration::sVibration")
-    /* stub */
 }
 
 __attribute__((noinline)) sVibration::~sVibration() {
@@ -210,9 +204,8 @@ sVibration::MyDTI sVibration::DTI("sVibration", &::cSystem::DTI, 2288ul, 0u, 0u)
 
 sVibration* sVibration::mpInstance;
 
-__attribute__((weak)) MtObject* sVibration::MyDTI::newInstance() const {
-    DDON_STUB("sVibration::MyDTI::newInstance")
-    return nullptr;
+MtObject* sVibration::MyDTI::newInstance() const {
+    return new (16u) sVibration;
 }
 
 sVibration::VibControl::~VibControl() {

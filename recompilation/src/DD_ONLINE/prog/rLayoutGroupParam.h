@@ -860,6 +860,18 @@ inline MtArray& cGroupParam::getResetContextList() {
     return this->mResetContextList;
 }
 
+inline cGroupParam::stLoadCondition::stLoadCondition() {
+    this->mLoadCondition = 0;
+}
+
+inline cGroupParam::stSetCondition::stSetCondition() {
+    this->mSetCondition = 0;
+}
+
+inline cGroupParam::stDeleteCondition::stDeleteCondition() {
+    this->mDeleteCondition = 0;
+}
+
 inline void* cGroupParam::cLifeArea::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -925,18 +937,6 @@ inline cGroupParam::cID::cID() {
     // unproven
     mLayoutID.mLayoutID = 0;
     mSplitID.mSplitID = 0;
-}
-
-inline cGroupParam::stDeleteCondition::stDeleteCondition() {
-    mDeleteCondition = 0;
-}
-
-inline cGroupParam::stLoadCondition::stLoadCondition() {
-    mLoadCondition = 0;
-}
-
-inline cGroupParam::stSetCondition::stSetCondition() {
-    mSetCondition = 0;
 }
 
 inline MtAllocator* cGroupParam::getAllocator() {

@@ -55,6 +55,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cpInputKeyboard.cpp
   src/DD_ONLINE/prog/cpInputPad.cpp
   src/DD_ONLINE/prog/cpSequenceCtrl.cpp
+  src/DD_ONLINE/prog/cpSequenceCtrl.placed.cpp
   src/DD_ONLINE/prog/rPawnQuestTalk.cpp
   src/DD_ONLINE/prog/rPlPartsInfo.cpp
   src/DD_ONLINE/prog/rQuestList.cpp
@@ -135,11 +136,13 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/Protocol/PacketData/CharacterEdit.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/CharacterItem.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/CharacterParam.cpp
+  src/DD_ONLINE/prog/Protocol/PacketData/CharacterParam.placed.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/Cheat.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/Clan.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/Common.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/Community.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/Context.cpp
+  src/DD_ONLINE/prog/Protocol/PacketData/Context.placed.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/Craft.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/DLCLineup.cpp
   src/DD_ONLINE/prog/Protocol/PacketData/DispelItem.cpp
@@ -205,12 +208,14 @@ set(DDON_SOURCES
   src/MT/MtNetContext.cpp
   src/MT/MtNetCore.cpp
   src/MT/MtNetDevice.cpp
+  src/MT/MtNetDevice.placed.cpp
   src/MT/MtNetMediator.cpp
   src/MT/MtNetObject.cpp
   src/MT/MtNetP2p.cpp
   src/MT/MtNetPS4PsnContext.cpp
   src/MT/MtNetPS4PsnSocket.cpp
   src/MT/MtNetRanking.cpp
+  src/MT/MtNetRanking.placed.cpp
   src/MT/MtNetRequest.cpp
   src/MT/MtNetResolver.cpp
   src/MT/MtNetSession.cpp
@@ -262,12 +267,16 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/Protocol/PacketData/Weather.cpp
   src/DD_ONLINE/prog/aBase.cpp
   src/DD_ONLINE/prog/aCharacterEdit.cpp
+  src/DD_ONLINE/prog/aCharacterEdit.placed.cpp
   src/DD_ONLINE/prog/aGame.cpp
   src/DD_ONLINE/prog/aInit.cpp
   src/DD_ONLINE/prog/aLobby.cpp
   src/DD_ONLINE/prog/aMenu.cpp
+  src/DD_ONLINE/prog/aMenu.placed.cpp
   src/DD_ONLINE/prog/aStage.cpp
+  src/DD_ONLINE/prog/aStage.placed.cpp
   src/DD_ONLINE/prog/aTitle.cpp
+  src/DD_ONLINE/prog/aTitle.placed.cpp
   src/DD_ONLINE/prog/HttpPatchDL/xvia/atomic.cpp
   src/generated/shared/basegfxcontext.cpp
   src/generated/shared/boolInVec.cpp
@@ -295,6 +304,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cAreaExt.cpp
   src/DD_ONLINE/prog/cAreaHit.cpp
   src/DD_ONLINE/prog/cAreaHitElement.cpp
+  src/DD_ONLINE/prog/cAreaHitElement.placed.cpp
   src/DD_ONLINE/prog/cAreaReleaseManager.cpp
   src/XFramework/cBVHCollision.cpp
   src/DD_ONLINE/prog/cBakeModel.cpp
@@ -304,9 +314,11 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cBlowShrinkInfo.cpp
   src/DD_ONLINE/prog/Browser/cBrowserApplicationTask.cpp
   src/DD_ONLINE/prog/Browser/cBrowserPS4_h.cpp
+  src/DD_ONLINE/prog/Browser/cBrowserPS4_h.placed.cpp
   src/DD_ONLINE/prog/cCamInterporate.cpp
   src/Middleware/Camellia/cCamellia.cpp
   src/DD_ONLINE/prog/cCameraGameAnim.cpp
+  src/DD_ONLINE/prog/cCameraGameAnim.placed.cpp
   src/DD_ONLINE/prog/cCameraGameLock.cpp
   src/DD_ONLINE/prog/cCameraGameMot.cpp
   src/DD_ONLINE/prog/cCameraGameNml.cpp
@@ -314,6 +326,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cCameraGameTemplate.cpp
   src/DD_ONLINE/prog/cCameraGameTps.cpp
   src/XFramework/cCaplink.cpp
+  src/XFramework/cCaplink.placed.cpp
   src/XFramework/cCaplinkChatGroupCreate.cpp
   src/XFramework/cCaplinkChatGroupListGet.cpp
   src/XFramework/cCaplinkChatGroupMemberAdd.cpp
@@ -356,6 +369,7 @@ set(DDON_SOURCES
   src/XFramework/cCaplinkLogin.cpp
   src/XFramework/cCaplinkLoginCogKey.cpp
   src/XFramework/cCaplinkNotify.cpp
+  src/XFramework/cCaplinkNotify.placed.cpp
   src/XFramework/cCaplinkNotifyAppListGet.cpp
   src/XFramework/cCaplinkNotifyAppRead.cpp
   src/XFramework/cCaplinkNotifyDeviceSetting.cpp
@@ -382,19 +396,24 @@ set(DDON_SOURCES
   src/XFramework/cCaplinkUserSearch.cpp
   src/XFramework/cCaplinkWebsocketServerListGet.cpp
   src/DD_ONLINE/prog/cCharacterData.cpp
+  src/DD_ONLINE/prog/cCharacterData.placed.cpp
   src/DD_ONLINE/prog/cCharacterEditPaletteBase.cpp
   src/DD_ONLINE/prog/cChildRegionStatus.cpp
   src/XFramework/cColliderParam.cpp
   src/DD_ONLINE/prog/cComponentManager.cpp
   src/DD_ONLINE/prog/cConstModelParam.cpp
   src/DD_ONLINE/prog/cContext.cpp
+  src/DD_ONLINE/prog/cContext.placed.cpp
   src/DD_ONLINE/prog/cContextInstance.cpp
+  src/DD_ONLINE/prog/cContextInstance.placed.cpp
   src/DD_ONLINE/prog/cContextInterface.cpp
   src/DD_ONLINE/prog/cContextPlayerInfo.cpp
+  src/DD_ONLINE/prog/cContextPlayerInfo.placed.cpp
   src/DD_ONLINE/prog/cControl.cpp
   src/DD_ONLINE/prog/cCorePointMsg.cpp
   src/DD_ONLINE/prog/cCraftPlusItem.cpp
   src/DD_ONLINE/prog/cCraftRecipe.cpp
+  src/DD_ONLINE/prog/cCraftRecipe.placed.cpp
   src/DD_ONLINE/prog/cCraftSkill.cpp
   src/DD_ONLINE/prog/cCursor.cpp
   src/DD_ONLINE/prog/cCycle01QuestManager.cpp
@@ -402,6 +421,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp
   src/DD_ONLINE/prog/cCycleQuestSubCategoryManager.cpp
   src/DD_ONLINE/prog/cDDMaterialCtrl.cpp
+  src/DD_ONLINE/prog/cDDMaterialCtrl.placed.cpp
   src/DD_ONLINE/prog/cDamageMsg.cpp
   src/DD_ONLINE/prog/cDelegate.cpp
   src/XFramework/cDraw.cpp
@@ -425,6 +445,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cFSMOrder.cpp
   src/DD_ONLINE/prog/cFSMRelate.cpp
   src/DD_ONLINE/prog/cFSMUnit.cpp
+  src/DD_ONLINE/prog/cFSMUnit.placed.cpp
   src/DD_ONLINE/prog/cFurniture.cpp
   src/DD_ONLINE/prog/cFurnitureMenuFlow.cpp
   src/DD_ONLINE/prog/cGUIClanExecutor.cpp
@@ -437,6 +458,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cGUIKeepString.cpp
   src/XFramework/cGUIMessageAnalyzer.cpp
   src/XFramework/cGUIObject.cpp
+  src/XFramework/cGUIObject.placed.cpp
   src/DD_ONLINE/prog/cGUIPageList.cpp
   src/DD_ONLINE/prog/cGUIUtility.cpp
   src/XFramework/cGUIVariable.cpp
@@ -484,9 +506,11 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cNetBase.cpp
   src/DD_ONLINE/prog/cNetGameServer.cpp
   src/DD_ONLINE/prog/cNetLoginServer.cpp
+  src/DD_ONLINE/prog/cNetLoginServer.placed.cpp
   src/DD_ONLINE/prog/cNetMsgBase.cpp
   src/DD_ONLINE/prog/cNetSerializer.cpp
   src/DD_ONLINE/prog/cNetSessionManager.cpp
+  src/DD_ONLINE/prog/cNetSessionManager.placed.cpp
   src/DD_ONLINE/prog/cNetStorage.cpp
   src/DD_ONLINE/prog/cObjHitCache.cpp
   src/DD_ONLINE/prog/cOcdBadStatus.cpp
@@ -503,6 +527,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cOcdPriority.cpp
   src/DD_ONLINE/prog/cOmComponent.cpp
   src/DD_ONLINE/prog/cOmControl.cpp
+  src/DD_ONLINE/prog/cOmControl.placed.cpp
   src/DD_ONLINE/prog/cOpeningMovie.cpp
   src/DD_ONLINE/prog/cPRTManager.cpp
   src/DD_ONLINE/prog/cPacket.cpp
@@ -552,6 +577,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cQuestFunctionManagerBAse.cpp
   src/DD_ONLINE/prog/cQuestManagerBase.cpp
   src/DD_ONLINE/prog/cQuestMarkerManager.cpp
+  src/DD_ONLINE/prog/cQuestMarkerManager.placed.cpp
   src/DD_ONLINE/prog/cQuestMemoryPool.cpp
   src/DD_ONLINE/prog/cQuestPartyManager.cpp
   src/DD_ONLINE/prog/cQuestPhaseComponent.cpp
@@ -567,7 +593,9 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cQuestSvRequest.cpp
   src/DD_ONLINE/prog/cQuestSyncDataManager.cpp
   src/DD_ONLINE/prog/cQuestTask.cpp
+  src/DD_ONLINE/prog/cQuestTask.placed.cpp
   src/DD_ONLINE/prog/cQuestTaskParam.cpp
+  src/DD_ONLINE/prog/cQuestTaskParam.placed.cpp
   src/DD_ONLINE/prog/cQuestUnitManager.cpp
   src/XFramework/cRemoteCall.cpp
   src/XFramework/cRemoteProcedure.cpp
@@ -585,6 +613,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cSetInfoNpc.cpp
   src/DD_ONLINE/prog/cSetInfoOm.cpp
   src/DD_ONLINE/prog/cSetQuestManager.cpp
+  src/DD_ONLINE/prog/cSetQuestManager.placed.cpp
   src/DD_ONLINE/prog/cShlNotifyInfo.cpp
   src/XFramework/cSoundCompressor.cpp
   src/XFramework/cSoundEffect.cpp
@@ -633,6 +662,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cZoneListenerEffect.cpp
   src/DD_ONLINE/prog/cZoneListenerLight.cpp
   src/DD_ONLINE/prog/cZoneListenerMulti.cpp
+  src/DD_ONLINE/prog/cZoneListenerMulti.placed.cpp
   src/DD_ONLINE/prog/cZoneUnitCtrl.cpp
   src/generated/shared/commandbuffer.cpp
   src/DD_ONLINE/prog/cpAIPawnEmChecker.cpp
@@ -648,9 +678,11 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cpCharacterEdit.cpp
   src/DD_ONLINE/prog/cpChargeCtrl.cpp
   src/DD_ONLINE/prog/cpCheckWallCliff.cpp
+  src/DD_ONLINE/prog/cpCheckWallCliff.placed.cpp
   src/DD_ONLINE/prog/cpComponent.cpp
   src/DD_ONLINE/prog/cpContentsEnemy.cpp
   src/DD_ONLINE/prog/cpCorePointCtrl.cpp
+  src/DD_ONLINE/prog/cpCorePointCtrl.placed.cpp
   src/DD_ONLINE/prog/cpDDMrlMgr.cpp
   src/DD_ONLINE/prog/cpEfcFootSmoke.cpp
   src/DD_ONLINE/prog/cpEfcSequenceGeneral.cpp
@@ -669,10 +701,13 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cpEnemyLocalShel.cpp
   src/DD_ONLINE/prog/cpEnemyMaterial.cpp
   src/DD_ONLINE/prog/cpEnemyReact.cpp
+  src/DD_ONLINE/prog/cpEnemyReact.placed.cpp
   src/DD_ONLINE/prog/cpEnemySound.cpp
   src/DD_ONLINE/prog/cpEnemyThink.cpp
   src/DD_ONLINE/prog/cpEquip.cpp
+  src/DD_ONLINE/prog/cpEquip.placed.cpp
   src/DD_ONLINE/prog/cpErosionEnemy.cpp
+  src/DD_ONLINE/prog/cpErosionEnemy.placed.cpp
   src/DD_ONLINE/prog/cpErosionEnemyBase.cpp
   src/DD_ONLINE/prog/cpErosionEnemySmall.cpp
   src/DD_ONLINE/prog/cpFlightCtrl.cpp
@@ -680,22 +715,28 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cpFsmItem.cpp
   src/DD_ONLINE/prog/cpHeadCtrl.cpp
   src/DD_ONLINE/prog/cpHmHeadCtrl.cpp
+  src/DD_ONLINE/prog/cpHmHeadCtrl.placed.cpp
   src/DD_ONLINE/prog/cpHpDamageCtrl.cpp
+  src/DD_ONLINE/prog/cpHpDamageCtrl.placed.cpp
   src/DD_ONLINE/prog/cpHugeble.cpp
   src/DD_ONLINE/prog/cpHumanWarpCtrl.cpp
   src/DD_ONLINE/prog/cpIKCtrl.cpp
+  src/DD_ONLINE/prog/cpIKCtrl.placed.cpp
   src/DD_ONLINE/prog/cpInput.cpp
   src/DD_ONLINE/prog/cpInvincibleCtrl.cpp
+  src/DD_ONLINE/prog/cpInvincibleCtrl.placed.cpp
   src/DD_ONLINE/prog/cpItemThrow.cpp
   src/DD_ONLINE/prog/cpJob01.cpp
   src/DD_ONLINE/prog/cpJob02.cpp
   src/DD_ONLINE/prog/cpJob03.cpp
+  src/DD_ONLINE/prog/cpJob03.placed.cpp
   src/DD_ONLINE/prog/cpJob04.cpp
   src/DD_ONLINE/prog/cpJob05.cpp
   src/DD_ONLINE/prog/cpJob06.cpp
   src/DD_ONLINE/prog/cpJob07.cpp
   src/DD_ONLINE/prog/cpJob08.cpp
   src/DD_ONLINE/prog/cpJob09.cpp
+  src/DD_ONLINE/prog/cpJob09.placed.cpp
   src/DD_ONLINE/prog/cpJobBase.cpp
   src/DD_ONLINE/prog/cpJointEx2.cpp
   src/DD_ONLINE/prog/cpJointOrder.cpp
@@ -716,15 +757,18 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cpObjCollision.cpp
   src/DD_ONLINE/prog/cpObjCollision.instances.cpp
   src/DD_ONLINE/prog/cpOcdCtrl.cpp
+  src/DD_ONLINE/prog/cpOcdCtrl.placed.cpp
   src/DD_ONLINE/prog/cpOmBlink.cpp
   src/DD_ONLINE/prog/cpOmComponent.cpp
   src/DD_ONLINE/prog/cpOmDropItem.cpp
   src/DD_ONLINE/prog/cpOmGather.cpp
+  src/DD_ONLINE/prog/cpOmGather.placed.cpp
   src/DD_ONLINE/prog/cpOmOutPost.cpp
   src/DD_ONLINE/prog/cpOmPRT.cpp
   src/DD_ONLINE/prog/cpPartsCtrl.cpp
   src/DD_ONLINE/prog/cpPathFinding.cpp
   src/DD_ONLINE/prog/cpPawnThink.cpp
+  src/DD_ONLINE/prog/cpPawnThink.placed.cpp
   src/DD_ONLINE/prog/cpPivotCtrl.cpp
   src/DD_ONLINE/prog/cpReaction.cpp
   src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp
@@ -733,12 +777,15 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cpRootComponent.cpp
   src/DD_ONLINE/prog/cpRotateCtrl.cpp
   src/DD_ONLINE/prog/cpSafePos.cpp
+  src/DD_ONLINE/prog/cpSafePos.placed.cpp
   src/DD_ONLINE/prog/cpScrCollision.cpp
+  src/DD_ONLINE/prog/cpScrCollision.placed.cpp
   src/DD_ONLINE/prog/cpShakeCtrl.cpp
   src/DD_ONLINE/prog/cpShlBase.cpp
   src/DD_ONLINE/prog/cpShlCondition.cpp
   src/DD_ONLINE/prog/cpShlConditionJob10.cpp
   src/DD_ONLINE/prog/cpShlShotCtrl.cpp
+  src/DD_ONLINE/prog/cpShlShotCtrl.placed.cpp
   src/DD_ONLINE/prog/cpSlave.cpp
   src/DD_ONLINE/prog/cpSoftBody.cpp
   src/DD_ONLINE/prog/cpStateManager.cpp
@@ -772,6 +819,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchClient.cpp
   src/DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchEntry.cpp
   src/DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchFileCtrl.cpp
+  src/DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchFileCtrl.placed.cpp
   src/DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchListener.cpp
   src/DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchResultCtrl.cpp
   src/DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchTypes.cpp
@@ -788,6 +836,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/nCharacterEdit.cpp
   src/XFramework/nCollision.cpp
   src/XFramework/nCollisionNode.cpp
+  src/XFramework/nCollisionNode.placed.cpp
   src/generated/shared/nDDOIO.cpp
   src/generated/shared/nDDOMath.cpp
   src/DD_ONLINE/prog/nDDOUtility.cpp
@@ -835,9 +884,11 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/nNetMsgData.cpp
   src/XFramework/nNetworkAchievement.cpp
   src/XFramework/nNetworkCallback.cpp
+  src/XFramework/nNetworkCallback.placed.cpp
   src/XFramework/nNetworkCoder.cpp
   src/XFramework/nNetworkConnect.cpp
   src/XFramework/nNetworkDatabase.cpp
+  src/XFramework/nNetworkDatabase.placed.cpp
   src/XFramework/nNetworkMatch.cpp
   src/XFramework/nNetworkMember.cpp
   src/XFramework/nNetworkPacket.cpp
@@ -849,11 +900,14 @@ set(DDON_SOURCES
   src/XFramework/nNetworkService.cpp
   src/XFramework/nNetworkSession.cpp
   src/XFramework/nNetworkSessionDriver.cpp
+  src/XFramework/nNetworkSessionDriver.placed.cpp
   src/XFramework/nNetworkSessionListener.cpp
   src/XFramework/nNetworkSharedMemory2.cpp
+  src/XFramework/nNetworkSharedMemory2.placed.cpp
   src/XFramework/nNetworkStorage.cpp
   src/XFramework/nNetworkTagChecker.cpp
   src/XFramework/nNetworkTransport.cpp
+  src/XFramework/nNetworkTransport.placed.cpp
   src/XFramework/nNetworkUtil.cpp
   src/XFramework/nNetworkVoiceChat.cpp
   src/DD_ONLINE/prog/nObjCollision.cpp
@@ -893,6 +947,7 @@ set(DDON_SOURCES
   src/XFramework/nPhysicsThread.cpp
   src/XFramework/nPrim.cpp
   src/DD_ONLINE/prog/nQuest.cpp
+  src/DD_ONLINE/prog/nQuest.placed.cpp
   src/DD_ONLINE/prog/nRegionStatus.cpp
   src/PS4ENV/src/nShaderDesc.cpp
   src/PS4ENV/src/nShaderObject.cpp
@@ -1071,6 +1126,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/rPlantTree.cpp
   src/DD_ONLINE/prog/rPlayerExpTable.cpp
   src/DD_ONLINE/prog/rPriorityThink.cpp
+  src/DD_ONLINE/prog/rPriorityThink.placed.cpp
   src/DD_ONLINE/prog/rPrologueHmStatus.cpp
   src/DD_ONLINE/prog/rPushRate.cpp
   src/DD_ONLINE/prog/rQuestHistoryData.cpp
@@ -1102,6 +1158,7 @@ set(DDON_SOURCES
   src/XFramework/rSoundBank.cpp
   src/DD_ONLINE/prog/rSoundBossBgm.cpp
   src/XFramework/rSoundDirectionalCurve.cpp
+  src/XFramework/rSoundDirectionalCurve.placed.cpp
   src/DD_ONLINE/prog/rSoundHitInfo.cpp
   src/DD_ONLINE/prog/rSoundMotionSe.cpp
   src/DD_ONLINE/prog/rSoundOptData.cpp
@@ -1158,47 +1215,68 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/utility/requestQueue.instances.cpp
   src/DD_ONLINE/prog/res_ptr.cpp
   src/XFramework/sAI.cpp
+  src/XFramework/sAI.placed.cpp
   src/DD_ONLINE/prog/sAIExt.cpp
   src/DD_ONLINE/prog/sAIPawnNotice.cpp
   src/DD_ONLINE/prog/sAIPawnSys.cpp
   src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp
+  src/DD_ONLINE/prog/sAIPawnTalkMgr.placed.cpp
   src/XFramework/sApp.cpp
   src/DD_ONLINE/prog/sArchiveManager.cpp
+  src/DD_ONLINE/prog/sArchiveManager.placed.cpp
   src/XFramework/sArea.cpp
   src/DD_ONLINE/prog/sAreaExt.cpp
   src/DD_ONLINE/prog/sAreaHit.cpp
   src/DD_ONLINE/prog/sBakingJointOrder.cpp
+  src/DD_ONLINE/prog/sBakingJointOrder.placed.cpp
   src/DD_ONLINE/prog/sBazaarManager.cpp
   src/XFramework/sBenchmark.cpp
   src/DD_ONLINE/prog/sBrowser.cpp
+  src/DD_ONLINE/prog/sBrowser.placed.cpp
   src/XFramework/sCamera.cpp
   src/DD_ONLINE/prog/sCameraExt.cpp
   src/DD_ONLINE/prog/sCaplinkManager.cpp
+  src/DD_ONLINE/prog/sCaplinkManager.placed.cpp
   src/XFramework/sCapture.cpp
+  src/XFramework/sCapture.placed.cpp
   src/DD_ONLINE/prog/sChat.cpp
+  src/DD_ONLINE/prog/sChat.placed.cpp
   src/DD_ONLINE/prog/sClanKyoten.cpp
   src/XFramework/sCollision.cpp
+  src/XFramework/sCollision.placed.cpp
   src/DD_ONLINE/prog/sCollisionExt.cpp
   src/XFramework/sCommonDialog.cpp
+  src/XFramework/sCommonDialog.placed.cpp
   src/DD_ONLINE/prog/sContextManager.cpp
+  src/DD_ONLINE/prog/sContextManager.placed.cpp
   src/DD_ONLINE/prog/sControlManager.cpp
   src/XFramework/sCoprocessor.cpp
   src/DD_ONLINE/prog/sCraftManager.cpp
+  src/DD_ONLINE/prog/sCraftManager.placed.cpp
   src/DD_ONLINE/prog/sDDOMain.cpp
+  src/DD_ONLINE/prog/sDDOMain.placed.cpp
   src/DD_ONLINE/prog/sDialogBase.cpp
+  src/DD_ONLINE/prog/sDialogBase.placed.cpp
   src/XFramework/sEffect.cpp
+  src/XFramework/sEffect.placed.cpp
   src/DD_ONLINE/prog/sEffectExt.cpp
+  src/DD_ONLINE/prog/sEffectExt.placed.cpp
   src/DD_ONLINE/prog/sEnemyManager.cpp
   src/DD_ONLINE/prog/sEnvMapManager.cpp
+  src/DD_ONLINE/prog/sEnvMapManager.placed.cpp
   src/DD_ONLINE/prog/sEventManager.cpp
+  src/DD_ONLINE/prog/sEventManager.placed.cpp
   src/XFramework/sFile.cpp
   src/DD_ONLINE/prog/sFlag.cpp
   src/XFramework/sGUI.cpp
   src/DD_ONLINE/prog/sGUIExt.cpp
+  src/DD_ONLINE/prog/sGUIExt.placed.cpp
   src/DD_ONLINE/prog/sGame.cpp
+  src/DD_ONLINE/prog/sGame.placed.cpp
   src/DD_ONLINE/prog/sGeneralPoint.cpp
   src/XFramework/sGpuParticle.cpp
   src/XFramework/sGrass.cpp
+  src/XFramework/sGrass.placed.cpp
   src/XFramework/sGuideBase.cpp
   src/DD_ONLINE/prog/sGuideExt.cpp
   src/DD_ONLINE/prog/sHttpClient.cpp
@@ -1208,52 +1286,69 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/sInputManager.cpp
   src/DD_ONLINE/prog/sInputText.cpp
   src/DD_ONLINE/prog/sItemManager.cpp
+  src/DD_ONLINE/prog/sItemManager.placed.cpp
   src/XFramework/sKeyboard.cpp
   src/DD_ONLINE/prog/sKeyboardExt.cpp
   src/DD_ONLINE/prog/sKeyboardInterface.cpp
   src/DD_ONLINE/prog/sLightExt.cpp
   src/DD_ONLINE/prog/sLockOnManager.cpp
   src/XFramework/sMain.cpp
+  src/XFramework/sMain.placed.cpp
   src/DD_ONLINE/prog/sMarker.cpp
   src/DD_ONLINE/prog/sMenu.cpp
+  src/DD_ONLINE/prog/sMenu.placed.cpp
   src/XFramework/sMouse.cpp
+  src/XFramework/sMouse.placed.cpp
   src/DD_ONLINE/prog/sMouseExt.cpp
   src/XFramework/sMovie.cpp
   src/DD_ONLINE/prog/sMyRoom.cpp
   src/XFramework/sNetwork.cpp
   src/DD_ONLINE/prog/sNetworkExt.cpp
+  src/DD_ONLINE/prog/sNetworkExt.placed.cpp
   src/DD_ONLINE/prog/sNpcManager.cpp
   src/DD_ONLINE/prog/sObjCollision.cpp
+  src/DD_ONLINE/prog/sObjCollision.placed.cpp
   src/DD_ONLINE/prog/sObjCondition.cpp
   src/XFramework/sOccluder.cpp
   src/DD_ONLINE/prog/sOccluderExt.cpp
   src/DD_ONLINE/prog/sOmManager.cpp
+  src/DD_ONLINE/prog/sOmManager.placed.cpp
   src/XFramework/sPad.cpp
   src/DD_ONLINE/prog/sPadExt.cpp
+  src/DD_ONLINE/prog/sPadExt.placed.cpp
   src/DD_ONLINE/prog/sPhysicsExt.cpp
   src/XFramework/sPlatformUtil.cpp
+  src/XFramework/sPlatformUtil.placed.cpp
   src/DD_ONLINE/prog/sPlayerManager.cpp
   src/XFramework/sPrimitive.cpp
   src/DD_ONLINE/prog/sQuestManagerExt.cpp
+  src/DD_ONLINE/prog/sQuestManagerExt.placed.cpp
   src/XFramework/sRemoteProcedure.cpp
+  src/XFramework/sRemoteProcedure.placed.cpp
   src/DD_ONLINE/prog/sRemoteProcedureExt.cpp
   src/XFramework/sRender.cpp
   src/DD_ONLINE/prog/sRenderExt.cpp
   src/XFramework/sResource.cpp
   src/DD_ONLINE/prog/sResourceExt.cpp
   src/DD_ONLINE/prog/sReward.cpp
+  src/DD_ONLINE/prog/sReward.placed.cpp
   src/XFramework/sSavedata.cpp
   src/DD_ONLINE/prog/sSavedataExt.cpp
+  src/DD_ONLINE/prog/sSavedataExt.placed.cpp
   src/DD_ONLINE/prog/sScenario.cpp
+  src/DD_ONLINE/prog/sScenario.placed.cpp
   src/XFramework/sScene.cpp
   src/DD_ONLINE/prog/sSceneExt.cpp
   src/DD_ONLINE/prog/sScreenShot.cpp
   src/DD_ONLINE/prog/sSetManager.cpp
+  src/DD_ONLINE/prog/sSetManager.placed.cpp
   src/XFramework/sShader2.cpp
   src/XFramework/sShadow.cpp
   src/DD_ONLINE/prog/sShlManager.cpp
+  src/DD_ONLINE/prog/sShlManager.placed.cpp
   src/XFramework/sSound.cpp
   src/DD_ONLINE/prog/sSoundExt.cpp
+  src/DD_ONLINE/prog/sSoundExt.placed.cpp
   src/DD_ONLINE/prog/sSoundManager.cpp
   src/XFramework/sSyncPoint.cpp
   src/DD_ONLINE/prog/sTalkManager.cpp
@@ -1265,14 +1360,19 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/sUnitExt.cpp
   src/DD_ONLINE/prog/sUnitManager.cpp
   src/XFramework/sUserManager.cpp
+  src/XFramework/sUserManager.placed.cpp
   src/XFramework/sVibration.cpp
+  src/XFramework/sVibration.placed.cpp
   src/DD_ONLINE/prog/sVibrationExt.cpp
   src/DD_ONLINE/prog/sWeatherManager.cpp
+  src/DD_ONLINE/prog/sWeatherManager.placed.cpp
   src/DD_ONLINE/prog/sWorkRate.cpp
   src/DD_ONLINE/prog/sWorldOffset.cpp
   src/XFramework/sZone.cpp
+  src/XFramework/sZone.placed.cpp
   src/DD_ONLINE/prog/sZoneStatus.cpp
   src/DD_ONLINE/prog/sZoneUnitCtrl.cpp
+  src/DD_ONLINE/prog/sZoneUnitCtrl.placed.cpp
   src/generated/shared/sampler.cpp
   src/generated/shared/str.cpp
   src/generated/shared/texture.cpp
@@ -1282,30 +1382,39 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uArmor.cpp
   src/XFramework/uBaseEffect.cpp
   src/XFramework/uBaseModel.cpp
+  src/XFramework/uBaseModel.placed.cpp
   src/XFramework/uCamera.cpp
   src/DD_ONLINE/prog/uCameraBase.cpp
+  src/DD_ONLINE/prog/uCameraBase.placed.cpp
   src/DD_ONLINE/prog/uCameraGame.cpp
+  src/DD_ONLINE/prog/uCameraGame.placed.cpp
   src/DD_ONLINE/prog/uCharacter.cpp
+  src/DD_ONLINE/prog/uCharacter.placed.cpp
   src/DD_ONLINE/prog/uCharacterEdit.cpp
+  src/DD_ONLINE/prog/uCharacterEdit.placed.cpp
   src/DD_ONLINE/prog/uCharacterSelect.cpp
   src/DD_ONLINE/prog/uCnsBoneScale.cpp
   src/DD_ONLINE/prog/uCnsBowUpper.cpp
   src/DD_ONLINE/prog/uCnsDDOIK.cpp
+  src/DD_ONLINE/prog/uCnsDDOIK.placed.cpp
   src/DD_ONLINE/prog/uCnsEdit.cpp
   src/XFramework/uCnsGroup.cpp
   src/DD_ONLINE/prog/uCnsHeadCtrl.cpp
   src/XFramework/uCnsIK.cpp
+  src/XFramework/uCnsIK.placed.cpp
   src/DD_ONLINE/prog/uCnsIKHandle.cpp
   src/DD_ONLINE/prog/uCnsIKTarget.cpp
   src/XFramework/uCnsJointOffset.cpp
   src/DD_ONLINE/prog/uCnsLegCtrl.cpp
   src/XFramework/uCnsLookAt.cpp
+  src/XFramework/uCnsLookAt.placed.cpp
   src/XFramework/uCnsMatrix.cpp
   src/DD_ONLINE/prog/uCnsMotFilter.cpp
   src/XFramework/uCnsRagdoll.cpp
   src/DD_ONLINE/prog/uCnsScaleFix.cpp
   src/DD_ONLINE/prog/uCnsShakeCtrl.cpp
   src/XFramework/uCnsTinyChain.cpp
+  src/XFramework/uCnsTinyChain.placed.cpp
   src/DD_ONLINE/prog/uCnsTurnUpper.cpp
   src/DD_ONLINE/prog/uCnsWeapon.cpp
   src/XFramework/uConstraint.cpp
@@ -1317,10 +1426,13 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uCustomSimSoftBody.cpp
   src/DD_ONLINE/prog/uDDOActorModel.cpp
   src/DD_ONLINE/prog/uDDOActorModelPl.cpp
+  src/DD_ONLINE/prog/uDDOActorModelPl.placed.cpp
   src/DD_ONLINE/prog/uDDOModel.cpp
+  src/DD_ONLINE/prog/uDDOModel.placed.cpp
   src/XFramework/uDynamicSbc.cpp
   src/DD_ONLINE/prog/uEfCam.cpp
   src/XFramework/uEffect.cpp
+  src/XFramework/uEffect.placed.cpp
   src/XFramework/uEffect2D.cpp
   src/DD_ONLINE/prog/uEffect2DExt.cpp
   src/XFramework/uEffectEmitter.cpp
@@ -1331,152 +1443,243 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uFSMTask.cpp
   src/DD_ONLINE/prog/uFade.cpp
   src/XFramework/uFilter.cpp
+  src/XFramework/uFilter.placed.cpp
   src/XFramework/uFog.cpp
   src/XFramework/uFreeCamera.cpp
   src/XFramework/uFullbodyIKHuman2.cpp
+  src/XFramework/uFullbodyIKHuman2.placed.cpp
   src/DD_ONLINE/prog/uFullbodyIKHumanDDO.cpp
+  src/DD_ONLINE/prog/uFullbodyIKHumanDDO.placed.cpp
   src/XFramework/uGUI.cpp
+  src/XFramework/uGUI.placed.cpp
   src/DD_ONLINE/prog/uGUIActionPalette.cpp
+  src/DD_ONLINE/prog/uGUIActionPalette.placed.cpp
   src/DD_ONLINE/prog/uGUIAim.cpp
+  src/DD_ONLINE/prog/uGUIAim.placed.cpp
   src/DD_ONLINE/prog/uGUIAnnounce.cpp
   src/DD_ONLINE/prog/uGUIAreaMaster.cpp
+  src/DD_ONLINE/prog/uGUIAreaMaster.placed.cpp
   src/DD_ONLINE/prog/uGUIArisenCard.cpp
+  src/DD_ONLINE/prog/uGUIArisenCard.placed.cpp
   src/DD_ONLINE/prog/uGUIArisenCardPop.cpp
+  src/DD_ONLINE/prog/uGUIArisenCardPop.placed.cpp
   src/DD_ONLINE/prog/uGUIArisenCardPopPawn.cpp
   src/DD_ONLINE/prog/uGUIBase.cpp
+  src/DD_ONLINE/prog/uGUIBase.placed.cpp
   src/DD_ONLINE/prog/uGUIBaseExt.cpp
   src/DD_ONLINE/prog/uGUIBazaar.cpp
   src/DD_ONLINE/prog/uGUIBazaarDealSheet.cpp
+  src/DD_ONLINE/prog/uGUIBazaarDealSheet.placed.cpp
   src/DD_ONLINE/prog/uGUIBazaarHistory.cpp
   src/DD_ONLINE/prog/uGUIBazaarItemSearch.cpp
+  src/DD_ONLINE/prog/uGUIBazaarItemSearch.placed.cpp
   src/DD_ONLINE/prog/uGUIBazaarPopBuy.cpp
   src/DD_ONLINE/prog/uGUIBazaarPopInfo.cpp
   src/DD_ONLINE/prog/uGUIBazaarPopItemList.cpp
+  src/DD_ONLINE/prog/uGUIBazaarPopItemList.placed.cpp
   src/DD_ONLINE/prog/uGUIBazaarPopPriceSetting.cpp
+  src/DD_ONLINE/prog/uGUIBazaarPopPriceSetting.placed.cpp
   src/DD_ONLINE/prog/uGUIBoughtBox.cpp
   src/DD_ONLINE/prog/uGUIBoxGachaInfo.cpp
+  src/DD_ONLINE/prog/uGUIBoxGachaInfo.placed.cpp
   src/DD_ONLINE/prog/uGUIBrowserBG.cpp
   src/DD_ONLINE/prog/uGUICaplinkChat.cpp
   src/DD_ONLINE/prog/uGUICaplinkFilter.cpp
+  src/DD_ONLINE/prog/uGUICaplinkFilter.placed.cpp
   src/DD_ONLINE/prog/uGUICaplinkFriendList.cpp
   src/DD_ONLINE/prog/uGUICaplinkImageSelect.cpp
   src/DD_ONLINE/prog/uGUICaplinkMailNotice.cpp
+  src/DD_ONLINE/prog/uGUICaplinkMailNotice.placed.cpp
   src/DD_ONLINE/prog/uGUICaplinkMenuBase.cpp
   src/DD_ONLINE/prog/uGUICaplinkMessage.cpp
   src/DD_ONLINE/prog/uGUICaplinkProfile.cpp
+  src/DD_ONLINE/prog/uGUICaplinkProfile.placed.cpp
   src/DD_ONLINE/prog/uGUICaplinkProfileEdit.cpp
+  src/DD_ONLINE/prog/uGUICaplinkProfileEdit.placed.cpp
   src/DD_ONLINE/prog/uGUICaplinkTag.cpp
   src/DD_ONLINE/prog/uGUICaplinkTalk.cpp
   src/DD_ONLINE/prog/uGUICaplinkTopMenu.cpp
   src/DD_ONLINE/prog/uGUICaplinkTrophyList.cpp
+  src/DD_ONLINE/prog/uGUICaplinkTrophyList.placed.cpp
   src/DD_ONLINE/prog/uGUICaplinkTrophyReceive.cpp
+  src/DD_ONLINE/prog/uGUICaplinkTrophyReceive.placed.cpp
   src/DD_ONLINE/prog/uGUICaplinkTrophyTop.cpp
+  src/DD_ONLINE/prog/uGUICaplinkTrophyTop.placed.cpp
   src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp
+  src/DD_ONLINE/prog/uGUICharaEditPartsWrap.placed.cpp
   src/DD_ONLINE/prog/uGUICharacter.cpp
+  src/DD_ONLINE/prog/uGUICharacter.placed.cpp
   src/DD_ONLINE/prog/uGUICharacterEdit.cpp
+  src/DD_ONLINE/prog/uGUICharacterEdit.placed.cpp
   src/DD_ONLINE/prog/uGUICharacterEditPopCard.cpp
   src/DD_ONLINE/prog/uGUICharacterSelect.cpp
+  src/DD_ONLINE/prog/uGUICharacterSelect.placed.cpp
   src/DD_ONLINE/prog/uGUIChargesHUD.cpp
   src/DD_ONLINE/prog/uGUIChat.cpp
+  src/DD_ONLINE/prog/uGUIChat.placed.cpp
   src/DD_ONLINE/prog/uGUIClanEdit.cpp
   src/DD_ONLINE/prog/uGUIClanEmblem.cpp
   src/DD_ONLINE/prog/uGUIClanScout.cpp
+  src/DD_ONLINE/prog/uGUIClanScout.placed.cpp
   src/DD_ONLINE/prog/uGUIClanSearch.cpp
+  src/DD_ONLINE/prog/uGUIClanSearch.placed.cpp
   src/DD_ONLINE/prog/uGUIClanStatus.cpp
+  src/DD_ONLINE/prog/uGUIClanStatus.placed.cpp
   src/DD_ONLINE/prog/uGUIClock.cpp
   src/DD_ONLINE/prog/uGUICommunityList.cpp
+  src/DD_ONLINE/prog/uGUICommunityList.placed.cpp
   src/DD_ONLINE/prog/uGUIContentsBoard.cpp
   src/DD_ONLINE/prog/uGUICraft.cpp
+  src/DD_ONLINE/prog/uGUICraft.placed.cpp
   src/DD_ONLINE/prog/uGUICredit.cpp
+  src/DD_ONLINE/prog/uGUICredit.placed.cpp
   src/DD_ONLINE/prog/uGUIDamage.cpp
+  src/DD_ONLINE/prog/uGUIDamage.placed.cpp
   src/DD_ONLINE/prog/uGUIDialogTextBox.cpp
   src/DD_ONLINE/prog/uGUIDogmaOrb.cpp
+  src/DD_ONLINE/prog/uGUIDogmaOrb.placed.cpp
   src/DD_ONLINE/prog/uGUIEngageInfo.cpp
   src/DD_ONLINE/prog/uGUIEntryBoard.cpp
+  src/DD_ONLINE/prog/uGUIEntryBoard.placed.cpp
   src/DD_ONLINE/prog/uGUIEntryBoardInfo.cpp
+  src/DD_ONLINE/prog/uGUIEntryBoardInfo.placed.cpp
   src/DD_ONLINE/prog/uGUIEntryBoardPopRecruit.cpp
   src/DD_ONLINE/prog/uGUIEntryBoardRecruit.cpp
+  src/DD_ONLINE/prog/uGUIEntryBoardRecruit.placed.cpp
   src/DD_ONLINE/prog/uGUIEventSkip.cpp
   src/DD_ONLINE/prog/uGUIExHint.cpp
   src/DD_ONLINE/prog/uGUIFKeyPalette.cpp
+  src/DD_ONLINE/prog/uGUIFKeyPalette.placed.cpp
   src/DD_ONLINE/prog/uGUIFreeGroupChat.cpp
+  src/DD_ONLINE/prog/uGUIFreeGroupChat.placed.cpp
   src/DD_ONLINE/prog/uGUIGPConfirm.cpp
   src/DD_ONLINE/prog/uGUIGPShop.cpp
+  src/DD_ONLINE/prog/uGUIGPShop.placed.cpp
   src/DD_ONLINE/prog/uGUIGPShopDialog.cpp
+  src/DD_ONLINE/prog/uGUIGPShopDialog.placed.cpp
   src/DD_ONLINE/prog/uGUIGachaAnnounce.cpp
   src/DD_ONLINE/prog/uGUIGainInfo.cpp
   src/DD_ONLINE/prog/uGUIGameMenu.cpp
+  src/DD_ONLINE/prog/uGUIGameMenu.placed.cpp
   src/DD_ONLINE/prog/uGUIGauge.cpp
+  src/DD_ONLINE/prog/uGUIGauge.placed.cpp
   src/DD_ONLINE/prog/uGUIGaugeArts.cpp
   src/DD_ONLINE/prog/uGUIGaugeArtsV01_03.cpp
   src/DD_ONLINE/prog/uGUIGaugeEnemy.cpp
+  src/DD_ONLINE/prog/uGUIGaugeEnemy.placed.cpp
   src/DD_ONLINE/prog/uGUIGaugeEnemyBoss.cpp
+  src/DD_ONLINE/prog/uGUIGaugeEnemyBoss.placed.cpp
   src/DD_ONLINE/prog/uGUIGaugeExp.cpp
   src/DD_ONLINE/prog/uGUIGaugeNpc.cpp
+  src/DD_ONLINE/prog/uGUIGaugeNpc.placed.cpp
   src/DD_ONLINE/prog/uGUIGaugeSkill.cpp
   src/DD_ONLINE/prog/uGUIGaugeSorcery.cpp
   src/DD_ONLINE/prog/uGUIGiveAndTake.cpp
+  src/DD_ONLINE/prog/uGUIGiveAndTake.placed.cpp
   src/DD_ONLINE/prog/uGUIHudCustomSkillPallet.cpp
   src/DD_ONLINE/prog/uGUIHudJob10Gauge.cpp
   src/DD_ONLINE/prog/uGUIIndicator.cpp
   src/DD_ONLINE/prog/uGUIInfo.cpp
   src/DD_ONLINE/prog/uGUIInputText.cpp
   src/DD_ONLINE/prog/uGUIItem01.cpp
+  src/DD_ONLINE/prog/uGUIJobActivateTask.cpp
+  src/DD_ONLINE/prog/uGUIJobMaster.cpp
+  src/DD_ONLINE/prog/uGUIJobMaster.placed.cpp
   src/DD_ONLINE/prog/uGUIJobSelect.cpp
   src/DD_ONLINE/prog/uGUIKeyConfig.cpp
+  src/DD_ONLINE/prog/uGUIKeyConfig.placed.cpp
   src/DD_ONLINE/prog/uGUILoading.cpp
   src/DD_ONLINE/prog/uGUILoginBonus.cpp
+  src/DD_ONLINE/prog/uGUILoginBonus.placed.cpp
   src/DD_ONLINE/prog/uGUIMail.cpp
+  src/DD_ONLINE/prog/uGUIMail.placed.cpp
   src/DD_ONLINE/prog/uGUIMailDetail.cpp
+  src/DD_ONLINE/prog/uGUIMailDetail.placed.cpp
   src/DD_ONLINE/prog/uGUIMap.cpp
+  src/DD_ONLINE/prog/uGUIMap.placed.cpp
   src/DD_ONLINE/prog/uGUIMapMini.cpp
   src/DD_ONLINE/prog/uGUIMenuAreaInfo.cpp
+  src/DD_ONLINE/prog/uGUIMenuAreaInfo.placed.cpp
   src/DD_ONLINE/prog/uGUIMenuCmdPawn.cpp
+  src/DD_ONLINE/prog/uGUIMenuCmdPawn.placed.cpp
   src/DD_ONLINE/prog/uGUIMenuComm.cpp
+  src/DD_ONLINE/prog/uGUIMenuComm.placed.cpp
   src/DD_ONLINE/prog/uGUIMenuTutorial.cpp
+  src/DD_ONLINE/prog/uGUIMenuTutorial.placed.cpp
   src/DD_ONLINE/prog/uGUIMissionInfo.cpp
+  src/DD_ONLINE/prog/uGUIMissionInfo.placed.cpp
   src/DD_ONLINE/prog/uGUIMissionResult.cpp
+  src/DD_ONLINE/prog/uGUIMissionResult.placed.cpp
   src/DD_ONLINE/prog/uGUIMouseOverCursor.cpp
   src/DD_ONLINE/prog/uGUIMousePointer.cpp
   src/DD_ONLINE/prog/uGUIMyRoom.cpp
+  src/DD_ONLINE/prog/uGUIMyRoom.placed.cpp
   src/DD_ONLINE/prog/uGUINewspaper.cpp
+  src/DD_ONLINE/prog/uGUINewspaper.placed.cpp
   src/DD_ONLINE/prog/uGUINpcWindow.cpp
+  src/DD_ONLINE/prog/uGUINpcWindow.placed.cpp
   src/DD_ONLINE/prog/uGUIOption.cpp
+  src/DD_ONLINE/prog/uGUIOption.placed.cpp
   src/DD_ONLINE/prog/uGUIPSStore.cpp
+  src/DD_ONLINE/prog/uGUIPSStore.placed.cpp
   src/DD_ONLINE/prog/uGUIPartyList.cpp
+  src/DD_ONLINE/prog/uGUIPartyList.placed.cpp
   src/DD_ONLINE/prog/uGUIPawnReview.cpp
+  src/DD_ONLINE/prog/uGUIPawnReview.placed.cpp
   src/DD_ONLINE/prog/uGUIPhoto.cpp
   src/DD_ONLINE/prog/uGUIPhotoAlbum.cpp
+  src/DD_ONLINE/prog/uGUIPhotoAlbum.placed.cpp
   src/DD_ONLINE/prog/uGUIPhotoUpload.cpp
   src/DD_ONLINE/prog/uGUIPick01.cpp
+  src/DD_ONLINE/prog/uGUIPick01.placed.cpp
   src/DD_ONLINE/prog/uGUIPlace.cpp
   src/DD_ONLINE/prog/uGUIPointer.cpp
+  src/DD_ONLINE/prog/uGUIPointer.placed.cpp
   src/DD_ONLINE/prog/uGUIPopBase.cpp
   src/DD_ONLINE/prog/uGUIPopCmd01.cpp
+  src/DD_ONLINE/prog/uGUIPopCmd01.placed.cpp
   src/DD_ONLINE/prog/uGUIPopCnvWnd.cpp
+  src/DD_ONLINE/prog/uGUIPopCnvWnd.placed.cpp
   src/DD_ONLINE/prog/uGUIPopCraftDetail.cpp
+  src/DD_ONLINE/prog/uGUIPopCraftDetail.placed.cpp
   src/DD_ONLINE/prog/uGUIPopDetail01.cpp
+  src/DD_ONLINE/prog/uGUIPopDetail01.placed.cpp
   src/DD_ONLINE/prog/uGUIPopEventTop.cpp
   src/DD_ONLINE/prog/uGUIPopFilter.cpp
+  src/DD_ONLINE/prog/uGUIPopFilter.placed.cpp
   src/DD_ONLINE/prog/uGUIPopItemSelect.cpp
+  src/DD_ONLINE/prog/uGUIPopItemSelect.placed.cpp
   src/DD_ONLINE/prog/uGUIPopListDialog.cpp
   src/DD_ONLINE/prog/uGUIPopNumber01.cpp
   src/DD_ONLINE/prog/uGUIPopPartyList.cpp
+  src/DD_ONLINE/prog/uGUIPopPartyList.placed.cpp
   src/DD_ONLINE/prog/uGUIPopPartyMember.cpp
   src/DD_ONLINE/prog/uGUIPopPawnList.cpp
+  src/DD_ONLINE/prog/uGUIPopPawnList.placed.cpp
   src/DD_ONLINE/prog/uGUIPopPawnPoint.cpp
+  src/DD_ONLINE/prog/uGUIPopPawnPoint.placed.cpp
   src/DD_ONLINE/prog/uGUIPopProfile.cpp
+  src/DD_ONLINE/prog/uGUIPopProfile.placed.cpp
   src/DD_ONLINE/prog/uGUIPopRmcQuestInfo.cpp
+  src/DD_ONLINE/prog/uGUIPopRmcQuestInfo.placed.cpp
   src/DD_ONLINE/prog/uGUIPopSkillInfo.cpp
   src/DD_ONLINE/prog/uGUIPopTopSel.cpp
+  src/DD_ONLINE/prog/uGUIPopTopSel.placed.cpp
   src/DD_ONLINE/prog/uGUIPresetEquip.cpp
+  src/DD_ONLINE/prog/uGUIPresetEquip.placed.cpp
   src/DD_ONLINE/prog/uGUIQuestActive.cpp
+  src/DD_ONLINE/prog/uGUIQuestActive.placed.cpp
   src/DD_ONLINE/prog/uGUIQuestBoard.cpp
+  src/DD_ONLINE/prog/uGUIQuestBoard.placed.cpp
   src/DD_ONLINE/prog/uGUIQuestBoardBase.cpp
   src/DD_ONLINE/prog/uGUIQuestDelivery.cpp
+  src/DD_ONLINE/prog/uGUIQuestDelivery.placed.cpp
   src/DD_ONLINE/prog/uGUIQuestInfo.cpp
+  src/DD_ONLINE/prog/uGUIQuestInfo.placed.cpp
   src/DD_ONLINE/prog/uGUIQuestList.cpp
+  src/DD_ONLINE/prog/uGUIQuestList.placed.cpp
   src/DD_ONLINE/prog/uGUIQueueAnnounce.cpp
+  src/DD_ONLINE/prog/uGUIQueueAnnounce.placed.cpp
   src/DD_ONLINE/prog/uGUIQueueAnnounceLvUp.cpp
   src/DD_ONLINE/prog/uGUIQuickParty.cpp
   src/DD_ONLINE/prog/uGUIRankUp.cpp
@@ -1484,23 +1687,30 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uGUIRetry.cpp
   src/DD_ONLINE/prog/uGUIRetrySelect.cpp
   src/DD_ONLINE/prog/uGUIRimStone.cpp
+  src/DD_ONLINE/prog/uGUIRimStone.placed.cpp
   src/DD_ONLINE/prog/uGUIRimWarp.cpp
+  src/DD_ONLINE/prog/uGUIRimWarp.placed.cpp
   src/DD_ONLINE/prog/uGUIServerSelect.cpp
+  src/DD_ONLINE/prog/uGUIServerSelect.placed.cpp
   src/DD_ONLINE/prog/uGUIServerUIBase.cpp
   src/DD_ONLINE/prog/uGUIServerUIDialog.cpp
   src/DD_ONLINE/prog/uGUIShakeEnemy.cpp
   src/DD_ONLINE/prog/uGUIShakeStick.cpp
   src/DD_ONLINE/prog/uGUIShopBuy.cpp
+  src/DD_ONLINE/prog/uGUIShopBuy.placed.cpp
   src/DD_ONLINE/prog/uGUIShopTitle.cpp
   src/DD_ONLINE/prog/uGUISkill.cpp
+  src/DD_ONLINE/prog/uGUISkill.placed.cpp
   src/DD_ONLINE/prog/uGUISkillLvUp.cpp
   src/DD_ONLINE/prog/uGUIStorage.cpp
   src/DD_ONLINE/prog/uGUISystemMsg.cpp
+  src/DD_ONLINE/prog/uGUISystemMsg.placed.cpp
   src/DD_ONLINE/prog/uGUITelop.cpp
   src/DD_ONLINE/prog/uGUITextHud.cpp
   src/DD_ONLINE/prog/uGUITitle.cpp
   src/DD_ONLINE/prog/uGUITutorialAnnounce.cpp
   src/DD_ONLINE/prog/uGUITutorialPop.cpp
+  src/DD_ONLINE/prog/uGUITutorialPop.placed.cpp
   src/DD_ONLINE/prog/uGUIUseItemBase.cpp
   src/DD_ONLINE/prog/uGUIWarehouseSelect.cpp
   src/DD_ONLINE/prog/uGUIsMenuBase.cpp
@@ -1509,18 +1719,23 @@ set(DDON_SOURCES
   src/XFramework/uGeometry2Collider.cpp
   src/XFramework/uGeometry2Group.cpp
   src/XFramework/uGeometry2GroupCollider.cpp
+  src/XFramework/uGeometry2GroupCollider.placed.cpp
   src/XFramework/uGeometry3.cpp
   src/XFramework/uGrassEffect.cpp
   src/XFramework/uGrassWind.cpp
   src/DD_ONLINE/prog/uHuman.cpp
+  src/DD_ONLINE/prog/uHuman.placed.cpp
   src/DD_ONLINE/prog/uHumanEnemy.cpp
   src/DD_ONLINE/prog/uJobEquip.cpp
   src/DD_ONLINE/prog/uLantern.cpp
   src/DD_ONLINE/prog/uLargeEnemyCamera.cpp
   src/XFramework/uLight.cpp
+  src/XFramework/uLight.placed.cpp
   src/DD_ONLINE/prog/uLightExt.cpp
   src/DD_ONLINE/prog/uMockUpModel.cpp
+  src/DD_ONLINE/prog/uMockUpModel.placed.cpp
   src/XFramework/uModel.cpp
+  src/XFramework/uModel.placed.cpp
   src/XFramework/uModelEx.cpp
   src/XFramework/uMotionCamera.cpp
   src/XFramework/uMovie.cpp
@@ -1540,15 +1755,18 @@ set(DDON_SOURCES
   src/XFramework/uScreenSpace.cpp
   src/XFramework/uScrollCollision.cpp
   src/XFramework/uScrollCollisionGeometry.cpp
+  src/XFramework/uScrollCollisionGeometry.placed.cpp
   src/XFramework/uScrollCollisionGeometryGroupModel.cpp
   src/XFramework/uScrollCollisionGeometryModel.cpp
   src/XFramework/uScrollCollisionSbc.cpp
   src/XFramework/uShadow.cpp
+  src/XFramework/uShadow.placed.cpp
   src/DD_ONLINE/prog/uShadowExt.cpp
   src/DD_ONLINE/prog/uShlAlchemy.cpp
   src/DD_ONLINE/prog/uShlArrow.cpp
   src/DD_ONLINE/prog/uShlArrowRainCtrl.cpp
   src/DD_ONLINE/prog/uShlBase.cpp
+  src/DD_ONLINE/prog/uShlBase.placed.cpp
   src/DD_ONLINE/prog/uShlComponentCtrl.cpp
   src/DD_ONLINE/prog/uShlCondition.cpp
   src/DD_ONLINE/prog/uShlDividedCalled.cpp
@@ -1559,6 +1777,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uShlSpeed.cpp
   src/DD_ONLINE/prog/uShlStick.cpp
   src/XFramework/uSimSoftBody.cpp
+  src/XFramework/uSimSoftBody.placed.cpp
   src/XFramework/uSimpleEffect.cpp
   src/XFramework/uSky.cpp
   src/DD_ONLINE/prog/uSkyCloud.cpp
@@ -1566,6 +1785,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uSkyFog.cpp
   src/DD_ONLINE/prog/uSkyLight.cpp
   src/DD_ONLINE/prog/uSkyWaterModel.cpp
+  src/DD_ONLINE/prog/uSkyWaterModel.placed.cpp
   src/DD_ONLINE/prog/uSoundGenerator.cpp
   src/DD_ONLINE/prog/uSoundMotionSe.cpp
   src/DD_ONLINE/prog/uSoundOcclusion.cpp
@@ -1574,13 +1794,17 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uSoundZoneBase.cpp
   src/DD_ONLINE/prog/uStageCraftPawnCtrl.cpp
   src/DD_ONLINE/prog/uStageField.cpp
+  src/DD_ONLINE/prog/uStageField.placed.cpp
   src/DD_ONLINE/prog/uStageJoint.cpp
+  src/DD_ONLINE/prog/uStageJoint.placed.cpp
   src/DD_ONLINE/prog/uStageMyRoom.cpp
   src/DD_ONLINE/prog/uStageParts.cpp
+  src/DD_ONLINE/prog/uStageParts.placed.cpp
   src/DD_ONLINE/prog/uStageRevivalPawn.cpp
   src/XFramework/uSwingModel.cpp
   src/XFramework/uSynchroEffect.cpp
   src/DD_ONLINE/prog/uUIMockUp.cpp
+  src/DD_ONLINE/prog/uUIMockUp.placed.cpp
   src/DD_ONLINE/prog/uWeapon.cpp
   src/generated/shared/vecidx_aos.cpp
   src/generated/shared/vectormath_aos.cpp

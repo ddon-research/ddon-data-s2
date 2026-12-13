@@ -290,11 +290,6 @@ const MtDTI& uCameraBase::getDTI() const {
     return uCameraBase::DTI;
 }
 
-uCameraBase::uCameraBase() {
-    DDON_STUB("uCameraBase::uCameraBase")
-    /* stub */
-}
-
 uCameraBase::~uCameraBase() {
 }
 
@@ -377,8 +372,7 @@ inline uCameraBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uCameraBase::MyDTI uCameraBase::DTI("uCameraBase", &::uCamera::DTI, 2704ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCameraBase::MyDTI::newInstance() const {
-    DDON_STUB("uCameraBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCameraBase::MyDTI::newInstance() const {
+    return new (16u) uCameraBase;
 }
 

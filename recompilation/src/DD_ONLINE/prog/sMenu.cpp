@@ -2,26 +2,20 @@
 #include <new>
 #include <string.h>
 #include "sMenu.h"
-#include "Protocol/PacketData/Clan.h"
-#include "Protocol/PacketData/Community.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "cCharacterData.h"
-#include "cContext.h"
 #include "cContextInstance.h"
 #include "cMenuBase.h"
 #include "cMenuBaseClan.h"
 #include "cMenuEntryBoard.h"
 #include "cNetSessionManager.h"
 #include "../../XFramework/cSystem.h"
-#include "nJobParam.h"
 #include "nMenu.h"
-#include "nNet.h"
 #include "sContextManager.h"
 #include "../../XFramework/sMain.h"
 #include "../../XFramework/sNetwork.h"
@@ -36,11 +30,6 @@ const MtDTI& sMenu::getDTI() const {
 
 void* sMenu::operator new(size_t sz, u32 align) {
     return sMenu::getAllocator()->memAlloc(sz, align, sMenu::DTI.getID());
-}
-
-sMenu::sMenu() {
-    DDON_STUB("sMenu::sMenu")
-    /* stub */
 }
 
 __attribute__((noinline)) sMenu::~sMenu() {
@@ -213,7 +202,7 @@ sMenu::MyDTI sMenu::DTI("sMenu", &::cSystem::DTI, 0x149D0ul, 0u, 0u);
 
 sMenu* sMenu::mpInstance;
 
-__attribute__((weak)) MtObject* sMenu::MyDTI::newInstance() const {
+MtObject* sMenu::MyDTI::newInstance() const {
     return new (16u) sMenu;
 }
 

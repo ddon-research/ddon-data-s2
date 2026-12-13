@@ -434,7 +434,7 @@ bool uGUIPhotoAlbum::isForceSamplerLinear(cGUIObject* pObj) const {
     }
 }
 
-__attribute__((weak)) MtObject* uGUIPhotoAlbum::MyDTI::newInstance() const {
+MtObject* uGUIPhotoAlbum::MyDTI::newInstance() const {
     return new (16u) uGUIPhotoAlbum;
 }
 

@@ -539,6 +539,15 @@ inline uGUIRimWarp::cListItem::cListItem() {
 inline uGUIRimWarp::stDialogItem::stDialogItem() {
 }
 
+inline uGUIRimWarp::stMap::stMap() {
+    this->mpInstAnimLoadIcon = nullptr;
+    this->mpInstAnimPin = nullptr;
+    this->mpInstAnimNowPlace = nullptr;
+    this->mpInstAnim = nullptr;
+    this->mpInstNullIcon = nullptr;
+    this->mDispIndex = 0xFFFFFFFF;
+}
+
 inline void* uGUIRimWarp::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

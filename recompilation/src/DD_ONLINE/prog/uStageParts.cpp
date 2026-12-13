@@ -82,11 +82,6 @@ void* uStagePartsCtrl::operator new(size_t sz, u32 align) {
     return uStagePartsCtrl::getAllocator()->memAlloc(sz, align, uStagePartsCtrl::DTI.getID());
 }
 
-uStagePartsCtrl::uStagePartsCtrl() {
-    DDON_STUB("uStagePartsCtrl::uStagePartsCtrl")
-    /* stub */
-}
-
 __attribute__((noinline)) uStagePartsCtrl::~uStagePartsCtrl() {
     DDON_STUB("uStagePartsCtrl::~uStagePartsCtrl")
     /* stub */
@@ -505,9 +500,8 @@ inline uStagePartsCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uStagePartsCtrl::MyDTI uStagePartsCtrl::DTI("uStagePartsCtrl", &::cUnit::DTI, 368ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uStagePartsCtrl::MyDTI::newInstance() const {
-    DDON_STUB("uStagePartsCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* uStagePartsCtrl::MyDTI::newInstance() const {
+    return new (16u) uStagePartsCtrl;
 }
 
 const MtDTI& uStagePartsMdl::getDTI() const {

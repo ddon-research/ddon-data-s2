@@ -41,11 +41,6 @@ void* sZone::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sZone::DTI)->memAlloc(sz, align, sZone::DTI.mID);
 }
 
-sZone::sZone() {
-    DDON_STUB("sZone::sZone")
-    /* stub */
-}
-
 __attribute__((noinline)) sZone::~sZone() {
     DDON_STUB("sZone::~sZone")
     /* stub */
@@ -360,7 +355,7 @@ sZone::MyDTI sZone::DTI("sZone", &::cSystem::DTI, 752ul, 0u, 0u);
 
 sZone* sZone::mpInstance;
 
-__attribute__((weak)) MtObject* sZone::MyDTI::newInstance() const {
+MtObject* sZone::MyDTI::newInstance() const {
     return new (16u) sZone;
 }
 

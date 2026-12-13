@@ -1,9 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "uShlFuwaFuwa2.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -57,8 +55,8 @@ inline cShlParamFuwaFuwa2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cShlParamFuwaFuwa2::MyDTI cShlParamFuwaFuwa2::DTI("cShlParamFuwaFuwa2", &::cShlParamSpeed::DTI, 768ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cShlParamFuwaFuwa2::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cShlParamFuwaFuwa2::DTI)->memAlloc(sizeof(cShlParamFuwaFuwa2), 16u, cShlParamFuwaFuwa2::DTI.getID())) cShlParamFuwaFuwa2;
+MtObject* cShlParamFuwaFuwa2::MyDTI::newInstance() const {
+    return new (16u) cShlParamFuwaFuwa2;
 }
 
 const MtDTI& uShlFuwaFuwa2::getDTI() const {

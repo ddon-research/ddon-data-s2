@@ -6,7 +6,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProfiler.h"
@@ -392,7 +391,7 @@ inline uCnsDDOIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 uCnsDDOIK::MyDTI uCnsDDOIK::DTI("uCnsDDOIK", &::uConstraint::DTI, 3904ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCnsDDOIK::MyDTI::newInstance() const {
+MtObject* uCnsDDOIK::MyDTI::newInstance() const {
     return new (16u) uCnsDDOIK;
 }
 

@@ -37,11 +37,6 @@ void* sCapture::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sCapture::DTI)->memAlloc(sz, align, sCapture::DTI.mID);
 }
 
-sCapture::sCapture() {
-    DDON_STUB("sCapture::sCapture")
-    /* stub */
-}
-
 __attribute__((noinline)) sCapture::~sCapture() {
     DDON_STUB("sCapture::~sCapture")
     /* stub */
@@ -200,8 +195,7 @@ sCapture::MyDTI sCapture::DTI("sCapture", &::cSystem::DTI, 216ul, 0u, 0u);
 
 sCapture* sCapture::mpInstance;
 
-__attribute__((weak)) MtObject* sCapture::MyDTI::newInstance() const {
-    DDON_STUB("sCapture::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCapture::MyDTI::newInstance() const {
+    return new (16u) sCapture;
 }
 

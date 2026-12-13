@@ -278,11 +278,6 @@ void* cGUIObjChildAnimationRoot::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjChildAnimationRoot::cGUIObjChildAnimationRoot() {
-    DDON_STUB("cGUIObjChildAnimationRoot::cGUIObjChildAnimationRoot")
-    /* stub */
-}
-
 cGUIObjChildAnimationRoot::~cGUIObjChildAnimationRoot() {
     DDON_STUB("cGUIObjChildAnimationRoot::~cGUIObjChildAnimationRoot")
     /* stub */
@@ -474,9 +469,8 @@ inline cGUIObjChildAnimationRoot::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 cGUIObjChildAnimationRoot::MyDTI cGUIObjChildAnimationRoot::DTI("cGUIObjChildAnimationRoot", &::cGUIObjNull::DTI, 256ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* cGUIObjChildAnimationRoot::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjChildAnimationRoot::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjChildAnimationRoot::MyDTI::newInstance() const {
+    return new (16u) cGUIObjChildAnimationRoot;
 }
 
 const MtDTI& cGUIObjColorAdjust::getDTI() const {
@@ -1140,11 +1134,6 @@ void* cGUIObjPolygon::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjPolygon::cGUIObjPolygon() {
-    DDON_STUB("cGUIObjPolygon::cGUIObjPolygon")
-    /* stub */
-}
-
 MtUI* cGUIObjPolygon::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -1439,9 +1428,8 @@ inline cGUIObjPolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cGUIObjPolygon::MyDTI cGUIObjPolygon::DTI("cGUIObjPolygon", &::cGUIObj2D::DTI, 256ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cGUIObjPolygon::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjPolygon::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjPolygon::MyDTI::newInstance() const {
+    return new (16u) cGUIObjPolygon;
 }
 
 const MtDTI& cGUIObjRoot::getDTI() const {
@@ -1582,11 +1570,6 @@ void* cGUIObjScissorMask::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-cGUIObjScissorMask::cGUIObjScissorMask() {
-    DDON_STUB("cGUIObjScissorMask::cGUIObjScissorMask")
-    /* stub */
-}
-
 MtUI* cGUIObjScissorMask::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
@@ -1650,9 +1633,8 @@ inline cGUIObjScissorMask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cGUIObjScissorMask::MyDTI cGUIObjScissorMask::DTI("cGUIObjScissorMask", &::cGUIObj2D::DTI, 240ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cGUIObjScissorMask::MyDTI::newInstance() const {
-    DDON_STUB("cGUIObjScissorMask::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGUIObjScissorMask::MyDTI::newInstance() const {
+    return new (16u) cGUIObjScissorMask;
 }
 
 const MtDTI& cGUIObjText::getDTI() const {

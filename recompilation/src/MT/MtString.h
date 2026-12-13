@@ -35,7 +35,6 @@ class sMain;
 class sResource;
 class sSavedataExt;
 class sSceneExt;
-class sTalkManager;
 class uGUIAnnounce;
 class uGUIBase;
 class uGUICaplinkChat;
@@ -101,7 +100,6 @@ class MtString
     friend class sResource;
     friend class sSavedataExt;
     friend class sSceneExt;
-    friend class sTalkManager;
     friend class uGUIAnnounce;
     friend class uGUIBase;
     friend class uGUIGaugeNpc;
@@ -271,6 +269,10 @@ inline void MtString::create(MT_CTSTR str) {
 
 inline u32 MtString::length() const {
     return (value == nullptr) ? 0u : value->length;
+}
+
+inline MtString::operator const char *() const {
+    return ptr();
 }
 
 inline const MtString& MtString::operator=(MT_CTSTR str) {

@@ -10,6 +10,7 @@
 // Forward declarations
 class AHShapePolygon;
 class CDataEntryMemberData;
+class CPacket;
 class MtAllocator;
 namespace MtCollisionUtil { class MtArrayEx; }
 class MtDTI;
@@ -469,6 +470,7 @@ using u64 = __uint64_t;
 
 // Functions the classes below befriend, declared first
 namespace nNet { const CEntryMemberData* getMemberInfo(stEntryBoardItemInfo& info, u32 characterId); }
+namespace nPacket { template <typename T> int Write(CPacket& packet, const MtTypedArray<T>& mtar); }
 
 class MtArray : public MtObject
 {
@@ -668,6 +670,7 @@ class MtArray : public MtObject
     friend class nMenuClanHistory::ListItems;
     friend class nMenuKeyConfig::KeyListItems;
     friend const CEntryMemberData* nNet::getMemberInfo(nNet::stEntryBoardItemInfo& info, u32 characterId);
+    template <typename T> friend int nPacket::Write(CPacket& packet, const MtTypedArray<T>& mtar);
     friend class nQuest::cCycleContentsBorderRewardInfo;
     friend class nQuest::cCycleContentsInfo;
     friend class nQuest::cCycleContentsRankingRewardInfo;
@@ -1329,6 +1332,16 @@ inline T* MtTypedArray<T>::at(u32 index) {
     return static_cast<T*>(MtArray::at(index));
 }
 
+template <typename T>
+inline void MtTypedArray<T>::add(const MtTypedArray<T>& that) {
+    MtArray::add(that);
+}
+
+template <typename T>
+inline void MtTypedArray<T>::erase(u32 index) {
+    MtArray::erase(static_cast<s32>(index));
+}
+
 #include <string.h>
 inline void MtArray::add(MtObject* pobj) {
     if (mLength < mBufsiz) {
@@ -1336,6 +1349,14 @@ inline void MtArray::add(MtObject* pobj) {
     } else {
         extendBuffer(mBufsiz + 32);
         mpArray[mLength++] = pobj;
+    }
+}
+
+inline void MtArray::add(const MtArray& add_array) {
+    u32 t0 = mLength;
+    resize(mLength + add_array.mLength);
+    if (add_array.mLength != 0) {
+        memcpy(&mpArray[t0], add_array.mpArray, sizeof(MtObject*) * add_array.mLength);
     }
 }
 
@@ -1355,6 +1376,16 @@ inline void MtArray::deleteAll(bool buffree) {
         delete mpArray[i];
     }
     clear(buffree);
+}
+
+inline void MtArray::erase(s32 index) {
+    if (mAutoDelete && mpArray[index] != nullptr) {
+        delete mpArray[index];
+    }
+    for (s32 i = index + 1; i < static_cast<s32>(mLength); i++) {
+        mpArray[i - 1] = mpArray[i];
+    }
+    mLength--;
 }
 
 inline void MtArray::erase() {

@@ -1445,7 +1445,7 @@ inline uGUIAreaMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uGUIAreaMaster::MyDTI uGUIAreaMaster::DTI("uGUIAreaMaster", &::uGUIBase::DTI, 38432ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIAreaMaster::MyDTI::newInstance() const {
+MtObject* uGUIAreaMaster::MyDTI::newInstance() const {
     return new (16u) uGUIAreaMaster;
 }
 

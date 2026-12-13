@@ -1581,6 +1581,10 @@ inline void* sQuestManagerExt::cSayInfo::operator new(size_t sz, void* p_addr) {
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 
+inline void sQuestManagerExt::setGetCycleContentsInfoList(bool flag) {
+    mIsGetCycleContentsInfoList = flag;
+}
+
 inline MtAllocator* sQuestManagerExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sQuestManagerExt::DTI);
 }

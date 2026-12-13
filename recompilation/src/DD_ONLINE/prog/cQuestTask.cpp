@@ -1729,11 +1729,6 @@ __attribute__((weak)) void cQuestTask::removeLeaderQuestProgress(u32 processNo, 
     /* stub */
 }
 
-cQuestTask::cQuestTask() {
-    DDON_STUB("cQuestTask::cQuestTask")
-    /* stub */
-}
-
 cQuestTask::cQuestTask(cQuestManagerBase* pParent, u32 questType, nQuest::QUEST_ID questId, nQuest::SCHEDULE_ID scheduleId, u32 keyId) {
     DDON_STUB("cQuestTask::cQuestTask")
     /* stub */
@@ -1751,9 +1746,8 @@ inline cQuestTask::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cQuestTask::MyDTI cQuestTask::DTI("cQuestTask", &::MtObject::DTI, 776ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestTask::MyDTI::newInstance() const {
-    DDON_STUB("cQuestTask::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestTask::MyDTI::newInstance() const {
+    return new (16u) cQuestTask;
 }
 
 const MtDTI& cQuestTask::cQuestOmTargetData::getDTI() const {

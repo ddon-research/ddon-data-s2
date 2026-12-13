@@ -657,11 +657,6 @@ void* uCameraGame::operator new(size_t sz, u32 align) {
     return uCameraGame::getAllocator()->memAlloc(sz, align, uCameraGame::DTI.getID());
 }
 
-uCameraGame::uCameraGame() {
-    DDON_STUB("uCameraGame::uCameraGame")
-    /* stub */
-}
-
 uCameraGame::~uCameraGame() {
     DDON_STUB("uCameraGame::~uCameraGame")
     /* stub */
@@ -1011,7 +1006,7 @@ inline uCameraGame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uCameraGame::MyDTI uCameraGame::DTI("uCameraGame", &::uCameraBase::DTI, 4320ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCameraGame::MyDTI::newInstance() const {
+MtObject* uCameraGame::MyDTI::newInstance() const {
     return new (16u) uCameraGame;
 }
 

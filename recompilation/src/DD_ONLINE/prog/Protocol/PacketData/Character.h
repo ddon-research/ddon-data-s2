@@ -1076,6 +1076,10 @@ template <> inline int nPacket::Read<CDataWalletPoint>(CPacket& packet, CDataWal
     return 0;
 }
 
+template <> inline int nPacket::Read<CDataWallet>(CPacket& packet, CDataWallet& d) {
+    return ::nPacket::Read(packet, d.m_UpdateWalletPointList) != 0;
+}
+
 template <> inline int nPacket::Read<CDataCharacterReleaseElement>(CPacket& packet, CDataCharacterReleaseElement& d) {
     return ::nPacket::Read(packet, d.m_unReleaseElementNo) != 0;
 }
@@ -1106,6 +1110,16 @@ template <> inline int nPacket::Read<CDataHistoryElement>(CPacket& packet, CData
             if (::nPacket::Read(packet, d.m_unParam) != 0) {
                 return ::nPacket::Read(packet, d.m_ullDateTime) != 0;
             }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Write<CDataMasterInfo>(CPacket& packet, const CDataMasterInfo& d) {
+    if (::nPacket::Write(packet, d.m_unUniqueID) != 0) {
+        if (::nPacket::Write(packet, d.m_cMasterIndex) != 0) {
+            *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+            return 1;
         }
     }
     return 0;
@@ -1175,4 +1189,18 @@ template <> inline int nPacket::Read<CDataEditParts>(CPacket& packet, CDataEditP
         return ::nPacket::Read(packet, d.m_PartsIdList) != 0;
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataMasterInfo>(CPacket& packet, const MtTypedArray<CDataMasterInfo>& mtar) {
+    u32 num = mtar.mLength;
+    if (num > mtar.mBufsiz) {
+        return 0;
+    }
+    int ret = ::nPacket::Write(packet, num);
+    if (ret > 0) {
+        for (u32 i = 0; i < num; i++) {
+            ::nPacket::Write(packet, *mtar[i]);
+        }
+    }
+    return ret;
 }

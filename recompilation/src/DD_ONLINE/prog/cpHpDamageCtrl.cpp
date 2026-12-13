@@ -110,11 +110,6 @@ void* cpHpDamageCtrl::operator new(size_t sz, u32 align) {
     return cpHpDamageCtrl::getAllocator()->memAlloc(sz, align, cpHpDamageCtrl::DTI.getID());
 }
 
-cpHpDamageCtrl::cpHpDamageCtrl() {
-    DDON_STUB("cpHpDamageCtrl::cpHpDamageCtrl")
-    /* stub */
-}
-
 __attribute__((noinline)) cpHpDamageCtrl::~cpHpDamageCtrl() {
     DDON_STUB("cpHpDamageCtrl::~cpHpDamageCtrl")
     /* stub */
@@ -1362,7 +1357,7 @@ inline cpHpDamageCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cpHpDamageCtrl::MyDTI cpHpDamageCtrl::DTI("cpHpDamageCtrl", &::cpComponent::DTI, 728ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpHpDamageCtrl::MyDTI::newInstance() const {
+MtObject* cpHpDamageCtrl::MyDTI::newInstance() const {
     return new (16u) cpHpDamageCtrl;
 }
 

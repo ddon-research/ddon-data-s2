@@ -3362,11 +3362,6 @@ __attribute__((weak)) void cPrioThkIO::operator delete(void* p_addr) {
     cPrioThkIO::getAllocator()->memFree(p_addr);
 }
 
-cPrioThkIO::cPrioThkIO() {
-    DDON_STUB("cPrioThkIO::cPrioThkIO")
-    /* stub */
-}
-
 void cPrioThkIO::clearResultCode() {
     // Approximate from the ELF
     mResultType = 0;
@@ -3443,9 +3438,8 @@ inline cPrioThkIO::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cPrioThkIO::MyDTI cPrioThkIO::DTI("cPrioThkIO", &::cAIObject::DTI, 608ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cPrioThkIO::MyDTI::newInstance() const {
-    DDON_STUB("cPrioThkIO::MyDTI::newInstance")
-    return nullptr;
+MtObject* cPrioThkIO::MyDTI::newInstance() const {
+    return new (16u) cPrioThkIO;
 }
 
 const MtDTI& rPriorityThink::getDTI() const {

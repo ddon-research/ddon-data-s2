@@ -1488,11 +1488,6 @@ __attribute__((weak)) cOmParam* sOmManager::findOmParam(s32 omID) {
     return nullptr;
 }
 
-sOmManager::sOmManager() {
-    DDON_STUB("sOmManager::sOmManager")
-    /* stub */
-}
-
 __attribute__((noinline)) sOmManager::~sOmManager() {
     DDON_STUB("sOmManager::~sOmManager")
     /* stub */
@@ -2082,7 +2077,7 @@ sOmManager::MyDTI sOmManager::DTI("sOmManager", &::sUnitManager::DTI, 20816ul, 0
 
 sOmManager* sOmManager::mpInstance;
 
-__attribute__((weak)) MtObject* sOmManager::MyDTI::newInstance() const {
+MtObject* sOmManager::MyDTI::newInstance() const {
     return new (16u) sOmManager;
 }
 

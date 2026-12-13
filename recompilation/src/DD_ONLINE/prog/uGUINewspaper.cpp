@@ -2407,7 +2407,7 @@ __attribute__((weak)) void uGUINewspaper::setCycleContentsPeriodPlate(nQuest::CY
     /* stub */
 }
 
-__attribute__((weak)) MtObject* uGUINewspaper::MyDTI::newInstance() const {
+MtObject* uGUINewspaper::MyDTI::newInstance() const {
     return new (16u) uGUINewspaper;
 }
 

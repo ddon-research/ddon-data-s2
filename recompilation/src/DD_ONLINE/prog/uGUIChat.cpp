@@ -916,7 +916,7 @@ inline uGUIChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 uGUIChat::MyDTI uGUIChat::DTI("uGUIChat", &::uGUIBase::DTI, 34112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIChat::MyDTI::newInstance() const {
+MtObject* uGUIChat::MyDTI::newInstance() const {
     return new (16u) uGUIChat;
 }
 
@@ -996,7 +996,7 @@ const MtDTI& uGUIChat::cPopWndwAddress::getDTI() const {
     return uGUIChat::cPopWndwAddress::DTI;
 }
 
-inline uGUIChat::cPopWndwAddress::cPopWndwAddress() {
+uGUIChat::cPopWndwAddress::cPopWndwAddress() {
     mCursorWidth = 0.0f;
     memset(static_cast<void*>(&mpParentGUI), 0, 304ul);
 }

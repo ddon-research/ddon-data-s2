@@ -240,3 +240,8 @@ inline nLayout::stReserveID::stReserveID() {
 inline nLayout::stSplitID::stSplitID() {
     this->mSplitID = 0;
 }
+
+inline nLayout::stUniqueID::stUniqueID(u32 id) {
+    mUniqueId = id;
+    mReserve = 1;
+}

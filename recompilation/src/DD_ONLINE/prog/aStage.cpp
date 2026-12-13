@@ -190,11 +190,6 @@ const MtDTI& aStage::getDTI() const {
     return aStage::DTI;
 }
 
-aStage::aStage() {
-    DDON_STUB("aStage::aStage")
-    /* stub */
-}
-
 __attribute__((noinline)) aStage::~aStage() {
     DDON_STUB("aStage::~aStage")
     /* stub */
@@ -1564,9 +1559,8 @@ inline aStage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 
 aStage::MyDTI aStage::DTI("aStage", &::cArea::DTI, 976ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* aStage::MyDTI::newInstance() const {
-    DDON_STUB("aStage::MyDTI::newInstance")
-    return nullptr;
+MtObject* aStage::MyDTI::newInstance() const {
+    return new (16u) aStage;
 }
 
 template MtTypedArray<cOmTreeControl>::~MtTypedArray();

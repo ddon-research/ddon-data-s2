@@ -59,11 +59,6 @@ void* cNetLoginServer::operator new(size_t sz, u32 align) {
     return cNetLoginServer::getAllocator()->memAlloc(sz, align, cNetLoginServer::DTI.getID());
 }
 
-cNetLoginServer::cNetLoginServer() {
-    DDON_STUB("cNetLoginServer::cNetLoginServer")
-    /* stub */
-}
-
 cNetLoginServer::~cNetLoginServer() {
     // Approximate from the ELF
     if (mpConnection == nullptr) {
@@ -425,9 +420,8 @@ inline cNetLoginServer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cNetLoginServer::MyDTI cNetLoginServer::DTI("cNetLoginServer", &::MtObject::DTI, 8704ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cNetLoginServer::MyDTI::newInstance() const {
-    DDON_STUB("cNetLoginServer::MyDTI::newInstance")
-    return nullptr;
+MtObject* cNetLoginServer::MyDTI::newInstance() const {
+    return new (16u) cNetLoginServer;
 }
 
 const MtDTI& cNetLoginServer::cCtrlFlow::getDTI() const {
@@ -788,13 +782,8 @@ __attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAG
     return 1;
 }
 
-BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC(CPacket* pPacket) {
-    nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC* t0 = mpGetErrorMessageListPacket;
-    if (nPacket::Read(*pPacket, t0->m_usError) != 0) {
-        if (nPacket::Read(*pPacket, t0->m_ErrorMessage) != 0) {
-            t0->m_bIsReceived = true;
-        }
-    }
+__attribute__((weak)) BOOL cSeedLoginSvConnection::OnPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC(CPacket* pPacket) {
+    mpGetErrorMessageListPacket->ReadPacket(pPacket);
     return 1;
 }
 

@@ -60,6 +60,13 @@ public:
 inline MtObject::MtObject() {
 }
 
+inline MtObject* MtObject::cast(const MtDTI& target_type) {
+    if (getDTI() == target_type) {
+        return this;
+    }
+    return nullptr;
+}
+
 inline bool MtObject::isKindOf(const MtDTI& dti) const {
     return getDTI() == dti;
 }

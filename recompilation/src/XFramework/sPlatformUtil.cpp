@@ -63,11 +63,6 @@ __attribute__((weak)) void sPlatformUtil::setEnable(const bool enable, const u32
     /* stub */
 }
 
-sPlatformUtil::sPlatformUtil() {
-    DDON_STUB("sPlatformUtil::sPlatformUtil")
-    /* stub */
-}
-
 __attribute__((noinline)) sPlatformUtil::~sPlatformUtil() {
     DDON_STUB("sPlatformUtil::~sPlatformUtil")
     /* stub */
@@ -84,8 +79,7 @@ sPlatformUtil::MyDTI sPlatformUtil::DTI("sPlatformUtil", &::cSystem::DTI, 80ul, 
 
 sPlatformUtil* sPlatformUtil::mpInstance;
 
-__attribute__((weak)) MtObject* sPlatformUtil::MyDTI::newInstance() const {
-    DDON_STUB("sPlatformUtil::MyDTI::newInstance")
-    return nullptr;
+MtObject* sPlatformUtil::MyDTI::newInstance() const {
+    return new (16u) sPlatformUtil;
 }
 

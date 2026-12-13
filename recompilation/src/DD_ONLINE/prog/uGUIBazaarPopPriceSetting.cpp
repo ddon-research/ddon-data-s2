@@ -424,7 +424,7 @@ alignas(4) unsigned char uGUIBazaarPopPriceSetting_mMenuTag_bytes[12] __asm__("_
 
 alignas(4) unsigned char uGUIBazaarPopPriceSetting_mDecideTag_bytes[8] __asm__("_ZN25uGUIBazaarPopPriceSetting10mDecideTagE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00};
 
-__attribute__((weak)) MtObject* uGUIBazaarPopPriceSetting::MyDTI::newInstance() const {
+MtObject* uGUIBazaarPopPriceSetting::MyDTI::newInstance() const {
     return new (16u) uGUIBazaarPopPriceSetting;
 }
 

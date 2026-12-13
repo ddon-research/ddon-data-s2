@@ -5,7 +5,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtPropertyList.h"
@@ -50,11 +49,6 @@ const MtDTI& cpScrCollision::getDTI() const {
 
 void* cpScrCollision::operator new(size_t sz, u32 align) {
     return cpScrCollision::getAllocator()->memAlloc(sz, align, cpScrCollision::DTI.getID());
-}
-
-cpScrCollision::cpScrCollision() {
-    DDON_STUB("cpScrCollision::cpScrCollision")
-    /* stub */
 }
 
 __attribute__((noinline)) cpScrCollision::~cpScrCollision() {
@@ -170,7 +164,7 @@ inline cpScrCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cpScrCollision::MyDTI cpScrCollision::DTI("cpScrCollision", &::cpComponent::DTI, 1232ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpScrCollision::MyDTI::newInstance() const {
+MtObject* cpScrCollision::MyDTI::newInstance() const {
     return new (16u) cpScrCollision;
 }
 

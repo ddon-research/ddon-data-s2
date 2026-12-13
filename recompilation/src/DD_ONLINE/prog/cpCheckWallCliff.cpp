@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "cActList.h"
@@ -38,11 +37,6 @@ const MtDTI& cpCheckWallCliff::getDTI() const {
 
 void* cpCheckWallCliff::operator new(size_t sz, u32 align) {
     return cpCheckWallCliff::getAllocator()->memAlloc(sz, align, cpCheckWallCliff::DTI.getID());
-}
-
-cpCheckWallCliff::cpCheckWallCliff() {
-    DDON_STUB("cpCheckWallCliff::cpCheckWallCliff")
-    /* stub */
 }
 
 __attribute__((noinline)) cpCheckWallCliff::~cpCheckWallCliff() {
@@ -134,8 +128,7 @@ inline cpCheckWallCliff::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 cpCheckWallCliff::MyDTI cpCheckWallCliff::DTI("cpCheckWallCliff", &::cpComponent::DTI, 432ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpCheckWallCliff::MyDTI::newInstance() const {
-    DDON_STUB("cpCheckWallCliff::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpCheckWallCliff::MyDTI::newInstance() const {
+    return new (16u) cpCheckWallCliff;
 }
 

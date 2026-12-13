@@ -3,7 +3,6 @@
 #include "rCnsIK.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -139,8 +138,8 @@ inline rCnsIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 
 rCnsIK::MyDTI rCnsIK::DTI("rCnsIK", &::rConstraint::DTI, 896ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rCnsIK::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(rCnsIK::DTI)->memAlloc(sizeof(rCnsIK), 16u, rCnsIK::DTI.getID())) rCnsIK;
+MtObject* rCnsIK::MyDTI::newInstance() const {
+    return new (16u) rCnsIK;
 }
 
 const MtDTI& rCnsIK::JointInfo::getDTI() const {

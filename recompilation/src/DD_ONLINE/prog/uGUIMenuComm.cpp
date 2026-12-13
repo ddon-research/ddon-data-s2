@@ -418,7 +418,7 @@ __attribute__((weak)) void uGUIMenuComm::setScrollPos() {
     /* stub */
 }
 
-__attribute__((weak)) MtObject* uGUIMenuComm::MyDTI::newInstance() const {
+MtObject* uGUIMenuComm::MyDTI::newInstance() const {
     return new (16u) uGUIMenuComm;
 }
 

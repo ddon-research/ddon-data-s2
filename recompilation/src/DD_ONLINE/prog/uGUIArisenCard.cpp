@@ -2,7 +2,6 @@
 #include <new>
 #include <string.h>
 #include "uGUIArisenCard.h"
-#include "Protocol/PacketData/Achievement.h"
 #include "Protocol/PacketData/CharacterCommon.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -1388,9 +1387,8 @@ inline uGUIArisenCard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uGUIArisenCard::MyDTI uGUIArisenCard::DTI("uGUIArisenCard", &::uGUIBase::DTI, 26752ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIArisenCard::MyDTI::newInstance() const {
-    DDON_STUB("uGUIArisenCard::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIArisenCard::MyDTI::newInstance() const {
+    return new (16u) uGUIArisenCard(false);
 }
 
 const MtDTI& uGUIArisenCard::cScrollHistoryDispList::getDTI() const {

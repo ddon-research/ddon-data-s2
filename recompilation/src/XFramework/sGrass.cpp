@@ -9,7 +9,6 @@
 #include "../MT/MtDTI.h"
 #include "../MT/MtEaseCurve.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
@@ -17,7 +16,6 @@
 #include "../MT/MtPropertyList.h"
 #include "../MT/MtString.h"
 #include "../MT/MtSynchronize.h"
-#include "cBVHGrass.h"
 #include "cDraw.h"
 #include "cSystem.h"
 #include "cUnit.h"
@@ -418,19 +416,13 @@ __attribute__((weak)) void sGrass::setGrassNearClipDistanceMulValue(f32 NewNearC
     /* stub */
 }
 
-sGrass::sGrass() {
-    DDON_STUB("sGrass::sGrass")
-    /* stub */
-}
-
 inline sGrass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sGrass::MyDTI sGrass::DTI("sGrass", &::cSystem::DTI, 928ul, 0u, 0u);
 
 sGrass* sGrass::mpInstance;
 
-__attribute__((weak)) MtObject* sGrass::MyDTI::newInstance() const {
-    DDON_STUB("sGrass::MyDTI::newInstance")
-    return nullptr;
+MtObject* sGrass::MyDTI::newInstance() const {
+    return new (16u) sGrass;
 }
 

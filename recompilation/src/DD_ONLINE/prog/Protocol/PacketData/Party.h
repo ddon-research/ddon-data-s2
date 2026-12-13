@@ -248,6 +248,9 @@ inline CDataPartyMemberMinimum::CDataPartyMemberMinimum() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataPartyMemberMinimum::CDataPartyMemberMinimum(const CCommunityCharacterBaseInfo& in_CommunityCharacterBaseInfo, u8 in_MemberType, s32 in_MemberIndex, u32 in_PawnId, b8 in_IsLeader, b8 in_IsPawn) : m_CommunityCharacterBaseInfo(in_CommunityCharacterBaseInfo), m_ucMemberType(in_MemberType), m_nMemberIndex(in_MemberIndex), m_unPawnId(in_PawnId), m_bIsLeader(in_IsLeader), m_bIsPawn(in_IsPawn) {
+}
+
 inline MtAllocator* CDataPartyListInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyListInfo::DTI);
 }

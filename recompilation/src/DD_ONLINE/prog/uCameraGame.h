@@ -1016,6 +1016,18 @@ inline void* cCamImpTarget::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cCamInterPreset::cCamInterPreset() : mFType(static_cast<cCamInterPreset::FRAME_TYPE>(1)), mInitializeCnt(0u) {
+    this->mInterType = static_cast<cCamInterPreset::INTER_TYPE>(0);
+    this->mTimer = 0.0f;
+    this->mTimeMax = 0.0f;
+    this->mInitFov = 0.0f;
+    this->mInitRoll = 0.0f;
+    this->mInitAngY = 0.0f;
+    this->mInitDist = 0.0f;
+    this->mInitTargetOffset.pad_ = 0.0f;
+    this->mInitAngX = 0.0f;
+}
+
 inline void* nCameraGame::cTemplateParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

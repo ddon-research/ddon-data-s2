@@ -506,3 +506,21 @@ template <> inline int nPacket::Read<CDataMailLegendPawnInfo>(CPacket& packet, C
     }
     return 0;
 }
+
+template <> inline int nPacket::Read<CDataMailAttachmentList>(CPacket& packet, CDataMailAttachmentList& d) {
+    if (::nPacket::Read(packet, d.m_ItemList) != 0) {
+        if (::nPacket::Read(packet, d.m_GPList) != 0) {
+            if (::nPacket::Read(packet, d.m_OptionCourseList) != 0) {
+                return ::nPacket::Read(packet, d.m_LegendPawnList) != 0;
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataMailTextInfo>(CPacket& packet, CDataMailTextInfo& d) {
+    if (::nPacket::Read(packet, d.m_wstrText) != 0) {
+        return ::nPacket::Read(packet, d.m_MailAttachmentList) != 0;
+    }
+    return 0;
+}

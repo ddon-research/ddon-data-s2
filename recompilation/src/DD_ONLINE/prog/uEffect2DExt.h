@@ -213,6 +213,11 @@ inline bool uEffect2DExt::getColorUpdateFlag() {
     return this->mColorUpdate;
 }
 
+inline uEffect2DExt::CORRECT_COLOR_PARAM::CORRECT_COLOR_PARAM() {
+    this->mpZoneParam = nullptr;
+    this->mZoneParamNum = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

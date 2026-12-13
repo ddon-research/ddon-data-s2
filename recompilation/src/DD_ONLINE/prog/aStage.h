@@ -762,6 +762,10 @@ inline void aStage::initEventLoading() {
 #include "sZoneStatus.h"
 #include "../../XFramework/uScheduler.h"
 
+inline void* aStage::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::aStage::DTI)->memAlloc(sz, align, ::aStage::DTI.::MtDTI::getID());
+}
+
 inline void aStage::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::aStage::DTI)->memFree(p_addr);
 }

@@ -319,6 +319,10 @@ inline u32 sVibration::getPadNum() const {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* sVibration::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sVibration::DTI)->memAlloc(sz, align, ::sVibration::DTI.::MtDTI::mID);
+}
+
 inline void sVibration::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sVibration::DTI)->memFree(p_addr);
 }

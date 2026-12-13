@@ -65,11 +65,6 @@ void* sItemManager::operator new(size_t sz, u32 align) {
     return sItemManager::getAllocator()->memAlloc(sz, align, sItemManager::DTI.getID());
 }
 
-sItemManager::sItemManager() {
-    DDON_STUB("sItemManager::sItemManager")
-    /* stub */
-}
-
 __attribute__((noinline)) sItemManager::~sItemManager() {
     DDON_STUB("sItemManager::~sItemManager")
     /* stub */
@@ -1344,7 +1339,7 @@ sItemManager::MyDTI sItemManager::DTI("sItemManager", &::cSystem::DTI, 992ul, 0u
 
 sItemManager* sItemManager::mpInstance;
 
-__attribute__((weak)) MtObject* sItemManager::MyDTI::newInstance() const {
+MtObject* sItemManager::MyDTI::newInstance() const {
     return new (16u) sItemManager;
 }
 
@@ -1449,11 +1444,6 @@ MtObject* sItemManager::stRequest::MyDTI::newInstance() const {
 
 const MtDTI& sItemManager::cItemBag::getDTI() const {
     return sItemManager::cItemBag::DTI;
-}
-
-sItemManager::cItemBag::cItemBag() {
-    DDON_STUB("sItemManager::cItemBag::cItemBag")
-    /* stub */
 }
 
 __attribute__((noinline)) sItemManager::cItemBag::~cItemBag() {
@@ -2048,9 +2038,8 @@ inline sItemManager::cItemBag::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 sItemManager::cItemBag::MyDTI sItemManager::cItemBag::DTI("sItemManager::cItemBag", &::MtObject::DTI, 928ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sItemManager::cItemBag::MyDTI::newInstance() const {
-    DDON_STUB("sItemManager::cItemBag::MyDTI::newInstance")
-    return nullptr;
+MtObject* sItemManager::cItemBag::MyDTI::newInstance() const {
+    return new (16u) sItemManager::cItemBag;
 }
 
 const MtDTI& sItemManager::cItemBag::cGetItemListData::getDTI() const {

@@ -5,7 +5,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "aStage.h"
@@ -245,7 +244,7 @@ inline uGUIGaugeEnemyBoss::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUIGaugeEnemyBoss::MyDTI uGUIGaugeEnemyBoss::DTI("uGUIGaugeEnemyBoss", &::uGUIBase::DTI, 8304ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGaugeEnemyBoss::MyDTI::newInstance() const {
+MtObject* uGUIGaugeEnemyBoss::MyDTI::newInstance() const {
     return new (16u) uGUIGaugeEnemyBoss;
 }
 

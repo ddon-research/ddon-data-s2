@@ -42,11 +42,6 @@ void* sShlManager::operator new(size_t sz, u32 align) {
     return sShlManager::getAllocator()->memAlloc(sz, align, sShlManager::DTI.getID());
 }
 
-sShlManager::sShlManager() {
-    DDON_STUB("sShlManager::sShlManager")
-    /* stub */
-}
-
 sShlManager::~sShlManager() {
     // Approximate from the ELF
     sShlManager::mpInstance = nullptr;
@@ -142,9 +137,8 @@ inline sShlManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 sShlManager::MyDTI sShlManager::DTI("sShlManager", &::sUnitManager::DTI, 600ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sShlManager::MyDTI::newInstance() const {
-    DDON_STUB("sShlManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sShlManager::MyDTI::newInstance() const {
+    return new (16u) sShlManager;
 }
 
 const MtDTI& sShlManager::cShlLimitCtrl::getDTI() const {

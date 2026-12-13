@@ -7,7 +7,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtSynchronize.h"
 #include "aStage.h"
@@ -31,11 +30,6 @@ const MtDTI& sZoneUnitCtrl::getDTI() const {
 
 void* sZoneUnitCtrl::operator new(size_t sz, u32 align) {
     return sZoneUnitCtrl::getAllocator()->memAlloc(sz, align, sZoneUnitCtrl::DTI.getID());
-}
-
-sZoneUnitCtrl::sZoneUnitCtrl() {
-    DDON_STUB("sZoneUnitCtrl::sZoneUnitCtrl")
-    /* stub */
 }
 
 __attribute__((noinline)) sZoneUnitCtrl::~sZoneUnitCtrl() {
@@ -146,8 +140,7 @@ sZoneUnitCtrl::MyDTI sZoneUnitCtrl::DTI("sZoneUnitCtrl", &::cSystem::DTI, 272ul,
 
 sZoneUnitCtrl* sZoneUnitCtrl::mpInstance;
 
-__attribute__((weak)) MtObject* sZoneUnitCtrl::MyDTI::newInstance() const {
-    DDON_STUB("sZoneUnitCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* sZoneUnitCtrl::MyDTI::newInstance() const {
+    return new (16u) sZoneUnitCtrl;
 }
 

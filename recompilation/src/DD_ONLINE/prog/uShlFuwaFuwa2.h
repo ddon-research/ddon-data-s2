@@ -125,6 +125,10 @@ inline uShlFuwaFuwa2::uShlFuwaFuwa2() {
 #include "../../MT/MtMemoryAllocator.h"
 #include "uShlBase.h"
 
+inline void* cShlParamFuwaFuwa2::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cShlParamFuwaFuwa2::DTI)->memAlloc(sz, align, ::cShlParamFuwaFuwa2::DTI.::MtDTI::getID());
+}
+
 inline void cShlParamFuwaFuwa2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShlParamFuwaFuwa2::DTI)->memFree(p_addr);
 }

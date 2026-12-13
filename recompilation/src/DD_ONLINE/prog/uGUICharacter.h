@@ -1226,6 +1226,31 @@ inline uGUICharacter::stVariable::stVariable() {
 inline uGUICharacter::stGauge::stGauge() {
 }
 
+inline uGUICharacter::stStatus::stStatus() {
+    this->mpObjMsgMAtkBaseVal = nullptr;
+    this->mpObjMsgMAtkBase = nullptr;
+    this->mpObjTexMAtkIcon01 = nullptr;
+    this->mpObjTexMAtkIcon00 = nullptr;
+    this->mpObjMsgMDefVal = nullptr;
+    this->mpObjMsgMDef = nullptr;
+    this->mpObjMsgMAtkVal = nullptr;
+    this->mpObjMsgMAtk = nullptr;
+    this->mpObjMsgAtkBaseVal = nullptr;
+    this->mpObjMsgAtkBase = nullptr;
+    this->mpObjMsgDefVal = nullptr;
+    this->mpObjMsgDef = nullptr;
+    this->mpObjTexAtkIcon01 = nullptr;
+    this->mpObjTexAtkIcon00 = nullptr;
+    this->mpObjMsgAtkVal = nullptr;
+    this->mpObjMsgAtk = nullptr;
+    this->mAtkBase = 0;
+    this->mMatkBase = 0;
+    this->mMAtk = 0;
+    this->mMDef = 0;
+    this->mAtk = 0;
+    this->mDef = 0;
+}
+
 inline void* uGUICharacter::cResistItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1299,6 +1324,10 @@ inline void* uGUICharacter::cJobInfo::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+inline void* uGUICharacter::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacter::DTI)->memAlloc(sz, align, ::uGUICharacter::DTI.::MtDTI::getID());
+}
 
 inline void uGUICharacter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacter::DTI)->memFree(p_addr);

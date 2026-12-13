@@ -4,12 +4,10 @@
 #include <sce_atomic.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include "sArchiveManager.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtFile.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProfiler.h"
 #include "../../MT/MtString.h"
@@ -444,11 +442,6 @@ void sArchiveManager::setArcLoadMode(u32 mode) {
     mArcLoaderMode = mode;
 }
 
-sArchiveManager::sArchiveManager() {
-    DDON_STUB("sArchiveManager::sArchiveManager")
-    /* stub */
-}
-
 __attribute__((noinline)) sArchiveManager::~sArchiveManager() {
     DDON_STUB("sArchiveManager::~sArchiveManager")
     /* stub */
@@ -514,8 +507,7 @@ sArchiveManager::MyDTI sArchiveManager::DTI("sArchiveManager", &::cSystem::DTI, 
 
 sArchiveManager* sArchiveManager::mpInstance;
 
-__attribute__((weak)) MtObject* sArchiveManager::MyDTI::newInstance() const {
-    DDON_STUB("sArchiveManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sArchiveManager::MyDTI::newInstance() const {
+    return new (16u) sArchiveManager;
 }
 

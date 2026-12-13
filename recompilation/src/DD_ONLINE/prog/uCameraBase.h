@@ -498,6 +498,10 @@ inline void cCameraSeqInfo2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCameraSeqInfo2::DTI)->memFree(p_addr);
 }
 
+inline void* uCameraBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCameraBase::DTI)->memAlloc(sz, align, ::uCameraBase::DTI.::MtDTI::getID());
+}
+
 inline void uCameraBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCameraBase::DTI)->memFree(p_addr);
 }

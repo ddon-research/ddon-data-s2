@@ -20,7 +20,6 @@
 #include "cContextInterface.h"
 #include "cEfcHandle.h"
 #include "cFSMBase.h"
-#include "cFSMCore.h"
 #include "cFSMOrderParam.h"
 #include "cNetGameServer.h"
 #include "../../XFramework/cUnit.h"
@@ -912,11 +911,6 @@ __attribute__((weak)) void cFSMUnit::implStateUpdateSetMotionEnemy(uEnemy* pEnem
     /* stub */
 }
 
-cFSMUnit::cFSMUnit() {
-    DDON_STUB("cFSMUnit::cFSMUnit")
-    /* stub */
-}
-
 __attribute__((weak)) void cFSMUnit::move() {
     DDON_STUB("cFSMUnit::move")
     /* stub */
@@ -931,9 +925,8 @@ inline cFSMUnit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 cFSMUnit::MyDTI cFSMUnit::DTI("cFSMUnit", &::cFSMBase::DTI, 336ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cFSMUnit::MyDTI::newInstance() const {
-    DDON_STUB("cFSMUnit::MyDTI::newInstance")
-    return nullptr;
+MtObject* cFSMUnit::MyDTI::newInstance() const {
+    return new (16u) cFSMUnit;
 }
 
 const MtDTI& cFSMUnit::uEvHeadTarget::getDTI() const {

@@ -1,12 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <stdio.h>
 #include <string.h>
 #include "aMenu.h"
 #include "Protocol/PacketData/Common.h"
 #include "Protocol/PacketData/Item.h"
 #include "../../MT/MtAllocator.h"
-#include "../../MT/MtCharSet.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
@@ -64,11 +62,6 @@
 
 const MtDTI& aMenu::getDTI() const {
     return aMenu::DTI;
-}
-
-aMenu::aMenu() {
-    DDON_STUB("aMenu::aMenu")
-    /* stub */
 }
 
 aMenu::~aMenu() {
@@ -144,9 +137,8 @@ inline aMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, 
 
 aMenu::MyDTI aMenu::DTI("aMenu", &::cAreaExt::DTI, 224ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* aMenu::MyDTI::newInstance() const {
-    DDON_STUB("aMenu::MyDTI::newInstance")
-    return nullptr;
+MtObject* aMenu::MyDTI::newInstance() const {
+    return new (16u) aMenu;
 }
 
 template MtTypedArray<CDataCommonU32>::~MtTypedArray();

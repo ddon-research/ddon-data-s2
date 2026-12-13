@@ -39,11 +39,6 @@ const MtDTI& uGUIClanScout::getDTI() const {
     return uGUIClanScout::DTI;
 }
 
-uGUIClanScout::uGUIClanScout() {
-    DDON_STUB("uGUIClanScout::uGUIClanScout")
-    /* stub */
-}
-
 uGUIClanScout::~uGUIClanScout() {
     DDON_STUB("uGUIClanScout::~uGUIClanScout")
     /* stub */
@@ -328,11 +323,6 @@ __attribute__((weak)) MtObject* uGUIClanScoutBase::MyDTI::newInstance() const {
 
 const MtDTI& uGUIClanScoutEntry::getDTI() const {
     return uGUIClanScoutEntry::DTI;
-}
-
-uGUIClanScoutEntry::uGUIClanScoutEntry() {
-    DDON_STUB("uGUIClanScoutEntry::uGUIClanScoutEntry")
-    /* stub */
 }
 
 s32 uGUIClanScoutEntry::getSMenuCursorY() {

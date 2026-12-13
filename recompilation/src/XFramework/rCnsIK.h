@@ -176,6 +176,10 @@ inline rCnsIK::JointInfo::JointInfo() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* rCnsIK::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rCnsIK::DTI)->memAlloc(sz, align, ::rCnsIK::DTI.::MtDTI::mID);
+}
+
 inline void rCnsIK::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rCnsIK::DTI)->memFree(p_addr);
 }

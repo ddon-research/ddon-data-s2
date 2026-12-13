@@ -969,11 +969,6 @@ u32 nQuest::cCycleContentsInfo::getItemRankAvg() const {
     return mItemRankAvg;
 }
 
-nQuest::cCycleContentsInfo::cCycleContentsInfo() {
-    DDON_STUB("nQuest::cCycleContentsInfo::cCycleContentsInfo")
-    /* stub */
-}
-
 nQuest::cCycleContentsInfo::~cCycleContentsInfo() {
 }
 
@@ -984,9 +979,8 @@ inline nQuest::cCycleContentsInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 nQuest::cCycleContentsInfo::MyDTI nQuest::cCycleContentsInfo::DTI("nQuest::cCycleContentsInfo", &::nQuest::cQuestInfoBase::DTI, 112ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nQuest::cCycleContentsInfo::MyDTI::newInstance() const {
-    DDON_STUB("nQuest::cCycleContentsInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nQuest::cCycleContentsInfo::MyDTI::newInstance() const {
+    return new (16u) ::nQuest::cCycleContentsInfo;
 }
 
 const MtDTI& nQuest::cGUINewspaperSetQuestMonsterInfo::getDTI() const {
@@ -1188,11 +1182,6 @@ u32 nQuest::cGUINewspaperSetQuestInfo::getDeliveryItemNum(u32 idx) const {
     }
 }
 
-nQuest::cGUINewspaperSetQuestInfo::cGUINewspaperSetQuestInfo() {
-    DDON_STUB("nQuest::cGUINewspaperSetQuestInfo::cGUINewspaperSetQuestInfo")
-    /* stub */
-}
-
 __attribute__((noinline)) nQuest::cGUINewspaperSetQuestInfo::~cGUINewspaperSetQuestInfo() {
     DDON_STUB("nQuest::cGUINewspaperSetQuestInfo::~cGUINewspaperSetQuestInfo")
     /* stub */
@@ -1205,9 +1194,8 @@ inline nQuest::cGUINewspaperSetQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 
 nQuest::cGUINewspaperSetQuestInfo::MyDTI nQuest::cGUINewspaperSetQuestInfo::DTI("nQuest::cGUINewspaperSetQuestInfo", &::nQuest::cQuestInfoBase::DTI, 208ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nQuest::cGUINewspaperSetQuestInfo::MyDTI::newInstance() const {
-    DDON_STUB("nQuest::cGUINewspaperSetQuestInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nQuest::cGUINewspaperSetQuestInfo::MyDTI::newInstance() const {
+    return new (16u) ::nQuest::cGUINewspaperSetQuestInfo;
 }
 
 const MtDTI& nQuest::cGUINewspaperRecommededQuestInfo::getDTI() const {

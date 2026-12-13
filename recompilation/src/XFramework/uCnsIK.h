@@ -516,6 +516,10 @@ inline void* uCnsIK::uCnsJoint::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* uCnsIK::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCnsIK::DTI)->memAlloc(sz, align, ::uCnsIK::DTI.::MtDTI::mID);
+}
+
 inline void uCnsIK::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsIK::DTI)->memFree(p_addr);
 }

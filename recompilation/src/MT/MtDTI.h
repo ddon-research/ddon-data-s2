@@ -38,6 +38,7 @@ class MtMemoryStream;
 namespace MtNet { namespace Utility { namespace PS4 { class BlockList; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class Json; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class Match; } } }
+namespace MtNet { namespace Utility { namespace PS4 { class MtNetString; } } }
 namespace MtNet { namespace Utility { namespace PS4 { class WebApi; } } }
 class MtNetObject;
 class MtNetRanking;
@@ -92,6 +93,10 @@ class cGUIFontFilterGradationOverlay;
 class cGUIFontFilterTextureBlend;
 class cGUIInstAnimation;
 class cGUIInstRoot;
+class cGUIMessageAnalyzer;
+class cGUIObjChildAnimationRoot;
+class cGUIObjPolygon;
+class cGUIObjScissorMask;
 class cGUIUtility;
 class cGeneralPoint;
 class cGeomConvexHull;
@@ -282,6 +287,7 @@ namespace nCaplink { class cUserContentInfo; }
 namespace nCaplink { class cWebsocketServerInfo; }
 namespace nCollision { class cCollisionNode; }
 namespace nCollision { class cCollisionNodeGroup; }
+namespace nCollision { class cCollisionNodeObject; }
 namespace nCollision { class cMotionSequenceSupport; }
 namespace nCollision { class cScrCommonFilter; }
 namespace nCollisionUtil { class cOwnerSystem; }
@@ -303,6 +309,7 @@ namespace nDraw { class SamplerState; }
 namespace nDraw { class Scene; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
+namespace nGUI { class Draw; }
 namespace nNetBase { class cNetBase; }
 namespace nNetwork { class BlockBuffer; }
 namespace nNetwork { class BlockPool; }
@@ -317,6 +324,7 @@ namespace nNetwork { class RpcNetSystem_Match; }
 namespace nNetwork { class RpcNetSystem_RouteKey; }
 namespace nNetwork { class RpcNetSystem_Terminate; }
 namespace nNetwork { class SessionDatabase; }
+namespace nNetwork { class SessionDriver; }
 namespace nNetwork { class SessionListener; }
 namespace nNetwork { class Storage; }
 namespace nNetwork { class TagChecker; }
@@ -371,8 +379,10 @@ class rScheduler;
 class rShader2;
 class rShaderCache;
 class rShaderPackage;
+class rSky;
 class rSoundBank;
 class rSoundCurveSet;
+class rSoundDirectionalCurveXml;
 class rSoundDirectionalSet;
 class rSoundPhysicsJoint;
 class rSoundPhysicsList;
@@ -408,6 +418,8 @@ class sGUI;
 class sGUIExt;
 class sGpuParticle;
 class sGrass;
+class sMain;
+class sMouse;
 class sMovie;
 class sOmManager;
 class sPlatformUtil;
@@ -424,13 +436,17 @@ class sTalkManager;
 class sUnit;
 class sUnitExt;
 class sUserManager;
+class sVibration;
 class sWeatherManager;
 class sZone;
 class uActorModel;
 class uBaseModel;
 class uCharacter;
+class uCnsIK;
 class uCnsJointOffset;
+class uCnsLookAt;
 class uCnsTinyChain;
+class uColorCorrectFilter;
 class uConstraint;
 class uDOFFilter;
 class uDynamicSbc;
@@ -469,6 +485,8 @@ class uMultiBlurFilter;
 class uMultiColorCorrectFilter;
 class uMultiGodRaysFilter;
 class uNpc;
+class uPointLight;
+class uPointShadow;
 class uRagdoll;
 class uRigidBody;
 class uScheduler;
@@ -484,6 +502,8 @@ class uShlRenmadanCtrl;
 class uSimSoftBody;
 class uSimpleEffect;
 class uSoundMotionSe;
+class uSpotLight;
+class uSpotShadow;
 class uSynchroGrassWindDirection;
 class uSynchroPointLight;
 class uSynchroSpotLight;
@@ -540,6 +560,7 @@ class MtDTI
     friend class MtNet::Utility::PS4::BlockList;
     friend class MtNet::Utility::PS4::Json;
     friend class MtNet::Utility::PS4::Match;
+    friend class MtNet::Utility::PS4::MtNetString;
     friend class MtNet::Utility::PS4::WebApi;
     friend class MtNetObject;
     friend class MtNetRanking;
@@ -593,6 +614,10 @@ class MtDTI
     friend class cGUIFontFilterTextureBlend;
     friend class cGUIInstAnimation;
     friend class cGUIInstRoot;
+    friend class cGUIMessageAnalyzer;
+    friend class cGUIObjChildAnimationRoot;
+    friend class cGUIObjPolygon;
+    friend class cGUIObjScissorMask;
     friend class cGUIUtility;
     friend class cGeneralPoint;
     friend class cGeomConvexHull;
@@ -783,6 +808,7 @@ class MtDTI
     friend class nCaplink::cWebsocketServerInfo;
     friend class nCollision::cCollisionNode;
     friend class nCollision::cCollisionNodeGroup;
+    friend class nCollision::cCollisionNodeObject;
     friend class nCollision::cMotionSequenceSupport;
     friend class nCollision::cScrCommonFilter;
     friend class nCollisionUtil::cOwnerSystem;
@@ -804,6 +830,7 @@ class MtDTI
     friend class nDraw::Scene;
     friend class nDraw::Texture;
     friend class nDraw::VertexBuffer;
+    friend class nGUI::Draw;
     friend class nNetBase::cNetBase;
     friend class nNetwork::BlockBuffer;
     friend class nNetwork::BlockPool;
@@ -818,6 +845,7 @@ class MtDTI
     friend class nNetwork::RpcNetSystem_RouteKey;
     friend class nNetwork::RpcNetSystem_Terminate;
     friend class nNetwork::SessionDatabase;
+    friend class nNetwork::SessionDriver;
     friend class nNetwork::SessionListener;
     friend class nNetwork::Storage;
     friend class nNetwork::TagChecker;
@@ -872,8 +900,10 @@ class MtDTI
     friend class rShader2;
     friend class rShaderCache;
     friend class rShaderPackage;
+    friend class rSky;
     friend class rSoundBank;
     friend class rSoundCurveSet;
+    friend class rSoundDirectionalCurveXml;
     friend class rSoundDirectionalSet;
 
     friend class rSoundAreaInfo;
@@ -916,6 +946,8 @@ class MtDTI
     friend class sGUIExt;
     friend class sGpuParticle;
     friend class sGrass;
+    friend class sMain;
+    friend class sMouse;
     friend class sMovie;
     friend class sOmManager;
     friend class sPlatformUtil;
@@ -932,13 +964,17 @@ class MtDTI
     friend class sUnit;
     friend class sUnitExt;
     friend class sUserManager;
+    friend class sVibration;
     friend class sWeatherManager;
     friend class sZone;
     friend class uActorModel;
     friend class uBaseModel;
     friend class uCharacter;
+    friend class uCnsIK;
     friend class uCnsJointOffset;
+    friend class uCnsLookAt;
     friend class uCnsTinyChain;
+    friend class uColorCorrectFilter;
     friend class uConstraint;
     friend class uDOFFilter;
     friend class uDynamicSbc;
@@ -977,6 +1013,8 @@ class MtDTI
     friend class uMultiColorCorrectFilter;
     friend class uMultiGodRaysFilter;
     friend class uNpc;
+    friend class uPointLight;
+    friend class uPointShadow;
     friend class uRagdoll;
     friend class uRigidBody;
     friend class uScheduler;
@@ -992,6 +1030,8 @@ class MtDTI
     friend class uSimSoftBody;
     friend class uSimpleEffect;
     friend class uSoundMotionSe;
+    friend class uSpotLight;
+    friend class uSpotShadow;
     friend class uSynchroGrassWindDirection;
     friend class uSynchroPointLight;
     friend class uSynchroSpotLight;

@@ -208,9 +208,20 @@ inline void* nGUI::Draw::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nGUI::Draw::Draw() {
+    this->mScissorRect.r = 0;
+    this->mScissorRect.b = 0;
+    this->mScissorRect.l = 0;
+    this->mScissorRect.t = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void* nGUI::Draw::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nGUI::Draw::DTI)->memAlloc(sz, align, ::nGUI::Draw::DTI.::MtDTI::mID);
+}
 
 inline void nGUI::Draw::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nGUI::Draw::DTI)->memFree(p_addr);

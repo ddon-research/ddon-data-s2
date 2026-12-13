@@ -24,18 +24,12 @@ __attribute__((weak)) void CDataAllContextPlayer::operator delete(void* p_addr) 
     CDataAllContextPlayer::getAllocator()->memFree(p_addr);
 }
 
-CDataAllContextPlayer::CDataAllContextPlayer() {
-    DDON_STUB("CDataAllContextPlayer::CDataAllContextPlayer")
-    /* stub */
-}
-
 inline CDataAllContextPlayer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataAllContextPlayer::MyDTI CDataAllContextPlayer::DTI("CDataAllContextPlayer", &::CPacketDataBase::DTI, 840ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataAllContextPlayer::MyDTI::newInstance() const {
-    DDON_STUB("CDataAllContextPlayer::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataAllContextPlayer::MyDTI::newInstance() const {
+    return new (16u) CDataAllContextPlayer;
 }
 
 const MtDTI& CDataContextBase::getDTI() const {
@@ -316,18 +310,12 @@ __attribute__((weak)) void CDataPartyContextPawn::operator delete(void* p_addr) 
     CDataPartyContextPawn::getAllocator()->memFree(p_addr);
 }
 
-CDataPartyContextPawn::CDataPartyContextPawn() {
-    DDON_STUB("CDataPartyContextPawn::CDataPartyContextPawn")
-    /* stub */
-}
-
 inline CDataPartyContextPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataPartyContextPawn::MyDTI CDataPartyContextPawn::DTI("CDataPartyContextPawn", &::CPacketDataBase::DTI, 880ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataPartyContextPawn::MyDTI::newInstance() const {
-    DDON_STUB("CDataPartyContextPawn::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataPartyContextPawn::MyDTI::newInstance() const {
+    return new (16u) CDataPartyContextPawn;
 }
 
 const MtDTI& CDataPartyContextPlayer::getDTI() const {
@@ -338,18 +326,12 @@ __attribute__((weak)) void CDataPartyContextPlayer::operator delete(void* p_addr
     CDataPartyContextPlayer::getAllocator()->memFree(p_addr);
 }
 
-CDataPartyContextPlayer::CDataPartyContextPlayer() {
-    DDON_STUB("CDataPartyContextPlayer::CDataPartyContextPlayer")
-    /* stub */
-}
-
 inline CDataPartyContextPlayer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 CDataPartyContextPlayer::MyDTI CDataPartyContextPlayer::DTI("CDataPartyContextPlayer", &::CPacketDataBase::DTI, 840ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataPartyContextPlayer::MyDTI::newInstance() const {
-    DDON_STUB("CDataPartyContextPlayer::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataPartyContextPlayer::MyDTI::newInstance() const {
+    return new (16u) CDataPartyContextPlayer;
 }
 
 const MtDTI& CDataVector3::getDTI() const {

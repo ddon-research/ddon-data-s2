@@ -277,6 +277,10 @@ inline nNetwork::Callback::Queue::Queue() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* nNetwork::Callback::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::Callback::DTI)->memAlloc(sz, align, ::nNetwork::Callback::DTI.::MtDTI::mID);
+}
+
 inline void nNetwork::Callback::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::Callback::DTI)->memFree(p_addr);
 }

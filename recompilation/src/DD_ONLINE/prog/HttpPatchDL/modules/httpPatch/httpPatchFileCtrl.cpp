@@ -22,7 +22,6 @@
 #include "utility/hash.h"
 #include "httpPatch.h"
 #include "httpPatchTypes.h"
-#include "../network/networkHttpDownloadManager.h"
 #include "../../xvia/path.h"
 #include "utility/requestQueue.h"
 #include "../../../../../generated/shared/thread.h"
@@ -232,8 +231,7 @@ inline via::module::http_patch::FileController::MyDTI::MyDTI(MT_CTSTR class_name
 
 via::module::http_patch::FileController::MyDTI via::module::http_patch::FileController::DTI("FileController", &::MtObject::DTI, 336ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* via::module::http_patch::FileController::MyDTI::newInstance() const {
-    DDON_STUB("via::module::http_patch::FileController::MyDTI::newInstance")
-    return nullptr;
+MtObject* via::module::http_patch::FileController::MyDTI::newInstance() const {
+    return new (16u) ::via::module::http_patch::FileController(1u, 2048u, 0x40000u, "FileController");
 }
 

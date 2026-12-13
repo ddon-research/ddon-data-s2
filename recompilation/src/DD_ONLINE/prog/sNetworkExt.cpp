@@ -191,7 +191,7 @@ bool sNetworkExt::signOutCheck() {
             mOldSignInLevel = level;
             if (oldLevel != 0) {
                 if (!((oldLevel == 1) && (level == 1))) {
-                    if (!(level != 1)) {
+                    if (mOldSignInLevel == 1) {
                         mIsSignOut = true;
                         static_cast<sNetworkExt*>(sNetwork::getInstance())->getLoginServer()->disconnect(true);
                         if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isConnectServer()) {
@@ -817,9 +817,8 @@ inline sNetworkExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 sNetworkExt::MyDTI sNetworkExt::DTI("sNetworkExt", &::sNetwork::DTI, 6256ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sNetworkExt::MyDTI::newInstance() const {
-    DDON_STUB("sNetworkExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sNetworkExt::MyDTI::newInstance() const {
+    return new (16u) sNetworkExt(static_cast<MtNetCore::InitParam*>(nullptr));
 }
 
 void sNetworkExt::cAchievementListener::onInitComplete(u64 option, MtNetError* err) {

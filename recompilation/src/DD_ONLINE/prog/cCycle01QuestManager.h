@@ -79,6 +79,10 @@ inline void* cCycle01QuestManager::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cCycle01QuestManager::setWarLevel(u32 warLevel) {
+    mWarLevel = warLevel;
+}
+
 inline MtAllocator* cCycle01QuestManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cCycle01QuestManager::DTI);
 }

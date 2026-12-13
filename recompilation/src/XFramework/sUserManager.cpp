@@ -102,7 +102,7 @@ sUserManager::MyDTI sUserManager::DTI("sUserManager", &::cSystem::DTI, 328ul, 0u
 
 sUserManager* sUserManager::mpInstance;
 
-__attribute__((weak)) MtObject* sUserManager::MyDTI::newInstance() const {
+MtObject* sUserManager::MyDTI::newInstance() const {
     return new (16u) sUserManager;
 }
 

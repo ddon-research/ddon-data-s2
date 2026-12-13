@@ -6,7 +6,6 @@
 #include "sAI.h"
 #include "../MT/MtCRC.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -23,11 +22,6 @@
 
 const MtDTI& sAI::getDTI() const {
     return sAI::DTI;
-}
-
-sAI::sAI() {
-    DDON_STUB("sAI::sAI")
-    /* stub */
 }
 
 __attribute__((noinline)) sAI::~sAI() {
@@ -453,8 +447,7 @@ sAI::MyDTI sAI::DTI("sAI", &::cSystem::DTI, 96ul, 0u, 0u);
 
 sAI* sAI::mpInstance;
 
-__attribute__((weak)) MtObject* sAI::MyDTI::newInstance() const {
-    DDON_STUB("sAI::MyDTI::newInstance")
-    return nullptr;
+MtObject* sAI::MyDTI::newInstance() const {
+    return new (16u) sAI;
 }
 

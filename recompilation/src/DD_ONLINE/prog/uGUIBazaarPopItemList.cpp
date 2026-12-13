@@ -355,7 +355,7 @@ inline uGUIBazaarPopItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUIBazaarPopItemList::MyDTI uGUIBazaarPopItemList::DTI("uGUIBazaarPopItemList", &::uGUIBase::DTI, 4128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBazaarPopItemList::MyDTI::newInstance() const {
+MtObject* uGUIBazaarPopItemList::MyDTI::newInstance() const {
     return new (16u) uGUIBazaarPopItemList;
 }
 

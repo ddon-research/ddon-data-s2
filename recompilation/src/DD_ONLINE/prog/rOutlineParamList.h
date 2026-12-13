@@ -148,6 +148,22 @@ protected:
     static const u8 DATA_VERSION = 1;
 };
 
+inline cOutlineCtrl::cOutlineCtrl() {
+    this->mEndFrameMax = 0;
+    this->mAnimFrame = 0.0f;
+    this->mEndFrame = 0.0f;
+    this->mpParam = nullptr;
+    this->mpRequestParam = nullptr;
+    this->mEndColorI.z = 0.0f;
+    this->mEndColorI.w = 0.0f;
+    this->mEndColorI.x = 0.0f;
+    this->mEndColorI.y = 0.0f;
+    this->mEndColorO.z = 0.0f;
+    this->mEndColorO.w = 0.0f;
+    this->mEndColorO.x = 0.0f;
+    this->mEndColorO.y = 0.0f;
+}
+
 inline void* cOutlineParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

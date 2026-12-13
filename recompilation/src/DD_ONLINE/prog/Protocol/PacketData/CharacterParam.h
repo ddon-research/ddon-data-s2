@@ -328,6 +328,16 @@ inline void* CDataPlayPointData::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataPlayPointData::DTI)->memAlloc(sz, align, ::CDataPlayPointData::DTI.::MtDTI::getID());
 }
 
+template <> inline int nPacket::Write<CDataJobExpMode>(CPacket& packet, const CDataJobExpMode& d) {
+    if (::nPacket::Write(packet, d.m_ucJob) != 0) {
+        if (::nPacket::Write(packet, d.m_ucExpMode) != 0) {
+            *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+            return 1;
+        }
+    }
+    return 0;
+}
+
 template <> inline int nPacket::Read<CDataJobValueShopItem>(CPacket& packet, CDataJobValueShopItem& d) {
     if (::nPacket::Read(packet, d.m_unLineupId) != 0) {
         if (::nPacket::Read(packet, d.m_unItemId) != 0) {
@@ -341,4 +351,18 @@ template <> inline int nPacket::Read<CDataJobValueShopItem>(CPacket& packet, CDa
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataJobExpMode>(CPacket& packet, const MtTypedArray<CDataJobExpMode>& mtar) {
+    u32 num = mtar.mLength;
+    if (num > mtar.mBufsiz) {
+        return 0;
+    }
+    int ret = ::nPacket::Write(packet, num);
+    if (ret > 0) {
+        for (u32 i = 0; i < num; i++) {
+            ::nPacket::Write(packet, *mtar[i]);
+        }
+    }
+    return ret;
 }

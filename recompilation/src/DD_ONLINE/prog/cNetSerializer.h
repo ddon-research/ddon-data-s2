@@ -160,3 +160,14 @@ private:
     bool mIsEliasDelta;  // offset: 0x4c
     static const u32 BUFFER = 64;
 };
+
+// Included after the classes: the generic bodies below need these complete.
+#include "../../MT/MtStream.h"
+
+inline BitReader::BitReader(MtStream& in) : mStream(in), mBitPos(64), mIsEliasDelta(false) {
+    fillBuffer();
+}
+
+inline BitReader::~BitReader() {
+    mStream.seek(static_cast<s32>((mBitPos + 7) / 8 - mBytesInBuffer), MtStream::ORG_CURRENT);
+}

@@ -153,6 +153,8 @@ class uGUIGiveAndTake;
 class uGUIInfo;
 class uGUIItem01;
 class uGUIItemBase01;
+class uGUIJobExam;
+class uGUIJobMaster;
 class uGUIJobSelect;
 class uGUIKeyConfig;
 class uGUIMail;
@@ -298,6 +300,7 @@ class uGUIBase : public uGUI
     friend class uGUIGaugeEnemy;
     friend class uGUIItem01;
     friend class uGUIItemBase01;
+    friend class uGUIJobExam;
     friend class uGUIJobSelect;
     friend class uGUIKeyConfig;
     friend class uGUIMail;
@@ -1657,6 +1660,7 @@ public:
         friend class uGUIEntryBoardRecruit;
         friend class uGUIGPShop;
         friend class uGUIGameMenu;
+        friend class uGUIJobExam;
         friend class uGUIMissionResult;
         friend class uGUINewspaper;
         friend class uGUINpcWindow;
@@ -5182,6 +5186,7 @@ public:
         friend class uGUIContentsBoard;
         friend class uGUIGPShopDialog;
         friend class uGUIInfo;
+        friend class uGUIJobMaster;
         friend class uGUIKeyConfig;
         friend class uGUIMenuComm;
         friend class uGUIMenuTutorial;
@@ -5347,6 +5352,7 @@ public:
         friend class uGUIBazaarItemSearch;
         friend class uGUICharaEditPartsWrap;
         friend class uGUICharacterEditPopCard;
+        friend class uGUIJobMaster;
         friend class uGUIKeyConfig;
         friend class uGUIMenuComm;
         friend class uGUIMyRoomPopup;
@@ -6410,6 +6416,15 @@ inline void* uGUIBase::cKeepInScreen::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIBase::cKeepInScreen::cKeepInScreen() {
+    this->mEnable = false;
+    this->mIsDrew = false;
+    this->mWaitFrm = 0.0f;
+    this->mRate = 1.0f;
+    this->mpInst = nullptr;
+    this->mpParentGUI = nullptr;
+}
+
 inline void* uGUIBase::cReferenceUIIconJob::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -6610,6 +6625,21 @@ inline void uGUIBase::cMatrix::setLoopX(bool flag) {
 
 inline void* uGUIBase::cMaskScroll::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIBase::cMaskScroll::cMaskScroll() {
+    this->mEndWaitFrame = 0.0f;
+    this->mMaskWidth = 0.0f;
+    this->mCurrentFrame = 0.0f;
+    this->mStartFrame = 0.0f;
+    this->mpObj = nullptr;
+    this->mMoveX = -2.0f;
+    this->mIsLoop = false;
+    this->mRno = 0;
+    this->mDTIType = 0;
+    this->mScrXTarget = 0.0f;
+    this->mPosXInit = 0.0f;
+    this->mScrX = 0.0f;
 }
 
 inline void* uGUIBase::cValueList::operator new(size_t sz, void* p_addr) {
@@ -6932,6 +6962,10 @@ inline void* uGUIBase::cScreenAdjustPos::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtMemoryAllocator.h"
 #include "cQuestSvRequestManager.h"
 #include "sQuestManagerExt.h"
+
+inline void* uGUIBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::DTI)->memAlloc(sz, align, ::uGUIBase::DTI.::MtDTI::getID());
+}
 
 inline void uGUIBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::DTI)->memFree(p_addr);
@@ -7334,6 +7368,10 @@ inline void* uGUIBase::cReferenceUIEditBtn::operator new(size_t sz, u32 align) {
 
 inline void uGUIBase::cReferenceUIEditBtn::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIEditBtn::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIBase::cReferenceUICheckList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUICheckList::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUICheckList::DTI.::MtDTI::getID());
 }
 
 inline void uGUIBase::cReferenceUICheckList::operator delete(void* p_addr) {

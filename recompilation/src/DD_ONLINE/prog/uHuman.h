@@ -1680,6 +1680,12 @@ inline void* uHuman::cEnemyClimbInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uHuman::UkemiInfo::UkemiInfo() {
+    this->mTimer = 0.0f;
+    this->mTmpActNo = 0;
+    this->mIsActive = false;
+}
+
 inline void* uHuman::cHealSeCaller::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -40,11 +40,6 @@ const MtDTI& uGUI::getDTI() const {
     return uGUI::DTI;
 }
 
-uGUI::uGUI() {
-    DDON_STUB("uGUI::uGUI")
-    /* stub */
-}
-
 __attribute__((noinline)) uGUI::~uGUI() {
     DDON_STUB("uGUI::~uGUI")
     /* stub */
@@ -724,9 +719,8 @@ inline uGUI::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u
 
 uGUI::MyDTI uGUI::DTI("uGUI", &::uCoord::DTI, 1088ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUI::MyDTI::newInstance() const {
-    DDON_STUB("uGUI::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUI::MyDTI::newInstance() const {
+    return new (16u) uGUI;
 }
 
 template MtTypedArray<cGUIInstance>::~MtTypedArray();

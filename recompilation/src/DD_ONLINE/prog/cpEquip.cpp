@@ -63,11 +63,6 @@ void* cpEquip::operator new(size_t sz, u32 align) {
     return cpEquip::getAllocator()->memAlloc(sz, align, cpEquip::DTI.getID());
 }
 
-cpEquip::cpEquip() {
-    DDON_STUB("cpEquip::cpEquip")
-    /* stub */
-}
-
 __attribute__((noinline)) cpEquip::~cpEquip() {
     DDON_STUB("cpEquip::~cpEquip")
     /* stub */
@@ -1187,7 +1182,7 @@ inline cpEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 cpEquip::MyDTI cpEquip::DTI("cpEquip", &::cpComponent::DTI, 2536ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpEquip::MyDTI::newInstance() const {
+MtObject* cpEquip::MyDTI::newInstance() const {
     return new (16u) cpEquip;
 }
 

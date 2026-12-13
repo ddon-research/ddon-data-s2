@@ -50,6 +50,7 @@ class uGUIEntryBoardInfo;
 class uGUIEntryBoardRecruit;
 class uGUIGPConfirm;
 class uGUIGiveAndTake;
+class uGUIJobMaster;
 class uGUIJobSelect;
 class uGUILoginBonus;
 class uGUIMailDetail;
@@ -118,6 +119,7 @@ class cControl : public MtObject
     friend class uGUIEntryBoardRecruit;
     friend class uGUIGPConfirm;
     friend class uGUIGiveAndTake;
+    friend class uGUIJobMaster;
     friend class uGUIJobSelect;
     friend class uGUILoginBonus;
     friend class uGUIMailDetail;

@@ -534,6 +534,18 @@ inline void CDataGetDispelItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::CDataGetDispelItem::DTI)->memFree(p_addr);
 }
 
+template <> inline int nPacket::Write<CDataGetDispelItem>(CPacket& packet, const CDataGetDispelItem& d) {
+    if (::nPacket::Write(packet, d.m_ucGameStorageType) != 0) {
+        if (::nPacket::Write(packet, d.m_unId) != 0) {
+            if (::nPacket::Write(packet, d.m_UIDList) != 0) {
+                *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
 template <> inline int nPacket::Read<CDataDispelLotCrest>(CPacket& packet, CDataDispelLotCrest& d) {
     if (::nPacket::Read(packet, d.m_unCrestItemId) != 0) {
         return ::nPacket::Read(packet, d.m_ucCrestItemRate) != 0;
@@ -611,4 +623,19 @@ template <> inline int nPacket::Read<CDataDispelCategoryInfo>(CPacket& packet, C
         return ::nPacket::Read(packet, d.m_wstrCategoryName) != 0;
     }
     return 0;
+}
+
+template <>
+inline int nPacket::Write<CDataGetDispelItem>(CPacket& packet, const MtTypedArray<CDataGetDispelItem>& mtar) {
+    u32 num = mtar.mLength;
+    if (num > mtar.mBufsiz) {
+        return 0;
+    }
+    int ret = ::nPacket::Write(packet, num);
+    if (ret > 0) {
+        for (u32 i = 0; i < num; i++) {
+            ::nPacket::Write(packet, *mtar[i]);
+        }
+    }
+    return ret;
 }

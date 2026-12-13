@@ -259,11 +259,6 @@ const MtDTI& uGUIMail::cTabData::getDTI() const {
     return uGUIMail::cTabData::DTI;
 }
 
-uGUIMail::cTabData::cTabData() {
-    DDON_STUB("uGUIMail::cTabData::cTabData")
-    /* stub */
-}
-
 uGUIMail::cTabData::~cTabData() {
     // Approximate from the ELF
 }
@@ -282,9 +277,8 @@ inline uGUIMail::cTabData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUIMail::cTabData::MyDTI uGUIMail::cTabData::DTI("uGUIMail::cTabData", &::MtObject::DTI, 2176ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMail::cTabData::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMail::cTabData::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMail::cTabData::MyDTI::newInstance() const {
+    return new (16u) uGUIMail::cTabData;
 }
 
 const MtDTI& uGUIMail::cMailData::getDTI() const {

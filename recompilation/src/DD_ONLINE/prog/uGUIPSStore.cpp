@@ -726,7 +726,7 @@ inline uGUIPSStore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uGUIPSStore::MyDTI uGUIPSStore::DTI("uGUIPSStore", &::uGUIBase::DTI, 18304ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPSStore::MyDTI::newInstance() const {
+MtObject* uGUIPSStore::MyDTI::newInstance() const {
     return new (16u) uGUIPSStore;
 }
 

@@ -22,7 +22,6 @@
 #include "../../XFramework/sNetwork.h"
 #include "sNetworkExt.h"
 #include "../../XFramework/sRender.h"
-#include "../../XFramework/sResource.h"
 #include "../../XFramework/sSavedata.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -397,11 +396,6 @@ const MtDTI& sSavedataExt::getDTI() const {
 
 void* sSavedataExt::operator new(size_t sz, u32 align) {
     return sSavedataExt::getAllocator()->memAlloc(sz, align, sSavedataExt::DTI.getID());
-}
-
-sSavedataExt::sSavedataExt() {
-    DDON_STUB("sSavedataExt::sSavedataExt")
-    /* stub */
 }
 
 sSavedataExt::~sSavedataExt() {
@@ -795,8 +789,7 @@ inline sSavedataExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 sSavedataExt::MyDTI sSavedataExt::DTI("sSavedataExt", &::sSavedata::DTI, 6168ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sSavedataExt::MyDTI::newInstance() const {
-    DDON_STUB("sSavedataExt::MyDTI::newInstance")
-    return nullptr;
+MtObject* sSavedataExt::MyDTI::newInstance() const {
+    return new (16u) sSavedataExt;
 }
 

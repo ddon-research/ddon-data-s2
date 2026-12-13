@@ -87,11 +87,6 @@ void* sEventManager::operator new(size_t sz, u32 align) {
     return sEventManager::getAllocator()->memAlloc(sz, align, sEventManager::DTI.getID());
 }
 
-sEventManager::sEventManager() {
-    DDON_STUB("sEventManager::sEventManager")
-    /* stub */
-}
-
 __attribute__((noinline)) sEventManager::~sEventManager() {
     DDON_STUB("sEventManager::~sEventManager")
     /* stub */
@@ -636,9 +631,8 @@ inline sEventManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 sEventManager::MyDTI sEventManager::DTI("sEventManager", &::cSystem::DTI, 1456ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sEventManager::MyDTI::newInstance() const {
-    DDON_STUB("sEventManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sEventManager::MyDTI::newInstance() const {
+    return new (16u) sEventManager;
 }
 
 const MtDTI& sEventManager::cNpcId::getDTI() const {

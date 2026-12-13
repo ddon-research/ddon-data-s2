@@ -26,11 +26,6 @@ void* nNetwork::SessionDatabase::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::SessionDatabase::DTI)->memAlloc(sz, align, ::nNetwork::SessionDatabase::DTI.mID);
 }
 
-nNetwork::SessionDatabase::SessionDatabase() {
-    DDON_STUB("nNetwork::SessionDatabase::SessionDatabase")
-    /* stub */
-}
-
 __attribute__((noinline)) nNetwork::SessionDatabase::~SessionDatabase() {
     DDON_STUB("nNetwork::SessionDatabase::~SessionDatabase")
     /* stub */
@@ -237,8 +232,7 @@ inline nNetwork::SessionDatabase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 nNetwork::SessionDatabase::MyDTI nNetwork::SessionDatabase::DTI("nNetwork::SessionDatabase", &::MtObject::DTI, 47968ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::SessionDatabase::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::SessionDatabase::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::SessionDatabase::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::SessionDatabase;
 }
 

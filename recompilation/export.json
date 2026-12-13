@@ -1,14 +1,14 @@
 {
   "bundle": {
-    "golden": "golden/036-t1151",
-    "name": "output_2026-12-06_024_merge1151",
-    "rendered": 61967
+    "golden": null,
+    "name": "output_2026-12-13_036_export1487",
+    "rendered": 62998
   },
   "census": {
-    "approximate": 6605,
+    "approximate": 6599,
     "includes_to_regroup": 0,
-    "proven": 28614,
-    "stubs": 16690
+    "proven": 28896,
+    "stubs": 16413
   },
   "files": [
     {
@@ -670,6 +670,12 @@
       "detail": "DD_ONLINE/prog/cpSequenceCtrl.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpSequenceCtrl.h"
+    },
+    {
+      "bundle": "rPawnAIAction/cpSequenceCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpSequenceCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpSequenceCtrl.placed.cpp"
     },
     {
       "bundle": "rPawnAIAction/nSequence.h",
@@ -1626,6 +1632,12 @@
       "src": "DD_ONLINE/prog/Protocol/PacketData/CharacterParam.h"
     },
     {
+      "bundle": "shared/CharacterParam.placed.cpp",
+      "detail": "DD_ONLINE/prog/Protocol/PacketData/CharacterParam.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/Protocol/PacketData/CharacterParam.placed.cpp"
+    },
+    {
       "bundle": "shared/ChatMsgType.h",
       "detail": "no class with a decl_file",
       "origin": "generated",
@@ -1690,6 +1702,12 @@
       "detail": "DD_ONLINE/prog/Protocol/PacketData/Context.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/Protocol/PacketData/Context.h"
+    },
+    {
+      "bundle": "shared/Context.placed.cpp",
+      "detail": "DD_ONLINE/prog/Protocol/PacketData/Context.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/Protocol/PacketData/Context.placed.cpp"
     },
     {
       "bundle": "shared/Craft.cpp",
@@ -2496,6 +2514,12 @@
       "src": "MT/MtNetDevice.h"
     },
     {
+      "bundle": "shared/MtNetDevice.placed.cpp",
+      "detail": "MT/MtNetDevice.h",
+      "origin": "dwarf",
+      "src": "MT/MtNetDevice.placed.cpp"
+    },
+    {
       "bundle": "shared/MtNetMediator.cpp",
       "detail": "MT/MtNetMediator.h",
       "origin": "dwarf",
@@ -2566,6 +2590,12 @@
       "detail": "MT/MtNetRanking.h",
       "origin": "dwarf",
       "src": "MT/MtNetRanking.h"
+    },
+    {
+      "bundle": "shared/MtNetRanking.placed.cpp",
+      "detail": "MT/MtNetRanking.h",
+      "origin": "dwarf",
+      "src": "MT/MtNetRanking.placed.cpp"
     },
     {
       "bundle": "shared/MtNetRequest.cpp",
@@ -3192,6 +3222,12 @@
       "src": "DD_ONLINE/prog/aCharacterEdit.h"
     },
     {
+      "bundle": "shared/aCharacterEdit.placed.cpp",
+      "detail": "DD_ONLINE/prog/aCharacterEdit.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/aCharacterEdit.placed.cpp"
+    },
+    {
       "bundle": "shared/aGame.cpp",
       "detail": "DD_ONLINE/prog/aGame.h",
       "origin": "dwarf",
@@ -3240,6 +3276,12 @@
       "src": "DD_ONLINE/prog/aMenu.h"
     },
     {
+      "bundle": "shared/aMenu.placed.cpp",
+      "detail": "DD_ONLINE/prog/aMenu.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/aMenu.placed.cpp"
+    },
+    {
       "bundle": "shared/aStage.cpp",
       "detail": "DD_ONLINE/prog/aStage.h",
       "origin": "dwarf",
@@ -3252,6 +3294,12 @@
       "src": "DD_ONLINE/prog/aStage.h"
     },
     {
+      "bundle": "shared/aStage.placed.cpp",
+      "detail": "DD_ONLINE/prog/aStage.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/aStage.placed.cpp"
+    },
+    {
       "bundle": "shared/aTitle.cpp",
       "detail": "DD_ONLINE/prog/aTitle.h",
       "origin": "dwarf",
@@ -3262,6 +3310,12 @@
       "detail": "DD_ONLINE/prog/aTitle.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/aTitle.h"
+    },
+    {
+      "bundle": "shared/aTitle.placed.cpp",
+      "detail": "DD_ONLINE/prog/aTitle.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/aTitle.placed.cpp"
     },
     {
       "bundle": "shared/atomic.cpp",
@@ -3594,6 +3648,12 @@
       "src": "DD_ONLINE/prog/cAreaHitElement.h"
     },
     {
+      "bundle": "shared/cAreaHitElement.placed.cpp",
+      "detail": "DD_ONLINE/prog/cAreaHitElement.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cAreaHitElement.placed.cpp"
+    },
+    {
       "bundle": "shared/cAreaReleaseManager.cpp",
       "detail": "DD_ONLINE/prog/cAreaReleaseManager.h",
       "origin": "dwarf",
@@ -3702,6 +3762,12 @@
       "src": "DD_ONLINE/prog/Browser/cBrowserPS4_h.h"
     },
     {
+      "bundle": "shared/cBrowserPS4_h.placed.cpp",
+      "detail": "DD_ONLINE/prog/Browser/cBrowserPS4_h.inl",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/Browser/cBrowserPS4_h.placed.cpp"
+    },
+    {
       "bundle": "shared/cCamInterporate.cpp",
       "detail": "DD_ONLINE/prog/cCamInterporate.h",
       "origin": "dwarf",
@@ -3736,6 +3802,12 @@
       "detail": "DD_ONLINE/prog/cCameraGameAnim.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cCameraGameAnim.h"
+    },
+    {
+      "bundle": "shared/cCameraGameAnim.placed.cpp",
+      "detail": "DD_ONLINE/prog/cCameraGameAnim.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cCameraGameAnim.placed.cpp"
     },
     {
       "bundle": "shared/cCameraGameLock.cpp",
@@ -3820,6 +3892,12 @@
       "detail": "XFramework/cCaplink.h",
       "origin": "dwarf",
       "src": "XFramework/cCaplink.h"
+    },
+    {
+      "bundle": "shared/cCaplink.placed.cpp",
+      "detail": "XFramework/cCaplink.h",
+      "origin": "dwarf",
+      "src": "XFramework/cCaplink.placed.cpp"
     },
     {
       "bundle": "shared/cCaplinkChatGroupCreate.cpp",
@@ -4326,6 +4404,12 @@
       "src": "XFramework/cCaplinkNotify.h"
     },
     {
+      "bundle": "shared/cCaplinkNotify.placed.cpp",
+      "detail": "XFramework/cCaplinkNotify.h",
+      "origin": "dwarf",
+      "src": "XFramework/cCaplinkNotify.placed.cpp"
+    },
+    {
       "bundle": "shared/cCaplinkNotifyAppListGet.cpp",
       "detail": "XFramework/cCaplinkNotifyAppListGet.h",
       "origin": "dwarf",
@@ -4638,6 +4722,12 @@
       "src": "DD_ONLINE/prog/cCharacterData.h"
     },
     {
+      "bundle": "shared/cCharacterData.placed.cpp",
+      "detail": "DD_ONLINE/prog/cCharacterData.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cCharacterData.placed.cpp"
+    },
+    {
       "bundle": "shared/cCharacterEditPaletteBase.cpp",
       "detail": "DD_ONLINE/prog/cCharacterEditPaletteBase.h",
       "origin": "dwarf",
@@ -4710,6 +4800,12 @@
       "src": "DD_ONLINE/prog/cContext.h"
     },
     {
+      "bundle": "shared/cContext.placed.cpp",
+      "detail": "DD_ONLINE/prog/cContext.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cContext.placed.cpp"
+    },
+    {
       "bundle": "shared/cContextInstance.cpp",
       "detail": "DD_ONLINE/prog/cContextInstance.h",
       "origin": "dwarf",
@@ -4720,6 +4816,12 @@
       "detail": "DD_ONLINE/prog/cContextInstance.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cContextInstance.h"
+    },
+    {
+      "bundle": "shared/cContextInstance.placed.cpp",
+      "detail": "DD_ONLINE/prog/cContextInstance.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cContextInstance.placed.cpp"
     },
     {
       "bundle": "shared/cContextInterface.cpp",
@@ -4744,6 +4846,12 @@
       "detail": "DD_ONLINE/prog/cContextPlayerInfo.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cContextPlayerInfo.h"
+    },
+    {
+      "bundle": "shared/cContextPlayerInfo.placed.cpp",
+      "detail": "DD_ONLINE/prog/cContextPlayerInfo.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cContextPlayerInfo.placed.cpp"
     },
     {
       "bundle": "shared/cControl.cpp",
@@ -4792,6 +4900,12 @@
       "detail": "DD_ONLINE/prog/cCraftRecipe.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cCraftRecipe.h"
+    },
+    {
+      "bundle": "shared/cCraftRecipe.placed.cpp",
+      "detail": "DD_ONLINE/prog/cCraftRecipe.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cCraftRecipe.placed.cpp"
     },
     {
       "bundle": "shared/cCraftSkill.cpp",
@@ -4876,6 +4990,12 @@
       "detail": "DD_ONLINE/prog/cDDMaterialCtrl.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cDDMaterialCtrl.h"
+    },
+    {
+      "bundle": "shared/cDDMaterialCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cDDMaterialCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cDDMaterialCtrl.placed.cpp"
     },
     {
       "bundle": "shared/cDamageMsg.cpp",
@@ -5154,6 +5274,12 @@
       "src": "DD_ONLINE/prog/cFSMUnit.h"
     },
     {
+      "bundle": "shared/cFSMUnit.placed.cpp",
+      "detail": "DD_ONLINE/prog/cFSMUnit.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cFSMUnit.placed.cpp"
+    },
+    {
       "bundle": "shared/cFurniture.cpp",
       "detail": "DD_ONLINE/prog/cFurniture.h",
       "origin": "dwarf",
@@ -5296,6 +5422,12 @@
       "detail": "XFramework/cGUIObject.h",
       "origin": "dwarf",
       "src": "XFramework/cGUIObject.h"
+    },
+    {
+      "bundle": "shared/cGUIObject.placed.cpp",
+      "detail": "XFramework/cGUIObject.h",
+      "origin": "dwarf",
+      "src": "XFramework/cGUIObject.placed.cpp"
     },
     {
       "bundle": "shared/cGUIPageList.cpp",
@@ -5862,6 +5994,12 @@
       "src": "DD_ONLINE/prog/cNetLoginServer.h"
     },
     {
+      "bundle": "shared/cNetLoginServer.placed.cpp",
+      "detail": "DD_ONLINE/prog/cNetLoginServer.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cNetLoginServer.placed.cpp"
+    },
+    {
       "bundle": "shared/cNetMsgBase.cpp",
       "detail": "DD_ONLINE/prog/cNetMsgBase.h",
       "origin": "dwarf",
@@ -5896,6 +6034,12 @@
       "detail": "DD_ONLINE/prog/cNetSessionManager.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cNetSessionManager.h"
+    },
+    {
+      "bundle": "shared/cNetSessionManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/cNetSessionManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cNetSessionManager.placed.cpp"
     },
     {
       "bundle": "shared/cNetStorage.cpp",
@@ -6088,6 +6232,12 @@
       "detail": "DD_ONLINE/prog/cOmControl.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cOmControl.h"
+    },
+    {
+      "bundle": "shared/cOmControl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cOmControl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cOmControl.placed.cpp"
     },
     {
       "bundle": "shared/cOpeningMovie.cpp",
@@ -6684,6 +6834,12 @@
       "src": "DD_ONLINE/prog/cQuestMarkerManager.h"
     },
     {
+      "bundle": "shared/cQuestMarkerManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/cQuestMarkerManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cQuestMarkerManager.placed.cpp"
+    },
+    {
       "bundle": "shared/cQuestMemoryPool.cpp",
       "detail": "DD_ONLINE/prog/cQuestMemoryPool.h",
       "origin": "dwarf",
@@ -6864,6 +7020,12 @@
       "src": "DD_ONLINE/prog/cQuestTask.h"
     },
     {
+      "bundle": "shared/cQuestTask.placed.cpp",
+      "detail": "DD_ONLINE/prog/cQuestTask.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cQuestTask.placed.cpp"
+    },
+    {
       "bundle": "shared/cQuestTaskParam.cpp",
       "detail": "DD_ONLINE/prog/cQuestTaskParam.h",
       "origin": "dwarf",
@@ -6874,6 +7036,12 @@
       "detail": "DD_ONLINE/prog/cQuestTaskParam.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cQuestTaskParam.h"
+    },
+    {
+      "bundle": "shared/cQuestTaskParam.placed.cpp",
+      "detail": "DD_ONLINE/prog/cQuestTaskParam.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cQuestTaskParam.placed.cpp"
     },
     {
       "bundle": "shared/cQuestUnitManager.cpp",
@@ -7078,6 +7246,12 @@
       "detail": "DD_ONLINE/prog/cSetQuestManager.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cSetQuestManager.h"
+    },
+    {
+      "bundle": "shared/cSetQuestManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/cSetQuestManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cSetQuestManager.placed.cpp"
     },
     {
       "bundle": "shared/cShlNotifyInfo.cpp",
@@ -7656,6 +7830,12 @@
       "src": "DD_ONLINE/prog/cZoneListenerMulti.h"
     },
     {
+      "bundle": "shared/cZoneListenerMulti.placed.cpp",
+      "detail": "DD_ONLINE/prog/cZoneListenerMulti.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cZoneListenerMulti.placed.cpp"
+    },
+    {
       "bundle": "shared/cZoneUnitCtrl.cpp",
       "detail": "DD_ONLINE/prog/cZoneUnitCtrl.h",
       "origin": "dwarf",
@@ -7848,6 +8028,12 @@
       "src": "DD_ONLINE/prog/cpCheckWallCliff.h"
     },
     {
+      "bundle": "shared/cpCheckWallCliff.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpCheckWallCliff.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpCheckWallCliff.placed.cpp"
+    },
+    {
       "bundle": "shared/cpComponent.cpp",
       "detail": "DD_ONLINE/prog/cpComponent.h",
       "origin": "dwarf",
@@ -7882,6 +8068,12 @@
       "detail": "DD_ONLINE/prog/cpCorePointCtrl.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpCorePointCtrl.h"
+    },
+    {
+      "bundle": "shared/cpCorePointCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpCorePointCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpCorePointCtrl.placed.cpp"
     },
     {
       "bundle": "shared/cpDDMrlMgr.cpp",
@@ -8100,6 +8292,12 @@
       "src": "DD_ONLINE/prog/cpEnemyReact.h"
     },
     {
+      "bundle": "shared/cpEnemyReact.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpEnemyReact.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpEnemyReact.placed.cpp"
+    },
+    {
       "bundle": "shared/cpEnemySound.cpp",
       "detail": "DD_ONLINE/prog/cpEnemySound.h",
       "origin": "dwarf",
@@ -8136,6 +8334,12 @@
       "src": "DD_ONLINE/prog/cpEquip.h"
     },
     {
+      "bundle": "shared/cpEquip.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpEquip.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpEquip.placed.cpp"
+    },
+    {
       "bundle": "shared/cpErosionEnemy.cpp",
       "detail": "DD_ONLINE/prog/cpErosionEnemy.h",
       "origin": "dwarf",
@@ -8146,6 +8350,12 @@
       "detail": "DD_ONLINE/prog/cpErosionEnemy.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpErosionEnemy.h"
+    },
+    {
+      "bundle": "shared/cpErosionEnemy.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpErosionEnemy.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpErosionEnemy.placed.cpp"
     },
     {
       "bundle": "shared/cpErosionEnemyBase.cpp",
@@ -8232,6 +8442,12 @@
       "src": "DD_ONLINE/prog/cpHmHeadCtrl.h"
     },
     {
+      "bundle": "shared/cpHmHeadCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpHmHeadCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpHmHeadCtrl.placed.cpp"
+    },
+    {
       "bundle": "shared/cpHpDamageCtrl.cpp",
       "detail": "DD_ONLINE/prog/cpHpDamageCtrl.h",
       "origin": "dwarf",
@@ -8242,6 +8458,12 @@
       "detail": "DD_ONLINE/prog/cpHpDamageCtrl.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpHpDamageCtrl.h"
+    },
+    {
+      "bundle": "shared/cpHpDamageCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpHpDamageCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpHpDamageCtrl.placed.cpp"
     },
     {
       "bundle": "shared/cpHugeble.cpp",
@@ -8280,6 +8502,12 @@
       "src": "DD_ONLINE/prog/cpIKCtrl.h"
     },
     {
+      "bundle": "shared/cpIKCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpIKCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpIKCtrl.placed.cpp"
+    },
+    {
       "bundle": "shared/cpInput.cpp",
       "detail": "DD_ONLINE/prog/cpInput.h",
       "origin": "dwarf",
@@ -8302,6 +8530,12 @@
       "detail": "DD_ONLINE/prog/cpInvincibleCtrl.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpInvincibleCtrl.h"
+    },
+    {
+      "bundle": "shared/cpInvincibleCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpInvincibleCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpInvincibleCtrl.placed.cpp"
     },
     {
       "bundle": "shared/cpItemThrow.cpp",
@@ -8350,6 +8584,12 @@
       "detail": "DD_ONLINE/prog/cpJob03.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpJob03.h"
+    },
+    {
+      "bundle": "shared/cpJob03.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpJob03.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpJob03.placed.cpp"
     },
     {
       "bundle": "shared/cpJob04.cpp",
@@ -8422,6 +8662,12 @@
       "detail": "DD_ONLINE/prog/cpJob09.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpJob09.h"
+    },
+    {
+      "bundle": "shared/cpJob09.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpJob09.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpJob09.placed.cpp"
     },
     {
       "bundle": "shared/cpJobBase.cpp",
@@ -8658,6 +8904,12 @@
       "src": "DD_ONLINE/prog/cpOcdCtrl.h"
     },
     {
+      "bundle": "shared/cpOcdCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpOcdCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpOcdCtrl.placed.cpp"
+    },
+    {
       "bundle": "shared/cpOmBlink.cpp",
       "detail": "DD_ONLINE/prog/cpOmBlink.h",
       "origin": "dwarf",
@@ -8704,6 +8956,12 @@
       "detail": "DD_ONLINE/prog/cpOmGather.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpOmGather.h"
+    },
+    {
+      "bundle": "shared/cpOmGather.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpOmGather.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpOmGather.placed.cpp"
     },
     {
       "bundle": "shared/cpOmOutPost.cpp",
@@ -8764,6 +9022,12 @@
       "detail": "DD_ONLINE/prog/cpPawnThink.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpPawnThink.h"
+    },
+    {
+      "bundle": "shared/cpPawnThink.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpPawnThink.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpPawnThink.placed.cpp"
     },
     {
       "bundle": "shared/cpPivotCtrl.cpp",
@@ -8862,6 +9126,12 @@
       "src": "DD_ONLINE/prog/cpSafePos.h"
     },
     {
+      "bundle": "shared/cpSafePos.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpSafePos.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpSafePos.placed.cpp"
+    },
+    {
       "bundle": "shared/cpScrCollision.cpp",
       "detail": "DD_ONLINE/prog/cpScrCollision.h",
       "origin": "dwarf",
@@ -8872,6 +9142,12 @@
       "detail": "DD_ONLINE/prog/cpScrCollision.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpScrCollision.h"
+    },
+    {
+      "bundle": "shared/cpScrCollision.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpScrCollision.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpScrCollision.placed.cpp"
     },
     {
       "bundle": "shared/cpShakeCtrl.cpp",
@@ -8932,6 +9208,12 @@
       "detail": "DD_ONLINE/prog/cpShlShotCtrl.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/cpShlShotCtrl.h"
+    },
+    {
+      "bundle": "shared/cpShlShotCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/cpShlShotCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpShlShotCtrl.placed.cpp"
     },
     {
       "bundle": "shared/cpSlave.cpp",
@@ -9348,6 +9630,12 @@
       "src": "DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchFileCtrl.h"
     },
     {
+      "bundle": "shared/httpPatchFileCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchFileCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchFileCtrl.placed.cpp"
+    },
+    {
       "bundle": "shared/httpPatchListener.cpp",
       "detail": "DD_ONLINE/prog/HttpPatchDL/modules/httpPatch/httpPatchListener.h",
       "origin": "dwarf",
@@ -9592,6 +9880,12 @@
       "detail": "XFramework/nCollisionNode.h",
       "origin": "dwarf",
       "src": "XFramework/nCollisionNode.h"
+    },
+    {
+      "bundle": "shared/nCollisionNode.placed.cpp",
+      "detail": "XFramework/nCollisionNode.h",
+      "origin": "dwarf",
+      "src": "XFramework/nCollisionNode.placed.cpp"
     },
     {
       "bundle": "shared/nDDOGame.h",
@@ -10272,6 +10566,12 @@
       "src": "XFramework/nNetworkCallback.h"
     },
     {
+      "bundle": "shared/nNetworkCallback.placed.cpp",
+      "detail": "XFramework/nNetworkCallback.h",
+      "origin": "dwarf",
+      "src": "XFramework/nNetworkCallback.placed.cpp"
+    },
+    {
       "bundle": "shared/nNetworkCoder.cpp",
       "detail": "XFramework/nNetworkCoder.h",
       "origin": "dwarf",
@@ -10306,6 +10606,12 @@
       "detail": "XFramework/nNetworkDatabase.h",
       "origin": "dwarf",
       "src": "XFramework/nNetworkDatabase.h"
+    },
+    {
+      "bundle": "shared/nNetworkDatabase.placed.cpp",
+      "detail": "XFramework/nNetworkDatabase.h",
+      "origin": "dwarf",
+      "src": "XFramework/nNetworkDatabase.placed.cpp"
     },
     {
       "bundle": "shared/nNetworkMatch.cpp",
@@ -10440,6 +10746,12 @@
       "src": "XFramework/nNetworkSessionDriver.h"
     },
     {
+      "bundle": "shared/nNetworkSessionDriver.placed.cpp",
+      "detail": "XFramework/nNetworkSessionDriver.h",
+      "origin": "dwarf",
+      "src": "XFramework/nNetworkSessionDriver.placed.cpp"
+    },
+    {
       "bundle": "shared/nNetworkSessionListener.cpp",
       "detail": "XFramework/nNetworkSessionListener.h",
       "origin": "dwarf",
@@ -10462,6 +10774,12 @@
       "detail": "XFramework/nNetworkSharedMemory2.h",
       "origin": "dwarf",
       "src": "XFramework/nNetworkSharedMemory2.h"
+    },
+    {
+      "bundle": "shared/nNetworkSharedMemory2.placed.cpp",
+      "detail": "XFramework/nNetworkSharedMemory2.h",
+      "origin": "dwarf",
+      "src": "XFramework/nNetworkSharedMemory2.placed.cpp"
     },
     {
       "bundle": "shared/nNetworkStorage.cpp",
@@ -10498,6 +10816,12 @@
       "detail": "XFramework/nNetworkTransport.h",
       "origin": "dwarf",
       "src": "XFramework/nNetworkTransport.h"
+    },
+    {
+      "bundle": "shared/nNetworkTransport.placed.cpp",
+      "detail": "XFramework/nNetworkTransport.h",
+      "origin": "dwarf",
+      "src": "XFramework/nNetworkTransport.placed.cpp"
     },
     {
       "bundle": "shared/nNetworkUtil.cpp",
@@ -10972,6 +11296,12 @@
       "detail": "DD_ONLINE/prog/nQuest.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/nQuest.h"
+    },
+    {
+      "bundle": "shared/nQuest.placed.cpp",
+      "detail": "DD_ONLINE/prog/nQuest.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/nQuest.placed.cpp"
     },
     {
       "bundle": "shared/nRegionStatus.cpp",
@@ -13218,6 +13548,12 @@
       "src": "DD_ONLINE/prog/rPriorityThink.h"
     },
     {
+      "bundle": "shared/rPriorityThink.placed.cpp",
+      "detail": "DD_ONLINE/prog/rPriorityThink.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/rPriorityThink.placed.cpp"
+    },
+    {
       "bundle": "shared/rPrologueHmStatus.cpp",
       "detail": "DD_ONLINE/prog/rPrologueHmStatus.h",
       "origin": "dwarf",
@@ -13588,6 +13924,12 @@
       "detail": "XFramework/rSoundDirectionalCurve.h",
       "origin": "dwarf",
       "src": "XFramework/rSoundDirectionalCurve.h"
+    },
+    {
+      "bundle": "shared/rSoundDirectionalCurve.placed.cpp",
+      "detail": "XFramework/rSoundDirectionalCurve.h",
+      "origin": "dwarf",
+      "src": "XFramework/rSoundDirectionalCurve.placed.cpp"
     },
     {
       "bundle": "shared/rSoundHitInfo.cpp",
@@ -14256,6 +14598,12 @@
       "src": "XFramework/sAI.h"
     },
     {
+      "bundle": "shared/sAI.placed.cpp",
+      "detail": "XFramework/sAI.h",
+      "origin": "dwarf",
+      "src": "XFramework/sAI.placed.cpp"
+    },
+    {
       "bundle": "shared/sAIExt.cpp",
       "detail": "DD_ONLINE/prog/sAIExt.h",
       "origin": "dwarf",
@@ -14304,6 +14652,12 @@
       "src": "DD_ONLINE/prog/sAIPawnTalkMgr.h"
     },
     {
+      "bundle": "shared/sAIPawnTalkMgr.placed.cpp",
+      "detail": "DD_ONLINE/prog/sAIPawnTalkMgr.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sAIPawnTalkMgr.placed.cpp"
+    },
+    {
       "bundle": "shared/sApp.cpp",
       "detail": "XFramework/sApp.h",
       "origin": "dwarf",
@@ -14326,6 +14680,12 @@
       "detail": "DD_ONLINE/prog/sArchiveManager.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sArchiveManager.h"
+    },
+    {
+      "bundle": "shared/sArchiveManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sArchiveManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sArchiveManager.placed.cpp"
     },
     {
       "bundle": "shared/sArea.cpp",
@@ -14376,6 +14736,12 @@
       "src": "DD_ONLINE/prog/sBakingJointOrder.h"
     },
     {
+      "bundle": "shared/sBakingJointOrder.placed.cpp",
+      "detail": "DD_ONLINE/prog/sBakingJointOrder.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sBakingJointOrder.placed.cpp"
+    },
+    {
       "bundle": "shared/sBazaarManager.cpp",
       "detail": "DD_ONLINE/prog/sBazaarManager.h",
       "origin": "dwarf",
@@ -14410,6 +14776,12 @@
       "detail": "DD_ONLINE/prog/sBrowser.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sBrowser.h"
+    },
+    {
+      "bundle": "shared/sBrowser.placed.cpp",
+      "detail": "DD_ONLINE/prog/sBrowser.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sBrowser.placed.cpp"
     },
     {
       "bundle": "shared/sCamera.cpp",
@@ -14448,6 +14820,12 @@
       "src": "DD_ONLINE/prog/sCaplinkManager.h"
     },
     {
+      "bundle": "shared/sCaplinkManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sCaplinkManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sCaplinkManager.placed.cpp"
+    },
+    {
       "bundle": "shared/sCapture.cpp",
       "detail": "XFramework/sCapture.h",
       "origin": "dwarf",
@@ -14460,6 +14838,12 @@
       "src": "XFramework/sCapture.h"
     },
     {
+      "bundle": "shared/sCapture.placed.cpp",
+      "detail": "XFramework/sCapture.h",
+      "origin": "dwarf",
+      "src": "XFramework/sCapture.placed.cpp"
+    },
+    {
       "bundle": "shared/sChat.cpp",
       "detail": "DD_ONLINE/prog/sChat.h",
       "origin": "dwarf",
@@ -14470,6 +14854,12 @@
       "detail": "DD_ONLINE/prog/sChat.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sChat.h"
+    },
+    {
+      "bundle": "shared/sChat.placed.cpp",
+      "detail": "DD_ONLINE/prog/sChat.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sChat.placed.cpp"
     },
     {
       "bundle": "shared/sClanKyoten.cpp",
@@ -14496,6 +14886,12 @@
       "src": "XFramework/sCollision.h"
     },
     {
+      "bundle": "shared/sCollision.placed.cpp",
+      "detail": "XFramework/sCollision.h",
+      "origin": "dwarf",
+      "src": "XFramework/sCollision.placed.cpp"
+    },
+    {
       "bundle": "shared/sCollisionExt.cpp",
       "detail": "DD_ONLINE/prog/sCollisionExt.h",
       "origin": "dwarf",
@@ -14520,6 +14916,12 @@
       "src": "XFramework/sCommonDialog.h"
     },
     {
+      "bundle": "shared/sCommonDialog.placed.cpp",
+      "detail": "XFramework/sCommonDialog.h",
+      "origin": "dwarf",
+      "src": "XFramework/sCommonDialog.placed.cpp"
+    },
+    {
       "bundle": "shared/sContextManager.cpp",
       "detail": "DD_ONLINE/prog/sContextManager.h",
       "origin": "dwarf",
@@ -14530,6 +14932,12 @@
       "detail": "DD_ONLINE/prog/sContextManager.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sContextManager.h"
+    },
+    {
+      "bundle": "shared/sContextManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sContextManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sContextManager.placed.cpp"
     },
     {
       "bundle": "shared/sControlManager.cpp",
@@ -14568,6 +14976,12 @@
       "src": "DD_ONLINE/prog/sCraftManager.h"
     },
     {
+      "bundle": "shared/sCraftManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sCraftManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sCraftManager.placed.cpp"
+    },
+    {
       "bundle": "shared/sDDOMain.cpp",
       "detail": "DD_ONLINE/prog/sDDOMain.h",
       "origin": "dwarf",
@@ -14578,6 +14992,12 @@
       "detail": "DD_ONLINE/prog/sDDOMain.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sDDOMain.h"
+    },
+    {
+      "bundle": "shared/sDDOMain.placed.cpp",
+      "detail": "DD_ONLINE/prog/sDDOMain.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sDDOMain.placed.cpp"
     },
     {
       "bundle": "shared/sDialogBase.cpp",
@@ -14592,6 +15012,12 @@
       "src": "DD_ONLINE/prog/sDialogBase.h"
     },
     {
+      "bundle": "shared/sDialogBase.placed.cpp",
+      "detail": "DD_ONLINE/prog/sDialogBase.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sDialogBase.placed.cpp"
+    },
+    {
       "bundle": "shared/sEffect.cpp",
       "detail": "XFramework/sEffect.h",
       "origin": "dwarf",
@@ -14604,6 +15030,12 @@
       "src": "XFramework/sEffect.h"
     },
     {
+      "bundle": "shared/sEffect.placed.cpp",
+      "detail": "XFramework/sEffect.h",
+      "origin": "dwarf",
+      "src": "XFramework/sEffect.placed.cpp"
+    },
+    {
       "bundle": "shared/sEffectExt.cpp",
       "detail": "DD_ONLINE/prog/sEffectExt.h",
       "origin": "dwarf",
@@ -14614,6 +15046,12 @@
       "detail": "DD_ONLINE/prog/sEffectExt.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sEffectExt.h"
+    },
+    {
+      "bundle": "shared/sEffectExt.placed.cpp",
+      "detail": "DD_ONLINE/prog/sEffectExt.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sEffectExt.placed.cpp"
     },
     {
       "bundle": "shared/sEnemyManager.cpp",
@@ -14640,6 +15078,12 @@
       "src": "DD_ONLINE/prog/sEnvMapManager.h"
     },
     {
+      "bundle": "shared/sEnvMapManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sEnvMapManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sEnvMapManager.placed.cpp"
+    },
+    {
       "bundle": "shared/sEventManager.cpp",
       "detail": "DD_ONLINE/prog/sEventManager.h",
       "origin": "dwarf",
@@ -14650,6 +15094,12 @@
       "detail": "DD_ONLINE/prog/sEventManager.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sEventManager.h"
+    },
+    {
+      "bundle": "shared/sEventManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sEventManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sEventManager.placed.cpp"
     },
     {
       "bundle": "shared/sFile.cpp",
@@ -14700,6 +15150,12 @@
       "src": "DD_ONLINE/prog/sGUIExt.h"
     },
     {
+      "bundle": "shared/sGUIExt.placed.cpp",
+      "detail": "DD_ONLINE/prog/sGUIExt.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sGUIExt.placed.cpp"
+    },
+    {
       "bundle": "shared/sGame.cpp",
       "detail": "DD_ONLINE/prog/sGame.h",
       "origin": "dwarf",
@@ -14710,6 +15166,12 @@
       "detail": "DD_ONLINE/prog/sGame.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sGame.h"
+    },
+    {
+      "bundle": "shared/sGame.placed.cpp",
+      "detail": "DD_ONLINE/prog/sGame.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sGame.placed.cpp"
     },
     {
       "bundle": "shared/sGeneralPoint.cpp",
@@ -14746,6 +15208,12 @@
       "detail": "XFramework/sGrass.h",
       "origin": "dwarf",
       "src": "XFramework/sGrass.h"
+    },
+    {
+      "bundle": "shared/sGrass.placed.cpp",
+      "detail": "XFramework/sGrass.h",
+      "origin": "dwarf",
+      "src": "XFramework/sGrass.placed.cpp"
     },
     {
       "bundle": "shared/sGuideBase.cpp",
@@ -14856,6 +15324,12 @@
       "src": "DD_ONLINE/prog/sItemManager.h"
     },
     {
+      "bundle": "shared/sItemManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sItemManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sItemManager.placed.cpp"
+    },
+    {
       "bundle": "shared/sKeyboard.cpp",
       "detail": "XFramework/sKeyboard.h",
       "origin": "dwarf",
@@ -14928,6 +15402,12 @@
       "src": "XFramework/sMain.h"
     },
     {
+      "bundle": "shared/sMain.placed.cpp",
+      "detail": "XFramework/sMain.h",
+      "origin": "dwarf",
+      "src": "XFramework/sMain.placed.cpp"
+    },
+    {
       "bundle": "shared/sMarker.cpp",
       "detail": "DD_ONLINE/prog/sMarker.h",
       "origin": "dwarf",
@@ -14952,6 +15432,12 @@
       "src": "DD_ONLINE/prog/sMenu.h"
     },
     {
+      "bundle": "shared/sMenu.placed.cpp",
+      "detail": "DD_ONLINE/prog/sMenu.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sMenu.placed.cpp"
+    },
+    {
       "bundle": "shared/sMouse.cpp",
       "detail": "XFramework/sMouse.h",
       "origin": "dwarf",
@@ -14962,6 +15448,12 @@
       "detail": "XFramework/sMouse.h",
       "origin": "dwarf",
       "src": "XFramework/sMouse.h"
+    },
+    {
+      "bundle": "shared/sMouse.placed.cpp",
+      "detail": "XFramework/sMouse.h",
+      "origin": "dwarf",
+      "src": "XFramework/sMouse.placed.cpp"
     },
     {
       "bundle": "shared/sMouseExt.cpp",
@@ -15024,6 +15516,12 @@
       "src": "DD_ONLINE/prog/sNetworkExt.h"
     },
     {
+      "bundle": "shared/sNetworkExt.placed.cpp",
+      "detail": "DD_ONLINE/prog/sNetworkExt.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sNetworkExt.placed.cpp"
+    },
+    {
       "bundle": "shared/sNpcManager.cpp",
       "detail": "DD_ONLINE/prog/sNpcManager.h",
       "origin": "dwarf",
@@ -15046,6 +15544,12 @@
       "detail": "DD_ONLINE/prog/sObjCollision.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sObjCollision.h"
+    },
+    {
+      "bundle": "shared/sObjCollision.placed.cpp",
+      "detail": "DD_ONLINE/prog/sObjCollision.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sObjCollision.placed.cpp"
     },
     {
       "bundle": "shared/sObjCondition.cpp",
@@ -15096,6 +15600,12 @@
       "src": "DD_ONLINE/prog/sOmManager.h"
     },
     {
+      "bundle": "shared/sOmManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sOmManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sOmManager.placed.cpp"
+    },
+    {
       "bundle": "shared/sPad.cpp",
       "detail": "XFramework/sPad.h",
       "origin": "dwarf",
@@ -15120,6 +15630,12 @@
       "src": "DD_ONLINE/prog/sPadExt.h"
     },
     {
+      "bundle": "shared/sPadExt.placed.cpp",
+      "detail": "DD_ONLINE/prog/sPadExt.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sPadExt.placed.cpp"
+    },
+    {
       "bundle": "shared/sPhysicsExt.cpp",
       "detail": "DD_ONLINE/prog/sPhysicsExt.h",
       "origin": "dwarf",
@@ -15142,6 +15658,12 @@
       "detail": "XFramework/sPlatformUtil.h",
       "origin": "dwarf",
       "src": "XFramework/sPlatformUtil.h"
+    },
+    {
+      "bundle": "shared/sPlatformUtil.placed.cpp",
+      "detail": "XFramework/sPlatformUtil.h",
+      "origin": "dwarf",
+      "src": "XFramework/sPlatformUtil.placed.cpp"
     },
     {
       "bundle": "shared/sPlayerManager.cpp",
@@ -15180,6 +15702,12 @@
       "src": "DD_ONLINE/prog/sQuestManagerExt.h"
     },
     {
+      "bundle": "shared/sQuestManagerExt.placed.cpp",
+      "detail": "DD_ONLINE/prog/sQuestManagerExt.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sQuestManagerExt.placed.cpp"
+    },
+    {
       "bundle": "shared/sRemoteProcedure.cpp",
       "detail": "XFramework/sRemoteProcedure.h",
       "origin": "dwarf",
@@ -15190,6 +15718,12 @@
       "detail": "XFramework/sRemoteProcedure.h",
       "origin": "dwarf",
       "src": "XFramework/sRemoteProcedure.h"
+    },
+    {
+      "bundle": "shared/sRemoteProcedure.placed.cpp",
+      "detail": "XFramework/sRemoteProcedure.h",
+      "origin": "dwarf",
+      "src": "XFramework/sRemoteProcedure.placed.cpp"
     },
     {
       "bundle": "shared/sRemoteProcedureExt.cpp",
@@ -15264,6 +15798,12 @@
       "src": "DD_ONLINE/prog/sReward.h"
     },
     {
+      "bundle": "shared/sReward.placed.cpp",
+      "detail": "DD_ONLINE/prog/sReward.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sReward.placed.cpp"
+    },
+    {
       "bundle": "shared/sSavedata.cpp",
       "detail": "XFramework/sSavedata.h",
       "origin": "dwarf",
@@ -15288,6 +15828,12 @@
       "src": "DD_ONLINE/prog/sSavedataExt.h"
     },
     {
+      "bundle": "shared/sSavedataExt.placed.cpp",
+      "detail": "DD_ONLINE/prog/sSavedataExt.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sSavedataExt.placed.cpp"
+    },
+    {
       "bundle": "shared/sScenario.cpp",
       "detail": "DD_ONLINE/prog/sScenario.h",
       "origin": "dwarf",
@@ -15298,6 +15844,12 @@
       "detail": "DD_ONLINE/prog/sScenario.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sScenario.h"
+    },
+    {
+      "bundle": "shared/sScenario.placed.cpp",
+      "detail": "DD_ONLINE/prog/sScenario.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sScenario.placed.cpp"
     },
     {
       "bundle": "shared/sScene.cpp",
@@ -15348,6 +15900,12 @@
       "src": "DD_ONLINE/prog/sSetManager.h"
     },
     {
+      "bundle": "shared/sSetManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sSetManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sSetManager.placed.cpp"
+    },
+    {
       "bundle": "shared/sShader2.cpp",
       "detail": "XFramework/sShader2.h",
       "origin": "dwarf",
@@ -15384,6 +15942,12 @@
       "src": "DD_ONLINE/prog/sShlManager.h"
     },
     {
+      "bundle": "shared/sShlManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sShlManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sShlManager.placed.cpp"
+    },
+    {
       "bundle": "shared/sSound.cpp",
       "detail": "XFramework/sSound.h",
       "origin": "dwarf",
@@ -15406,6 +15970,12 @@
       "detail": "DD_ONLINE/prog/sSoundExt.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sSoundExt.h"
+    },
+    {
+      "bundle": "shared/sSoundExt.placed.cpp",
+      "detail": "DD_ONLINE/prog/sSoundExt.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sSoundExt.placed.cpp"
     },
     {
       "bundle": "shared/sSoundManager.cpp",
@@ -15540,6 +16110,12 @@
       "src": "XFramework/sUserManager.h"
     },
     {
+      "bundle": "shared/sUserManager.placed.cpp",
+      "detail": "XFramework/sUserManager.h",
+      "origin": "dwarf",
+      "src": "XFramework/sUserManager.placed.cpp"
+    },
+    {
       "bundle": "shared/sVibration.cpp",
       "detail": "XFramework/sVibration.h",
       "origin": "dwarf",
@@ -15550,6 +16126,12 @@
       "detail": "XFramework/sVibration.h",
       "origin": "dwarf",
       "src": "XFramework/sVibration.h"
+    },
+    {
+      "bundle": "shared/sVibration.placed.cpp",
+      "detail": "XFramework/sVibration.h",
+      "origin": "dwarf",
+      "src": "XFramework/sVibration.placed.cpp"
     },
     {
       "bundle": "shared/sVibrationExt.cpp",
@@ -15574,6 +16156,12 @@
       "detail": "DD_ONLINE/prog/sWeatherManager.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sWeatherManager.h"
+    },
+    {
+      "bundle": "shared/sWeatherManager.placed.cpp",
+      "detail": "DD_ONLINE/prog/sWeatherManager.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sWeatherManager.placed.cpp"
     },
     {
       "bundle": "shared/sWorkRate.cpp",
@@ -15612,6 +16200,12 @@
       "src": "XFramework/sZone.h"
     },
     {
+      "bundle": "shared/sZone.placed.cpp",
+      "detail": "XFramework/sZone.h",
+      "origin": "dwarf",
+      "src": "XFramework/sZone.placed.cpp"
+    },
+    {
       "bundle": "shared/sZoneStatus.cpp",
       "detail": "DD_ONLINE/prog/sZoneStatus.h",
       "origin": "dwarf",
@@ -15634,6 +16228,12 @@
       "detail": "DD_ONLINE/prog/sZoneUnitCtrl.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/sZoneUnitCtrl.h"
+    },
+    {
+      "bundle": "shared/sZoneUnitCtrl.placed.cpp",
+      "detail": "DD_ONLINE/prog/sZoneUnitCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/sZoneUnitCtrl.placed.cpp"
     },
     {
       "bundle": "shared/sampler.cpp",
@@ -15774,6 +16374,12 @@
       "src": "XFramework/uBaseModel.h"
     },
     {
+      "bundle": "shared/uBaseModel.placed.cpp",
+      "detail": "XFramework/uBaseModel.h",
+      "origin": "dwarf",
+      "src": "XFramework/uBaseModel.placed.cpp"
+    },
+    {
       "bundle": "shared/uCamera.cpp",
       "detail": "XFramework/uCamera.h",
       "origin": "dwarf",
@@ -15798,6 +16404,12 @@
       "src": "DD_ONLINE/prog/uCameraBase.h"
     },
     {
+      "bundle": "shared/uCameraBase.placed.cpp",
+      "detail": "DD_ONLINE/prog/uCameraBase.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uCameraBase.placed.cpp"
+    },
+    {
       "bundle": "shared/uCameraGame.cpp",
       "detail": "DD_ONLINE/prog/uCameraGame.h",
       "origin": "dwarf",
@@ -15808,6 +16420,12 @@
       "detail": "DD_ONLINE/prog/uCameraGame.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uCameraGame.h"
+    },
+    {
+      "bundle": "shared/uCameraGame.placed.cpp",
+      "detail": "DD_ONLINE/prog/uCameraGame.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uCameraGame.placed.cpp"
     },
     {
       "bundle": "shared/uCharacter.cpp",
@@ -15822,6 +16440,12 @@
       "src": "DD_ONLINE/prog/uCharacter.h"
     },
     {
+      "bundle": "shared/uCharacter.placed.cpp",
+      "detail": "DD_ONLINE/prog/uCharacter.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uCharacter.placed.cpp"
+    },
+    {
       "bundle": "shared/uCharacterEdit.cpp",
       "detail": "DD_ONLINE/prog/uCharacterEdit.h",
       "origin": "dwarf",
@@ -15832,6 +16456,12 @@
       "detail": "DD_ONLINE/prog/uCharacterEdit.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uCharacterEdit.h"
+    },
+    {
+      "bundle": "shared/uCharacterEdit.placed.cpp",
+      "detail": "DD_ONLINE/prog/uCharacterEdit.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uCharacterEdit.placed.cpp"
     },
     {
       "bundle": "shared/uCharacterSelect.cpp",
@@ -15882,6 +16512,12 @@
       "src": "DD_ONLINE/prog/uCnsDDOIK.h"
     },
     {
+      "bundle": "shared/uCnsDDOIK.placed.cpp",
+      "detail": "DD_ONLINE/prog/uCnsDDOIK.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uCnsDDOIK.placed.cpp"
+    },
+    {
       "bundle": "shared/uCnsEdit.cpp",
       "detail": "DD_ONLINE/prog/uCnsEdit.h",
       "origin": "dwarf",
@@ -15928,6 +16564,12 @@
       "detail": "XFramework/uCnsIK.h",
       "origin": "dwarf",
       "src": "XFramework/uCnsIK.h"
+    },
+    {
+      "bundle": "shared/uCnsIK.placed.cpp",
+      "detail": "XFramework/uCnsIK.h",
+      "origin": "dwarf",
+      "src": "XFramework/uCnsIK.placed.cpp"
     },
     {
       "bundle": "shared/uCnsIKHandle.cpp",
@@ -15988,6 +16630,12 @@
       "detail": "XFramework/uCnsLookAt.h",
       "origin": "dwarf",
       "src": "XFramework/uCnsLookAt.h"
+    },
+    {
+      "bundle": "shared/uCnsLookAt.placed.cpp",
+      "detail": "XFramework/uCnsLookAt.h",
+      "origin": "dwarf",
+      "src": "XFramework/uCnsLookAt.placed.cpp"
     },
     {
       "bundle": "shared/uCnsMatrix.cpp",
@@ -16060,6 +16708,12 @@
       "detail": "XFramework/uCnsTinyChain.h",
       "origin": "dwarf",
       "src": "XFramework/uCnsTinyChain.h"
+    },
+    {
+      "bundle": "shared/uCnsTinyChain.placed.cpp",
+      "detail": "XFramework/uCnsTinyChain.h",
+      "origin": "dwarf",
+      "src": "XFramework/uCnsTinyChain.placed.cpp"
     },
     {
       "bundle": "shared/uCnsTurnUpper.cpp",
@@ -16194,6 +16848,12 @@
       "src": "DD_ONLINE/prog/uDDOActorModelPl.h"
     },
     {
+      "bundle": "shared/uDDOActorModelPl.placed.cpp",
+      "detail": "DD_ONLINE/prog/uDDOActorModelPl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uDDOActorModelPl.placed.cpp"
+    },
+    {
       "bundle": "shared/uDDOModel.cpp",
       "detail": "DD_ONLINE/prog/uDDOModel.h",
       "origin": "dwarf",
@@ -16204,6 +16864,12 @@
       "detail": "DD_ONLINE/prog/uDDOModel.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uDDOModel.h"
+    },
+    {
+      "bundle": "shared/uDDOModel.placed.cpp",
+      "detail": "DD_ONLINE/prog/uDDOModel.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uDDOModel.placed.cpp"
     },
     {
       "bundle": "shared/uDynamicSbc.cpp",
@@ -16240,6 +16906,12 @@
       "detail": "XFramework/uEffect.h",
       "origin": "dwarf",
       "src": "XFramework/uEffect.h"
+    },
+    {
+      "bundle": "shared/uEffect.placed.cpp",
+      "detail": "XFramework/uEffect.h",
+      "origin": "dwarf",
+      "src": "XFramework/uEffect.placed.cpp"
     },
     {
       "bundle": "shared/uEffect2D.cpp",
@@ -16362,6 +17034,12 @@
       "src": "XFramework/uFilter.h"
     },
     {
+      "bundle": "shared/uFilter.placed.cpp",
+      "detail": "XFramework/uFilter.h",
+      "origin": "dwarf",
+      "src": "XFramework/uFilter.placed.cpp"
+    },
+    {
       "bundle": "shared/uFog.cpp",
       "detail": "XFramework/uFog.h",
       "origin": "dwarf",
@@ -16398,6 +17076,12 @@
       "src": "XFramework/uFullbodyIKHuman2.h"
     },
     {
+      "bundle": "shared/uFullbodyIKHuman2.placed.cpp",
+      "detail": "XFramework/uFullbodyIKHuman2.h",
+      "origin": "dwarf",
+      "src": "XFramework/uFullbodyIKHuman2.placed.cpp"
+    },
+    {
       "bundle": "shared/uFullbodyIKHumanDDO.cpp",
       "detail": "DD_ONLINE/prog/uFullbodyIKHumanDDO.h",
       "origin": "dwarf",
@@ -16408,6 +17092,12 @@
       "detail": "DD_ONLINE/prog/uFullbodyIKHumanDDO.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uFullbodyIKHumanDDO.h"
+    },
+    {
+      "bundle": "shared/uFullbodyIKHumanDDO.placed.cpp",
+      "detail": "DD_ONLINE/prog/uFullbodyIKHumanDDO.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uFullbodyIKHumanDDO.placed.cpp"
     },
     {
       "bundle": "shared/uGUI.cpp",
@@ -16422,6 +17112,12 @@
       "src": "XFramework/uGUI.h"
     },
     {
+      "bundle": "shared/uGUI.placed.cpp",
+      "detail": "XFramework/uGUI.h",
+      "origin": "dwarf",
+      "src": "XFramework/uGUI.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIActionPalette.cpp",
       "detail": "DD_ONLINE/prog/uGUIActionPalette.h",
       "origin": "dwarf",
@@ -16434,6 +17130,12 @@
       "src": "DD_ONLINE/prog/uGUIActionPalette.h"
     },
     {
+      "bundle": "shared/uGUIActionPalette.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIActionPalette.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIActionPalette.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIAim.cpp",
       "detail": "DD_ONLINE/prog/uGUIAim.h",
       "origin": "dwarf",
@@ -16444,6 +17146,12 @@
       "detail": "DD_ONLINE/prog/uGUIAim.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIAim.h"
+    },
+    {
+      "bundle": "shared/uGUIAim.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIAim.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIAim.placed.cpp"
     },
     {
       "bundle": "shared/uGUIAnnounce.cpp",
@@ -16470,6 +17178,12 @@
       "src": "DD_ONLINE/prog/uGUIAreaMaster.h"
     },
     {
+      "bundle": "shared/uGUIAreaMaster.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIAreaMaster.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIAreaMaster.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIArisenCard.cpp",
       "detail": "DD_ONLINE/prog/uGUIArisenCard.h",
       "origin": "dwarf",
@@ -16482,6 +17196,12 @@
       "src": "DD_ONLINE/prog/uGUIArisenCard.h"
     },
     {
+      "bundle": "shared/uGUIArisenCard.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIArisenCard.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIArisenCard.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIArisenCardPop.cpp",
       "detail": "DD_ONLINE/prog/uGUIArisenCardPop.h",
       "origin": "dwarf",
@@ -16492,6 +17212,12 @@
       "detail": "DD_ONLINE/prog/uGUIArisenCardPop.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIArisenCardPop.h"
+    },
+    {
+      "bundle": "shared/uGUIArisenCardPop.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIArisenCardPop.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIArisenCardPop.placed.cpp"
     },
     {
       "bundle": "shared/uGUIArisenCardPopPawn.cpp",
@@ -16516,6 +17242,12 @@
       "detail": "DD_ONLINE/prog/uGUIBase.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIBase.h"
+    },
+    {
+      "bundle": "shared/uGUIBase.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIBase.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIBase.placed.cpp"
     },
     {
       "bundle": "shared/uGUIBaseExt.cpp",
@@ -16554,6 +17286,12 @@
       "src": "DD_ONLINE/prog/uGUIBazaarDealSheet.h"
     },
     {
+      "bundle": "shared/uGUIBazaarDealSheet.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIBazaarDealSheet.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIBazaarDealSheet.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIBazaarHistory.cpp",
       "detail": "DD_ONLINE/prog/uGUIBazaarHistory.h",
       "origin": "dwarf",
@@ -16576,6 +17314,12 @@
       "detail": "DD_ONLINE/prog/uGUIBazaarItemSearch.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIBazaarItemSearch.h"
+    },
+    {
+      "bundle": "shared/uGUIBazaarItemSearch.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIBazaarItemSearch.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIBazaarItemSearch.placed.cpp"
     },
     {
       "bundle": "shared/uGUIBazaarPopBuy.cpp",
@@ -16614,6 +17358,12 @@
       "src": "DD_ONLINE/prog/uGUIBazaarPopItemList.h"
     },
     {
+      "bundle": "shared/uGUIBazaarPopItemList.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIBazaarPopItemList.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIBazaarPopItemList.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIBazaarPopPriceSetting.cpp",
       "detail": "DD_ONLINE/prog/uGUIBazaarPopPriceSetting.h",
       "origin": "dwarf",
@@ -16624,6 +17374,12 @@
       "detail": "DD_ONLINE/prog/uGUIBazaarPopPriceSetting.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIBazaarPopPriceSetting.h"
+    },
+    {
+      "bundle": "shared/uGUIBazaarPopPriceSetting.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIBazaarPopPriceSetting.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIBazaarPopPriceSetting.placed.cpp"
     },
     {
       "bundle": "shared/uGUIBoughtBox.cpp",
@@ -16648,6 +17404,12 @@
       "detail": "DD_ONLINE/prog/uGUIBoxGachaInfo.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIBoxGachaInfo.h"
+    },
+    {
+      "bundle": "shared/uGUIBoxGachaInfo.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIBoxGachaInfo.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIBoxGachaInfo.placed.cpp"
     },
     {
       "bundle": "shared/uGUIBrowserBG.cpp",
@@ -16686,6 +17448,12 @@
       "src": "DD_ONLINE/prog/uGUICaplinkFilter.h"
     },
     {
+      "bundle": "shared/uGUICaplinkFilter.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICaplinkFilter.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICaplinkFilter.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUICaplinkFriendList.cpp",
       "detail": "DD_ONLINE/prog/uGUICaplinkFriendList.h",
       "origin": "dwarf",
@@ -16720,6 +17488,12 @@
       "detail": "DD_ONLINE/prog/uGUICaplinkMailNotice.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICaplinkMailNotice.h"
+    },
+    {
+      "bundle": "shared/uGUICaplinkMailNotice.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICaplinkMailNotice.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICaplinkMailNotice.placed.cpp"
     },
     {
       "bundle": "shared/uGUICaplinkMenuBase.cpp",
@@ -16758,6 +17532,12 @@
       "src": "DD_ONLINE/prog/uGUICaplinkProfile.h"
     },
     {
+      "bundle": "shared/uGUICaplinkProfile.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICaplinkProfile.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICaplinkProfile.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUICaplinkProfileEdit.cpp",
       "detail": "DD_ONLINE/prog/uGUICaplinkProfileEdit.h",
       "origin": "dwarf",
@@ -16768,6 +17548,12 @@
       "detail": "DD_ONLINE/prog/uGUICaplinkProfileEdit.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICaplinkProfileEdit.h"
+    },
+    {
+      "bundle": "shared/uGUICaplinkProfileEdit.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICaplinkProfileEdit.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICaplinkProfileEdit.placed.cpp"
     },
     {
       "bundle": "shared/uGUICaplinkTag.cpp",
@@ -16818,6 +17604,12 @@
       "src": "DD_ONLINE/prog/uGUICaplinkTrophyList.h"
     },
     {
+      "bundle": "shared/uGUICaplinkTrophyList.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICaplinkTrophyList.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICaplinkTrophyList.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUICaplinkTrophyReceive.cpp",
       "detail": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.h",
       "origin": "dwarf",
@@ -16828,6 +17620,12 @@
       "detail": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.h"
+    },
+    {
+      "bundle": "shared/uGUICaplinkTrophyReceive.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICaplinkTrophyReceive.placed.cpp"
     },
     {
       "bundle": "shared/uGUICaplinkTrophyTop.cpp",
@@ -16842,6 +17640,12 @@
       "src": "DD_ONLINE/prog/uGUICaplinkTrophyTop.h"
     },
     {
+      "bundle": "shared/uGUICaplinkTrophyTop.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICaplinkTrophyTop.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICaplinkTrophyTop.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUICharaEditPartsWrap.cpp",
       "detail": "DD_ONLINE/prog/uGUICharaEditPartsWrap.h",
       "origin": "dwarf",
@@ -16852,6 +17656,12 @@
       "detail": "DD_ONLINE/prog/uGUICharaEditPartsWrap.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICharaEditPartsWrap.h"
+    },
+    {
+      "bundle": "shared/uGUICharaEditPartsWrap.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICharaEditPartsWrap.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICharaEditPartsWrap.placed.cpp"
     },
     {
       "bundle": "shared/uGUICharacter.cpp",
@@ -16866,6 +17676,12 @@
       "src": "DD_ONLINE/prog/uGUICharacter.h"
     },
     {
+      "bundle": "shared/uGUICharacter.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICharacter.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICharacter.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUICharacterEdit.cpp",
       "detail": "DD_ONLINE/prog/uGUICharacterEdit.h",
       "origin": "dwarf",
@@ -16876,6 +17692,12 @@
       "detail": "DD_ONLINE/prog/uGUICharacterEdit.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUICharacterEdit.h"
+    },
+    {
+      "bundle": "shared/uGUICharacterEdit.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICharacterEdit.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICharacterEdit.placed.cpp"
     },
     {
       "bundle": "shared/uGUICharacterEditPopCard.cpp",
@@ -16902,6 +17724,12 @@
       "src": "DD_ONLINE/prog/uGUICharacterSelect.h"
     },
     {
+      "bundle": "shared/uGUICharacterSelect.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICharacterSelect.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICharacterSelect.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIChargesHUD.cpp",
       "detail": "DD_ONLINE/prog/uGUIChargesHUD.h",
       "origin": "dwarf",
@@ -16924,6 +17752,12 @@
       "detail": "DD_ONLINE/prog/uGUIChat.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIChat.h"
+    },
+    {
+      "bundle": "shared/uGUIChat.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIChat.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIChat.placed.cpp"
     },
     {
       "bundle": "shared/uGUIClanEdit.cpp",
@@ -16962,6 +17796,12 @@
       "src": "DD_ONLINE/prog/uGUIClanScout.h"
     },
     {
+      "bundle": "shared/uGUIClanScout.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIClanScout.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIClanScout.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIClanSearch.cpp",
       "detail": "DD_ONLINE/prog/uGUIClanSearch.h",
       "origin": "dwarf",
@@ -16974,6 +17814,12 @@
       "src": "DD_ONLINE/prog/uGUIClanSearch.h"
     },
     {
+      "bundle": "shared/uGUIClanSearch.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIClanSearch.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIClanSearch.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIClanStatus.cpp",
       "detail": "DD_ONLINE/prog/uGUIClanStatus.h",
       "origin": "dwarf",
@@ -16984,6 +17830,12 @@
       "detail": "DD_ONLINE/prog/uGUIClanStatus.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIClanStatus.h"
+    },
+    {
+      "bundle": "shared/uGUIClanStatus.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIClanStatus.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIClanStatus.placed.cpp"
     },
     {
       "bundle": "shared/uGUIClock.cpp",
@@ -17010,6 +17862,12 @@
       "src": "DD_ONLINE/prog/uGUICommunityList.h"
     },
     {
+      "bundle": "shared/uGUICommunityList.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICommunityList.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICommunityList.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIContentsBoard.cpp",
       "detail": "DD_ONLINE/prog/uGUIContentsBoard.h",
       "origin": "dwarf",
@@ -17034,6 +17892,12 @@
       "src": "DD_ONLINE/prog/uGUICraft.h"
     },
     {
+      "bundle": "shared/uGUICraft.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICraft.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICraft.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUICredit.cpp",
       "detail": "DD_ONLINE/prog/uGUICredit.h",
       "origin": "dwarf",
@@ -17046,6 +17910,12 @@
       "src": "DD_ONLINE/prog/uGUICredit.h"
     },
     {
+      "bundle": "shared/uGUICredit.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUICredit.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUICredit.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIDamage.cpp",
       "detail": "DD_ONLINE/prog/uGUIDamage.h",
       "origin": "dwarf",
@@ -17056,6 +17926,12 @@
       "detail": "DD_ONLINE/prog/uGUIDamage.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIDamage.h"
+    },
+    {
+      "bundle": "shared/uGUIDamage.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIDamage.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIDamage.placed.cpp"
     },
     {
       "bundle": "shared/uGUIDialogTextBox.cpp",
@@ -17082,6 +17958,12 @@
       "src": "DD_ONLINE/prog/uGUIDogmaOrb.h"
     },
     {
+      "bundle": "shared/uGUIDogmaOrb.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIDogmaOrb.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIDogmaOrb.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIEngageInfo.cpp",
       "detail": "DD_ONLINE/prog/uGUIEngageInfo.h",
       "origin": "dwarf",
@@ -17106,6 +17988,12 @@
       "src": "DD_ONLINE/prog/uGUIEntryBoard.h"
     },
     {
+      "bundle": "shared/uGUIEntryBoard.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIEntryBoard.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIEntryBoard.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIEntryBoardInfo.cpp",
       "detail": "DD_ONLINE/prog/uGUIEntryBoardInfo.h",
       "origin": "dwarf",
@@ -17116,6 +18004,12 @@
       "detail": "DD_ONLINE/prog/uGUIEntryBoardInfo.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIEntryBoardInfo.h"
+    },
+    {
+      "bundle": "shared/uGUIEntryBoardInfo.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIEntryBoardInfo.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIEntryBoardInfo.placed.cpp"
     },
     {
       "bundle": "shared/uGUIEntryBoardPopRecruit.cpp",
@@ -17140,6 +18034,12 @@
       "detail": "DD_ONLINE/prog/uGUIEntryBoardRecruit.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIEntryBoardRecruit.h"
+    },
+    {
+      "bundle": "shared/uGUIEntryBoardRecruit.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIEntryBoardRecruit.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIEntryBoardRecruit.placed.cpp"
     },
     {
       "bundle": "shared/uGUIEventSkip.cpp",
@@ -17178,6 +18078,12 @@
       "src": "DD_ONLINE/prog/uGUIFKeyPalette.h"
     },
     {
+      "bundle": "shared/uGUIFKeyPalette.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIFKeyPalette.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIFKeyPalette.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIFreeGroupChat.cpp",
       "detail": "DD_ONLINE/prog/uGUIFreeGroupChat.h",
       "origin": "dwarf",
@@ -17188,6 +18094,12 @@
       "detail": "DD_ONLINE/prog/uGUIFreeGroupChat.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIFreeGroupChat.h"
+    },
+    {
+      "bundle": "shared/uGUIFreeGroupChat.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIFreeGroupChat.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIFreeGroupChat.placed.cpp"
     },
     {
       "bundle": "shared/uGUIGPConfirm.cpp",
@@ -17214,6 +18126,12 @@
       "src": "DD_ONLINE/prog/uGUIGPShop.h"
     },
     {
+      "bundle": "shared/uGUIGPShop.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIGPShop.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIGPShop.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIGPShopDialog.cpp",
       "detail": "DD_ONLINE/prog/uGUIGPShopDialog.h",
       "origin": "dwarf",
@@ -17224,6 +18142,12 @@
       "detail": "DD_ONLINE/prog/uGUIGPShopDialog.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIGPShopDialog.h"
+    },
+    {
+      "bundle": "shared/uGUIGPShopDialog.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIGPShopDialog.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIGPShopDialog.placed.cpp"
     },
     {
       "bundle": "shared/uGUIGachaAnnounce.cpp",
@@ -17262,6 +18186,12 @@
       "src": "DD_ONLINE/prog/uGUIGameMenu.h"
     },
     {
+      "bundle": "shared/uGUIGameMenu.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIGameMenu.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIGameMenu.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIGauge.cpp",
       "detail": "DD_ONLINE/prog/uGUIGauge.h",
       "origin": "dwarf",
@@ -17272,6 +18202,12 @@
       "detail": "DD_ONLINE/prog/uGUIGauge.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIGauge.h"
+    },
+    {
+      "bundle": "shared/uGUIGauge.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIGauge.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIGauge.placed.cpp"
     },
     {
       "bundle": "shared/uGUIGaugeArts.cpp",
@@ -17310,6 +18246,12 @@
       "src": "DD_ONLINE/prog/uGUIGaugeEnemy.h"
     },
     {
+      "bundle": "shared/uGUIGaugeEnemy.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIGaugeEnemy.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIGaugeEnemy.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIGaugeEnemyBoss.cpp",
       "detail": "DD_ONLINE/prog/uGUIGaugeEnemyBoss.h",
       "origin": "dwarf",
@@ -17320,6 +18262,12 @@
       "detail": "DD_ONLINE/prog/uGUIGaugeEnemyBoss.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIGaugeEnemyBoss.h"
+    },
+    {
+      "bundle": "shared/uGUIGaugeEnemyBoss.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIGaugeEnemyBoss.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIGaugeEnemyBoss.placed.cpp"
     },
     {
       "bundle": "shared/uGUIGaugeExp.cpp",
@@ -17344,6 +18292,12 @@
       "detail": "DD_ONLINE/prog/uGUIGaugeNpc.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIGaugeNpc.h"
+    },
+    {
+      "bundle": "shared/uGUIGaugeNpc.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIGaugeNpc.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIGaugeNpc.placed.cpp"
     },
     {
       "bundle": "shared/uGUIGaugeSkill.cpp",
@@ -17380,6 +18334,12 @@
       "detail": "DD_ONLINE/prog/uGUIGiveAndTake.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIGiveAndTake.h"
+    },
+    {
+      "bundle": "shared/uGUIGiveAndTake.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIGiveAndTake.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIGiveAndTake.placed.cpp"
     },
     {
       "bundle": "shared/uGUIHudCustomSkillPallet.cpp",
@@ -17454,6 +18414,36 @@
       "src": "DD_ONLINE/prog/uGUIItem01.h"
     },
     {
+      "bundle": "shared/uGUIJobActivateTask.cpp",
+      "detail": "DD_ONLINE/prog/uGUIJobActivateTask.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIJobActivateTask.cpp"
+    },
+    {
+      "bundle": "shared/uGUIJobActivateTask.h",
+      "detail": "DD_ONLINE/prog/uGUIJobActivateTask.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIJobActivateTask.h"
+    },
+    {
+      "bundle": "shared/uGUIJobMaster.cpp",
+      "detail": "DD_ONLINE/prog/uGUIJobMaster.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIJobMaster.cpp"
+    },
+    {
+      "bundle": "shared/uGUIJobMaster.h",
+      "detail": "DD_ONLINE/prog/uGUIJobMaster.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIJobMaster.h"
+    },
+    {
+      "bundle": "shared/uGUIJobMaster.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIJobMaster.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIJobMaster.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIJobSelect.cpp",
       "detail": "DD_ONLINE/prog/uGUIJobSelect.h",
       "origin": "dwarf",
@@ -17476,6 +18466,12 @@
       "detail": "DD_ONLINE/prog/uGUIKeyConfig.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIKeyConfig.h"
+    },
+    {
+      "bundle": "shared/uGUIKeyConfig.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIKeyConfig.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIKeyConfig.placed.cpp"
     },
     {
       "bundle": "shared/uGUILoading.cpp",
@@ -17502,6 +18498,12 @@
       "src": "DD_ONLINE/prog/uGUILoginBonus.h"
     },
     {
+      "bundle": "shared/uGUILoginBonus.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUILoginBonus.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUILoginBonus.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIMail.cpp",
       "detail": "DD_ONLINE/prog/uGUIMail.h",
       "origin": "dwarf",
@@ -17512,6 +18514,12 @@
       "detail": "DD_ONLINE/prog/uGUIMail.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMail.h"
+    },
+    {
+      "bundle": "shared/uGUIMail.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMail.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMail.placed.cpp"
     },
     {
       "bundle": "shared/uGUIMailDetail.cpp",
@@ -17526,6 +18534,12 @@
       "src": "DD_ONLINE/prog/uGUIMailDetail.h"
     },
     {
+      "bundle": "shared/uGUIMailDetail.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMailDetail.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMailDetail.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIMap.cpp",
       "detail": "DD_ONLINE/prog/uGUIMap.h",
       "origin": "dwarf",
@@ -17536,6 +18550,12 @@
       "detail": "DD_ONLINE/prog/uGUIMap.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMap.h"
+    },
+    {
+      "bundle": "shared/uGUIMap.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMap.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMap.placed.cpp"
     },
     {
       "bundle": "shared/uGUIMapMini.cpp",
@@ -17562,6 +18582,12 @@
       "src": "DD_ONLINE/prog/uGUIMenuAreaInfo.h"
     },
     {
+      "bundle": "shared/uGUIMenuAreaInfo.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMenuAreaInfo.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMenuAreaInfo.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIMenuCmdPawn.cpp",
       "detail": "DD_ONLINE/prog/uGUIMenuCmdPawn.h",
       "origin": "dwarf",
@@ -17572,6 +18598,12 @@
       "detail": "DD_ONLINE/prog/uGUIMenuCmdPawn.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMenuCmdPawn.h"
+    },
+    {
+      "bundle": "shared/uGUIMenuCmdPawn.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMenuCmdPawn.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMenuCmdPawn.placed.cpp"
     },
     {
       "bundle": "shared/uGUIMenuComm.cpp",
@@ -17586,6 +18618,12 @@
       "src": "DD_ONLINE/prog/uGUIMenuComm.h"
     },
     {
+      "bundle": "shared/uGUIMenuComm.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMenuComm.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMenuComm.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIMenuTutorial.cpp",
       "detail": "DD_ONLINE/prog/uGUIMenuTutorial.h",
       "origin": "dwarf",
@@ -17596,6 +18634,12 @@
       "detail": "DD_ONLINE/prog/uGUIMenuTutorial.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMenuTutorial.h"
+    },
+    {
+      "bundle": "shared/uGUIMenuTutorial.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMenuTutorial.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMenuTutorial.placed.cpp"
     },
     {
       "bundle": "shared/uGUIMissionInfo.cpp",
@@ -17610,6 +18654,12 @@
       "src": "DD_ONLINE/prog/uGUIMissionInfo.h"
     },
     {
+      "bundle": "shared/uGUIMissionInfo.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMissionInfo.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMissionInfo.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIMissionResult.cpp",
       "detail": "DD_ONLINE/prog/uGUIMissionResult.h",
       "origin": "dwarf",
@@ -17620,6 +18670,12 @@
       "detail": "DD_ONLINE/prog/uGUIMissionResult.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIMissionResult.h"
+    },
+    {
+      "bundle": "shared/uGUIMissionResult.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMissionResult.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMissionResult.placed.cpp"
     },
     {
       "bundle": "shared/uGUIMouseOverCursor.cpp",
@@ -17658,6 +18714,12 @@
       "src": "DD_ONLINE/prog/uGUIMyRoom.h"
     },
     {
+      "bundle": "shared/uGUIMyRoom.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIMyRoom.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIMyRoom.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUINewspaper.cpp",
       "detail": "DD_ONLINE/prog/uGUINewspaper.h",
       "origin": "dwarf",
@@ -17668,6 +18730,12 @@
       "detail": "DD_ONLINE/prog/uGUINewspaper.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUINewspaper.h"
+    },
+    {
+      "bundle": "shared/uGUINewspaper.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUINewspaper.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUINewspaper.placed.cpp"
     },
     {
       "bundle": "shared/uGUINpcWindow.cpp",
@@ -17682,6 +18750,12 @@
       "src": "DD_ONLINE/prog/uGUINpcWindow.h"
     },
     {
+      "bundle": "shared/uGUINpcWindow.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUINpcWindow.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUINpcWindow.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIOption.cpp",
       "detail": "DD_ONLINE/prog/uGUIOption.h",
       "origin": "dwarf",
@@ -17692,6 +18766,12 @@
       "detail": "DD_ONLINE/prog/uGUIOption.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIOption.h"
+    },
+    {
+      "bundle": "shared/uGUIOption.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIOption.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIOption.placed.cpp"
     },
     {
       "bundle": "shared/uGUIPSStore.cpp",
@@ -17706,6 +18786,12 @@
       "src": "DD_ONLINE/prog/uGUIPSStore.h"
     },
     {
+      "bundle": "shared/uGUIPSStore.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPSStore.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPSStore.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPartyList.cpp",
       "detail": "DD_ONLINE/prog/uGUIPartyList.h",
       "origin": "dwarf",
@@ -17718,6 +18804,12 @@
       "src": "DD_ONLINE/prog/uGUIPartyList.h"
     },
     {
+      "bundle": "shared/uGUIPartyList.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPartyList.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPartyList.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPawnReview.cpp",
       "detail": "DD_ONLINE/prog/uGUIPawnReview.h",
       "origin": "dwarf",
@@ -17728,6 +18820,12 @@
       "detail": "DD_ONLINE/prog/uGUIPawnReview.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPawnReview.h"
+    },
+    {
+      "bundle": "shared/uGUIPawnReview.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPawnReview.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPawnReview.placed.cpp"
     },
     {
       "bundle": "shared/uGUIPhoto.cpp",
@@ -17754,6 +18852,12 @@
       "src": "DD_ONLINE/prog/uGUIPhotoAlbum.h"
     },
     {
+      "bundle": "shared/uGUIPhotoAlbum.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPhotoAlbum.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPhotoAlbum.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPhotoUpload.cpp",
       "detail": "DD_ONLINE/prog/uGUIPhotoUpload.h",
       "origin": "dwarf",
@@ -17776,6 +18880,12 @@
       "detail": "DD_ONLINE/prog/uGUIPick01.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPick01.h"
+    },
+    {
+      "bundle": "shared/uGUIPick01.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPick01.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPick01.placed.cpp"
     },
     {
       "bundle": "shared/uGUIPlace.cpp",
@@ -17802,6 +18912,12 @@
       "src": "DD_ONLINE/prog/uGUIPointer.h"
     },
     {
+      "bundle": "shared/uGUIPointer.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPointer.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPointer.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPopBase.cpp",
       "detail": "DD_ONLINE/prog/uGUIPopBase.h",
       "origin": "dwarf",
@@ -17826,6 +18942,12 @@
       "src": "DD_ONLINE/prog/uGUIPopCmd01.h"
     },
     {
+      "bundle": "shared/uGUIPopCmd01.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopCmd01.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopCmd01.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPopCnvWnd.cpp",
       "detail": "DD_ONLINE/prog/uGUIPopCnvWnd.h",
       "origin": "dwarf",
@@ -17836,6 +18958,12 @@
       "detail": "DD_ONLINE/prog/uGUIPopCnvWnd.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPopCnvWnd.h"
+    },
+    {
+      "bundle": "shared/uGUIPopCnvWnd.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopCnvWnd.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopCnvWnd.placed.cpp"
     },
     {
       "bundle": "shared/uGUIPopCraftDetail.cpp",
@@ -17850,6 +18978,12 @@
       "src": "DD_ONLINE/prog/uGUIPopCraftDetail.h"
     },
     {
+      "bundle": "shared/uGUIPopCraftDetail.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopCraftDetail.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopCraftDetail.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPopDetail01.cpp",
       "detail": "DD_ONLINE/prog/uGUIPopDetail01.h",
       "origin": "dwarf",
@@ -17860,6 +18994,12 @@
       "detail": "DD_ONLINE/prog/uGUIPopDetail01.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPopDetail01.h"
+    },
+    {
+      "bundle": "shared/uGUIPopDetail01.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopDetail01.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopDetail01.placed.cpp"
     },
     {
       "bundle": "shared/uGUIPopEventTop.cpp",
@@ -17886,6 +19026,12 @@
       "src": "DD_ONLINE/prog/uGUIPopFilter.h"
     },
     {
+      "bundle": "shared/uGUIPopFilter.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopFilter.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopFilter.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPopItemSelect.cpp",
       "detail": "DD_ONLINE/prog/uGUIPopItemSelect.h",
       "origin": "dwarf",
@@ -17896,6 +19042,12 @@
       "detail": "DD_ONLINE/prog/uGUIPopItemSelect.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPopItemSelect.h"
+    },
+    {
+      "bundle": "shared/uGUIPopItemSelect.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopItemSelect.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopItemSelect.placed.cpp"
     },
     {
       "bundle": "shared/uGUIPopListDialog.cpp",
@@ -17934,6 +19086,12 @@
       "src": "DD_ONLINE/prog/uGUIPopPartyList.h"
     },
     {
+      "bundle": "shared/uGUIPopPartyList.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopPartyList.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopPartyList.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPopPartyMember.cpp",
       "detail": "DD_ONLINE/prog/uGUIPopPartyMember.h",
       "origin": "dwarf",
@@ -17958,6 +19116,12 @@
       "src": "DD_ONLINE/prog/uGUIPopPawnList.h"
     },
     {
+      "bundle": "shared/uGUIPopPawnList.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopPawnList.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopPawnList.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPopPawnPoint.cpp",
       "detail": "DD_ONLINE/prog/uGUIPopPawnPoint.h",
       "origin": "dwarf",
@@ -17968,6 +19132,12 @@
       "detail": "DD_ONLINE/prog/uGUIPopPawnPoint.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPopPawnPoint.h"
+    },
+    {
+      "bundle": "shared/uGUIPopPawnPoint.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopPawnPoint.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopPawnPoint.placed.cpp"
     },
     {
       "bundle": "shared/uGUIPopProfile.cpp",
@@ -17982,6 +19152,12 @@
       "src": "DD_ONLINE/prog/uGUIPopProfile.h"
     },
     {
+      "bundle": "shared/uGUIPopProfile.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopProfile.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopProfile.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPopRmcQuestInfo.cpp",
       "detail": "DD_ONLINE/prog/uGUIPopRmcQuestInfo.h",
       "origin": "dwarf",
@@ -17992,6 +19168,12 @@
       "detail": "DD_ONLINE/prog/uGUIPopRmcQuestInfo.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPopRmcQuestInfo.h"
+    },
+    {
+      "bundle": "shared/uGUIPopRmcQuestInfo.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopRmcQuestInfo.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopRmcQuestInfo.placed.cpp"
     },
     {
       "bundle": "shared/uGUIPopSkillInfo.cpp",
@@ -18018,6 +19200,12 @@
       "src": "DD_ONLINE/prog/uGUIPopTopSel.h"
     },
     {
+      "bundle": "shared/uGUIPopTopSel.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPopTopSel.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPopTopSel.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIPresetEquip.cpp",
       "detail": "DD_ONLINE/prog/uGUIPresetEquip.h",
       "origin": "dwarf",
@@ -18028,6 +19216,12 @@
       "detail": "DD_ONLINE/prog/uGUIPresetEquip.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIPresetEquip.h"
+    },
+    {
+      "bundle": "shared/uGUIPresetEquip.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIPresetEquip.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIPresetEquip.placed.cpp"
     },
     {
       "bundle": "shared/uGUIQuestActive.cpp",
@@ -18042,6 +19236,12 @@
       "src": "DD_ONLINE/prog/uGUIQuestActive.h"
     },
     {
+      "bundle": "shared/uGUIQuestActive.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIQuestActive.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIQuestActive.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIQuestBoard.cpp",
       "detail": "DD_ONLINE/prog/uGUIQuestBoard.h",
       "origin": "dwarf",
@@ -18052,6 +19252,12 @@
       "detail": "DD_ONLINE/prog/uGUIQuestBoard.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIQuestBoard.h"
+    },
+    {
+      "bundle": "shared/uGUIQuestBoard.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIQuestBoard.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIQuestBoard.placed.cpp"
     },
     {
       "bundle": "shared/uGUIQuestBoardBase.cpp",
@@ -18078,6 +19284,12 @@
       "src": "DD_ONLINE/prog/uGUIQuestDelivery.h"
     },
     {
+      "bundle": "shared/uGUIQuestDelivery.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIQuestDelivery.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIQuestDelivery.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIQuestInfo.cpp",
       "detail": "DD_ONLINE/prog/uGUIQuestInfo.h",
       "origin": "dwarf",
@@ -18088,6 +19300,12 @@
       "detail": "DD_ONLINE/prog/uGUIQuestInfo.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIQuestInfo.h"
+    },
+    {
+      "bundle": "shared/uGUIQuestInfo.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIQuestInfo.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIQuestInfo.placed.cpp"
     },
     {
       "bundle": "shared/uGUIQuestList.cpp",
@@ -18102,6 +19320,12 @@
       "src": "DD_ONLINE/prog/uGUIQuestList.h"
     },
     {
+      "bundle": "shared/uGUIQuestList.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIQuestList.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIQuestList.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIQueueAnnounce.cpp",
       "detail": "DD_ONLINE/prog/uGUIQueueAnnounce.h",
       "origin": "dwarf",
@@ -18112,6 +19336,12 @@
       "detail": "DD_ONLINE/prog/uGUIQueueAnnounce.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIQueueAnnounce.h"
+    },
+    {
+      "bundle": "shared/uGUIQueueAnnounce.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIQueueAnnounce.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIQueueAnnounce.placed.cpp"
     },
     {
       "bundle": "shared/uGUIQueueAnnounceLvUp.cpp",
@@ -18198,6 +19428,12 @@
       "src": "DD_ONLINE/prog/uGUIRimStone.h"
     },
     {
+      "bundle": "shared/uGUIRimStone.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIRimStone.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIRimStone.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIRimWarp.cpp",
       "detail": "DD_ONLINE/prog/uGUIRimWarp.h",
       "origin": "dwarf",
@@ -18210,6 +19446,12 @@
       "src": "DD_ONLINE/prog/uGUIRimWarp.h"
     },
     {
+      "bundle": "shared/uGUIRimWarp.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIRimWarp.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIRimWarp.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIServerSelect.cpp",
       "detail": "DD_ONLINE/prog/uGUIServerSelect.h",
       "origin": "dwarf",
@@ -18220,6 +19462,12 @@
       "detail": "DD_ONLINE/prog/uGUIServerSelect.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUIServerSelect.h"
+    },
+    {
+      "bundle": "shared/uGUIServerSelect.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIServerSelect.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIServerSelect.placed.cpp"
     },
     {
       "bundle": "shared/uGUIServerUIBase.cpp",
@@ -18282,6 +19530,12 @@
       "src": "DD_ONLINE/prog/uGUIShopBuy.h"
     },
     {
+      "bundle": "shared/uGUIShopBuy.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIShopBuy.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIShopBuy.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIShopTitle.cpp",
       "detail": "DD_ONLINE/prog/uGUIShopTitle.h",
       "origin": "dwarf",
@@ -18304,6 +19558,12 @@
       "detail": "DD_ONLINE/prog/uGUISkill.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUISkill.h"
+    },
+    {
+      "bundle": "shared/uGUISkill.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUISkill.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUISkill.placed.cpp"
     },
     {
       "bundle": "shared/uGUISkillLvUp.cpp",
@@ -18340,6 +19600,12 @@
       "detail": "DD_ONLINE/prog/uGUISystemMsg.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUISystemMsg.h"
+    },
+    {
+      "bundle": "shared/uGUISystemMsg.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUISystemMsg.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUISystemMsg.placed.cpp"
     },
     {
       "bundle": "shared/uGUITelop.cpp",
@@ -18400,6 +19666,12 @@
       "detail": "DD_ONLINE/prog/uGUITutorialPop.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uGUITutorialPop.h"
+    },
+    {
+      "bundle": "shared/uGUITutorialPop.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUITutorialPop.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUITutorialPop.placed.cpp"
     },
     {
       "bundle": "shared/uGUIUseItemBase.cpp",
@@ -18498,6 +19770,12 @@
       "src": "XFramework/uGeometry2GroupCollider.h"
     },
     {
+      "bundle": "shared/uGeometry2GroupCollider.placed.cpp",
+      "detail": "XFramework/uGeometry2GroupCollider.h",
+      "origin": "dwarf",
+      "src": "XFramework/uGeometry2GroupCollider.placed.cpp"
+    },
+    {
       "bundle": "shared/uGeometry3.cpp",
       "detail": "XFramework/uGeometry3.h",
       "origin": "dwarf",
@@ -18544,6 +19822,12 @@
       "detail": "DD_ONLINE/prog/uHuman.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uHuman.h"
+    },
+    {
+      "bundle": "shared/uHuman.placed.cpp",
+      "detail": "DD_ONLINE/prog/uHuman.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uHuman.placed.cpp"
     },
     {
       "bundle": "shared/uHumanEnemy.cpp",
@@ -18606,6 +19890,12 @@
       "src": "XFramework/uLight.h"
     },
     {
+      "bundle": "shared/uLight.placed.cpp",
+      "detail": "XFramework/uLight.h",
+      "origin": "dwarf",
+      "src": "XFramework/uLight.placed.cpp"
+    },
+    {
       "bundle": "shared/uLightExt.cpp",
       "detail": "DD_ONLINE/prog/uLightExt.h",
       "origin": "dwarf",
@@ -18630,6 +19920,12 @@
       "src": "DD_ONLINE/prog/uMockUpModel.h"
     },
     {
+      "bundle": "shared/uMockUpModel.placed.cpp",
+      "detail": "DD_ONLINE/prog/uMockUpModel.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uMockUpModel.placed.cpp"
+    },
+    {
       "bundle": "shared/uModel.cpp",
       "detail": "XFramework/uModel.h",
       "origin": "dwarf",
@@ -18640,6 +19936,12 @@
       "detail": "XFramework/uModel.h",
       "origin": "dwarf",
       "src": "XFramework/uModel.h"
+    },
+    {
+      "bundle": "shared/uModel.placed.cpp",
+      "detail": "XFramework/uModel.h",
+      "origin": "dwarf",
+      "src": "XFramework/uModel.placed.cpp"
     },
     {
       "bundle": "shared/uModelEx.cpp",
@@ -18870,6 +20172,12 @@
       "src": "XFramework/uScrollCollisionGeometry.h"
     },
     {
+      "bundle": "shared/uScrollCollisionGeometry.placed.cpp",
+      "detail": "XFramework/uScrollCollisionGeometry.h",
+      "origin": "dwarf",
+      "src": "XFramework/uScrollCollisionGeometry.placed.cpp"
+    },
+    {
       "bundle": "shared/uScrollCollisionGeometryGroupModel.cpp",
       "detail": "XFramework/uScrollCollisionGeometryGroupModel.h",
       "origin": "dwarf",
@@ -18916,6 +20224,12 @@
       "detail": "XFramework/uShadow.h",
       "origin": "dwarf",
       "src": "XFramework/uShadow.h"
+    },
+    {
+      "bundle": "shared/uShadow.placed.cpp",
+      "detail": "XFramework/uShadow.h",
+      "origin": "dwarf",
+      "src": "XFramework/uShadow.placed.cpp"
     },
     {
       "bundle": "shared/uShadowExt.cpp",
@@ -18976,6 +20290,12 @@
       "detail": "DD_ONLINE/prog/uShlBase.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uShlBase.h"
+    },
+    {
+      "bundle": "shared/uShlBase.placed.cpp",
+      "detail": "DD_ONLINE/prog/uShlBase.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uShlBase.placed.cpp"
     },
     {
       "bundle": "shared/uShlComponentCtrl.cpp",
@@ -19098,6 +20418,12 @@
       "src": "XFramework/uSimSoftBody.h"
     },
     {
+      "bundle": "shared/uSimSoftBody.placed.cpp",
+      "detail": "XFramework/uSimSoftBody.h",
+      "origin": "dwarf",
+      "src": "XFramework/uSimSoftBody.placed.cpp"
+    },
+    {
       "bundle": "shared/uSimpleEffect.cpp",
       "detail": "XFramework/uSimpleEffect.h",
       "origin": "dwarf",
@@ -19180,6 +20506,12 @@
       "detail": "DD_ONLINE/prog/uSkyWaterModel.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uSkyWaterModel.h"
+    },
+    {
+      "bundle": "shared/uSkyWaterModel.placed.cpp",
+      "detail": "DD_ONLINE/prog/uSkyWaterModel.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uSkyWaterModel.placed.cpp"
     },
     {
       "bundle": "shared/uSoundGenerator.cpp",
@@ -19278,6 +20610,12 @@
       "src": "DD_ONLINE/prog/uStageField.h"
     },
     {
+      "bundle": "shared/uStageField.placed.cpp",
+      "detail": "DD_ONLINE/prog/uStageField.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uStageField.placed.cpp"
+    },
+    {
       "bundle": "shared/uStageJoint.cpp",
       "detail": "DD_ONLINE/prog/uStageJoint.h",
       "origin": "dwarf",
@@ -19288,6 +20626,12 @@
       "detail": "DD_ONLINE/prog/uStageJoint.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uStageJoint.h"
+    },
+    {
+      "bundle": "shared/uStageJoint.placed.cpp",
+      "detail": "DD_ONLINE/prog/uStageJoint.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uStageJoint.placed.cpp"
     },
     {
       "bundle": "shared/uStageMyRoom.cpp",
@@ -19312,6 +20656,12 @@
       "detail": "DD_ONLINE/prog/uStageParts.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uStageParts.h"
+    },
+    {
+      "bundle": "shared/uStageParts.placed.cpp",
+      "detail": "DD_ONLINE/prog/uStageParts.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uStageParts.placed.cpp"
     },
     {
       "bundle": "shared/uStageRevivalPawn.cpp",
@@ -19362,6 +20712,12 @@
       "src": "DD_ONLINE/prog/uUIMockUp.h"
     },
     {
+      "bundle": "shared/uUIMockUp.placed.cpp",
+      "detail": "DD_ONLINE/prog/uUIMockUp.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uUIMockUp.placed.cpp"
+    },
+    {
       "bundle": "shared/uWeapon.cpp",
       "detail": "DD_ONLINE/prog/uWeapon.h",
       "origin": "dwarf",
@@ -19410,7 +20766,7 @@
       "src": "ZLIB/1.2.8/zlib.h"
     }
   ],
-  "from_dwarf": 3111,
+  "from_dwarf": 3337,
   "generated": 122,
   "methods": [
     {
@@ -19439,7 +20795,7 @@
     },
     {
       "address": "0x660",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x710",
@@ -19563,7 +20919,7 @@
     },
     {
       "address": "0x3860",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x3910",
@@ -19623,7 +20979,7 @@
     },
     {
       "address": "0x7000",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x70b0",
@@ -20063,7 +21419,7 @@
     },
     {
       "address": "0x15660",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x15710",
@@ -20123,7 +21479,7 @@
     },
     {
       "address": "0x17590",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x175d0",
@@ -21055,7 +22411,7 @@
     },
     {
       "address": "0x282e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x28390",
@@ -21543,7 +22899,7 @@
     },
     {
       "address": "0x34000",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x34040",
@@ -22299,7 +23655,7 @@
     },
     {
       "address": "0x4d0f0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x4d130",
@@ -22715,7 +24071,7 @@
     },
     {
       "address": "0x543e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x54430",
@@ -25827,7 +27183,7 @@
     },
     {
       "address": "0x6f6a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x6f750",
@@ -26623,7 +27979,7 @@
     },
     {
       "address": "0x7afd0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x7b010",
@@ -26751,23 +28107,23 @@
     },
     {
       "address": "0x7d480",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7d530",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7d5e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7d690",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7d740",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7d7f0",
@@ -26779,23 +28135,23 @@
     },
     {
       "address": "0x7da80",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7db30",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7dbe0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7dc90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7dd40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7ddf0",
@@ -35163,7 +36519,7 @@
     },
     {
       "address": "0x17d0e0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x17d120",
@@ -35451,7 +36807,7 @@
     },
     {
       "address": "0x1822e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x182320",
@@ -35651,7 +37007,7 @@
     },
     {
       "address": "0x186140",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x186180",
@@ -35787,7 +37143,7 @@
     },
     {
       "address": "0x187c40",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x187c80",
@@ -40863,7 +42219,7 @@
     },
     {
       "address": "0x1ef7e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1ef820",
@@ -43883,7 +45239,7 @@
     },
     {
       "address": "0x2de4d0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2de740",
@@ -43907,7 +45263,7 @@
     },
     {
       "address": "0x2deda0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2df010",
@@ -43931,7 +45287,7 @@
     },
     {
       "address": "0x2df750",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2df970",
@@ -43943,11 +45299,11 @@
     },
     {
       "address": "0x2dfbe0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2dfeb0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e00d0",
@@ -43983,7 +45339,7 @@
     },
     {
       "address": "0x2e07b0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e08f0",
@@ -43999,7 +45355,7 @@
     },
     {
       "address": "0x2e0c70",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e1270",
@@ -44007,7 +45363,7 @@
     },
     {
       "address": "0x2e1410",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e15f0",
@@ -44059,7 +45415,7 @@
     },
     {
       "address": "0x2e21e0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e23e0",
@@ -44067,7 +45423,7 @@
     },
     {
       "address": "0x2e24f0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e2640",
@@ -44119,19 +45475,19 @@
     },
     {
       "address": "0x2e3350",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e39b0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e3c50",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e3ef0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e4470",
@@ -44139,11 +45495,11 @@
     },
     {
       "address": "0x2e45c0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e4860",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e4de0",
@@ -44155,11 +45511,11 @@
     },
     {
       "address": "0x2e53b0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e5740",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e5a30",
@@ -44171,11 +45527,11 @@
     },
     {
       "address": "0x2e5ff0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e61d0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e63b0",
@@ -44183,7 +45539,7 @@
     },
     {
       "address": "0x2e66e0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e6a80",
@@ -44195,11 +45551,11 @@
     },
     {
       "address": "0x2e6ca0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e6f40",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e71e0",
@@ -44211,7 +45567,7 @@
     },
     {
       "address": "0x2e7470",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e7710",
@@ -44243,7 +45599,7 @@
     },
     {
       "address": "0x2e80c0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e8320",
@@ -44255,7 +45611,7 @@
     },
     {
       "address": "0x2e8620",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e88c0",
@@ -44263,7 +45619,7 @@
     },
     {
       "address": "0x2e8a20",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e8cc0",
@@ -44271,7 +45627,7 @@
     },
     {
       "address": "0x2e8e40",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e9060",
@@ -44295,11 +45651,11 @@
     },
     {
       "address": "0x2e95a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e9850",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2e9b40",
@@ -44319,7 +45675,7 @@
     },
     {
       "address": "0x2ea0c0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2ea270",
@@ -44475,7 +45831,7 @@
     },
     {
       "address": "0x2ed240",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2ed580",
@@ -44519,11 +45875,11 @@
     },
     {
       "address": "0x2ee2f0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2ee590",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2ee860",
@@ -44551,7 +45907,7 @@
     },
     {
       "address": "0x2eeff0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2ef5e0",
@@ -44615,7 +45971,7 @@
     },
     {
       "address": "0x2f0a40",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f0fa0",
@@ -44631,7 +45987,7 @@
     },
     {
       "address": "0x2f0fd0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f1880",
@@ -44715,11 +46071,11 @@
     },
     {
       "address": "0x2f3130",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f33c0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f3620",
@@ -44739,7 +46095,7 @@
     },
     {
       "address": "0x2f4050",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f41f0",
@@ -44747,11 +46103,11 @@
     },
     {
       "address": "0x2f43b0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f4660",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f47f0",
@@ -44791,7 +46147,7 @@
     },
     {
       "address": "0x2f5c40",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f5dd0",
@@ -44835,7 +46191,7 @@
     },
     {
       "address": "0x2f67a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f69d0",
@@ -44843,7 +46199,7 @@
     },
     {
       "address": "0x2f6af0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f6dc0",
@@ -44851,7 +46207,7 @@
     },
     {
       "address": "0x2f6f40",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f7190",
@@ -44871,7 +46227,7 @@
     },
     {
       "address": "0x2f7750",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f7b00",
@@ -44887,7 +46243,7 @@
     },
     {
       "address": "0x2f7ed0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f8130",
@@ -44899,27 +46255,27 @@
     },
     {
       "address": "0x2f8600",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f8bd0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f9250",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2f9920",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2fa090",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2fa280",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2fa3e0",
@@ -44927,7 +46283,7 @@
     },
     {
       "address": "0x2fa4f0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2fa6d0",
@@ -44935,11 +46291,11 @@
     },
     {
       "address": "0x2fa830",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2faa40",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2fac50",
@@ -44947,7 +46303,7 @@
     },
     {
       "address": "0x2faed0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2fb0b0",
@@ -44959,7 +46315,7 @@
     },
     {
       "address": "0x2fb0d0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2fb2e0",
@@ -45115,11 +46471,11 @@
     },
     {
       "address": "0x2ff980",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2ffb30",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x2ffce0",
@@ -45135,11 +46491,11 @@
     },
     {
       "address": "0x300080",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x300310",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x300520",
@@ -45151,15 +46507,15 @@
     },
     {
       "address": "0x3007f0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x300b20",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x300d20",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x300fb0",
@@ -45179,11 +46535,11 @@
     },
     {
       "address": "0x3015e0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3018d0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x301ac0",
@@ -45259,7 +46615,7 @@
     },
     {
       "address": "0x3036c0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x303b00",
@@ -45267,11 +46623,11 @@
     },
     {
       "address": "0x303dd0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3040a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x304310",
@@ -45359,19 +46715,19 @@
     },
     {
       "address": "0x308110",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x308320",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x308520",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3088f0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x308a00",
@@ -45403,7 +46759,7 @@
     },
     {
       "address": "0x3091a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x309590",
@@ -45419,7 +46775,7 @@
     },
     {
       "address": "0x309a10",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x309b80",
@@ -45447,7 +46803,7 @@
     },
     {
       "address": "0x30a100",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x30a350",
@@ -45479,7 +46835,7 @@
     },
     {
       "address": "0x30ac80",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x30ae80",
@@ -45563,7 +46919,7 @@
     },
     {
       "address": "0x30c900",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x30cd50",
@@ -45623,11 +46979,11 @@
     },
     {
       "address": "0x30f1a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x30f450",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x30f700",
@@ -45635,23 +46991,23 @@
     },
     {
       "address": "0x30f9c0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x30fc90",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x30ff60",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x310200",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3104a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x310870",
@@ -45691,11 +47047,11 @@
     },
     {
       "address": "0x311930",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x311b80",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x311fa0",
@@ -45739,7 +47095,7 @@
     },
     {
       "address": "0x312de0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x313000",
@@ -45815,7 +47171,7 @@
     },
     {
       "address": "0x314210",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x314440",
@@ -45839,7 +47195,7 @@
     },
     {
       "address": "0x314f70",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3151c0",
@@ -45887,7 +47243,7 @@
     },
     {
       "address": "0x315b80",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x315ee0",
@@ -45939,7 +47295,7 @@
     },
     {
       "address": "0x3175c0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x317b70",
@@ -45963,7 +47319,7 @@
     },
     {
       "address": "0x318270",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x318460",
@@ -46011,7 +47367,7 @@
     },
     {
       "address": "0x31a310",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x31a8f0",
@@ -46031,7 +47387,7 @@
     },
     {
       "address": "0x31ad30",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x31b3f0",
@@ -46047,7 +47403,7 @@
     },
     {
       "address": "0x31b7d0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x31ba20",
@@ -46087,7 +47443,7 @@
     },
     {
       "address": "0x31c330",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x31c540",
@@ -46095,7 +47451,7 @@
     },
     {
       "address": "0x31c6e0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x31c8c0",
@@ -46127,11 +47483,11 @@
     },
     {
       "address": "0x31db70",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x31df60",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x31e320",
@@ -46143,7 +47499,7 @@
     },
     {
       "address": "0x31edd0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x31efe0",
@@ -46175,19 +47531,19 @@
     },
     {
       "address": "0x3220d0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3225a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x322a50",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x322e90",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x323490",
@@ -46199,7 +47555,7 @@
     },
     {
       "address": "0x3236b0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3239a0",
@@ -46227,11 +47583,11 @@
     },
     {
       "address": "0x323f20",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3241e0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3246a0",
@@ -46247,11 +47603,11 @@
     },
     {
       "address": "0x324a60",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x324ed0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3252e0",
@@ -46267,7 +47623,7 @@
     },
     {
       "address": "0x325f40",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x326950",
@@ -46275,7 +47631,7 @@
     },
     {
       "address": "0x326d50",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x327620",
@@ -46283,23 +47639,23 @@
     },
     {
       "address": "0x327a20",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x327f00",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3284a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x328a10",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x328fb0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x329520",
@@ -46311,7 +47667,7 @@
     },
     {
       "address": "0x329760",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x329db0",
@@ -46331,11 +47687,11 @@
     },
     {
       "address": "0x32a3e0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32a540",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32a660",
@@ -46347,11 +47703,11 @@
     },
     {
       "address": "0x32a780",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32a950",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32aaa0",
@@ -46371,11 +47727,11 @@
     },
     {
       "address": "0x32afc0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32b1e0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32b400",
@@ -46419,7 +47775,7 @@
     },
     {
       "address": "0x32bfb0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32c1c0",
@@ -46439,7 +47795,7 @@
     },
     {
       "address": "0x32c7b0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32c970",
@@ -46447,7 +47803,7 @@
     },
     {
       "address": "0x32caa0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32ccb0",
@@ -46455,11 +47811,11 @@
     },
     {
       "address": "0x32cdc0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32d090",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32d2c0",
@@ -46471,7 +47827,7 @@
     },
     {
       "address": "0x32d8e0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32daa0",
@@ -46559,11 +47915,11 @@
     },
     {
       "address": "0x32f4f0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32f7c0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32fa90",
@@ -46571,11 +47927,11 @@
     },
     {
       "address": "0x32fc30",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x32fe30",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x330180",
@@ -46615,7 +47971,7 @@
     },
     {
       "address": "0x331050",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x331250",
@@ -46623,7 +47979,7 @@
     },
     {
       "address": "0x3315d0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x331750",
@@ -46631,7 +47987,7 @@
     },
     {
       "address": "0x331960",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x331b80",
@@ -46663,7 +48019,7 @@
     },
     {
       "address": "0x332920",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x332b90",
@@ -46683,7 +48039,7 @@
     },
     {
       "address": "0x333210",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x333410",
@@ -46731,11 +48087,11 @@
     },
     {
       "address": "0x334330",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3346f0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x334910",
@@ -46783,7 +48139,7 @@
     },
     {
       "address": "0x335a80",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x335c90",
@@ -46791,11 +48147,11 @@
     },
     {
       "address": "0x335e80",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x336090",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x336220",
@@ -46835,11 +48191,11 @@
     },
     {
       "address": "0x337290",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3374a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3376b0",
@@ -46883,11 +48239,11 @@
     },
     {
       "address": "0x338760",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x338a30",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x338df0",
@@ -46927,7 +48283,7 @@
     },
     {
       "address": "0x339b40",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x339d70",
@@ -46939,11 +48295,11 @@
     },
     {
       "address": "0x33a080",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x33a480",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x33a6c0",
@@ -46959,7 +48315,7 @@
     },
     {
       "address": "0x33aa60",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x33aaa0",
@@ -47003,7 +48359,7 @@
     },
     {
       "address": "0x33b400",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x33d5b0",
@@ -48855,11 +50211,11 @@
     },
     {
       "address": "0x3649a0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x364ae0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x364cc0",
@@ -49011,7 +50367,7 @@
     },
     {
       "address": "0x367240",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x367550",
@@ -49243,7 +50599,7 @@
     },
     {
       "address": "0x36a770",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x36a850",
@@ -49511,7 +50867,7 @@
     },
     {
       "address": "0x370ee0",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x3710c0",
@@ -50335,7 +51691,7 @@
     },
     {
       "address": "0x37d2e0",
-      "tier": "proven"
+      "tier": "recorded"
     },
     {
       "address": "0x37d320",
@@ -50383,7 +51739,7 @@
     },
     {
       "address": "0x37e0b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x37e0f0",
@@ -50655,7 +52011,7 @@
     },
     {
       "address": "0x38d340",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x38d380",
@@ -51683,7 +53039,7 @@
     },
     {
       "address": "0x3aa3f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x3aa4a0",
@@ -51831,7 +53187,7 @@
     },
     {
       "address": "0x3adbb0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x3adbf0",
@@ -56255,7 +57611,7 @@
     },
     {
       "address": "0x3d92b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x3d9320",
@@ -56263,7 +57619,7 @@
     },
     {
       "address": "0x3d9380",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x3d93f0",
@@ -56271,7 +57627,7 @@
     },
     {
       "address": "0x3d9450",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x3d94c0",
@@ -64019,11 +65375,11 @@
     },
     {
       "address": "0x42ece0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x42ed50",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x42ee10",
@@ -66007,7 +67363,7 @@
     },
     {
       "address": "0x468ca0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x468ce0",
@@ -66839,7 +68195,7 @@
     },
     {
       "address": "0x4784f0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x478530",
@@ -67227,7 +68583,7 @@
     },
     {
       "address": "0x481530",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x481570",
@@ -67783,7 +69139,7 @@
     },
     {
       "address": "0x48c630",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x48c670",
@@ -68111,7 +69467,7 @@
     },
     {
       "address": "0x497510",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x497550",
@@ -68483,7 +69839,7 @@
     },
     {
       "address": "0x49db60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x49dba0",
@@ -69555,7 +70911,7 @@
     },
     {
       "address": "0x4b3c30",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4b3c70",
@@ -71191,7 +72547,7 @@
     },
     {
       "address": "0x4db720",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x4db760",
@@ -73595,7 +74951,7 @@
     },
     {
       "address": "0x509a60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x509ad0",
@@ -73975,7 +75331,7 @@
     },
     {
       "address": "0x50f950",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x50f990",
@@ -74887,7 +76243,7 @@
     },
     {
       "address": "0x52b5e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x52b620",
@@ -74931,7 +76287,7 @@
     },
     {
       "address": "0x52c6b0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x52c6f0",
@@ -74995,7 +76351,7 @@
     },
     {
       "address": "0x52e800",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x52e840",
@@ -75143,7 +76499,7 @@
     },
     {
       "address": "0x530ef0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x530f30",
@@ -76087,7 +77443,7 @@
     },
     {
       "address": "0x5435c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x543600",
@@ -76435,7 +77791,7 @@
     },
     {
       "address": "0x54d160",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x54d1a0",
@@ -78935,7 +80291,7 @@
     },
     {
       "address": "0x56c130",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x56c170",
@@ -80319,7 +81675,7 @@
     },
     {
       "address": "0x5978e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x597990",
@@ -80447,7 +81803,7 @@
     },
     {
       "address": "0x59a9f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x59b300",
@@ -82531,7 +83887,7 @@
     },
     {
       "address": "0x62e680",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x62e6c0",
@@ -82651,7 +84007,7 @@
     },
     {
       "address": "0x62ef20",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x62ef60",
@@ -86083,7 +87439,7 @@
     },
     {
       "address": "0x663120",
-      "tier": "proven"
+      "tier": "recorded"
     },
     {
       "address": "0x663170",
@@ -87863,7 +89219,7 @@
     },
     {
       "address": "0x695bf0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x695c30",
@@ -88703,7 +90059,7 @@
     },
     {
       "address": "0x6acad0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x6acbc0",
@@ -90259,7 +91615,7 @@
     },
     {
       "address": "0x6cc960",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x6cc9d0",
@@ -93819,7 +95175,7 @@
     },
     {
       "address": "0x71cd90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x71cdd0",
@@ -93955,7 +95311,7 @@
     },
     {
       "address": "0x71fe40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x71fe80",
@@ -94363,7 +95719,7 @@
     },
     {
       "address": "0x7241e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x724220",
@@ -94759,7 +96115,7 @@
     },
     {
       "address": "0x72e700",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x72e740",
@@ -95095,7 +96451,7 @@
     },
     {
       "address": "0x733200",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x733240",
@@ -95887,7 +97243,7 @@
     },
     {
       "address": "0x746990",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x7469d0",
@@ -96195,7 +97551,7 @@
     },
     {
       "address": "0x74bc00",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x74bc40",
@@ -96615,7 +97971,7 @@
     },
     {
       "address": "0x755b50",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x755c00",
@@ -97083,7 +98439,7 @@
     },
     {
       "address": "0x75fcc0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x75fd00",
@@ -97443,7 +98799,7 @@
     },
     {
       "address": "0x7670d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x767110",
@@ -97535,7 +98891,7 @@
     },
     {
       "address": "0x768f80",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x768fc0",
@@ -98131,7 +99487,7 @@
     },
     {
       "address": "0x77a6f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x77a730",
@@ -98187,7 +99543,7 @@
     },
     {
       "address": "0x77bc10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x77bc50",
@@ -98475,7 +99831,7 @@
     },
     {
       "address": "0x780870",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x7808b0",
@@ -99207,7 +100563,7 @@
     },
     {
       "address": "0x78a2e0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x78a320",
@@ -99227,7 +100583,7 @@
     },
     {
       "address": "0x78a6a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x78a750",
@@ -99235,7 +100591,7 @@
     },
     {
       "address": "0x78a880",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x78a930",
@@ -99251,7 +100607,7 @@
     },
     {
       "address": "0x78abf0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x78aca0",
@@ -99275,7 +100631,7 @@
     },
     {
       "address": "0x78b0c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x78e5f0",
@@ -102559,7 +103915,7 @@
     },
     {
       "address": "0x7c9540",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7c95f0",
@@ -102967,7 +104323,7 @@
     },
     {
       "address": "0x7d2c90",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x7d2cd0",
@@ -103751,7 +105107,7 @@
     },
     {
       "address": "0x7e6650",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x7e6690",
@@ -103951,7 +105307,7 @@
     },
     {
       "address": "0x7ebea0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7ebef0",
@@ -104679,7 +106035,7 @@
     },
     {
       "address": "0x7f49e0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x7f4a20",
@@ -105251,7 +106607,7 @@
     },
     {
       "address": "0x7fa380",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x7fa3c0",
@@ -105723,7 +107079,7 @@
     },
     {
       "address": "0x804b60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x804cd0",
@@ -106055,7 +107411,7 @@
     },
     {
       "address": "0x80b6a0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x80b6e0",
@@ -108215,7 +109571,7 @@
     },
     {
       "address": "0x831710",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x831750",
@@ -108355,7 +109711,7 @@
     },
     {
       "address": "0x834410",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x834450",
@@ -108515,7 +109871,7 @@
     },
     {
       "address": "0x837940",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x837980",
@@ -108759,7 +110115,7 @@
     },
     {
       "address": "0x83d6a0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x83d6e0",
@@ -109131,7 +110487,7 @@
     },
     {
       "address": "0x847600",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x847640",
@@ -109215,7 +110571,7 @@
     },
     {
       "address": "0x84a040",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x84a090",
@@ -110091,11 +111447,11 @@
     },
     {
       "address": "0x85c900",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x85ca10",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x85cb00",
@@ -110191,7 +111547,7 @@
     },
     {
       "address": "0x85e000",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x85e0b0",
@@ -110579,7 +111935,7 @@
     },
     {
       "address": "0x86a730",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x86a770",
@@ -111323,7 +112679,7 @@
     },
     {
       "address": "0x8754d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x875510",
@@ -111671,7 +113027,7 @@
     },
     {
       "address": "0x87e6e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x87e790",
@@ -111831,7 +113187,7 @@
     },
     {
       "address": "0x8872b0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x8872f0",
@@ -112215,7 +113571,7 @@
     },
     {
       "address": "0x896760",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x896810",
@@ -112783,7 +114139,7 @@
     },
     {
       "address": "0x8a18b0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x8a18f0",
@@ -113355,7 +114711,7 @@
     },
     {
       "address": "0x8b0bc0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x8b0c00",
@@ -116647,7 +118003,7 @@
     },
     {
       "address": "0x9009b0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9009f0",
@@ -116767,7 +118123,7 @@
     },
     {
       "address": "0x91b9d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x91ba10",
@@ -116867,7 +118223,7 @@
     },
     {
       "address": "0x921be0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x921c20",
@@ -117043,7 +118399,7 @@
     },
     {
       "address": "0x925410",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x925450",
@@ -117439,7 +118795,7 @@
     },
     {
       "address": "0x937640",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x937690",
@@ -117767,7 +119123,7 @@
     },
     {
       "address": "0x947300",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x947340",
@@ -118047,7 +119403,7 @@
     },
     {
       "address": "0x94e1f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x94e2b0",
@@ -119851,7 +121207,7 @@
     },
     {
       "address": "0x96b450",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x96b490",
@@ -120115,7 +121471,7 @@
     },
     {
       "address": "0x9716d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x971780",
@@ -121319,7 +122675,7 @@
     },
     {
       "address": "0x9880a0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9880e0",
@@ -121539,7 +122895,7 @@
     },
     {
       "address": "0x98dfc0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x98e000",
@@ -121883,7 +123239,7 @@
     },
     {
       "address": "0x997c70",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x997cb0",
@@ -122003,7 +123359,7 @@
     },
     {
       "address": "0x99aac0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x99ab00",
@@ -122207,7 +123563,7 @@
     },
     {
       "address": "0x99ea00",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x99ea40",
@@ -122719,7 +124075,7 @@
     },
     {
       "address": "0x9b2a10",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9b2a50",
@@ -123231,7 +124587,7 @@
     },
     {
       "address": "0x9c1a40",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9c1a80",
@@ -123591,7 +124947,7 @@
     },
     {
       "address": "0x9cc460",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9cc4b0",
@@ -123723,7 +125079,7 @@
     },
     {
       "address": "0x9cf270",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9cf2b0",
@@ -124275,7 +125631,7 @@
     },
     {
       "address": "0x9e0fc0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9e1000",
@@ -124355,7 +125711,7 @@
     },
     {
       "address": "0x9e2c10",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9e2c50",
@@ -124479,7 +125835,7 @@
     },
     {
       "address": "0x9e6860",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9e68a0",
@@ -124575,7 +125931,7 @@
     },
     {
       "address": "0x9e9660",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9e9710",
@@ -124923,7 +126279,7 @@
     },
     {
       "address": "0x9fa110",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9fa150",
@@ -125503,7 +126859,7 @@
     },
     {
       "address": "0xa0e930",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xa0e970",
@@ -125763,7 +127119,7 @@
     },
     {
       "address": "0xa18210",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xa18250",
@@ -126459,7 +127815,7 @@
     },
     {
       "address": "0xa1fdc0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xa1fe00",
@@ -127839,7 +129195,7 @@
     },
     {
       "address": "0xa44de0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xa44e30",
@@ -127859,7 +129215,7 @@
     },
     {
       "address": "0xa45250",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xa45300",
@@ -128687,7 +130043,7 @@
     },
     {
       "address": "0xa66990",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xa669d0",
@@ -128807,7 +130163,7 @@
     },
     {
       "address": "0xa69d40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xa6b510",
@@ -129535,7 +130891,7 @@
     },
     {
       "address": "0xa88430",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xa88470",
@@ -130123,7 +131479,7 @@
     },
     {
       "address": "0xa9cc10",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xa9cc50",
@@ -130383,7 +131739,7 @@
     },
     {
       "address": "0xaa3160",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xaa31a0",
@@ -131043,7 +132399,7 @@
     },
     {
       "address": "0xab9660",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xab96a0",
@@ -132170,6 +133526,274 @@
       "tier": "proven"
     },
     {
+      "address": "0xae51b0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae5390",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae5440",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae5850",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae5940",
+      "tier": "approximate"
+    },
+    {
+      "address": "0xae59c0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae59f0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae5b90",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae5d20",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae5f50",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6050",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6210",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6330",
+      "tier": "approximate"
+    },
+    {
+      "address": "0xae6370",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6380",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae6510",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6560",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6570",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae67b0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6800",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae68b0",
+      "tier": "approximate"
+    },
+    {
+      "address": "0xae69b0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6a80",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6ba0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae6d20",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae6e10",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae7310",
+      "tier": "approximate"
+    },
+    {
+      "address": "0xae7470",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae7480",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae7560",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae7580",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae8990",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae89c0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae8c40",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae8d70",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae8da0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae8dd0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae8e20",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae8f00",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae8ff0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae9190",
+      "tier": "approximate"
+    },
+    {
+      "address": "0xae9360",
+      "tier": "proven"
+    },
+    {
+      "address": "0xae9370",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae9550",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae9650",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae9880",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae9ba0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae9d40",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xae9e90",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xaea000",
+      "tier": "proven"
+    },
+    {
+      "address": "0xaea0a0",
+      "tier": "approximate"
+    },
+    {
+      "address": "0xaea240",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xaeabd0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xaeadf0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xaeb080",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xaeb2c0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xaeb4f0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xaeb520",
+      "tier": "proven"
+    },
+    {
+      "address": "0xaeb530",
+      "tier": "approximate"
+    },
+    {
+      "address": "0xaeb550",
+      "tier": "proven"
+    },
+    {
+      "address": "0xaeb560",
+      "tier": "proven"
+    },
+    {
+      "address": "0xaeb580",
+      "tier": "proven"
+    },
+    {
+      "address": "0xaeb590",
+      "tier": "proven"
+    },
+    {
+      "address": "0xaeb5b0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xaeb5c0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xaeb890",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xaebad0",
+      "tier": "stubs"
+    },
+    {
       "address": "0xaf2580",
       "tier": "stubs"
     },
@@ -132603,7 +134227,7 @@
     },
     {
       "address": "0xafd8d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xafd910",
@@ -132735,7 +134359,7 @@
     },
     {
       "address": "0xb01c90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb01d40",
@@ -132967,7 +134591,7 @@
     },
     {
       "address": "0xb0a950",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb0a990",
@@ -133099,7 +134723,7 @@
     },
     {
       "address": "0xb0e150",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb0e190",
@@ -133207,7 +134831,7 @@
     },
     {
       "address": "0xb10bf0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb10c30",
@@ -133391,7 +135015,7 @@
     },
     {
       "address": "0xb16cb0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb16cf0",
@@ -133511,7 +135135,7 @@
     },
     {
       "address": "0xb1a490",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb1a4d0",
@@ -133639,7 +135263,7 @@
     },
     {
       "address": "0xb1edc0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb1ee00",
@@ -134059,7 +135683,7 @@
     },
     {
       "address": "0xb2bc10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb2bc50",
@@ -134639,7 +136263,7 @@
     },
     {
       "address": "0xb3f6d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb3f710",
@@ -134935,7 +136559,7 @@
     },
     {
       "address": "0xb48f10",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb48f50",
@@ -135067,7 +136691,7 @@
     },
     {
       "address": "0xb4b290",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb4b2d0",
@@ -135507,7 +137131,7 @@
     },
     {
       "address": "0xb572d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb57310",
@@ -135655,7 +137279,7 @@
     },
     {
       "address": "0xb5c8d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb5c910",
@@ -135811,7 +137435,7 @@
     },
     {
       "address": "0xb5f5b0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb5f5f0",
@@ -135931,7 +137555,7 @@
     },
     {
       "address": "0xb621b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb621f0",
@@ -136115,7 +137739,7 @@
     },
     {
       "address": "0xb667f0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb66830",
@@ -136503,7 +138127,7 @@
     },
     {
       "address": "0xb79390",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb793d0",
@@ -137127,7 +138751,7 @@
     },
     {
       "address": "0xb8e630",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb8e670",
@@ -137359,7 +138983,7 @@
     },
     {
       "address": "0xb98470",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb984c0",
@@ -137455,7 +139079,7 @@
     },
     {
       "address": "0xb9a450",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb9a490",
@@ -137503,7 +139127,7 @@
     },
     {
       "address": "0xb9b8f0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb9b930",
@@ -137563,7 +139187,7 @@
     },
     {
       "address": "0xb9f590",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb9f5e0",
@@ -137843,7 +139467,7 @@
     },
     {
       "address": "0xbac3b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbac400",
@@ -137851,7 +139475,7 @@
     },
     {
       "address": "0xbac4b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbac560",
@@ -138051,7 +139675,7 @@
     },
     {
       "address": "0xbb1fc0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbb2000",
@@ -138391,7 +140015,7 @@
     },
     {
       "address": "0xbb8eb0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbb8f00",
@@ -138823,7 +140447,7 @@
     },
     {
       "address": "0xbcab90",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xbcabd0",
@@ -138943,7 +140567,7 @@
     },
     {
       "address": "0xbcddb0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbcde00",
@@ -139103,7 +140727,7 @@
     },
     {
       "address": "0xbdf710",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbdf750",
@@ -139251,7 +140875,7 @@
     },
     {
       "address": "0xbe38e0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xbe3920",
@@ -139435,7 +141059,7 @@
     },
     {
       "address": "0xbe8d30",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xbe8d70",
@@ -139891,7 +141515,7 @@
     },
     {
       "address": "0xbf8740",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbf8790",
@@ -140031,7 +141655,7 @@
     },
     {
       "address": "0xbfe0e0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xbfe120",
@@ -140299,7 +141923,7 @@
     },
     {
       "address": "0xc12af0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xc12b30",
@@ -140447,7 +142071,7 @@
     },
     {
       "address": "0xc15270",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xc152b0",
@@ -141247,7 +142871,7 @@
     },
     {
       "address": "0xc273b0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xc273f0",
@@ -141899,7 +143523,7 @@
     },
     {
       "address": "0xc3e6d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xc3e710",
@@ -142767,7 +144391,7 @@
     },
     {
       "address": "0xc5b270",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xc5b2c0",
@@ -143223,7 +144847,7 @@
     },
     {
       "address": "0xc64e90",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xc64ed0",
@@ -145783,7 +147407,7 @@
     },
     {
       "address": "0xca85e0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xca8620",
@@ -147975,7 +149599,7 @@
     },
     {
       "address": "0xcde050",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xcde100",
@@ -149791,7 +151415,7 @@
     },
     {
       "address": "0xd1e980",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xd1ea30",
@@ -150199,7 +151823,7 @@
     },
     {
       "address": "0xd2c010",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xd2c050",
@@ -150319,7 +151943,7 @@
     },
     {
       "address": "0xd30a50",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xd30a90",
@@ -150607,7 +152231,7 @@
     },
     {
       "address": "0xd38530",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xd38570",
@@ -151935,7 +153559,7 @@
     },
     {
       "address": "0xd52260",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xd522a0",
@@ -153883,7 +155507,7 @@
     },
     {
       "address": "0xd7f120",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xd7f180",
@@ -154399,19 +156023,19 @@
     },
     {
       "address": "0xda15d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xda15e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xda15f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xda1600",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xda1610",
@@ -155183,7 +156807,7 @@
     },
     {
       "address": "0xdb6910",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xdb6950",
@@ -155515,7 +157139,7 @@
     },
     {
       "address": "0xdbc3e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xdbc420",
@@ -156623,7 +158247,7 @@
     },
     {
       "address": "0xddcfc0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xddd080",
@@ -156747,7 +158371,7 @@
     },
     {
       "address": "0xde0e00",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xde0e50",
@@ -157115,7 +158739,7 @@
     },
     {
       "address": "0xde8250",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xde8290",
@@ -159283,7 +160907,7 @@
     },
     {
       "address": "0xe1e020",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xe1e060",
@@ -160327,7 +161951,7 @@
     },
     {
       "address": "0xe42080",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xe42130",
@@ -160487,7 +162111,7 @@
     },
     {
       "address": "0xe43bf0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xe43c30",
@@ -160599,7 +162223,7 @@
     },
     {
       "address": "0xe46f60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xe46fa0",
@@ -160727,7 +162351,7 @@
     },
     {
       "address": "0xe492a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xe492e0",
@@ -161331,7 +162955,7 @@
     },
     {
       "address": "0xe5faa0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xe5fae0",
@@ -161403,7 +163027,7 @@
     },
     {
       "address": "0xe65f40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xe65f80",
@@ -161883,7 +163507,7 @@
     },
     {
       "address": "0xea96b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xea9760",
@@ -162235,7 +163859,7 @@
     },
     {
       "address": "0xed60b0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xed60f0",
@@ -162535,7 +164159,7 @@
     },
     {
       "address": "0xf005a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xf005e0",
@@ -162863,7 +164487,7 @@
     },
     {
       "address": "0xf0f6c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xf0f700",
@@ -162903,7 +164527,7 @@
     },
     {
       "address": "0xf11eb0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xf11ef0",
@@ -162943,7 +164567,7 @@
     },
     {
       "address": "0xf29210",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xf29250",
@@ -163935,7 +165559,7 @@
     },
     {
       "address": "0xf79a30",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xf79ae0",
@@ -164023,7 +165647,7 @@
     },
     {
       "address": "0xf7c6d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xf7c780",
@@ -164127,7 +165751,7 @@
     },
     {
       "address": "0xf85440",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xf85480",
@@ -165419,7 +167043,7 @@
     },
     {
       "address": "0xfdc3d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xfdc410",
@@ -165619,7 +167243,7 @@
     },
     {
       "address": "0xfece90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xfeced0",
@@ -165831,7 +167455,7 @@
     },
     {
       "address": "0xffb250",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xffb290",
@@ -166155,7 +167779,7 @@
     },
     {
       "address": "0x100e0f0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x100e130",
@@ -168975,7 +170599,7 @@
     },
     {
       "address": "0x1079e10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1079f10",
@@ -169411,7 +171035,7 @@
     },
     {
       "address": "0x10833e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1083430",
@@ -169487,7 +171111,7 @@
     },
     {
       "address": "0x1084ab0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1084b00",
@@ -169543,7 +171167,7 @@
     },
     {
       "address": "0x1085430",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1085480",
@@ -175447,7 +177071,7 @@
     },
     {
       "address": "0x118f1f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x118f430",
@@ -175727,7 +177351,7 @@
     },
     {
       "address": "0x1193c10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1193cc0",
@@ -176003,7 +177627,7 @@
     },
     {
       "address": "0x1198750",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1198790",
@@ -176603,7 +178227,7 @@
     },
     {
       "address": "0x11a3390",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x11a33d0",
@@ -178163,7 +179787,7 @@
     },
     {
       "address": "0x11bdc40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x11bdd10",
@@ -178983,7 +180607,7 @@
     },
     {
       "address": "0x11e0310",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x11e0350",
@@ -179655,7 +181279,7 @@
     },
     {
       "address": "0x11f9fa0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x11f9fe0",
@@ -180439,7 +182063,7 @@
     },
     {
       "address": "0x120a9c0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x120aa00",
@@ -181059,7 +182683,7 @@
     },
     {
       "address": "0x1221820",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12218d0",
@@ -181491,7 +183115,7 @@
     },
     {
       "address": "0x122b020",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x122b060",
@@ -181603,7 +183227,7 @@
     },
     {
       "address": "0x122f490",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x122f9b0",
@@ -181743,7 +183367,7 @@
     },
     {
       "address": "0x1232ac0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x1232b20",
@@ -181887,7 +183511,7 @@
     },
     {
       "address": "0x123dff0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x123e030",
@@ -182255,7 +183879,7 @@
     },
     {
       "address": "0x1246230",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12469a0",
@@ -182379,7 +184003,7 @@
     },
     {
       "address": "0x12494f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12495a0",
@@ -182747,7 +184371,7 @@
     },
     {
       "address": "0x1254880",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x12548e0",
@@ -182831,7 +184455,7 @@
     },
     {
       "address": "0x125bcf0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x125bda0",
@@ -183855,7 +185479,7 @@
     },
     {
       "address": "0x1282ef0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1282fd0",
@@ -183867,7 +185491,7 @@
     },
     {
       "address": "0x12830f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12831e0",
@@ -185875,7 +187499,7 @@
     },
     {
       "address": "0x12acc10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12accc0",
@@ -186003,7 +187627,7 @@
     },
     {
       "address": "0x12b0950",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x12b0990",
@@ -186275,7 +187899,7 @@
     },
     {
       "address": "0x12b6520",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12b65d0",
@@ -186515,7 +188139,7 @@
     },
     {
       "address": "0x12bd5b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12bd660",
@@ -186831,7 +188455,7 @@
     },
     {
       "address": "0x12c0ac0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12c0b70",
@@ -187075,7 +188699,7 @@
     },
     {
       "address": "0x12c5300",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12c53b0",
@@ -188695,7 +190319,7 @@
     },
     {
       "address": "0x12f3b20",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12f3b60",
@@ -190091,7 +191715,7 @@
     },
     {
       "address": "0x1315160",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x13151a0",
@@ -200835,7 +202459,7 @@
     },
     {
       "address": "0x19b0650",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x19b07b0",
@@ -200851,7 +202475,7 @@
     },
     {
       "address": "0x19b0b60",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x19b0d90",
@@ -200999,7 +202623,7 @@
     },
     {
       "address": "0x19b3d00",
-      "tier": "stubs"
+      "tier": "recorded"
     },
     {
       "address": "0x19b4240",
@@ -201015,7 +202639,7 @@
     },
     {
       "address": "0x19b4630",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19b4770",
@@ -201047,7 +202671,7 @@
     },
     {
       "address": "0x19b5000",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19b5160",
@@ -201115,7 +202739,7 @@
     },
     {
       "address": "0x19b6470",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19b6630",
@@ -201147,7 +202771,7 @@
     },
     {
       "address": "0x19b6f20",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19b70e0",
@@ -201299,7 +202923,7 @@
     },
     {
       "address": "0x19b9ed0",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19ba090",
@@ -201959,7 +203583,7 @@
     },
     {
       "address": "0x19c77b0",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19c7910",
@@ -201975,7 +203599,7 @@
     },
     {
       "address": "0x19c8300",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19c84c0",
@@ -202139,7 +203763,7 @@
     },
     {
       "address": "0x19cb5b0",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19cb770",
@@ -202283,7 +203907,7 @@
     },
     {
       "address": "0x19ce290",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19ce450",
@@ -202383,7 +204007,7 @@
     },
     {
       "address": "0x19d01f0",
-      "tier": "approximate"
+      "tier": "recorded"
     },
     {
       "address": "0x19d03b0",
@@ -209808,6 +211432,10 @@
     {
       "address": "0x1a322c0",
       "tier": "proven"
+    },
+    {
+      "address": "0x1a322d0",
+      "tier": "recorded"
     },
     {
       "address": "0x1a32420",
@@ -231834,6 +233462,54 @@
       "tier": "proven"
     },
     {
+      "address": "0x1af4700",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af4780",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af4790",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af47a0",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af4820",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af4a30",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af4a40",
+      "tier": "stubs"
+    },
+    {
+      "address": "0x1af5040",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af5090",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af50d0",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af5120",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1af5170",
+      "tier": "proven"
+    },
+    {
       "address": "0x1af5950",
       "tier": "proven"
     },
@@ -239439,7 +241115,7 @@
     },
     {
       "address": "0x1b65930",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b65960",
@@ -249638,30 +251314,30 @@
       "functions": 81692
     },
     "classes": {
-      "complete": 6471,
-      "left": 1850,
-      "partial": 3107,
-      "with_methods": 11428
+      "complete": 6722,
+      "left": 1619,
+      "partial": 3109,
+      "with_methods": 11450
     },
     "methods": {
-      "approximate": 6605,
-      "defined": 79232,
+      "approximate": 6599,
+      "defined": 79988,
       "empty": 2543,
-      "no_code": 21103,
+      "no_code": 21777,
       "no_code_by_source": {
         "derived_save": 147,
-        "inline": 20956
+        "inline": 21630
       },
-      "not_written": 575,
-      "proven": 28614,
-      "recorded": 3102,
+      "not_written": 577,
+      "proven": 28896,
+      "recorded": 3183,
       "recorded_by_source": {
         "by_load": 156,
         "generic": 332,
         "inline": 3,
-        "proven": 2611
+        "proven": 2692
       },
-      "rendered": 61967,
+      "rendered": 62998,
       "rendered_sums": [
         "proven",
         "approximate",
@@ -249669,54 +251345,46 @@
         "empty",
         "no_code"
       ],
-      "stubs": 16690,
-      "without_body": 17265
+      "stubs": 16413,
+      "without_body": 16990
     },
-    "resources": {
-      "derived_round_trips": 185696,
-      "files": 245909,
-      "files_ok": 245509,
-      "roots": 290,
-      "roots_load": 288,
-      "roots_tested": 290,
-      "round_trips": 65575
-    }
+    "resources": null
   },
   "rendered": {
-    "approximate": 6605,
-    "definitions": 79232,
+    "approximate": 6599,
+    "definitions": 79988,
     "derived_save": 147,
     "empty": 2543,
-    "inline_no_code": 20956,
-    "methods_with_code": 58129,
-    "proven": 28614,
-    "recorded": 2611,
+    "inline_no_code": 21630,
+    "methods_with_code": 58211,
+    "proven": 28896,
+    "recorded": 2692,
     "recorded_by_load": 156,
     "recorded_generic": 332,
     "recorded_inline": 3,
-    "rendered": 61967,
-    "stubs": 16690,
-    "undefined": 575
+    "rendered": 62998,
+    "stubs": 16413,
+    "undefined": 577
   },
   "verification": {
     "canary": {
       "file": "base/scr/stage_list.slt",
       "root": "rStageList"
     },
-    "date": "2026-12-06",
+    "date": "2026-12-13",
     "elf_sha256": "4236f598acc8f15893181455ed195e39dfa4dbfda4eeda8b56fcbd82312c63c0",
-    "generator_commit": "b5f569be120cba15752193ff702e56710e69ec32",
-    "golden": "golden/036-t1151",
+    "generator_commit": "d75e4bd55ca4c18a3d9010dc9d565d4579a30928",
+    "golden": "golden/040-t1487",
     "routes": [
       {
-        "compiler": "Clang 23.1.6 (C:/msys64/clang64/bin/clang++.exe)",
+        "compiler": "Clang 23.1.7 (C:/msys64/clang64/bin/clang++.exe)",
         "exit": 0,
         "route": "openorbis",
         "tests": null
       },
       {
         "canary": "passed",
-        "compiler": "Clang 23.1.6 (C:/msys64/clang64/bin/clang++.exe)",
+        "compiler": "Clang 23.1.7 (C:/msys64/clang64/bin/clang++.exe)",
         "exit": 0,
         "route": "windows",
         "tests": {
@@ -249732,7 +251400,7 @@
         "tests": null
       },
       {
-        "compiler": "Clang 23.1.5 (/usr/sbin/clang++)",
+        "compiler": "Clang 23.1.7 (/usr/sbin/clang++)",
         "exit": 0,
         "route": "wsl",
         "tests": {
@@ -249743,7 +251411,7 @@
       },
       {
         "canary": "passed",
-        "compiler": "Clang 23.1.5 (/usr/sbin/clang++)",
+        "compiler": "Clang 23.1.7 (/usr/sbin/clang++)",
         "exit": 0,
         "route": "linux",
         "tests": {

@@ -353,6 +353,10 @@ inline void* uGUIDogmaOrb::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* uGUIDogmaOrb::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIDogmaOrb::DTI)->memAlloc(sz, align, ::uGUIDogmaOrb::DTI.::MtDTI::getID());
+}
+
 inline void uGUIDogmaOrb::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIDogmaOrb::DTI)->memFree(p_addr);
 }

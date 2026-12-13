@@ -56,11 +56,6 @@ void* sAIPawnTalkMgr::operator new(size_t sz, u32 align) {
     return sAIPawnTalkMgr::getAllocator()->memAlloc(sz, align, sAIPawnTalkMgr::DTI.getID());
 }
 
-sAIPawnTalkMgr::sAIPawnTalkMgr() {
-    DDON_STUB("sAIPawnTalkMgr::sAIPawnTalkMgr")
-    /* stub */
-}
-
 __attribute__((noinline)) sAIPawnTalkMgr::~sAIPawnTalkMgr() {
     DDON_STUB("sAIPawnTalkMgr::~sAIPawnTalkMgr")
     /* stub */
@@ -301,9 +296,8 @@ sAIPawnTalkMgr::MyDTI sAIPawnTalkMgr::DTI("sAIPawnTalkMgr", &::cSystem::DTI, 508
 
 sAIPawnTalkMgr* sAIPawnTalkMgr::mpInstance;
 
-__attribute__((weak)) MtObject* sAIPawnTalkMgr::MyDTI::newInstance() const {
-    DDON_STUB("sAIPawnTalkMgr::MyDTI::newInstance")
-    return nullptr;
+MtObject* sAIPawnTalkMgr::MyDTI::newInstance() const {
+    return new (16u) sAIPawnTalkMgr;
 }
 
 const MtDTI& sAIPawnTalkMgr::cAIPawnTalkInfo::getDTI() const {

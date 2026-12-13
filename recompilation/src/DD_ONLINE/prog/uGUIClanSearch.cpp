@@ -43,11 +43,6 @@ const MtDTI& uGUIClanSearch::getDTI() const {
     return uGUIClanSearch::DTI;
 }
 
-uGUIClanSearch::uGUIClanSearch() {
-    DDON_STUB("uGUIClanSearch::uGUIClanSearch")
-    /* stub */
-}
-
 __attribute__((noinline)) uGUIClanSearch::~uGUIClanSearch() {
     DDON_STUB("uGUIClanSearch::~uGUIClanSearch")
     /* stub */

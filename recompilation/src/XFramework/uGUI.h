@@ -432,6 +432,10 @@ inline MtAllocator* uGUI::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uGUI::DTI);
 }
 
+inline void* uGUI::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUI::DTI)->memAlloc(sz, align, ::uGUI::DTI.::MtDTI::mID);
+}
+
 inline void uGUI::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUI::DTI)->memFree(p_addr);
 }

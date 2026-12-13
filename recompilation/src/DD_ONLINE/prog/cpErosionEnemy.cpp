@@ -373,11 +373,6 @@ void* cpErosionSuperEnemy::operator new(size_t sz, u32 align) {
     return cpErosionSuperEnemy::getAllocator()->memAlloc(sz, align, cpErosionSuperEnemy::DTI.getID());
 }
 
-cpErosionSuperEnemy::cpErosionSuperEnemy() {
-    DDON_STUB("cpErosionSuperEnemy::cpErosionSuperEnemy")
-    /* stub */
-}
-
 __attribute__((weak)) void cpErosionSuperEnemy::setup() {
     DDON_STUB("cpErosionSuperEnemy::setup")
     /* stub */
@@ -742,8 +737,7 @@ inline cpErosionSuperEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 cpErosionSuperEnemy::MyDTI cpErosionSuperEnemy::DTI("cpErosionSuperEnemy", &::cpErosionEnemy::DTI, 1144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpErosionSuperEnemy::MyDTI::newInstance() const {
-    DDON_STUB("cpErosionSuperEnemy::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpErosionSuperEnemy::MyDTI::newInstance() const {
+    return new (16u) cpErosionSuperEnemy;
 }
 

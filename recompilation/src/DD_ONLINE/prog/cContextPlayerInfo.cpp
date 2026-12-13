@@ -54,11 +54,6 @@ const MtDTI& cContextPlayerInfo::getDTI() const {
     return cContextPlayerInfo::DTI;
 }
 
-cContextPlayerInfo::cContextPlayerInfo() {
-    DDON_STUB("cContextPlayerInfo::cContextPlayerInfo")
-    /* stub */
-}
-
 cContextPlayerInfo::~cContextPlayerInfo() {
     // Approximate from the ELF
     mChargeEffectUID.clearRefChargeEffect();

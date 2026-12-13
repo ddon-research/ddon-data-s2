@@ -160,11 +160,6 @@ const MtDTI& sPadExt::cPadInfo::getDTI() const {
     return sPadExt::cPadInfo::DTI;
 }
 
-sPadExt::cPadInfo::cPadInfo() {
-    DDON_STUB("sPadExt::cPadInfo::cPadInfo")
-    /* stub */
-}
-
 sPadExt::cPadInfo::~cPadInfo() {
 }
 
@@ -321,8 +316,7 @@ inline sPadExt::cPadInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 sPadExt::cPadInfo::MyDTI sPadExt::cPadInfo::DTI("sPadExt::cPadInfo", &::MtObject::DTI, 776ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sPadExt::cPadInfo::MyDTI::newInstance() const {
-    DDON_STUB("sPadExt::cPadInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* sPadExt::cPadInfo::MyDTI::newInstance() const {
+    return new (16u) sPadExt::cPadInfo;
 }
 

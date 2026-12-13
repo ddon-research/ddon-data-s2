@@ -4178,6 +4178,10 @@ inline void sCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::DTI)->memFree(p_addr);
 }
 
+inline void* sCollision::cSbcArrayBP::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::cSbcArrayBP::DTI)->memAlloc(sz, align, ::sCollision::cSbcArrayBP::DTI.::MtDTI::mID);
+}
+
 inline void sCollision::cSbcArrayBP::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::cSbcArrayBP::DTI)->memFree(p_addr);
 }
@@ -4246,6 +4250,10 @@ inline void sCollision::cSbcMoveResetReserveInfoAll::operator delete(void* p_add
     ::MtMemoryAllocator::getAllocator(::sCollision::cSbcMoveResetReserveInfoAll::DTI)->memFree(p_addr);
 }
 
+inline void* sCollision::SbcObject::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::SbcObject::DTI)->memAlloc(sz, align, ::sCollision::SbcObject::DTI.::MtDTI::mID);
+}
+
 inline void sCollision::SbcObject::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::SbcObject::DTI)->memFree(p_addr);
 }
@@ -4256,6 +4264,10 @@ inline void* sCollision::SbcObject::cRegisterInfo::operator new(size_t sz, u32 a
 
 inline void sCollision::SbcObject::cRegisterInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::SbcObject::cRegisterInfo::DTI)->memFree(p_addr);
+}
+
+inline void* sCollision::cSbcSkinMesh::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::cSbcSkinMesh::DTI)->memAlloc(sz, align, ::sCollision::cSbcSkinMesh::DTI.::MtDTI::mID);
 }
 
 inline void sCollision::cSbcSkinMesh::operator delete(void* p_addr) {
@@ -4328,6 +4340,10 @@ inline void* sCollision::ActiveNodeInfo::operator new(size_t sz, u32 align) {
 
 inline void sCollision::ActiveNodeInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sCollision::ActiveNodeInfo::DTI)->memFree(p_addr);
+}
+
+inline void* sCollision::NodeList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sCollision::NodeList::DTI)->memAlloc(sz, align, ::sCollision::NodeList::DTI.::MtDTI::mID);
 }
 
 inline void sCollision::NodeList::operator delete(void* p_addr) {

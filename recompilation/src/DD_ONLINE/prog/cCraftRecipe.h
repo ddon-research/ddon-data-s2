@@ -239,6 +239,10 @@ inline u32 cCraftRecipe::cCraftRecipeList::getType() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cCraftRecipe::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cCraftRecipe::DTI)->memAlloc(sz, align, ::cCraftRecipe::DTI.::MtDTI::getID());
+}
+
 inline void cCraftRecipe::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCraftRecipe::DTI)->memFree(p_addr);
 }

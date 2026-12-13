@@ -493,7 +493,7 @@ inline uGUIGiveAndTake::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIGiveAndTake::MyDTI uGUIGiveAndTake::DTI("uGUIGiveAndTake", &::uGUIBase::DTI, 14496ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGiveAndTake::MyDTI::newInstance() const {
+MtObject* uGUIGiveAndTake::MyDTI::newInstance() const {
     return new (16u) uGUIGiveAndTake;
 }
 

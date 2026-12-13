@@ -3,7 +3,6 @@
 #include "rFullbodyIKHuman2.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMath.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -134,8 +133,8 @@ inline rFullbodyIKHuman2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 rFullbodyIKHuman2::MyDTI rFullbodyIKHuman2::DTI("rFullbodyIKHuman2", &::cResource::DTI, 1520ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rFullbodyIKHuman2::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(rFullbodyIKHuman2::DTI)->memAlloc(sizeof(rFullbodyIKHuman2), 16u, rFullbodyIKHuman2::DTI.getID())) rFullbodyIKHuman2;
+MtObject* rFullbodyIKHuman2::MyDTI::newInstance() const {
+    return new (16u) rFullbodyIKHuman2;
 }
 
 const MtDTI& rFullbodyIKHuman2::JointAssign::getDTI() const {

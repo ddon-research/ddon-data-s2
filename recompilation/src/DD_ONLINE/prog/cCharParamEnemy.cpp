@@ -3,7 +3,6 @@
 #include "cCharParamEnemy.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -138,7 +137,7 @@ inline cCharParamEnemy::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cCharParamEnemy::MyDTI cCharParamEnemy::DTI("cCharParamEnemy", &::cCharParam::DTI, 480ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cCharParamEnemy::MyDTI::newInstance() const {
+MtObject* cCharParamEnemy::MyDTI::newInstance() const {
     return new (16u) cCharParamEnemy;
 }
 

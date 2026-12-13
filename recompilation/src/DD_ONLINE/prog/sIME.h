@@ -183,6 +183,11 @@ inline u32 nIME::CandidateDispInfo::getListSelectIndex() const {
     return this->mListSelectIndex;
 }
 
+inline nIME::InputEvent::InputEvent() {
+    this->mId = static_cast<nIME::INPUT_EVENT_ID>(0);
+    this->mFlags = 0;
+}
+
 inline void* sIME::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

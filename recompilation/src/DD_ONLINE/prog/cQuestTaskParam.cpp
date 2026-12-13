@@ -633,11 +633,6 @@ u32 cQuestTaskParam::getProgressBonusNum() const {
     return mProgressBonusNum;
 }
 
-cQuestTaskParam::cQuestTaskParam() {
-    DDON_STUB("cQuestTaskParam::cQuestTaskParam")
-    /* stub */
-}
-
 __attribute__((noinline)) cQuestTaskParam::~cQuestTaskParam() {
     DDON_STUB("cQuestTaskParam::~cQuestTaskParam")
     /* stub */

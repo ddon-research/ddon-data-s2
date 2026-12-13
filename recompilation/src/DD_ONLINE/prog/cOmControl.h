@@ -504,6 +504,10 @@ inline void cOmControl::eraseZone() {
     this->mpuSndGen = nullptr;
 }
 
+inline void* cOmControl::InputLot::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cOmControl::InputLot::DTI)->memAlloc(sz, align, ::cOmControl::InputLot::DTI.::MtDTI::getID());
+}
+
 inline void cOmControl::InputLot::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cOmControl::InputLot::DTI)->memFree(p_addr);
 }

@@ -779,7 +779,7 @@ inline uGUIBoxGachaInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 uGUIBoxGachaInfo::MyDTI uGUIBoxGachaInfo::DTI("uGUIBoxGachaInfo", &::uGUIsMenuBase::DTI, 44688ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBoxGachaInfo::MyDTI::newInstance() const {
+MtObject* uGUIBoxGachaInfo::MyDTI::newInstance() const {
     return new (16u) uGUIBoxGachaInfo;
 }
 

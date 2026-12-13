@@ -330,7 +330,7 @@ inline uGUICaplinkFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uGUICaplinkFilter::MyDTI uGUICaplinkFilter::DTI("uGUICaplinkFilter", &::uGUIBase::DTI, 7632ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkFilter::MyDTI::newInstance() const {
+MtObject* uGUICaplinkFilter::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkFilter;
 }
 

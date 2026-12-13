@@ -1772,11 +1772,6 @@ void* uGUICharaEditPartsWrap::cPartsRadioSlider::operator new(size_t sz, u32 ali
     return uGUICharaEditPartsWrap::cPartsRadioSlider::getAllocator()->memAlloc(sz, align, uGUICharaEditPartsWrap::cPartsRadioSlider::DTI.getID());
 }
 
-uGUICharaEditPartsWrap::cPartsRadioSlider::cPartsRadioSlider() {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioSlider::cPartsRadioSlider")
-    /* stub */
-}
-
 __attribute__((noinline)) uGUICharaEditPartsWrap::cPartsRadioSlider::~cPartsRadioSlider() {
     DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioSlider::~cPartsRadioSlider")
     /* stub */
@@ -1899,9 +1894,8 @@ inline uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI::MyDTI(MT_CTSTR class_na
 
 uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI uGUICharaEditPartsWrap::cPartsRadioSlider::DTI("uGUICharaEditPartsWrap::cPartsRadioSlider", &::uGUICharaEditPartsWrap::cPartsBase::DTI, 1184ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharaEditPartsWrap::cPartsRadioSlider::MyDTI::newInstance() const {
+    return new (16u) uGUICharaEditPartsWrap::cPartsRadioSlider;
 }
 
 const MtDTI& uGUICharaEditPartsWrap::cReferenceUIRadioButtonExt::getDTI() const {

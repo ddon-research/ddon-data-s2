@@ -57,11 +57,6 @@ const MtDTI& uDDOActorModelPl::getDTI() const {
     return uDDOActorModelPl::DTI;
 }
 
-uDDOActorModelPl::uDDOActorModelPl() {
-    DDON_STUB("uDDOActorModelPl::uDDOActorModelPl")
-    /* stub */
-}
-
 uDDOActorModelPl::~uDDOActorModelPl() {
     if (mpFBIK != nullptr) {
         delete mpFBIK;

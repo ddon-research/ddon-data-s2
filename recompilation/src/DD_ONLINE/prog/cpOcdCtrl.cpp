@@ -69,11 +69,6 @@ void* cpOcdCtrl::operator new(size_t sz, u32 align) {
     return cpOcdCtrl::getAllocator()->memAlloc(sz, align, cpOcdCtrl::DTI.getID());
 }
 
-cpOcdCtrl::cpOcdCtrl() {
-    DDON_STUB("cpOcdCtrl::cpOcdCtrl")
-    /* stub */
-}
-
 cpOcdCtrl::~cpOcdCtrl() {
     if (mpOcdStatusCommonParamRes != nullptr) {
         mpOcdStatusCommonParamRes->release();
@@ -997,7 +992,7 @@ inline cpOcdCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 cpOcdCtrl::MyDTI cpOcdCtrl::DTI("cpOcdCtrl", &::cpComponent::DTI, 1344ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpOcdCtrl::MyDTI::newInstance() const {
+MtObject* cpOcdCtrl::MyDTI::newInstance() const {
     return new (16u) cpOcdCtrl;
 }
 

@@ -29,7 +29,6 @@
 #include "sNetworkExt.h"
 #include "sQuestManagerExt.h"
 #include "../../XFramework/sUnit.h"
-#include "sUnitExt.h"
 #include "../../XFramework/uGUI.h"
 #include "uGUIBase.h"
 #include "uGUIQuestBoardBase.h"

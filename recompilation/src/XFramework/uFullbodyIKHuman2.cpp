@@ -37,11 +37,6 @@ void* uFullbodyIKHuman2::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uFullbodyIKHuman2::DTI)->memAlloc(sz, align, uFullbodyIKHuman2::DTI.mID);
 }
 
-uFullbodyIKHuman2::uFullbodyIKHuman2() {
-    DDON_STUB("uFullbodyIKHuman2::uFullbodyIKHuman2")
-    /* stub */
-}
-
 __attribute__((noinline)) uFullbodyIKHuman2::~uFullbodyIKHuman2() {
     DDON_STUB("uFullbodyIKHuman2::~uFullbodyIKHuman2")
     /* stub */
@@ -614,7 +609,7 @@ inline uFullbodyIKHuman2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uFullbodyIKHuman2::MyDTI uFullbodyIKHuman2::DTI("uFullbodyIKHuman2", &::uModel::DTI, 43616ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uFullbodyIKHuman2::MyDTI::newInstance() const {
+MtObject* uFullbodyIKHuman2::MyDTI::newInstance() const {
     return new (16u) uFullbodyIKHuman2;
 }
 

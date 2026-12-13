@@ -147,11 +147,6 @@ void* nNetwork::nSharedMemory2::Object::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::Object::DTI)->memAlloc(sz, align, ::nNetwork::nSharedMemory2::Object::DTI.mID);
 }
 
-nNetwork::nSharedMemory2::Object::Object() {
-    DDON_STUB("nNetwork::nSharedMemory2::Object::Object")
-    /* stub */
-}
-
 __attribute__((noinline)) nNetwork::nSharedMemory2::Object::~Object() {
     DDON_STUB("nNetwork::nSharedMemory2::Object::~Object")
     /* stub */
@@ -227,8 +222,7 @@ inline nNetwork::nSharedMemory2::Object::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 nNetwork::nSharedMemory2::Object::MyDTI nNetwork::nSharedMemory2::Object::DTI("nNetwork::nSharedMemory2::Object", &::MtObject::DTI, 37048ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::nSharedMemory2::Object::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::nSharedMemory2::Object::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::nSharedMemory2::Object::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::nSharedMemory2::Object;
 }
 

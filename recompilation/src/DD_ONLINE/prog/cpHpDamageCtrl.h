@@ -563,6 +563,11 @@ inline HP_DATATYPE cpHpDamageCtrl::getDamageCheatCheckSum() const {
     return this->mDamageCheatCheckSum;
 }
 
+inline cpHpDamageCtrl::stShrinkDamageBounusInfo::stShrinkDamageBounusInfo() {
+    this->mIsSeted = false;
+    this->mpDamageMsg = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

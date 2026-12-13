@@ -4,7 +4,6 @@
 #include <string.h>
 #include "sMouse.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive2D.h"
 #include "../MT/MtProfiler.h"
@@ -15,18 +14,12 @@
 #include "sApp.h"
 #include "sMain.h"
 #include "sRender.h"
-#include "sUserManager.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
 
 const MtDTI& sMouse::getDTI() const {
     return sMouse::DTI;
-}
-
-sMouse::sMouse() {
-    DDON_STUB("sMouse::sMouse")
-    /* stub */
 }
 
 sMouse::~sMouse() {
@@ -78,8 +71,7 @@ sMouse::MyDTI sMouse::DTI("sMouse", &::cSystem::DTI, 2728ul, 0u, 0u);
 
 sMouse* sMouse::mpInstance;
 
-__attribute__((weak)) MtObject* sMouse::MyDTI::newInstance() const {
-    DDON_STUB("sMouse::MyDTI::newInstance")
-    return nullptr;
+MtObject* sMouse::MyDTI::newInstance() const {
+    return new (16u) sMouse;
 }
 

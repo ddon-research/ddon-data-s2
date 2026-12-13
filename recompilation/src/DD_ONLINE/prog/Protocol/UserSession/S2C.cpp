@@ -6757,11 +6757,6 @@ __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS
     ::nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::getAllocator()->memFree(p_addr);
 }
 
-nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC() {
-    m_usError = 0;
-    ::memset(static_cast<void*>(&m_unCharacterID), 0, 521ul);
-}
-
 __attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::WritePacket(CPacket*, u32, u32, const u8(&)[512]) {
     DDON_STUB("nUserSession::CPacket_S2C_GET_CHARACTER_BINARY_STATUS_NTC::WritePacket")
     return {};
@@ -6782,11 +6777,6 @@ const MtDTI& nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::getDTI() 
 
 __attribute__((weak)) void nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::operator delete(void* p_addr) {
     ::nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::getAllocator()->memFree(p_addr);
-}
-
-nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES() {
-    m_usError = 0;
-    ::memset(static_cast<void*>(&m_nResult), 0, 1029ul);
 }
 
 __attribute__((weak)) s32 nUserSession::CPacket_S2C_GET_CHARACTER_BIN_SAVEDATA_RES::WritePacket(CPacket*, s32, const u8(&)[1024]) {

@@ -184,11 +184,6 @@ const MtDTI& uColorCorrectFilter::getDTI() const {
     return uColorCorrectFilter::DTI;
 }
 
-uColorCorrectFilter::uColorCorrectFilter() {
-    DDON_STUB("uColorCorrectFilter::uColorCorrectFilter")
-    /* stub */
-}
-
 uColorCorrectFilter::~uColorCorrectFilter() {
     DDON_STUB("uColorCorrectFilter::~uColorCorrectFilter")
     /* stub */
@@ -259,9 +254,8 @@ inline uColorCorrectFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uColorCorrectFilter::MyDTI uColorCorrectFilter::DTI("uColorCorrectFilter", &::uFilter::DTI, 2272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uColorCorrectFilter::MyDTI::newInstance() const {
-    DDON_STUB("uColorCorrectFilter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uColorCorrectFilter::MyDTI::newInstance() const {
+    return new (16u) uColorCorrectFilter;
 }
 
 const MtDTI& uColorCorrectFilter::Corrector::getDTI() const {

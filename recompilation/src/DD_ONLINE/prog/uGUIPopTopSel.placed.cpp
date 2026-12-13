@@ -1,0 +1,16 @@
+// Reconstructed from the game's DWARF debug information.
+#include <new>
+#include <string.h>
+#include "uGUIPopTopSel.h"
+#include "../../MT/MtDTI.h"
+#include "../../MT/MtMath.h"
+#include "../../MT/MtString.h"
+#include "cControl.h"
+#include "nDDOUtility.h"
+#include "rArchiveListArray.h"
+#include "uGUIBase.h"
+#include "uGUIPopBase.h"
+#ifndef DDON_STUB
+#define DDON_STUB(name)
+#endif
+

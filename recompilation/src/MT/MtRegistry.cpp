@@ -130,8 +130,8 @@ inline MtRegistry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 MtRegistry::MyDTI MtRegistry::DTI("MtRegistry", &::MtObject::DTI, 1040ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtRegistry::MyDTI::newInstance() const {
-    DDON_STUB("MtRegistry::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtRegistry::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) MtRegistry;
 }
 

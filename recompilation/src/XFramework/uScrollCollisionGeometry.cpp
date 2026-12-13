@@ -43,11 +43,6 @@ void* uScrollCollisionGeometry::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(uScrollCollisionGeometry::DTI)->memAlloc(sz, align, uScrollCollisionGeometry::DTI.mID);
 }
 
-uScrollCollisionGeometry::uScrollCollisionGeometry() {
-    DDON_STUB("uScrollCollisionGeometry::uScrollCollisionGeometry")
-    /* stub */
-}
-
 __attribute__((noinline)) uScrollCollisionGeometry::~uScrollCollisionGeometry() {
     DDON_STUB("uScrollCollisionGeometry::~uScrollCollisionGeometry")
     /* stub */
@@ -378,9 +373,8 @@ inline uScrollCollisionGeometry::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uScrollCollisionGeometry::MyDTI uScrollCollisionGeometry::DTI("uScrollCollisionGeometry", &::uScrollCollision::DTI, 368ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uScrollCollisionGeometry::MyDTI::newInstance() const {
-    DDON_STUB("uScrollCollisionGeometry::MyDTI::newInstance")
-    return nullptr;
+MtObject* uScrollCollisionGeometry::MyDTI::newInstance() const {
+    return new (16u) uScrollCollisionGeometry;
 }
 
 const MtDTI& uScrollCollisionGeometry::cGeometryInfo::getDTI() const {

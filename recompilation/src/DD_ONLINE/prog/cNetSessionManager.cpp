@@ -174,11 +174,6 @@ void* nSessionManager::cNetSessionManager::operator new(size_t sz, u32 align) {
     return ::nSessionManager::cNetSessionManager::getAllocator()->memAlloc(sz, align, ::nSessionManager::cNetSessionManager::DTI.getID());
 }
 
-nSessionManager::cNetSessionManager::cNetSessionManager() {
-    DDON_STUB("nSessionManager::cNetSessionManager::cNetSessionManager")
-    /* stub */
-}
-
 __attribute__((noinline)) nSessionManager::cNetSessionManager::~cNetSessionManager() {
     DDON_STUB("nSessionManager::cNetSessionManager::~cNetSessionManager")
     /* stub */
@@ -1035,8 +1030,7 @@ inline nSessionManager::cNetSessionManager::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 
 nSessionManager::cNetSessionManager::MyDTI nSessionManager::cNetSessionManager::DTI("cNetSessionManager", &::MtObject::DTI, 1600ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nSessionManager::cNetSessionManager::MyDTI::newInstance() const {
-    DDON_STUB("nSessionManager::cNetSessionManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* nSessionManager::cNetSessionManager::MyDTI::newInstance() const {
+    return new (16u) ::nSessionManager::cNetSessionManager;
 }
 

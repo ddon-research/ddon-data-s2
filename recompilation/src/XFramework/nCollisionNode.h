@@ -954,6 +954,10 @@ inline void nCollision::cCollisionNodeGroup::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cCollisionNodeGroup::DTI)->memFree(p_addr);
 }
 
+inline void* nCollision::cCollisionNodeObject::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCollision::cCollisionNodeObject::DTI)->memAlloc(sz, align, ::nCollision::cCollisionNodeObject::DTI.::MtDTI::mID);
+}
+
 inline void nCollision::cCollisionNodeObject::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cCollisionNodeObject::DTI)->memFree(p_addr);
 }

@@ -512,9 +512,8 @@ inline nCollision::cCollisionNodeObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 nCollision::cCollisionNodeObject::MyDTI nCollision::cCollisionNodeObject::DTI("nCollision::cCollisionNodeObject", &::nCollision::cCollisionNode::DTI, 208ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCollision::cCollisionNodeObject::MyDTI::newInstance() const {
-    DDON_STUB("nCollision::cCollisionNodeObject::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCollision::cCollisionNodeObject::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cCollisionNodeObject;
 }
 
 nCollision::cGeometryExpansion::~cGeometryExpansion() {

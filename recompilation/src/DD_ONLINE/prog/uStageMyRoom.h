@@ -241,6 +241,10 @@ inline void uStageMyRoom::setAlreadyPass(bool isAlreadyPass) {
     mIsAlreadyPass = isAlreadyPass;
 }
 
+inline void uStageMyRoom::setLikabilityMax(bool isLikabilityMax) {
+    mIsLikabilityMax = isLikabilityMax;
+}
+
 inline MtAllocator* uStageMyRoom::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uStageMyRoom::DTI);
 }

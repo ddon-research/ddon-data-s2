@@ -1,6 +1,5 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <common_dialog.h>
 #include <libsysmodule.h>
 #include <string.h>
 #include "sCommonDialog.h"
@@ -13,7 +12,6 @@
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
 #include "cSystem.h"
-#include "sApp.h"
 #include "sUserManager.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -25,11 +23,6 @@ const MtDTI& sCommonDialog::getDTI() const {
 
 void* sCommonDialog::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(sCommonDialog::DTI)->memAlloc(sz, align, sCommonDialog::DTI.mID);
-}
-
-sCommonDialog::sCommonDialog() {
-    DDON_STUB("sCommonDialog::sCommonDialog")
-    /* stub */
 }
 
 __attribute__((noinline)) sCommonDialog::~sCommonDialog() {
@@ -94,8 +87,7 @@ sCommonDialog::MyDTI sCommonDialog::DTI("sCommonDialog", &::cSystem::DTI, 4200ul
 
 sCommonDialog* sCommonDialog::mpInstance;
 
-__attribute__((weak)) MtObject* sCommonDialog::MyDTI::newInstance() const {
-    DDON_STUB("sCommonDialog::MyDTI::newInstance")
-    return nullptr;
+MtObject* sCommonDialog::MyDTI::newInstance() const {
+    return new (16u) sCommonDialog;
 }
 

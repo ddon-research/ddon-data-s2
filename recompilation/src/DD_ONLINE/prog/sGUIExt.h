@@ -294,6 +294,7 @@ class sGUIExt : public sGUI
     friend class uGUIGPShop;
     friend class uGUIGauge;
     friend class uGUIItemBase01;
+    friend class uGUIJobMaster;
     friend class uGUIKeyConfig;
     friend class uGUINewspaper;
     friend class uGUIOption;
@@ -3491,6 +3492,13 @@ inline sGUIExt::cPrioHandle::cPrioHandle() {
     this->mDistCam = 0.0f;
 }
 
+inline sGUIExt::stScreenAdjustPos::stScreenAdjustPos() {
+    this->enableY = true;
+    this->enableX = true;
+    this->enableScale = false;
+    this->overLen = 500.0f;
+}
+
 inline void* sGUIExt::cRatingEmoteInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3615,9 +3623,89 @@ inline sGUIExt::cItemTmp::cItemTmp() {
     this->mItemNum = 0;
 }
 
+inline sGUIExt::cDialog::cDialog() {
+    this->mpGUISystemMsg = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+
+#include <_pthread.h>
+#include <stdlib.h>
+inline void sGUIExt::addWarpPointList(u32 id) {
+    lock();
+    mNetMgr.addWarpPointList(id);
+    unlock();
+}
+
+inline rGUIMessage* sGUIExt::getMsgInfomation() const {
+    return mpMsgInfomation;
+}
+
+inline void sGUIExt::requestSECmn(u32 uReqNo) {
+    requestSE(0u, uReqNo);
+}
+
+inline void sGUIExt::resetAbilityReceiveFlag() {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    mNetMgr.clearAbilityReceiveFlags();
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+}
+
+inline void sGUIExt::resetCustomSkillReceiveFlag() {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    mNetMgr.clearCustomSkillReceiveFlags();
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+}
+
+inline void sGUIExt::setCogId(MT_CTSTR pId) {
+    lock();
+    mNetMgr.setCogId(pId);
+    unlock();
+}
+
+inline void sGUIExt::setupPresetEquipInfo(const CEquipPreset* pData) {
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    mNetMgr.setupPresetEquipInfo(pData);
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+}
+
+inline void sGUIExt::setupPresetEquipList(const EquipPresetVec& list) {
+    lock();
+    mNetMgr.setupPresetEquipList(list);
+    unlock();
+}
+
+inline void sGUIExt::setupWarpPointList(const CommonU32Vec& list) {
+    lock();
+    mNetMgr.setupWarpPointList(list);
+    unlock();
+}
 
 inline MtAllocator* sGUIExt::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sGUIExt::DTI);
@@ -3670,6 +3758,10 @@ inline void sGUIExt::cPrioHandle::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGUIExt::cPrioHandle::DTI)->memFree(p_addr);
 }
 
+inline void* sGUIExt::cRatingEmoteInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sGUIExt::cRatingEmoteInfo::DTI)->memAlloc(sz, align, ::sGUIExt::cRatingEmoteInfo::DTI.::MtDTI::getID());
+}
+
 inline void sGUIExt::cRatingEmoteInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGUIExt::cRatingEmoteInfo::DTI)->memFree(p_addr);
 }
@@ -3690,6 +3782,10 @@ inline void sGUIExt::cDivItemIcon::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGUIExt::cDivItemIcon::DTI)->memFree(p_addr);
 }
 
+inline void* sGUIExt::cMap::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sGUIExt::cMap::DTI)->memAlloc(sz, align, ::sGUIExt::cMap::DTI.::MtDTI::getID());
+}
+
 inline void sGUIExt::cMap::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGUIExt::cMap::DTI)->memFree(p_addr);
 }
@@ -3702,8 +3798,16 @@ inline void sGUIExt::cMap::cMarkerSave::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGUIExt::cMap::cMarkerSave::DTI)->memFree(p_addr);
 }
 
+inline void* sGUIExt::cSCM::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sGUIExt::cSCM::DTI)->memAlloc(sz, align, ::sGUIExt::cSCM::DTI.::MtDTI::getID());
+}
+
 inline void sGUIExt::cSCM::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sGUIExt::cSCM::DTI)->memFree(p_addr);
+}
+
+inline void* sGUIExt::cChatMacro::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sGUIExt::cChatMacro::DTI)->memAlloc(sz, align, ::sGUIExt::cChatMacro::DTI.::MtDTI::getID());
 }
 
 inline void sGUIExt::cChatMacro::operator delete(void* p_addr) {

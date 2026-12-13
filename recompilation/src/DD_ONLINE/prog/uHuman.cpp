@@ -299,11 +299,6 @@ const MtDTI& uHuman::getDTI() const {
     return uHuman::DTI;
 }
 
-uHuman::uHuman() {
-    DDON_STUB("uHuman::uHuman")
-    /* stub */
-}
-
 __attribute__((noinline)) uHuman::~uHuman() {
     DDON_STUB("uHuman::~uHuman")
     /* stub */

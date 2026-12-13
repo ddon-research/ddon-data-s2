@@ -1685,6 +1685,12 @@ inline sItemManager::cGPDetail::cGPDetail() {
     this->mServerResult = 0;
 }
 
+inline sItemManager::cSwitchStorage::cSwitchStorage() {
+    this->mIsSwitch = false;
+    this->mTargetStorage = static_cast<nItem::E_STORAGE_TYPE>(0);
+    this->mChangeStorage = static_cast<nItem::E_STORAGE_TYPE>(0);
+}
+
 inline void* sItemManager::cHideEquip::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1731,6 +1737,10 @@ inline void sItemManager::cShop::releaseResource() {
 
 inline MtAllocator* sItemManager::stRequest::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sItemManager::stRequest::DTI);
+}
+
+inline void* sItemManager::cItemBag::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sItemManager::cItemBag::DTI)->memAlloc(sz, align, ::sItemManager::cItemBag::DTI.::MtDTI::getID());
 }
 
 inline void sItemManager::cItemBag::operator delete(void* p_addr) {

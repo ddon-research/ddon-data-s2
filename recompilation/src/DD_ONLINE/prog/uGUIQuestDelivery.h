@@ -349,6 +349,11 @@ inline void uGUIQuestDelivery::setIndexData(nQuest::cGUIDeliveryData* pIndexData
 inline uGUIQuestDelivery::stVar::stVar() {
 }
 
+inline uGUIQuestDelivery::stQuestTitle::stQuestTitle() {
+    this->mpObjMsgName = nullptr;
+    this->mpInstNull = nullptr;
+}
+
 inline void* uGUIQuestDelivery::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

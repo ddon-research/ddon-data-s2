@@ -2,77 +2,40 @@
 #include <new>
 #include <_pthread.h>
 #include <kernel.h>
-#include <string.h>
 #include "sDDOMain.h"
-#include "../../MT/MtAllocator.h"
-#include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemory.h"
-#include "../../MT/MtMemoryAllocator.h"
-#include "../../MT/MtNetCore.h"
 #include "../../MT/MtObject.h"
-#include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
 #include "../../MT/MtThread.h"
-#include "aInit.h"
 #include "../../XFramework/cPlatformUtilCommon.h"
-#include "../../XFramework/nPhysicsMaterial.h"
-#include "../../XFramework/nPhysicsStruct.h"
 #include "../../XFramework/nPhysicsSystem.h"
-#include "../../XFramework/rArchive.h"
-#include "../../XFramework/rCnsIK.h"
-#include "../../XFramework/rDeformWeightMap.h"
-#include "../../XFramework/rFullbodyIKHuman2.h"
-#include "../../XFramework/rImplicitSurface.h"
-#include "../../XFramework/rModel.h"
-#include "../../XFramework/rMotionList.h"
-#include "../../XFramework/rMovie.h"
-#include "../../XFramework/rOccluder.h"
-#include "../../XFramework/rScheduler.h"
-#include "../../XFramework/rShader2.h"
-#include "../../XFramework/rSky.h"
-#include "../../XFramework/rSoundBank.h"
-#include "../../XFramework/rSoundDirectionalCurve.h"
-#include "../../XFramework/rSoundDirectionalSet.h"
-#include "../../XFramework/rSoundPhysicsJoint.h"
-#include "../../XFramework/rSoundPhysicsRigidBody.h"
-#include "../../XFramework/rSoundPhysicsSoftBody.h"
-#include "../../XFramework/rSoundRequest.h"
-#include "../../XFramework/rSoundStreamRequest.h"
-#include "../../XFramework/rSwingModel.h"
 #include "../../XFramework/sAI.h"
 #include "sAIExt.h"
 #include "sAIPawnNotice.h"
 #include "sAIPawnSys.h"
 #include "sAIPawnTalkMgr.h"
-#include "../../XFramework/sApp.h"
 #include "sArchiveManager.h"
-#include "../../XFramework/sArea.h"
 #include "sAreaExt.h"
 #include "sAreaHit.h"
 #include "sBakingJointOrder.h"
 #include "sBazaarManager.h"
 #include "../../XFramework/sBenchmark.h"
 #include "sBrowser.h"
-#include "../../XFramework/sCamera.h"
 #include "sCameraExt.h"
 #include "sCaplinkManager.h"
 #include "../../XFramework/sCapture.h"
 #include "sChat.h"
 #include "sClanKyoten.h"
 #include "../../XFramework/sCollision.h"
-#include "sCollisionExt.h"
-#include "../../XFramework/sCommonDialog.h"
 #include "sContextManager.h"
 #include "sControlManager.h"
 #include "../../XFramework/sCoprocessor.h"
 #include "sCraftManager.h"
 #include "sDialogBase.h"
-#include "../../XFramework/sEffect.h"
 #include "sEffectExt.h"
 #include "sEnemyManager.h"
 #include "sEnvMapManager.h"
@@ -97,11 +60,9 @@
 #include "sLightExt.h"
 #include "sLockOnManager.h"
 #include "../../XFramework/sMain.h"
-#include "sMarker.h"
 #include "sMenu.h"
 #include "sMouseExt.h"
 #include "../../XFramework/sMovie.h"
-#include "sMyRoom.h"
 #include "sNetworkExt.h"
 #include "sNpcManager.h"
 #include "sObjCollision.h"
@@ -113,15 +74,10 @@
 #include "../../XFramework/sPlatformUtil.h"
 #include "sPlayerManager.h"
 #include "../../XFramework/sPrimitive.h"
-#include "sQuestManagerExt.h"
 #include "../../XFramework/sRemoteProcedure.h"
-#include "sRemoteProcedureExt.h"
 #include "../../XFramework/sRender.h"
-#include "sRenderExt.h"
 #include "../../XFramework/sResource.h"
 #include "sResourceExt.h"
-#include "sReward.h"
-#include "sSavedataExt.h"
 #include "sScenario.h"
 #include "sSceneExt.h"
 #include "sScreenShot.h"
@@ -130,45 +86,18 @@
 #include "../../XFramework/sShadow.h"
 #include "sShlManager.h"
 #include "../../XFramework/sSound.h"
-#include "sSoundExt.h"
 #include "sSoundManager.h"
 #include "../../XFramework/sSyncPoint.h"
 #include "sTalkManager.h"
-#include "../../XFramework/sTool.h"
-#include "../../XFramework/sToolBase.h"
 #include "sToolExt.h"
-#include "sTutorialGuide.h"
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
-#include "../../XFramework/sUserManager.h"
 #include "sVibrationExt.h"
 #include "sWeatherManager.h"
-#include "sWorkRate.h"
 #include "sWorldOffset.h"
 #include "../../XFramework/sZone.h"
 #include "sZoneStatus.h"
 #include "sZoneUnitCtrl.h"
-#include "../../XFramework/uBaseModel.h"
-#include "../../XFramework/uCnsIK.h"
-#include "../../XFramework/uCnsJointOffset.h"
-#include "../../XFramework/uCnsLookAt.h"
-#include "../../XFramework/uCnsMatrix.h"
-#include "../../XFramework/uCnsTinyChain.h"
-#include "../../XFramework/uFog.h"
-#include "../../XFramework/uFreeCamera.h"
-#include "../../XFramework/uFullbodyIKHuman2.h"
-#include "../../XFramework/uGUI.h"
-#include "../../XFramework/uGrassWind.h"
-#include "../../XFramework/uLight.h"
-#include "../../XFramework/uModelEx.h"
-#include "../../XFramework/uMotionCamera.h"
-#include "../../XFramework/uMovie.h"
-#include "../../XFramework/uScheduler.h"
-#include "../../XFramework/uScreenSpace.h"
-#include "../../XFramework/uShadow.h"
-#include "../../XFramework/uSimSoftBody.h"
-#include "../../XFramework/uSky.h"
-#include "../../XFramework/uSwingModel.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -193,11 +122,6 @@ MT_CHAR cCmdLineLoginInfo::downloadServerURL[256];
 
 const MtDTI& sDDOMain::getDTI() const {
     return sDDOMain::DTI;
-}
-
-sDDOMain::sDDOMain() {
-    DDON_STUB("sDDOMain::sDDOMain")
-    /* stub */
 }
 
 __attribute__((noinline)) sDDOMain::~sDDOMain() {
@@ -511,9 +435,8 @@ inline sDDOMain::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 sDDOMain::MyDTI sDDOMain::DTI("sDDOMain", &::sMain::DTI, 0x57FB0ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sDDOMain::MyDTI::newInstance() const {
-    DDON_STUB("sDDOMain::MyDTI::newInstance")
-    return nullptr;
+MtObject* sDDOMain::MyDTI::newInstance() const {
+    return new (16u) sDDOMain;
 }
 
 __attribute__((weak)) void sDDOMain::AsyncThread::execute(void* pcontext) {

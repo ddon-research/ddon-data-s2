@@ -317,11 +317,6 @@ const MtDTI& uPointLight::getDTI() const {
     return uPointLight::DTI;
 }
 
-uPointLight::uPointLight() {
-    DDON_STUB("uPointLight::uPointLight")
-    /* stub */
-}
-
 uPointLight::~uPointLight() {
     // Approximate from the ELF
 }
@@ -428,9 +423,8 @@ inline uPointLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uPointLight::MyDTI uPointLight::DTI("uPointLight", &::uLight::DTI, 1152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uPointLight::MyDTI::newInstance() const {
-    DDON_STUB("uPointLight::MyDTI::newInstance")
-    return nullptr;
+MtObject* uPointLight::MyDTI::newInstance() const {
+    return new (16u) uPointLight;
 }
 
 __attribute__((weak)) void uSpotLight::usage() {
@@ -438,11 +432,6 @@ __attribute__((weak)) void uSpotLight::usage() {
 
 const MtDTI& uSpotLight::getDTI() const {
     return uSpotLight::DTI;
-}
-
-uSpotLight::uSpotLight() {
-    DDON_STUB("uSpotLight::uSpotLight")
-    /* stub */
 }
 
 uSpotLight::~uSpotLight() {
@@ -551,8 +540,7 @@ inline uSpotLight::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 uSpotLight::MyDTI uSpotLight::DTI("uSpotLight", &::uLight::DTI, 1216ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uSpotLight::MyDTI::newInstance() const {
-    DDON_STUB("uSpotLight::MyDTI::newInstance")
-    return nullptr;
+MtObject* uSpotLight::MyDTI::newInstance() const {
+    return new (16u) uSpotLight;
 }
 

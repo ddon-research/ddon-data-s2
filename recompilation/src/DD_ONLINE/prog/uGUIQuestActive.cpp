@@ -1,6 +1,5 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <string.h>
 #include "uGUIQuestActive.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -485,7 +484,7 @@ inline uGUIQuestActive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIQuestActive::MyDTI uGUIQuestActive::DTI("uGUIQuestActive", &::uGUIBase::DTI, 4272ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestActive::MyDTI::newInstance() const {
+MtObject* uGUIQuestActive::MyDTI::newInstance() const {
     return new (16u) uGUIQuestActive;
 }
 

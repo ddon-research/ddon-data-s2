@@ -123,11 +123,6 @@ void* cpPawnThink::operator new(size_t sz, u32 align) {
     return cpPawnThink::getAllocator()->memAlloc(sz, align, cpPawnThink::DTI.getID());
 }
 
-cpPawnThink::cpPawnThink() {
-    DDON_STUB("cpPawnThink::cpPawnThink")
-    /* stub */
-}
-
 __attribute__((noinline)) cpPawnThink::~cpPawnThink() {
     DDON_STUB("cpPawnThink::~cpPawnThink")
     /* stub */
@@ -805,7 +800,7 @@ inline cpPawnThink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cpPawnThink::MyDTI cpPawnThink::DTI("cpPawnThink", &::cpComponent::DTI, 22016ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpPawnThink::MyDTI::newInstance() const {
+MtObject* cpPawnThink::MyDTI::newInstance() const {
     return new (16u) cpPawnThink;
 }
 

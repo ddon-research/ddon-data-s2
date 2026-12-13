@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "aStage.h"
@@ -34,11 +33,6 @@ const MtDTI& cpSafePos::getDTI() const {
 
 void* cpSafePos::operator new(size_t sz, u32 align) {
     return cpSafePos::getAllocator()->memAlloc(sz, align, cpSafePos::DTI.getID());
-}
-
-cpSafePos::cpSafePos() {
-    DDON_STUB("cpSafePos::cpSafePos")
-    /* stub */
 }
 
 cpSafePos::~cpSafePos() {
@@ -94,8 +88,7 @@ inline cpSafePos::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 cpSafePos::MyDTI cpSafePos::DTI("cpSafePos", &::cpComponent::DTI, 1072ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpSafePos::MyDTI::newInstance() const {
-    DDON_STUB("cpSafePos::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpSafePos::MyDTI::newInstance() const {
+    return new (16u) cpSafePos;
 }
 

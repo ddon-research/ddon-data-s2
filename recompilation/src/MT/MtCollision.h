@@ -596,6 +596,10 @@ public:
     static bool getAABBEdge(MtLineSegment& edge, const MtAABB& aabb, u32 VoronoiID);
     static u32 getAABBEdgeList(MtLineSegment* edge, const MtAABB& aabb, u32 VoronoiID);
     static bool getAABBVertex(MtVector3& pos, const MtAABB& aabb, u32 VoronoiID);
+protected:
+    template <typename CONVEX_TYPE> static bool findAABBCore(const MtAABB& aabb, const CONVEX_TYPE& geom1, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pGeom1Contact);
+    template <typename CONVEX_TYPE> static bool findCapsuleCoreGJK(const MtCapsule& capsule, const CONVEX_TYPE& geom1, const MtVector3& v0, f32* pCap_t, MtContact* pCapsuleContact, MtContact* pGeom1Contact);
+public:
     template <typename GEOM_TYPE0, typename GEOM_TYPE1> static bool contactTemplate(const GEOM_TYPE0& geom0, const GEOM_TYPE1& geom1, const MtVector3& v0, const MtVector3& v1, f32* t, MtContact* pContact0, MtContact* pContact1);
 public:
     static const u32 AXIS_X = 0;

@@ -435,7 +435,7 @@ sPrimitive::MyDTI sPrimitive::DTI("sPrimitive", &::cSystem::DTI, 528ul, 0u, 0u);
 
 sPrimitive* sPrimitive::mpInstance;
 
-__attribute__((weak)) MtObject* sPrimitive::MyDTI::newInstance() const {
-    return new (16u) sPrimitive(u32{}, u32{});
+MtObject* sPrimitive::MyDTI::newInstance() const {
+    return new (16u) sPrimitive;
 }
 

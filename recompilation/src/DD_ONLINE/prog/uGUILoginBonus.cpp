@@ -6,7 +6,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "Protocol/UserSession/S2C.h"
@@ -772,7 +771,7 @@ u32 uGUILoginBonus::evCtrlLClick(cControl::Message* msg) {
     }
 }
 
-__attribute__((weak)) MtObject* uGUILoginBonus::MyDTI::newInstance() const {
+MtObject* uGUILoginBonus::MyDTI::newInstance() const {
     return new (16u) uGUILoginBonus;
 }
 

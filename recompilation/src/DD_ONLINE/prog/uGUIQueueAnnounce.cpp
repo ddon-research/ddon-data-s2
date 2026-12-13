@@ -1,6 +1,5 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <string.h>
 #include "uGUIQueueAnnounce.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
@@ -338,11 +337,6 @@ void* uGUIQueueAnnounceQuest::operator new(size_t sz, u32 align) {
     return uGUIQueueAnnounceQuest::getAllocator()->memAlloc(sz, align, uGUIQueueAnnounceQuest::DTI.getID());
 }
 
-uGUIQueueAnnounceQuest::uGUIQueueAnnounceQuest() {
-    DDON_STUB("uGUIQueueAnnounceQuest::uGUIQueueAnnounceQuest")
-    /* stub */
-}
-
 bool uGUIQueueAnnounceQuest::loadResource() {
     if ((mpGUIRes == nullptr) && ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(getArcTag(0u), rArchiveListArray::convSearchId("RES_ID_QUESTLOG_GUI"), 129u, 1473740270l))) == nullptr)) {
         return false;
@@ -424,9 +418,8 @@ inline uGUIQueueAnnounceQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 uGUIQueueAnnounceQuest::MyDTI uGUIQueueAnnounceQuest::DTI("uGUIQueueAnnounceQuest", &::uGUIQueueAnnounce::DTI, 6736ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQueueAnnounceQuest::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQueueAnnounceQuest::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQueueAnnounceQuest::MyDTI::newInstance() const {
+    return new (16u) uGUIQueueAnnounceQuest;
 }
 
 const MtDTI& uGUIQueueAnnounceQuestAllClear::getDTI() const {
@@ -435,11 +428,6 @@ const MtDTI& uGUIQueueAnnounceQuestAllClear::getDTI() const {
 
 void* uGUIQueueAnnounceQuestAllClear::operator new(size_t sz, u32 align) {
     return uGUIQueueAnnounceQuestAllClear::getAllocator()->memAlloc(sz, align, uGUIQueueAnnounceQuestAllClear::DTI.getID());
-}
-
-uGUIQueueAnnounceQuestAllClear::uGUIQueueAnnounceQuestAllClear() {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::uGUIQueueAnnounceQuestAllClear")
-    /* stub */
 }
 
 bool uGUIQueueAnnounceQuestAllClear::loadResource() {
@@ -623,8 +611,7 @@ inline uGUIQueueAnnounceQuestAllClear::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 uGUIQueueAnnounceQuestAllClear::MyDTI uGUIQueueAnnounceQuestAllClear::DTI("uGUIQueueAnnounceQuestAllClear", &::uGUIQueueAnnounce::DTI, 4736ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQueueAnnounceQuestAllClear::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQueueAnnounceQuestAllClear::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQueueAnnounceQuestAllClear::MyDTI::newInstance() const {
+    return new (16u) uGUIQueueAnnounceQuestAllClear;
 }
 

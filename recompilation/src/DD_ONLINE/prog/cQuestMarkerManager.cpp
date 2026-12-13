@@ -16,7 +16,6 @@
 #include "cEndContentsManager.h"
 #include "cGUIFloorManager.h"
 #include "cQuestEventArg.h"
-#include "cQuestEventManager.h"
 #include "cQuestFunctionManagerBAse.h"
 #include "cQuestTask.h"
 #include "../../XFramework/cResource.h"
@@ -262,11 +261,6 @@ __attribute__((weak)) void cQuestMarkerManager::callbackUpdateCache(cQuestEventA
     /* stub */
 }
 
-cQuestMarkerManager::cQuestMarkerManager() {
-    DDON_STUB("cQuestMarkerManager::cQuestMarkerManager")
-    /* stub */
-}
-
 __attribute__((noinline)) cQuestMarkerManager::~cQuestMarkerManager() {
     DDON_STUB("cQuestMarkerManager::~cQuestMarkerManager")
     /* stub */
@@ -395,9 +389,8 @@ inline cQuestMarkerManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 cQuestMarkerManager::MyDTI cQuestMarkerManager::DTI("cQuestMarkerManager", &::cQuestFunctionManagerBase::DTI, 384ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestMarkerManager::MyDTI::newInstance() const {
-    DDON_STUB("cQuestMarkerManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestMarkerManager::MyDTI::newInstance() const {
+    return new (16u) cQuestMarkerManager;
 }
 
 const MtDTI& cQuestMarkerManager::cMarkerTask::getDTI() const {

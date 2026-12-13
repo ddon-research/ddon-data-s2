@@ -141,9 +141,8 @@ sGpuParticle::MyDTI sGpuParticle::DTI("sGpuParticle", &::cSystem::DTI, 288ul, 0u
 
 sGpuParticle* sGpuParticle::mpInstance;
 
-__attribute__((weak)) MtObject* sGpuParticle::MyDTI::newInstance() const {
-    // workaround
-    return new (16u) sGpuParticle(u32{}, u32{});
+MtObject* sGpuParticle::MyDTI::newInstance() const {
+    return new (16u) sGpuParticle;
 }
 
 s32 sGpuParticle::Context::setTexture(cDraw* p_draw, rTexture* p_tex, const MtPoint& base_pos, u32 size, u32 row_num, u32 total_num) {

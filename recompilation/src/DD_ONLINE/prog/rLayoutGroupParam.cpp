@@ -838,7 +838,7 @@ inline cGroupParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cGroupParam::MyDTI cGroupParam::DTI("cGroupParam", &::MtObject::DTI, 800ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cGroupParam::MyDTI::newInstance() const {
+MtObject* cGroupParam::MyDTI::newInstance() const {
     return new (16u) cGroupParam;
 }
 

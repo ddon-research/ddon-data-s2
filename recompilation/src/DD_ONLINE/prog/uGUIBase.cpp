@@ -533,11 +533,6 @@ __attribute__((weak)) void uGUIBase::updateScrollListDisp_PullDown(uGUIBase::cSc
 __attribute__((weak)) void uGUIBase::updateScrollListHide_PullDown(uGUIBase::cScrollListItemBase* pDispItem) {
 }
 
-uGUIBase::uGUIBase(u32 initFlags, bool isChatSubMenu) {
-    DDON_STUB("uGUIBase::uGUIBase")
-    /* stub */
-}
-
 __attribute__((noinline)) uGUIBase::~uGUIBase() {
     DDON_STUB("uGUIBase::~uGUIBase")
     /* stub */
@@ -1594,9 +1589,8 @@ __attribute__((weak)) bool uGUIBase::onKeyEvent(const nInputTextKeyboardHook::Ke
     return {};
 }
 
-__attribute__((weak)) MtObject* uGUIBase::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::MyDTI::newInstance() const {
+    return new (16u) uGUIBase(0u, false);
 }
 
 const MtDTI& uGUIBase::cReferenceUIBase::getDTI() const {
@@ -2274,11 +2268,6 @@ void* uGUIBase::cReferenceUIPullDown::operator new(size_t sz, u32 align) {
     return uGUIBase::cReferenceUIPullDown::getAllocator()->memAlloc(sz, align, uGUIBase::cReferenceUIPullDown::DTI.getID());
 }
 
-uGUIBase::cReferenceUIPullDown::cReferenceUIPullDown() {
-    DDON_STUB("uGUIBase::cReferenceUIPullDown::cReferenceUIPullDown")
-    /* stub */
-}
-
 __attribute__((noinline)) uGUIBase::cReferenceUIPullDown::~cReferenceUIPullDown() {
     DDON_STUB("uGUIBase::cReferenceUIPullDown::~cReferenceUIPullDown")
     /* stub */
@@ -2567,9 +2556,8 @@ inline uGUIBase::cReferenceUIPullDown::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 uGUIBase::cReferenceUIPullDown::MyDTI uGUIBase::cReferenceUIPullDown::DTI("uGUIBase::cReferenceUIPullDown", &::uGUIBase::cReferenceUIBase::DTI, 1552ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUIPullDown::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUIPullDown::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUIPullDown::MyDTI::newInstance() const {
+    return new (16u) uGUIBase::cReferenceUIPullDown;
 }
 
 const MtDTI& uGUIBase::cReferenceUIPullDown::cData::getDTI() const {
@@ -6577,11 +6565,6 @@ const MtDTI& uGUIBase::cReferenceUICheckList::getDTI() const {
     return uGUIBase::cReferenceUICheckList::DTI;
 }
 
-uGUIBase::cReferenceUICheckList::cReferenceUICheckList() {
-    DDON_STUB("uGUIBase::cReferenceUICheckList::cReferenceUICheckList")
-    /* stub */
-}
-
 __attribute__((weak)) void uGUIBase::cReferenceUICheckList::setup(uGUIBase* pBase, s32 num, s32 col, u32 topNullID, u32 nullCheckboxID, u32 checkboxID, u32 msg_checkID, u32 msg_titleID, u32 windowID, u32 window_frameID, u32 msg_btnID, u32 msg_cancel_btnID) {
     DDON_STUB("uGUIBase::cReferenceUICheckList::setup")
     /* stub */
@@ -6733,9 +6716,8 @@ inline uGUIBase::cReferenceUICheckList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 uGUIBase::cReferenceUICheckList::MyDTI uGUIBase::cReferenceUICheckList::DTI("uGUIBase::cReferenceUICheckList", &::uGUIBase::cReferenceUIBase::DTI, 1336ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUICheckList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUICheckList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUICheckList::MyDTI::newInstance() const {
+    return new (16u) uGUIBase::cReferenceUICheckList;
 }
 
 uGUIBase::cReferenceUICheckList::cList::~cList() {

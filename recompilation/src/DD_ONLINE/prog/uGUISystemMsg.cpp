@@ -344,9 +344,8 @@ inline uGUISystemMsg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUISystemMsg::MyDTI uGUISystemMsg::DTI("uGUISystemMsg", &::uGUIBase::DTI, 10608ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUISystemMsg::MyDTI::newInstance() const {
-    DDON_STUB("uGUISystemMsg::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUISystemMsg::MyDTI::newInstance() const {
+    return new (16u) uGUISystemMsg(0u, 0u, false);
 }
 
 const MtDTI& uGUISystemMsg::cPageInfo::getDTI() const {

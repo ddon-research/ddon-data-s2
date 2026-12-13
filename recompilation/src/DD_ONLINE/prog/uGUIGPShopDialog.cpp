@@ -1405,7 +1405,7 @@ bool uGUIGPShopDialog::onKeyEvent(const nInputTextKeyboardHook::Keycode& keycode
     }
 }
 
-__attribute__((weak)) MtObject* uGUIGPShopDialog::MyDTI::newInstance() const {
+MtObject* uGUIGPShopDialog::MyDTI::newInstance() const {
     return new (16u) uGUIGPShopDialog;
 }
 

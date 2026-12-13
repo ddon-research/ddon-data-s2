@@ -68,6 +68,8 @@ namespace nPacket {
     int Write(CPacket& packet, const MtString& str);
     template <typename T> int Read(CPacket& packet, T& d);
     template <typename T> int Read(CPacket& packet, MtTypedArray<T>& ar);
+    template <typename T, long unsigned int N> int Read(CPacket& packet, T(&ar)[N]);
+    template <typename T, long unsigned int N> int Write(CPacket& packet, const T(&ar)[N]);
     template <typename T> int Write(CPacket& packet, const T& d);
     template <typename T> int Write(CPacket& packet, const MtTypedArray<T>& mtar);
 
@@ -174,6 +176,26 @@ int nPacket::Read(CPacket& packet, MtTypedArray<T>& ar) {
         }
     }
     return ret;
+}
+
+template <typename T, long unsigned int N>
+int nPacket::Read(CPacket& packet, T(&ar)[N]) {
+    for (u32 i = 0; i < N; ++i) {
+        if (::nPacket::Read(packet, ar[i]) == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+template <typename T, long unsigned int N>
+int nPacket::Write(CPacket& packet, const T(&ar)[N]) {
+    for (u32 i = 0; i < N; ++i) {
+        if (::nPacket::Write(packet, ar[i]) == 0) {
+            return 0;
+        }
+    }
+    return 1;
 }
 
 inline CPacket::CPacket() {

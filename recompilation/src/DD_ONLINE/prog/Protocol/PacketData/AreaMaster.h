@@ -615,6 +615,18 @@ inline CDataSupplyItem::CDataSupplyItem() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtMemoryAllocator.h"
 
+inline CDataAreaBaseInfo::CDataAreaBaseInfo(u32 in_AreaID, u32 in_Rank, u32 in_CurrentPoint, u32 in_NextPoint, u32 in_WeekPoint, b8 in_CanRankUp, u32 in_ClanAreaPoint, u32 in_ClanAreaPointBorder, b8 in_CanReceiveSupply) {
+    m_unAreaID = in_AreaID;
+    m_unRank = in_Rank;
+    m_unCurrentPoint = in_CurrentPoint;
+    m_unNextPoint = in_NextPoint;
+    m_unWeekPoint = in_WeekPoint;
+    m_bCanRankUp = in_CanRankUp;
+    m_unClanAreaPoint = in_ClanAreaPoint;
+    m_unClanAreaPointBorder = in_ClanAreaPointBorder;
+    m_bCanReceiveSupply = in_CanReceiveSupply;
+}
+
 inline MtAllocator* CDataAreaBaseInfo::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAreaBaseInfo::DTI);
 }

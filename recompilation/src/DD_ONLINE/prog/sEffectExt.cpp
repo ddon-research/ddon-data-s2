@@ -9,12 +9,10 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtLogisticMap.h"
 #include "../../MT/MtMath.h"
 #include "../../generated/shared/MtMathUtil.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
-#include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtPrimitive3D.h"
 #include "../../MT/MtProfiler.h"
 #include "../../MT/MtProperty.h"
@@ -31,7 +29,6 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
-#include "../../XFramework/cWind.h"
 #include "cZoneCategoryEffectExt.h"
 #include "../../XFramework/cZoneLayout.h"
 #include "../../XFramework/cZoneListener.h"
@@ -152,11 +149,6 @@ const MtDTI& sEffectExt::getDTI() const {
 
 void* sEffectExt::operator new(size_t sz, u32 align) {
     return sEffectExt::getAllocator()->memAlloc(sz, align, sEffectExt::DTI.getID());
-}
-
-sEffectExt::sEffectExt() {
-    DDON_STUB("sEffectExt::sEffectExt")
-    /* stub */
 }
 
 __attribute__((noinline)) sEffectExt::~sEffectExt() {
@@ -1463,7 +1455,7 @@ inline sEffectExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 sEffectExt::MyDTI sEffectExt::DTI("sEffectExt", &::sEffect::DTI, 2672ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sEffectExt::MyDTI::newInstance() const {
+MtObject* sEffectExt::MyDTI::newInstance() const {
     return new (16u) sEffectExt;
 }
 

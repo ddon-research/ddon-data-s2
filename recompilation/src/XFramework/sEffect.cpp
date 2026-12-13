@@ -17,20 +17,12 @@
 #include "cWind.h"
 #include "nDrawMaterial.h"
 #include "nDrawMaterialStd.h"
-#include "rEffect2D.h"
-#include "rEffectAnim.h"
-#include "rEffectList.h"
-#include "rEffectStrip.h"
 #include "rTexture.h"
-#include "rVertices.h"
-#include "sApp.h"
 #include "sCollision.h"
 #include "sMain.h"
-#include "sRender.h"
 #include "sUnit.h"
 #include "uEffect.h"
 #include "uEffect2D.h"
-#include "uEffectEmitter.h"
 #include "uEffectFilter.h"
 #include "uSimpleEffect.h"
 #ifndef DDON_STUB
@@ -813,9 +805,8 @@ sEffect::MyDTI sEffect::DTI("sEffect", &::cSystem::DTI, 1040ul, 0u, 0u);
 
 sEffect* sEffect::mpInstance;
 
-__attribute__((weak)) MtObject* sEffect::MyDTI::newInstance() const {
-    DDON_STUB("sEffect::MyDTI::newInstance")
-    return nullptr;
+MtObject* sEffect::MyDTI::newInstance() const {
+    return new (16u) sEffect;
 }
 
 __attribute__((weak)) void sEffect::MultiFilterControl::setup() {

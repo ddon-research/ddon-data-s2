@@ -58,11 +58,6 @@ void cCharacterData::operator delete[](void* p_addr) {
     cCharacterData::getAllocator()->memFree(p_addr);
 }
 
-cCharacterData::cCharacterData() {
-    DDON_STUB("cCharacterData::cCharacterData")
-    /* stub */
-}
-
 cCharacterData::~cCharacterData() {
     // Approximate from the ELF
     if (mCharData.mpEquipData == nullptr) {

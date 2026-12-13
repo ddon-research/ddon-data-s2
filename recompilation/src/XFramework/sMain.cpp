@@ -4,7 +4,6 @@
 #include <_pthread.h>
 #include <kernel.h>
 #include <stdlib.h>
-#include <string.h>
 #include "sMain.h"
 #include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
@@ -319,8 +318,7 @@ sMain* sMain::mpInstance;
 
 MT_CTSTR sMain::mBuildVersion = "MasterRelease PS4 Dec 21 2016 13:39:53";
 
-__attribute__((weak)) MtObject* sMain::MyDTI::newInstance() const {
-    DDON_STUB("sMain::MyDTI::newInstance")
-    return nullptr;
+MtObject* sMain::MyDTI::newInstance() const {
+    return new (16u) sMain;
 }
 

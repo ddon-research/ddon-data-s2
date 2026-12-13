@@ -243,7 +243,7 @@ inline rNpcLedgerList::cItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 rNpcLedgerList::cItem::MyDTI rNpcLedgerList::cItem::DTI("rNpcLedgerList::cItem", &::MtObject::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rNpcLedgerList::cItem::MyDTI::newInstance() const {
+MtObject* rNpcLedgerList::cItem::MyDTI::newInstance() const {
     return new (16u) rNpcLedgerList::cItem;
 }
 

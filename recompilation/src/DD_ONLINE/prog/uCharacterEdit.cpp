@@ -174,11 +174,6 @@ void* uCharacterEdit::operator new(size_t sz, u32 align) {
     return uCharacterEdit::getAllocator()->memAlloc(sz, align, uCharacterEdit::DTI.getID());
 }
 
-uCharacterEdit::uCharacterEdit() {
-    DDON_STUB("uCharacterEdit::uCharacterEdit")
-    /* stub */
-}
-
 __attribute__((noinline)) uCharacterEdit::~uCharacterEdit() {
     DDON_STUB("uCharacterEdit::~uCharacterEdit")
     /* stub */
@@ -1228,7 +1223,7 @@ inline uCharacterEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 uCharacterEdit::MyDTI uCharacterEdit::DTI("uCharacterEdit", &::uCharacterEditBase::DTI, 5216ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCharacterEdit::MyDTI::newInstance() const {
+MtObject* uCharacterEdit::MyDTI::newInstance() const {
     return new (16u) uCharacterEdit;
 }
 

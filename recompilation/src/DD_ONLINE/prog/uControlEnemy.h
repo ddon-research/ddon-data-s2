@@ -189,6 +189,10 @@ inline u32 uControlEnemy::getErosionMode() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void uControlEnemy::setKillOneself(bool f) {
+    mKillOneself = f;
+}
+
 inline void* uControlEnemy::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uControlEnemy::DTI)->memAlloc(sz, align, ::uControlEnemy::DTI.::MtDTI::getID());
 }

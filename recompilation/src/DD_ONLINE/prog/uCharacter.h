@@ -437,6 +437,10 @@ inline const cAttackParam* uCharacter::stDmActColParam::getAttackParam() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* uCharacter::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCharacter::DTI)->memAlloc(sz, align, ::uCharacter::DTI.::MtDTI::getID());
+}
+
 inline void uCharacter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCharacter::DTI)->memFree(p_addr);
 }

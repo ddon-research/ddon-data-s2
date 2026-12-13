@@ -44,11 +44,6 @@ void* nCaplink::NotifyReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::NotifyReqCtx::DTI.mID);
 }
 
-nCaplink::NotifyReqCtx::NotifyReqCtx() {
-    DDON_STUB("nCaplink::NotifyReqCtx::NotifyReqCtx")
-    /* stub */
-}
-
 nCaplink::NotifyReqCtx::NotifyReqCtx(MT_CTSTR friend_from_datetime, MT_CTSTR friend_tag_content_from_datetime, MT_CTSTR friend_tag_free_from_datetime, MT_CTSTR friend_request_receive_from_datetime, MT_CTSTR tag_from_datetime, MT_CTSTR content_invite_from_datetime, MT_CTSTR stamp_from_datetime, MT_CTSTR content_from_datetime, MT_CTSTR resource_preset_from_datetime, MT_CTSTR profile_from_datetime) {
     DDON_STUB("nCaplink::NotifyReqCtx::NotifyReqCtx")
     /* stub */
@@ -68,9 +63,8 @@ inline nCaplink::NotifyReqCtx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 nCaplink::NotifyReqCtx::MyDTI nCaplink::NotifyReqCtx::DTI("NotifyReqCtx", &::nCaplink::HttpRequestContext::DTI, 264ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::NotifyReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::NotifyReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::NotifyReqCtx::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::NotifyReqCtx;
 }
 
 __attribute__((weak)) void nCaplink::NotifyReqCtx::JsonParser::fieldName(MT_CTSTR chars, const u32 length) {

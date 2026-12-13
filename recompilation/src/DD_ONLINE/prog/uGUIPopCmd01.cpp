@@ -247,9 +247,8 @@ inline uGUIPopCmd01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uGUIPopCmd01::MyDTI uGUIPopCmd01::DTI("uGUIPopCmd01", &::uGUIPopBase::DTI, 3312ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopCmd01::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopCmd01::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopCmd01::MyDTI::newInstance() const {
+    return new (16u) uGUIPopCmd01(false);
 }
 
 const MtDTI& uGUIPopCmd01::cItem::getDTI() const {

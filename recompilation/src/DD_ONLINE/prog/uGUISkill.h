@@ -1037,7 +1037,44 @@ inline uGUISkill::stListMsg::stListMsg() {
 inline uGUISkill::stLvUpButton::stLvUpButton() {
 }
 
+inline uGUISkill::stSubSet::stSubSet() {
+    this->mpObjTexGaugeUp = nullptr;
+    this->mpObjTexGauge = nullptr;
+    this->mpObjMsgCostMax = nullptr;
+    this->mpObjMsgCostVal = nullptr;
+    this->mpObjMsgCost = nullptr;
+    this->mpObjMsgPresetTitle = nullptr;
+    this->mpObjMsgTitle = nullptr;
+    this->mpInstAnim = nullptr;
+}
+
 inline uGUISkill::stInfo::stInfo() {
+}
+
+inline uGUISkill::stPullDown::stPullDown() : mpObjMsgJpVal(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgJp(static_cast<cGUIObjMessage*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
+}
+
+inline uGUISkill::stNameEdit::stNameEdit() : mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnimWindowFrame(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
+}
+
+inline uGUISkill::stVar::stVar() {
+    this->param_ofst_y_preset_ab = 0;
+    this->param_ns_ctgry_y = 0;
+    this->param_scroll_size_y = 0;
+    this->param_spacing_list00_x = 0;
+    this->param_spacing_list00_y = 0;
+    this->param_ofst_y_search_ab = 0;
+    this->param_btn_x = 0;
+    this->param_cr_job_x = 0;
+    this->param_ofst_x_preset_ab = 0;
+    this->param_pull_move = 0;
+    this->param_cr_preset_ab_x = 0;
+    this->param_normalskill_line = 0;
+    this->param_spacing_ns_line = 0;
+    this->param_icon_skill00 = 0;
+    this->param_icon_skill01 = 0;
+    this->param_spacing_job = 0;
+    this->param_spacing_preset = 0;
 }
 
 inline void* uGUISkill::cJobData::operator new(size_t sz, void* p_addr) {

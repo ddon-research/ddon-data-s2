@@ -56,11 +56,6 @@ void* sContextManager::operator new(size_t sz, u32 align) {
     return sContextManager::getAllocator()->memAlloc(sz, align, sContextManager::DTI.getID());
 }
 
-sContextManager::sContextManager() {
-    DDON_STUB("sContextManager::sContextManager")
-    /* stub */
-}
-
 __attribute__((noinline)) sContextManager::~sContextManager() {
     DDON_STUB("sContextManager::~sContextManager")
     /* stub */
@@ -874,9 +869,8 @@ sContextManager::MyDTI sContextManager::DTI("sContextManager", &::cSystem::DTI, 
 
 sContextManager* sContextManager::mpInstance;
 
-__attribute__((weak)) MtObject* sContextManager::MyDTI::newInstance() const {
-    DDON_STUB("sContextManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* sContextManager::MyDTI::newInstance() const {
+    return new (16u) sContextManager;
 }
 
 const MtDTI& sContextManager::List::getDTI() const {

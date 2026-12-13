@@ -69,11 +69,6 @@ void* MtNetServiceError::operator new(size_t sz, u32 align) {
     return MtMemoryAllocator::getAllocator(MtNetServiceError::DTI)->memAlloc(sz, align, MtNetServiceError::DTI.mID);
 }
 
-MtNetServiceError::MtNetServiceError() {
-    DDON_STUB("MtNetServiceError::MtNetServiceError")
-    /* stub */
-}
-
 MtNetServiceError::~MtNetServiceError() {
     MtNetServiceError::mpInstance = nullptr;
 }
@@ -221,9 +216,8 @@ MtNetServiceError::MyDTI MtNetServiceError::DTI("MtNetServiceError", &::MtNetObj
 
 MtNetServiceError* MtNetServiceError::mpInstance;
 
-__attribute__((weak)) MtObject* MtNetServiceError::MyDTI::newInstance() const {
-    DDON_STUB("MtNetServiceError::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtNetServiceError::MyDTI::newInstance() const {
+    return new (16u) MtNetServiceError;
 }
 
 __attribute__((weak)) void MtNetTime::updateTime() {

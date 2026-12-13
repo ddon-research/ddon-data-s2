@@ -693,6 +693,9 @@ inline void* uGUIQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIQuestList::stMain::stMain() : mpObjMsgSubTitle(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTitle(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnimWindowFrame(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
+}
+
 inline void* uGUIQuestList::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -704,6 +707,36 @@ inline uGUIQuestList::stRecommend::stRecommend() {
 }
 
 inline uGUIQuestList::stCaption::stCaption() {
+}
+
+inline uGUIQuestList::stVariable::stVariable() {
+    this->param_charges_size_x = 0;
+    this->param_bonus_line_y = 0;
+    this->param_bonus_margin = 0;
+    this->param_bonus_list_y = 0;
+    this->param_bonus_title_y = 0;
+    this->param_size_questlv = 0;
+    this->param_size_selectreward = 0;
+    this->param_size_goalbase01 = 0;
+    this->param_size_progress01 = 0;
+    this->param_size_reward0 = 0;
+    this->param_spacing_reward = 0;
+    this->param_size_rewardheadr = 0;
+    this->param_size_reward = 0;
+    this->param_ofst_caption = 0;
+    this->param_size_progress = 0;
+    this->param_ofst_goalbase = 0;
+    this->param_size_caption = 0;
+    this->param_size_questimg = 0;
+    this->param_size_goalbase = 0;
+    this->param_cr_list_x = 0;
+    this->param_tab = 0;
+    this->param_selectreward = 0;
+    this->param_goal = 0;
+    this->param_scroll = 0;
+    this->param_bonusicon = 0;
+    this->param_questlist = 0;
+    this->param_questheader = 0;
 }
 
 inline void* uGUIQuestList::cListInfo::operator new(size_t sz, void* p_addr) {

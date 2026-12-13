@@ -1765,37 +1765,14 @@ cAITargetInfo* cPawnActInterIO::getNearEnemyTargetInfo(const MtVector3& pos, f32
     }
 }
 
-bool cPawnActInterIO::checkFunAttack(cAITargetInfo* pTarget, void* pParam) {
-    // Approximate from the ELF
-    uDDOModel* t0 = pTarget->mpTargetUnit;
-    if ((t0 != nullptr) && t0->getDTI().MtDTI::operator==(uCharacter::DTI)) {
-        return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 8945)) & 32) >> 5);
-    }
-    return false;
+__attribute__((weak)) bool cPawnActInterIO::checkFunAttack(cAITargetInfo* pTarget, void* pParam) {
+    DDON_STUB("cPawnActInterIO::checkFunAttack")
+    return {};
 }
 
-bool cPawnActInterIO::checkFunAttackLv(cAITargetInfo* pTarget, void* pParam) {
-    // Approximate from the ELF
-    uDDOModel* t0 = pTarget->mpTargetUnit;
-    if (t0 != nullptr) {
-        if (!t0->getDTI().MtDTI::operator==(uCharacter::DTI)) {
-            return false;
-        } else {
-            if ((t0->mObjStatus & 8192ul) != 0) {
-                u32 em_lv = t0->getLv();
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 0)) < em_lv) {
-                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pParam) + 0) = em_lv;
-                    return true;
-                } else {
-                    return false;
-                }
-            } else {
-                return false;
-            }
-        }
-    } else {
-        return false;
-    }
+__attribute__((weak)) bool cPawnActInterIO::checkFunAttackLv(cAITargetInfo* pTarget, void* pParam) {
+    DDON_STUB("cPawnActInterIO::checkFunAttackLv")
+    return {};
 }
 
 const MtDTI& cPawnActInterIfLen::getDTI() const {

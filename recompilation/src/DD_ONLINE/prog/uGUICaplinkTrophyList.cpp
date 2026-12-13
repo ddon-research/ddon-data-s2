@@ -144,7 +144,7 @@ inline uGUICaplinkTrophyList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUICaplinkTrophyList::MyDTI uGUICaplinkTrophyList::DTI("uGUICaplinkTrophyList", &::uGUIBase::DTI, 5584ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkTrophyList::MyDTI::newInstance() const {
+MtObject* uGUICaplinkTrophyList::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkTrophyList;
 }
 

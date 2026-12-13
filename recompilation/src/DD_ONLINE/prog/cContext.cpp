@@ -63,11 +63,6 @@ const MtDTI& cContextCharacter::getDTI() const {
     return cContextCharacter::DTI;
 }
 
-cContextCharacter::cContextCharacter() {
-    DDON_STUB("cContextCharacter::cContextCharacter")
-    /* stub */
-}
-
 void cContextCharacter::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "行動リクエスト", &mIsReqAction, 1u, 0u);
 }

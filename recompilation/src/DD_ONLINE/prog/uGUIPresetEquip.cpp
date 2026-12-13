@@ -644,9 +644,8 @@ inline uGUIPresetEquip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUIPresetEquip::MyDTI uGUIPresetEquip::DTI("uGUIPresetEquip", &::uGUIBase::DTI, 12832ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPresetEquip::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPresetEquip::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPresetEquip::MyDTI::newInstance() const {
+    return new (16u) uGUIPresetEquip;
 }
 
 uGUIPresetEquip::stList::stList() : mpInstAnimMask(static_cast<cGUIInstAnimation*>(nullptr)) {

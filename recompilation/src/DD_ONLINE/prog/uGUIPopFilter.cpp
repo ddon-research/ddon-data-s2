@@ -657,9 +657,8 @@ inline uGUIPopFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUIPopFilter::MyDTI uGUIPopFilter::DTI("uGUIPopFilter", &::uGUIsMenuBase::DTI, 39120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopFilter::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopFilter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopFilter::MyDTI::newInstance() const {
+    return new (16u) uGUIPopFilter("");
 }
 
 const MtDTI& uGUIPopFilter::cData::getDTI() const {
@@ -684,18 +683,12 @@ const MtDTI& uGUIPopFilter::cListItem::getDTI() const {
     return uGUIPopFilter::cListItem::DTI;
 }
 
-uGUIPopFilter::cListItem::cListItem() {
-    DDON_STUB("uGUIPopFilter::cListItem::cListItem")
-    /* stub */
-}
-
 inline uGUIPopFilter::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIPopFilter::cListItem::MyDTI uGUIPopFilter::cListItem::DTI("uGUIPopFilter::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 1720ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopFilter::cListItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopFilter::cListItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopFilter::cListItem::MyDTI::newInstance() const {
+    return new (16u) uGUIPopFilter::cListItem;
 }
 
 template MtTypedArray<uGUIBase::cReferenceUICheckbox>::~MtTypedArray();

@@ -1,6 +1,5 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <string.h>
 #include "cSetQuestManager.h"
 #include "Protocol/PacketData/AreaMaster.h"
 #include "../../MT/MtAllocator.h"
@@ -117,7 +116,7 @@ inline cSetQuestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 cSetQuestManager::MyDTI cSetQuestManager::DTI("cSetQuestManager", &::cQuestManagerBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cSetQuestManager::MyDTI::newInstance() const {
+MtObject* cSetQuestManager::MyDTI::newInstance() const {
     return new (16u) cSetQuestManager;
 }
 

@@ -46,11 +46,6 @@ void* uStageFieldCtrl::operator new(size_t sz, u32 align) {
     return uStageFieldCtrl::getAllocator()->memAlloc(sz, align, uStageFieldCtrl::DTI.getID());
 }
 
-uStageFieldCtrl::uStageFieldCtrl() {
-    DDON_STUB("uStageFieldCtrl::uStageFieldCtrl")
-    /* stub */
-}
-
 uStageFieldCtrl::~uStageFieldCtrl() {
     DDON_STUB("uStageFieldCtrl::~uStageFieldCtrl")
     /* stub */
@@ -175,9 +170,8 @@ uStageFieldCtrl::MyDTI uStageFieldCtrl::DTI("uStageFieldCtrl", &::cUnit::DTI, 19
 
 alignas(4) unsigned char uStageFieldCtrl_mSplitDataTbl_bytes[48] __asm__("_ZN15uStageFieldCtrl13mSplitDataTblE") = {0x6e, 0x00, 0x00, 0x00, 0x00, 0x50, 0x43, 0xc7, 0x00, 0x40, 0x9c, 0xc7, 0x0a, 0x00, 0x0a, 0x00, 0x00, 0x40, 0x1c, 0x46, 0x00, 0x40, 0x1c, 0x46, 0x78, 0x00, 0x00, 0x00, 0x00, 0x24, 0x74, 0xc8, 0x00, 0x50, 0x43, 0xc8, 0x32, 0x00, 0x2d, 0x00, 0x00, 0x40, 0x1c, 0x46, 0x00, 0x40, 0x1c, 0x46};
 
-__attribute__((weak)) MtObject* uStageFieldCtrl::MyDTI::newInstance() const {
-    DDON_STUB("uStageFieldCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* uStageFieldCtrl::MyDTI::newInstance() const {
+    return new (16u) uStageFieldCtrl;
 }
 
 template MtTypedArray<cSplitArc>::~MtTypedArray();

@@ -141,11 +141,6 @@ const MtDTI& uCharacter::getDTI() const {
     return uCharacter::DTI;
 }
 
-uCharacter::uCharacter() {
-    DDON_STUB("uCharacter::uCharacter")
-    /* stub */
-}
-
 __attribute__((noinline)) uCharacter::~uCharacter() {
     DDON_STUB("uCharacter::~uCharacter")
     /* stub */
@@ -1335,9 +1330,8 @@ inline uCharacter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 uCharacter::MyDTI uCharacter::DTI("uCharacter", &::uDDOModel::DTI, 9824ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uCharacter::MyDTI::newInstance() const {
-    DDON_STUB("uCharacter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uCharacter::MyDTI::newInstance() const {
+    return new (16u) uCharacter;
 }
 
 __attribute__((weak)) void uCharacter::stDmActColParam::setAttackParam(u64 uID) {

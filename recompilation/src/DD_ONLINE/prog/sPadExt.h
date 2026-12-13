@@ -445,6 +445,10 @@ inline void sPadExt::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sPadExt::DTI)->memFree(p_addr);
 }
 
+inline void* sPadExt::cPadInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sPadExt::cPadInfo::DTI)->memAlloc(sz, align, ::sPadExt::cPadInfo::DTI.::MtDTI::getID());
+}
+
 inline void sPadExt::cPadInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sPadExt::cPadInfo::DTI)->memFree(p_addr);
 }

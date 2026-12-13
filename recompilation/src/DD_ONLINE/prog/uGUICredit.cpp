@@ -11,7 +11,6 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
-#include "../../MT/MtTime.h"
 #include "cControl.h"
 #include "../../XFramework/cGUIInstance.h"
 #include "cGUIObjTextureRef.h"
@@ -161,7 +160,7 @@ inline uGUICredit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 uGUICredit::MyDTI uGUICredit::DTI("uGUICredit", &::uGUIBase::DTI, 6224ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICredit::MyDTI::newInstance() const {
+MtObject* uGUICredit::MyDTI::newInstance() const {
     return new (16u) uGUICredit;
 }
 

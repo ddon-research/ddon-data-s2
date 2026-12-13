@@ -260,9 +260,24 @@ inline void* cGUIMessageAnalyzer::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cGUIMessageAnalyzer::cGUIMessageAnalyzer() {
+    this->mpMTagTemp = nullptr;
+    this->mSpeakerGender = static_cast<nGUI::GENDER>(0);
+    this->mListenerGender = static_cast<nGUI::GENDER>(0);
+    this->mpSpeedStack = nullptr;
+    this->mpRGBStack = nullptr;
+    this->mpColorStack = nullptr;
+    this->mpSizeStack = nullptr;
+    this->mpFontStack = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void* cGUIMessageAnalyzer::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cGUIMessageAnalyzer::DTI)->memAlloc(sz, align, ::cGUIMessageAnalyzer::DTI.::MtDTI::mID);
+}
 
 inline void cGUIMessageAnalyzer::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cGUIMessageAnalyzer::DTI)->memFree(p_addr);

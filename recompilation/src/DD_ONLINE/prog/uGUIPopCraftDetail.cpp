@@ -6,7 +6,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "cCraftRecipe.h"
@@ -143,7 +142,7 @@ inline uGUIPopCraftDetail::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUIPopCraftDetail::MyDTI uGUIPopCraftDetail::DTI("uGUIPopCraftDetail", &::uGUIBase::DTI, 5216ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopCraftDetail::MyDTI::newInstance() const {
+MtObject* uGUIPopCraftDetail::MyDTI::newInstance() const {
     return new (16u) uGUIPopCraftDetail;
 }
 

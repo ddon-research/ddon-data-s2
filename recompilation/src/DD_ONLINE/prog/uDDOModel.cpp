@@ -130,11 +130,6 @@ const MtDTI& uDDOModel::getDTI() const {
     return uDDOModel::DTI;
 }
 
-uDDOModel::uDDOModel() {
-    DDON_STUB("uDDOModel::uDDOModel")
-    /* stub */
-}
-
 __attribute__((noinline)) uDDOModel::~uDDOModel() {
     DDON_STUB("uDDOModel::~uDDOModel")
     /* stub */

@@ -148,6 +148,10 @@ inline sAI* sAI::getInstance() {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* sAI::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sAI::DTI)->memAlloc(sz, align, ::sAI::DTI.::MtDTI::mID);
+}
+
 inline void sAI::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sAI::DTI)->memFree(p_addr);
 }

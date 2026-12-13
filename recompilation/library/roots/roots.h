@@ -2,6 +2,7 @@
 // the load report the library was made from.
 #pragma once
 
+#include "XFramework/cResource.h"
 #include "XFramework/rGUIMessage.h"
 #include "XFramework/rAIFSM.h"
 #include "DD_ONLINE/prog/rAIPawnActNoSwitch.h"

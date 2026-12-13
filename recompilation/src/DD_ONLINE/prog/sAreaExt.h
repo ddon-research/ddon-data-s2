@@ -206,6 +206,10 @@ inline rStageList* sAreaExt::getStageList() const {
     return this->mpStageList;
 }
 
+inline sAreaExt::stLoadingInfo::stLoadingInfo() {
+    this->data = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

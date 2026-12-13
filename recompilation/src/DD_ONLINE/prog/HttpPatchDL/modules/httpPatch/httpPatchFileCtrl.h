@@ -482,6 +482,10 @@ inline void* via::module::http_patch::FileController::operator new(size_t sz, vo
 #include "../../../../../MT/MtAllocator.h"
 #include "../../../../../MT/MtMemoryAllocator.h"
 
+inline void* via::module::http_patch::FileController::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::via::module::http_patch::FileController::DTI)->memAlloc(sz, align, ::via::module::http_patch::FileController::DTI.::MtDTI::getID());
+}
+
 inline void via::module::http_patch::FileController::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::via::module::http_patch::FileController::DTI)->memFree(p_addr);
 }

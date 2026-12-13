@@ -116,11 +116,6 @@ void* sCaplinkManager::operator new(size_t sz, u32 align) {
     return sCaplinkManager::getAllocator()->memAlloc(sz, align, sCaplinkManager::DTI.getID());
 }
 
-sCaplinkManager::sCaplinkManager() {
-    DDON_STUB("sCaplinkManager::sCaplinkManager")
-    /* stub */
-}
-
 __attribute__((noinline)) sCaplinkManager::~sCaplinkManager() {
     DDON_STUB("sCaplinkManager::~sCaplinkManager")
     /* stub */
@@ -3421,7 +3416,7 @@ sCaplinkManager::MyDTI sCaplinkManager::DTI("sCaplinkManager", &::cSystem::DTI, 
 
 sCaplinkManager* sCaplinkManager::mpInstance;
 
-__attribute__((weak)) MtObject* sCaplinkManager::MyDTI::newInstance() const {
+MtObject* sCaplinkManager::MyDTI::newInstance() const {
     return new (16u) sCaplinkManager;
 }
 

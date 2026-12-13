@@ -785,7 +785,7 @@ inline uGUICaplinkProfileEdit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 uGUICaplinkProfileEdit::MyDTI uGUICaplinkProfileEdit::DTI("uGUICaplinkProfileEdit", &::uGUIBase::DTI, 17536ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkProfileEdit::MyDTI::newInstance() const {
+MtObject* uGUICaplinkProfileEdit::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkProfileEdit;
 }
 

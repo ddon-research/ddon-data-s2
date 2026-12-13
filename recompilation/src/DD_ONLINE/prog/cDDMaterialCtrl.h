@@ -3385,6 +3385,10 @@ inline void cDDMaterialCtrl::cShaderDataSdlData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataSdlData::DTI)->memFree(p_addr);
 }
 
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::DTI.::MtDTI::getID());
+}
+
 inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire::DTI)->memFree(p_addr);
 }
@@ -3393,16 +3397,32 @@ inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::operator delete(vo
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraft::DTI)->memFree(p_addr);
 }
 
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::DTI.::MtDTI::getID());
+}
+
 inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce::DTI)->memFree(p_addr);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::DTI.::MtDTI::getID());
 }
 
 inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder::DTI)->memFree(p_addr);
 }
 
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::DTI.::MtDTI::getID());
+}
+
 inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly::DTI)->memFree(p_addr);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::DTI.::MtDTI::getID());
 }
 
 inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::operator delete(void* p_addr) {
@@ -3411,6 +3431,10 @@ inline void cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark::operator delet
 
 inline void cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialAlchemyShell::DTI)->memFree(p_addr);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::DTI.::MtDTI::getID());
 }
 
 inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire::operator delete(void* p_addr) {
@@ -3437,16 +3461,32 @@ inline cDDMaterialCtrl::cShaderDataMaterialElementEnemy::cShaderDataMaterialElem
     this->mInterpolateFrame = 15.0f;
 }
 
+inline void* cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::DTI.::MtDTI::getID());
+}
+
 inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce::DTI)->memFree(p_addr);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::DTI.::MtDTI::getID());
 }
 
 inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder::DTI)->memFree(p_addr);
 }
 
+inline void* cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::DTI.::MtDTI::getID());
+}
+
 inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly::DTI)->memFree(p_addr);
+}
+
+inline void* cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::DTI)->memAlloc(sz, align, ::cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::DTI.::MtDTI::getID());
 }
 
 inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark::operator delete(void* p_addr) {

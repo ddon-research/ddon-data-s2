@@ -91,11 +91,6 @@ void* uStageJointCtrl::operator new(size_t sz, u32 align) {
     return uStageJointCtrl::getAllocator()->memAlloc(sz, align, uStageJointCtrl::DTI.getID());
 }
 
-uStageJointCtrl::uStageJointCtrl() {
-    DDON_STUB("uStageJointCtrl::uStageJointCtrl")
-    /* stub */
-}
-
 uStageJointCtrl::~uStageJointCtrl() {
     DDON_STUB("uStageJointCtrl::~uStageJointCtrl")
     /* stub */
@@ -413,9 +408,8 @@ inline uStageJointCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uStageJointCtrl::MyDTI uStageJointCtrl::DTI("uStageJointCtrl", &::cUnit::DTI, 256ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uStageJointCtrl::MyDTI::newInstance() const {
-    DDON_STUB("uStageJointCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* uStageJointCtrl::MyDTI::newInstance() const {
+    return new (16u) uStageJointCtrl;
 }
 
 const MtDTI& uStageJointMdl::getDTI() const {

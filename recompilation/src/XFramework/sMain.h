@@ -462,6 +462,10 @@ inline void sMain::setDeltaTime(f32 NewValue) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* sMain::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sMain::DTI)->memAlloc(sz, align, ::sMain::DTI.::MtDTI::mID);
+}
+
 inline void sMain::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sMain::DTI)->memFree(p_addr);
 }

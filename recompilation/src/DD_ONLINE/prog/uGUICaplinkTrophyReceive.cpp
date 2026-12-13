@@ -436,7 +436,7 @@ inline uGUICaplinkTrophyReceive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uGUICaplinkTrophyReceive::MyDTI uGUICaplinkTrophyReceive::DTI("uGUICaplinkTrophyReceive", &::uGUIBase::DTI, 16864ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkTrophyReceive::MyDTI::newInstance() const {
+MtObject* uGUICaplinkTrophyReceive::MyDTI::newInstance() const {
     return new (16u) uGUICaplinkTrophyReceive;
 }
 

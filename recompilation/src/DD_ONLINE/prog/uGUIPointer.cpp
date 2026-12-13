@@ -5,7 +5,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
@@ -241,7 +240,7 @@ inline uGUIPointer::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 uGUIPointer::MyDTI uGUIPointer::DTI("uGUIPointer", &::uGUIBase::DTI, 3200ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPointer::MyDTI::newInstance() const {
+MtObject* uGUIPointer::MyDTI::newInstance() const {
     return new (16u) uGUIPointer;
 }
 

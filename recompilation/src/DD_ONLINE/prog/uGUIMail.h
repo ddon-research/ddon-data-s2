@@ -448,6 +448,10 @@ inline void uGUIMail::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMail::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIMail::cTabData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMail::cTabData::DTI)->memAlloc(sz, align, ::uGUIMail::cTabData::DTI.::MtDTI::getID());
+}
+
 inline void uGUIMail::cTabData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMail::cTabData::DTI)->memFree(p_addr);
 }

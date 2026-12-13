@@ -1315,12 +1315,20 @@ inline void cContextInstance::setQuestId(u32 QuestId) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void cContextInstance::onPartySync() {
+    mIsValid |= ATTR_PARTY_SYNC;
+}
+
 inline void cContextInstChar::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cContextInstChar::DTI)->memFree(p_addr);
 }
 
 inline void cContextInstEm::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cContextInstEm::DTI)->memFree(p_addr);
+}
+
+inline void* cContextInstHm::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cContextInstHm::DTI)->memAlloc(sz, align, ::cContextInstHm::DTI.::MtDTI::getID());
 }
 
 inline void cContextInstHm::operator delete(void* p_addr) {

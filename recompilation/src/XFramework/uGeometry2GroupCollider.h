@@ -117,6 +117,10 @@ inline void* uGeometry2GroupCollider::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* uGeometry2GroupCollider::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGeometry2GroupCollider::DTI)->memAlloc(sz, align, ::uGeometry2GroupCollider::DTI.::MtDTI::mID);
+}
+
 inline void uGeometry2GroupCollider::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGeometry2GroupCollider::DTI)->memFree(p_addr);
 }

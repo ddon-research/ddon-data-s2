@@ -476,6 +476,16 @@ template <> inline int nPacket::Read<CDataAchievementRewardProgress>(CPacket& pa
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataAchieveRewardCommon>(CPacket& packet, const CDataAchieveRewardCommon& d) {
+    if (::nPacket::Write(packet, d.m_ucType) != 0) {
+        if (::nPacket::Write(packet, d.m_unRewardId) != 0) {
+            *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+            return 1;
+        }
+    }
+    return 0;
+}
+
 template <> inline int nPacket::Read<CDataAchieveRewardCommon>(CPacket& packet, CDataAchieveRewardCommon& d) {
     if (::nPacket::Read(packet, d.m_ucType) != 0) {
         return ::nPacket::Read(packet, d.m_unRewardId) != 0;
@@ -490,4 +500,18 @@ template <> inline int nPacket::Read<CDataAchieveCategoryStatus>(CPacket& packet
         }
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataAchieveRewardCommon>(CPacket& packet, const MtTypedArray<CDataAchieveRewardCommon>& mtar) {
+    u32 num = mtar.mLength;
+    if (num > mtar.mBufsiz) {
+        return 0;
+    }
+    int ret = ::nPacket::Write(packet, num);
+    if (ret > 0) {
+        for (u32 i = 0; i < num; i++) {
+            ::nPacket::Write(packet, *mtar[i]);
+        }
+    }
+    return ret;
 }

@@ -19,7 +19,6 @@
 #include "cRemoteProcedure.h"
 #include "cSystem.h"
 #include "nNetworkCoder.h"
-#include "sNetwork.h"
 #include "sUnit.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -27,11 +26,6 @@
 
 const MtDTI& sRemoteProcedure::getDTI() const {
     return sRemoteProcedure::DTI;
-}
-
-sRemoteProcedure::sRemoteProcedure() {
-    DDON_STUB("sRemoteProcedure::sRemoteProcedure")
-    /* stub */
 }
 
 __attribute__((noinline)) sRemoteProcedure::~sRemoteProcedure() {
@@ -166,9 +160,8 @@ RPC_ID sRemoteProcedure::sAutoAllocatorTop;
 
 sRemoteProcedure* sRemoteProcedure::mpInstance;
 
-__attribute__((weak)) MtObject* sRemoteProcedure::MyDTI::newInstance() const {
-    DDON_STUB("sRemoteProcedure::MyDTI::newInstance")
-    return nullptr;
+MtObject* sRemoteProcedure::MyDTI::newInstance() const {
+    return new (16u) sRemoteProcedure;
 }
 
 const MtDTI& sRemoteProcedure::cTemporaryRemoteCall::getDTI() const {

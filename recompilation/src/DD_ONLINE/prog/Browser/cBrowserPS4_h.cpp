@@ -62,11 +62,6 @@ void* cBrowserPS4::operator new(size_t sz, u32 align) {
     return cBrowserPS4::getAllocator()->memAlloc(sz, align, cBrowserPS4::DTI.getID());
 }
 
-cBrowserPS4::cBrowserPS4() {
-    DDON_STUB("cBrowserPS4::cBrowserPS4")
-    /* stub */
-}
-
 __attribute__((noinline)) cBrowserPS4::~cBrowserPS4() {
     DDON_STUB("cBrowserPS4::~cBrowserPS4")
     /* stub */
@@ -211,8 +206,7 @@ const char* cBrowserPS4::mUserAgentTable[2][2] = {
     {"DDON-Viewer-GAME-PS4-SD/1.2", "DDON-Viewer-LAUNCHER-PS4-SD/1.2"},
 };
 
-__attribute__((weak)) MtObject* cBrowserPS4::MyDTI::newInstance() const {
-    DDON_STUB("cBrowserPS4::MyDTI::newInstance")
-    return nullptr;
+MtObject* cBrowserPS4::MyDTI::newInstance() const {
+    return new (16u) cBrowserPS4;
 }
 

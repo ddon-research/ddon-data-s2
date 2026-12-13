@@ -226,6 +226,10 @@ inline void* aTitle::operator new(size_t sz, void* p_addr) {
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 
+inline void* aTitle::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::aTitle::DTI)->memAlloc(sz, align, ::aTitle::DTI.::MtDTI::getID());
+}
+
 inline void aTitle::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::aTitle::DTI)->memFree(p_addr);
 }

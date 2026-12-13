@@ -566,8 +566,16 @@ inline void uLight::cHardwareDispCtrlLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uLight::cHardwareDispCtrlLight::DTI)->memFree(p_addr);
 }
 
+inline void* uPointLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uPointLight::DTI)->memAlloc(sz, align, ::uPointLight::DTI.::MtDTI::mID);
+}
+
 inline void uPointLight::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uPointLight::DTI)->memFree(p_addr);
+}
+
+inline void* uSpotLight::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uSpotLight::DTI)->memAlloc(sz, align, ::uSpotLight::DTI.::MtDTI::mID);
 }
 
 inline void uSpotLight::operator delete(void* p_addr) {

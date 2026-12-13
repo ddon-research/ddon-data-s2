@@ -1310,24 +1310,20 @@ __attribute__((weak)) bool MtCollision::findCore(const MtLineSegment& ls, const 
     return {};
 }
 
-__attribute__((weak)) bool MtCollision::find(const MtAABB& aabb, const MtSphere& sphere, const MtVector3& v0, f32* pAABB0_t, MtContact* pAABBContact, MtContact* pSphereContact) {
-    DDON_STUB("MtCollision::find")
-    return {};
+bool MtCollision::find(const MtAABB& aabb, const MtSphere& sphere, const MtVector3& v0, f32* pAABB0_t, MtContact* pAABBContact, MtContact* pSphereContact) {
+    return MtCollision::findAABBCore(aabb, sphere, v0, pAABB0_t, pAABBContact, pSphereContact);
 }
 
-__attribute__((weak)) bool MtCollision::find(const MtAABB& aabb, const MtCapsule& capsule, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pCapsuleContact) {
-    DDON_STUB("MtCollision::find")
-    return {};
+bool MtCollision::find(const MtAABB& aabb, const MtCapsule& capsule, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pCapsuleContact) {
+    return MtCollision::findAABBCore(aabb, capsule, v0, pAABB_t, pAABBContact, pCapsuleContact);
 }
 
-__attribute__((weak)) bool MtCollision::find(const MtAABB& aabb0, const MtAABB& aabb01, const MtVector3& v0, f32* pAABB0_t, MtContact* pAABB0Contact, MtContact* pAABB1Contact) {
-    DDON_STUB("MtCollision::find")
-    return {};
+bool MtCollision::find(const MtAABB& aabb0, const MtAABB& aabb01, const MtVector3& v0, f32* pAABB0_t, MtContact* pAABB0Contact, MtContact* pAABB1Contact) {
+    return MtCollision::findAABBCore(aabb0, aabb01, v0, pAABB0_t, pAABB0Contact, pAABB1Contact);
 }
 
-__attribute__((weak)) bool MtCollision::find(const MtAABB& aabb, const MtOBB& obb, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pOBBContact) {
-    DDON_STUB("MtCollision::find")
-    return {};
+bool MtCollision::find(const MtAABB& aabb, const MtOBB& obb, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pOBBContact) {
+    return MtCollision::findAABBCore(aabb, obb, v0, pAABB_t, pAABBContact, pOBBContact);
 }
 
 __attribute__((weak)) bool MtCollision::find(const MtAABB& aabb, const MtPlane& plane, const MtVector3& v0, f32* pAABB_t, MtContact* pAABBContact, MtContact* pPlaneContact) {

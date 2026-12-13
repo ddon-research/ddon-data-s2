@@ -191,6 +191,10 @@ inline void* rSoundDirectionalCurveXml::Element::operator new(size_t sz, void* p
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* rSoundDirectionalCurveXml::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rSoundDirectionalCurveXml::DTI)->memAlloc(sz, align, ::rSoundDirectionalCurveXml::DTI.::MtDTI::mID);
+}
+
 inline void rSoundDirectionalCurveXml::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rSoundDirectionalCurveXml::DTI)->memFree(p_addr);
 }

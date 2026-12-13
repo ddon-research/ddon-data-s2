@@ -22,7 +22,6 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
-#include "cpComponent.h"
 #include "cpEffectProvider.h"
 #include "cpEquip.h"
 #include "cpInput.h"
@@ -114,11 +113,6 @@ const MtDTI& cpJob03::getDTI() const {
 
 void* cpJob03::operator new(size_t sz, u32 align) {
     return cpJob03::getAllocator()->memAlloc(sz, align, cpJob03::DTI.getID());
-}
-
-cpJob03::cpJob03() {
-    DDON_STUB("cpJob03::cpJob03")
-    /* stub */
 }
 
 __attribute__((noinline)) cpJob03::~cpJob03() {
@@ -534,9 +528,8 @@ inline cpJob03::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id
 
 cpJob03::MyDTI cpJob03::DTI("cpJob03", &::cpJobBase::DTI, 832ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpJob03::MyDTI::newInstance() const {
-    DDON_STUB("cpJob03::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpJob03::MyDTI::newInstance() const {
+    return new (16u) cpJob03;
 }
 
 const MtDTI& cpJob03::uLineCtrlUnit::getDTI() const {

@@ -37,6 +37,7 @@ class cCamImpMot;
 class cCamImpPhoto;
 class cCamImpTarget;
 class cCamInterAll;
+class cCamInterPreset;
 class cCamInterporateAng3Time;
 class cCameraInfo;
 class cCaughtInfoParam;
@@ -659,6 +660,7 @@ class alignas(16) MtVector3
     friend class cCamImpPhoto;
     friend class cCamImpTarget;
     friend class cCamInterAll;
+    friend class cCamInterPreset;
     friend class cCamInterporateAng3Time;
     friend class cCameraInfo;
     friend class cCaughtInfoParam;

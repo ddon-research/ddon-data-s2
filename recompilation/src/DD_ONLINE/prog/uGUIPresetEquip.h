@@ -379,6 +379,9 @@ inline uGUIPresetEquip::cListItem::cListItem() {
     this->mpObjMsgNum = nullptr;
 }
 
+inline uGUIPresetEquip::stName::stName() : mpObjMsg(static_cast<cGUIObjMessage*>(nullptr)), mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
+}
+
 inline void* uGUIPresetEquip::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

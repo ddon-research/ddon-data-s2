@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -31,11 +30,6 @@ const MtDTI& uFullbodyIKHumanDDO::getDTI() const {
 
 void* uFullbodyIKHumanDDO::operator new(size_t sz, u32 align) {
     return uFullbodyIKHumanDDO::getAllocator()->memAlloc(sz, align, uFullbodyIKHumanDDO::DTI.getID());
-}
-
-uFullbodyIKHumanDDO::uFullbodyIKHumanDDO() {
-    DDON_STUB("uFullbodyIKHumanDDO::uFullbodyIKHumanDDO")
-    /* stub */
 }
 
 __attribute__((noinline)) uFullbodyIKHumanDDO::~uFullbodyIKHumanDDO() {
@@ -515,7 +509,7 @@ inline uFullbodyIKHumanDDO::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uFullbodyIKHumanDDO::MyDTI uFullbodyIKHumanDDO::DTI("uFullbodyIKHumanDDO", &::uModel::DTI, 43616ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uFullbodyIKHumanDDO::MyDTI::newInstance() const {
+MtObject* uFullbodyIKHumanDDO::MyDTI::newInstance() const {
     return new (16u) uFullbodyIKHumanDDO;
 }
 

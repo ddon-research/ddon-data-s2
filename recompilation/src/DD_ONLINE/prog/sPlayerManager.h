@@ -217,6 +217,10 @@ inline uPlayer* sPlayerManager::getMyPlayer() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void sPlayerManager::setWeakeningTimer(f32 time) {
+    mWeakeningTimer = time;
+}
+
 inline MtAllocator* sPlayerManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sPlayerManager::DTI);
 }

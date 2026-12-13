@@ -102,6 +102,10 @@ inline void* uSkyWaterModel::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* uSkyWaterModel::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uSkyWaterModel::DTI)->memAlloc(sz, align, ::uSkyWaterModel::DTI.::MtDTI::getID());
+}
+
 inline void uSkyWaterModel::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uSkyWaterModel::DTI)->memFree(p_addr);
 }

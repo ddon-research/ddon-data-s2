@@ -7,7 +7,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cCharacterData.h"
 #include "cContextInstance.h"
@@ -1316,7 +1315,7 @@ alignas(4) unsigned char uGUIOption_lightHardwareModeTbl_bytes[8] __asm__("_ZN10
 
 alignas(4) unsigned char uGUIOption_othersEfcTypeTbl_bytes[16] __asm__("_ZN10uGUIOption16othersEfcTypeTblE") = {0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00};
 
-__attribute__((weak)) MtObject* uGUIOption::MyDTI::newInstance() const {
+MtObject* uGUIOption::MyDTI::newInstance() const {
     return new (16u) uGUIOption;
 }
 

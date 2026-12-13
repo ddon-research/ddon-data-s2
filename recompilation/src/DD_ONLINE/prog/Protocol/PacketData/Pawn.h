@@ -970,9 +970,6 @@ inline void* CDataPawnProfile::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataPawnProfile::CDataPawnProfile() {
-}
-
 inline void* CDataPawnReaction::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1022,6 +1019,15 @@ inline CDataUnlockPawnTalk::CDataUnlockPawnTalk() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
+
+inline CDataPawnCraftData::CDataPawnCraftData() : m_unCraftExp(0), m_unCraftRank(0), m_unCraftRankLimit(0), m_unCraftPoint(0) {
+}
+
+inline CDataPawnInfo::CDataPawnInfo() : m_unVersion(0), m_ucState(0), m_unMaxHp(0), m_unMaxStamina(0), m_ucJob(0), m_ucJewelrySlotNum(0), m_bHideEquipHead(false), m_bHideEquipLantern(false), m_ucAdventureCount(0), m_ucCraftCount(0), m_ucMaxAdventureCount(0), m_ucMaxCraftCount(0), m_unAbilityCostMax(0), m_ucPawnType(0), m_ucShareRange(0), m_unLikability(0) {
+}
+
+inline CDataPawnProfile::CDataPawnProfile() : m_unRentalCost(0) {
+}
 
 inline MtAllocator* CDataFreeRentalPawnList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataFreeRentalPawnList::DTI);
@@ -1338,6 +1344,19 @@ template <> inline int nPacket::Read<CDataFreeRentalPawnList>(CPacket& packet, C
                     if (::nPacket::Read(packet, d.m_unLineupId) != 0) {
                         return ::nPacket::Read(packet, d.m_ullExpireDateTime) != 0;
                     }
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Read<CDataNoraPawnInfo>(CPacket& packet, CDataNoraPawnInfo& d) {
+    if (::nPacket::Read(packet, d.m_unVersion) != 0) {
+        if (::nPacket::Read(packet, d.m_wstrName) != 0) {
+            if (::nPacket::Read(packet, d.m_EditInfo) != 0) {
+                if (::nPacket::Read(packet, d.m_ucJob) != 0) {
+                    return ::nPacket::Read(packet, d.m_CharacterEquipDataList) != 0;
                 }
             }
         }

@@ -35,7 +35,6 @@
 #include "cOmComponent.h"
 #include "cOmControl.h"
 #include "cQuestUnitManager.h"
-#include "../../XFramework/cRemoteProcedure.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
 #include "../../XFramework/cUnit.h"
@@ -94,11 +93,6 @@ const MtDTI& sSetManager::getDTI() const {
 
 void* sSetManager::operator new(size_t sz, u32 align) {
     return sSetManager::getAllocator()->memAlloc(sz, align, sSetManager::DTI.getID());
-}
-
-sSetManager::sSetManager() {
-    DDON_STUB("sSetManager::sSetManager")
-    /* stub */
 }
 
 __attribute__((noinline)) sSetManager::~sSetManager() {
@@ -926,7 +920,7 @@ sSetManager::MyDTI sSetManager::DTI("sSetManager", &::cSystem::DTI, 10392ul, 0u,
 
 sSetManager* sSetManager::mpInstance;
 
-__attribute__((weak)) MtObject* sSetManager::MyDTI::newInstance() const {
+MtObject* sSetManager::MyDTI::newInstance() const {
     return new (16u) sSetManager;
 }
 

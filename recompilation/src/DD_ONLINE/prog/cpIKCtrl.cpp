@@ -6,7 +6,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -120,11 +119,6 @@ const MtDTI& cpIKCtrl::getDTI() const {
 
 void* cpIKCtrl::operator new(size_t sz, u32 align) {
     return cpIKCtrl::getAllocator()->memAlloc(sz, align, cpIKCtrl::DTI.getID());
-}
-
-cpIKCtrl::cpIKCtrl() {
-    DDON_STUB("cpIKCtrl::cpIKCtrl")
-    /* stub */
 }
 
 __attribute__((noinline)) cpIKCtrl::~cpIKCtrl() {
@@ -707,7 +701,7 @@ inline cpIKCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 i
 
 cpIKCtrl::MyDTI cpIKCtrl::DTI("cpIKCtrl", &::cpComponent::DTI, 1104ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpIKCtrl::MyDTI::newInstance() const {
+MtObject* cpIKCtrl::MyDTI::newInstance() const {
     return new (16u) cpIKCtrl;
 }
 

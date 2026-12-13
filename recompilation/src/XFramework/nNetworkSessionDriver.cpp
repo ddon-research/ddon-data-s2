@@ -1,9 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
-#include <string.h>
 #include "nNetworkSessionDriver.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtNetDevice.h"
 #include "../MT/MtNetSession.h"
 #include "../MT/MtObject.h"
@@ -25,11 +23,6 @@
 
 const MtDTI& nNetwork::SessionDriver::getDTI() const {
     return nNetwork::SessionDriver::DTI;
-}
-
-nNetwork::SessionDriver::SessionDriver() {
-    DDON_STUB("nNetwork::SessionDriver::SessionDriver")
-    /* stub */
 }
 
 nNetwork::SessionDriver::~SessionDriver() {
@@ -281,8 +274,7 @@ inline nNetwork::SessionDriver::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 nNetwork::SessionDriver::MyDTI nNetwork::SessionDriver::DTI("nNetwork::SessionDriver", &::MtObject::DTI, 1744ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::SessionDriver::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::SessionDriver::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::SessionDriver::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::SessionDriver;
 }
 

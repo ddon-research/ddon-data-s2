@@ -422,6 +422,13 @@ inline void* uGUICaplinkFriendList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUICaplinkFriendList::stVariable::stVariable() {
+    this->mParam_txt00_y = 0;
+    this->mParam_txt00_x = 0;
+    this->mParam_cr_txt_x = 0;
+    this->mParam_cr_txt_y = 0;
+}
+
 inline void* uGUICaplinkFriendList::cIndex::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -77,11 +77,6 @@ void* uGUIGaugeNpc::operator new(size_t sz, u32 align) {
     return uGUIGaugeNpc::getAllocator()->memAlloc(sz, align, uGUIGaugeNpc::DTI.getID());
 }
 
-uGUIGaugeNpc::uGUIGaugeNpc() {
-    DDON_STUB("uGUIGaugeNpc::uGUIGaugeNpc")
-    /* stub */
-}
-
 __attribute__((noinline)) uGUIGaugeNpc::~uGUIGaugeNpc() {
     // Approximate from the ELF
 }
@@ -341,9 +336,8 @@ inline uGUIGaugeNpc::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uGUIGaugeNpc::MyDTI uGUIGaugeNpc::DTI("uGUIGaugeNpc", &::uGUIGaugeNpcBase::DTI, 4064ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGaugeNpc::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGaugeNpc::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGaugeNpc::MyDTI::newInstance() const {
+    return new (16u) uGUIGaugeNpc;
 }
 
 u32 uGUIGaugeNpc::IOcdIcon::getOcdIconParamNum() const {

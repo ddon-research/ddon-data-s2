@@ -374,7 +374,7 @@ inline uGUINpcWindow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUINpcWindow::MyDTI uGUINpcWindow::DTI("uGUINpcWindow", &::uGUISystemMsg::DTI, 13600ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUINpcWindow::MyDTI::newInstance() const {
+MtObject* uGUINpcWindow::MyDTI::newInstance() const {
     return new (16u) uGUINpcWindow;
 }
 

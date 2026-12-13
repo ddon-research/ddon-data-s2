@@ -462,9 +462,8 @@ inline uGUIPopTopSel::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUIPopTopSel::MyDTI uGUIPopTopSel::DTI("uGUIPopTopSel", &::uGUIPopBase::DTI, 5056ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopTopSel::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopTopSel::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopTopSel::MyDTI::newInstance() const {
+    return new (16u) uGUIPopTopSel(false, 0u);
 }
 
 __attribute__((weak)) void uGUIPopTopSel::stNumberIcon::update() {

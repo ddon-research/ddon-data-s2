@@ -3,7 +3,6 @@
 #include "cpInvincibleCtrl.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cDelegate.h"
 #include "cHitInfoAfter.h"
@@ -23,11 +22,6 @@ const MtDTI& cpInvincibleCtrl::getDTI() const {
 
 void* cpInvincibleCtrl::operator new(size_t sz, u32 align) {
     return cpInvincibleCtrl::getAllocator()->memAlloc(sz, align, cpInvincibleCtrl::DTI.getID());
-}
-
-cpInvincibleCtrl::cpInvincibleCtrl() {
-    DDON_STUB("cpInvincibleCtrl::cpInvincibleCtrl")
-    /* stub */
 }
 
 cpInvincibleCtrl::~cpInvincibleCtrl() {
@@ -221,9 +215,8 @@ inline cpInvincibleCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 cpInvincibleCtrl::MyDTI cpInvincibleCtrl::DTI("cpInvincibleCtrl", &::cpComponent::DTI, 992ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpInvincibleCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpInvincibleCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpInvincibleCtrl::MyDTI::newInstance() const {
+    return new (16u) cpInvincibleCtrl;
 }
 
 const MtDTI& cpInvincibleCtrl::cInvInfo::getDTI() const {

@@ -1211,6 +1211,26 @@ inline int nPacket::Read<CDataItemList>(CPacket& packet, CDataItemList& d) {
     return 0;
 }
 
+template <> inline int nPacket::Write<CDataItemUIDList>(CPacket& packet, const CDataItemUIDList& d) {
+    if (::nPacket::Write(packet, d.m_wstrUID) != 0) {
+        if (::nPacket::Write(packet, d.m_unNum) != 0) {
+            *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+            return 1;
+        }
+    }
+    return 0;
+}
+
+template <> inline int nPacket::Write<CDataChangeEquipJobItem>(CPacket& packet, const CDataChangeEquipJobItem& d) {
+    if (::nPacket::Write(packet, d.m_wstrEquipJobItemUID) != 0) {
+        if (::nPacket::Write(packet, d.m_ucEquipSlotNo) != 0) {
+            *reinterpret_cast<u16*>(packet.m_pReader) = __builtin_bswap16(static_cast<u16>(packet.m_pWriter - packet.m_pReader));
+            return 1;
+        }
+    }
+    return 0;
+}
+
 template <> inline int nPacket::Read<CDataS2CCharacterEquipInfo>(CPacket& packet, CDataS2CCharacterEquipInfo& d) {
     if (::nPacket::Read(packet, d.m_wstrEquipItemUID) != 0) {
         if (::nPacket::Read(packet, d.m_ucEquipCategory) != 0) {
@@ -1301,4 +1321,32 @@ template <> inline int nPacket::Read<CDataJewelryEquipLimit>(CPacket& packet, CD
         return ::nPacket::Read(packet, d.m_ucEquipNumMax) != 0;
     }
     return 0;
+}
+
+template <> inline int nPacket::Write<CDataItemUIDList>(CPacket& packet, const MtTypedArray<CDataItemUIDList>& mtar) {
+    u32 num = mtar.mLength;
+    if (num > mtar.mBufsiz) {
+        return 0;
+    }
+    int ret = ::nPacket::Write(packet, num);
+    if (ret > 0) {
+        for (u32 i = 0; i < num; i++) {
+            ::nPacket::Write(packet, *mtar[i]);
+        }
+    }
+    return ret;
+}
+
+template <> inline int nPacket::Write<CDataChangeEquipJobItem>(CPacket& packet, const MtTypedArray<CDataChangeEquipJobItem>& mtar) {
+    u32 num = mtar.mLength;
+    if (num > mtar.mBufsiz) {
+        return 0;
+    }
+    int ret = ::nPacket::Write(packet, num);
+    if (ret > 0) {
+        for (u32 i = 0; i < num; i++) {
+            ::nPacket::Write(packet, *mtar[i]);
+        }
+    }
+    return ret;
 }

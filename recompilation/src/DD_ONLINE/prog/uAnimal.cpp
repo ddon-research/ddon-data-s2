@@ -145,6 +145,10 @@ void uAnimal::ActBase::updatePtr() {
     mpAnimal = nullptr;
 }
 
+inline uAnimal::ActBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+uAnimal::ActBase::MyDTI uAnimal::ActBase::DTI("uAnimal::ActBase", &::cAction::DTI, 48ul, 0u, 0u);
+
 MtObject* uAnimal::ActBase::MyDTI::newInstance() const {
     return new (16u) uAnimal::ActBase;
 }

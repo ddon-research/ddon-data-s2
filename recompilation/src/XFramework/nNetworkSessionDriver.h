@@ -164,6 +164,10 @@ inline void* nNetwork::SessionDriver::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* nNetwork::SessionDriver::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::SessionDriver::DTI)->memAlloc(sz, align, ::nNetwork::SessionDriver::DTI.::MtDTI::mID);
+}
+
 inline void nNetwork::SessionDriver::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::SessionDriver::DTI)->memFree(p_addr);
 }

@@ -82,11 +82,6 @@ __attribute__((weak)) void cGatherItemList::operator delete(void* p_addr) {
     cGatherItemList::getAllocator()->memFree(p_addr);
 }
 
-cGatherItemList::cGatherItemList() {
-    DDON_STUB("cGatherItemList::cGatherItemList")
-    /* stub */
-}
-
 cGatherItemList::~cGatherItemList() {
     // Approximate from the ELF
 }
@@ -319,9 +314,8 @@ inline cGatherItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cGatherItemList::MyDTI cGatherItemList::DTI("cGatherItemList", &::MtObject::DTI, 280ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cGatherItemList::MyDTI::newInstance() const {
-    DDON_STUB("cGatherItemList::MyDTI::newInstance")
-    return nullptr;
+MtObject* cGatherItemList::MyDTI::newInstance() const {
+    return new (16u) cGatherItemList;
 }
 
 const MtDTI& cpOmFell::getDTI() const {

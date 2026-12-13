@@ -974,6 +974,10 @@ inline void uBloomFilter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uBloomFilter::DTI)->memFree(p_addr);
 }
 
+inline void* uColorCorrectFilter::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uColorCorrectFilter::DTI)->memAlloc(sz, align, ::uColorCorrectFilter::DTI.::MtDTI::mID);
+}
+
 inline void uColorCorrectFilter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uColorCorrectFilter::DTI)->memFree(p_addr);
 }

@@ -264,6 +264,12 @@ inline void* uGUICaplinkFilter::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUICaplinkFilter::stVariable::stVariable() {
+    this->mParam_list_y = 0;
+    this->mParam_section_y = 0;
+    this->mParam_btn_x = 0;
+}
+
 inline void* uGUICaplinkFilter::cListItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

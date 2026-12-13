@@ -196,3 +196,15 @@ private:
 inline void* cSystem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
+
+inline void cSystem::lock() {
+    if (mJobSafe | mThreadSafe) {
+        mCS.lock();
+    }
+}
+
+inline void cSystem::unlock() {
+    if (mJobSafe | mThreadSafe) {
+        mCS.unlock();
+    }
+}

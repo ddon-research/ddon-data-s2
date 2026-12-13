@@ -109,6 +109,10 @@ inline void* aCharacterEditGame::operator new(size_t sz, void* p_addr) {
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rSoundStreamRequest.h"
 
+inline void* aCharacterEditGame::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::aCharacterEditGame::DTI)->memAlloc(sz, align, ::aCharacterEditGame::DTI.::MtDTI::getID());
+}
+
 inline void aCharacterEditGame::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::aCharacterEditGame::DTI)->memFree(p_addr);
 }

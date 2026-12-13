@@ -593,6 +593,10 @@ inline void* uGUIMyRoomPopup::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIMyRoomPopup::cTitle::cTitle() {
+    this->mpOBJ_msg_poptitile_m_poptitle = nullptr;
+}
+
 inline void* uGUIMyRoomPopup::cList::cInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

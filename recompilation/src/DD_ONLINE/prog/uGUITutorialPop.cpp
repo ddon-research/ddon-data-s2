@@ -5,7 +5,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMath.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
@@ -294,7 +293,7 @@ inline uGUITutorialPop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 uGUITutorialPop::MyDTI uGUITutorialPop::DTI("uGUITutorialPop", &::uGUIBase::DTI, 3152ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUITutorialPop::MyDTI::newInstance() const {
+MtObject* uGUITutorialPop::MyDTI::newInstance() const {
     return new (16u) uGUITutorialPop;
 }
 

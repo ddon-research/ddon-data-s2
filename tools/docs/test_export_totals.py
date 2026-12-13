@@ -37,6 +37,21 @@ class Paragraph(unittest.TestCase):
             with self.subTest(figure=figure):
                 self.assertIn(figure, text)
 
+    def test_the_roots_sentence_by_resources(self):
+        for name, resources, expected in (
+            ("roots", {"roots": 290, "roots_tested": None}, "from 290 resource classes"),
+            ("null", None, None),
+        ):
+            with self.subTest(name):
+                record = copy.deepcopy(RECORD)
+                record["progress"]["resources"] = resources
+                text = et.render(et.totals(record), MODULE)
+                if expected is None:
+                    self.assertNotIn("*roots*", text)
+                    self.assertTrue(text.endswith("are not written.\n"))
+                else:
+                    self.assertIn(expected, text)
+
     def test_percent_rounds(self):
         for rendered, defined, percent in ((1, 3, 33), (2, 3, 67), (0, 5, 0), (5, 5, 100)):
             with self.subTest(rendered=rendered, defined=defined):

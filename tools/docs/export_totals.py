@@ -29,9 +29,9 @@ TEXT = (
     "The reconstruction these pages describe is the reconstructor's `{golden}`, exported on {date} "
     "to [`recompilation/`](/recompilation/). It gives a body to {rendered} of its {defined} method "
     "definitions ({percent}%); {stubs} methods with code are [stubs](reference/glossary.md#stub), "
-    "and {not_written} definitions are not written. Its resource side starts from {roots} "
-    "resource classes, its *roots*."
+    "and {not_written} definitions are not written."
 )
+ROOTS = " Its resource side starts from {roots} resource classes, its *roots*."
 
 
 class Malformed(Exception):
@@ -48,7 +48,9 @@ class Totals:
     defined: int
     stubs: int
     not_written: int
-    roots: int
+    # None when the record's `resources` is null: an export from before the reconstructor kept
+    # the root classes without a harness run (golden/040-t1487); the sentence is left out.
+    roots: int | None
 
     @property
     def percent(self) -> int:
@@ -61,6 +63,7 @@ def totals(record: dict) -> Totals:
     """The paragraph's figures from the export's record."""
     try:
         methods = record["progress"]["methods"]
+        resources = record["progress"]["resources"]
         return Totals(
             golden=record["verification"]["golden"],
             date=record["verification"]["date"],
@@ -68,7 +71,7 @@ def totals(record: dict) -> Totals:
             defined=methods["defined"],
             stubs=methods["stubs"],
             not_written=methods["not_written"],
-            roots=record["progress"]["resources"]["roots"],
+            roots=None if resources is None else resources["roots"],
         )
     except (KeyError, TypeError) as error:
         raise Malformed(f"{RECORD} lacks {error}") from error
@@ -84,8 +87,9 @@ def render(figures: Totals, module: str) -> str:
         percent=figures.percent,
         stubs=f"{figures.stubs:,}",
         not_written=f"{figures.not_written:,}",
-        roots=f"{figures.roots:,}",
     )
+    if figures.roots is not None:
+        text += ROOTS.format(roots=f"{figures.roots:,}")
     return HEADER.format(record=RECORD, module=module) + "\n\n" + text + "\n"
 
 

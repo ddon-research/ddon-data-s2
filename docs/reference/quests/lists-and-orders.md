@@ -55,7 +55,7 @@ The client asks `GET_QUEST_COMPLETE_LIST` (`requestGetQuestCompleteList` 0x8104C
 
 ## Check and result commands
 
-A process's commands select their functions by number from two tables of 16-byte entries: `cQuestTask::cQuestProcess::pCheckfuncTable` at 0x237AC60 and `pResultfuncTable` at 0x237A630. DWARF does not name the tables; IDA does.
+A process's commands select their functions by number from two tables of 16-byte entries: `cQuestTask::cQuestProcess::pCheckfuncTable` at 0x237AC60 and `pResultfuncTable` at 0x237A630. DWARF does not name the tables; IDA does. Entry 0 of each is empty, so the check commands are numbered 1 to 210 and the result commands 1 to 98; the 211th `check*` function with code, `checkNewTalkNpcCore` 0x1ABC00, is a helper no entry holds, and `checkTalkNpcCore`, which the header declares, has no definition.
 
 The client runs these commands without asking the server, so a server need not serve anything for them:
 

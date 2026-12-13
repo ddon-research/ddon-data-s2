@@ -1,0 +1,149 @@
+<mxfile>
+  <diagram id="quest-systems" name="The quest kinds">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- quest-kinds.md: each kind of quest, where a player meets it, the manager of sQuestManagerExt that holds it (IDA's decompilation of its constructor; class names DWARF's), and the list packet that fills it. -->
+        <mxCell id="col-game" value="Where the player meets it" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="220" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="col-mgr" value="The manager that holds it (sQuestManagerExt)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="300" y="0" width="260" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="col-pkt" value="The list the server sends" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="640" y="0" width="260" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-main" value="Main quests&lt;br&gt;an NPC's talk" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="50" width="220" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-main" value="cMainQuestManager&lt;br&gt;QUEST_TYPE 0" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="300" y="50" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-main" value="GET_MAIN_QUEST_LIST" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="640" y="50" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gm-main" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="g-main" target="m-main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-pm-main" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="p-main" target="m-main">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-tut" value="Personal quests, trials&lt;br&gt;an NPC's talk" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="112" width="220" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-tut" value="cTutorialQuestManager&lt;br&gt;3" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="300" y="112" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-tut" value="GET_TUTORIAL_QUEST_LIST" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="640" y="112" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gm-tut" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="g-tut" target="m-tut">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-pm-tut" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="p-tut" target="m-tut">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-set" value="World quests&lt;br&gt;an area's NPCs" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="174" width="220" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-set" value="cSetQuestManager 1&lt;br&gt;cWorldSettingQuestManager 5" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="300" y="174" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-set" value="GET_SET_QUEST_LIST&lt;br&gt;GET_WORLD_MANAGE_QUEST_LIST" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="640" y="174" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gm-set" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="g-set" target="m-set">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-pm-set" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="p-set" target="m-set">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-light" value="Board quests&lt;br&gt;the board at each base" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="236" width="220" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-light" value="cLightQuestManager&lt;br&gt;2" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="300" y="236" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-light" value="GET_LIGHT_QUEST_LIST" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="640" y="236" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gm-light" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="g-light" target="m-light">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-pm-light" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="p-light" target="m-light">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-pawn" value="Pawn lot quests&lt;br&gt;a pawn's talk" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="298" width="220" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-pawn" value="cPawnQuestManager&lt;br&gt;10" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="300" y="298" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-pawn" value="GET_LOT_QUEST_LIST" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="640" y="298" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gm-pawn" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="g-pawn" target="m-pawn">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-pm-pawn" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="p-pawn" target="m-pawn">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-cyc" value="Grand Missions&lt;br&gt;Lestania News, Entry Board" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="360" width="220" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-cyc" value="cCycle01QuestManager 6&lt;br&gt;cCycle04QuestManager 7" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="300" y="360" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-cyc" value="GET_CYCLE_CONTENTS_STATE_LIST&lt;br&gt;FORT_DEFENSE_NTC, RAID_BOSS_NTC" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="640" y="360" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gm-cyc" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="g-cyc" target="m-cyc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-pm-cyc" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="p-cyc" target="m-cyc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-end" value="Extreme Missions&lt;br&gt;NPCs, Entry Board" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="422" width="220" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m-end" value="cEndContentsManager&lt;br&gt;8" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="300" y="422" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="p-end" value="GET_END_CONTENTS_GROUP" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="640" y="422" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-gm-end" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="g-end" target="m-end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-pm-end" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="p-end" target="m-end">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tl" value="Time-limited quests: a contents-board tab&lt;br&gt;no manager; GET_TIME_LIMITED_QUEST_LIST" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="0" y="484" width="420" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="inf" value="Large delivery (2.3 only): its own talk state&lt;br&gt;INFINITY_DELIVERY packets, no quest manager" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="484" width="420" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="common" value="Every manager: order, progress and completion through the same packets&lt;br&gt;QUEST_ORDER, QUEST_PROGRESS, QUEST_COMPLETE_NTC" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="150" y="550" width="600" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="620" width="900" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-external" value="the game's menus and NPCs" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-application" value="the client's classes" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="legend">
+          <mxGeometry x="170" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-data" value="the server's packets" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
+          <mxGeometry x="330" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-dashed" value="outside the nine managers" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);dashed=1;" vertex="1" parent="legend">
+          <mxGeometry x="490" y="38" width="200" height="32" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

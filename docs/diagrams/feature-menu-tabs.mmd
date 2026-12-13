@@ -1,0 +1,12 @@
+flowchart LR
+    esc["Escape: the game menu<br/>uGUIGameMenu"]:::application
+    esc --> chr["Character<br/>Item Post, Status and Equipment,<br/>Party List, Pawn Order, Achievements,<br/>Arisen Profile, Edit Profile"]:::application
+    esc --> qst["Quest<br/>Lestania News, Quest Log,<br/>Key Items, Time Event, Job Training Log"]:::application
+    esc --> wld["World<br/>Map, Area List,<br/>Rift Teleport, Tutorial"]:::application
+    esc --> pty["Party<br/>Party, Quick Party, Community List,<br/>Player Search, Clan, Group Chat,<br/>Entry Board"]:::application
+    esc --> com["Communication<br/>Phrases, Emotes, Mail,<br/>Photo Mode, Albums, Caplink"]:::application
+    esc --> opt["Options<br/>System and Game Config, Manual,<br/>Support, World Select, Exit to Title"]:::application
+    esc --> shop["Online Shop<br/>GP Shop, GP Status, Charge,<br/>Treasure Lot, Stamp Bonus, Event Code"]:::application
+    bag["I: the item bag"]:::application
+    opt -.-> browser["the in-game browser"]:::external
+    shop -.-> browser

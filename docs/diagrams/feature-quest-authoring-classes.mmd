@@ -1,0 +1,44 @@
+classDiagram
+    direction LR
+    class CDataQuestList {
+        m_unQuestId, m_unQuestScheduleId
+        m_unBaseLevel, m_unBaseGold, m_unBaseExp, m_unBaseRim
+        m_unOrderNpcId
+        m_QuestOrderConditionParamList
+        m_QuestFlagList, m_QuestLayoutFlagList
+        m_QuestEnemyInfoList, m_DeliveryItemList
+    }
+    class CDataQuestLog {
+        m_QuestAnnounceList
+        m_QuestTalkInfoList
+    }
+    class CDataQuestTalkInfo {
+        m_unTalkNo
+        m_usNpcId
+        m_bIsOneOnly
+    }
+    class CDataQuestProcessState {
+        m_usProcessNo, m_usSequenceNo, m_usBlockNo
+        m_CheckCommandList
+        m_ResultCommandList
+    }
+    class CDataQuestCommand {
+        m_usCommand
+        m_nParam01 to m_nParam04
+    }
+    class cTalkData {
+        mNpcId, mGroupSerial
+        mIsDispOrderUI, mIsOneOnly
+    }
+    CDataQuestList *-- CDataQuestLog : m_QuestLog
+    CDataQuestLog *-- CDataQuestTalkInfo
+    CDataQuestList *-- CDataQuestProcessState : m_QuestProcessStateList
+    CDataQuestProcessState *-- CDataQuestCommand
+    CDataQuestTalkInfo ..> cTalkData : registered as
+    CDataQuestCommand ..> cTalkData : result 10 QstTalkChg
+    class CDataQuestList:::external
+    class CDataQuestLog:::external
+    class CDataQuestTalkInfo:::external
+    class CDataQuestProcessState:::external
+    class CDataQuestCommand:::external
+    class cTalkData:::application

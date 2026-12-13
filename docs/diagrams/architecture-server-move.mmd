@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant C as Client
+    participant A as Current game server
+    participant B as Next game server
+    C->>A: RESERVE_SERVER_REQ (server id, rotation id)
+    A-->>C: RESERVE_SERVER_RES
+    C->>A: MOVE_OUT_SERVER_REQ
+    A-->>C: MOVE_OUT_SERVER_RES (a new session key)
+    Note over C: closes the connection, connects to the next server
+    C->>B: the challenge
+    B-->>C: the challenge's answer
+    C->>B: MOVE_IN_SERVER_REQ (the session key)
+    B-->>C: MOVE_IN_SERVER_RES
+    C->>B: LOBBY_JOIN_REQ or AREA_CHANGE_REQ

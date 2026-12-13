@@ -1,0 +1,14 @@
+stateDiagram-v2
+    [*] --> Title
+    Title --> Download: Game Start
+    Download --> Login: exe_version and versionlist pass
+    Login --> CharacterSelect: challenge, LOGIN, the settings
+    CharacterSelect --> Handover: DECIDE_CHARACTER_ID, the session key
+    Handover --> Game: connect, challenge, C2S LOGIN with the key
+    Game --> World: GET_GAME_SETTING, the character, LOBBY_JOIN
+    World --> Moving: RESERVE_SERVER, MOVE_OUT_SERVER
+    Moving --> World: connect, MOVE_IN_SERVER with the new key
+    World --> Title: Exit to Title, LOGOUT
+    World --> Error: a socket error, an ejection
+    Error --> Title
+    class Error refused

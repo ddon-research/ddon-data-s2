@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant P as Player
+    participant C as Client
+    participant B as sBrowser (NetFront)
+    participant W as Web server
+    Note over C: the login settings' URL list, kept at login
+    P->>C: Options, Manual
+    C->>C: cGUIUtility::setURL(type 1)
+    C->>B: sGUIExt::startBrowser(URL, 480 x 500)
+    B->>W: HTTP GET (plain HTTP, TLS 1.0 at most)
+    W-->>B: the page, its images
+    Note over B: load progress reaches 100, the texture is ready
+    B-->>C: the window shows the page
+    P->>B: a link, or ddoBrowserClose()

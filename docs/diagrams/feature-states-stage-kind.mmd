@@ -1,0 +1,13 @@
+flowchart TD
+    load["aStage::load(stage number)"]:::application --> list{"rStageList (.slt):<br/>the stage's mType"}:::data
+    list -->|1| lobby["lobby<br/>isLobby, bgm_lobby"]:::application
+    list -->|2| field["field<br/>isField"]:::application
+    list -->|3| safe["safe area<br/>isSafeArea, no job actions"]:::application
+    list -->|"4, or not listed"| other["everything else<br/>mostly dungeons"]:::application
+    list -->|0| none["movie, ending,<br/>character creation"]:::application
+    load --> sti{"rStageInfo (.sti):<br/>mFlag bits"}:::data
+    sti --> flags["my room 0x4000, craft 0x100,<br/>solo 0x80, party only 0x8000, ..."]:::application
+    load --> ids{"hard-coded numbers"}:::data
+    ids --> fixed["Lestania 100-102, training room 212,<br/>the 48 houses of the warp list"]:::application
+    load --> setting{"the server's game setting"}:::external
+    setting --> clan["clan base: m_ClanBaseStageList"]:::application

@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> Listed: a list entry arrives
+    Listed --> Refused: an order condition fails
+    Refused --> Listed: a new list or clear list
+    Listed --> Ordered: Accept, or QUEST_ORDER
+    Ordered --> Waiting: a check passes, QUEST_PROGRESS_REQ
+    Waiting --> Ordered: the answer brings the next blocks
+    Waiting --> Cleared: no block left, QUEST_COMPLETE_NTC
+    Ordered --> Cancelled: QUEST_CANCEL (not a main quest)
+    Cancelled --> Listed
+    Cleared --> [*]
+    class Refused refused

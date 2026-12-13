@@ -57,6 +57,8 @@ nav = [
       { "Starting the game" = "explanation/architecture/network/start.md" },
       { "The connection" = "explanation/architecture/network/connection.md" },
       { "Packets and requests" = "explanation/architecture/network/packets.md" },
+      { "Packet flows" = "explanation/architecture/network/flows.md" },
+      { "When a request fails" = "explanation/architecture/network/errors.md" },
     ] },
     { "GUI" = "explanation/architecture/gui.md" },
     { "Rendering" = [
@@ -112,6 +114,10 @@ nav = [
     { "Features" = [
       { "Features" = "explanation/features/index.md" },
       { "Quests" = "explanation/features/quests.md" },
+      { "Quest kinds, offers and releases" = "explanation/features/quest-kinds.md" },
+      { "What a quest's author gives the client" = "explanation/features/quest-authoring.md" },
+      { "Game states and flags" = "explanation/features/game-states.md" },
+      { "The game menu and its systems" = "explanation/features/main-menu.md" },
       { "Stages, travel and the area master" = "explanation/features/world.md" },
       { "Weather and time" = "explanation/features/weather.md" },
       { "Jobs, skills and abilities" = "explanation/features/jobs.md" },
@@ -131,6 +137,8 @@ nav = [
       { "Shops, the bazaar, the gacha and GP" = "explanation/features/shops.md" },
       { "Achievements, stamps and rankings" = "explanation/features/achievements.md" },
       { "Login, characters, servers and the lobby" = "explanation/features/session.md" },
+      { "Game settings" = "explanation/features/game-settings.md" },
+      { "The in-game browser" = "explanation/features/in-game-browser.md" },
     ] },
   ] },
   { "Reference" = [

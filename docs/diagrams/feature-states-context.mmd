@@ -1,0 +1,14 @@
+stateDiagram-v2
+    state "In the world" as World {
+        [*] --> Free
+        Free --> Event: EVENT_START_NTC (the client tells)
+        Event --> Free: EVENT_END_NTC, a stage change
+        Free --> Dead: CHARACTER_DEAD_NOTICE (the client tells)
+        Dead --> Free: a revive answer, a stage change
+        Free --> Playing: PLAY_START answered
+        Playing --> Free: PLAY_END answered, leaving the area
+    }
+    [*] --> World: LOBBY_JOIN
+    World --> World: AREA_CHANGE, WARP (a new stage kind)
+    World --> [*]: LOGOUT, a disconnect
+    class Dead refused

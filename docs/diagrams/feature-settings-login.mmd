@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant C as Client
+    participant L as Login server
+    participant G as Game server
+    C->>L: GET_ERROR_MESSAGE_LIST_REQ
+    L-->>C: the texts of the error codes
+    C->>L: GET_LOGIN_SETTING_REQ
+    L-->>C: m_LoginSetting, kept by aTitle::moveGetGameSetting
+    Note over C: characters, friends, clan members, visual equipment, timeout, URL list
+    C->>G: GET_GAME_SETTING_REQ
+    G-->>C: m_GameSetting, kept by aMenu::move
+    Note over C: level and point limits, pawn grants, revive GP, clan base stages
+    Note over C,G: deciding the character replaces the pawn slot counts

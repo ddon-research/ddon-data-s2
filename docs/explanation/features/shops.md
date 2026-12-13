@@ -98,6 +98,8 @@ The seven files' names are the seven `ShopType`s: `goods_item` is `SHOP_TYPE_ITE
 
 In build 02020005 the shop takes its lines from the server's packet (step 2), and no rendered body or stub's locals set `cShop::mpGoodsList`: the rendered `sItemManager` bodies only release it, and the ELF holds no `goods_` path. So the tables are *inferred* to be an earlier, client-side design of the shops that the server's list replaced: their zero prices and their ids missing from the catalogue fit that, and the members the packet does not carry (`mSaleType`, the dates, the replenishing) are the ones the server now decides. The tables carry no buy price for the server to take, and the season 1 client (build 01010004) holds the same `sg300000.arc` byte for byte.
 
+What a server can take from the client for a shop is therefore which items it may sell, not at what price. The item list's `Price` ([rItemList](../../reference/resource-classes/game-data-other/rItemList.md)) is what a shop pays when the player sells, not what it asks. The tables' stock is 0 to 99 where the season 3 captures' goods lists carry 1 to 255; the 18 goods lists in those captures belong to two season 3 shops, neither of which the tables describe. Prices and stock for a 2.3 shop come from the server's own data, gathered from the players' wikis of the time.
+
 **Data classes.** The classes these files hold are under [Game data tables](../../reference/data-classes/game-data-tables/index.md) ([`cShopGoods`](../../reference/data-classes/game-data-tables/cShopGoods.md), [`cShopGoods::rDate`](../../reference/data-classes/game-data-tables/cShopGoods.rDate.md)).
 
 ## Types and categories

@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant P as Player
+    participant C as Client
+    participant L as Login server
+    participant G as Game server
+    C->>L: GET_ERROR_MESSAGE_LIST_REQ (at login)
+    L-->>C: the list: an error code and its text each
+    Note over C: kept for the session
+    P->>C: opens a screen
+    C->>G: a request, its slot set to requested
+    G-->>C: the answer with error 2001
+    Note over C: the slot turns to error
+    C->>P: a dialog: the code's text, then (S-2001)
+    Note over C: the screen stays, the player goes on

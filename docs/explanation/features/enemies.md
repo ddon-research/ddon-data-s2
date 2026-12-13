@@ -58,6 +58,39 @@ This section follows one enemy from the moment a player enters a part of a stage
 
 What the server does with a kill (experience, drops, the quests' kill counts) is outside the client; the client's part is the report and, for quests, `sQuestManagerExt::killedEnemy`.
 
+## A kill, packet by packet
+
+The diagram follows one kill in a party of a player and three of the player's own pawns, as the season 3 captures show it in 308 of 390 kills. Arrows are packets in time order; the notes say what each side does in between. The client reports the kill; everything after it is the server's answer.
+
+```mermaid
+--8<-- "diagrams/feature-enemy-kill.mmd"
+```
+
+The player's experience notice always comes before the pawns', one notice for each of the player's own pawns in the party, and every kill notice has the type 1 and no extra amount. When the last enemy of a layout group falls, the group's destroy notice follows; when a group comes back, the repop notice adds it again (step 8 above).
+
+## Experience for a kill
+
+No experience value for an enemy reaches the client. The spawn entry (`CDataStageLayoutEnemyPresetEnemyInfoClient`) gives the level, the boss gauge and the named parameters, and the client's tables give the level curve, but the amount itself is computed by the server and arrives in the experience notice. The season 3 captures fit one rule with no exception over 774 kill notices: the base is the experience from the enemy's level to the next, from the client's own experience table `PlayerExpTable.exp`, divided by 1,000; it falls by 2% for each level the enemy stands below the character, is five times as much for an enemy with a boss gauge, and is scaled by the named variant's experience rate (`rNamedParam`'s `mExperience`, a percentage: 100, 0 or 200 in most of the 1,174 records of `named_param.ndp`). A character at level 99 thus gets 3,780 for a level-94 enemy, 4,200,000 / 1,000 × 0.90, and 18,900 when that enemy has a boss gauge.
+
+The 2.3 table has the same steps as season 3's for every level it holds, 0 to 79, so the rule's inputs exist in the 2.3 client. What the captures do not settle is listed under [What is still open](#what-is-still-open-about-kills).
+
+## When an enemy counts as found
+
+Quests can wait on an enemy being *found* rather than killed (checks 36 and 68, `checkIsEnemyFound` and its order variant). In IDA's decompilation, the check looks on the given stage and layout group for an enemy whose quest number is the quest's own, and passes on the first that is:
+
+- **in battle**: its think mode is `EM_THINK_MODE_BATTLE`, which only its own AI sets, when it notices the player and turns to fight;
+- **dead in its model**: its HP controller says so, after real damage;
+- **dead in its context**: every context of that enemy's unique id is marked dead and carries the quest's number. A context is the record of an enemy the party shares; it is marked dead by damage, by a peer's kill message, or by the server's context notices (`S2C_SET_CONTEXT_NOTICE`, `SET_CONTEXT_BASE_NOTICE`) with an HP of 0 or less.
+
+The two notices a server sends for a kill do not count. `ENEMY_DIE_NTC` only sets a flag on the enemy's controller that nothing reads, and `ENEMY_GROUP_DESTROY_NTC` only marks the group in the lot manager and may show an announcement. A real 2.3 client showed the consequence: a quest step that waited on finding the enemies of a cellar stayed open after the enemies were removed by those notices before the player had seen them. The enemy's quest number comes from the spawn's group (`cLayoutSetEnemy::setLayoutUnitSever`) or the context notice, so an enemy spawned without it never satisfies a quest's check ([What a quest's author gives the client](quest-authoring.md#the-rules-that-make-a-quest-stall)).
+
+### What is still open about kills
+
+- Three boss kills in the captures gave 25 times the base, two of them quest targets; another boss quest target gave the base once. The rule is not settled.
+- When the enemy stands 25 to 32 levels below the character, the captures give 4% to 8% of the base, not what the 2% rule gives; the rule for gaps of 7 to 24 levels is not in the captures.
+- In 30 kills the pawns got more than the player, an extra that shrank by about 14% each kill, like a pool being paid out. Its source is unknown.
+- Every capture is season 3's; that a 2.3 server used the same rule is unproven, only the curve is.
+
 ## The resources
 
 Each enemy has one archive, `EM` and its id in six hexadecimal digits (`nEnemy::makeAltPath`), and the enemies share a few tables. Over the 374 archives, the per-enemy tables sit under `obj\em\em<id>\params\` (`obj\hmem\em<id>\params\` for 56 human enemies), 1 to 32 entries there per archive, 19 in the middle one. Not every archive holds its own: 311 archives mix their own id with another's and 26 hold only another's, a variant reusing its base enemy's files (the Goblin variant `em010821` holds `em010820`'s, the human enemies `em011068` to `em011073` hold `em011000`'s). The classes in every archive, with their path patterns: [enemy files](../../reference/enemies/files.md).

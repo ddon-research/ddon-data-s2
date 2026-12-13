@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    participant O as Party members
+    Note over C,S: login: the party holds the player alone
+    C->>S: GET_MYPAWN_LIST_REQ
+    S-->>C: GET_MYPAWN_LIST_RES (the pawns and their slots)
+    C->>S: JOIN_PARTY_MYPAWN_REQ (slot 1)
+    S-->>C: JOIN_PARTY_MYPAWN_RES
+    S->>O: JOIN_PARTY_PAWN_NOTICE (member type 2, a pawn)
+    S->>O: GET_PARTY_MYPAWN_CONTEXT_NTC
+    Note over C: the pawn stands beside the player

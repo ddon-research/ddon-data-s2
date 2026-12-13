@@ -1,0 +1,80 @@
+<mxfile>
+  <diagram id="network-errors" name="How the client meets an error">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- errors.md: the paths of a request's answer in the 2.3 client; the dialog's text comes from L2C_GET_ERROR_MESSAGE_LIST_RES, the S, H and M letters from the client's error dialog, observed in real 2.3 client runs. -->
+        <mxCell id="req" value="the client sends a request&lt;br&gt;and waits in its request slot" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="ok" value="an answer with error 0&lt;br&gt;the screen goes on" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="0" y="110" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="code" value="an answer with an error code&lt;br&gt;the screen's own handling" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="330" y="110" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="none" value="no answer&lt;br&gt;the screen keeps waiting" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fee2e2, #450a0a);strokeColor=light-dark(#b91c1c, #f87171);fontColor=light-dark(#450a0a, #fee2e2);" vertex="1" parent="1">
+          <mxGeometry x="660" y="110" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dialog" value="a dialog: the text from the login server's&lt;br&gt;error list, then (S-code)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="330" y="220" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="generic" value="no text for the code:&lt;br&gt;'A communication error has occurred.' (S-code)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fee2e2, #450a0a);strokeColor=light-dark(#b91c1c, #f87171);fontColor=light-dark(#450a0a, #fee2e2);" vertex="1" parent="1">
+          <mxGeometry x="330" y="320" width="260" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="drop" value="the socket closes&lt;br&gt;or an ejection notice" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fee2e2, #450a0a);strokeColor=light-dark(#b91c1c, #f87171);fontColor=light-dark(#450a0a, #fee2e2);" vertex="1" parent="1">
+          <mxGeometry x="660" y="220" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" value="back to the title&lt;br&gt;(the connection's error state)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fee2e2, #450a0a);strokeColor=light-dark(#b91c1c, #f87171);fontColor=light-dark(#450a0a, #fee2e2);" vertex="1" parent="1">
+          <mxGeometry x="660" y="320" width="260" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="start" value="before the login: H, M codes&lt;br&gt;from the download check and connect" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="0" y="220" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="req" target="ok">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="req" target="code">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="req" target="none">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="text known" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="code" target="dialog">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="text unknown" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="code" target="generic">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="the server closes" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;" edge="1" parent="1" source="none" target="drop">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="drop" target="title">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="own codes" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;" edge="1" parent="1" source="start" target="dialog">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="400" width="900" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-application" value="the normal path" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-data" value="an error the client explains" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
+          <mxGeometry x="170" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-refused" value="a path that stalls or ends" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fee2e2, #450a0a);strokeColor=light-dark(#b91c1c, #f87171);fontColor=light-dark(#450a0a, #fee2e2);" vertex="1" parent="legend">
+          <mxGeometry x="330" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-external" value="before the game protocol" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="legend">
+          <mxGeometry x="490" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-dashed" value="a path not always taken" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);dashed=1;" vertex="1" parent="legend">
+          <mxGeometry x="650" y="38" width="200" height="32" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

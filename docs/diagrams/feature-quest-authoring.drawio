@@ -1,0 +1,110 @@
+<mxfile>
+  <diagram id="quest-authoring" name="What a quest's author gives the client">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- quest-authoring.md: the client's fixed files, what a server sends for a quest, and what the player sees; the dashed arrows are constraints the files and the executable set (talk data: cQuestPersonalData::addTalkData from resultQstTalkChg and the quest log's talk list; found check: checkIsEnemyFound). -->
+        <mxCell id="client" value="The client's files (read-only)" style="swimlane;startSize=30;html=1;whiteSpace=wrap;swimlaneFillColor=default;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="300" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-qst" value="rQuestList .qst per stage&lt;br&gt;groups on layout flags" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="client">
+          <mxGeometry x="15" y="45" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-fsm" value="rAIFSM .fsm per NPC&lt;br&gt;raises the quest's flags" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="client">
+          <mxGeometry x="15" y="105" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-text" value="texts and talk: .qtd, .gmd, .mss&lt;br&gt;by the quest's number" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="client">
+          <mxGeometry x="15" y="165" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-marker" value="markers .qmi, stage lists .slt" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="client">
+          <mxGeometry x="15" y="225" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-tables" value="enemy, item and experience tables" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="client">
+          <mxGeometry x="15" y="285" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-cmd" value="the check and result command tables&lt;br&gt;(fixed in the executable)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="client">
+          <mxGeometry x="15" y="345" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="server" value="What the server sends (the author's part)" style="swimlane;startSize=30;html=1;whiteSpace=wrap;swimlaneFillColor=default;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="1">
+          <mxGeometry x="400" y="0" width="300" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-list" value="the list entry: number, schedule,&lt;br&gt;level, rewards, order conditions" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="server">
+          <mxGeometry x="15" y="45" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-talk" value="talk data: which NPC offers it&lt;br&gt;(the quest log's talk list, result 10)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="server">
+          <mxGeometry x="15" y="105" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-blocks" value="the blocks: check and result commands&lt;br&gt;with four parameters each" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="server">
+          <mxGeometry x="15" y="165" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-flags" value="flags and layout flags per block" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="server">
+          <mxGeometry x="15" y="225" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-enemies" value="enemy sets with the quest's number" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="server">
+          <mxGeometry x="15" y="285" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-rewards" value="the clear: wallet, experience, releases" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="server">
+          <mxGeometry x="15" y="345" width="270" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="game" value="In the game" style="swimlane;startSize=30;html=1;whiteSpace=wrap;swimlaneFillColor=default;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="800" y="0" width="260" height="400" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-offer" value="the NPC offers the quest&lt;br&gt;(the order window)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="15" y="45" width="230" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-stage" value="NPCs and objects appear" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="15" y="125" width="230" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-step" value="a check passes, the client&lt;br&gt;sends QUEST_PROGRESS" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="15" y="205" width="230" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-clear" value="rewards, then QUEST_COMPLETE_NTC" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="game">
+          <mxGeometry x="15" y="285" width="230" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="g-stuck" value="a step that never ends:&lt;br&gt;a command the files cannot meet" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fee2e2, #450a0a);strokeColor=light-dark(#b91c1c, #f87171);fontColor=light-dark(#450a0a, #fee2e2);" vertex="1" parent="game">
+          <mxGeometry x="15" y="345" width="230" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="talk data for the NPC" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="s-talk" target="g-offer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="layout flag on" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="s-flags" target="g-stage">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="flag numbers must exist" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;" edge="1" parent="1" source="c-qst" target="s-flags">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="s-blocks" target="g-step">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="command ids 1-210" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;" edge="1" parent="1" source="c-cmd" target="s-blocks">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="s-rewards" target="g-clear">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="no quest number: 'found' never passes" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;" edge="1" parent="1" source="s-enemies" target="g-stuck">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="430" width="900" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-framework" value="the client's files" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dbeafe, #172554);strokeColor=light-dark(#1d4ed8, #60a5fa);fontColor=light-dark(#0c1a3d, #dbeafe);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-data" value="what the server sends" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
+          <mxGeometry x="170" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-application" value="what the player sees" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="legend">
+          <mxGeometry x="330" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-refused" value="a step that blocks" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fee2e2, #450a0a);strokeColor=light-dark(#b91c1c, #f87171);fontColor=light-dark(#450a0a, #fee2e2);" vertex="1" parent="legend">
+          <mxGeometry x="490" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-dashed" value="a constraint the files set" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);dashed=1;" vertex="1" parent="legend">
+          <mxGeometry x="650" y="38" width="200" height="32" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

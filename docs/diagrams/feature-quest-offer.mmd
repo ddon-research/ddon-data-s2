@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant P as Player
+    participant C as Client
+    participant S as Server
+    S->>C: the quest list entry, with the quest log's talk list
+    Note over C: talk data for the NPC (cQuestPersonalData::addTalkData)
+    P->>C: talks to the NPC
+    C->>S: NPC_GET_EXTENDED_FACILITY_REQ
+    S-->>C: NPC_GET_EXTENDED_FACILITY_RES
+    Note over C: the order window: name, level, conditions, rewards
+    P->>C: Accept
+    C->>S: QUEST_PROGRESS_REQ (the order block's check passed)
+    S-->>C: QUEST_PROGRESS_RES, the next blocks
+    C->>S: SET_PRIORITY_QUEST_REQ
+    S-->>C: SET_PRIORITY_QUEST_RES and NTC

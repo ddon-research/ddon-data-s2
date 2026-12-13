@@ -61,6 +61,29 @@ The order of the steps is *[inferred](../../reference/glossary.md#inferred)* fro
 6. **Talk.** `sAIPawnTalkMgr::lotAIPawnTalkWord` picks one of the nodes `searchAIPawnTalkWordNode` finds for the situation (`talk_w.paw`), and `updateSendPawnTalk` sends the player's own pawns' lines to the party through `sChat::sendPawnMessage(pawnIndex, msgNo)` (IDA's decompilation). A member receiving it runs `receivePawnTalk`, which finds the speaking pawn (`findPawnTalkInfo(idx, msgNo != 25)`) and says the line (`reqPawnTalkCore`) (a rendered body): a pawn's words are chosen once, by its owner's client, and shown on every client.
 7. **Lost, returned.** A pawn down too long is reported (`C2S_PAWN_LOST_REQ`, `sendPawnDeadNotice` is rendered); `S2C_PAWN_LOST_NOTICE` marks it (`m_bIsLost`) and the revive answers bring it back. A hired pawn goes home with `S2C_RETURN_RENTED_PAWN_RES`, and its owner learns of its adventures (`S2C_UPDATE_RENTAL_PAWN_ADVENTURE_COUNT_NOTICE`, `m_ucAdventureCount`).
 
+## A pawn in the party, as the captures show it
+
+The season 3 captures settle two questions the code leaves open: who puts the main pawn in the party, and when. In all 42 logins they hold, the party the server makes at login has one member, the player, and no pawn. The pawn joins only when the client asks: after a look at the pawn list, the client sends `JOIN_PARTY_MYPAWN_REQ` with the pawn's slot, and the server answers, tells the party that a pawn joined and sends the pawn's context. Each further pawn repeats the exchange with its slot. Once joined, a pawn stays through about 30 area changes and 3 dungeon starts with no new request; after the player leaves a party, the client asks again for each pawn. The diagram shows the exchange for one pawn. Arrows are packets in time order.
+
+```mermaid
+--8<-- "diagrams/feature-pawn-join.mmd"
+```
+
+Whether the client asks on its own or the player asks through the Party List is not settled: at a login the requests follow a look at the pawn list by seconds, like a player's menu, while after leaving a party all three pawns' requests left in one packet together with an area change, like the client restoring them. No capture holds a lost pawn's exchange (`PAWN_LOST_REQ`); every pawn that went down was revived, picked up or left behind by an area change.
+
+A pawn shares in what its owner earns. After a kill the server sends the player's experience first and then one notice per own pawn in the party, each with the player's amount in most kills ([A kill, packet by packet](enemies.md#a-kill-packet-by-packet)); after a main quest the pawns got the same 900,000 as the player, before the completion notice. No hired pawn was in any captured party, so whether a hired pawn gets a notice is open.
+
+## Editing a pawn's look
+
+A pawn's look is changed at the same counter as the player's, and the client asks for the same three things before it lets the player commit: the voice list, the GP held and the price. The season 3 captures hold one session that edited both, in this order:
+
+1. `GP_EDIT_GET_VOICE_LIST_REQ`, answered with 22 entries: two voice types (15 and 16), each with eleven voices, of which four are marked valid with no GP and seven with GP *(that the GP mark is a price is [inferred](../../reference/glossary.md#inferred) from the field name)*;
+2. `GP_GET_GP_REQ`, the GP the player holds;
+3. `CHARACTER_EDIT_GET_SHOP_PRICE_REQ`, the price of the edit;
+4. the commit: `CHARACTER_EDIT_UPDATE_PAWN_EDIT_PARAM_REQ` for the pawn (`UPDATE_CHARACTER_EDIT_PARAM_EX_REQ` for the player), answered with the item notices of what the edit used.
+
+The voice list comes first and gates the rest. In a real 2.3 client, a quest step that led to the pawn creation screen asked for the voice list first, and with no answer the screen never opened: the client went back to the stage and no pawn creation request followed. No capture records a pawn's creation itself, so its order beyond the voice list is open.
+
 ## The resources
 
 The pawn system reads mostly tables of thinking and talk, and a few files per enemy that tell a pawn how to fight it. The table gives every pawn file with its path ([the full table, with archives and counts](../../reference/pawns/files.md)):

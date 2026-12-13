@@ -1,0 +1,77 @@
+<mxfile>
+  <diagram id="network-topology" name="The client's connections">
+    <mxGraphModel grid="1" gridSize="10" page="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- flows.md: the client's network peers: the download check and browser over HTTP, the login and game connections over TCP with Camellia (cSeedServerConnection), the Caplink (sCaplinkManager). -->
+        <mxCell id="client" value="The 2.3 client (DDO.exe)" style="swimlane;startSize=30;html=1;whiteSpace=wrap;swimlaneFillColor=default;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="330" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-launch" value="the launcher's command line&lt;br&gt;DL, LVer, RVer, the token" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="client">
+          <mxGeometry x="15" y="45" width="300" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-dl" value="the download check&lt;br&gt;exe_version, versionlist (HTTP)" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="client">
+          <mxGeometry x="15" y="110" width="300" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-login" value="cNetLoginServer&lt;br&gt;cSeedLoginSvConnection" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="client">
+          <mxGeometry x="15" y="175" width="300" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-game" value="cNetGameServer&lt;br&gt;cSeedGameSvConnection" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="client">
+          <mxGeometry x="15" y="240" width="300" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-browser" value="sBrowser (NetFront 3.5)&lt;br&gt;manual, shop pages" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="client">
+          <mxGeometry x="15" y="305" width="300" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-cap" value="sCaplinkManager&lt;br&gt;Capcom's web services" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="client">
+          <mxGeometry x="15" y="365" width="300" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="srv" value="Servers, outside the client" style="swimlane;startSize=30;html=1;whiteSpace=wrap;swimlaneFillColor=default;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="1">
+          <mxGeometry x="480" y="0" width="360" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-web" value="a web server&lt;br&gt;the download check, the browser's pages" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="srv">
+          <mxGeometry x="15" y="110" width="330" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-login" value="the login server&lt;br&gt;account, characters, settings, session key" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="srv">
+          <mxGeometry x="15" y="175" width="330" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-game" value="a game server&lt;br&gt;first the one that takes the character,&lt;br&gt;then a channel; a move repeats the hand-over" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="srv">
+          <mxGeometry x="15" y="235" width="330" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="s-cap" value="the Caplink services" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);dashed=1;" vertex="1" parent="srv">
+          <mxGeometry x="15" y="365" width="330" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-dl" value="HTTP GET" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="c-dl" target="s-web">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-login" value="TCP, Camellia" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="c-login" target="s-login">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-game" value="TCP, Camellia" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;" edge="1" parent="1" source="c-game" target="s-game">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-br" value="plain HTTP, TLS 1.0 at most" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;" edge="1" parent="1" source="c-browser" target="s-web">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-cap" value="HTTP, websocket" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;" edge="1" parent="1" source="c-cap" target="s-cap">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-key" value="the session key, through the client" style="endArrow=block;endFill=1;html=1;fontSize=9;labelBackgroundColor=default;edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;" edge="1" parent="1" source="s-login" target="s-game">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="Legend" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" vertex="1" parent="1">
+          <mxGeometry x="0" y="450" width="900" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-application" value="the client's parts" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#dcfce7, #052e16);strokeColor=light-dark(#15803d, #4ade80);fontColor=light-dark(#052e16, #dcfce7);" vertex="1" parent="legend">
+          <mxGeometry x="10" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-external" value="servers outside the client" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);" vertex="1" parent="legend">
+          <mxGeometry x="170" y="38" width="150" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-dashed" value="optional or indirect" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#f1f5f9, #1e293b);strokeColor=light-dark(#64748b, #94a3b8);fontColor=light-dark(#0f172a, #f1f5f9);dashed=1;" vertex="1" parent="legend">
+          <mxGeometry x="330" y="38" width="200" height="32" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

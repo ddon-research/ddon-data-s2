@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant C as Client
+    participant S as Server
+    participant O as Other members
+    Note over C: the enemy's HP reaches 0
+    C->>S: ENEMY_KILL_REQ (layout id, set id, position)
+    S-->>C: ENEMY_KILL_RES (enemy id, kill count)
+    S->>O: ENEMY_DIE_NTC (layout id, set id)
+    S->>C: CHARACTER_JOB_EXP_UP_NOTICE (type 1)
+    S->>C: PAWN_JOB_EXP_UP_NOTICE, one per own pawn
+    S->>C: ENEMY_GROUP_DESTROY_NTC (the group's last enemy)
+    Note over C: a quest check reads the kill
+    C->>S: QUEST_PROGRESS_REQ (when a kill check passed)

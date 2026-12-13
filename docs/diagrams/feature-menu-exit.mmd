@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant P as Player
+    participant C as Client
+    participant S as Game server
+    P->>C: Options, Exit to Title, Yes
+    C->>S: SET_CHARACTER_BIN_SAVEDATA_REQ (1,024 bytes)
+    C->>S: SET_SHORTCUT_LIST_REQ, SET_COMMUNICATION_SHORTCUT_LIST_REQ
+    C->>S: PARTY_LEAVE_REQ
+    C->>S: LOBBY_LEAVE_REQ
+    C->>S: LOGOUT_REQ
+    S-->>C: each answer
+    Note over C: the title screen, the login connection starts again
